@@ -77,11 +77,12 @@ export function Planner({data,open,refresh,historical=false,cancel,intent='sched
   const [taskId,setTaskId]=useState('');
   const [custom,setCustom]=useState('');
   const currentMilestone=Math.max(5000,Math.floor((vehicle.odometer??profiles.camry.approximate)/5000)*5000);
-  const quick=intent==='oil'||intent==='rotate';
+  const quick=intent==='oil'||intent==='rotate'||intent==='tires';
   const initialSource=intent==='inspection'?'inspection':intent==='milestone'?'milestone':'recommended';
   const initialTasks=()=>{
     if(intent==='inspection')return arrange(draftTasks(multipoint(vehicle.id),vehicle.id,'Owner multipoint inspection'));
     if(intent==='oil')return arrange(draftTasks(['oil-filter'],vehicle.id,'Routine oil and filter service'));
+    if(intent==='tires')return draftTasks(['tires'],vehicle.id,'Owner-selected grounded tire inspection');
     if(intent==='rotate')return draftTasks(['rotate'],vehicle.id,'Owner selected tire rotation');
     if(intent==='milestone'&&vehicle.id==='camry'){
       const row=toyotaMilestone(currentMilestone,vehicle.flags);
@@ -145,7 +146,7 @@ export function Planner({data,open,refresh,historical=false,cancel,intent='sched
     catch{setChoice(null);}
   };
   return <>
-    <PageTitle title={historical?'Log past work':intent==='oil'?'Oil change':intent==='rotate'?'Tire rotation':'Plan service'}
+    <PageTitle title={historical?'Log past work':intent==='oil'?'Oil change':intent==='rotate'?'Tire rotation':intent==='tires'?'Inspect tires':'Plan service'}
       action={cancel&&<Button onClick={cancel}>Back to history</Button>}/>
     <Stack gap={2.5}>
       {!historical&&!quick&&sessions.filter(row=>row.status==='draft').map(row=>{
@@ -156,7 +157,7 @@ export function Planner({data,open,refresh,historical=false,cancel,intent='sched
         </Alert>;
       })}
       <Message error={error??create.error}/>
-      <Panel><Stack gap={2}>
+      {(!quick||historical)&&<Panel><Stack gap={2}>
         {!historical&&!quick&&<Stack direction="row" flexWrap="wrap" gap={1} role="group" aria-label="Planning method">
           <Button aria-pressed={source==='recommended'} variant={source==='recommended'?'contained':'outlined'} onClick={()=>{setSource('recommended');setChoice(null);}}>
             {vehicle.id==='camry'?'Scheduled service':'Maintenance Minder'}
@@ -185,7 +186,7 @@ export function Planner({data,open,refresh,historical=false,cancel,intent='sched
         </Stack>
         {!historical&&!quick&&source==='recommended'&&!validCode&&!code.trim()&&choice===null&&<Box><Button variant="outlined" onClick={selectRecommended}>Review scheduled work</Button></Box>}
         {source==='milestone'&&<Typography variant="body2" color="text.secondary">{toyotaMilestone(milestone,vehicle.flags).months} months if reached before this mileage.{!toyotaMilestone(milestone,vehicle.flags).page?' Projected beyond Toyota’s printed schedule.':''}</Typography>}
-      </Stack></Panel>
+      </Stack></Panel>}
       <Panel><Stack gap={1.35}>
         <Stack direction="row" justifyContent="space-between" gap={1} alignItems="baseline"><Typography component="h2" variant="h5">Planned work</Typography>{time[1]>0&&<Typography variant="body2" color="text.secondary">{time[0]}–{time[1]} min{estimatedTasks<selected.length?' for '+estimatedTasks+' timed tasks':''}</Typography>}</Stack>
         {selected.length===0&&<Typography color="text.secondary">Choose scheduled work or add a task below.</Typography>}
@@ -197,6 +198,8 @@ export function Planner({data,open,refresh,historical=false,cancel,intent='sched
             <Checkbox checked onChange={()=>mutate(item)} slotProps={{input:{'aria-label':'Include '+item.procedure.title}}}/>
           </Stack>)}
         </Box>)}
+        {intent==='rotate'&&!selected.some(row=>row.procedure.id==='tires')&&<Button sx={{alignSelf:'start',minHeight:44}}
+          onClick={()=>mutate(draftTasks(['tires'],vehicle.id,'Grounded tire check before rotation')[0])}>Add grounded tire inspection</Button>}
         <Accordion disableGutters elevation={0} defaultExpanded={historical}><AccordionSummary expandIcon={<ExpandMore/>}>Add other work</AccordionSummary><AccordionDetails><Stack gap={1.5}>
         <Stack direction={{xs:'column',sm:'row'}} gap={1.5}>
           <TextField select label="Maintenance task" value={taskId} onChange={e=>setTaskId(e.target.value)} sx={{flex:1}}>

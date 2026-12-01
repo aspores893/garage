@@ -51,9 +51,10 @@ export function makePlan(vehicle:'camry'|'crv',setup:InstalledSetup,history:Rota
   const tires={LF:'',RF:'',LR:'',RR:''};
   const rotation=prior?.work.rotation;
   if(rotation){
-    const route=pattern(vehicle,rotation.plan.setup)!;
-    for(const origin of corners)tires[route[origin]]=rotation.plan.tires[origin];
-  }else for(const origin of corners)tires[origin]=[setup.setId,untracked?.id,origin].filter(Boolean).join('/');
+    const route=pattern(vehicle,rotation.plan.setup);
+    if(route)for(const origin of corners)tires[route[origin]]=rotation.plan.tires[origin];
+  }
+  if(corners.some(c=>!tires[c]))for(const origin of corners)tires[origin]=[setup.setId,untracked?.id,origin].filter(Boolean).join('/');
   return {vehicle,setup,tires,previous:prior?.id??null,...untracked&&{baseline:untracked.id}};
 }
 export function rotationComplete(record:RotationRecord){return corners.every(c=>record.stages[c]===4)&&record.grounded&&record.tpms;}

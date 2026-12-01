@@ -1,21 +1,22 @@
+import {tireInstance,tireStep} from '../domain/tire-inspection';
 import { and,desc,eq,sql } from 'drizzle-orm';
 import { z } from 'zod';
-import { uuid, type Photo, type VehicleId } from '../domain/model';
+import { photoMoment,resultKey,servicePhotoStep,uuid,type Photo,type VehicleId } from '../domain/model';
 import { db } from './db';
 import { loadFile,maxUpload,normalizeImage,put,readLimited,removeFiles,sha256, type Variant } from './media';
 import { renderReport } from './report';
-import { entries,media,reports } from './schema';
-import {corners,type Corner} from '../domain/rotation';
+import { entries,media,reports,sessions } from './schema';
+import {cornerNames,corners,type Corner} from '../domain/rotation';
 import { getSession,getVehicle,reportLock,RequestError,sessionDetails } from './store';
 
 const formValidation=z.object({
   id:uuid,task:z.string().max(100),step:z.string().max(100),position:z.string().max(80),
-  notes:z.string().max(500),kind:z.enum(['photo','document']),
+  notes:z.string().max(500),moment:photoMoment.default('progress'),kind:z.enum(['photo','document']),
 });
 export async function priorPhotos(vid:VehicleId,task:string,step:string,position:string,offset=0,limit=50,instance?:string){
   const rows=await db().select({data:media.data}).from(media)
-    .where(and(eq(media.vehicleId,vid),eq(media.task,task),eq(media.step,step),instance?eq(media.instance,instance):eq(media.position,position)))
-    .orderBy(desc(sql`${media.data}->>'date'`),desc(media.id)).offset(offset).limit(limit);
+    .where(and(eq(media.vehicleId,vid),eq(media.task,task),instance&&task==='tires'?sql`${media.step} in (${step},${servicePhotoStep})`:eq(media.step,step),instance?eq(media.instance,instance):eq(media.position,position)))
+    .orderBy(desc(sql`${media.data}->>'date'`),sql`${media.data}->'evidence'->>'attachedAt' desc nulls last`,desc(media.id)).offset(offset).limit(limit);
   return rows.map(row=>row.data);
 }
 export async function upload(request:Request,vid:VehicleId,sessionId:string){
@@ -28,7 +29,10 @@ export async function upload(request:Request,vid:VehicleId,sessionId:string){
   if(!(file instanceof File) || file.size<1 || file.size>maxUpload)throw new RequestError('Choose a file under 20 MB.');
   const proc=current.tasks.find(item=>item.procedure.id===fields.task)?.procedure;
   const wheelPhoto=fields.task==='rotate'&&fields.step==='rotation-map'&&current.work.rotation&&corners.some(c=>c===fields.position);
-  if(fields.kind==='photo' && !wheelPhoto && !proc?.steps.some(step=>step.id===fields.step && step.positions.includes(fields.position)))throw new RequestError('Select a valid step and component position.');
+  const recordPhoto=fields.step===servicePhotoStep&&!!proc&&(fields.position==='Vehicle'||
+    proc.steps.some(step=>step.positions.includes(fields.position))||
+    proc.id==='rotate'&&Object.values(cornerNames).some(name=>name===fields.position));
+  if(fields.kind==='photo' && !wheelPhoto && !recordPhoto && !proc?.steps.some(step=>step.id===fields.step && step.positions.includes(fields.position)))throw new RequestError('Select a valid step and component position.');
   if(fields.kind==='document' && (fields.task!=='' || fields.step!=='' || fields.position!==''))throw new RequestError('Attach documents to the session.');
   const body=Buffer.from(await file.arrayBuffer());
   const image=fields.kind==='photo'?await normalizeImage(body):null;
@@ -41,12 +45,27 @@ export async function upload(request:Request,vid:VehicleId,sessionId:string){
       if(existing.sessionId!==sessionId || existing.vehicleId!==vid || existing.task!==fields.task || existing.step!==fields.step || existing.position!==fields.position)throw new RequestError('Choose the file again to attach it to this step.',409);
       return existing.data;
     }
+    const [parent]=await tx.select({status:sessions.status,work:sessions.work}).from(sessions)
+      .where(eq(sessions.id,sessionId)).for('update');
+    if(!parent)throw new RequestError('Service session is unavailable.',404);
+    const tirePhoto=fields.task==='tires'&&fields.step===tireStep;
+    if(tirePhoto&&parent.status!=='draft')throw new RequestError('Photos from completed tire inspections are archived.');
+    const observationKey=resultKey(fields.task,fields.step,fields.position);
+    const observation=parent.work.results[observationKey];
+    const hasResult=!recordPhoto&&!!proc?.steps.some(step=>step.id===fields.step&&step.positions.includes(fields.position));
+    const [finding]=hasResult?await tx.select({id:entries.id}).from(entries).where(and(
+      eq(entries.vehicleId,vid),eq(entries.kind,'issue'),sql`${entries.data}->>'linkedSessionId'=${sessionId}`,
+      sql`${entries.data}->>'component'=${fields.task}`,sql`${entries.data}->>'position'=${fields.position}`)).orderBy(entries.id).limit(1):[];
     const replacements=fields.kind==='photo'?await tx.select({data:entries.data}).from(entries).where(and(
       eq(entries.kind,'replacement'),eq(entries.vehicleId,vid),sql`${entries.data}->>'component'=${fields.task}`,
-      sql`${entries.data}->>'position'=${fields.position}`,sql`${entries.data}->>'date'<=${current.work.date}`))
+      sql`${entries.data}->>'position'=${fields.position}`,sql`${entries.data}->>'date'<=${parent.work.date}`))
       .orderBy(desc(sql`${entries.data}->>'date'`)).limit(1):[];
-    const data:Photo={...fields,vehicleId:vid,sessionId,date:current.work.date,odometer:current.work.odometer,
-      instance:wheelPhoto?current.work.rotation!.plan.tires[fields.position as Corner]:replacements[0]?.data.id??'original',
+    const tire=fields.task==='tires'?tireInstance(current,fields.position):undefined;
+    const {moment,...metadata}=fields;
+    const data:Photo={...metadata,vehicleId:vid,sessionId,date:parent.work.date,odometer:parent.work.odometer,
+      ...(fields.kind==='photo'&&{evidence:{moment,resultKey:hasResult?observationKey:null,
+        status:observation?.status??null,readings:observation?.readings??{},findingId:finding?.id??null,attachedAt:new Date().toISOString()}}),
+      instance:wheelPhoto?current.work.rotation!.plan.tires[fields.position as Corner]:tire??replacements[0]?.data.id??(recordPhoto?'untracked':'original'),
       width:image?.width??null,height:image?.height??null,name:file.name.slice(0,180)};
     try{
       if(image){
@@ -68,7 +87,16 @@ export async function viewMedia(id:string,variant:string){
   return binary(bytes,variant==='pdf'?'application/pdf':'image/webp',variant==='pdf'?'attachment; filename="garage-document.pdf"':undefined);
 }
 export async function deleteMedia(id:string,vid:VehicleId,sessionId:string){
-  const [asset]=await db().delete(media).where(and(eq(media.id,id),eq(media.vehicleId,vid),eq(media.sessionId,sessionId))).returning();
+  const asset=await db().transaction(async tx=>{
+    const [target]=await tx.select().from(media).where(and(eq(media.id,id),eq(media.vehicleId,vid),eq(media.sessionId,sessionId)));
+    if(!target)return;
+    if(target.task==='tires'&&target.step===tireStep){
+      const [parent]=await tx.select({status:sessions.status}).from(sessions).where(eq(sessions.id,sessionId)).for('update');
+      if(parent?.status!=='draft')throw new RequestError('Photos from completed tire inspections are archived.');
+    }
+    const [removed]=await tx.delete(media).where(eq(media.id,id)).returning();
+    return removed;
+  });
   if(!asset)return;
   await removeFiles(id,asset.data.kind==='photo'?['full','medium','thumb']:['pdf']);
 }

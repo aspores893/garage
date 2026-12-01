@@ -1,3 +1,4 @@
+import {missingTireChecks,tireStep} from '../domain/tire-inspection';
 import { emptyResult, resultKey, type Session } from '../domain/model';
 
 export function reportRows(session:Session){
@@ -8,7 +9,9 @@ export function reportRows(session:Session){
     const measured=step.measures.filter(m=>m.id in result.readings);
     const format=(m:typeof measured[number])=>`${m.label} ${result.readings[m.id]}${m.unit.startsWith('/')?'':' '}${m.unit}`;
     const tabulated=procedure.id==='tires'?['inner','center','outer','psi']:procedure.id==='brakes'?['inner','outer','rotor']:[];
-    return {category:procedure.category,label:subjects[procedure.id]??step.label,position,result,
+    const unseen=step.id===tireStep&&result.done?missingTireChecks(result):[];
+    const withCoverage=unseen.length?{...result,notes:[result.notes,`Not inspected or measured: ${unseen.join(', ')}.`].filter(Boolean).join(' ')}:result;
+    return {category:procedure.category,label:subjects[procedure.id]??step.label,position,result:withCoverage,
       readings:measured.map(format),otherReadings:measured.filter(m=>!tabulated.includes(m.id)).map(format)};
 
   })));

@@ -1,0 +1,714 @@
+{
+  "vehicles": {
+    "camry": {
+      "operations": {
+        "rotate": {
+          "operation": "T-ROTATE",
+          "procedure": "T-ROTATE-P01",
+          "criteria": "T-ROTATE-I01",
+          "readiness": "conditional_equipment",
+          "limitation": "Actual fitted tire size/direction and wheel/nut seat, socket/lock key fit, support configuration and placard targets; verify before starting. If incompatible or no safe all-wheel support, use qualified tire shop.",
+          "specification": [
+            {
+              "id": "T-ROTATE-SPEC-1",
+              "name": "wheel nut torque",
+              "value": 103,
+              "unit": "N·m",
+              "sourceId": "T-OFFLINE-24600",
+              "context": "OEM compatible nut, clean dry mounting surfaces and threads"
+            }
+          ],
+          "sources": [
+            "T-GUIDE",
+            "BASE",
+            "GEN",
+            "T-OM",
+            "T-OFFLINE-24600",
+            "T-OFFLINE-24602",
+            "T-OFFLINE-37644"
+          ],
+          "preparation": "Record tire identity and original wheel position. Read size, rotation arrow, OUTSIDE/INSIDE, wheel and nut compatibility; exclude temporary spare. Before loosening nuts establish verified support plan using T-LIFT; use qualified tire shop if all-wheel movement cannot be supported safely.",
+          "stop": "Unverified support points, instability, incompatible wheels, cross-threading, damaged studs or tire damage",
+          "manualSteps": [
+            "Record tire ID/current corner, size, directional arrow and asymmetric side marking; Toyota owner p455 shows front/rear same-side swap, even for nondirectional tires. Confirm tires/wheels compatible by axle. No spare in four-tire pattern.",
+            "Use T-LIFT on hard level ground, verified jack and stands. Slightly loosen nuts before lift. Remove each wheel; do not work under jack alone. Inspect studs, nut seats and hub/disc mating faces. Clean rust/debris with compatible non-residue method.",
+            "Place wheels at destination, compatible nuts start by hand and snug in five-nut star pattern. Lower and torque 103 N·m in star order, no lubricant. Set cold pressures from placard; initialize TPWS (T-TPMS). Record new positions and torque."
+          ],
+          "final": [
+            "All four correct wheels in approved positions, all 20 nuts torqued, pressures verified, TPMS/TPWS initiated and learning tracked.",
+            "Any unsafe or unobserved inspection logged separately; no false completion.",
+            "Aluminum wheel follow-up nut check at 1,000 miles."
+          ],
+          "visual": {
+            "readiness": "Missing important instructional photographs",
+            "gate": "Do not enable guided lifting/rotation until setup verified; confirm actual tires directional/non-directional and specified rotation pattern.",
+            "stages": [
+              {
+                "stage": "Factory location diagram (not photograph)",
+                "reference_ids": [
+                  "PR0069"
+                ]
+              },
+              {
+                "stage": "Wheel chocking",
+                "reference_ids": [
+                  "PR0073"
+                ]
+              },
+              {
+                "stage": "Support adapter drawing; orientation photograph only",
+                "reference_ids": [
+                  "PR0070",
+                  "PR0412"
+                ]
+              },
+              {
+                "stage": "Lug socket and star-pattern order",
+                "reference_ids": [
+                  "PR0075",
+                  "PR0077",
+                  "PR0377",
+                  "PR0378"
+                ]
+              },
+              {
+                "stage": "Rotation pattern (diagram)",
+                "reference_ids": [
+                  "PR0074"
+                ]
+              },
+              {
+                "stage": "Pressure and tread checks",
+                "reference_ids": [
+                  "PR0379",
+                  "PR0380",
+                  "PR0381"
+                ]
+              }
+            ]
+          }
+        },
+        "tires": {
+          "operation": "T-TREAD",
+          "procedure": "T-TREAD-P01",
+          "criteria": "T-TREAD-I01",
+          "readiness": "owner_visual",
+          "limitation": "Actual tire construction, DOT code, original/aftermarket size and repairability; shop evaluates hidden/internal casing and any damage.",
+          "specification": [
+            {
+              "id": "T-TREAD-B02-SPEC-1",
+              "name": "general minimum tread depth",
+              "value": 2,
+              "unit": "32nds in",
+              "sourceId": "B02-NHTSA-TIRE",
+              "context": "NHTSA safety replacement limit; Toyota wear bar flush; not snow-specific"
+            }
+          ],
+          "sources": [
+            "T-GUIDE",
+            "GEN",
+            "T-OM",
+            "B02-NHTSA-TIRE",
+            "B02-MICHELIN-TREAD",
+            "B02-MICHELIN-VISUAL"
+          ],
+          "preparation": "Measure before rotation and keep tire identity attached to observations. Park securely and use verified lift or shop for inaccessible surfaces.",
+          "stop": "Wear bars flush, exposed cords, bulge, separation, rapid loss or deep damage; replace/evaluate before use",
+          "manualSteps": [
+            "With tires stationary inspect full tread circumference where safely accessible, both sidewalls (inner requires safe lift or shop), shoulders and valve. Locate molded TWI indicators; measure tread in major grooves at inner/center/outer positions and several points around circumference, avoiding wear bars. Record minimum and distribution.",
+            "Replace at exposed/worn-flush treadwear indicators (2/32 inch common US wear bar reference); unequal shoulder/center wear, cupping, feathering or localized baldness needs pressure/alignment/suspension diagnosis. Bulges, exposed cords, deep cuts or separated tread: do not drive. Inspect spare separately.",
+            "General educational guidance: wet/snow performance can decline before wear bars; never confuse wear indicator with a recommended proactive replacement threshold."
+          ],
+          "final": [
+            "Each tire has actual observed status, age/condition follow-up and no hidden-area pass"
+          ],
+          "visual": {
+            "readiness": "Ready for application integration",
+            "gate": "Do not infer actual depth from comparison; enter real readings and stop for bulges/exposed cords.",
+            "stages": [
+              {
+                "stage": "Tread and casing context",
+                "reference_ids": [
+                  "PR0023",
+                  "PR0024",
+                  "PR0040"
+                ]
+              },
+              {
+                "stage": "Depth gauge and three positions",
+                "reference_ids": [
+                  "PR0025",
+                  "PR0374",
+                  "PR0009"
+                ]
+              },
+              {
+                "stage": "Wear patterns and serious damage",
+                "reference_ids": [
+                  "PR0008",
+                  "PR0001",
+                  "PR0002",
+                  "PR0003",
+                  "PR0004",
+                  "PR0005",
+                  "PR0006",
+                  "PR0007"
+                ]
+              }
+            ]
+          }
+        },
+        "pressure": {
+          "operation": "T-PRESSURE",
+          "procedure": "T-PRESSURE-P01",
+          "criteria": "T-PRESSURE-I01",
+          "readiness": "owner",
+          "limitation": "Actual door placard front/rear/spare targets and tire size/fitment; approved target for nonstandard tires.",
+          "specification": [],
+          "sources": [
+            "T-GUIDE",
+            "GEN",
+            "T-OM"
+          ],
+          "preparation": "Check before driving; actual placard, not assumed trim or pressure. Inspect for damage before adding air.",
+          "stop": "Rapid loss, bulge, exposed cords; do not drive on compromised tire",
+          "manualSteps": [
+            "With tires cold (parked at least 3 h or driven less than 1 mile), read pressure from driver-door placard, not sidewall maximum. Remove valve cap, seat gauge straight, record each tire including spare where fitted; add/release air to placard cold pressure. Refit caps.",
+            "Do not bleed hot tires to cold pressure; inspect valve for leakage; repeat when cold. Calibrate/init TPMS as prescribed after pressure changes. Persistent loss needs puncture/valve diagnosis."
+          ],
+          "final": [
+            "Actual pressures and cap installation recorded, calibration pending if needed"
+          ],
+          "visual": {
+            "readiness": "Requires photographs of my actual vehicle",
+            "gate": "Use actual label, not example pressure or tire sidewall maximum.",
+            "stages": [
+              {
+                "stage": "Pressure gauge placement",
+                "reference_ids": [
+                  "PR0012",
+                  "PR0026",
+                  "PR0379"
+                ]
+              },
+              {
+                "stage": "Placard example, not owner PSI",
+                "reference_ids": [
+                  "PR0027"
+                ]
+              }
+            ]
+          }
+        },
+        "tpms": {
+          "operation": "T-TPMS",
+          "procedure": "T-TPMS-P01",
+          "criteria": "T-TPMS-I01",
+          "readiness": "owner",
+          "limitation": "Actual trim/display interface and fitted tire/wheel configuration; Toyota sensor registration only if relevant.",
+          "specification": [
+            {
+              "id": "T-TPMS-B02-SPEC-1",
+              "name": "stationary OFF minimum",
+              "value": 20,
+              "unit": "min",
+              "sourceId": "T-OM",
+              "context": "Before initialization; actual tire cold condition independent"
+            },
+            {
+              "id": "T-TPMS-B02-SPEC-2",
+              "name": "confirmation blink count",
+              "value": 3,
+              "unit": "blinks",
+              "sourceId": "T-OM",
+              "context": "Set Pressure start"
+            },
+            {
+              "id": "T-TPMS-B02-SPEC-3",
+              "name": "display learning speed approximately minimum",
+              "value": 25,
+              "unit": "mph",
+              "sourceId": "T-OM",
+              "context": "Individual-pressure display branch; slower possible with longer driving"
+            },
+            {
+              "id": "T-TPMS-B02-SPEC-4",
+              "name": "display learning approximate time",
+              "value": [
+                10,
+                30
+              ],
+              "unit": "min",
+              "sourceId": "T-OM",
+              "context": "Individual-pressure display branch"
+            }
+          ],
+          "sources": [
+            "T-GUIDE",
+            "BASE",
+            "GEN",
+            "T-OM"
+          ],
+          "preparation": "Verify actual cold placard targets, tire fit and instrument/display branch; stationary initiation.",
+          "stop": "Persistent low pressure, warning flash/steady or sensor registration fault; do not mask fault by reset.",
+          "manualSteps": [
+            "Park safely, hybrid system OFF at least 20 minutes; set all cold tires to placard pressure. Start hybrid system; stationary select settings on MID, Vehicle Settings (4.2 in) or hold settings (7 in). Select TPWS then Set Pressure and hold confirmation until warning light blinks three times.",
+            "With tire pressure display, drive about ≥25 mph for ~10–30 min; display shows dashes until complete. If not finished after ≥1 hour, stop 20 min then retry; persistent warning requires diagnosis, not repeated resets. Without pressure display follow indicator confirmation in owner manual.",
+            "Do not set benchmark with incorrect pressures; transmitter replacement/ID registration is separate and depends on display variant."
+          ],
+          "final": [
+            "Completed versus learning pending/referral accurately recorded"
+          ],
+          "visual": {
+            "readiness": "Usable with minor photographic deficiencies",
+            "gate": "Do not treat initiation or return to menu as completion; use mechanical procedure and record actual system status.",
+            "stages": [
+              {
+                "stage": "Controls and factory menu branch",
+                "reference_ids": [
+                  "PR0042",
+                  "PR0041",
+                  "PR0432",
+                  "PR0434"
+                ]
+              }
+            ]
+          }
+        },
+        "support": {
+          "operation": "T-LIFT",
+          "procedure": "T-LIFT-P01",
+          "criteria": "T-LIFT-I01",
+          "readiness": "conditional_equipment_professional_if_unknown",
+          "limitation": "Actual jack reach, rated capacity, stand saddle/rubber fit, level work area and safe support configuration; qualified shop for unverified all-wheel setup. Exact safe N/parking brake release and hybrid power-state method must be established by qualified person before DIY; no improvised override.",
+          "specification": [],
+          "sources": [
+            "T-GUIDE",
+            "T-LIFT",
+            "GEN",
+            "T-OM",
+            "T-OFFLINE-37644"
+          ],
+          "preparation": "Unload cargo; work on hard, level, load-bearing floor. Inspect floor jack, matched stands and chocks and read their instructions; confirm reach and capacity.",
+          "stop": "Any slope, soft surface, missing chocks, jack-only support, incompatible saddle, vehicle movement or uncertain shift-state retention.",
+          "manualSteps": [
+            "Unload vehicle, hard level surface, chock wheels. Use only specified front/rear floor-jack contact and four side stand points in GTY747272; rubber stand attachments per GTY430163. Never use suspension arms or unmarked underbody parts.",
+            "Factory requires release parking brake and select N before jacking; verify safe shift/power-state procedure with vehicle secured against rolling, not an improvised READY-under-vehicle setup. For front-only lifting chock both sides rear wheels; rear-only chock both sides front wheels. For full lift front-first chocks behind rear wheels, rear-first in front of front wheels.",
+            "Support on matched rated stands at exact side points, lower onto stands slowly and verify stability. Never leave on jack alone. Before lowering front-only ensure chocks in front of rear tires; rear-only behind front tires.",
+            "Factory four-post/swing-arm lift instructions differ; prefer qualified lift where all four wheels or level fluid service required. Do not jack on sloped driveway."
+          ],
+          "final": [
+            "Before access: specified contacts, chocks, both stands bearing, safe operating state.",
+            "After work: fully grounded, normal parked state, all equipment removed."
+          ],
+          "visual": {
+            "readiness": "Requires photographs of my actual vehicle",
+            "gate": "Use manufacturer-confirmed points, correctly rated equipment, hard level surface; no DIY lifting on sloped driveway, no access beneath unsupported vehicle. If uncertain obtain technician confirmation.",
+            "stages": [
+              {
+                "stage": "Factory location diagram (not photograph)",
+                "reference_ids": [
+                  "PR0069"
+                ]
+              },
+              {
+                "stage": "Wheel chocking",
+                "reference_ids": [
+                  "PR0073"
+                ]
+              },
+              {
+                "stage": "Support adapter drawing; orientation photograph only",
+                "reference_ids": [
+                  "PR0070",
+                  "PR0412"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "ownerManual": {
+        "id": "T-OM",
+        "url": "https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/"
+      },
+      "ownerConfirmation": [
+        "T-LIFT-PHOTO-FRONT",
+        "T-LIFT-PHOTO-REAR",
+        "T-LIFT-PHOTO-STAND",
+        "T-PRESSURE-PHOTO-DETAIL1"
+      ]
+    },
+    "crv": {
+      "operations": {
+        "rotate": {
+          "operation": "H-ROTATE",
+          "procedure": "H-ROTATE-P01",
+          "criteria": "H-ROTATE-I01",
+          "readiness": "conditional_equipment",
+          "limitation": "Actual fitted tire size/direction and wheel/nut seat, socket/lock key fit, support configuration and placard targets; verify before starting. If incompatible or no safe all-wheel support, use qualified tire shop.",
+          "specification": [
+            {
+              "id": "H-ROTATE-SPEC-1",
+              "name": "wheel nut torque",
+              "value": 108,
+              "unit": "N·m",
+              "sourceId": "H-OFFLINE-18231",
+              "context": "OEM wheel/nut, clean mating face"
+            }
+          ],
+          "sources": [
+            "H-MM",
+            "BASE",
+            "GEN",
+            "H-OFFLINE-18231",
+            "H-OM",
+            "H-OFFLINE-17610",
+            "H-OFFLINE-17608",
+            "H-OFFLINE-17609"
+          ],
+          "preparation": "Record tire identity and original wheel position. Read size, rotation arrow, OUTSIDE/INSIDE, wheel and nut compatibility; exclude temporary spare. Before loosening nuts establish verified support plan using H-LIFT; use qualified tire shop if all-wheel movement cannot be supported safely.",
+          "stop": "Unverified support points, instability, incompatible wheels, cross-threading, damaged studs or tire damage",
+          "manualSteps": [
+            "Verify actual tire size, directional arrows, wheel/nut compatibility; owner p603 diagram nondirectional fronts straight to rear, rears cross to front. Directional tires same-side front/rear; maintain asymmetric OUTSIDE marking.",
+            "Loosen nuts slightly on ground; use H-LIFT with verified equipment and level support. Remove wheel(s), inspect tires/brakes and clean mating surfaces; do not apply lubricant to nuts/studs.",
+            "Hand-start all nuts, snug star pattern, lower and torque 108 N·m; set cold placard pressure. Perform H-TPMS calibration. Record each tire move; do not include temporary spare."
+          ],
+          "final": [
+            "All four correct wheels in approved positions, all 20 nuts torqued, pressures verified, TPMS/TPWS initiated and learning tracked.",
+            "Any unsafe or unobserved inspection logged separately; no false completion."
+          ],
+          "visual": {
+            "readiness": "Missing important instructional photographs",
+            "gate": "Do not enable guided lifting/rotation until setup verified; confirm actual tires directional/non-directional and specified rotation pattern.",
+            "stages": [
+              {
+                "stage": "Factory location diagram (not photograph)",
+                "reference_ids": [
+                  "PR0072"
+                ]
+              },
+              {
+                "stage": "Wheel chocking",
+                "reference_ids": [
+                  "PR0073"
+                ]
+              },
+              {
+                "stage": "Lug socket and star-pattern order",
+                "reference_ids": [
+                  "PR0075",
+                  "PR0077",
+                  "PR0377",
+                  "PR0378"
+                ]
+              },
+              {
+                "stage": "Rotation pattern (diagram)",
+                "reference_ids": [
+                  "PR0076"
+                ]
+              },
+              {
+                "stage": "Pressure and tread checks",
+                "reference_ids": [
+                  "PR0379",
+                  "PR0380",
+                  "PR0381"
+                ]
+              }
+            ]
+          }
+        },
+        "tires": {
+          "operation": "H-TREAD",
+          "procedure": "H-TREAD-P01",
+          "criteria": "H-TREAD-I01",
+          "readiness": "owner_visual",
+          "limitation": "Actual tire construction, DOT code, original/aftermarket size and repairability; shop evaluates hidden/internal casing and any damage.",
+          "specification": [
+            {
+              "id": "H-TREAD-B02-SPEC-1",
+              "name": "general minimum tread depth",
+              "value": 2,
+              "unit": "32nds in",
+              "sourceId": "B02-NHTSA-TIRE",
+              "context": "NHTSA/Honda p601 wear indicator; replace at limit"
+            }
+          ],
+          "sources": [
+            "H-MM",
+            "GEN",
+            "H-OM",
+            "B02-NHTSA-TIRE",
+            "B02-MICHELIN-TREAD",
+            "B02-MICHELIN-VISUAL"
+          ],
+          "preparation": "Measure before rotation and keep tire identity attached to observations. Park securely and use verified lift or shop for inaccessible surfaces.",
+          "stop": "Wear bars flush, exposed cords, bulge, separation, rapid loss or deep damage; replace/evaluate before use",
+          "manualSteps": [
+            "With tires stationary inspect full tread circumference where safely accessible, both sidewalls (inner requires safe lift or shop), shoulders and valve. Locate molded TWI indicators; measure tread in major grooves at inner/center/outer positions and several points around circumference, avoiding wear bars. Record minimum and distribution.",
+            "Replace at exposed/worn-flush treadwear indicators (2/32 inch common US wear bar reference); unequal shoulder/center wear, cupping, feathering or localized baldness needs pressure/alignment/suspension diagnosis. Bulges, exposed cords, deep cuts or separated tread: do not drive. Inspect spare separately.",
+            "General educational guidance: wet/snow performance can decline before wear bars; never confuse wear indicator with a recommended proactive replacement threshold."
+          ],
+          "final": [
+            "Each tire has actual observed status, age/condition follow-up and no hidden-area pass"
+          ],
+          "visual": {
+            "readiness": "Ready for application integration",
+            "gate": "Do not infer actual depth from comparison; enter real readings and stop for bulges/exposed cords.",
+            "stages": [
+              {
+                "stage": "Tread and casing context",
+                "reference_ids": [
+                  "PR0023",
+                  "PR0024",
+                  "PR0040"
+                ]
+              },
+              {
+                "stage": "Depth gauge and three positions",
+                "reference_ids": [
+                  "PR0025",
+                  "PR0374",
+                  "PR0009"
+                ]
+              },
+              {
+                "stage": "Wear patterns and serious damage",
+                "reference_ids": [
+                  "PR0008",
+                  "PR0001",
+                  "PR0002",
+                  "PR0003",
+                  "PR0004",
+                  "PR0005",
+                  "PR0006",
+                  "PR0007"
+                ]
+              }
+            ]
+          }
+        },
+        "pressure": {
+          "operation": "H-PRESSURE",
+          "procedure": "H-PRESSURE-P01",
+          "criteria": "H-PRESSURE-I01",
+          "readiness": "owner",
+          "limitation": "Actual door placard front/rear/spare targets and tire size/fitment; approved target for nonstandard tires.",
+          "specification": [],
+          "sources": [
+            "H-MM",
+            "GEN",
+            "H-OM"
+          ],
+          "preparation": "Check before driving; actual placard, not assumed trim or pressure. Inspect for damage before adding air.",
+          "stop": "Rapid loss, bulge, exposed cords; do not drive on compromised tire",
+          "manualSteps": [
+            "With tires cold (parked at least 3 h or driven less than 1 mile), read pressure from driver-door placard, not sidewall maximum. Remove valve cap, seat gauge straight, record each tire including spare where fitted; add/release air to placard cold pressure. Refit caps.",
+            "Do not bleed hot tires to cold pressure; inspect valve for leakage; repeat when cold. Calibrate/init TPMS as prescribed after pressure changes. Persistent loss needs puncture/valve diagnosis."
+          ],
+          "final": [
+            "Actual pressures and cap installation recorded, calibration pending if needed"
+          ],
+          "visual": {
+            "readiness": "Requires photographs of my actual vehicle",
+            "gate": "Use actual label, not example pressure or tire sidewall maximum.",
+            "stages": [
+              {
+                "stage": "Pressure gauge placement",
+                "reference_ids": [
+                  "PR0012",
+                  "PR0026",
+                  "PR0379"
+                ]
+              },
+              {
+                "stage": "Placard example, not owner PSI",
+                "reference_ids": [
+                  "PR0027"
+                ]
+              }
+            ]
+          }
+        },
+        "tpms": {
+          "operation": "H-TPMS",
+          "procedure": "H-TPMS-P01",
+          "criteria": "H-TPMS-I01",
+          "readiness": "owner",
+          "limitation": "Actual trim/display interface and fitted tire/wheel configuration; Toyota sensor registration only if relevant.",
+          "specification": [
+            {
+              "id": "H-TPMS-SPEC-1",
+              "name": "learning speed",
+              "value": [
+                30,
+                65
+              ],
+              "unit": "mph",
+              "sourceId": "H-OM-TEXT",
+              "context": "cumulative driving approximately 30 min"
+            },
+            {
+              "id": "H-TPMS-SPEC-2",
+              "name": "learning driving time",
+              "value": 30,
+              "unit": "min",
+              "sourceId": "H-OM-TEXT",
+              "context": "cumulative at specified speed"
+            }
+          ],
+          "sources": [
+            "H-MM",
+            "BASE",
+            "GEN",
+            "H-OM-TEXT",
+            "H-OM"
+          ],
+          "preparation": "Verify actual cold placard targets, tire fit and instrument/display branch; stationary initiation.",
+          "stop": "Do not reset to hide a low tire; stop for unsafe pressure or warning",
+          "manualSteps": [
+            "Set all four cold tire pressures to placard, stop in P, ignition ON; no compact spare or chains. Color audio: driver display Vehicle Settings > TPMS Calibration > ENTER > Calibrate > ENTER. Display Audio: Home > Settings > Vehicle > TPMS Calibration > Calibrate.",
+            "Confirm started; if failed repeat selection. Drive cumulatively ~30 min at 30–65 mph in safe legal conditions; finishes automatically. Brief low-pressure indicator during incomplete calibration may be normal. Persistent indicator after correct pressure requires diagnosis."
+          ],
+          "final": [
+            "Learning complete or pending/referral explicitly recorded"
+          ],
+          "visual": {
+            "readiness": "Usable with minor photographic deficiencies",
+            "gate": "Do not treat initiation or return to menu as completion; use mechanical procedure and record actual system status.",
+            "stages": [
+              {
+                "stage": "Controls and factory menu branches",
+                "reference_ids": [
+                  "PR0028",
+                  "PR0029",
+                  "PR0030",
+                  "PR0435",
+                  "PR0436"
+                ]
+              }
+            ]
+          }
+        },
+        "support": {
+          "operation": "H-LIFT",
+          "procedure": "H-LIFT-P01",
+          "criteria": "H-LIFT-I01",
+          "readiness": "conditional_on_equipment_and_verified_physical_setup",
+          "limitation": "Actual jack reach, rated capacity, stand saddle/rubber fit, level work area and safe support configuration; qualified shop for unverified all-wheel setup.",
+          "specification": [],
+          "sources": [
+            "H-MM",
+            "H-FSM",
+            "GEN",
+            "H-OFFLINE-17608",
+            "H-OFFLINE-17609",
+            "H-OFFLINE-17610",
+            "H-OFFLINE-17607"
+          ],
+          "preparation": "Choose a hard, level, load-bearing floor, inspect jack and matched stands for damage, read rating and operating manuals, and confirm reach, saddle fit and clearance before starting.",
+          "stop": "Slope, instability, missing chocks/stands or unsupported vehicle; stop",
+          "manualSteps": [
+            "On a hard level floor, inspect jack and stands, check rated loads and saddle fit. Never use sloped driveway. For front lifting set parking brake; for rear lifting select P. Chock wheels remaining on floor.",
+            "Identify front central bracket A or rear central bracket B from factory illustration GHH428400. Do not lift on oil pan, differential casing, floor sheet metal, or any point not designated in the illustration.",
+            "Center jack platform under bracket, lift only enough to place matched stands beneath factory side support points shown in GHH428399; adjust to level side-to-side. Lower slowly to stands and confirm full contact and stability before access.",
+            "For all-four-wheel support or running/gear-shift checks use a suitably rated level vehicle lift unless a qualified safe setup has been established. Do not improvise. Reverse the sequence to lower; remove stands only while supported by the jack."
+          ],
+          "final": [
+            "Before access: specified contacts, chocks, both stands bearing, safe operating state.",
+            "After work: fully grounded, normal parked state, all equipment removed."
+          ],
+          "visual": {
+            "readiness": "Requires photographs of my actual vehicle",
+            "gate": "Use manufacturer-confirmed points, correctly rated equipment, hard level surface; no DIY lifting on sloped driveway, no access beneath unsupported vehicle. If uncertain obtain technician confirmation.",
+            "stages": [
+              {
+                "stage": "Factory location diagram (not photograph)",
+                "reference_ids": [
+                  "PR0072"
+                ]
+              },
+              {
+                "stage": "Wheel chocking",
+                "reference_ids": [
+                  "PR0073"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "ownerManual": {
+        "id": "H-OM",
+        "url": "https://content.services.honda.com/rjanisis/pubs/OM/AH/ATLA2121OM/enu/ATLA2121OM.PDF"
+      },
+      "ownerConfirmation": [
+        "H-LIFT-PHOTO-FRONT",
+        "H-LIFT-PHOTO-REAR",
+        "H-LIFT-PHOTO-STAND",
+        "H-PRESSURE-PHOTO-DETAIL1"
+      ]
+    }
+  },
+  "workflow": {
+    "workflow_id": "WF-WHEEL",
+    "vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "prerequisites": [
+      "lift",
+      "pressure/tread baseline",
+      "verified wheel configuration"
+    ],
+    "shared_access": [
+      "rotate",
+      "pads",
+      "rotors",
+      "caliper",
+      "brake-hose",
+      "cv-boot",
+      "suspension"
+    ],
+    "sequence": [
+      "grounded readings",
+      "verified lift",
+      "wheel-off inspections",
+      "rotation",
+      "wheel installation/torque",
+      "cold pressure",
+      "TPMS"
+    ],
+    "blocked_by": "actual safe level surface, rated equipment and feasible support sequence; factory points documented"
+  },
+  "comparison": {
+    "id": "CG0001",
+    "component": "Passenger road tire",
+    "inspection_criteria_ids": [
+      "T-TREAD-I01",
+      "H-TREAD-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0008"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0001",
+      "PR0002",
+      "PR0003",
+      "PR0004"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0005",
+      "PR0006",
+      "PR0007"
+    ],
+    "observable_distinguishing_characteristics": "Uniform visible grooves versus locally shallow shoulders/center or scalloped blocks; flush wear bars, bulges and exposed cords are serious.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "USTMA labels several pictured abnormal examples worn out; do not classify all abnormal wear as mild. Use actual depth measurements and damage criteria."
+  }
+}

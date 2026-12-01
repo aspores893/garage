@@ -81,14 +81,14 @@ function App({mode,changeMode}:{mode:'light'|'dark'|'system';changeMode:(mode:'l
         </Menu>
       </Toolbar>
     </AppBar>
-    <Box sx={{display:'grid',gridTemplateColumns:{xs:'minmax(0,1fr)',md:'216px minmax(0,1fr)'},minHeight:'calc(100dvh - 72px)'}}>
-      <Box component="nav" aria-label="Main navigation" sx={{display:{xs:'none',md:'block'},bgcolor:'background.paper',borderRight:1,borderColor:'divider',p:2,pt:3}}>
+    <Box sx={{display:'grid',gridTemplateColumns:{xs:'minmax(0,1fr)',md:session?'minmax(0,1fr)':'216px minmax(0,1fr)'},minHeight:'calc(100dvh - 72px)'}}>
+      <Box component="nav" aria-label="Main navigation" sx={{display:{xs:'none',md:session?'none':'block'},bgcolor:'background.paper',borderRight:1,borderColor:'divider',p:2,pt:3}}>
         <Stack gap={.75} position="sticky" top={96}>
           {navigation.map(({key,icon:Icon})=><Button key={key} aria-current={screen===key?'page':undefined} startIcon={<Icon/>} onClick={()=>go(key)}
             sx={{justifyContent:'flex-start',pl:1.5,color:screen===key?'primary.main':'text.secondary',bgcolor:screen===key?'action.selected':undefined}}>{key}</Button>)}
         </Stack>
       </Box>
-      <Box id="main" component="main" sx={{width:'100%',maxWidth:1360,mx:'auto',p:{xs:2,sm:3.5,lg:4.5},pb:{xs:14,sm:14,md:5}}}>
+      <Box id="main" component="main" sx={{width:'100%',maxWidth:1360,mx:'auto',p:{xs:2,sm:3.5,lg:4.5},pb:{xs:session?4:14,sm:session?5:14,md:5}}}>
         {data.isPending?<Stack alignItems="center" py={10}><CircularProgress aria-label="Loading garage"/></Stack>:data.error?<Alert severity="error" action={<Button onClick={()=>data.refetch()}>Retry</Button>}>{data.error.message}</Alert>:
           session?<SessionView key={session} id={session} data={data.data} close={()=>{setSession(null);void refresh();}} refresh={refresh}/>:
           screen==='Garage'?<Dashboard key={selected} refresh={refresh} data={data.data} go={go} open={open} pick={pick}/>:

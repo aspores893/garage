@@ -1,3 +1,4 @@
+import {missingTireChecks,tireStep} from './tire-inspection';
 import { emptyResult,resultKey,type Session,type Work } from './model';
 import { resettable } from './schedule';
 
@@ -19,6 +20,10 @@ export function withTaskState(session:Session,work:Work,id:string,state:Work['ta
   return {...work,taskStates,resets:work.resets.filter(reset=>resetOptions.includes(reset))};
 }
 
+export function incompleteInspection(stepId:string,result:Work['results'][string]){
+  return stepId===tireStep?missingTireChecks(result).length>0:['gray','na'].includes(result.status);
+}
+
 export function recordStep(session:Session,work:Work,current:WalkthroughStep,steps:WalkthroughStep[],cursor:number){
   const result=work.results[current.key]??emptyResult();
   const results={...work.results,[current.key]:{...result,done:true}};
@@ -28,6 +33,6 @@ export function recordStep(session:Session,work:Work,current:WalkthroughStep,ste
     return work.taskStates[current.procedure.id]==='done'
       ?next:withTaskState(session,next,current.procedure.id,'pending');
   }
-  const incomplete=current.procedure.action==='inspect' && others.some(step=>['gray','na'].includes(results[step.key].status));
+  const incomplete=current.procedure.action==='inspect' && others.some(step=>incompleteInspection(step.step.id,results[step.key]));
   return withTaskState(session,next,current.procedure.id,incomplete?'skipped':'done');
 }

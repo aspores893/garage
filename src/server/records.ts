@@ -1,6 +1,6 @@
 import { and,eq,sql } from 'drizzle-orm';
 import { db } from './db';
-import { entries,sessions,stockMovements } from './schema';
+import { entries,media,sessions,stockMovements } from './schema';
 import { RequestError } from './store';
 import { catalog } from '../content/catalog';
 import { parseMinder } from '../domain/schedule';
@@ -13,8 +13,8 @@ export async function saveEntry(input:Entry){
   }
   if(input.kind==='replacement' && !catalog[input.vehicleId][input.component]?.steps.some(step=>step.positions.includes(input.position)))throw new RequestError('Choose a valid replacement component and position.');
   return db().transaction(async tx=>{
-    for(const id of new Set([input.linkedSessionId,input.resolutionSessionId].filter((id):id is string=>!!id))){
-      const [linked]=await tx.select({status:sessions.status}).from(sessions).where(and(eq(sessions.id,id),eq(sessions.vehicleId,input.vehicleId)));
+    for(const id of [...new Set([input.linkedSessionId,input.resolutionSessionId].filter((id):id is string=>!!id))].sort()){
+      const [linked]=await tx.select({status:sessions.status}).from(sessions).where(and(eq(sessions.id,id),eq(sessions.vehicleId,input.vehicleId))).for('update');
       if(!linked||id===input.resolutionSessionId&&linked.status!=='finished')throw new RequestError('Choose a service record belonging to this vehicle. Resolution requires finished service.');
     }
     const [existing]=await tx.select().from(entries).where(eq(entries.id,input.id)).for('update');
@@ -26,6 +26,12 @@ export async function saveEntry(input:Entry){
     }
     if(input.revision!==0)throw new RequestError('Record no longer exists.',409);
     await tx.insert(entries).values({id:input.id,vehicleId:input.vehicleId,kind:input.kind,data:input});
+    if(input.kind==='issue'&&input.linkedSessionId){
+      await tx.update(media).set({data:sql`jsonb_set(${media.data}, '{evidence,findingId}', to_jsonb(${input.id}::text))`})
+        .where(and(eq(media.sessionId,input.linkedSessionId),eq(media.vehicleId,input.vehicleId),
+          eq(media.task,input.component),eq(media.position,input.position),sql`${media.data}->'evidence'->>'resultKey' is not null`,
+          sql`${media.data}->'evidence'->>'findingId' is null`));
+    }
     return input;
   });
 }

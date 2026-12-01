@@ -39,6 +39,7 @@ export function preparation(vid:VehicleId,tasks:TaskSnapshot[],entries:Entry[],k
     materials.set(key,{title,unit,quantity:qty,tool,fit,available,needed:Math.max(0,Number((qty-available).toFixed(3)))});
   }
   for(const {procedure:p} of tasks){
+    if(p.id==='rotate'&&p.skill==='Factory procedure needed')continue;
     p.tools.forEach(t=>{if(p.id!=='rotate'||t!=='Vehicle-specific lifting and support equipment')add(t,'each',1,true);});
     if(p.id==='rotate'){
       add('Floor jack','each',1,true);add('Jack stands','each',4,true);add('Wheel chocks','each',2,true);add('Wheel nut socket','each',1,true);

@@ -10,7 +10,7 @@ import {request,type Overview,formatMiles} from './api';
 import {NumberField,Message} from './common';
 
 export type Screen='Garage'|'Service'|'History'|'Library'|'Inventory'|'Settings';
-export type Intent='schedule'|'milestone'|'oil'|'rotate'|'inspection'|'issues'|'specifications'|'shopping'|'past';
+export type Intent='schedule'|'milestone'|'oil'|'rotate'|'tires'|'inspection'|'issues'|'specifications'|'shopping'|'past';
 type VehicleSummary={id:VehicleId;miles:number|null;drafts:number;findings:number;due:number;historyNeeded:number};
 function vehicleStatus(summary?:VehicleSummary){
   if(!summary)return null;
@@ -41,7 +41,7 @@ export function Dashboard({data,go,open,pick,refresh}:{data:Overview;go:(screen:
   const primary=()=>draft?open(draft):issues.length?go('History','issues'):due.length?go('Service','schedule'):id==='crv'?go('Service','schedule'):firstUse?go('Service','inspection'):go('Service','milestone');
   const quick=[{name:'Oil change',icon:LocalGasStationOutlined,run:()=>go('Service','oil')},{name:'Inspect vehicle',icon:ChecklistOutlined,run:()=>go('Service','inspection')},
     {name:'Fluid specifications',icon:BuildOutlined,run:()=>go('Library','specifications')},{name:'Shopping list',icon:Inventory2Outlined,run:()=>go('Inventory','shopping')},
-    {name:'Rotate tires',icon:DirectionsCarFilledOutlined,run:()=>go('Service','rotate')}];
+    {name:'Inspect tires',icon:ChecklistOutlined,run:()=>go('Service','tires')},{name:'Rotate tires',icon:DirectionsCarFilledOutlined,run:()=>go('Service','rotate')}];
   return <Box className="vehicle-home">
     <Typography component="h1" variant="h5" mb={1.5}>Garage</Typography>
     <Box className="fleet" role="group" aria-label="Choose a vehicle">{(Object.keys(profiles) as VehicleId[]).map(vid=>{

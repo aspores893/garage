@@ -1,4 +1,5 @@
 import { pgTable, text, jsonb, uuid, integer, timestamp, primaryKey, index, unique, numeric } from 'drizzle-orm/pg-core';
+import type { WheelAction } from '../domain/wheel-demo';
 import type { Entry, Photo, Session, TaskSnapshot, Vehicle, Work } from '../domain/model';
 
 export const vehicles=pgTable('vehicles',{
@@ -35,3 +36,10 @@ export const stockMovements=pgTable('stock_movements',{
   inventoryId:uuid('inventory_id').notNull(),amount:numeric().notNull(),
   createdAt:timestamp('created_at',{withTimezone:true}).defaultNow().notNull(),
 },t=>[index('stock_movements_inventory').on(t.vehicleId,t.inventoryId,t.createdAt)]);
+
+export const wheelDemos=pgTable('wheel_rotation_demo',{
+  vehicleId:text('vehicle_id').primaryKey().references(()=>vehicles.id),
+  revision:integer().default(0).notNull(),
+  actions:jsonb().$type<WheelAction[]>().notNull(),
+  updatedAt:timestamp('updated_at',{withTimezone:true,mode:'string'}).defaultNow().notNull(),
+});

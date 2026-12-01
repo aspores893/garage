@@ -1,3 +1,5 @@
+import {wheelGuide,supportBlock} from './wheels';
+import {tireStep} from '../domain/tire-inspection';
 import { procedure, type Procedure, type Step, type VehicleId } from '../domain/model';
 
 const wheels = ['Left front','Right front','Left rear','Right rear'];
@@ -18,7 +20,7 @@ const checks:Def[] = [
   {id:'floor',title:'Check driver’s floor mat',category:'Cabin',steps:[check('mat','Mat and pedal clearance','Driver’s footwell','Check that the single driver’s mat fits, is attached to both retainers where fitted, and cannot interfere with either pedal. Remove any stacked or loose mat.')]},
   {id:'wipers',title:'Inspect wipers and washer system',category:'Cabin',steps:[check('wipe','Wiper sweep and rubber','Windshield; also rear glass on CR-V','On wet glass, check for streaks, chatter, or uncleared sections. Look for split rubber, loose attachments, and washer jets that miss the sweep. Use the owner manual’s blade access procedure before lifting an arm.')]},
   {id:'lights',title:'Check exterior lighting',category:'Cabin',steps:[check('lights','Lamp operation','Front, rear, and side exterior lamps','Use a helper or reflection to confirm all fitted lights work. Check lenses for cracks, persistent moisture, and broken mounts.')]},
-  {id:'tires',title:'Inspect tires and wheels',category:'Wheels',tools:['Tread depth gauge','Tire pressure gauge','Flashlight'],steps:[check('tire','Check tread and pressure','Each road wheel','Check cold pressure with a tire gauge. Measure the inner, center and outer grooves at several points around the tire. Keep the lowest depth for each groove. Check both sidewalls for cuts, bulges and punctures.',wheels,[metric('inner','Inner tread','/32 in',32,true),metric('center','Center tread','/32 in',32,true),metric('outer','Outer tread','/32 in',32,true),metric('psi','Cold pressure','psi',150,true),metric('after','Pressure after adjustment','psi')])],stop:'A bulge, exposed cords, or rapid pressure loss requires prompt professional assessment.'},
+  {id:'tires',title:'Inspect tires and wheels',category:'Wheels',tools:['Tread-depth gauge','Tire pressure gauge','Flashlight'],steps:[check('tire','Check tread and pressure','Each road wheel','Check cold pressure with a tire gauge. Measure the inner, center and outer grooves at several points around the tire. Keep the lowest depth for each groove. Check both sidewalls for cuts, bulges and punctures.',wheels,[metric('inner','Inner tread','/32 in',32,true),metric('center','Center tread','/32 in',32,true),metric('outer','Outer tread','/32 in',32,true),metric('psi','Cold pressure','psi',150,true),metric('after','Pressure after adjustment','psi')])],stop:'A bulge, exposed cords, or rapid pressure loss requires prompt professional assessment.'},
   {id:'brake-visual',title:'Visually inspect pads and discs',category:'Wheels',steps:[check('visible','Visible brake surfaces','Behind each road wheel','Use a light to look for visible pad lining, rotor damage, uneven contact and fluid residue. Record any surface you cannot see. Leave the result uninspected when only an insufficient portion is visible.',wheels)]},
   {id:'brakes',title:'Inspect and measure front and rear brakes',category:'Wheels',tools:['Flashlight','Brake lining gauge','Rotor micrometer','Dial indicator if checking runout'],prep:[underbody],steps:[check('pads','Measure the pads and check the rotor','Behind each road wheel','Record friction material alone for each pad, rotor thickness if measured, and visible cracking, scoring, uneven contact or leakage. Keep rotor readings separate from the applicable stamped or factory minimum. Check rotor runout using the factory setup and limit.',wheels,[metric('inner','Inboard pad','mm',50,true),metric('outer','Outboard pad','mm',50,true),metric('rotor','Rotor thickness','mm',100),metric('runout','Rotor runout','mm',10)])],stop:'Stop for fluid leakage, metal-on-metal contact, or severe damage. Exact rotor and runout limits require the installed brake configuration.'},
   {id:'hoses',title:'Inspect brake hoses and lines',category:'Underbody',prep:[underbody],steps:[check('hose','Flexible hoses and visible connections','Behind each wheel, from rigid line to caliper','Look for wetness, abrasion, cracking, bulges, damaged mounts and corrosion. Document the area and distinguish a dry mark from fresh wetness.',wheels),check('hard','Rigid lines and hydraulic connections','Underbody and accessible engine-bay lines','Look for heavy scaling, chafe, wet joints and damaged brackets. Record areas concealed by panels.')]},
@@ -112,13 +114,23 @@ function tailor(def:Def, id:VehicleId):Procedure {
     ];
   }
   if (id==='camry' && def.id==='brakes') shaped.specs=[{text:'Pad wear limit 1.0 mm (0.04 in); use actual friction material thickness.',section:'p. 561 / Brakes',source:'O'}];
-  if (def.id==='tires') shaped.specs=id==='camry'?[{text:'Tread-wear indicators appear when tread is 0.063 in (1.6 mm) or less. ',section:'p. 455 / Checking tires',source:'O'}]:[{text:'Replace a tire when its tread-wear indicators are exposed. ',section:'pp. 600–601 / Wear Indicators',source:'H'}];
-  if (def.id==='rotate') {
-    shaped.steps=[
-      check('rotation-map','Rotate the four road wheels','Four road wheels','Follow the map for this installed set. Track each wheel by its starting corner.'),
-    ];
+  const {operations,torque,torqueLbFt,treadLimit}=wheelGuide(id);
+  const ownerSource=id==='camry'?'O':'H';
+  if (def.id==='tires') {
+    shaped.steps=[check(tireStep,'Inspect tires','Four road tires',operations.tires.preparation,wheels,[
+      ...['inner','center','outer'].map(zone=>metric(zone,zone[0].toUpperCase()+zone.slice(1)+' tread','/32 in',40)),
+      metric('psi','Cold pressure','psi',100),metric('after','Pressure after adjustment','psi',100),
+    ])];
+    shaped.specs=[{text:`Replace at flush wear bars (${treadLimit}/32 in). Use the vehicle placard for cold pressure.`,section:id==='camry'?'p. 455 / Checking tires':'pp. 600–601 / Wear Indicators',source:ownerSource}];
+    shaped.stop='Do not drive on a bulge, exposed cords, separated tread, or a tire rapidly losing air.';
   }
-  if (def.id==='rotate') shaped.specs=id==='camry'?[{text:'Wheel nut torque 76 ft-lb (103 N·m).',source:'O',section:'Specifications / Tires and wheels'}]:[{text:'Wheel nut torque 80 ft-lb (108 N·m).',source:'H',section:'If a Tire Goes Flat / Changing a Flat Tire'}];
+  if (def.id==='rotate') {
+    shaped.skill='Factory procedure needed';
+    shaped.prep=[supportBlock[id]];
+    shaped.stop='No lifting on a sloped driveway or with an unverified support setup.';
+    shaped.steps=[check('rotation-map','Rotate the four road wheels','Four road wheels','Preview the pattern for the fitted tires. Arrange professional service while support is unverified.')];
+    shaped.specs=[{text:`Original wheel nut torque ${torqueLbFt} lb-ft (${torque} N·m).`,section:id==='camry'?'Specifications / Tires and wheels':'If a Tire Goes Flat / Changing a Flat Tire',source:ownerSource}];
+  }
   if (def.id==='engine-coolant') shaped.specs=id==='camry'?[{text:'Toyota Super Long Life Coolant; verify mixture equivalence in the manual.',source:'O',section:'Specifications / Cooling system'}]:[{text:'Honda Long-Life Antifreeze/Coolant Type 2.',source:'H',section:'Specifications / Engine Coolant'}];
   if (def.id==='brake-fluid') shaped.specs=id==='camry'?[{text:'FMVSS No. 116 DOT 3/DOT 4 or SAE J1703/J1704 as specified.',source:'O',section:'p. 561 / Brakes'}]:[{text:'Honda Heavy Duty Brake Fluid DOT 3.',source:'H',section:'Specifications / Brake Fluid'}];
   return procedure.parse(shaped);

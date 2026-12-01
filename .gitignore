@@ -12,3 +12,6 @@ backups/
 !.env.example
 media/
 local-manuals/
+
+# References cached locally for private review
+public/guide/local-wheel/

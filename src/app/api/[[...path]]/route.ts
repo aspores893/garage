@@ -4,6 +4,7 @@ import { and,eq,sql } from 'drizzle-orm';
 import { z } from 'zod';
 
 import { db } from '@/server/db';
+import {demoCommand,getWheelDemo,saveWheelDemo,startWheelDemo,wheelDemoEnabled} from '@/server/wheel-demo';
 import {saveSetup} from '@/server/setup';
 import { createReport,deleteMedia,priorPhotos,reportOptions,upload,viewMedia,viewReport } from '@/server/files';
 import { readLimited } from '@/server/media';
@@ -39,6 +40,11 @@ async function dispatch(request:NextRequest,{params}:Context){
   }
   if(resource!=='vehicle')return error('Page not found.',404);
   const vid=vehicleId.parse(key);
+  if(kind==='wheel-demo'&&wheelDemoEnabled()){
+    if(method==='GET')return json(await getWheelDemo(vid));
+    if(method==='POST')return json(await startWheelDemo(vid),201);
+    if(method==='PUT')return json(await saveWheelDemo(vid,demoCommand.parse(await body())));
+  }
   if((kind==='setup'||kind==='equipment')&&method==='PUT'){
     const input=z.object({revision:z.number().int().min(0),data:z.unknown()}).parse(await body());
     return json(await saveSetup(kind==='equipment'?'equipment':vid,input.revision,input.data));
@@ -71,7 +77,7 @@ async function dispatch(request:NextRequest,{params}:Context){
     const limit=z.coerce.number().int().min(1).max(50).default(50).parse(request.nextUrl.searchParams.get('limit')??undefined);
     const task=values('task');
     const step=values('step');
-    const instance=task==='rotate'&&step==='rotation-map'?z.string().min(1).max(90).optional().parse(request.nextUrl.searchParams.get('instance')??undefined):undefined;
+    const instance=(task==='rotate'&&step==='rotation-map'||task==='tires'&&step==='grounded-tire')?z.string().min(1).max(90).optional().parse(request.nextUrl.searchParams.get('instance')??undefined):undefined;
     return json(await priorPhotos(vid,task,step,values('position'),offset,limit,instance));
   }
   if(kind==='sessions' && !sub && method==='POST'){

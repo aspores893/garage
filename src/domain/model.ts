@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import {rotationRecord} from './rotation';
+import {inspectionSet,tireCoverage} from './tire-inspection';
 
 export const profiles = {
   camry: {name:'2021 Toyota Camry Hybrid LE', short:'Camry Hybrid', details:'2.5L A25A-FXS hybrid / FWD / eCVT', approximate:80000},
@@ -43,11 +44,13 @@ export type Procedure = z.infer<typeof procedure>;
 export type Step = z.infer<typeof step>;
 export const result = z.object({done:z.boolean().default(false), status:condition.default('gray'),
   notes:z.string().max(5000).default(''), followUp:z.string().max(500).default(''),
+  tireCoverage:tireCoverage.optional(),
   readings:z.record(z.string(),z.number().finite()).default({})});
 export type Result = z.infer<typeof result>;
 export const taskState = z.enum(['pending','done','deferred','skipped']);
 export const work = z.object({
   rotation:rotationRecord.optional(),
+  inspectionSet:inspectionSet.optional(),
   date:z.iso.date(), odometer:mileage.nullable(), performedBy:z.enum(['DIY','Dealership','Independent shop','Other']),
   code:z.string().max(50).default(''), oilLife:z.number().int().min(0).max(100).nullable().default(null),
   notes:z.string().max(10000).default(''), cents:z.number().int().min(0).max(1e8).nullable().default(null),
@@ -64,8 +67,14 @@ export type TaskSnapshot = z.infer<typeof taskSnapshot>;
 export const session = z.object({id:uuid,vehicleId,version:z.string(),revision:z.number().int(),status:z.enum(['draft','finished']),
   tasks:z.array(taskSnapshot),work,updatedAt:z.string()});
 export type Session = z.infer<typeof session>;
+export const photoMoment=z.enum(['progress','before','after','finding']);
+export const photoMoments={progress:'During work',before:'Before',after:'After',finding:'Finding'} as const;
+export const servicePhotoStep='service-photo';
 export const photo = z.object({id:uuid,vehicleId,sessionId:uuid,task:z.string(),step:z.string(),position:z.string(),instance:z.string(),
-  date:z.iso.date(),odometer:mileage.nullable(),notes:z.string(),width:z.number().nullable(),height:z.number().nullable(),kind:z.enum(['photo','document']),name:z.string()});
+  date:z.iso.date(),odometer:mileage.nullable(),notes:z.string(),
+  evidence:z.object({moment:photoMoment,resultKey:z.string().nullable(),status:condition.nullable(),
+    readings:z.record(z.string(),z.number().finite()),findingId:uuid.nullable(),attachedAt:z.iso.datetime().optional()}).optional(),
+  width:z.number().nullable(),height:z.number().nullable(),kind:z.enum(['photo','document']),name:z.string()});
 export type Photo = z.infer<typeof photo>;
 export const entryKinds = z.enum(['issue','diagnostic','replacement','inventory','expense','odometer','shopping','minder']);
 export type EntryKind = z.infer<typeof entryKinds>;

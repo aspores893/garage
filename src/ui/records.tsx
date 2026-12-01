@@ -8,6 +8,7 @@ import { catalog } from '../content/catalog';
 import { flagNames,localDate,profiles,entry,type Entry,type EntryKind,type Flag,type Session,type Vehicle } from '../domain/model';
 import { formatMiles,request,type Overview,usd } from './api';
 import { Confirm,Empty,Message,NumberField,PageTitle,Panel } from './common';
+import {TirePhotoHistory} from './photos';
 import { Planner } from './planner';
 import { Trends } from './trends';
 import {TireSetup,GarageEquipment} from './setup';
@@ -110,7 +111,7 @@ function EntryForm({record,cancel,done,sessions=[],resolving=false}:{record:Entr
     <Stack direction="row" gap={1}><Button type="submit" variant="contained" disabled={save.isPending}>{input.kind==='issue'&&input.state==='Resolved'?'Save resolution':'Save'}</Button><Button onClick={cancel}>Cancel</Button></Stack>
   </Stack></Panel>;
 }
-function EntryList({data,records,refresh,edit}:{data:Overview;records:Entry[];refresh:()=>Promise<unknown>;edit:(record:Entry,resolve?:boolean)=>void}){
+function EntryList({data,records,refresh,edit,open}:{data:Overview;records:Entry[];refresh:()=>Promise<unknown>;edit:(record:Entry,resolve?:boolean)=>void;open?:(session:Session)=>void}){
   const [page,setPage]=useState(0);
   const pageSize=10;
   const [selected,setSelected]=useState<Entry|null>(null);
@@ -136,6 +137,8 @@ function EntryList({data,records,refresh,edit}:{data:Overview;records:Entry[];re
       {row.kind==='issue'&&row.linkedSessionId&&data.sessions.some(session=>session.id===row.linkedSessionId&&session.work.date!==row.date)&&<Typography variant="body2">Found during service on {data.sessions.find(session=>session.id===row.linkedSessionId)?.work.date}</Typography>}
       {row.kind==='issue'&&row.resolutionSessionId&&<Typography variant="body2">Resolved by service on {data.sessions.find(session=>session.id===row.resolutionSessionId)?.work.date??row.resolvedOn}</Typography>}
       {row.notes&&<Typography variant="body2" sx={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{row.notes}</Typography>}
+      {row.kind==='issue'&&open&&data.sessions.some(session=>session.id===row.linkedSessionId)&&<Button sx={{alignSelf:'start'}}
+        onClick={()=>{const item=data.sessions.find(session=>session.id===row.linkedSessionId);if(item)open(item);}}>Open inspection and photos</Button>}
       {row.kind==='issue'&&row.state!=='Resolved'&&<Button sx={{alignSelf:'start'}} onClick={()=>edit({...row,state:'Resolved',resolvedOn:localDate()},true)}>Resolve finding</Button>}
       {row.kind==='shopping'&&row.state!=='Received'&&<><Button sx={{alignSelf:'start'}} onClick={()=>{setReceiving(row);setReceiveType('Part');setReceiveOperation(crypto.randomUUID());receive.reset();}}>Receive purchase</Button>
         {receiving?.id===row.id&&<Stack direction={{xs:'column',sm:'row'}} gap={1} alignItems={{sm:'center'}}><TextField select label="Inventory type" value={receiveType} onChange={e=>setReceiveType(e.target.value as typeof receiveType)} sx={{minWidth:160}}>
@@ -182,17 +185,17 @@ export function HistoryView({data,open,refresh,initialFilter='service',initialHi
   const records=data.entries.filter(row=>row.kind===filter&&[row.title,row.notes,row.date,row.state,row.position].join(' ').toLowerCase().includes(search));
   return <>
     <PageTitle title={resolving&&record?'Resolve finding':'Service history'}
-      action={!record&&<Button variant="contained" startIcon={<Add/>} onClick={()=>{setResolving(false);if(filter==='service')setHistorical(true);else setRecord(fresh(filter as EntryKind,data.vehicle.id));}}>{filter==='service'?'Log past work':'Add '+kinds[filter as EntryKind].title.toLowerCase()}</Button>}/>
+      action={!record&&filter!=='tire-photos'&&<Button variant="contained" startIcon={<Add/>} onClick={()=>{setResolving(false);if(filter==='service')setHistorical(true);else setRecord(fresh(filter as EntryKind,data.vehicle.id));}}>{filter==='service'?'Log past work':'Add '+kinds[filter as EntryKind].title.toLowerCase()}</Button>}/>
     <Stack gap={2.2}>
       {!record&&<Stack direction={{xs:'column',sm:'row'}} gap={1.25}>
         {(query||(filter==='service'?data.sessions.some(row=>row.status==='finished'):data.entries.some(row=>row.kind===filter)))&&<TextField label="Search history" value={query} onChange={e=>{setQuery(e.target.value);setPage(0);}} sx={{flex:1}}/>}
         <TextField select label="Record type" value={filter} onChange={e=>{setFilter(e.target.value);setRecord(null);setQuery('');setPage(0);}} sx={{minWidth:190}}>
-          {[['service','Maintenance'],['issue','Findings'],['diagnostic','Diagnostics'],['replacement','Replacements'],['odometer','Odometer'],...(data.vehicle.id==='crv'?[['minder','Maintenance Minder']]:[])].map(([key,title])=><MenuItem key={key} value={key}>{title}</MenuItem>)}
+          {[['service','Maintenance'],['tire-photos','Tire photos'],['issue','Findings'],['diagnostic','Diagnostics'],['replacement','Replacements'],['odometer','Odometer'],...(data.vehicle.id==='crv'?[['minder','Maintenance Minder']]:[])].map(([key,title])=><MenuItem key={key} value={key}>{title}</MenuItem>)}
         </TextField>
       </Stack>}
       {record&&<EntryForm resolving={resolving} record={record} sessions={data.sessions} key={record.id} cancel={()=>setRecord(null)} done={async()=>{await refresh();setRecord(null);}}/>}
       {!record&&(data.sessions.some(row=>row.status==='finished')||data.entries.some(row=>row.kind==='odometer'))&&(filter==='service'||filter==='odometer')&&<Trends data={data}/>}
-      {!record&&(filter==='service'?(sessions.length?<Stack gap={1}>
+      {!record&&(filter==='tire-photos'?<Panel><TirePhotoHistory sessions={data.sessions} refresh={refresh} open={open}/></Panel>:filter==='service'?(sessions.length?<Stack gap={1}>
         {sessions.slice(page*pageSize,(page+1)*pageSize).map(row=><Panel key={row.id} padding={2}><Stack direction="row" gap={1.3} alignItems="center">
           <Box flex={1} minWidth={0}><Typography fontWeight={780}>{row.work.code?`${row.work.code} service`:row.tasks.length===1?row.tasks[0].procedure.title:'Maintenance session'}</Typography>
             <Typography variant="body2" color="text.secondary">{row.work.date} / {formatMiles(row.work.odometer)} / {row.work.performedBy}</Typography>
@@ -202,7 +205,7 @@ export function HistoryView({data,open,refresh,initialFilter='service',initialHi
         </Stack></Panel>)}
         {sessions.length>pageSize&&<Stack direction="row" justifyContent="space-between" alignItems="center"><Button disabled={page===0} onClick={()=>setPage(value=>Math.max(0,value-1))}>Newer</Button><Typography variant="body2" color="text.secondary">{page*pageSize+1}–{Math.min(sessions.length,(page+1)*pageSize)} of {sessions.length}</Typography><Button disabled={(page+1)*pageSize>=sessions.length} onClick={()=>setPage(value=>value+1)}>Older</Button></Stack>}
       </Stack>:<Empty title={query?'No matches':'No service history yet'} description={query?undefined:'Have a receipt? Use its date and mileage to log past work.'} action={query&&<Button onClick={()=>setQuery('')}>Clear search</Button>}/>):
-      records.length?<EntryList key={filter+'-'+query} data={data} records={records} edit={(row,resolve=false)=>{setResolving(resolve);setRecord(row);window.scrollTo({top:0});}} refresh={refresh}/>:<Empty title={query?'No matches':filter==='issue'?'No findings yet':`No ${kinds[filter as EntryKind].title.toLowerCase()} entries yet`} action={query&&<Button onClick={()=>setQuery('')}>Clear search</Button>}/>)}
+      records.length?<EntryList key={filter+'-'+query} data={data} open={open} records={records} edit={(row,resolve=false)=>{setResolving(resolve);setRecord(row);window.scrollTo({top:0});}} refresh={refresh}/>:<Empty title={query?'No matches':filter==='issue'?'No findings yet':`No ${kinds[filter as EntryKind].title.toLowerCase()} entries yet`} action={query&&<Button onClick={()=>setQuery('')}>Clear search</Button>}/>)}
     </Stack>
   </>;
 }

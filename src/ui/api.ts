@@ -1,5 +1,5 @@
 import type { Entry,Photo,ReportItem,Session,Vehicle } from '../domain/model';
-export type Overview={vehicle:Vehicle;sessions:Session[];entries:Entry[]}&import('../domain/rotation').SettingsBundle;
+export type Overview={vehicle:Vehicle;sessions:Session[];entries:Entry[];wheelDemo?:boolean}&import('../domain/rotation').SettingsBundle;
 export type Details={session:Session;photos:Photo[];reports:ReportItem[]};
 export class ApiError extends Error{
   constructor(message:string,readonly status:number){super(message);}

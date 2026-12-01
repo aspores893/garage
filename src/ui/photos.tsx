@@ -4,17 +4,20 @@ import { useQuery,useMutation,useQueryClient } from '@tanstack/react-query';
 import { AddAPhotoOutlined,AttachFile,DeleteOutline,PhotoLibraryOutlined,ZoomIn } from '@mui/icons-material';
 import { Box,Button,Dialog,DialogContent,DialogTitle,IconButton,MenuItem,Stack,TextField,Typography } from '@mui/material';
 import {positionLabel} from '../domain/labels';
-import type { Photo,Session } from '../domain/model';
+import {photoMoments,servicePhotoStep,type Photo,type Session} from '../domain/model';
+import {tireInstance,tireStep} from '../domain/tire-inspection';
+import {cornerNames} from '../domain/rotation';
 import { formatMiles,request } from './api';
 import { Confirm,Message } from './common';
 type Location={task:string;step:string;position:string;instance?:string};
 type Upload={id:string;file:File};
-export function PhotoPanel({row,existing,location,ready,refresh}:{row:Session;existing:Photo[];location?:Location;ready:()=>Promise<boolean>;refresh:()=>Promise<unknown>}){
+export function PhotoPanel({row,existing,location,ready,refresh,readOnly=false,library=false}:{row:Session;existing:Photo[];location?:Location;readOnly?:boolean;library?:boolean;ready:()=>Promise<boolean>;refresh:()=>Promise<unknown>}){
   const cache=useQueryClient();
   const path=`vehicle/${row.vehicleId}/sessions/${row.id}/media`;
-  const photos=existing.filter(item=>location?item.kind==='photo'&&item.task===location.task&&item.step===location.step&&item.position===location.position:item.kind==='document');
+  const photos=existing.filter(item=>library?item.kind==='photo':location?item.kind==='photo'&&item.task===location.task&&item.step===location.step&&item.position===location.position:item.kind==='document').sort((a,b)=>a.date.localeCompare(b.date)||(a.evidence?.attachedAt??'').localeCompare(b.evidence?.attachedAt??''));
   const [upload,setUpload]=useState<Upload|null>(null);
   const [caption,setCaption]=useState('');
+  const [moment,setMoment]=useState<keyof typeof photoMoments>('progress');
   const [zoom,setZoom]=useState<Photo|null>(null);
   const [removal,setRemoval]=useState<Photo|null>(null);
   const [first,setFirst]=useState('');
@@ -36,17 +39,19 @@ export function PhotoPanel({row,existing,location,ready,refresh}:{row:Session;ex
     if(!upload)throw new Error('Select a file.');
     if(!await ready())throw new Error('Save your inspection before uploading.');
     const form=new FormData();
-    const input={id:upload.id,kind:location?'photo':'document',task:location?.task??'',step:location?.step??'',position:location?.position??'',notes:caption};
+    const input={id:upload.id,kind:location?'photo':'document',task:location?.task??'',step:location?.step??'',position:location?.position??'',notes:caption,moment};
     for(const [name,value] of Object.entries(input))form.set(name,value);
     form.set('file',upload.file);
     return request<Photo>(path,'POST',form);
-  },onSuccess:async()=>{setUpload(null);setCaption('');await changed();}});
+  },onSuccess:async()=>{setUpload(null);setCaption('');setMoment('progress');await changed();}});
   const discard=useMutation({mutationFn:(id:string)=>request(path+'/'+id,'DELETE'),onSuccess:async()=>{setRemoval(null);await changed();}});
   function picker(label:string,camera=false){
-    return <Button component="label" tabIndex={-1} variant="outlined" startIcon={camera?<AddAPhotoOutlined/>:location?<PhotoLibraryOutlined/>:<AttachFile/>}>
+    return <Button component="label" role="presentation" tabIndex={-1} variant="outlined" sx={{
+      minHeight:44,'&:has(input:focus-visible)':{outline:'2px solid',outlineColor:'primary.main',outlineOffset:2},
+    }} startIcon={camera?<AddAPhotoOutlined/>:location?<PhotoLibraryOutlined/>:<AttachFile/>}>
       {label}
       <Box component="input" aria-label={label} type="file" accept={location?'image/jpeg,image/png,image/webp,image/heic,image/heif':'application/pdf'} capture={camera?'environment':undefined}
-        sx={{clip:'rect(0 0 0 0)',clipPath:'inset(50%)',height:1,width:1,overflow:'hidden',position:'absolute',whiteSpace:'nowrap','&:focus-visible':{clip:'auto',clipPath:'none',position:'fixed',width:220,height:30,bottom:90,left:15,zIndex:99}}}
+        sx={{clip:'rect(0 0 0 0)',clipPath:'inset(50%)',height:1,width:1,overflow:'hidden',position:'absolute',whiteSpace:'nowrap'}}
         onChange={e=>{const file=e.target.files?.[0];if(file){setUpload({id:crypto.randomUUID(),file});submit.reset();}e.target.value='';}}/>
     </Button>;
   }
@@ -61,24 +66,35 @@ export function PhotoPanel({row,existing,location,ready,refresh}:{row:Session;ex
         <Box minWidth={0}><Typography variant="body2" fontWeight={700}>{item.date}</Typography>
           <Typography variant="caption" color="text.secondary">{formatMiles(item.odometer)}{location?.instance?' / '+positionLabel(item.position):''}</Typography>
           {selectedB&&selectedA?.instance!==selectedB.instance&&!location?.instance&&<Typography variant="caption" display="block">{item.instance==='original'?'Before replacement':'After replacement'}</Typography>}
+          {item.evidence&&<Typography variant="caption" display="block">{photoMoments[item.evidence.moment]}{item.evidence.findingId?' / Linked finding':''}</Typography>}
+          {item.evidence&&Object.keys(item.evidence.readings).length>0&&<Typography variant="caption" display="block">
+            {Object.entries(item.evidence.readings).map(([name,reading])=>{
+              const measure=row.tasks.find(({procedure})=>procedure.id===item.task)?.procedure.steps.find(step=>step.id===item.step)?.measures.find(value=>value.id===name);
+              return measure?`${measure.label} ${reading}${measure.unit.startsWith('/')?'':' '}${measure.unit}`:`${name} ${reading}`;
+            }).join(', ')}
+          </Typography>}
           {item.notes&&<Typography variant="body2" sx={{overflowWrap:'anywhere'}}>{item.notes}</Typography>}
         </Box>
-        {fromThisSession&&<IconButton size="small" aria-label={'Remove '+item.name} onClick={()=>setRemoval(item)}><DeleteOutline fontSize="small"/></IconButton>}
+        {fromThisSession&&!readOnly&&<IconButton size="small" aria-label={'Remove '+item.name} onClick={()=>setRemoval(item)}><DeleteOutline fontSize="small"/></IconButton>}
       </Stack>
     </Box>;
   }
   return <Stack gap={1.2}>
-    {!location&&<Typography component="h2" variant="h6">Receipts and documents</Typography>}
+    {!location&&!library&&<Typography component="h2" variant="h6">Receipts and documents</Typography>}
     <Message error={submit.error??discard.error??earlier.error}/>
-    <Stack direction="row" gap={1} flexWrap="wrap">{location&&picker('Take photo',true)}{picker(location?'Choose image':'Attach PDF')}</Stack>
-    {upload&&<Stack gap={1}>
+    {!readOnly&&<Stack direction="row" gap={1} flexWrap="wrap">{location&&picker('Take photo',true)}{picker(location?'Choose image':'Attach PDF')}</Stack>}
+    {!readOnly&&upload&&<Stack gap={1}>
       <Typography variant="body2" sx={{overflowWrap:'anywhere'}}>{upload.file.name}</Typography>
+      {location&&<TextField select label="Photo stage" value={moment} onChange={event=>setMoment(event.target.value as keyof typeof photoMoments)}>
+        {Object.entries(photoMoments).map(([value,label])=><MenuItem key={value} value={value}>{label}</MenuItem>)}
+      </TextField>}
       <TextField label={location?'Photo caption (optional)':'Document note (optional)'} value={caption} onChange={e=>setCaption(e.target.value)} slotProps={{htmlInput:{maxLength:500}}}/>
       <Stack direction="row" gap={1}>
         <Button variant="contained" disabled={submit.isPending} onClick={()=>submit.mutate()}>{submit.isPending?'Uploading…':'Upload'}</Button>
         <Button onClick={()=>{setUpload(null);submit.reset();}}>Cancel</Button>
       </Stack>
     </Stack>}
+    {library&&<Box sx={{display:'grid',gridTemplateColumns:{xs:'repeat(2,minmax(0,1fr))',sm:'repeat(3,minmax(0,1fr))'},gap:1.5}}>{photos.map(item=><Box key={item.id}>{card(item)}</Box>)}</Box>}
     {location&&<>
       {selectedA?<Box sx={{display:'grid',gridTemplateColumns:selectedB?'repeat(2,minmax(0,1fr))':'minmax(0,1fr)',gap:1.25}}>
         {card(selectedA)}{selectedB&&card(selectedB)}
@@ -90,9 +106,9 @@ export function PhotoPanel({row,existing,location,ready,refresh}:{row:Session;ex
       </Stack>}
       {(historyPage>0||(earlier.data?.length??0)===historySize)&&<Stack direction="row" justifyContent="space-between" alignItems="center"><Button disabled={historyPage===0} onClick={()=>{setHistoryPage(value=>Math.max(0,value-1));setFirst('');setSecond('');}}>Newer photos</Button><Typography variant="caption" color="text.secondary">Page {historyPage+1}</Typography><Button disabled={(earlier.data?.length??0)<historySize} onClick={()=>{setHistoryPage(value=>value+1);setFirst('');setSecond('');}}>Older photos</Button></Stack>}
     </>}
-    {photos.filter(item=>!location||item.id!==selectedA?.id&&item.id!==selectedB?.id).map(item=><Stack direction="row" alignItems="center" gap={1} key={item.id}>
+    {!library&&photos.filter(item=>!location||item.id!==selectedA?.id&&item.id!==selectedB?.id).map(item=><Stack direction="row" alignItems="center" gap={1} key={item.id}>
       <Box flex={1} minWidth={0}>{location?<Typography variant="body2" sx={{overflowWrap:'anywhere'}}>{item.name}{item.notes?' / '+item.notes:''}</Typography>:<Button href={`/api/file/${item.id}/pdf`} sx={{overflowWrap:'anywhere'}}>{item.name}</Button>}</Box>
-      <IconButton aria-label={'Remove '+item.name} onClick={()=>setRemoval(item)}><DeleteOutline/></IconButton>
+      {!readOnly&&<IconButton aria-label={'Remove '+item.name} onClick={()=>setRemoval(item)}><DeleteOutline/></IconButton>}
     </Stack>)}
     <Confirm open={!!removal} title={location?'Remove this photo?':'Remove this document?'} text={removal?.name??''}
       close={()=>setRemoval(null)} confirm={()=>removal&&discard.mutate(removal.id)} busy={discard.isPending}/>
@@ -105,5 +121,55 @@ export function PhotoPanel({row,existing,location,ready,refresh}:{row:Session;ex
         </Box>
       </DialogContent>
     </Dialog>
+  </Stack>;
+}
+
+
+export function ServicePhotos({row,existing,ready,refresh}:{
+  row:Session;existing:Photo[];ready:()=>Promise<boolean>;refresh:()=>Promise<unknown>;
+}){
+  const [task,setTask]=useState(row.tasks[0]?.procedure.id??'');
+  const [position,setPosition]=useState('Vehicle');
+  const procedure=row.tasks.find(item=>item.procedure.id===task)?.procedure;
+  if(!procedure)return null;
+  const positions=[...new Set(['Vehicle',...procedure.steps.flatMap(step=>step.positions),
+    ...(procedure.id==='rotate'?Object.values(cornerNames):[])])];
+  return <Stack gap={1.5}>
+    {existing.some(photo=>photo.kind==='photo')&&<PhotoPanel row={row} existing={existing} ready={ready} refresh={refresh} readOnly library/>}
+    <Stack direction={{xs:'column',sm:'row'}} gap={1}>
+      <TextField label="Work photographed" select fullWidth value={task} onChange={e=>{setTask(e.target.value);setPosition('Vehicle');}}>
+        {row.tasks.map(({procedure})=><MenuItem key={procedure.id} value={procedure.id}>{procedure.title}</MenuItem>)}
+      </TextField>
+      {positions.length>1&&<TextField label="Position in photo" select fullWidth value={position} onChange={e=>setPosition(e.target.value)}>
+        {positions.map(at=><MenuItem key={at} value={at}>{positionLabel(at)||'Whole vehicle'}</MenuItem>)}
+      </TextField>}
+    </Stack>
+    <PhotoPanel key={task+'/'+position} row={row} existing={existing} location={{task,step:servicePhotoStep,position}}
+      ready={ready} refresh={refresh}/>
+  </Stack>;
+}
+
+export function TirePhotoHistory({sessions,refresh,open}:{
+  sessions:Session[];refresh:()=>Promise<unknown>;open:(session:Session)=>void;
+}){
+  const [selected,setSelected]=useState('');
+  const identities=new Map<string,{row:Session;position:string}>();
+  for(const row of [...sessions].sort((a,b)=>b.work.date.localeCompare(a.work.date)||b.updatedAt.localeCompare(a.updatedAt))){
+    if(row.status!=='finished'||!row.work.inspectionSet)continue;
+    for(const position of Object.values(cornerNames)){
+      const id=tireInstance(row,position);
+      if(id&&!identities.has(id))identities.set(id,{row,position});
+    }
+  }
+  const instance=identities.has(selected)?selected:identities.keys().next().value;
+  const tire=instance?identities.get(instance):undefined;
+  if(!tire)return <Typography color="text.secondary">Photos appear here after you record a tire inspection.</Typography>;
+  return <Stack gap={1.5}>
+    <TextField select label="Tire last recorded at" value={instance} onChange={e=>setSelected(e.target.value)}>
+      {[...identities].map(([id,{row,position}])=><MenuItem key={id} value={id}>{position}, {row.work.date}</MenuItem>)}
+    </TextField>
+    <PhotoPanel key={instance} row={tire.row} existing={[]} location={{task:'tires',step:tireStep,position:tire.position,instance}}
+      ready={async()=>true} refresh={refresh} readOnly/>
+    <Button onClick={()=>open(tire.row)} sx={{alignSelf:'start'}}>Open last inspection</Button>
   </Stack>;
 }

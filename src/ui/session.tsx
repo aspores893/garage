@@ -11,12 +11,14 @@ import { recordStep,walkthroughSteps,withTaskState } from '../domain/walkthrough
 import { type Details,type Overview,formatMiles,request } from './api';
 import { Confirm,Message,NumberField,PageTitle,Panel } from './common';
 import { useDraft } from './draft';
-import { PhotoPanel } from './photos';
+import { PhotoPanel,ServicePhotos } from './photos';
 import { GuideVisuals,ProcedureDetails } from './planner';
 import { reportRows } from '../server/report-rows';
 import {RotationWorkspace} from './rotation';
+import {TireInspectionWorkspace} from './tire-inspection';
+import {cornerAt,tireCondition,tireStep,tireTarget} from '../domain/tire-inspection';
 import {positionLabel,workStatus} from '../domain/labels';
-import {corners,cornerNames,pattern,rotationComplete} from '../domain/rotation';
+import {corners,cornerNames,pattern} from '../domain/rotation';
 
 export function SessionView({id,data,close,refresh}:{id:string;data:Overview;close:()=>void;refresh:()=>Promise<unknown>}){
   const saved=useQuery({queryKey:['session',id],queryFn:()=>request<Details>(`vehicle/${data.vehicle.id}/sessions/${id}`)});
@@ -80,6 +82,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
   const current=steps[index];
   const selectedKey=current.key;
   const spatial=current.step.id==='rotation-map';
+  const tireCorner=current.step.id===tireStep?cornerAt(current.position):undefined;
   const found=model.work.results[selectedKey]??emptyResult();
   const guide=fieldGuide(model.vehicleId,current.procedure);
   const resolved=model.tasks.filter(({procedure})=>['done','skipped','deferred'].includes(model.work.taskStates[procedure.id])).length;
@@ -121,17 +124,21 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
     if(viewOnly)setReadCursor(cursor);else change('cursor',cursor);
     showStep();
   }
-  function inspectNearby(id:string){
-    const position=cornerNames[model.work.rotation?.focus??'LF'];
-    const exact=steps.findIndex(s=>s.procedure.id===id&&s.position===position);
-    goStep(exact>=0?exact:steps.findIndex(s=>s.procedure.id===id));
-  }
   function advance(){
     if(viewOnly){
       if(index===steps.length-1)showReview();else goStep(index+1);
       return;
     }
-    if(spatial&&(!model.work.rotation||!rotationComplete(model.work.rotation)))return;
+    if(spatial)return;
+    if(tireCorner){
+      edit(work=>{
+        const value=work.results[selectedKey]??emptyResult();
+        const result={...value,status:tireCondition(model.vehicleId,value,tireTarget(model,tireCorner))};
+        return recordStep(model,{...work,results:{...work.results,[selectedKey]:result}},current,steps,Math.min(index+1,steps.length-1));
+      });
+      if(index===steps.length-1)showReview();else showStep();
+      return;
+    }
     if(isInspection && !conditionSelected){
       setValidationMessage('Choose a condition. If you couldn’t check this part, choose Not inspected.');return;
     }
@@ -174,7 +181,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
   const route=rotation&&pattern(model.vehicleId,rotation.plan.setup);
   return <>
     {review&&<PageTitle title={viewOnly?'Service record':'Session review'}/>}
-    <Stack gap={1.25}>
+    <Stack gap={1.25} sx={{maxWidth:!review&&spatial?640:!review&&tireCorner?850:undefined,mx:'auto'}}>
       <Box>
         <Stack direction="row" alignItems="center" flexWrap="wrap" columnGap={.4}>
           {(model.tasks.length>1||review)&&<Button aria-expanded={outline} onClick={()=>setOutline(!outline)}>Task list{model.tasks.length>1?` (${resolved}/${model.tasks.length})`:''}</Button>}
@@ -192,7 +199,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
       </Box>
       <Message error={(!draft.conflict&&!status.startsWith('Offline')?draft.error:null)??remove.error??makeReport.error}/>
       {draft.conflict?<Alert severity="warning"><Typography>This session was edited in another tab. Which edits do you want to keep?</Typography>
-        <Button onClick={()=>void draft.reconcile(false)}>Use the other edits</Button><Button onClick={()=>void draft.reconcile(true)}>Keep my edits</Button></Alert>:
+        <Button onClick={()=>void draft.reconcile(false)}>Use the other edits</Button>{!model.work.inspectionSet&&<Button onClick={()=>void draft.reconcile(true)}>Keep my edits</Button>}</Alert>:
         status==='Save failed'||status.startsWith('Offline')||status==='Device storage unavailable'?<Button onClick={()=>void flush()}>Retry save</Button>:null}
       {review?<><Panel><Stack gap={2}>
         {model.status==='draft'&&resolved!==model.tasks.length&&<Alert severity="info" action={<Button onClick={()=>{
@@ -229,6 +236,10 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
         try{if(wake){await wake.release();setWake(null);}else{const lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>setWake(null),{once:true});setWake(lock);}}
         catch{setWakeError('Screen wake lock is unavailable. Check the display timeout in your device settings.');}
       }}>{wake?'Allow screen sleep':'Keep screen awake'}</Button>{wakeError&&<Typography variant="body2">{wakeError}</Typography>}</Box>}
+      <Accordion disableGutters variant="outlined" slotProps={{transition:{unmountOnExit:true}}}>
+        <AccordionSummary expandIcon={<ExpandMore/>}>Service photos{photos.some(photo=>photo.kind==='photo')?` (${photos.filter(photo=>photo.kind==='photo').length})`:''}</AccordionSummary>
+        <AccordionDetails><ServicePhotos row={model} existing={photos} ready={flush} refresh={refresh}/></AccordionDetails>
+      </Accordion>
       <Panel><PhotoPanel row={model} existing={photos} ready={flush} refresh={refresh}/></Panel>
       <Panel><Stack gap={1.6}>
         <Typography component="h2" variant="h5">Inspection report</Typography>
@@ -256,11 +267,18 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
         <Button sx={{alignSelf:'start','@media print':{display:'none'}}} onClick={()=>window.print()}>Print summary</Button>
       </Stack></Panel>}
       </>:<>
-      {spatial?<><RotationWorkspace session={model} data={data} photos={photos} refresh={refresh} flush={flush} update={r=>change('rotation',r)} readOnly={model.status==='finished'} inspect={inspectNearby} finish={rotation=>{
-        edit(work=>recordStep(model,{...work,rotation},current,steps,Math.min(index+1,steps.length-1)));
-        if(index===steps.length-1)showReview();else showStep();
-      }}/>
-        {!viewOnly&&<Button sx={{alignSelf:'start'}} onClick={()=>setDefer(true)}>Defer rotation</Button>}</>:<Panel><Stack gap={1.4}>
+      {spatial?<RotationWorkspace session={model} data={data} refresh={refresh} defer={()=>setDefer(true)}/>:
+        tireCorner?<><TireInspectionWorkspace session={model} data={data} corner={tireCorner} result={found} photos={photos}
+          finding={!existingFinding&&!findingCreated&&['yellow','red'].includes(found.status)?()=>createFinding.mutate():undefined} findingPending={createFinding.isPending} findingError={createFinding.error}
+          go={corner=>goStep(steps.findIndex(s=>s.step.id===tireStep&&s.position===cornerNames[corner]))} readOnly={model.status==='finished'}
+          update={patch=>edit(work=>{
+            const value=work.results[selectedKey]??emptyResult();
+            const result={...value,...patch};
+            result.status=tireCondition(model.vehicleId,result,tireTarget(model,tireCorner));
+            const next={...work,results:{...work.results,[selectedKey]:result}};
+            return value.done&&work.taskStates.tires!=='deferred'?recordStep(model,next,current,steps,work.cursor):next;
+          })} save={advance} isLast={index===steps.length-1} flush={flush} refresh={refresh}/>
+          {model.status==='draft'&&<Button sx={{alignSelf:'center',minHeight:44}} onClick={()=>setDefer(true)}>Defer tire inspection</Button>}</>:<Panel><Stack gap={1.4}>
         <Box>
           {(model.tasks.length>1||current.procedure.steps.length>1)&&<Typography variant="caption" color="text.secondary">{current.procedure.title}{steps.length>1?` / Step ${index+1} of ${steps.length}`:''}</Typography>}
           <Typography component="h1" ref={stepHeading} tabIndex={-1} variant="h4" sx={{scrollMarginTop:90,fontSize:{xs:'1.55rem',sm:'2rem'}}}>{current.step.label}</Typography>
@@ -339,11 +357,11 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
           <AccordionDetails><ProcedureDetails working item={current.procedure} vehicle={model.vehicleId}/></AccordionDetails>
         </Accordion>
       </Stack></Panel>}
-      {(!spatial||viewOnly||model.work.rotation?.tpms)&&<Paper variant="outlined" sx={{position:'sticky',bottom:'env(safe-area-inset-bottom, 0px)',p:1,zIndex:10}}>
+      {(!spatial&&!tireCorner||viewOnly)&&<Paper variant="outlined" sx={{position:'sticky',bottom:'env(safe-area-inset-bottom, 0px)',p:1,zIndex:10}}>
         <Stack direction="row" justifyContent="space-between" alignItems="center" gap={1}>
           <Button startIcon={<ArrowBack/>} disabled={index===0} onClick={()=>goStep(index-1)} sx={{minHeight:50,visibility:index===0?'hidden':undefined}}>Previous</Button>
-          <Button variant="contained" disabled={spatial&&!viewOnly&&(!model.work.rotation||!rotationComplete(model.work.rotation))} endIcon={index===steps.length-1?<CheckCircleOutline/>:<ArrowForward/>} onClick={advance} sx={{minHeight:50}}>
-            {viewOnly?(index===steps.length-1?'Review session':'Next step'):spatial?'Finish rotation':index===steps.length-1?'Save and review':'Save and next'}
+          <Button variant="contained" endIcon={index===steps.length-1?<CheckCircleOutline/>:<ArrowForward/>} onClick={advance} sx={{minHeight:50}}>
+            {viewOnly?(index===steps.length-1?'Review session':'Next step'):index===steps.length-1?'Save and review':'Save and next'}
           </Button>
         </Stack>
       </Paper>}

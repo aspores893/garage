@@ -3,10 +3,11 @@ import { join } from 'node:path';
 import fontkit from '@pdf-lib/fontkit';
 import { PDFDocument, rgb, type PDFFont, type PDFPage } from 'pdf-lib';
 import sharp from 'sharp';
-import { conditions, profiles, type Session, type Vehicle, type Photo } from '../domain/model';
+import { conditions, photoMoments, profiles, type Session, type Vehicle, type Photo } from '../domain/model';
 
 import {positionLabel,workStatus} from '../domain/labels';
 import { reportRows } from './report-rows';
+import {tireStep} from '../domain/tire-inspection';
 import {corners as origins,cornerNames,pattern} from '../domain/rotation';
 
 const inks={black:rgb(.08,.15,.19),muted:rgb(.31,.37,.40),line:rgb(.83,.87,.87),dark:rgb(.06,.19,.18),mint:rgb(.75,.95,.84)};
@@ -87,7 +88,7 @@ export async function renderReport(input:Report){
       para(`${cornerNames[c]} to ${route?cornerNames[route[c]]:'unverified'}: ${['pending','removed','moved','installed','torque confirmed'][rotation.stages[c]]}`,10,bold);
       if(observation)para([observation.psi!==null?`${observation.psi} psi`:'',observation.tread!==null?`${observation.tread}/32 in`:'',observation.note].filter(Boolean).join(', '),9);
     }
-    para(`Factory wheel torque ${session.vehicleId==='camry'?76:80} lb-ft. Pressure and TPMS check ${rotation.tpms?'confirmed':'pending'}.`,9);
+    para(`Factory wheel torque ${session.vehicleId==='camry'?76:80} lb-ft. Legacy final-check flag ${rotation.tpms?'marked complete':'pending'}.`,9);
   }
   const priority=rows.filter(row=>row.result.status==='red'||row.result.status==='yellow').sort((a,b)=>a.result.status===b.result.status?0:a.result.status==='red'?-1:1);
   if(priority.length){heading('Findings to address');for(const row of priority){
@@ -98,7 +99,7 @@ export async function renderReport(input:Report){
     if(row.result.followUp)para(`Next: ${row.result.followUp}`,9,bold,inks.black,12);
   }}
   const corners=['Left front','Right front','Left rear','Right rear'];
-  const wheelTire=(position:string)=>session.work.results['tires/tire/'+position];
+  const wheelTire=(position:string)=>session.work.results['tires/'+tireStep+'/'+position]??session.work.results['tires/tire/'+position];
   const wheelBrakes=(position:string)=>session.work.results['brakes/pads/'+position];
   const wheelData=corners.some(position=>Object.keys(wheelTire(position)?.readings??{}).length || Object.keys(wheelBrakes(position)?.readings??{}).length);
   if(wheelData){
@@ -166,9 +167,11 @@ export async function renderReport(input:Report){
       const img=await pdf.embedJpg(jpg);
       const scale=Math.min(500/img.width,265/img.height);
       ensure(img.height*scale+42);
-      para([positionLabel(photo.position),photo.date,photo.odometer===null?'Mileage unknown':photo.odometer+' mi'].filter(Boolean).join(' / '),10,bold);
+      para([positionLabel(photo.position),photo.evidence&&photoMoments[photo.evidence.moment],photo.date,photo.odometer===null?'Mileage unknown':photo.odometer+' mi'].filter(Boolean).join(' / '),10,bold);
       page!.drawImage(img,{x:40,y:y-img.height*scale,width:img.width*scale,height:img.height*scale});
       y-=img.height*scale+17;
+      const task=session.tasks.find(({procedure})=>procedure.id===photo.task)?.procedure.title;
+      if(task)para(task,9,regular,inks.muted);
       if(photo.notes)para(photo.notes,9);
     }
   }
