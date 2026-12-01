@@ -1,0 +1,101 @@
+{
+  "batch_id": "PB014",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-BRAKE-HOSE-PHOTO-LOC",
+    "T-BRAKE-HOSE-PHOTO-ACCESS",
+    "T-BRAKE-HOSE-PHOTO-OK",
+    "T-BRAKE-HOSE-PHOTO-WARN",
+    "T-BRAKE-HOSE-PHOTO-BAD",
+    "T-BRAKE-HOSE-PHOTO-DETAIL1",
+    "H-BRAKE-HOSE-PHOTO-LOC",
+    "H-BRAKE-HOSE-PHOTO-ACCESS",
+    "H-BRAKE-HOSE-PHOTO-OK",
+    "H-BRAKE-HOSE-PHOTO-DETAIL1",
+    "T-BRAKE-LINE-PHOTO-LOC",
+    "T-BRAKE-LINE-PHOTO-ACCESS",
+    "T-BRAKE-LINE-PHOTO-OK",
+    "T-BRAKE-LINE-PHOTO-WARN",
+    "T-BRAKE-LINE-PHOTO-BAD",
+    "T-BRAKE-LINE-PHOTO-DETAIL1",
+    "H-BRAKE-LINE-PHOTO-LOC",
+    "H-BRAKE-LINE-PHOTO-ACCESS",
+    "H-BRAKE-LINE-PHOTO-OK",
+    "H-BRAKE-LINE-PHOTO-DETAIL1"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0107",
+    "PR0108",
+    "PR0109",
+    "PR0110",
+    "PR0111",
+    "PR0112",
+    "PR0113",
+    "PR0114",
+    "PR0115",
+    "PR0116",
+    "PR0117",
+    "PR0118"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-BRAKE-HOSE-PHOTO-LOC",
+      "gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+    },
+    {
+      "requirement_id": "T-BRAKE-HOSE-PHOTO-ACCESS",
+      "gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+    },
+    {
+      "requirement_id": "T-BRAKE-HOSE-PHOTO-DETAIL1",
+      "gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+    },
+    {
+      "requirement_id": "H-BRAKE-HOSE-PHOTO-LOC",
+      "gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+    },
+    {
+      "requirement_id": "H-BRAKE-HOSE-PHOTO-ACCESS",
+      "gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+    },
+    {
+      "requirement_id": "H-BRAKE-HOSE-PHOTO-DETAIL1",
+      "gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+    },
+    {
+      "requirement_id": "T-BRAKE-LINE-PHOTO-LOC",
+      "gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+    },
+    {
+      "requirement_id": "T-BRAKE-LINE-PHOTO-ACCESS",
+      "gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+    },
+    {
+      "requirement_id": "T-BRAKE-LINE-PHOTO-DETAIL1",
+      "gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+    },
+    {
+      "requirement_id": "H-BRAKE-LINE-PHOTO-LOC",
+      "gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+    },
+    {
+      "requirement_id": "H-BRAKE-LINE-PHOTO-ACCESS",
+      "gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+    },
+    {
+      "requirement_id": "H-BRAKE-LINE-PHOTO-DETAIL1",
+      "gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

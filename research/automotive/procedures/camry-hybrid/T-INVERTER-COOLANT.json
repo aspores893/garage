@@ -1,0 +1,530 @@
+{
+  "title": "Inverter coolant replacement",
+  "group": 4,
+  "location": "Separate inverter reservoir FULL/LOW and drain cock at lower radiator (GTY760406/GTY757452); engine circuit separate.",
+  "tools": "Toyota SLLC; 9 mm ID hose; Coolant pan >1.8 L; Clean funnel; Fitting undercover tools. Formal: Techstream active test (documented no-Techstream cycling alternative); Pressure tester with correct adapter for 122 kPa",
+  "steps": [
+    "Fully OFF and inverter circuit cold. Locate inverter reservoir/drain separately from engine coolant; use 9 mm ID hose and dedicated clean pan.",
+    "Remove cold cap; remove two screws and clip, lower No.1 undercover, attach hose to inverter drain cock.",
+    "Open cock, collect and measure drained fluid; close cock by hand, remove hose and restore cover. Do not reuse coolant.",
+    "Slowly fill separate inverter reservoir with fresh compatible SLLC to FULL, 1.8 L reference. Measure total added and ensure greater than measured drained amount as factory requires; not a license to overfill above FULL. Do not drive with air in circuit.",
+    "Qualified Techstream path: IG ON, Hybrid Control Active Test Activate Inverter Water Pump; operate/stop at one-minute intervals, replenish to FULL as air escapes, avoid moving/hot components.",
+    "Alternative documented no-Techstream path: grounded outdoors, switch READY, then OFF and replenish to FULL only while fully OFF. Repeat READY/OFF until complete; no engine compartment work in READY.",
+    "Bleed complete only when pump noise decreases and circulation improves. With power OFF adjust FULL, cap securely; no warning/leak, persistent noise or poor circulation requires qualified correction.",
+    "Required qualified 36323 inverter leak test 122 kPa, no pressure drop; restore cap and confirm final cold FULL, circulation, no warnings/leak, quantity added and safe disposal. Do not release before required checks."
+  ],
+  "acceptable": "Stable level and circulation",
+  "developing": "Persistent bubbles/noise",
+  "stop": "Hybrid warning, poor circulation, air remaining, leak; no driving",
+  "measurement": "1.8 L reference; 9 mm hose; pump on/off 1 minute; FULL line.",
+  "unresolved": "Qualified access, safe pump operation and mandatory 122 kPa leak inspection; no work under READY. Confirm actual drain and safe power-state setup.",
+  "kind": "replacement",
+  "suitability": "Qualified access, safe pump operation and mandatory 122 kPa leak inspection; no work under READY. Confirm actual drain and safe power-state setup.",
+  "consumables": "Toyota SLLC; clean dedicated equipment",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "T-INVERTER-COOLANT-P01",
+  "operation_id": "T-INVERTER-COOLANT",
+  "component_id": "T-INVERTER-COOLANT-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "T-INV",
+    "GEN",
+    "T-OFFLINE-24614",
+    "T-OFFLINE-24615",
+    "T-OFFLINE-24616",
+    "T-OFFLINE-36323",
+    "T-OM"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: T-OFFLINE-36323. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B11_completed_with_external_dependencies",
+  "execution_readiness": "advanced_professional_recommended",
+  "schedule": {
+    "fixed_milestones_miles": [],
+    "conditional_branches": [],
+    "explicit_long_term": true,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "Initial 150k miles/180 months, then every 50k/60 months, whichever first."
+  },
+  "purpose": "Inverter coolant replacement to maintain intended function and document condition or completed service.",
+  "preparation": "Fully cold, power OFF, exact power control coolant circuit and factory pump/bleed equipment.",
+  "final_checks": [
+    "Required qualified 36323 inverter leak test 122 kPa, no pressure drop; restore cap and confirm final cold FULL, circulation, no warnings/leak, quantity added and safe disposal. Do not release before required checks."
+  ],
+  "common_mistakes": [
+    "Confusing inverter and engine drains",
+    "running pump dry",
+    "touching orange high-voltage components."
+  ],
+  "specification_ids": [
+    "T-INVERTER-COOLANT-SPEC-1",
+    "T-INVERTER-COOLANT-SPEC-2",
+    "T-INVERTER-COOLANT-SPEC-3"
+  ],
+  "inspection_criteria_id": "T-INVERTER-COOLANT-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Fully OFF and inverter circuit cold. Locate inverter reservoir/drain separately from engine coolant; use 9 mm ID hose and dedicated clean pan.",
+      "phase": "action",
+      "id": "T-INVERTER-COOLANT-P01-STEP-01",
+      "component_id": "T-INVERTER-COOLANT-C01",
+      "location": "Separate inverter reservoir FULL/LOW and drain cock at lower radiator (GTY760406/GTY757452); engine circuit separate.",
+      "source_ids": [
+        "T-OFFLINE-24614",
+        "T-OM"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance if prerequisites or specified result absent.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-INVERTER-COOLANT-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24614",
+          "section": "GTY760406",
+          "finding": "Separate inverter reservoir cap/drain/undercover identified."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp447–448",
+          "finding": "US 50/50 SLLC or chemistry-matched equivalent, cold markings and hot cap warning."
+        }
+      ]
+    },
+    {
+      "action": "Remove cold cap; remove two screws and clip, lower No.1 undercover, attach hose to inverter drain cock.",
+      "phase": "action",
+      "id": "T-INVERTER-COOLANT-P01-STEP-01-02",
+      "component_id": "T-INVERTER-COOLANT-C01",
+      "location": "Separate inverter reservoir FULL/LOW and drain cock at lower radiator (GTY760406/GTY757452); engine circuit separate.",
+      "source_ids": [
+        "T-OFFLINE-24616",
+        "T-OFFLINE-24614"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [
+        "T-INVERTER-COOLANT-SPEC-2"
+      ],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance if prerequisites or specified result absent.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-INVERTER-COOLANT-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24616",
+          "section": "Inverter coolant replacement GTY757452/GTY754493/GTY771604",
+          "finding": "Cold 9 mm hose, hand-close, measured drainage not reused, add greater than drained, 1.8 L reference. IG Techstream pump 1-min intervals or READY/OFF cycles, add only OFF in no-tool path; quieter pump and improved circulation; FULL; required leak test."
+        },
+        {
+          "source_id": "T-OFFLINE-24614",
+          "section": "GTY760406",
+          "finding": "Separate inverter reservoir cap/drain/undercover identified."
+        }
+      ]
+    },
+    {
+      "action": "Open cock, collect and measure drained fluid; close cock by hand, remove hose and restore cover. Do not reuse coolant.",
+      "phase": "action",
+      "id": "T-INVERTER-COOLANT-P01-STEP-01-03",
+      "component_id": "T-INVERTER-COOLANT-C01",
+      "location": "Separate inverter reservoir FULL/LOW and drain cock at lower radiator (GTY760406/GTY757452); engine circuit separate.",
+      "source_ids": [
+        "T-OFFLINE-24616"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance if prerequisites or specified result absent.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-INVERTER-COOLANT-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24616",
+          "section": "Inverter coolant replacement GTY757452/GTY754493/GTY771604",
+          "finding": "Cold 9 mm hose, hand-close, measured drainage not reused, add greater than drained, 1.8 L reference. IG Techstream pump 1-min intervals or READY/OFF cycles, add only OFF in no-tool path; quieter pump and improved circulation; FULL; required leak test."
+        }
+      ]
+    },
+    {
+      "action": "Slowly fill separate inverter reservoir with fresh compatible SLLC to FULL, 1.8 L reference. Measure total added and ensure greater than measured drained amount as factory requires; not a license to overfill above FULL. Do not drive with air in circuit.",
+      "phase": "action",
+      "id": "T-INVERTER-COOLANT-P01-STEP-02",
+      "component_id": "T-INVERTER-COOLANT-C01",
+      "location": "Separate inverter reservoir FULL/LOW and drain cock at lower radiator (GTY760406/GTY757452); engine circuit separate.",
+      "source_ids": [
+        "T-OFFLINE-24616",
+        "T-OM"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [
+        "T-INVERTER-COOLANT-SPEC-1",
+        "T-INVERTER-COOLANT-SPEC-3"
+      ],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance if prerequisites or specified result absent.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-INVERTER-COOLANT-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24616",
+          "section": "Inverter coolant replacement GTY757452/GTY754493/GTY771604",
+          "finding": "Cold 9 mm hose, hand-close, measured drainage not reused, add greater than drained, 1.8 L reference. IG Techstream pump 1-min intervals or READY/OFF cycles, add only OFF in no-tool path; quieter pump and improved circulation; FULL; required leak test."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp447–448",
+          "finding": "US 50/50 SLLC or chemistry-matched equivalent, cold markings and hot cap warning."
+        }
+      ]
+    },
+    {
+      "action": "Qualified Techstream path: IG ON, Hybrid Control Active Test Activate Inverter Water Pump; operate/stop at one-minute intervals, replenish to FULL as air escapes, avoid moving/hot components.",
+      "phase": "decision",
+      "id": "T-INVERTER-COOLANT-P01-STEP-03",
+      "component_id": "T-INVERTER-COOLANT-C01",
+      "location": "Separate inverter reservoir FULL/LOW and drain cock at lower radiator (GTY760406/GTY757452); engine circuit separate.",
+      "source_ids": [
+        "T-OFFLINE-24616"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance if prerequisites or specified result absent.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-INVERTER-COOLANT-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24616",
+          "section": "Inverter coolant replacement GTY757452/GTY754493/GTY771604",
+          "finding": "Cold 9 mm hose, hand-close, measured drainage not reused, add greater than drained, 1.8 L reference. IG Techstream pump 1-min intervals or READY/OFF cycles, add only OFF in no-tool path; quieter pump and improved circulation; FULL; required leak test."
+        }
+      ]
+    },
+    {
+      "action": "Alternative documented no-Techstream path: grounded outdoors, switch READY, then OFF and replenish to FULL only while fully OFF. Repeat READY/OFF until complete; no engine compartment work in READY.",
+      "phase": "action",
+      "id": "T-INVERTER-COOLANT-P01-STEP-03-02",
+      "component_id": "T-INVERTER-COOLANT-C01",
+      "location": "Separate inverter reservoir FULL/LOW and drain cock at lower radiator (GTY760406/GTY757452); engine circuit separate.",
+      "source_ids": [
+        "T-OFFLINE-24616"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance if prerequisites or specified result absent.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-INVERTER-COOLANT-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24616",
+          "section": "Inverter coolant replacement GTY757452/GTY754493/GTY771604",
+          "finding": "Cold 9 mm hose, hand-close, measured drainage not reused, add greater than drained, 1.8 L reference. IG Techstream pump 1-min intervals or READY/OFF cycles, add only OFF in no-tool path; quieter pump and improved circulation; FULL; required leak test."
+        }
+      ]
+    },
+    {
+      "action": "Bleed complete only when pump noise decreases and circulation improves. With power OFF adjust FULL, cap securely; no warning/leak, persistent noise or poor circulation requires qualified correction.",
+      "phase": "action",
+      "id": "T-INVERTER-COOLANT-P01-STEP-04",
+      "component_id": "T-INVERTER-COOLANT-C01",
+      "location": "Separate inverter reservoir FULL/LOW and drain cock at lower radiator (GTY760406/GTY757452); engine circuit separate.",
+      "source_ids": [
+        "T-OFFLINE-24616"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance if prerequisites or specified result absent.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-INVERTER-COOLANT-P01-STEP-04",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24616",
+          "section": "Inverter coolant replacement GTY757452/GTY754493/GTY771604",
+          "finding": "Cold 9 mm hose, hand-close, measured drainage not reused, add greater than drained, 1.8 L reference. IG Techstream pump 1-min intervals or READY/OFF cycles, add only OFF in no-tool path; quieter pump and improved circulation; FULL; required leak test."
+        }
+      ]
+    },
+    {
+      "action": "Required qualified 36323 inverter leak test 122 kPa, no pressure drop; restore cap and confirm final cold FULL, circulation, no warnings/leak, quantity added and safe disposal. Do not release before required checks.",
+      "phase": "safety_gate",
+      "id": "T-INVERTER-COOLANT-P01-STEP-05",
+      "component_id": "T-INVERTER-COOLANT-C01",
+      "location": "Separate inverter reservoir FULL/LOW and drain cock at lower radiator (GTY760406/GTY757452); engine circuit separate.",
+      "source_ids": [
+        "T-OFFLINE-36323",
+        "T-OFFLINE-24616"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [
+        "T-INV-LEVEL-SPEC-1"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Qualified cooling-system pressure tester",
+      "completion_check": "Required final verification and actual completion recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-INVERTER-COOLANT-P01-STEP-05",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "T-OFFLINE-36323"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-36323",
+          "section": "Inverter coolant leak inspection",
+          "finding": "Qualified separate 122 kPa pressure check, no drop; restore reserve cap."
+        },
+        {
+          "source_id": "T-OFFLINE-24616",
+          "section": "Inverter coolant replacement GTY757452/GTY754493/GTY771604",
+          "finding": "Cold 9 mm hose, hand-close, measured drainage not reused, add greater than drained, 1.8 L reference. IG Techstream pump 1-min intervals or READY/OFF cycles, add only OFF in no-tool path; quieter pump and improved circulation; FULL; required leak test."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY",
+    "SHARED-WASTE"
+  ],
+  "tool_plan": {
+    "required": [
+      "Toyota SLLC",
+      "9 mm ID hose",
+      "Coolant pan >1.8 L",
+      "Clean funnel",
+      "Fitting undercover tools"
+    ],
+    "optional": [
+      "Graduated container"
+    ],
+    "formal_measurement_only": [
+      "Techstream active test (documented no-Techstream cycling alternative)",
+      "Pressure tester with correct adapter for 122 kPa"
+    ],
+    "verify_on_vehicle": [
+      "Actual drain/circuit and safe access."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "T-INVERTER-COOLANT-PHOTO-ACCESS",
+    "T-INVERTER-COOLANT-PHOTO-ACTION",
+    "T-INVERTER-COOLANT-PHOTO-DETAIL1",
+    "T-INVERTER-COOLANT-PHOTO-DETAIL2",
+    "T-INVERTER-COOLANT-PHOTO-DETAIL3",
+    "T-INVERTER-COOLANT-PHOTO-DRAIN",
+    "T-INVERTER-COOLANT-PHOTO-FILL",
+    "T-INVERTER-COOLANT-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Correct SLLC, FULL when cold, circulation improves and pump noise drops.",
+    "developing_or_attention": "Persistent bubbles, pump noise or level loss: recheck documented bleed.",
+    "stop_or_professional": "Inadequate circulation or hybrid warning: stop, qualified service.",
+    "misleading_appearances": "Engine circuit level is unrelated to inverter circuit.",
+    "inspection_limitations": "Qualified access, safe pump operation and mandatory 122 kPa leak inspection; no work under READY. Confirm actual drain and safe power-state setup.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "coolant_product",
+      "quantity_l",
+      "cold_level",
+      "pump_noise",
+      "circulation",
+      "leak_check"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Vehicle OFF and inverter circuit cold; remove reservoir cap; remove two screws and clip, lower No.1 undercover. Connect 9 mm ID hose to identified inverter drain cock. Loosen drain, collect and measure old coolant; do not reuse. Close cock by hand, remove hose, restore cover.",
+      "phase": "action",
+      "id": "T-INVERTER-COOLANT-P01-STEP-01",
+      "component_id": "T-INVERTER-COOLANT-C01",
+      "location": "Toyota independent inverter cooling loop and separate radiator drain",
+      "source_ids": [
+        "T-GUIDE",
+        "T-INV",
+        "GEN",
+        "T-OFFLINE-24614",
+        "T-OFFLINE-24615",
+        "T-OFFLINE-24616",
+        "T-OFFLINE-36323"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Fill inverter reservoir with fresh SLLC slowly to FULL, 1.8 L standard capacity. Factory instructs adding more than measured drain amount and removing air; no driving with trapped air.",
+      "phase": "action",
+      "id": "T-INVERTER-COOLANT-P01-STEP-02",
+      "component_id": "T-INVERTER-COOLANT-C01",
+      "location": "Toyota independent inverter cooling loop and separate radiator drain",
+      "source_ids": [
+        "T-GUIDE",
+        "T-INV",
+        "GEN",
+        "T-OFFLINE-24614",
+        "T-OFFLINE-24615",
+        "T-OFFLINE-24616",
+        "T-OFFLINE-36323"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Techstream method: IG ON, Hybrid Control active test Activate Inverter Water Pump; alternate pump on/off at 1-minute intervals, replenish reservoir to FULL. No-Techstream method: cycle READY then OFF and refill only with power OFF. Never work in engine compartment with READY on.",
+      "phase": "action",
+      "id": "T-INVERTER-COOLANT-P01-STEP-03",
+      "component_id": "T-INVERTER-COOLANT-C01",
+      "location": "Toyota independent inverter cooling loop and separate radiator drain",
+      "source_ids": [
+        "T-GUIDE",
+        "T-INV",
+        "GEN",
+        "T-OFFLINE-24614",
+        "T-OFFLINE-24615",
+        "T-OFFLINE-24616",
+        "T-OFFLINE-36323"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "When pump noise decreases and circulation improves, bleeding complete. Top to FULL, install cap, verify no leaks/warnings, document service. If circulation poor, stop and diagnose.",
+      "phase": "action",
+      "id": "T-INVERTER-COOLANT-P01-STEP-04",
+      "component_id": "T-INVERTER-COOLANT-C01",
+      "location": "Toyota independent inverter cooling loop and separate radiator drain",
+      "source_ids": [
+        "T-GUIDE",
+        "T-INV",
+        "GEN",
+        "T-OFFLINE-24614",
+        "T-OFFLINE-24615",
+        "T-OFFLINE-24616",
+        "T-OFFLINE-36323"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Qualified technician leak test uses 122 kPa on the appropriate circuit, factory article 36323; pressure must not drop. Cool down before opening any cap.",
+      "phase": "action",
+      "id": "T-INVERTER-COOLANT-P01-STEP-05",
+      "component_id": "T-INVERTER-COOLANT-C01",
+      "location": "Toyota independent inverter cooling loop and separate radiator drain",
+      "source_ids": [
+        "T-GUIDE",
+        "T-INV",
+        "GEN",
+        "T-OFFLINE-24614",
+        "T-OFFLINE-24615",
+        "T-OFFLINE-24616",
+        "T-OFFLINE-36323"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "coolant_product",
+    "quantity_l",
+    "cold_level",
+    "pump_noise",
+    "circulation",
+    "leak_check"
+  ],
+  "completion_pass_status": "B11 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "coolant_product",
+      "quantity_l",
+      "cold_level",
+      "pump_noise",
+      "circulation",
+      "leak_check"
+    ],
+    "required_outcome": "All specified drain/refill, bleed, actual required final leak/condition checks and qualified gate satisfied; no reset before completion.",
+    "final_checks": [
+      "Required qualified 36323 inverter leak test 122 kPa, no pressure drop; restore cap and confirm final cold FULL, circulation, no warnings/leak, quantity added and safe disposal. Do not release before required checks."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "T-INVERTER-COOLANT-P01-STEP-05"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

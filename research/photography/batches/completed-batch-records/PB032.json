@@ -1,0 +1,96 @@
+{
+  "batch_id": "PB032",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-INV-LEVEL-PHOTO-LOC",
+    "T-INV-LEVEL-PHOTO-ACCESS",
+    "T-INV-LEVEL-PHOTO-OK",
+    "T-INV-LEVEL-PHOTO-WARN",
+    "T-INV-LEVEL-PHOTO-BAD",
+    "T-INV-LEVEL-PHOTO-ACTION",
+    "T-INV-LEVEL-PHOTO-FREEZE",
+    "T-INV-LEVEL-PHOTO-REFRACT",
+    "T-INV-LEVEL-PHOTO-RESERVOIR-MARK",
+    "T-COOL-HOSE-PHOTO-LOC",
+    "T-COOL-HOSE-PHOTO-ACCESS",
+    "T-COOL-HOSE-PHOTO-OK",
+    "T-COOL-HOSE-PHOTO-WARN",
+    "T-COOL-HOSE-PHOTO-BAD",
+    "T-COOL-HOSE-PHOTO-DETAIL1",
+    "H-COOL-HOSE-PHOTO-LOC",
+    "H-COOL-HOSE-PHOTO-ACCESS",
+    "H-COOL-HOSE-PHOTO-OK",
+    "H-COOL-HOSE-PHOTO-DETAIL1"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0270",
+    "PR0271",
+    "PR0272",
+    "PR0273",
+    "PR0274",
+    "PR0275",
+    "PR0276",
+    "PR0277",
+    "PR0278",
+    "PR0279",
+    "PR0280",
+    "PR0281"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-INV-LEVEL-PHOTO-OK",
+      "gap": "Video lead only; no verified normal or empty inverter tank frame."
+    },
+    {
+      "requirement_id": "T-INV-LEVEL-PHOTO-BAD",
+      "gap": "Video lead only; no verified normal or empty inverter tank frame."
+    },
+    {
+      "requirement_id": "T-INV-LEVEL-PHOTO-FREEZE",
+      "gap": "Real eyepiece scale and sample placement available but no verified calibrated inverter coolant sample."
+    },
+    {
+      "requirement_id": "T-INV-LEVEL-PHOTO-REFRACT",
+      "gap": "Real eyepiece scale and sample placement available but no verified calibrated inverter coolant sample."
+    },
+    {
+      "requirement_id": "T-INV-LEVEL-PHOTO-RESERVOIR-MARK",
+      "gap": "Factory mark diagram inspected; actual legible installed markings still absent."
+    },
+    {
+      "requirement_id": "T-COOL-HOSE-PHOTO-LOC",
+      "gap": "Some context available, but exact routing/access not fully visible."
+    },
+    {
+      "requirement_id": "T-COOL-HOSE-PHOTO-ACCESS",
+      "gap": "Some context available, but exact routing/access not fully visible."
+    },
+    {
+      "requirement_id": "T-COOL-HOSE-PHOTO-DETAIL1",
+      "gap": "Some context available, but exact routing/access not fully visible."
+    },
+    {
+      "requirement_id": "H-COOL-HOSE-PHOTO-LOC",
+      "gap": "Some context available, but exact routing/access not fully visible."
+    },
+    {
+      "requirement_id": "H-COOL-HOSE-PHOTO-ACCESS",
+      "gap": "Some context available, but exact routing/access not fully visible."
+    },
+    {
+      "requirement_id": "H-COOL-HOSE-PHOTO-DETAIL1",
+      "gap": "Some context available, but exact routing/access not fully visible."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

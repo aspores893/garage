@@ -1,0 +1,1522 @@
+{
+  "schema_version": 1,
+  "baseline": "homebase-garage-automotive-research-audited.zip",
+  "ledger": "coverage/verification-ledger.json",
+  "policy": "Resume first pending operation in current batch; do not reopen closed operations without a specific discrepancy. Save each operation and batch. Use acquired manuals selectively, never treat existence of a field as evidence.",
+  "batches": [
+    {
+      "id": "B01",
+      "title": "Air filtration and hybrid cooling intake",
+      "operation_ids": [
+        "T-AIR-FILTER",
+        "T-AIR-FILTER-INSPECT",
+        "H-AIR-FILTER",
+        "T-CABIN-FILTER",
+        "H-CABIN-FILTER",
+        "T-HV-INTAKE",
+        "T-HV-CLEAN"
+      ],
+      "status": "Completed"
+    },
+    {
+      "id": "B02",
+      "title": "Grounded wheels and tire pressure systems",
+      "operation_ids": [
+        "T-PRESSURE",
+        "H-PRESSURE",
+        "T-TREAD",
+        "H-TREAD",
+        "T-TPMS",
+        "H-TPMS",
+        "T-WHEEL-NUT"
+      ],
+      "status": "Completed"
+    },
+    {
+      "id": "B03",
+      "title": "Lifting, wheel rotation and wheel fastening",
+      "operation_ids": [
+        "T-LIFT",
+        "H-LIFT",
+        "T-ROTATE",
+        "H-ROTATE"
+      ],
+      "status": "Completed"
+    },
+    {
+      "id": "B04",
+      "title": "Brake friction inspection and brake hardware",
+      "operation_ids": [
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-BRAKE-MEASURE",
+        "H-PADS",
+        "H-ROTORS",
+        "H-CALIPER"
+      ],
+      "status": "Completed"
+    },
+    {
+      "id": "B05",
+      "title": "Brake hydraulic inspection and function",
+      "operation_ids": [
+        "T-BRAKE-HOSE",
+        "H-BRAKE-HOSE",
+        "T-BRAKE-LINE",
+        "H-BRAKE-LINE",
+        "T-BRAKE-LEVEL",
+        "H-BRAKE-LEVEL",
+        "T-BRAKE-PEDAL",
+        "T-BRAKE-FUNCTION",
+        "T-PARK-BRAKE",
+        "H-PARK-BRAKE"
+      ],
+      "status": "Completed"
+    },
+    {
+      "id": "B06",
+      "title": "Engine oil service and oil level",
+      "operation_ids": [
+        "T-OIL",
+        "T-OIL-FILTER",
+        "T-OIL-LEVEL",
+        "H-OIL",
+        "H-OIL-FILTER",
+        "H-OIL-LEVEL"
+      ],
+      "status": "Completed"
+    },
+    {
+      "id": "B07",
+      "title": "Steering inspection",
+      "operation_ids": [
+        "T-RACK",
+        "T-RACK-BOOT",
+        "T-TIE-ROD",
+        "T-STEERING-WHEEL",
+        "H-RACK",
+        "H-RACK-BOOT",
+        "H-TIE-ROD"
+      ],
+      "status": "Completed"
+    },
+    {
+      "id": "B08",
+      "title": "Suspension and drive axle inspections",
+      "operation_ids": [
+        "T-BALL-JOINT",
+        "H-BALL-JOINT",
+        "T-CV-BOOT",
+        "H-CV-BOOT",
+        "H-SUSPENSION",
+        "H-SUSPENSION-ARM",
+        "H-SUSPENSION-LINK",
+        "H-SUSPENSION-SPRING",
+        "H-SUSPENSION-STRUT"
+      ],
+      "status": "Completed"
+    },
+    {
+      "id": "B09",
+      "title": "Underbody and chassis inspections",
+      "operation_ids": [
+        "T-EXHAUST",
+        "H-EXHAUST",
+        "T-FUEL-LINES",
+        "H-FUEL-LINES",
+        "T-FUEL-CAP",
+        "T-TANK-BAND",
+        "T-VAPOR-HOSE",
+        "T-FASTENERS",
+        "T-TRANS-LEAK",
+        "H-TRANS-LEAK"
+      ],
+      "status": "Completed"
+    },
+    {
+      "id": "B10",
+      "title": "Cooling system inspection and belt",
+      "operation_ids": [
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "H-COOL-LEVEL",
+        "T-COOL-HOSE",
+        "H-COOL-HOSE",
+        "T-RADIATOR",
+        "H-RADIATOR",
+        "H-BELT"
+      ],
+      "status": "Completed"
+    },
+    {
+      "id": "B11",
+      "title": "Coolant and hydraulic fluid service",
+      "operation_ids": [
+        "T-ENGINE-COOLANT",
+        "T-INVERTER-COOLANT",
+        "H-ENGINE-COOLANT",
+        "H-BRAKE-FLUID"
+      ],
+      "status": "Completed"
+    },
+    {
+      "id": "B12",
+      "title": "Drivetrain fluid service and condition checks",
+      "operation_ids": [
+        "T-TRANS-FLUID",
+        "H-TRANS-FLUID",
+        "H-CVT-LEVEL",
+        "H-DIFF-FLUID",
+        "H-DIFF-LEVEL"
+      ],
+      "status": "Completed"
+    },
+    {
+      "id": "B13",
+      "title": "Engine ignition, idle and valve maintenance",
+      "operation_ids": [
+        "T-PLUGS",
+        "H-PLUGS",
+        "H-IDLE",
+        "H-VALVE-CLEARANCE",
+        "H-VALVE-ADJUST"
+      ],
+      "status": "Completed"
+    },
+    {
+      "id": "B14",
+      "title": "Grounded exterior and electrical owner checks",
+      "operation_ids": [
+        "T-WASHER",
+        "H-WASHER",
+        "T-WIPERS",
+        "H-WIPERS",
+        "T-BATTERY",
+        "H-BATTERY",
+        "T-LAMPS",
+        "H-LAMPS",
+        "T-LEAK-GROUND"
+      ],
+      "status": "Completed"
+    },
+    {
+      "id": "B15",
+      "title": "Cabin and body safety checks",
+      "operation_ids": [
+        "T-MAT",
+        "T-ACCEL-PEDAL",
+        "T-PARK-MECH",
+        "T-HEADREST",
+        "T-WARNINGS",
+        "T-SEAT-BELT",
+        "T-SEAT",
+        "T-DOORS",
+        "T-HOOD"
+      ],
+      "status": "Completed"
+    },
+    {
+      "id": "B16",
+      "title": "Maintenance reminder and regional exception",
+      "operation_ids": [
+        "T-RESET",
+        "H-RESET",
+        "T-ADDITIVE"
+      ],
+      "status": "Completed"
+    }
+  ],
+  "operation_ids": [
+    "T-AIR-FILTER",
+    "T-AIR-FILTER-INSPECT",
+    "H-AIR-FILTER",
+    "T-CABIN-FILTER",
+    "H-CABIN-FILTER",
+    "T-HV-INTAKE",
+    "T-HV-CLEAN",
+    "T-PRESSURE",
+    "H-PRESSURE",
+    "T-TREAD",
+    "H-TREAD",
+    "T-TPMS",
+    "H-TPMS",
+    "T-WHEEL-NUT",
+    "T-LIFT",
+    "H-LIFT",
+    "T-ROTATE",
+    "H-ROTATE",
+    "T-PADS",
+    "T-ROTORS",
+    "T-CALIPER",
+    "T-BRAKE-MEASURE",
+    "H-PADS",
+    "H-ROTORS",
+    "H-CALIPER",
+    "T-BRAKE-HOSE",
+    "H-BRAKE-HOSE",
+    "T-BRAKE-LINE",
+    "H-BRAKE-LINE",
+    "T-BRAKE-LEVEL",
+    "H-BRAKE-LEVEL",
+    "T-BRAKE-PEDAL",
+    "T-BRAKE-FUNCTION",
+    "T-PARK-BRAKE",
+    "H-PARK-BRAKE",
+    "T-OIL",
+    "T-OIL-FILTER",
+    "T-OIL-LEVEL",
+    "H-OIL",
+    "H-OIL-FILTER",
+    "H-OIL-LEVEL",
+    "T-RACK",
+    "T-RACK-BOOT",
+    "T-TIE-ROD",
+    "T-STEERING-WHEEL",
+    "H-RACK",
+    "H-RACK-BOOT",
+    "H-TIE-ROD",
+    "T-BALL-JOINT",
+    "H-BALL-JOINT",
+    "T-CV-BOOT",
+    "H-CV-BOOT",
+    "H-SUSPENSION",
+    "H-SUSPENSION-ARM",
+    "H-SUSPENSION-LINK",
+    "H-SUSPENSION-SPRING",
+    "H-SUSPENSION-STRUT",
+    "T-EXHAUST",
+    "H-EXHAUST",
+    "T-FUEL-LINES",
+    "H-FUEL-LINES",
+    "T-FUEL-CAP",
+    "T-TANK-BAND",
+    "T-VAPOR-HOSE",
+    "T-FASTENERS",
+    "T-TRANS-LEAK",
+    "H-TRANS-LEAK",
+    "T-COOL-LEVEL",
+    "T-INV-LEVEL",
+    "H-COOL-LEVEL",
+    "T-COOL-HOSE",
+    "H-COOL-HOSE",
+    "T-RADIATOR",
+    "H-RADIATOR",
+    "H-BELT",
+    "T-ENGINE-COOLANT",
+    "T-INVERTER-COOLANT",
+    "H-ENGINE-COOLANT",
+    "H-BRAKE-FLUID",
+    "T-TRANS-FLUID",
+    "H-TRANS-FLUID",
+    "H-CVT-LEVEL",
+    "H-DIFF-FLUID",
+    "H-DIFF-LEVEL",
+    "T-PLUGS",
+    "H-PLUGS",
+    "H-IDLE",
+    "H-VALVE-CLEARANCE",
+    "H-VALVE-ADJUST",
+    "T-WASHER",
+    "H-WASHER",
+    "T-WIPERS",
+    "H-WIPERS",
+    "T-BATTERY",
+    "H-BATTERY",
+    "T-LAMPS",
+    "H-LAMPS",
+    "T-LEAK-GROUND",
+    "T-MAT",
+    "T-ACCEL-PEDAL",
+    "T-PARK-MECH",
+    "T-HEADREST",
+    "T-WARNINGS",
+    "T-SEAT-BELT",
+    "T-SEAT",
+    "T-DOORS",
+    "T-HOOD",
+    "T-RESET",
+    "H-RESET",
+    "T-ADDITIVE"
+  ],
+  "completed_batches": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B10",
+    "B11",
+    "B12",
+    "B13",
+    "B14",
+    "B15",
+    "B16"
+  ],
+  "pending_batches": [],
+  "operation_status": {
+    "T-ADDITIVE": "Completed with external dependencies",
+    "T-AIR-FILTER": "Completed with external dependencies",
+    "T-BALL-JOINT": "Completed with external dependencies",
+    "T-BRAKE-HOSE": "Completed with external dependencies",
+    "T-BRAKE-LEVEL": "Completed with external dependencies",
+    "T-BRAKE-LINE": "Completed with external dependencies",
+    "T-BRAKE-MEASURE": "Completed with external dependencies",
+    "T-CABIN-FILTER": "Completed with external dependencies",
+    "T-CALIPER": "Completed with external dependencies",
+    "T-COOL-HOSE": "Completed with external dependencies",
+    "T-COOL-LEVEL": "Completed with external dependencies",
+    "T-CV-BOOT": "Completed with external dependencies",
+    "T-ENGINE-COOLANT": "Completed with external dependencies",
+    "T-EXHAUST": "Completed with external dependencies",
+    "T-FASTENERS": "Completed with external dependencies",
+    "T-FUEL-CAP": "Completed with external dependencies",
+    "T-FUEL-LINES": "Completed with external dependencies",
+    "T-HV-CLEAN": "Completed with external dependencies",
+    "T-HV-INTAKE": "Completed with external dependencies",
+    "T-INV-LEVEL": "Completed with external dependencies",
+    "T-INVERTER-COOLANT": "Completed with external dependencies",
+    "T-MAT": "Completed with external dependencies",
+    "T-OIL": "Completed with external dependencies",
+    "T-OIL-FILTER": "Completed with external dependencies",
+    "T-OIL-LEVEL": "Completed",
+    "T-PADS": "Completed with external dependencies",
+    "T-PARK-BRAKE": "Completed with external dependencies",
+    "T-PLUGS": "Completed with external dependencies",
+    "T-PRESSURE": "Completed with external dependencies",
+    "T-RACK": "Completed with external dependencies",
+    "T-RACK-BOOT": "Completed with external dependencies",
+    "T-RADIATOR": "Completed with external dependencies",
+    "T-RESET": "Completed with external dependencies",
+    "T-ROTATE": "Completed with external dependencies",
+    "T-ROTORS": "Completed with external dependencies",
+    "T-TANK-BAND": "Completed with external dependencies",
+    "T-TIE-ROD": "Completed with external dependencies",
+    "T-TPMS": "Completed with external dependencies",
+    "T-TRANS-FLUID": "Completed with external dependencies",
+    "T-TRANS-LEAK": "Completed with external dependencies",
+    "T-TREAD": "Completed with external dependencies",
+    "T-VAPOR-HOSE": "Completed with external dependencies",
+    "T-WASHER": "Completed with external dependencies",
+    "T-WIPERS": "Completed with external dependencies",
+    "T-BATTERY": "Completed with external dependencies",
+    "T-LAMPS": "Completed with external dependencies",
+    "T-LIFT": "Completed with external dependencies",
+    "H-AIR-FILTER": "Completed with external dependencies",
+    "H-BALL-JOINT": "Completed with external dependencies",
+    "H-BELT": "Completed with external dependencies",
+    "H-BRAKE-FLUID": "Completed with external dependencies",
+    "H-BRAKE-HOSE": "Completed with external dependencies",
+    "H-BRAKE-LEVEL": "Completed with external dependencies",
+    "H-BRAKE-LINE": "Completed with external dependencies",
+    "H-CABIN-FILTER": "Completed with external dependencies",
+    "H-CALIPER": "Completed with external dependencies",
+    "H-COOL-HOSE": "Completed with external dependencies",
+    "H-COOL-LEVEL": "Completed with external dependencies",
+    "H-CV-BOOT": "Completed with external dependencies",
+    "H-DIFF-FLUID": "Completed with external dependencies",
+    "H-ENGINE-COOLANT": "Completed with external dependencies",
+    "H-EXHAUST": "Completed with external dependencies",
+    "H-FUEL-LINES": "Completed with external dependencies",
+    "H-IDLE": "Completed with external dependencies",
+    "H-OIL": "Completed with external dependencies",
+    "H-OIL-FILTER": "Completed with external dependencies",
+    "H-OIL-LEVEL": "Completed",
+    "H-PADS": "Completed with external dependencies",
+    "H-PARK-BRAKE": "Completed with external dependencies",
+    "H-PLUGS": "Completed with external dependencies",
+    "H-PRESSURE": "Completed with external dependencies",
+    "H-RACK": "Completed with external dependencies",
+    "H-RACK-BOOT": "Completed with external dependencies",
+    "H-RADIATOR": "Completed with external dependencies",
+    "H-RESET": "Completed with external dependencies",
+    "H-ROTATE": "Completed with external dependencies",
+    "H-ROTORS": "Completed with external dependencies",
+    "H-SUSPENSION": "Completed with external dependencies",
+    "H-SUSPENSION-ARM": "Completed with external dependencies",
+    "H-SUSPENSION-LINK": "Completed with external dependencies",
+    "H-SUSPENSION-SPRING": "Completed with external dependencies",
+    "H-SUSPENSION-STRUT": "Completed with external dependencies",
+    "H-TIE-ROD": "Completed with external dependencies",
+    "H-TPMS": "Completed with external dependencies",
+    "H-TRANS-FLUID": "Completed with external dependencies",
+    "H-TRANS-LEAK": "Completed with external dependencies",
+    "H-TREAD": "Completed with external dependencies",
+    "H-VALVE-ADJUST": "Completed with external dependencies",
+    "H-VALVE-CLEARANCE": "Completed with external dependencies",
+    "H-WASHER": "Completed with external dependencies",
+    "H-WIPERS": "Completed with external dependencies",
+    "H-BATTERY": "Completed with external dependencies",
+    "H-LAMPS": "Completed with external dependencies",
+    "H-LIFT": "Completed with external dependencies",
+    "T-AIR-FILTER-INSPECT": "Completed with external dependencies",
+    "H-CVT-LEVEL": "Completed with external dependencies",
+    "H-DIFF-LEVEL": "Completed with external dependencies",
+    "T-ACCEL-PEDAL": "Completed",
+    "T-PARK-MECH": "Completed with external dependencies",
+    "T-BRAKE-PEDAL": "Completed with external dependencies",
+    "T-BRAKE-FUNCTION": "Completed",
+    "T-HEADREST": "Completed with external dependencies",
+    "T-WARNINGS": "Completed with external dependencies",
+    "T-SEAT-BELT": "Completed",
+    "T-SEAT": "Completed with external dependencies",
+    "T-STEERING-WHEEL": "Completed",
+    "T-DOORS": "Completed",
+    "T-HOOD": "Completed",
+    "T-LEAK-GROUND": "Completed",
+    "T-WHEEL-NUT": "Completed with external dependencies"
+  },
+  "unresolved_deficiencies": [],
+  "external_dependencies": [
+    {
+      "operation_id": "T-ADDITIVE",
+      "field": "vehicle_applicability",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual operating region; exact additive product label if regional condition changes.",
+      "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion."
+    },
+    {
+      "operation_id": "T-AIR-FILTER",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "VIN/airbox and installed element type/cleanability before selecting new element or reusing. No need to disconnect intake duct for routine path.",
+      "resolution": "Check VIN/installed assembly or filter manufacturer marking before part purchase; dealer branch if required."
+    },
+    {
+      "operation_id": "T-BALL-JOINT",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified safely supported loaded/strong movement test; actual jack/stands setup not approved for strong shaking or partly loaded test.",
+      "resolution": "Qualified verified access and applicable formal inspection; record unobserved checks pending."
+    },
+    {
+      "operation_id": "T-BRAKE-HOSE",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Actual safe access, installed component and required qualified inspection of hidden sections and any needed hydraulic fitting evaluation.",
+      "resolution": "Use verified applicable safe access or qualified professional; record missing required outcomes, do not count incomplete check."
+    },
+    {
+      "operation_id": "T-BRAKE-LEVEL",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Actual safe access, installed component and required qualified condition/controlled level adjustment if needed.",
+      "resolution": "Use verified applicable safe access or qualified professional; record missing required outcomes, do not count incomplete check."
+    },
+    {
+      "operation_id": "T-BRAKE-LINE",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Actual safe access, installed component and required qualified inspection of hidden sections and any needed hydraulic fitting evaluation.",
+      "resolution": "Use verified applicable safe access or qualified professional; record missing required outcomes, do not count incomplete check."
+    },
+    {
+      "operation_id": "T-BRAKE-MEASURE",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Required measurements or inspection of obscured components; manufacturer qualified technician and ECB/EPB isolation for intrusive measurement.",
+      "resolution": "Qualified service with exact applicable factory method; log actual readings/coverage."
+    },
+    {
+      "operation_id": "T-BRAKE-MEASURE",
+      "field": "vehicle_applicability",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual installed brake assembly/aftermarket substitutions.",
+      "resolution": "Compare installed assembly and applicable service reference before relying on specifications."
+    },
+    {
+      "operation_id": "T-BRAKE-MEASURE",
+      "field": "tools_and_equipment",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual access, appropriate gauge/micrometer range and resolution, qualified support/fixture and tool fit.",
+      "resolution": "Confirm actual tools and safe access; qualified shop if not available."
+    },
+    {
+      "operation_id": "T-CABIN-FILTER",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "VIN and actual filter shape/marking; confirm damper/lid retainers are intact.",
+      "resolution": "Check VIN/installed assembly or filter manufacturer marking before part purchase; dealer branch if required."
+    },
+    {
+      "operation_id": "T-CALIPER",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Required measurements or inspection of obscured components; manufacturer qualified technician and ECB/EPB isolation for intrusive measurement.",
+      "resolution": "Qualified service with exact applicable factory method; log actual readings/coverage."
+    },
+    {
+      "operation_id": "T-CALIPER",
+      "field": "vehicle_applicability",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual installed brake assembly/aftermarket substitutions.",
+      "resolution": "Compare installed assembly and applicable service reference before relying on specifications."
+    },
+    {
+      "operation_id": "T-CALIPER",
+      "field": "tools_and_equipment",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual access, appropriate gauge/micrometer range and resolution, qualified support/fixture and tool fit.",
+      "resolution": "Confirm actual tools and safe access; qualified shop if not available."
+    },
+    {
+      "operation_id": "T-COOL-HOSE",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified concealed component inspection and any necessary disassembly, leak testing or cleaning; no forced reach near fans.",
+      "resolution": "Qualified concealed inspection/cleaning if needed."
+    },
+    {
+      "operation_id": "T-COOL-LEVEL",
+      "field": "measurement_techniques",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified cap/filler condition and freeze-point check if safe representative sample cannot be obtained; recurring/hidden leakage and separate pressure testing require appropriate equipment and exact source procedure.",
+      "resolution": "Use correct calibrated instrument and safely representative sampling; qualified testing if inaccessible."
+    },
+    {
+      "operation_id": "T-CV-BOOT",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Safe access to entire boot circumference including concealed inner surfaces.",
+      "resolution": "Qualified verified access and applicable formal inspection; record unobserved checks pending."
+    },
+    {
+      "operation_id": "T-ENGINE-COOLANT",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified service: Techstream inspection mode, pump speed check, hot operating state/pressure leak test and approved access. Confirm actual EGR connector configuration.",
+      "resolution": "Qualified service or approved supervised setup as specified; all required checks documented."
+    },
+    {
+      "operation_id": "T-ENGINE-COOLANT",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual EGR connector/undercover geometry and approved access.",
+      "resolution": "Confirm exact actual configuration and matching fitment before work."
+    },
+    {
+      "operation_id": "T-EXHAUST",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified safe access for hidden/underside checks; no jack-only work. If leak/tightness or concealed catalyst/shield cannot be confirmed, qualified inspection. Never run in enclosed garage.",
+      "resolution": "Qualified access and applicable inspection; unobserved required areas remain pending."
+    },
+    {
+      "operation_id": "T-FASTENERS",
+      "field": "specifications_and_torque_values",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual production date, matching seat and member fasteners/diagrams; both relevant front-member branches 26972/26973 checked; approved equipment and qualified service as appropriate.",
+      "resolution": "Confirm installed build and exact hardware, then qualified check with applicable source."
+    },
+    {
+      "operation_id": "T-FASTENERS",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Actual production date, matching seat and member fasteners/diagrams; both relevant front-member branches 26972/26973 checked; approved equipment and qualified service as appropriate.",
+      "resolution": "Confirm installed build and exact hardware, then qualified check with applicable source."
+    },
+    {
+      "operation_id": "T-FUEL-CAP",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual installed cap ID/VIN if replacement required.",
+      "resolution": "Match ID and applicable part before replacing."
+    },
+    {
+      "operation_id": "T-FUEL-LINES",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified safe access for hidden/underside checks; no jack-only work. Fuel odor/leak or questionable connection: qualified fuel system evaluation; no opening or pressure cycling during routine owner inspection.",
+      "resolution": "Qualified access and applicable inspection; unobserved required areas remain pending."
+    },
+    {
+      "operation_id": "T-HV-CLEAN",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual trim clips, mesh integrity and warning condition checked in session; dealer confirms correct filter and battery chemistry only if replacement/technician reset needed.",
+      "resolution": "Check VIN/installed assembly or filter manufacturer marking before part purchase; dealer branch if required."
+    },
+    {
+      "operation_id": "T-HV-INTAKE",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual trim clips, mesh integrity and warning condition checked in session; dealer confirms correct filter and battery chemistry only if replacement/technician reset needed.",
+      "resolution": "Check VIN/installed assembly or filter manufacturer marking before part purchase; dealer branch if required."
+    },
+    {
+      "operation_id": "T-INV-LEVEL",
+      "field": "measurement_techniques",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified cap/filler condition and freeze-point check if safe representative sample cannot be obtained; recurring/hidden leakage and separate pressure testing require appropriate equipment and exact source procedure.",
+      "resolution": "Use correct calibrated instrument and safely representative sampling; qualified testing if inaccessible."
+    },
+    {
+      "operation_id": "T-INVERTER-COOLANT",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified access, safe pump operation and mandatory 122 kPa leak inspection; no work under READY. Confirm actual drain and safe power-state setup.",
+      "resolution": "Qualified service or approved supervised setup as specified; all required checks documented."
+    },
+    {
+      "operation_id": "T-INVERTER-COOLANT",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual drain/circuit and safe access.",
+      "resolution": "Confirm exact actual configuration and matching fitment before work."
+    },
+    {
+      "operation_id": "T-MAT",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual installed mat designed for 2021 Camry driver position and every matching retaining hook.",
+      "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion."
+    },
+    {
+      "operation_id": "T-OIL",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Verified safe support, access and running leak-check capability; Techstream inspection-mode capability.",
+      "resolution": "Use approved qualified setup or shop; no jack-only work or unsupported running inspection."
+    },
+    {
+      "operation_id": "T-OIL",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual VIN-compatible drain washer and filter and matching tools; production date and applicable oil certification",
+      "resolution": "Confirm installed parts/date and catalog fit before draining; do not infer wrench size from washer diameter."
+    },
+    {
+      "operation_id": "T-OIL-FILTER",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual filter part and wrench fit, compatible replacement instructions.",
+      "resolution": "Verify VIN, installed filter and replacement labeling before removing."
+    },
+    {
+      "operation_id": "T-OIL-FILTER",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Safe running leak-check and support capability per T-OIL.",
+      "resolution": "Use qualified oil-service path when not available; verify actual running leak check."
+    },
+    {
+      "operation_id": "T-PADS",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Required measurements or inspection of obscured components; manufacturer qualified technician and ECB/EPB isolation for intrusive measurement.",
+      "resolution": "Qualified service with exact applicable factory method; log actual readings/coverage."
+    },
+    {
+      "operation_id": "T-PADS",
+      "field": "vehicle_applicability",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual installed brake assembly/aftermarket substitutions.",
+      "resolution": "Compare installed assembly and applicable service reference before relying on specifications."
+    },
+    {
+      "operation_id": "T-PADS",
+      "field": "tools_and_equipment",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual access, appropriate gauge/micrometer range and resolution, qualified support/fixture and tool fit.",
+      "resolution": "Confirm actual tools and safe access; qualified shop if not available."
+    },
+    {
+      "operation_id": "T-PARK-BRAKE",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Actual safe access, installed component and required qualified holding or actuator evaluation.",
+      "resolution": "Use verified applicable safe access or qualified professional; record missing required outcomes, do not count incomplete check."
+    },
+    {
+      "operation_id": "T-PLUGS",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual plug fitment/hex profile and condition; catalog 14 mm for named original, 8 mm factory coil bolt.",
+      "resolution": "Confirm actual configuration or obtain qualified service evidence before completing operation."
+    },
+    {
+      "operation_id": "T-PLUGS",
+      "field": "completion_checks",
+      "status": "Requires professional evaluation",
+      "missing": "Hybrid OFF/key away before access; qualified conditional Techstream pre/post checks and learning if indicated.",
+      "resolution": "Confirm actual configuration or obtain qualified service evidence before completing operation."
+    },
+    {
+      "operation_id": "T-PRESSURE",
+      "field": "specifications_and_torque_values",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual door placard front/rear/spare targets and tire size/fitment; approved target for nonstandard tires.",
+      "resolution": "Read actual placard/sidewall/interface/hardware and record configuration before work; if nonstandard, verify approved fitment or consult qualified professional."
+    },
+    {
+      "operation_id": "T-RACK",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Safe access to hidden steering components and qualified movement/looseness assessment where required.",
+      "resolution": "Use approved lift/work setup and qualified technician; owner visual preview alone does not satisfy inaccessible or required functional checks."
+    },
+    {
+      "operation_id": "T-RACK-BOOT",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Safe access to hidden steering components and qualified movement/looseness assessment where required.",
+      "resolution": "Use approved lift/work setup and qualified technician; owner visual preview alone does not satisfy inaccessible or required functional checks."
+    },
+    {
+      "operation_id": "T-RADIATOR",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified concealed component inspection and any necessary disassembly, leak testing or cleaning; no forced reach near fans.",
+      "resolution": "Qualified concealed inspection/cleaning if needed."
+    },
+    {
+      "operation_id": "T-RESET",
+      "field": "vehicle_applicability",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual MID variant; use correct settings controls.",
+      "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion."
+    },
+    {
+      "operation_id": "T-ROTATE",
+      "field": "access_requirements",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Verified all-wheel support setup.",
+      "resolution": "Confirm safe equipment/geometry using lifting operation or use tire shop."
+    },
+    {
+      "operation_id": "T-ROTATE",
+      "field": "tools_and_equipment",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual installed nut/socket or lock key and torque-wrench suitability.",
+      "resolution": "Test exact socket fit and verify equipment range."
+    },
+    {
+      "operation_id": "T-ROTATE",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual tire/wheel/nut fit and orientation.",
+      "resolution": "Inspect actual markings and compatible seat; confirm nonstandard fitment with qualified tire professional."
+    },
+    {
+      "operation_id": "T-ROTORS",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Required measurements or inspection of obscured components; manufacturer qualified technician and ECB/EPB isolation for intrusive measurement.",
+      "resolution": "Qualified service with exact applicable factory method; log actual readings/coverage."
+    },
+    {
+      "operation_id": "T-ROTORS",
+      "field": "vehicle_applicability",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual installed brake assembly/aftermarket substitutions.",
+      "resolution": "Compare installed assembly and applicable service reference before relying on specifications."
+    },
+    {
+      "operation_id": "T-ROTORS",
+      "field": "tools_and_equipment",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual access, appropriate gauge/micrometer range and resolution, qualified support/fixture and tool fit.",
+      "resolution": "Confirm actual tools and safe access; qualified shop if not available."
+    },
+    {
+      "operation_id": "T-TANK-BAND",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified safe access for hidden/underside checks; no jack-only work.",
+      "resolution": "Qualified access and applicable inspection; unobserved required areas remain pending."
+    },
+    {
+      "operation_id": "T-TIE-ROD",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Safe access to hidden steering components and qualified movement/looseness assessment where required.",
+      "resolution": "Use approved lift/work setup and qualified technician; owner visual preview alone does not satisfy inaccessible or required functional checks."
+    },
+    {
+      "operation_id": "T-TPMS",
+      "field": "vehicle_applicability",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual trim/display interface and fitted tire/wheel configuration; Toyota sensor registration only if relevant.",
+      "resolution": "Read actual placard/sidewall/interface/hardware and record configuration before work; if nonstandard, verify approved fitment or consult qualified professional."
+    },
+    {
+      "operation_id": "T-TRANS-FLUID",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified service on verified level lift with safe lowering/re-lifting and inspection-mode engine operation. Actual build/cover and gasket fitment required.",
+      "resolution": "Qualified exact service and approved setup; record required check results."
+    },
+    {
+      "operation_id": "T-TRANS-FLUID",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual build-specific access, gasket fit and approved level lift.",
+      "resolution": "Confirm exact actual configuration and fit before work."
+    },
+    {
+      "operation_id": "T-TRANS-LEAK",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified safe access for hidden/underside checks; no jack-only work. If fresh leakage or unknown fluid, qualified identification and level assessment; no plug opening in this procedure.",
+      "resolution": "Qualified access and applicable inspection; unobserved required areas remain pending."
+    },
+    {
+      "operation_id": "T-TREAD",
+      "field": "component_identification_and_location",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual tire construction, DOT code, original/aftermarket size and repairability; shop evaluates hidden/internal casing and any damage.",
+      "resolution": "Read actual placard/sidewall/interface/hardware and record configuration before work; if nonstandard, verify approved fitment or consult qualified professional."
+    },
+    {
+      "operation_id": "T-TREAD",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Unobserved inner sidewall or full circumference/structural damage if safe access unavailable",
+      "resolution": "Verified wheel access under B03 or qualified tire service; do not mark hidden areas satisfactory."
+    },
+    {
+      "operation_id": "T-VAPOR-HOSE",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified safe access for hidden/underside checks; no jack-only work.",
+      "resolution": "Qualified access and applicable inspection; unobserved required areas remain pending."
+    },
+    {
+      "operation_id": "T-WASHER",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual washer fluid freeze rating/dilution, cap and installed level indication.",
+      "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion."
+    },
+    {
+      "operation_id": "T-WIPERS",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Installed blade/insert length, attachment, profile; only replace if needed.",
+      "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion."
+    },
+    {
+      "operation_id": "T-BATTERY",
+      "field": "measurement_techniques",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual battery chemistry, rating, vent path, cell marking/access and tester suitability.",
+      "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion."
+    },
+    {
+      "operation_id": "T-LAMPS",
+      "field": "component_identification_and_location",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual fitted lamps and controls; exact bulb/LED variant before any replacement.",
+      "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion."
+    },
+    {
+      "operation_id": "T-LAMPS",
+      "field": "measurement_techniques",
+      "status": "Requires professional evaluation",
+      "missing": "Formal aim/brightness verification if required cannot be certified visually; qualified aim/evaluation for abnormal result.",
+      "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion."
+    },
+    {
+      "operation_id": "T-LIFT",
+      "field": "access_requirements",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual level floor, clearances, support point integrity and safe configuration.",
+      "resolution": "Verify on actual car before lifting; otherwise qualified lift."
+    },
+    {
+      "operation_id": "T-LIFT",
+      "field": "tools_and_equipment",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Rated equipment, saddle fit and reach/travel.",
+      "resolution": "Check equipment manuals and actual contact fit; no assumption from ownership."
+    },
+    {
+      "operation_id": "T-LIFT",
+      "field": "safety_precautions",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified support plan for unverified setups; safe N/parking-brake and hybrid power state",
+      "resolution": "Use qualified shop where not demonstrably established."
+    },
+    {
+      "operation_id": "H-AIR-FILTER",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual housing fasteners and VIN/assembly before buying element. If airbox differs or requires duct removal, use qualified path.",
+      "resolution": "Check VIN/installed assembly or filter manufacturer marking before part purchase; dealer branch if required."
+    },
+    {
+      "operation_id": "H-BALL-JOINT",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified safely supported loaded/strong movement test; actual jack/stands setup not approved for strong shaking or partly loaded test.",
+      "resolution": "Qualified verified access and applicable formal inspection; record unobserved checks pending."
+    },
+    {
+      "operation_id": "H-BELT",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified access if pointer or required belt surface cannot be observed; replacement if cracks/damage or pointer outside range, no running engine check.",
+      "resolution": "Qualified access/replacement if inspection cannot be safely completed or belt fails criteria."
+    },
+    {
+      "operation_id": "H-BRAKE-FLUID",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified or supervised brake hydraulic service with suitable support, exact bleed screw condition and tools; abnormal pedal/leaks require professional correction before driving.",
+      "resolution": "Qualified service or approved supervised setup as specified; all required checks documented."
+    },
+    {
+      "operation_id": "H-BRAKE-FLUID",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual bleeder size/condition and approved support.",
+      "resolution": "Confirm exact actual configuration and matching fitment before work."
+    },
+    {
+      "operation_id": "H-BRAKE-HOSE",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Actual safe access, installed component and required qualified inspection of hidden sections and any needed hydraulic fitting evaluation.",
+      "resolution": "Use verified applicable safe access or qualified professional; record missing required outcomes, do not count incomplete check."
+    },
+    {
+      "operation_id": "H-BRAKE-LEVEL",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Actual safe access, installed component and required qualified condition/controlled level adjustment if needed.",
+      "resolution": "Use verified applicable safe access or qualified professional; record missing required outcomes, do not count incomplete check."
+    },
+    {
+      "operation_id": "H-BRAKE-LINE",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Actual safe access, installed component and required qualified inspection of hidden sections and any needed hydraulic fitting evaluation.",
+      "resolution": "Use verified applicable safe access or qualified professional; record missing required outcomes, do not count incomplete check."
+    },
+    {
+      "operation_id": "H-CABIN-FILTER",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "VIN and actual filter shape/marking; confirm damper/lid retainers are intact.",
+      "resolution": "Check VIN/installed assembly or filter manufacturer marking before part purchase; dealer branch if required."
+    },
+    {
+      "operation_id": "H-CALIPER",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Required measurements or inspection of obscured components; mounting bolt check where applicable.",
+      "resolution": "Qualified service with exact applicable factory method; log actual readings/coverage."
+    },
+    {
+      "operation_id": "H-CALIPER",
+      "field": "vehicle_applicability",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual installed brake assembly, variant and replacement hardware; exact trim unknown for Honda.",
+      "resolution": "Compare installed assembly and applicable service reference before relying on specifications."
+    },
+    {
+      "operation_id": "H-CALIPER",
+      "field": "tools_and_equipment",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual access, appropriate gauge/micrometer range and resolution, qualified support/fixture and tool fit.",
+      "resolution": "Confirm actual tools and safe access; qualified shop if not available."
+    },
+    {
+      "operation_id": "H-COOL-HOSE",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified concealed component inspection and any necessary disassembly, leak testing or cleaning; no forced reach near fans.",
+      "resolution": "Qualified concealed inspection/cleaning if needed."
+    },
+    {
+      "operation_id": "H-COOL-LEVEL",
+      "field": "inspection_criteria",
+      "status": "Requires professional evaluation",
+      "missing": "Recurring loss, empty tank, contamination or hidden leakage requires qualified evaluation; B condition check not inferred from level.",
+      "resolution": "Qualified inspection for obscured/abnormal condition or leak."
+    },
+    {
+      "operation_id": "H-CV-BOOT",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Safe access to entire boot circumference including concealed inner surfaces; qualified front joint manual movement check where needed.",
+      "resolution": "Qualified verified access and applicable formal inspection; record unobserved checks pending."
+    },
+    {
+      "operation_id": "H-DIFF-FLUID",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified service, approved level lift and controlled grounded post-service brake-held D-mode test; do not drive with AWD warning. Actual plug/washer fitment.",
+      "resolution": "Qualified exact service and approved setup; record required check results."
+    },
+    {
+      "operation_id": "H-DIFF-FLUID",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual AWD plug drive, washer fit and suitable controlled test area.",
+      "resolution": "Confirm exact actual configuration and fit before work."
+    },
+    {
+      "operation_id": "H-ENGINE-COOLANT",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified access to radiator/block and expansion tank; actual cooler valve body and washer fitment; safe bleed and leak check, no hot cap.",
+      "resolution": "Qualified service or approved supervised setup as specified; all required checks documented."
+    },
+    {
+      "operation_id": "H-ENGINE-COOLANT",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual cooler valve body configuration, block washer, and safe tank/drain access.",
+      "resolution": "Confirm exact actual configuration and matching fitment before work."
+    },
+    {
+      "operation_id": "H-EXHAUST",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified safe access for hidden/underside checks; no jack-only work. If leak/tightness or concealed catalyst/shield cannot be confirmed, qualified inspection. Never run in enclosed garage.",
+      "resolution": "Qualified access and applicable inspection; unobserved required areas remain pending."
+    },
+    {
+      "operation_id": "H-FUEL-LINES",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified safe access for hidden/underside checks; no jack-only work. Fuel odor/leak or questionable connection: qualified fuel system evaluation; no opening or pressure cycling during routine owner inspection.",
+      "resolution": "Qualified access and applicable inspection; unobserved required areas remain pending."
+    },
+    {
+      "operation_id": "H-IDLE",
+      "field": "measurement_techniques",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified HDS measurement and PCM learn if outside specification. No diagnosis expansion; refer persistent abnormal idle.",
+      "resolution": "Confirm actual configuration or obtain qualified service evidence before completing operation."
+    },
+    {
+      "operation_id": "H-IDLE",
+      "field": "tools_and_equipment",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual HDS capability and BARO.",
+      "resolution": "Confirm actual configuration or obtain qualified service evidence before completing operation."
+    },
+    {
+      "operation_id": "H-OIL",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Verified safe support, access and running leak-check capability; Honda owner directs authorized dealer.",
+      "resolution": "Use approved qualified setup or shop; no jack-only work or unsupported running inspection."
+    },
+    {
+      "operation_id": "H-OIL",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual VIN-compatible drain washer and filter and matching tools; actual drain hex",
+      "resolution": "Confirm installed parts/date and catalog fit before draining; do not infer wrench size from washer diameter."
+    },
+    {
+      "operation_id": "H-OIL-FILTER",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual filter part and wrench fit, compatible replacement instructions.",
+      "resolution": "Verify VIN, installed filter and replacement labeling before removing."
+    },
+    {
+      "operation_id": "H-OIL-FILTER",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Safe running leak-check and support capability per H-OIL.",
+      "resolution": "Use qualified oil-service path when not available; verify actual running leak check."
+    },
+    {
+      "operation_id": "H-PADS",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Required measurements or inspection of obscured components; mounting bolt check where applicable.",
+      "resolution": "Qualified service with exact applicable factory method; log actual readings/coverage."
+    },
+    {
+      "operation_id": "H-PADS",
+      "field": "vehicle_applicability",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual installed brake assembly, variant and replacement hardware; exact trim unknown for Honda.",
+      "resolution": "Compare installed assembly and applicable service reference before relying on specifications."
+    },
+    {
+      "operation_id": "H-PADS",
+      "field": "tools_and_equipment",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual access, appropriate gauge/micrometer range and resolution, qualified support/fixture and tool fit.",
+      "resolution": "Confirm actual tools and safe access; qualified shop if not available."
+    },
+    {
+      "operation_id": "H-PARK-BRAKE",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Actual safe access, installed component and required qualified holding or actuator evaluation.",
+      "resolution": "Use verified applicable safe access or qualified professional; record missing required outcomes, do not count incomplete check."
+    },
+    {
+      "operation_id": "H-PLUGS",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual VIN/plug hex, coil bolt head; 14 mm catalog guidance for exact original, not universal. Honda factory small anti-seize for original-type plug; resolve replacement instructions before installation.",
+      "resolution": "Confirm actual configuration or obtain qualified service evidence before completing operation."
+    },
+    {
+      "operation_id": "H-PRESSURE",
+      "field": "specifications_and_torque_values",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual door placard front/rear/spare targets and tire size/fitment; approved target for nonstandard tires.",
+      "resolution": "Read actual placard/sidewall/interface/hardware and record configuration before work; if nonstandard, verify approved fitment or consult qualified professional."
+    },
+    {
+      "operation_id": "H-RACK",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Safe access to hidden steering components and qualified movement/looseness assessment where required.",
+      "resolution": "Use approved lift/work setup and qualified technician; owner visual preview alone does not satisfy inaccessible or required functional checks."
+    },
+    {
+      "operation_id": "H-RACK-BOOT",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Safe access to hidden steering components and qualified movement/looseness assessment where required.",
+      "resolution": "Use approved lift/work setup and qualified technician; owner visual preview alone does not satisfy inaccessible or required functional checks."
+    },
+    {
+      "operation_id": "H-RADIATOR",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified concealed component inspection and any necessary disassembly, leak testing or cleaning; no forced reach near fans.",
+      "resolution": "Qualified concealed inspection/cleaning if needed."
+    },
+    {
+      "operation_id": "H-RESET",
+      "field": "vehicle_applicability",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual cluster/trim controls, displayed due codes, HDS access if off-cycle and exact service instructions.",
+      "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion."
+    },
+    {
+      "operation_id": "H-RESET",
+      "field": "tools_and_equipment",
+      "status": "Requires professional evaluation",
+      "missing": "HDS individual reset when factory requires off-cycle reset; qualified scan access.",
+      "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion."
+    },
+    {
+      "operation_id": "H-ROTATE",
+      "field": "access_requirements",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Verified all-wheel support setup.",
+      "resolution": "Confirm safe equipment/geometry using lifting operation or use tire shop."
+    },
+    {
+      "operation_id": "H-ROTATE",
+      "field": "tools_and_equipment",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual installed nut/socket or lock key and torque-wrench suitability.",
+      "resolution": "Test exact socket fit and verify equipment range."
+    },
+    {
+      "operation_id": "H-ROTATE",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual tire/wheel/nut fit and orientation.",
+      "resolution": "Inspect actual markings and compatible seat; confirm nonstandard fitment with qualified tire professional."
+    },
+    {
+      "operation_id": "H-ROTORS",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Required measurements or inspection of obscured components; mounting bolt check where applicable.",
+      "resolution": "Qualified service with exact applicable factory method; log actual readings/coverage."
+    },
+    {
+      "operation_id": "H-ROTORS",
+      "field": "vehicle_applicability",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual installed brake assembly, variant and replacement hardware; exact trim unknown for Honda.",
+      "resolution": "Compare installed assembly and applicable service reference before relying on specifications."
+    },
+    {
+      "operation_id": "H-ROTORS",
+      "field": "tools_and_equipment",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual access, appropriate gauge/micrometer range and resolution, qualified support/fixture and tool fit.",
+      "resolution": "Confirm actual tools and safe access; qualified shop if not available."
+    },
+    {
+      "operation_id": "H-SUSPENSION",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified checks of designated suspension fastener tightness, concealed bushings and lower-arm movement; no universal retorque.",
+      "resolution": "Qualified verified access and applicable formal inspection; record unobserved checks pending."
+    },
+    {
+      "operation_id": "H-SUSPENSION-ARM",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Safe access to all required mounts/fasteners/bushings and qualified tightness verification; formal diagnosis if abnormal.",
+      "resolution": "Qualified verified access and applicable formal inspection; record unobserved checks pending."
+    },
+    {
+      "operation_id": "H-SUSPENSION-LINK",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Safe access to all required mounts/fasteners/bushings and qualified tightness verification; formal diagnosis if abnormal.",
+      "resolution": "Qualified verified access and applicable formal inspection; record unobserved checks pending."
+    },
+    {
+      "operation_id": "H-SUSPENSION-SPRING",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Safe access to all required mounts/fasteners/bushings and qualified tightness verification; formal diagnosis if abnormal.",
+      "resolution": "Qualified verified access and applicable formal inspection; record unobserved checks pending."
+    },
+    {
+      "operation_id": "H-SUSPENSION-STRUT",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Safe access to all required mounts/fasteners/bushings and qualified tightness verification; formal diagnosis if abnormal. Removed-unit damper diagnostic only if fault suspected, not part of routine B.",
+      "resolution": "Qualified verified access and applicable formal inspection; record unobserved checks pending."
+    },
+    {
+      "operation_id": "H-TIE-ROD",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Safe access to hidden steering components and qualified movement/looseness assessment where required.",
+      "resolution": "Use approved lift/work setup and qualified technician; owner visual preview alone does not satisfy inaccessible or required functional checks."
+    },
+    {
+      "operation_id": "H-TPMS",
+      "field": "vehicle_applicability",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual trim/display interface and fitted tire/wheel configuration; Toyota sensor registration only if relevant.",
+      "resolution": "Read actual placard/sidewall/interface/hardware and record configuration before work; if nonstandard, verify approved fitment or consult qualified professional."
+    },
+    {
+      "operation_id": "H-TRANS-FLUID",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Owner manual p584 prohibits owner checking/changing; dealer service. Confirm actual selector and idle-stop equipment, safe handling of warm/cool source instructions, correct washers/port identification.",
+      "resolution": "Qualified exact service and approved setup; record required check results."
+    },
+    {
+      "operation_id": "H-TRANS-FLUID",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Selector, idle-stop equipment, actual filler/check/drain geometry and washer fit.",
+      "resolution": "Confirm exact actual configuration and fit before work."
+    },
+    {
+      "operation_id": "H-TRANS-LEAK",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified safe access for hidden/underside checks; no jack-only work. If fresh leakage or unknown fluid, qualified identification and level assessment; no plug opening in this procedure.",
+      "resolution": "Qualified access and applicable inspection; unobserved required areas remain pending."
+    },
+    {
+      "operation_id": "H-TREAD",
+      "field": "component_identification_and_location",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual tire construction, DOT code, original/aftermarket size and repairability; shop evaluates hidden/internal casing and any damage.",
+      "resolution": "Read actual placard/sidewall/interface/hardware and record configuration before work; if nonstandard, verify approved fitment or consult qualified professional."
+    },
+    {
+      "operation_id": "H-TREAD",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Unobserved inner sidewall or full circumference/structural damage if safe access unavailable",
+      "resolution": "Verified wheel access under B03 or qualified tire service; do not mark hidden areas satisfactory."
+    },
+    {
+      "operation_id": "H-VALVE-ADJUST",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified timing and HDS access, exact valve measurement/adjustment, cover sealing and support. Stop misaligned timing or failed seal; no invasive unrelated repair.",
+      "resolution": "Confirm actual configuration or obtain qualified service evidence before completing operation."
+    },
+    {
+      "operation_id": "H-VALVE-ADJUST",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual cover/gasket, break-head band and hose fitment, crank pulley socket, correct sealant; replace cover only if spark plug seals damaged.",
+      "resolution": "Confirm actual configuration or obtain qualified service evidence before completing operation."
+    },
+    {
+      "operation_id": "H-VALVE-CLEARANCE",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified timing and HDS access, exact valve measurement/adjustment, cover sealing and support. Stop misaligned timing or failed seal; no invasive unrelated repair.",
+      "resolution": "Confirm actual configuration or obtain qualified service evidence before completing operation."
+    },
+    {
+      "operation_id": "H-VALVE-CLEARANCE",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual cover/gasket, break-head band and hose fitment, crank pulley socket, correct sealant; replace cover only if spark plug seals damaged.",
+      "resolution": "Confirm actual configuration or obtain qualified service evidence before completing operation."
+    },
+    {
+      "operation_id": "H-WASHER",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual level and chosen fluid label.",
+      "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion."
+    },
+    {
+      "operation_id": "H-WIPERS",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Installed front/rear blade attachment, rubber length/profile; only replace if needed.",
+      "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion."
+    },
+    {
+      "operation_id": "H-BATTERY",
+      "field": "measurement_techniques",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual battery chemistry/rating/size, sensor and idle-stop applicability, tester suitability.",
+      "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion."
+    },
+    {
+      "operation_id": "H-LAMPS",
+      "field": "component_identification_and_location",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual fitted lamps and controls; exact bulb/LED variant before any replacement.",
+      "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion."
+    },
+    {
+      "operation_id": "H-LAMPS",
+      "field": "measurement_techniques",
+      "status": "Requires professional evaluation",
+      "missing": "Formal aim/brightness verification if required cannot be certified visually; qualified aim/evaluation for abnormal result.",
+      "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion."
+    },
+    {
+      "operation_id": "H-LIFT",
+      "field": "access_requirements",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual level floor, clearances, support point integrity and safe configuration.",
+      "resolution": "Verify on actual car before lifting; otherwise qualified lift."
+    },
+    {
+      "operation_id": "H-LIFT",
+      "field": "tools_and_equipment",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Rated equipment, saddle fit and reach/travel.",
+      "resolution": "Check equipment manuals and actual contact fit; no assumption from ownership."
+    },
+    {
+      "operation_id": "H-LIFT",
+      "field": "safety_precautions",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified support plan for unverified setups",
+      "resolution": "Use qualified shop where not demonstrably established."
+    },
+    {
+      "operation_id": "T-AIR-FILTER-INSPECT",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "VIN/airbox and installed element type/cleanability before selecting new element or reusing. No need to disconnect intake duct for routine path.",
+      "resolution": "Check VIN/installed assembly or filter manufacturer marking before part purchase; dealer branch if required."
+    },
+    {
+      "operation_id": "H-CVT-LEVEL",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Dealer check required by Honda owner manual; exact selector and check bolt washer confirmation, level lift and safe immediate check.",
+      "resolution": "Qualified exact service and approved setup; record required check results."
+    },
+    {
+      "operation_id": "H-CVT-LEVEL",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual selector, correct check bolt and washer.",
+      "resolution": "Confirm exact actual configuration and fit before work."
+    },
+    {
+      "operation_id": "H-DIFF-LEVEL",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Qualified level access and fluid assessment; fix leaks before topping up, replace if dirty/burnt.",
+      "resolution": "Qualified exact service and approved setup; record required check results."
+    },
+    {
+      "operation_id": "H-DIFF-LEVEL",
+      "field": "parts_and_consumables",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual fill plug and washer fit; safe level support.",
+      "resolution": "Confirm exact actual configuration and fit before work."
+    },
+    {
+      "operation_id": "T-PARK-MECH",
+      "field": "measurement_techniques",
+      "status": "Requires professional evaluation",
+      "missing": "Formal P-mechanism holding test on slight grade with all brakes released requires qualified safe control; owner functional observation cannot substitute.",
+      "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion."
+    },
+    {
+      "operation_id": "T-BRAKE-PEDAL",
+      "field": "access_requirements",
+      "status": "Requires professional evaluation",
+      "missing": "Actual safe access, installed component and required qualified formal pedal measuring plane/build date and force gauge.",
+      "resolution": "Use verified applicable safe access or qualified professional; record missing required outcomes, do not count incomplete check."
+    },
+    {
+      "operation_id": "T-BRAKE-PEDAL",
+      "field": "vehicle_applicability",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual build date determines floor-plane reference illustration.",
+      "resolution": "Read manufacturing date label and confirm applicable article before formal measurement."
+    },
+    {
+      "operation_id": "T-HEADREST",
+      "field": "vehicle_applicability",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual adjustable vs integrated type at each seat; do not force fixed restraint.",
+      "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion."
+    },
+    {
+      "operation_id": "T-WARNINGS",
+      "field": "vehicle_applicability",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual 4.2/7-inch cluster and equipped warning/indicator functions.",
+      "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion."
+    },
+    {
+      "operation_id": "T-WARNINGS",
+      "field": "inspection_criteria",
+      "status": "Requires professional evaluation",
+      "missing": "Unobserved warning or buzzer circuits cannot be certified by ordinary observation; qualified evaluation if required/missing/persistent.",
+      "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion."
+    },
+    {
+      "operation_id": "T-SEAT",
+      "field": "vehicle_applicability",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual power/manual controls and rear fold-down seatback arrangement; skip only genuinely not equipped.",
+      "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion."
+    },
+    {
+      "operation_id": "T-WHEEL-NUT",
+      "field": "specifications_and_torque_values",
+      "status": "Requires physical vehicle confirmation",
+      "missing": "Actual wheel/nut seat, lock key, hex size and compatibility; if aftermarket wheel follow verified applicable specs, do not automatically use OEM torque.",
+      "resolution": "Read actual placard/sidewall/interface/hardware and record configuration before work; if nonstandard, verify approved fitment or consult qualified professional."
+    }
+  ],
+  "next_batch_id": null,
+  "next_operation_id": null,
+  "counts": {
+    "total": 110,
+    "completed": 110,
+    "pending": 0,
+    "in_progress": 0,
+    "blocked": 0,
+    "completed_with_external_dependencies": 101
+  }
+}

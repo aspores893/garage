@@ -1,0 +1,323 @@
+{
+  "title": "Steering gearbox/rack housing",
+  "group": 3,
+  "location": "Front subframe across vehicle, steering gearbox assembly between inner tie rods; GTY764043 identifies rack, front frame, heat insulator and harness.",
+  "tools": "Light, mirror",
+  "steps": [
+    "Trace both tie rods inward to steering gearbox on front frame. Identify housing and mounts, heat insulator and wire harness from GTY764043.",
+    "Engine/hybrid OFF and secure, use appropriate verified support per T-LIFT if underside needed. Set wheel positions safely before reaching; no powered steering while person near joints or underneath.",
+    "Check housing for damage, cracks, impact, shift or looseness at mounts. Check linkage looseness/damage and housing damage per 24607; inspect accessible mounts; no arbitrary retorque. Inspect visible surrounding leakage without assuming hydraulic steering fluid.",
+    "Record linked T-STEERING-WHEEL free play check; perform separately from underbody inspection. Record housing and any linkage/mount abnormality.",
+    "Arrange qualified inspection of any hidden mounts/joints or suspected looseness. Do not drive for compromised steering, detached mounting or unsafe joint. Do not mark scheduled inspection complete if required checks unobserved."
+  ],
+  "acceptable": "Secure housing, no damage",
+  "developing": "Corrosion, noise or loose-looking mount",
+  "stop": "Cracked housing, loose mount or steering warning with abnormal control; stop",
+  "measurement": "Gear housing damage and mounting/linkage looseness; linked wheel free play 30 mm maximum; see T-STEERING-WHEEL.",
+  "unresolved": "Safe access to hidden steering components and qualified movement/looseness assessment where required.",
+  "kind": "inspection",
+  "suitability": "Owner visual preview where accessible; qualified technician for required hidden or movement/looseness inspection.",
+  "consumables": "None for routine inspection; repair parts outside scope.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "T-RACK-P01",
+  "operation_id": "T-RACK",
+  "component_id": "T-RACK-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OFFLINE-24607",
+    "T-OFFLINE-35646",
+    "T-OFFLINE-27154",
+    "T-OM"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: T-OFFLINE-24607. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B07_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+  "schedule": {
+    "fixed_milestones_miles": [
+      15000,
+      30000,
+      45000,
+      60000,
+      75000,
+      90000,
+      105000,
+      120000
+    ],
+    "conditional_branches": [],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "15k/18mo multiples; dusty-road additional linkage/boots do not independently schedule gear housing."
+  },
+  "purpose": "Steering gearbox/rack housing to maintain intended function and document condition or completed service.",
+  "preparation": "Locate steering gearbox/rack housing from the linked vehicle-specific diagram; cool/OFF and safely secure before inspection.",
+  "final_checks": [
+    "All required accessible and qualified findings recorded or pending."
+  ],
+  "common_mistakes": [
+    "EPS is not a hydraulic steering system; wetness may come from nearby components",
+    "Treating unobserved areas as satisfactory",
+    "Performing removal or tightening not required for inspection"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-RACK-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Inspect gear housing for damage and linkage looseness; verify steering free play and noise; investigate leaks and torn bellows.",
+    "Record both sides or all accessible areas and any inaccessible component. If leakage, loose linkage or damage is found, arrange diagnosis before continued use as appropriate.",
+    "For stationary steering wheel free-play check see T-STEERING-WHEEL: factory maximum 30 mm, owner p561 less than 30 mm. No disassembly or repair in routine inspection."
+  ],
+  "guided_steps": [
+    {
+      "action": "Trace both tie rods inward to steering gearbox on front frame. Identify housing and mounts, heat insulator and wire harness from GTY764043.",
+      "phase": "inspection",
+      "tool": "Light; source diagram",
+      "id": "T-RACK-P01-STEP-01",
+      "component_id": "T-RACK-C01",
+      "location": "Front subframe across vehicle, steering gearbox assembly between inner tie rods; GTY764043 identifies rack, front frame, heat insulator and harness.",
+      "source_ids": [
+        "T-OFFLINE-27154"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-RACK-PHOTO-LOC"
+      ],
+      "completion_check": "Gear/housing and distinct mount locations identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27154",
+          "section": "Components figures 2–4, GTY764043/GTY742420/GTY774416",
+          "finding": "Rack on front frame, gear heat insulator and harness, left/right tie rods, distinct boots, clamps and clips."
+        }
+      ]
+    },
+    {
+      "action": "Engine/hybrid OFF and secure, use appropriate verified support per T-LIFT if underside needed. Set wheel positions safely before reaching; no powered steering while person near joints or underneath.",
+      "phase": "safety_gate",
+      "prerequisites": [
+        "T-LIFT"
+      ],
+      "id": "T-RACK-P01-STEP-02",
+      "component_id": "T-RACK-C01",
+      "location": "Front subframe across vehicle, steering gearbox assembly between inner tie rods; GTY764043 identifies rack, front frame, heat insulator and harness.",
+      "source_ids": [
+        "T-OFFLINE-27154",
+        "T-OFFLINE-24607"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Verified support; light",
+      "completion_check": "Safe access established or qualified path selected.",
+      "precaution": "Engine/hybrid OFF and secure, use appropriate verified support per T-LIFT if underside needed. Set wheel positions safely before reaching; no powered steering while person near joints or underneath.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27154",
+          "section": "Components figures 2–4, GTY764043/GTY742420/GTY774416",
+          "finding": "Rack on front frame, gear heat insulator and harness, left/right tie rods, distinct boots, clamps and clips."
+        },
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: inspect steering linkage and gear housing",
+          "finding": "Wheel free play, linkage looseness/damage, no tie rod end play, dust seals and boots intact, boot clamps secure, gear housing undamaged."
+        }
+      ]
+    },
+    {
+      "action": "Check housing for damage, cracks, impact, shift or looseness at mounts. Check linkage looseness/damage and housing damage per 24607; inspect accessible mounts; no arbitrary retorque. Inspect visible surrounding leakage without assuming hydraulic steering fluid.",
+      "phase": "inspection",
+      "tool": "Flashlight; mirror",
+      "record_fields": [
+        "component_position",
+        "condition",
+        "observed_area"
+      ],
+      "id": "T-RACK-P01-STEP-03",
+      "component_id": "T-RACK-C01",
+      "location": "Front subframe across vehicle, steering gearbox assembly between inner tie rods; GTY764043 identifies rack, front frame, heat insulator and harness.",
+      "source_ids": [
+        "T-OFFLINE-24607",
+        "T-OFFLINE-27154"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-RACK-PHOTO-ACCESS",
+        "T-RACK-PHOTO-BAD",
+        "T-RACK-PHOTO-WARN"
+      ],
+      "completion_check": "Housing/mounts/joints assessed; hidden areas marked pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: inspect steering linkage and gear housing",
+          "finding": "Wheel free play, linkage looseness/damage, no tie rod end play, dust seals and boots intact, boot clamps secure, gear housing undamaged."
+        },
+        {
+          "source_id": "T-OFFLINE-27154",
+          "section": "Components figures 2–4, GTY764043/GTY742420/GTY774416",
+          "finding": "Rack on front frame, gear heat insulator and harness, left/right tie rods, distinct boots, clamps and clips."
+        }
+      ]
+    },
+    {
+      "action": "Record linked T-STEERING-WHEEL free play check; perform separately from underbody inspection. Record housing and any linkage/mount abnormality.",
+      "phase": "measurement",
+      "record_fields": [
+        "unobserved_reason",
+        "disposition"
+      ],
+      "id": "T-RACK-P01-STEP-04",
+      "component_id": "T-RACK-C01",
+      "location": "Front subframe across vehicle, steering gearbox assembly between inner tie rods; GTY764043 identifies rack, front frame, heat insulator and harness.",
+      "source_ids": [
+        "T-OFFLINE-35646",
+        "T-OFFLINE-24607"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "mm ruler; qualified assessment",
+      "completion_check": "Actual result or referral; no invented measurements.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-35646",
+          "section": "On-vehicle inspection, steering wheel free play",
+          "finding": "READY, vehicle stationary, front wheels straight, gently move wheel left/right; maximum 30 mm; investigate excessive play."
+        },
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: inspect steering linkage and gear housing",
+          "finding": "Wheel free play, linkage looseness/damage, no tie rod end play, dust seals and boots intact, boot clamps secure, gear housing undamaged."
+        }
+      ]
+    },
+    {
+      "action": "Arrange qualified inspection of any hidden mounts/joints or suspected looseness. Do not drive for compromised steering, detached mounting or unsafe joint. Do not mark scheduled inspection complete if required checks unobserved.",
+      "phase": "verification",
+      "id": "T-RACK-P01-STEP-05",
+      "component_id": "T-RACK-C01",
+      "location": "Front subframe across vehicle, steering gearbox assembly between inner tie rods; GTY764043 identifies rack, front frame, heat insulator and harness.",
+      "source_ids": [
+        "T-OFFLINE-24607",
+        "T-OFFLINE-27154"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "All required accessible and qualified findings recorded or pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: inspect steering linkage and gear housing",
+          "finding": "Wheel free play, linkage looseness/damage, no tie rod end play, dust seals and boots intact, boot clamps secure, gear housing undamaged."
+        },
+        {
+          "source_id": "T-OFFLINE-27154",
+          "section": "Components figures 2–4, GTY764043/GTY742420/GTY774416",
+          "finding": "Rack on front frame, gear heat insulator and harness, left/right tie rods, distinct boots, clamps and clips."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Flashlight; inspection mirror; verified safe access",
+      "Factory diagram to identify components"
+    ],
+    "optional": [
+      "camera"
+    ],
+    "formal_measurement_only": [
+      "Qualified lift and safe linkage movement/looseness checks; no repair/retorque as part of inspection."
+    ],
+    "verify_on_vehicle": [
+      "Actual access and component configuration."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "component_position",
+    "observed_area",
+    "condition",
+    "unobserved_reason",
+    "disposition"
+  ],
+  "service_paths": {
+    "owner": "Accessible visual condition only.",
+    "professional": "Original factory technique, including any formal play measurement, retained in prior_source_reviewed_steps."
+  },
+  "condition_assessment": {
+    "normal": "Secure housing with dry intact mounts",
+    "acceptable_wear": "Superficial dust or oxidation",
+    "developing_or_attention": "Wetness, shifted mount or unusual knock",
+    "prompt_professional": "Steering play or suspected mount movement; qualified inspection",
+    "do_not_drive": "Cracked gear, detached mounting or unsafe steering",
+    "misleading_appearances": "EPS is not a hydraulic steering system; wetness may come from nearby components",
+    "inspection_limitations": "Visual check alone cannot prove required joint movement/mount security; no guessed torque, boot removal or steering repair. Record hidden checks pending."
+  },
+  "formal_path_reference": {
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24607",
+      "T-OFFLINE-35646"
+    ],
+    "instructions": [
+      "Inspect gear housing for damage and linkage looseness; verify steering free play and noise; investigate leaks and torn bellows.",
+      "Record both sides or all accessible areas and any inaccessible component. If leakage, loose linkage or damage is found, arrange diagnosis before continued use as appropriate.",
+      "For stationary steering wheel free-play check see T-STEERING-WHEEL: factory maximum 30 mm, owner p561 less than 30 mm. No disassembly or repair in routine inspection."
+    ],
+    "required_if": "manufacturer requires formal measurement or accessible visual inspection cannot establish specified criterion"
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "T-RACK-PHOTO-ACCESS",
+    "T-RACK-PHOTO-BAD",
+    "T-RACK-PHOTO-DETAIL1",
+    "T-RACK-PHOTO-LOC",
+    "T-RACK-PHOTO-OK",
+    "T-RACK-PHOTO-WARN"
+  ],
+  "completion_pass_status": "B07 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "component_position",
+      "observed_area",
+      "condition",
+      "unobserved_reason",
+      "disposition"
+    ],
+    "required_outcome": "All required observed and movement/looseness checks recorded; unobserved components cannot pass.",
+    "final_checks": [
+      "All required accessible and qualified findings recorded or pending."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

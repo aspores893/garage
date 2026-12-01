@@ -1,0 +1,343 @@
+{
+  "title": "Brake pedal free play and reserve",
+  "group": 1,
+  "location": "Driver footwell, pedal pad and floor reference",
+  "tools": "Vehicle controls; Clear footwell. Formal: Calibrated force gauge covering 300 N; Millimeter ruler or pedal clearance gauge; Qualified powered-system setup",
+  "steps": [
+    "Park in P with parking brake set, level clear area; check driver mat secure/clear. While stationary observe smooth pedal movement, return and resistance. In READY with vehicle secured and nobody under hood or underneath, verify booster response and brake system indicator per general maintenance. Do not shift to drive.",
+    "Qualified measurement: depress to first slight resistance and measure free play at pedal pad: 1–6 mm. With vehicle secured in P and READY, calibrated force gauge applies 300 N; measure shortest pedal pad to specified floor-panel measuring plane, at least 85 mm reserve. Verify exact build-date illustration: GTY768091 (through 08/2021) vs GTY1026922 (from 08/2021), 36 vs 41 mm reference. Do not measure to loose carpet or mat; no owner pushrod/stroke sensor adjustment.",
+    "If warning remains, pedal sticks/sinks, is unusually spongy, has excessive travel or measured limits fail: do not drive until evaluated. Record normal owner observations separately from formal values; no false pass if measurements required but unavailable."
+  ],
+  "acceptable": "Smooth pedal, clearance/free play within specified values",
+  "developing": "Changed feel, travel or free play",
+  "stop": "Pedal sinks, cannot stop normally, brake warning",
+  "measurement": "Free play 1–6 mm; reserve >=85 mm at 300 N READY, exact build-date floor-plane diagram reference 36 mm (through 08/2021) or 41 mm (from 08/2021); professional formal measurement.",
+  "unresolved": "Actual safe access, installed component and required qualified formal pedal measuring plane/build date and force gauge.",
+  "kind": "inspection",
+  "suitability": "owner visual/function check",
+  "consumables": "No routine replacement parts for inspection; damaged/leaking component professionally evaluated.",
+  "access": "Hard level surface; follow specific power state and access in steps; no unsupported underbody access.",
+  "id": "T-BRAKE-PEDAL-P01",
+  "operation_id": "T-BRAKE-PEDAL",
+  "component_id": "T-BRAKE-PEDAL-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "T-OM",
+    "T-OFFLINE-24603",
+    "GEN",
+    "T-OFFLINE-26950",
+    "T-OFFLINE-26951"
+  ],
+  "vehicle_specific_evidence": "Relevant manufacturer owner guidance and offline factory article identified in source register.",
+  "verification": "systematic_batch_B05_completed_with_external_dependencies",
+  "execution_readiness": "owner_function_check_professional_measurement",
+  "schedule": "Toyota general owner-care checks of brake pedal, not standalone fixed mileage replacement. Formal free play/reserve if needed.",
+  "purpose": "Brake pedal free play and reserve",
+  "preparation": "Stationary secure vehicle; check mat; qualified force gauge for formal measurement.",
+  "final_checks": [
+    "Stationary smooth pedal/return, READY booster/indicator; formal values if measured, correct build-date reference; abnormal or incomplete required check referred."
+  ],
+  "common_mistakes": [
+    "Measuring against wrong floor reference",
+    "assuming pedal feel proves hydraulic integrity."
+  ],
+  "specification_ids": [
+    "T-BRAKE-PEDAL-SPEC-1",
+    "T-BRAKE-PEDAL-SPEC-2",
+    "T-BRAKE-PEDAL-SPEC-3"
+  ],
+  "inspection_criteria_id": "T-BRAKE-PEDAL-I01",
+  "scope_class": "manufacturer_general_owner_care",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Park in P with parking brake set, level clear area; check driver mat secure/clear. While stationary observe smooth pedal movement, return and resistance. In READY with vehicle secured and nobody under hood or underneath, verify booster response and brake system indicator per general maintenance. Do not shift to drive.",
+      "phase": "inspection",
+      "id": "T-BRAKE-PEDAL-P01-STEP-01",
+      "component_id": "T-BRAKE-PEDAL-C01",
+      "location": "Driver footwell, pedal pad and floor reference",
+      "source_ids": [
+        "T-OFFLINE-24603",
+        "T-OM",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-BRAKE-PEDAL-PHOTO-LOC"
+      ],
+      "tool": "Light",
+      "completion_check": "Smooth return, no abnormal softness/sinking, booster/indicator normal.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-BRAKE-PEDAL-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Inside vehicle: Brake Pedal, Brakes, Parking Brake",
+          "finding": "Owner checks pedal smoothness, reserve/free play, READY booster and warning indicator; no pull during braking; EPB alone holds on slight grade."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp433–435, 449, 561",
+          "finding": "General maintenance and fluid/pedal checks; reservoir MIN/MAX, DOT3 owner addition; DOT3 or DOT4 specification p561; level can vary with accumulator and pad wear."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    },
+    {
+      "action": "Qualified measurement: depress to first slight resistance and measure free play at pedal pad: 1–6 mm. With vehicle secured in P and READY, calibrated force gauge applies 300 N; measure shortest pedal pad to specified floor-panel measuring plane, at least 85 mm reserve. Verify exact build-date illustration: GTY768091 (through 08/2021) vs GTY1026922 (from 08/2021), 36 vs 41 mm reference. Do not measure to loose carpet or mat; no owner pushrod/stroke sensor adjustment.",
+      "phase": "measurement",
+      "id": "T-BRAKE-PEDAL-P01-STEP-02",
+      "component_id": "T-BRAKE-PEDAL-C01",
+      "location": "Driver footwell, pedal pad and floor reference",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-26950",
+        "T-OFFLINE-26951"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [
+        "T-BRAKE-PEDAL-SPEC-1",
+        "T-BRAKE-PEDAL-SPEC-2",
+        "T-BRAKE-PEDAL-SPEC-3"
+      ],
+      "photo_requirement_ids": [
+        "T-BRAKE-PEDAL-PHOTO-ACTION"
+      ],
+      "tool": "Qualified ruler and 300 N force gauge",
+      "completion_check": "Free play and reserve recorded with correct reference, or professional pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-BRAKE-PEDAL-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "T-OM"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp433–435, 449, 561",
+          "finding": "General maintenance and fluid/pedal checks; reservoir MIN/MAX, DOT3 owner addition; DOT3 or DOT4 specification p561; level can vary with accumulator and pad wear."
+        },
+        {
+          "source_id": "T-OFFLINE-26950",
+          "section": "Inspect brake pedal free play and reserve distance; GTY434038, GTY768091",
+          "finding": "Free play 1–6 mm to slight resistance; reserve >=85 mm at 300 N READY, floor plane per figure with 36 mm reference."
+        },
+        {
+          "source_id": "T-OFFLINE-26951",
+          "section": "Inspect brake pedal free play and reserve distance; GTY434038, GTY1026922",
+          "finding": "Same limits, updated 41 mm measuring reference from 08/2021. Build date must determine figure."
+        }
+      ]
+    },
+    {
+      "action": "If warning remains, pedal sticks/sinks, is unusually spongy, has excessive travel or measured limits fail: do not drive until evaluated. Record normal owner observations separately from formal values; no false pass if measurements required but unavailable.",
+      "phase": "verification",
+      "id": "T-BRAKE-PEDAL-P01-STEP-03",
+      "component_id": "T-BRAKE-PEDAL-C01",
+      "location": "Driver footwell, pedal pad and floor reference",
+      "source_ids": [
+        "T-OFFLINE-24603",
+        "T-OM",
+        "T-OFFLINE-26950",
+        "T-OFFLINE-26951",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Outcome and required referral recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-BRAKE-PEDAL-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Inside vehicle: Brake Pedal, Brakes, Parking Brake",
+          "finding": "Owner checks pedal smoothness, reserve/free play, READY booster and warning indicator; no pull during braking; EPB alone holds on slight grade."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp433–435, 449, 561",
+          "finding": "General maintenance and fluid/pedal checks; reservoir MIN/MAX, DOT3 owner addition; DOT3 or DOT4 specification p561; level can vary with accumulator and pad wear."
+        },
+        {
+          "source_id": "T-OFFLINE-26950",
+          "section": "Inspect brake pedal free play and reserve distance; GTY434038, GTY768091",
+          "finding": "Free play 1–6 mm to slight resistance; reserve >=85 mm at 300 N READY, floor plane per figure with 36 mm reference."
+        },
+        {
+          "source_id": "T-OFFLINE-26951",
+          "section": "Inspect brake pedal free play and reserve distance; GTY434038, GTY1026922",
+          "finding": "Same limits, updated 41 mm measuring reference from 08/2021. Build date must determine figure."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Vehicle controls",
+      "Clear footwell"
+    ],
+    "optional": [
+      "Flashlight"
+    ],
+    "formal_measurement_only": [
+      "Metric rule and calibrated pedal force gauge 300 N; correct build-date floor reference and qualified access."
+    ],
+    "verify_on_vehicle": [
+      "Actual safe access, installed component and required qualified formal pedal measuring plane/build date and force gauge."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "T-BRAKE-PEDAL-PHOTO-ACTION",
+    "T-BRAKE-PEDAL-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Smooth return, formal free play 1–6 mm and clearance ≥85 mm at 300 N.",
+    "developing_or_attention": "Travel changes or inconsistent feel; technician measures.",
+    "stop_or_professional": "Sinking/soft pedal, warning or unsafe braking: no drive.",
+    "misleading_appearances": "Powered and unpowered pedal feel differ; use specified formal state.",
+    "inspection_limitations": "Owner stationary observation not a calibrated force/reserve measurement. Confirm build date for exact measuring plane.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "free_play_mm",
+      "clearance_mm",
+      "force_N",
+      "test_state",
+      "pedal_return"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Stationary on level ground, secure vehicle and confirm mat unobstructed. Check smooth pedal motion and consistent return; note abnormal sponginess or pedal sinking.",
+      "phase": "action",
+      "id": "T-BRAKE-PEDAL-P01-STEP-01",
+      "component_id": "T-BRAKE-PEDAL-C01",
+      "location": "Driver footwell, pedal pad and floor reference",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Qualified technician measures free play 1–6 mm and minimum clearance 85 mm under 300 N pedal force while hybrid operating, per owner p561; use controlled setup and calibrated force gauge. Do not adjust pedal or defeat brake control for routine check.",
+      "phase": "action",
+      "id": "T-BRAKE-PEDAL-P01-STEP-02",
+      "component_id": "T-BRAKE-PEDAL-C01",
+      "location": "Driver footwell, pedal pad and floor reference",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "No road use with abnormal pedal or warning. Record actual measurement when performed.",
+      "phase": "action",
+      "id": "T-BRAKE-PEDAL-P01-STEP-03",
+      "component_id": "T-BRAKE-PEDAL-C01",
+      "location": "Driver footwell, pedal pad and floor reference",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "free_play_mm",
+    "clearance_mm",
+    "force_N",
+    "test_state",
+    "pedal_return"
+  ],
+  "measurement_plan": {
+    "instrument": "Calibrated force gauge 300 N and millimeter ruler",
+    "setup": "Qualified OEM reference setup, hybrid operating for clearance, mat clear",
+    "placement_and_technique": "Record free play and minimum pedal clearance under specified force using factory reference, not arbitrary ruler origin.",
+    "record_individually": "Free play mm, clearance mm, force, power state",
+    "interpretation": "1–6 mm free play, minimum clearance 85 mm at 300 N.",
+    "measurement_errors": "Wrong reference or force, unpowered test used as formal clearance",
+    "source_ids": [
+      "T-OM"
+    ],
+    "owner_path": "Owner basic function only."
+  },
+  "completion_pass_status": "B05 criterion-level evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "free_play_mm",
+      "clearance_mm",
+      "force_N",
+      "test_state",
+      "pedal_return"
+    ],
+    "required_outcome": "Actual applicable checks and final results recorded; unobserved/unmeasured required checks not passed.",
+    "final_checks": [
+      "Stationary smooth pedal/return, READY booster/indicator; formal values if measured, correct build-date reference; abnormal or incomplete required check referred."
+    ],
+    "if_unobserved": "Record unobserved or pending required professional check, not satisfactory.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "T-BRAKE-PEDAL-P01-STEP-02"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

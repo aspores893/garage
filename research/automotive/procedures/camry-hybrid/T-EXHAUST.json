@@ -1,0 +1,343 @@
+{
+  "title": "Exhaust pipes and mountings",
+  "group": 3,
+  "location": "From exhaust manifold/catalyst through front/center pipes to rear muffler(s), joints, shields and rubber mounts; match actual GTY753273/GTY771271 layout.",
+  "tools": "Light; inspection mirror; exact component diagrams; Approved access/support per T-LIFT",
+  "steps": [
+    "Identify exhaust path, catalyst, pipe joints, shields, rubber hangers and muffler(s) on actual vehicle.",
+    "Park securely, engine/hybrid fully OFF, allow hot components to cool. Use approved support or shop lift if access beneath vehicle is necessary. Keep away from hot exhaust and moving components.",
+    "Inspect accessible pipe/muffler seams, joints, shields and rubber mounts for holes, cracks, severe corrosion, soot, impact, sag or looseness. Check hangers for deterioration and damage.",
+    "Restore vehicle to ground, outdoors and clear of people/objects. Start hybrid in normal operating state and listen from a safe position outside the vehicle for exhaust leakage while engine actually runs; if engine does not run or safe listening impossible, qualified shop completes check. Never go beneath READY vehicle or force maintenance mode.",
+    "Record coverage and faults; do not drive with fumes in cabin, dragging pipe or unsafe contact. Refer leak, loose components or hidden required checks."
+  ],
+  "acceptable": "Secure supports, intact pipes; uniform surface rust alone does not prove a leak.",
+  "developing": "Flaking rust, loose shield, sagging hanger",
+  "stop": "Fumes in cabin, hanging pipe, severe leak or contact with fuel/brakes; stop",
+  "measurement": "Qualitative damage, leaks and mounting security; no universal corrosion thickness or torque for routine check.",
+  "unresolved": "Qualified safe access for hidden/underside checks; no jack-only work. If leak/tightness or concealed catalyst/shield cannot be confirmed, qualified inspection. Never run in enclosed garage.",
+  "kind": "inspection",
+  "suitability": "Owner accessible check; qualified access, measurement or correction where necessary.",
+  "consumables": "No routine replacement parts for inspection; repair only after diagnosis.",
+  "access": "Park securely, engine/hybrid fully OFF, allow hot components to cool. Use approved support or shop lift if access beneath vehicle is necessary.",
+  "id": "T-EXHAUST-P01",
+  "operation_id": "T-EXHAUST",
+  "component_id": "T-EXHAUST-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OFFLINE-24605",
+    "T-OFFLINE-31755"
+  ],
+  "vehicle_specific_evidence": "Exact US hybrid parts diagrams and relevant inspection guidance reviewed: T-OFFLINE-31755",
+  "verification": "systematic_batch_B09_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+  "schedule": {
+    "fixed_milestones_miles": [
+      15000,
+      30000,
+      45000,
+      60000,
+      75000,
+      90000,
+      105000,
+      120000
+    ],
+    "conditional_branches": [],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "Toyota 15k/18mo milestones; guide p58 includes both visual and running-engine listening check."
+  },
+  "purpose": "Exhaust pipes and mountings to maintain intended function and document condition or completed service.",
+  "preparation": "Locate exhaust pipes and mountings from the linked vehicle-specific diagram; cool/OFF and safely secure before inspection.",
+  "final_checks": [
+    "Required checks resolved or pending, no unobserved pass."
+  ],
+  "common_mistakes": [
+    "Condensation at tailpipe can be normal",
+    "Treating unobserved areas as satisfactory",
+    "Performing removal or tightening not required for inspection"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-EXHAUST-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "When cool, trace exposed pipe and supports front to rear; inspect flange joints for soot, rust holes, cracked rubber hangers, distorted heat shields and contact with surrounding components. Listen from outside in open air during normal operation, never run engine in an enclosed garage.",
+    "Record actual areas observed, findings and inaccessible sections. If fumes, loose exhaust or leak is suspected, arrange professional evaluation."
+  ],
+  "guided_steps": [
+    {
+      "action": "Identify exhaust path, catalyst, pipe joints, shields, rubber hangers and muffler(s) on actual vehicle.",
+      "phase": "inspection",
+      "tool": "Light; diagram",
+      "id": "T-EXHAUST-P01-STEP-01",
+      "component_id": "T-EXHAUST-C01",
+      "location": "From exhaust manifold/catalyst through front/center pipes to rear muffler(s), joints, shields and rubber mounts; match actual GTY753273/GTY771271 layout.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24605",
+        "T-OFFLINE-31755"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-EXHAUST-PHOTO-LOC"
+      ],
+      "completion_check": "Applicable route identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55,58",
+          "finding": "Exhaust 15k/18mo, fuel lines/connections/cap gasket/tank bands/vapor hoses 30k/36mo; special-condition specified seat and suspension-member mounting bolts; sealed transmission components leakage inspection per log footnote."
+        },
+        {
+          "source_id": "T-OFFLINE-24605",
+          "section": "Body inspection, exhaust and fuel system",
+          "finding": "Cold visual inspection for exhaust damage, severe corrosion and leakage; fuel lines and hoses cracks, leaks, loose connections, deformation; tank band looseness and deformation."
+        },
+        {
+          "source_id": "T-OFFLINE-31755",
+          "section": "GTY753273, GTY771271",
+          "finding": "Front/center exhaust and muffler variants, mounting components."
+        }
+      ]
+    },
+    {
+      "action": "Park securely, engine/hybrid fully OFF, allow hot components to cool. Use approved support or shop lift if access beneath vehicle is necessary. Keep away from hot exhaust and moving components.",
+      "phase": "safety_gate",
+      "prerequisites": [
+        "T-LIFT"
+      ],
+      "id": "T-EXHAUST-P01-STEP-02",
+      "component_id": "T-EXHAUST-C01",
+      "location": "From exhaust manifold/catalyst through front/center pipes to rear muffler(s), joints, shields and rubber mounts; match actual GTY753273/GTY771271 layout.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24605",
+        "T-OFFLINE-31755"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Approved support",
+      "completion_check": "Cold and securely supported for underside inspection.",
+      "precaution": "Park securely, engine/hybrid fully OFF, allow hot components to cool. Use approved support or shop lift if access beneath vehicle is necessary. Keep away from hot exhaust and moving components.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55,58",
+          "finding": "Exhaust 15k/18mo, fuel lines/connections/cap gasket/tank bands/vapor hoses 30k/36mo; special-condition specified seat and suspension-member mounting bolts; sealed transmission components leakage inspection per log footnote."
+        },
+        {
+          "source_id": "T-OFFLINE-24605",
+          "section": "Body inspection, exhaust and fuel system",
+          "finding": "Cold visual inspection for exhaust damage, severe corrosion and leakage; fuel lines and hoses cracks, leaks, loose connections, deformation; tank band looseness and deformation."
+        },
+        {
+          "source_id": "T-OFFLINE-31755",
+          "section": "GTY753273, GTY771271",
+          "finding": "Front/center exhaust and muffler variants, mounting components."
+        }
+      ]
+    },
+    {
+      "action": "Inspect accessible pipe/muffler seams, joints, shields and rubber mounts for holes, cracks, severe corrosion, soot, impact, sag or looseness. Check hangers for deterioration and damage.",
+      "phase": "inspection",
+      "tool": "Light; mirror",
+      "record_fields": [
+        "component_position",
+        "condition",
+        "observed_area"
+      ],
+      "id": "T-EXHAUST-P01-STEP-03",
+      "component_id": "T-EXHAUST-C01",
+      "location": "From exhaust manifold/catalyst through front/center pipes to rear muffler(s), joints, shields and rubber mounts; match actual GTY753273/GTY771271 layout.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24605",
+        "T-OFFLINE-31755"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-EXHAUST-PHOTO-ACCESS",
+        "T-EXHAUST-PHOTO-BAD",
+        "T-EXHAUST-PHOTO-WARN"
+      ],
+      "completion_check": "Actual observed areas and mounting security recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55,58",
+          "finding": "Exhaust 15k/18mo, fuel lines/connections/cap gasket/tank bands/vapor hoses 30k/36mo; special-condition specified seat and suspension-member mounting bolts; sealed transmission components leakage inspection per log footnote."
+        },
+        {
+          "source_id": "T-OFFLINE-24605",
+          "section": "Body inspection, exhaust and fuel system",
+          "finding": "Cold visual inspection for exhaust damage, severe corrosion and leakage; fuel lines and hoses cracks, leaks, loose connections, deformation; tank band looseness and deformation."
+        },
+        {
+          "source_id": "T-OFFLINE-31755",
+          "section": "GTY753273, GTY771271",
+          "finding": "Front/center exhaust and muffler variants, mounting components."
+        }
+      ]
+    },
+    {
+      "action": "Restore vehicle to ground, outdoors and clear of people/objects. Start hybrid in normal operating state and listen from a safe position outside the vehicle for exhaust leakage while engine actually runs; if engine does not run or safe listening impossible, qualified shop completes check. Never go beneath READY vehicle or force maintenance mode.",
+      "phase": "inspection",
+      "record_fields": [
+        "unobserved_reason",
+        "disposition"
+      ],
+      "id": "T-EXHAUST-P01-STEP-04",
+      "component_id": "T-EXHAUST-C01",
+      "location": "From exhaust manifold/catalyst through front/center pipes to rear muffler(s), joints, shields and rubber mounts; match actual GTY753273/GTY771271 layout.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24605",
+        "T-OFFLINE-31755"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Qualified leak check as necessary",
+      "completion_check": "Leak check result or pending professional check recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55,58",
+          "finding": "Exhaust 15k/18mo, fuel lines/connections/cap gasket/tank bands/vapor hoses 30k/36mo; special-condition specified seat and suspension-member mounting bolts; sealed transmission components leakage inspection per log footnote."
+        },
+        {
+          "source_id": "T-OFFLINE-24605",
+          "section": "Body inspection, exhaust and fuel system",
+          "finding": "Cold visual inspection for exhaust damage, severe corrosion and leakage; fuel lines and hoses cracks, leaks, loose connections, deformation; tank band looseness and deformation."
+        },
+        {
+          "source_id": "T-OFFLINE-31755",
+          "section": "GTY753273, GTY771271",
+          "finding": "Front/center exhaust and muffler variants, mounting components."
+        }
+      ]
+    },
+    {
+      "action": "Record coverage and faults; do not drive with fumes in cabin, dragging pipe or unsafe contact. Refer leak, loose components or hidden required checks.",
+      "phase": "verification",
+      "id": "T-EXHAUST-P01-STEP-05",
+      "component_id": "T-EXHAUST-C01",
+      "location": "From exhaust manifold/catalyst through front/center pipes to rear muffler(s), joints, shields and rubber mounts; match actual GTY753273/GTY771271 layout.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24605",
+        "T-OFFLINE-31755"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "Required checks resolved or pending, no unobserved pass.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55,58",
+          "finding": "Exhaust 15k/18mo, fuel lines/connections/cap gasket/tank bands/vapor hoses 30k/36mo; special-condition specified seat and suspension-member mounting bolts; sealed transmission components leakage inspection per log footnote."
+        },
+        {
+          "source_id": "T-OFFLINE-24605",
+          "section": "Body inspection, exhaust and fuel system",
+          "finding": "Cold visual inspection for exhaust damage, severe corrosion and leakage; fuel lines and hoses cracks, leaks, loose connections, deformation; tank band looseness and deformation."
+        },
+        {
+          "source_id": "T-OFFLINE-31755",
+          "section": "GTY753273, GTY771271",
+          "finding": "Front/center exhaust and muffler variants, mounting components."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Light; inspection mirror; exact component diagrams",
+      "Approved access/support per T-LIFT"
+    ],
+    "optional": [
+      "camera"
+    ],
+    "formal_measurement_only": [
+      "Qualified safe access for hidden/underside checks; no jack-only work. If leak/tightness or concealed catalyst/shield cannot be confirmed, qualified inspection. Never run in enclosed garage."
+    ],
+    "verify_on_vehicle": [
+      "Actual component layout/access, exact hardware/variant if applicable."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "component_position",
+    "observed_area",
+    "condition",
+    "unobserved_reason",
+    "disposition"
+  ],
+  "service_paths": {
+    "owner": "Accessible visual condition only.",
+    "professional": "Original factory technique, including any formal play measurement, retained in prior_source_reviewed_steps."
+  },
+  "condition_assessment": {
+    "normal": "Secure pipe, intact hangers",
+    "acceptable_wear": "Light surface rust",
+    "developing_or_attention": "Flaking corrosion, rattle or sagging rubber",
+    "prompt_professional": "Hole, loose shield or suspected leak",
+    "do_not_drive": "Fumes in cabin, dragging pipe or exhaust contacting fuel/brake components; stop",
+    "misleading_appearances": "Condensation at tailpipe can be normal",
+    "inspection_limitations": "Qualified safe access for hidden/underside checks; no jack-only work. If leak/tightness or concealed catalyst/shield cannot be confirmed, qualified inspection. Never run in enclosed garage.",
+    "status": "B09 exact routine criteria reviewed; qualitative educational cues not numeric factory limits."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "T-EXHAUST-PHOTO-ACCESS",
+    "T-EXHAUST-PHOTO-BAD",
+    "T-EXHAUST-PHOTO-DETAIL1",
+    "T-EXHAUST-PHOTO-LOC",
+    "T-EXHAUST-PHOTO-OK",
+    "T-EXHAUST-PHOTO-WARN"
+  ],
+  "completion_pass_status": "B09 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "component_position",
+      "observed_area",
+      "condition",
+      "unobserved_reason",
+      "disposition"
+    ],
+    "required_outcome": "All required actual checks recorded; missing access or required formal check remains pending.",
+    "final_checks": [
+      "Required checks resolved or pending, no unobserved pass."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

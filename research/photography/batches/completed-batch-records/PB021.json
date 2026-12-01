@@ -1,0 +1,66 @@
+{
+  "batch_id": "PB021",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-RACK-BOOT-PHOTO-LOC",
+    "T-RACK-BOOT-PHOTO-ACCESS",
+    "T-RACK-BOOT-PHOTO-OK",
+    "T-RACK-BOOT-PHOTO-WARN",
+    "T-RACK-BOOT-PHOTO-BAD",
+    "T-RACK-BOOT-PHOTO-DETAIL1",
+    "H-RACK-BOOT-PHOTO-LOC",
+    "H-RACK-BOOT-PHOTO-ACCESS",
+    "H-RACK-BOOT-PHOTO-OK",
+    "H-RACK-BOOT-PHOTO-DETAIL1"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0158",
+    "PR0159",
+    "PR0160",
+    "PR0161",
+    "PR0169",
+    "PR0170",
+    "PR0171",
+    "PR0172",
+    "PR0173",
+    "PR0174",
+    "PR0175"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-RACK-BOOT-PHOTO-LOC",
+      "gap": "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle."
+    },
+    {
+      "requirement_id": "T-RACK-BOOT-PHOTO-ACCESS",
+      "gap": "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle."
+    },
+    {
+      "requirement_id": "T-RACK-BOOT-PHOTO-DETAIL1",
+      "gap": "Generic close-ups collectively show folds, narrow and large clamp and torn rubber. Removed assembly/parts view supplements; both ends installed on target configuration not demonstrated."
+    },
+    {
+      "requirement_id": "H-RACK-BOOT-PHOTO-LOC",
+      "gap": "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle."
+    },
+    {
+      "requirement_id": "H-RACK-BOOT-PHOTO-ACCESS",
+      "gap": "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle."
+    },
+    {
+      "requirement_id": "H-RACK-BOOT-PHOTO-DETAIL1",
+      "gap": "Generic close-ups collectively show folds, narrow and large clamp and torn rubber. Removed assembly/parts view supplements; both ends installed on target configuration not demonstrated."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

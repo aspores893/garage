@@ -1,0 +1,489 @@
+{
+  "title": "Disc brake pad lining inspection",
+  "group": 1,
+  "location": "Each caliper straddles rotor behind wheel; inner pad against inboard face",
+  "tools": "Light, inspection mirror, pad thickness gauge/ruler, micrometer, dial indicator with magnetic base, suitable hub-nut fixture, calibrated torque wrench; professional access for hidden surfaces and runout.",
+  "steps": [
+    "Identify rotor (disc), caliper housing and both pads at each corner: outer on wheel side, inner inboard; use light/mirror to distinguish lining from backing plate.",
+    "Use safe wheel-off access under T-LIFT; never enter unsupported vehicle. Keep brake components cool, vehicle secured and OFF. ECB can operate with power OFF when door/pedal activated. Observe without reaching into pinch zones; intrusive access by qualified technician only.",
+    "Inspect visible lining edge; locate the friction layer facing rotor, separate it from steel backing plate and shim. Compare ends for taper, cracks, chips, oil or brake fluid contamination.",
+    "For owner preview, measure accessible lining only with a metric pad gauge held square to the friction layer; formal measurement uses ruler on removed pad per factory illustration. Do not force a gauge between friction face and rotor. Record thinnest valid reading; hidden material is not measured.",
+    "Compare readings with front 11.0 mm standard, rear 9.5 mm standard; both 1.0 mm minimum. Factory replacement criterion is less than the applicable limit. For safety, at or below limit, detached lining, metal contact, active leak or impaired brakes: do not drive until professionally evaluated. Uneven or tapering wear merits timely evaluation even if above limit.",
+    "Toyota scheduled brake inspection is a qualified-technician operation; owner visual check is supplementary. Formal milestone goes to T-BRAKE-MEASURE. Reinstall wheel per T-ROTATE if removed; verify torque and normal braking only after all components secure. Log unobserved pad rather than a pass."
+  ],
+  "acceptable": "No cracks, contamination, severe scoring or abnormal wear; all observed pad/rotor measurements within applicable OEM limits. A pass close to the minimum does not imply adequate remaining service life.",
+  "developing": "Unequal inner/outer wear, taper, thin lining, deepening grooves, rust pitting or heat marks; recommend timely technician evaluation.",
+  "stop": "Pad at/below minimum, metal-to-metal, cracked disc, fluid leak, abnormal brake warning or pedal, severe vibration or poor braking: do not continue routine driving until evaluated.",
+  "measurement": "front 11.0 mm standard, rear 9.5 mm standard; both 1.0 mm minimum. Toyota formal factory method uses ruler on removed pad; accessible estimate does not replace formal measurement.",
+  "unresolved": "Actual assembly/fitment and safe access on vehicle; qualified technician for manufacturer scheduled brake inspection per guide; ECB/EPB-safe measured access where required.",
+  "kind": "inspection",
+  "suitability": "Visual inspection beginner with verified support; formal runout and inaccessible measurements professional",
+  "consumables": "None for inspection",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "T-PADS-P01",
+  "operation_id": "T-PADS",
+  "component_id": "T-PADS-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "T-BRAKE-R",
+    "GEN",
+    "T-HV-BRAKE",
+    "T-OFFLINE-24606",
+    "T-OFFLINE-39844",
+    "T-OFFLINE-39842",
+    "T-OFFLINE-27170",
+    "T-OFFLINE-27362",
+    "T-OFFLINE-27164",
+    "T-OFFLINE-27359"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: T-OFFLINE-24606, T-OFFLINE-39844, T-OFFLINE-39842. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B04_completed_with_external_dependencies",
+  "execution_readiness": "owner_noninvasive_visual_or_accessible_measurement; qualified_technician_for_hidden_pad_and_runout",
+  "schedule": {
+    "fixed_milestones_miles": [
+      5000,
+      10000,
+      15000,
+      20000,
+      25000,
+      30000,
+      35000,
+      40000,
+      45000,
+      50000,
+      55000,
+      60000,
+      65000,
+      70000,
+      75000,
+      80000,
+      85000,
+      90000,
+      95000,
+      100000,
+      105000,
+      110000,
+      115000,
+      120000
+    ],
+    "conditional_branches": [],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "Decomposition of visual pad/disc check at 20 listed visual milestones and measured brake inspection at 30/60/90/120k; not an independent separately printed caliper or pad/rotor interval. Guide directs qualified technician; owner preview is supplemental."
+  },
+  "purpose": "Disc brake pad lining inspection to maintain intended function and document condition or completed service.",
+  "preparation": "Cool vehicle, safe grounded or verified support, light/mirror; do not operate exposed brakes. ECB may activate OFF; no intrusive owner work.",
+  "final_checks": [
+    "All applicable corners and inner/outer pads recorded, actual measurements separate from estimates.",
+    "Manufacturer-required inspections completed by appropriate path; inaccessible measurements remain pending. Wheel torque and normal braking verified after work."
+  ],
+  "common_mistakes": [
+    "Counting backing plate as lining",
+    "Measuring only outer pad",
+    "Treating chamfer as a wear reading",
+    "Assuming equal wear on opposite side",
+    "Actuating brake with exposed assembly"
+  ],
+  "specification_ids": [
+    "T-PADS-SPEC-1",
+    "T-PADS-SPEC-2",
+    "T-PADS-SPEC-3",
+    "T-PADS-SPEC-4"
+  ],
+  "inspection_criteria_id": "T-PADS-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "For wheel-off inspection use T-LIFT; do not actuate brakes or parking brake while exposed components are being inspected. Hybrid electronically controlled brakes may operate with power OFF; qualified shop must establish safe brake isolation and restore normal operation if accessing pads or moving calipers. No hydraulic disconnection, caliper rebuild or pad replacement is included in routine inspection.",
+    "Inspect both inner/outer pad edges, both rotor faces, caliper and visible hardware at each corner. Record any unobserved surface separately. Look for uneven/tapered wear, scoring, cracks, fluid contamination, severe pitting, overheating and damaged boots.",
+    "At a routine visual-only milestone, record visible lining/disc condition; do not require removal or a dial indicator solely because the 5,000-mile check is due. When scheduled measured inspection T-BRAKE-MEASURE is due, or visual findings require further evaluation, follow that record or arrange qualified measurement.",
+    "If any measured result fails, document professional follow-up; no resurfacing or replacement instructions in this inspection record. Restore all components, torque wheels, verify warning lights and normal brake pedal/holding function before release. Do not record inaccessible measurements as complete."
+  ],
+  "guided_steps": [
+    {
+      "action": "Identify rotor (disc), caliper housing and both pads at each corner: outer on wheel side, inner inboard; use light/mirror to distinguish lining from backing plate.",
+      "phase": "inspection",
+      "tool": "Light, mirror",
+      "id": "T-PADS-P01-STEP-01",
+      "component_id": "T-PADS-C01",
+      "location": "Each caliper straddles rotor behind wheel; inner pad against inboard face",
+      "source_ids": [
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-PADS-PHOTO-LOC",
+        "T-PADS-PHOTO-INNER",
+        "T-PADS-PHOTO-OUTER"
+      ],
+      "completion_check": "Both pad locations identified or marked obscured.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Use safe wheel-off access under T-LIFT; never enter unsupported vehicle. Keep brake components cool, vehicle secured and OFF. ECB can operate with power OFF when door/pedal activated. Observe without reaching into pinch zones; intrusive access by qualified technician only.",
+      "phase": "safety_gate",
+      "precaution": "Stop if unsafe access or vehicle brake/power state uncertain.",
+      "prerequisites": [
+        "T-LIFT"
+      ],
+      "id": "T-PADS-P01-STEP-02",
+      "component_id": "T-PADS-C01",
+      "location": "Each caliper straddles rotor behind wheel; inner pad against inboard face",
+      "source_ids": [
+        "T-OFFLINE-27164",
+        "T-OFFLINE-27359",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Approved support; light",
+      "completion_check": "Safe nonintrusive access or shop selected.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27164",
+          "section": "Disable Brake Control, 10/2020 onward",
+          "finding": "Brake pedal or door switch may activate ECB even OFF. Qualified isolation procedure required for intrusive service."
+        },
+        {
+          "source_id": "T-OFFLINE-27359",
+          "section": "Rear brake pad replacement mode and disable brake control, 10/2020 onward",
+          "finding": "Rear EPB requires applicable factory service precautions for intrusive work."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Inspect visible lining edge; locate the friction layer facing rotor, separate it from steel backing plate and shim. Compare ends for taper, cracks, chips, oil or brake fluid contamination.",
+      "phase": "inspection",
+      "tool": "Flashlight; mirror",
+      "id": "T-PADS-P01-STEP-03",
+      "component_id": "T-PADS-C01",
+      "location": "Each caliper straddles rotor behind wheel; inner pad against inboard face",
+      "source_ids": [
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-PADS-PHOTO-TAPER",
+        "T-PADS-PHOTO-INNER",
+        "T-PADS-PHOTO-OUTER"
+      ],
+      "completion_check": "Inner and outer coverage and defects recorded separately.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "For owner preview, measure accessible lining only with a metric pad gauge held square to the friction layer; formal measurement uses ruler on removed pad per factory illustration. Do not force a gauge between friction face and rotor. Record thinnest valid reading; hidden material is not measured.",
+      "phase": "measurement",
+      "tool": "Metric lining thickness gauge/ruler; light",
+      "record_fields": [
+        "corner",
+        "inner_or_outer",
+        "value_mm",
+        "coverage"
+      ],
+      "id": "T-PADS-P01-STEP-04",
+      "component_id": "T-PADS-C01",
+      "location": "Each caliper straddles rotor behind wheel; inner pad against inboard face",
+      "source_ids": [
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [
+        "T-PADS-SPEC-1",
+        "T-PADS-SPEC-2",
+        "T-PADS-SPEC-3",
+        "T-PADS-SPEC-4"
+      ],
+      "photo_requirement_ids": [
+        "T-PADS-PHOTO-OUTER",
+        "T-PADS-PHOTO-ACTION"
+      ],
+      "completion_check": "Actual mm reading or not measured per pad.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Compare readings with front 11.0 mm standard, rear 9.5 mm standard; both 1.0 mm minimum. Factory replacement criterion is less than the applicable limit. For safety, at or below limit, detached lining, metal contact, active leak or impaired brakes: do not drive until professionally evaluated. Uneven or tapering wear merits timely evaluation even if above limit.",
+      "phase": "decision",
+      "specification_ids": [
+        "T-PADS-SPEC-1",
+        "T-PADS-SPEC-2",
+        "T-PADS-SPEC-3",
+        "T-PADS-SPEC-4"
+      ],
+      "id": "T-PADS-P01-STEP-05",
+      "component_id": "T-PADS-C01",
+      "location": "Each caliper straddles rotor behind wheel; inner pad against inboard face",
+      "source_ids": [
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "photo_requirement_ids": [
+        "T-PADS-PHOTO-TAPER"
+      ],
+      "tool": null,
+      "completion_check": "Limits applied and abnormal conditions referred.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Toyota scheduled brake inspection is a qualified-technician operation; owner visual check is supplementary. Formal milestone goes to T-BRAKE-MEASURE. Reinstall wheel per T-ROTATE if removed; verify torque and normal braking only after all components secure. Log unobserved pad rather than a pass.",
+      "phase": "verification",
+      "prerequisites": [
+        "T-ROTORS",
+        "T-CALIPER"
+      ],
+      "record_fields": [
+        "corner",
+        "inner_outer",
+        "lining_mm",
+        "unobserved_reason",
+        "service_path",
+        "disposition"
+      ],
+      "id": "T-PADS-P01-STEP-06",
+      "component_id": "T-PADS-C01",
+      "location": "Each caliper straddles rotor behind wheel; inner pad against inboard face",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362",
+        "T-OFFLINE-27164",
+        "T-OFFLINE-27359",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Torque wrench if wheel removed",
+      "completion_check": "All required coverage/measurements or documented pending shop work.",
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55 (PDF pp42–57); explanation of maintenance items p56",
+          "finding": "20 visual brake check entries and 4 thickness/runout entries at 30/60/90/120k or 36/72/108/144 months; guide directs qualified technician for brake inspection."
+        },
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27164",
+          "section": "Disable Brake Control, 10/2020 onward",
+          "finding": "Brake pedal or door switch may activate ECB even OFF. Qualified isolation procedure required for intrusive service."
+        },
+        {
+          "source_id": "T-OFFLINE-27359",
+          "section": "Rear brake pad replacement mode and disable brake control, 10/2020 onward",
+          "finding": "Rear EPB requires applicable factory service precautions for intrusive work."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "flashlight",
+      "mirror",
+      "metric lining gauge for accessible measurement"
+    ],
+    "optional": [
+      "camera for record"
+    ],
+    "formal_measurement_only": [
+      "Qualified lift/access and factory-specific brake precautions; Toyota formal pad removal by shop."
+    ],
+    "verify_on_vehicle": [
+      "Actual brake assembly and visibility; correct access and measuring tool range; shop for unverified access."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "corner",
+    "pad_side",
+    "measurement_point",
+    "lining_mm",
+    "method",
+    "unobserved_reason",
+    "disposition"
+  ],
+  "service_paths": {
+    "owner": "Supplementary visual/accessible measurement only; manufacturer guide directs technician.",
+    "professional": "Complete inaccessible/required inspection and assess defects; no pad replacement instructions in scope."
+  },
+  "condition_assessment": {
+    "normal": "Even intact friction layer and dry hardware",
+    "acceptable_wear": "Uniform reduction from new thickness, above limit",
+    "developing_or_attention": "One pad noticeably thinner, taper across pad, glazing or nearing limit",
+    "prompt_professional": "Cracked lining, pronounced uneven wear, contamination or inaccessible required measurement",
+    "do_not_drive": "Metal contact, detached material, fluid leak, at/below limit or compromised braking; do not drive until evaluated",
+    "misleading_appearances": "Steel backing plate and anti-noise shim do not count; factory chamfer is not necessarily wear",
+    "inspection_limitations": "Actual assembly/fitment and safe access on vehicle; qualified technician for manufacturer scheduled brake inspection per guide; ECB/EPB-safe measured access where required."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "T-PADS-PHOTO-ACCESS",
+    "T-PADS-PHOTO-ACTION",
+    "T-PADS-PHOTO-BAD",
+    "T-PADS-PHOTO-INNER",
+    "T-PADS-PHOTO-LOC",
+    "T-PADS-PHOTO-OK",
+    "T-PADS-PHOTO-OUTER",
+    "T-PADS-PHOTO-TAPER",
+    "T-PADS-PHOTO-WARN",
+    "T-ROTORS-PHOTO-DISC-MIC",
+    "T-ROTORS-PHOTO-PIT",
+    "T-ROTORS-PHOTO-RUNOUT"
+  ],
+  "measurement_plan": {
+    "instrument": "Brake lining thickness gauge or mm rule; mirror/light",
+    "setup": "Secure approved access; do not actuate brakes; ECB isolation mandatory for intrusive access.",
+    "placement_and_technique": "Identify steel backing plate vs friction lining; measure friction material only, perpendicular to backing at thinnest accessible portion of both inner/outer pads. Measure tapered edges separately if accessible.",
+    "record_individually": "Corner, inner and outer mm, thinnest observed region, inaccessible area",
+    "interpretation": "Minimum 1.0 mm front/rear; close-to-limit does not guarantee another interval.",
+    "measurement_errors": "Including backing plate, judging only outer pad, measuring at chamfer alone, assuming unseen lining acceptable",
+    "source_ids": [
+      "T-OM",
+      "GEN",
+      "T-OFFLINE-39844",
+      "T-OFFLINE-27362"
+    ],
+    "owner_path": "Owner accessible visual/measurement only with safe access; shop for concealed pads."
+  },
+  "completion_pass_status": "B04 criterion-level evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "corner",
+      "pad_side",
+      "measurement_point",
+      "lining_mm",
+      "method",
+      "unobserved_reason",
+      "disposition"
+    ],
+    "required_outcome": "Actual manufacturer-required checks completed through suitable owner or professional path; inaccessible/required unmeasured checks remain pending.",
+    "final_checks": [
+      "All applicable corners and inner/outer pads recorded, actual measurements separate from estimates.",
+      "Manufacturer-required inspections completed by appropriate path; inaccessible measurements remain pending. Wheel torque and normal braking verified after work."
+    ],
+    "if_unobserved": "Record not inspected/not measured; required manufacturer check stays pending.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "T-PADS-P01-STEP-05"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

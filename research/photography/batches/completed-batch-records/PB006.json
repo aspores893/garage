@@ -1,0 +1,76 @@
+{
+  "batch_id": "PB006",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-CABIN-FILTER-PHOTO-LOC",
+    "T-CABIN-FILTER-PHOTO-ACCESS",
+    "T-CABIN-FILTER-PHOTO-OK",
+    "T-CABIN-FILTER-PHOTO-WARN",
+    "T-CABIN-FILTER-PHOTO-BAD",
+    "T-CABIN-FILTER-PHOTO-ACTION",
+    "T-CABIN-FILTER-PHOTO-DETAIL1",
+    "T-CABIN-FILTER-PHOTO-DETAIL2",
+    "H-CABIN-FILTER-PHOTO-LOC",
+    "H-CABIN-FILTER-PHOTO-ACCESS",
+    "H-CABIN-FILTER-PHOTO-OK",
+    "H-CABIN-FILTER-PHOTO-WARN",
+    "H-CABIN-FILTER-PHOTO-BAD",
+    "H-CABIN-FILTER-PHOTO-ACTION",
+    "H-CABIN-FILTER-PHOTO-DETAIL1",
+    "H-CABIN-FILTER-PHOTO-DETAIL2",
+    "T-HV-INTAKE-PHOTO-DETAIL1",
+    "T-HV-INTAKE-PHOTO-DETAIL2"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0021",
+    "PR0050",
+    "PR0051",
+    "PR0052",
+    "PR0053",
+    "PR0054",
+    "PR0055",
+    "PR0056",
+    "PR0057",
+    "PR0058",
+    "PR0059",
+    "PR0060",
+    "PR0061",
+    "PR0067"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-CABIN-FILTER-PHOTO-LOC",
+      "gap": "Factory diagram not photograph; actual withdrawal photo remains a candidate."
+    },
+    {
+      "requirement_id": "T-CABIN-FILTER-PHOTO-ACTION",
+      "gap": "Factory diagram not photograph; actual withdrawal photo remains a candidate."
+    },
+    {
+      "requirement_id": "T-CABIN-FILTER-PHOTO-DETAIL1",
+      "gap": "Factory diagram not photograph; actual withdrawal photo remains a candidate."
+    },
+    {
+      "requirement_id": "T-CABIN-FILTER-PHOTO-DETAIL2",
+      "gap": "Factory diagram; aftermarket AIR FLOW arrow is not the same as UP."
+    },
+    {
+      "requirement_id": "H-CABIN-FILTER-PHOTO-DETAIL1",
+      "gap": "Damper and exact stops not visible."
+    },
+    {
+      "requirement_id": "H-CABIN-FILTER-PHOTO-DETAIL2",
+      "gap": "Cover UP marking is not filter AIR FLOW marking; do not confuse."
+    },
+    {
+      "requirement_id": "T-HV-INTAKE-PHOTO-DETAIL1",
+      "gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it."
+    },
+    {
+      "requirement_id": "T-HV-INTAKE-PHOTO-DETAIL2",
+      "gap": "Different hybrid model and removed cover; generic illustration of dust buildup, not Camry access instructions."
+    }
+  ]
+}

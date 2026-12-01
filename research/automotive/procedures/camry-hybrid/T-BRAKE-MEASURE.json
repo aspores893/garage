@@ -1,0 +1,871 @@
+{
+  "title": "Measured brake lining and disc inspection",
+  "group": 1,
+  "location": "Circular friction disc at each hub; inspect both faces where accessible",
+  "tools": "Flashlight; Mirror; Lining thickness gauge with mm scale. Formal: Disc micrometer covering 10–28 mm, adequate resolution; Dial indicator and rigid magnetic base with resolution suitable for 0.05 mm limit; Approved hub retaining hardware and torque wrench covering 103 N·m; Toyota ECB isolation and qualified access",
+  "steps": [
+    "Establish safe qualified shop support using T-LIFT. Verify exact brake assembly and safe vehicle operating state.",
+    "Qualified technician follows applicable ECB disable procedure before intrusive access; rear EPB precautions also apply. OFF alone is not isolation; door/pedal may activate ECB. No owner brake disassembly instructions.",
+    "Limit scope to scheduled measurement. No hydraulic disconnection or rebuilding merely for research; shop selects applicable access and restores all components.",
+    "Identify inner/outer pads and both rotor swept faces at all four corners.",
+    "Record unobserved surfaces separately; never pass a hidden component.",
+    "Look for uneven/tapered wear, scoring, cracks, fluid contamination, heat marks and support plate deformation or visible damaged boots.",
+    "Shop measures friction lining with ruler per front/rear diagrams, excluding backing plate and using thinnest valid reading. Front standard/minimum 11/1 mm; rear 9.5/1 mm. Record eight pads separately.",
+    "If hidden, qualified shop uses only required access per applicable brake safety procedure; owner gauge estimates are not formal measurements.",
+    "Shop places micrometer anvils square across swept disc away from unworn lip. Record several positions and minimum per disc; multiple positions is practical guidance, not a factory-specified count for this Toyota article.",
+    "Compare disc thickness: front nominal/minimum 28/25 mm; rear 12/10.5 mm. Below minimum factory calls for replacement; at minimum refer before further driving.",
+    "Before runout measurement qualified technician checks hub bearing looseness and hub runout, then temporarily secures disc with five hub nuts to 103 N·m using correct shop fixture. Position dial indicator 10 mm inward from outer edge.",
+    "Keep magnetic base away from front speed sensor or rear hub/bearing assembly, respectively.",
+    "Rotate disc by hand through full turn. Record maximum minus minimum dial reading, not only one reading.",
+    "Compare front maximum 0.05 mm, rear maximum 0.15 mm. If exceeded, qualified shop determines corrective action; no machining instructions here.",
+    "If crack, fluid leakage, metal contact, at/below minimum or impaired braking, do not drive until qualified evaluation. Record repair referral and failed readings.",
+    "Shop removes temporary hardware, restores all brake components and any required ECB/EPB state, checks warning lights and normal brake pedal/holding function, and torques wheels before release.",
+    "Complete measured milestone only after required pad thickness, rotor thickness and runout for each corner are actually recorded; missing results remain pending."
+  ],
+  "acceptable": "No cracks, contamination, severe scoring or abnormal wear; all observed pad/rotor measurements within applicable OEM limits. A pass close to the minimum does not imply adequate remaining service life.",
+  "developing": "Unequal inner/outer wear, taper, thin lining, deepening grooves, rust pitting or heat marks; recommend timely technician evaluation.",
+  "stop": "Pad at/below minimum, metal-to-metal, cracked disc, fluid leak, abnormal brake warning or pedal, severe vibration or poor braking: do not continue routine driving until evaluated.",
+  "measurement": "Front pad standard 11.0 mm, minimum 1.0 mm; rear 9.5/1.0 mm; front rotor standard 28.0 mm, minimum 25.0 mm, max runout 0.05 mm; rear 12.0/10.5 mm, max runout 0.15 mm. Runout probe 10 mm from outer edge, five hub nuts 103 N·m.",
+  "unresolved": "Actual assembly/fitment and safe access on vehicle; qualified technician for manufacturer scheduled brake inspection per guide; ECB/EPB-safe measured access where required.",
+  "kind": "measurement",
+  "suitability": "Visual inspection beginner with verified support; formal runout and inaccessible measurements professional",
+  "consumables": "None for inspection",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "T-BRAKE-MEASURE-P01",
+  "operation_id": "T-BRAKE-MEASURE",
+  "component_id": "T-BRAKE-MEASURE-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "T-BRAKE-R",
+    "GEN",
+    "T-HV-BRAKE",
+    "T-OFFLINE-24606",
+    "T-OFFLINE-39844",
+    "T-OFFLINE-39842",
+    "T-OFFLINE-27170",
+    "T-OFFLINE-27362",
+    "T-OFFLINE-27164",
+    "T-OFFLINE-27359"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: T-OFFLINE-24606, T-OFFLINE-39844, T-OFFLINE-39842. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B04_completed_with_external_dependencies",
+  "execution_readiness": "owner_noninvasive_visual_or_accessible_measurement; qualified_technician_for_hidden_pad_and_runout",
+  "schedule": {
+    "fixed_milestones_miles": [
+      30000,
+      60000,
+      90000,
+      120000
+    ],
+    "conditional_branches": [],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "Formal thickness and runout at 30/60/90/120k or 36/72/108/144 months, whichever first; guide directs qualified technician."
+  },
+  "purpose": "Measured brake lining and disc inspection to maintain intended function and document condition or completed service.",
+  "preparation": "Cool vehicle, safe grounded or verified support, light/mirror; do not operate exposed brakes. ECB may activate OFF; no intrusive owner work.",
+  "final_checks": [
+    "Eight pad thickness readings and four disc minimum thickness/runout records, linked to corner; hub checks, shop restoration, normal brake function and wheel torque. No visual substitution."
+  ],
+  "common_mistakes": [
+    "Measuring pad with backing plate",
+    "setting dial gauge on rust or loose hub",
+    "treating lip as measured thickness."
+  ],
+  "specification_ids": [
+    "T-BRAKE-MEASURE-SPEC-1",
+    "T-BRAKE-MEASURE-SPEC-2",
+    "T-BRAKE-MEASURE-SPEC-3"
+  ],
+  "inspection_criteria_id": "T-BRAKE-MEASURE-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "For wheel-off inspection use T-LIFT; do not actuate brakes or parking brake while exposed components are being inspected. Hybrid electronically controlled brakes may operate with power OFF; qualified shop must establish safe brake isolation and restore normal operation if accessing pads or moving calipers. No hydraulic disconnection, caliper rebuild or pad replacement is included in routine inspection.",
+    "Inspect both inner/outer pad edges, both rotor faces, caliper and visible hardware at each corner. Record any unobserved surface separately. Look for uneven/tapered wear, scoring, cracks, fluid contamination, severe pitting, overheating and damaged boots.",
+    "Measure the friction lining only, excluding backing plate, at thinnest accessible point; compare inner/outer and both wheels on each axle. If hidden, have shop remove only parts needed for measurement under its brake service safety procedures.",
+    "Use micrometer on swept rotor surface away from unworn outer lip; measure several angular positions and record minimum. Toyota gives disc minimum front 25.0 mm, rear 10.5 mm.",
+    "For required runout, technician first checks hub bearing looseness and hub runout, secures disc with five hub nuts at 103 N·m with suitable fixture, and positions dial indicator 10 mm inboard of outer edge. Keep magnetic base away from speed sensor/front or hub-bearing/rear. Rotate disc manually and record maximum minus minimum reading. Front limit 0.05 mm; rear 0.15 mm.",
+    "If any measured result fails, document professional follow-up; no resurfacing or replacement instructions in this inspection record. Restore all components, torque wheels, verify warning lights and normal brake pedal/holding function before release. Do not record inaccessible measurements as complete."
+  ],
+  "guided_steps": [
+    {
+      "action": "Establish safe qualified shop support using T-LIFT. Verify exact brake assembly and safe vehicle operating state.",
+      "phase": "safety_gate",
+      "id": "T-BRAKE-MEASURE-P01-STEP-01",
+      "component_id": "T-BRAKE-MEASURE-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362",
+        "T-OFFLINE-27164",
+        "T-OFFLINE-27359"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Qualified lift",
+      "completion_check": "Shop path and support confirmed.",
+      "prerequisites": [],
+      "precaution": "Establish safe qualified shop support using T-LIFT. Verify exact brake assembly and safe vehicle operating state.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27164",
+          "section": "Disable Brake Control, 10/2020 onward",
+          "finding": "Brake pedal or door switch may activate ECB even OFF. Qualified isolation procedure required for intrusive service."
+        },
+        {
+          "source_id": "T-OFFLINE-27359",
+          "section": "Rear brake pad replacement mode and disable brake control, 10/2020 onward",
+          "finding": "Rear EPB requires applicable factory service precautions for intrusive work."
+        }
+      ]
+    },
+    {
+      "action": "Qualified technician follows applicable ECB disable procedure before intrusive access; rear EPB precautions also apply. OFF alone is not isolation; door/pedal may activate ECB. No owner brake disassembly instructions.",
+      "phase": "safety_gate",
+      "id": "T-BRAKE-MEASURE-P01-STEP-02",
+      "component_id": "T-BRAKE-MEASURE-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-OFFLINE-27164",
+        "T-OFFLINE-27359"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Qualified brake isolation/restoration tools",
+      "completion_check": "Qualified isolation and restoration plan confirmed.",
+      "prerequisites": [],
+      "precaution": "Qualified technician follows applicable ECB disable procedure before intrusive access; rear EPB precautions also apply. OFF alone is not isolation; door/pedal may activate ECB. No owner brake disassembly instructions.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27164",
+          "section": "Disable Brake Control, 10/2020 onward",
+          "finding": "Brake pedal or door switch may activate ECB even OFF. Qualified isolation procedure required for intrusive service."
+        },
+        {
+          "source_id": "T-OFFLINE-27359",
+          "section": "Rear brake pad replacement mode and disable brake control, 10/2020 onward",
+          "finding": "Rear EPB requires applicable factory service precautions for intrusive work."
+        }
+      ]
+    },
+    {
+      "action": "Limit scope to scheduled measurement. No hydraulic disconnection or rebuilding merely for research; shop selects applicable access and restores all components.",
+      "phase": "preparation",
+      "id": "T-BRAKE-MEASURE-P01-STEP-03",
+      "component_id": "T-BRAKE-MEASURE-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Inspection-only scope agreed.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55 (PDF pp42–57); explanation of maintenance items p56",
+          "finding": "20 visual brake check entries and 4 thickness/runout entries at 30/60/90/120k or 36/72/108/144 months; guide directs qualified technician for brake inspection."
+        },
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Identify inner/outer pads and both rotor swept faces at all four corners.",
+      "phase": "inspection",
+      "id": "T-BRAKE-MEASURE-P01-STEP-04",
+      "component_id": "T-BRAKE-MEASURE-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Light; mirror",
+      "completion_check": "All locations identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        }
+      ]
+    },
+    {
+      "action": "Record unobserved surfaces separately; never pass a hidden component.",
+      "phase": "inspection",
+      "id": "T-BRAKE-MEASURE-P01-STEP-05",
+      "component_id": "T-BRAKE-MEASURE-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Record",
+      "completion_check": "Coverage recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Look for uneven/tapered wear, scoring, cracks, fluid contamination, heat marks and support plate deformation or visible damaged boots.",
+      "phase": "inspection",
+      "id": "T-BRAKE-MEASURE-P01-STEP-06",
+      "component_id": "T-BRAKE-MEASURE-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Light; mirror",
+      "completion_check": "Defects recorded per corner.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Shop measures friction lining with ruler per front/rear diagrams, excluding backing plate and using thinnest valid reading. Front standard/minimum 11/1 mm; rear 9.5/1 mm. Record eight pads separately.",
+      "phase": "measurement",
+      "id": "T-BRAKE-MEASURE-P01-STEP-07",
+      "component_id": "T-BRAKE-MEASURE-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [
+        "T-PADS-SPEC-1",
+        "T-PADS-SPEC-2",
+        "T-PADS-SPEC-3",
+        "T-PADS-SPEC-4"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Metric ruler or accurate lining gauge",
+      "completion_check": "Inner/outer thickness per wheel recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [
+        "corner",
+        "measurement_kind",
+        "value_mm",
+        "coverage"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        }
+      ]
+    },
+    {
+      "action": "If hidden, qualified shop uses only required access per applicable brake safety procedure; owner gauge estimates are not formal measurements.",
+      "phase": "decision",
+      "id": "T-BRAKE-MEASURE-P01-STEP-08",
+      "component_id": "T-BRAKE-MEASURE-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-OFFLINE-27164",
+        "T-OFFLINE-27359",
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "No hidden required pad marked complete.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27164",
+          "section": "Disable Brake Control, 10/2020 onward",
+          "finding": "Brake pedal or door switch may activate ECB even OFF. Qualified isolation procedure required for intrusive service."
+        },
+        {
+          "source_id": "T-OFFLINE-27359",
+          "section": "Rear brake pad replacement mode and disable brake control, 10/2020 onward",
+          "finding": "Rear EPB requires applicable factory service precautions for intrusive work."
+        },
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        }
+      ]
+    },
+    {
+      "action": "Shop places micrometer anvils square across swept disc away from unworn lip. Record several positions and minimum per disc; multiple positions is practical guidance, not a factory-specified count for this Toyota article.",
+      "phase": "measurement",
+      "id": "T-BRAKE-MEASURE-P01-STEP-09",
+      "component_id": "T-BRAKE-MEASURE-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [
+        "T-ROTORS-SPEC-1",
+        "T-ROTORS-SPEC-2",
+        "T-ROTORS-SPEC-3",
+        "T-ROTORS-SPEC-4",
+        "T-ROTORS-SPEC-5"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Disc micrometer",
+      "completion_check": "Valid minimum reading at each wheel.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [
+        "corner",
+        "measurement_kind",
+        "value_mm",
+        "coverage"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Compare disc thickness: front nominal/minimum 28/25 mm; rear 12/10.5 mm. Below minimum factory calls for replacement; at minimum refer before further driving.",
+      "phase": "decision",
+      "id": "T-BRAKE-MEASURE-P01-STEP-10",
+      "component_id": "T-BRAKE-MEASURE-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [
+        "T-ROTORS-SPEC-1",
+        "T-ROTORS-SPEC-2",
+        "T-ROTORS-SPEC-3",
+        "T-ROTORS-SPEC-4",
+        "T-ROTORS-SPEC-5"
+      ],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Correct axle limit applied.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        }
+      ]
+    },
+    {
+      "action": "Before runout measurement qualified technician checks hub bearing looseness and hub runout, then temporarily secures disc with five hub nuts to 103 N·m using correct shop fixture. Position dial indicator 10 mm inward from outer edge.",
+      "phase": "measurement",
+      "id": "T-BRAKE-MEASURE-P01-STEP-11",
+      "component_id": "T-BRAKE-MEASURE-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [
+        "T-BRAKE-MEASURE-SPEC-1",
+        "T-BRAKE-MEASURE-SPEC-2",
+        "T-BRAKE-MEASURE-SPEC-3"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Fixture; torque wrench; dial indicator",
+      "completion_check": "Hub checks and retaining torque/indicator position recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [
+        "corner",
+        "measurement_kind",
+        "value_mm",
+        "coverage"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        }
+      ]
+    },
+    {
+      "action": "Keep magnetic base away from front speed sensor or rear hub/bearing assembly, respectively.",
+      "phase": "safety_gate",
+      "id": "T-BRAKE-MEASURE-P01-STEP-12",
+      "component_id": "T-BRAKE-MEASURE-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Rigid dial indicator base",
+      "completion_check": "No magnetic contact with excluded parts.",
+      "prerequisites": [],
+      "precaution": "Keep magnetic base away from front speed sensor or rear hub/bearing assembly, respectively.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        }
+      ]
+    },
+    {
+      "action": "Rotate disc by hand through full turn. Record maximum minus minimum dial reading, not only one reading.",
+      "phase": "measurement",
+      "id": "T-BRAKE-MEASURE-P01-STEP-13",
+      "component_id": "T-BRAKE-MEASURE-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [
+        "T-BRAKE-MEASURE-SPEC-1",
+        "T-BRAKE-MEASURE-SPEC-2",
+        "T-BRAKE-MEASURE-SPEC-3"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Dial indicator",
+      "completion_check": "Runout per wheel recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [
+        "corner",
+        "measurement_kind",
+        "value_mm",
+        "coverage"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        }
+      ]
+    },
+    {
+      "action": "Compare front maximum 0.05 mm, rear maximum 0.15 mm. If exceeded, qualified shop determines corrective action; no machining instructions here.",
+      "phase": "decision",
+      "id": "T-BRAKE-MEASURE-P01-STEP-14",
+      "component_id": "T-BRAKE-MEASURE-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [
+        "T-BRAKE-MEASURE-SPEC-1",
+        "T-ROTORS-SPEC-3"
+      ],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Correct axle-specific limit applied.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        }
+      ]
+    },
+    {
+      "action": "If crack, fluid leakage, metal contact, at/below minimum or impaired braking, do not drive until qualified evaluation. Record repair referral and failed readings.",
+      "phase": "decision",
+      "id": "T-BRAKE-MEASURE-P01-STEP-15",
+      "component_id": "T-BRAKE-MEASURE-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Defects escalated; no false pass.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Shop removes temporary hardware, restores all brake components and any required ECB/EPB state, checks warning lights and normal brake pedal/holding function, and torques wheels before release.",
+      "phase": "verification",
+      "id": "T-BRAKE-MEASURE-P01-STEP-16",
+      "component_id": "T-BRAKE-MEASURE-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362",
+        "T-OFFLINE-27164",
+        "T-OFFLINE-27359",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Qualified shop equipment; torque wrench",
+      "completion_check": "Normal restored brake system and secure wheels confirmed.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27164",
+          "section": "Disable Brake Control, 10/2020 onward",
+          "finding": "Brake pedal or door switch may activate ECB even OFF. Qualified isolation procedure required for intrusive service."
+        },
+        {
+          "source_id": "T-OFFLINE-27359",
+          "section": "Rear brake pad replacement mode and disable brake control, 10/2020 onward",
+          "finding": "Rear EPB requires applicable factory service precautions for intrusive work."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Complete measured milestone only after required pad thickness, rotor thickness and runout for each corner are actually recorded; missing results remain pending.",
+      "phase": "recordkeeping",
+      "id": "T-BRAKE-MEASURE-P01-STEP-17",
+      "component_id": "T-BRAKE-MEASURE-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Eight pad and four rotor thickness/runout records or incomplete.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55 (PDF pp42–57); explanation of maintenance items p56",
+          "finding": "20 visual brake check entries and 4 thickness/runout entries at 30/60/90/120k or 36/72/108/144 months; guide directs qualified technician for brake inspection."
+        },
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Flashlight",
+      "Mirror",
+      "Lining thickness gauge with mm scale"
+    ],
+    "optional": [
+      "Camera"
+    ],
+    "formal_measurement_only": [
+      "Disc micrometer covering 10.5–28.0 mm (appropriate separate ranges); dial indicator suitable for 0.05 mm limit; approved five-nut retaining fixture and torque wrench covering 103 N·m; ruler for removed pad; qualified ECB/EPB isolation and restoration tools."
+    ],
+    "verify_on_vehicle": [
+      "Actual brake assembly and visibility; correct access and measuring tool range; shop for unverified access."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "T-BRAKE-MEASURE-PHOTO-ACCESS",
+    "T-BRAKE-MEASURE-PHOTO-ACTION",
+    "T-BRAKE-MEASURE-PHOTO-BAD",
+    "T-BRAKE-MEASURE-PHOTO-LOC",
+    "T-BRAKE-MEASURE-PHOTO-OK",
+    "T-BRAKE-MEASURE-PHOTO-RUNOUT-GAUGE",
+    "T-BRAKE-MEASURE-PHOTO-WARN",
+    "T-PADS-PHOTO-INNER",
+    "T-PADS-PHOTO-OUTER",
+    "T-PADS-PHOTO-TAPER",
+    "T-ROTORS-PHOTO-DISC-MIC",
+    "T-ROTORS-PHOTO-PIT",
+    "T-ROTORS-PHOTO-RUNOUT"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Both pads and both disc faces measured where required, limits met, no cracks or fluid.",
+    "developing_or_attention": "Inner/outer mismatch, tapered lining, deepening grooves, pitting or heat marks: timely evaluation.",
+    "stop_or_professional": "At/below minimum, metal-on-metal, cracked disc, active leak or degraded pedal: no driving.",
+    "misleading_appearances": "Rust film after wet parking may clear; lip or backing plate must not be included in measurements.",
+    "inspection_limitations": "Actual assembly/fitment and safe access on vehicle; qualified technician for manufacturer scheduled brake inspection per guide; ECB/EPB-safe measured access where required.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "corner",
+      "inner_pad_mm",
+      "outer_pad_mm",
+      "disc_min_mm",
+      "runout_mm",
+      "coverage"
+    ]
+  },
+  "observation_fields": [
+    "corner",
+    "inner_pad_mm",
+    "outer_pad_mm",
+    "disc_min_mm",
+    "runout_mm",
+    "coverage"
+  ],
+  "measurement_plan": {
+    "instrument": "Lining gauge, disc micrometer covering 10–28 mm; dial indicator with rigid magnetic base",
+    "setup": "Professional ECB isolation, approved support, secure rotor and check bearing/hub first",
+    "placement_and_technique": "Lining: friction only. Rotor: micrometer across swept faces away from unworn outer lip, several circumferential readings. Runout: seat rotor with five hub nuts at 103 N·m using correct fixture; probe normal to face 10 mm inward from outer edge, rotate by hand, record max minus min. Keep base away from speed sensor/hub bearing.",
+    "record_individually": "Each corner inner/outer lining mm, rotor thickness readings/minimum, runout mm, hidden areas",
+    "interpretation": "Pads minimum 1.0 mm front/rear; discs minimum 25.0 mm front/10.5 mm rear; runout max 0.05/0.15 mm front/rear. Failed measurement requires professional action.",
+    "measurement_errors": "Rotor lip, rust/debris under disc, loose bearing, moving base, probe not perpendicular, backing plate included",
+    "source_ids": [
+      "T-OFFLINE-39844",
+      "T-OFFLINE-27362",
+      "T-OFFLINE-27170"
+    ],
+    "owner_path": "Owner visual check distinct from formal measurement; no pad/caliper removal by novice."
+  },
+  "completion_pass_status": "B04 criterion-level evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "corner",
+      "inner_pad_mm",
+      "outer_pad_mm",
+      "disc_min_mm",
+      "runout_mm",
+      "coverage"
+    ],
+    "required_outcome": "Actual manufacturer-required checks completed through suitable owner or professional path; inaccessible/required unmeasured checks remain pending.",
+    "final_checks": [
+      "Eight pad thickness readings and four disc minimum thickness/runout records, linked to corner; hub checks, shop restoration, normal brake function and wheel torque. No visual substitution."
+    ],
+    "if_unobserved": "Record not inspected/not measured; required manufacturer check stays pending.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "T-BRAKE-MEASURE-P01-STEP-10",
+      "T-BRAKE-MEASURE-P01-STEP-11",
+      "T-BRAKE-MEASURE-P01-STEP-14"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  },
+  "linked_specification_ids": [
+    "T-BRAKE-MEASURE-SPEC-1",
+    "T-BRAKE-MEASURE-SPEC-2",
+    "T-BRAKE-MEASURE-SPEC-3",
+    "T-PADS-SPEC-1",
+    "T-PADS-SPEC-2",
+    "T-PADS-SPEC-3",
+    "T-PADS-SPEC-4",
+    "T-ROTORS-SPEC-1",
+    "T-ROTORS-SPEC-2",
+    "T-ROTORS-SPEC-3",
+    "T-ROTORS-SPEC-4",
+    "T-ROTORS-SPEC-5"
+  ],
+  "service_paths": {
+    "owner": "Supplementary nonintrusive inspection; not completion of scheduled measured operation.",
+    "professional": "Factory measured inspection with qualified brake isolation and restoration."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "batch_id": "PB034",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-ENGINE-COOLANT-PHOTO-LOC",
+    "T-ENGINE-COOLANT-PHOTO-ACCESS",
+    "T-ENGINE-COOLANT-PHOTO-ACTION",
+    "T-ENGINE-COOLANT-PHOTO-DRAIN",
+    "T-ENGINE-COOLANT-PHOTO-FILL",
+    "T-ENGINE-COOLANT-PHOTO-DETAIL1",
+    "T-ENGINE-COOLANT-PHOTO-DETAIL2",
+    "T-ENGINE-COOLANT-PHOTO-DETAIL3",
+    "H-ENGINE-COOLANT-PHOTO-LOC",
+    "H-ENGINE-COOLANT-PHOTO-ACCESS",
+    "H-ENGINE-COOLANT-PHOTO-ACTION",
+    "H-ENGINE-COOLANT-PHOTO-DRAIN",
+    "H-ENGINE-COOLANT-PHOTO-FILL",
+    "H-ENGINE-COOLANT-PHOTO-BLOCK-DRAIN",
+    "H-ENGINE-COOLANT-PHOTO-DETAIL1",
+    "H-ENGINE-COOLANT-PHOTO-DETAIL2",
+    "H-ENGINE-COOLANT-PHOTO-DETAIL3"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0290",
+    "PR0291",
+    "PR0292",
+    "PR0293",
+    "PR0294",
+    "PR0295"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-ENGINE-COOLANT-PHOTO-LOC",
+      "gap": "Photo or drawing gives partial context; required exact installed location or complete action not verified."
+    },
+    {
+      "requirement_id": "T-ENGINE-COOLANT-PHOTO-ACCESS",
+      "gap": "Photo or drawing gives partial context; required exact installed location or complete action not verified."
+    },
+    {
+      "requirement_id": "T-ENGINE-COOLANT-PHOTO-ACTION",
+      "gap": "DIY footage or article located but no action/access frame inspected."
+    },
+    {
+      "requirement_id": "T-ENGINE-COOLANT-PHOTO-DRAIN",
+      "gap": "Exact service diagram establishes engine drain and 8.3 mm hose; adjacent two-cock DIY photo candidate not inspected."
+    },
+    {
+      "requirement_id": "T-ENGINE-COOLANT-PHOTO-FILL",
+      "gap": "Reservoir context photo and factory fill/level drawings; no legible installed F/L photo or radiator filler close-up."
+    },
+    {
+      "requirement_id": "T-ENGINE-COOLANT-PHOTO-DETAIL1",
+      "gap": "Exact service diagram establishes engine drain and 8.3 mm hose; adjacent two-cock DIY photo candidate not inspected."
+    },
+    {
+      "requirement_id": "T-ENGINE-COOLANT-PHOTO-DETAIL2",
+      "gap": "Photo or drawing gives partial context; required exact installed location or complete action not verified."
+    },
+    {
+      "requirement_id": "T-ENGINE-COOLANT-PHOTO-DETAIL3",
+      "gap": "Photo or drawing gives partial context; required exact installed location or complete action not verified."
+    },
+    {
+      "requirement_id": "H-ENGINE-COOLANT-PHOTO-LOC",
+      "gap": "Photo or drawing gives partial context; required exact installed location or complete action not verified."
+    },
+    {
+      "requirement_id": "H-ENGINE-COOLANT-PHOTO-ACCESS",
+      "gap": "DIY footage or article located but no action/access frame inspected."
+    },
+    {
+      "requirement_id": "H-ENGINE-COOLANT-PHOTO-ACTION",
+      "gap": "DIY footage or article located but no action/access frame inspected."
+    },
+    {
+      "requirement_id": "H-ENGINE-COOLANT-PHOTO-DRAIN",
+      "gap": "Removed plug photo; installed location and adjacent lookalikes unresolved."
+    },
+    {
+      "requirement_id": "H-ENGINE-COOLANT-PHOTO-FILL",
+      "gap": "Compatible installed expansion tank photographed; MIN/MAX markings illegible."
+    },
+    {
+      "requirement_id": "H-ENGINE-COOLANT-PHOTO-BLOCK-DRAIN",
+      "gap": "Exact Honda 1.5L block drain GHH426654 or cooler valve/purge point photograph unavailable; do not infer from similar bolts or generic cooling systems."
+    },
+    {
+      "requirement_id": "H-ENGINE-COOLANT-PHOTO-DETAIL1",
+      "gap": "Photo or drawing gives partial context; required exact installed location or complete action not verified."
+    },
+    {
+      "requirement_id": "H-ENGINE-COOLANT-PHOTO-DETAIL2",
+      "gap": "Photo or drawing gives partial context; required exact installed location or complete action not verified."
+    },
+    {
+      "requirement_id": "H-ENGINE-COOLANT-PHOTO-DETAIL3",
+      "gap": "Exact Honda 1.5L block drain GHH426654 or cooler valve/purge point photograph unavailable; do not infer from similar bolts or generic cooling systems."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

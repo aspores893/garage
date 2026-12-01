@@ -1,0 +1,1744 @@
+{
+  "id": "SB003",
+  "subject": "Brake pad and friction surface measurement",
+  "applicability": "Universal measurement; fitted axle geometry only when needed",
+  "requirement_ids": [
+    "T-BRAKE-MEASURE-PHOTO-LOC",
+    "T-BRAKE-MEASURE-PHOTO-ACCESS",
+    "T-CALIPER-PHOTO-LOC",
+    "T-CALIPER-PHOTO-ACCESS",
+    "T-CALIPER-PHOTO-INNER",
+    "T-PADS-PHOTO-LOC",
+    "T-PADS-PHOTO-ACCESS",
+    "T-PADS-PHOTO-INNER",
+    "T-ROTORS-PHOTO-LOC",
+    "T-ROTORS-PHOTO-ACCESS",
+    "H-CALIPER-PHOTO-LOC",
+    "H-CALIPER-PHOTO-ACCESS"
+  ],
+  "status": "Verified — targeted pass complete",
+  "items": [
+    {
+      "requirement_id": "T-BRAKE-MEASURE-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Available front wheel-off images do not verify exact installed inner/rear views or qualified ECB-isolated access. No owner intrusive work.",
+      "initial_batch_id": "PB013",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-BRAKE-MEASURE-PHOTO-LOC",
+        "batch_id": "PB013",
+        "priority": "P1",
+        "operation_id": "T-BRAKE-MEASURE",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Measured brake lining and disc inspection location",
+              "Circular friction disc at each hub; inspect both faces where accessible; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-BRAKE-MEASURE.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0080",
+              "PR0084"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0080: Actual image displayed in image search or rendered PDF screenshot inspected in this execution. Hybrid badge, wheel arch, strut, five-stud hub and brake caliper straddling disc visible.",
+              "PR0084: Actual displayed image inspected 2026-12-01: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "PR0080: Hybrid badge, wheel arch, strut, five-stud hub and brake caliper straddling disc visible.",
+              "PR0084: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0080: Owner-approved universal passenger-vehicle component or technique example; not an exact fitment or location claim.",
+              "PR0084: Source identifies original pad 04465-0E060; https://www.toyotapartsnow.com/oem/toyota~disc-brake-pad-kit~04465-0e060 lists 2021 Hybrid LE. Toyota bulletin https://static.nhtsa.gov/odi/tsbs/2022/MC-10224176-9999.pdf distinguishes calipers by plant and production VIN. Only orientation is transferable.",
+              "Available front wheel-off images do not verify exact installed inner/rear views or qualified ECB-isolated access. No owner intrusive work."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0080: Hybrid badge, wheel arch, strut, five-stud hub and brake caliper straddling disc visible.",
+              "PR0084: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible.",
+              "Available front wheel-off images do not verify exact installed inner/rear views or qualified ECB-isolated access. No owner intrusive work."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed visual sufficient for stated scope: PR0080",
+              "Displayed visual sufficient for stated scope: PR0084"
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Available front wheel-off images do not verify exact installed inner/rear views or qualified ECB-isolated access. No owner intrusive work."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0077",
+              "PS0082"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://picture1.goo-net.com/shop/017/0171781/M/0171781_20220428234343_315_P_Pit_Blog_00.jpg",
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide-007.JPG"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-7330DC24-B00F-4DC7-A979-7A67F888A978.html (actual OEM photo inspected, different assembly)",
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (actual front wheel-off views from earlier batch)",
+              "https://community.cartalk.com/t/2009-toyota-camry-shakes-and-vibrates-when-braking-at-high-speeds/94770 (older Camry forum runout image; incomplete fixture context)",
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM3390U/xhtml/RM1000000012SF2.html?hashId=RM1000000012SF2 (previously inspected matching factory figure)",
+              "https://www.jdmfsm.info/Auto/Japan/Toyota/Camry/XV70%20Camry%20%282017-%29/2017-2022%20Camry%20Hybrid%20AXVH70%20AXVH71%20Service%20Manual%20Europe%20%28N00295%29/N00295/manual/repair/contents/RM100000001H0OC.html (same fixture method; EU market)",
+              "Existing accepted pad/rotor comparisons and measuring images PB010–PB011 reviewed from evidence."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0080",
+              "PR0084"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Partially verified",
+            "evidence": [
+              "Partially covered",
+              "PR0080",
+              "PR0084",
+              "Available front wheel-off images do not verify exact installed inner/rear views or qualified ECB-isolated access. No owner intrusive work."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0080",
+          "PR0084"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-7330DC24-B00F-4DC7-A979-7A67F888A978.html (actual OEM photo inspected, different assembly)",
+          "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (actual front wheel-off views from earlier batch)",
+          "https://community.cartalk.com/t/2009-toyota-camry-shakes-and-vibrates-when-braking-at-high-speeds/94770 (older Camry forum runout image; incomplete fixture context)",
+          "https://estimate.mymitchell.com/t3Portal/document/rm/RM3390U/xhtml/RM1000000012SF2.html?hashId=RM1000000012SF2 (previously inspected matching factory figure)",
+          "https://www.jdmfsm.info/Auto/Japan/Toyota/Camry/XV70%20Camry%20%282017-%29/2017-2022%20Camry%20Hybrid%20AXVH70%20AXVH71%20Service%20Manual%20Europe%20%28N00295%29/N00295/manual/repair/contents/RM100000001H0OC.html (same fixture method; EU market)",
+          "Existing accepted pad/rotor comparisons and measuring images PB010–PB011 reviewed from evidence."
+        ],
+        "remaining_gap": "Available front wheel-off images do not verify exact installed inner/rear views or qualified ECB-isolated access. No owner intrusive work."
+      }
+    },
+    {
+      "requirement_id": "T-BRAKE-MEASURE-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Available front wheel-off images do not verify exact installed inner/rear views or qualified ECB-isolated access. No owner intrusive work.",
+      "initial_batch_id": "PB013",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-BRAKE-MEASURE-PHOTO-ACCESS",
+        "batch_id": "PB013",
+        "priority": "P1",
+        "operation_id": "T-BRAKE-MEASURE",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Measured brake lining and disc inspection access or controls",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-BRAKE-MEASURE.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0084",
+              "PR0085"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0084: Actual displayed image inspected 2026-12-01: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible.",
+              "PR0085: Actual displayed image inspected 2026-12-01: Gloved hand holds removed inboard friction pad beside rotor; CV axle behind disc identifies inboard side."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "PR0084: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible.",
+              "PR0085: Gloved hand holds removed inboard friction pad beside rotor; CV axle behind disc identifies inboard side."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0084: Source identifies original pad 04465-0E060; https://www.toyotapartsnow.com/oem/toyota~disc-brake-pad-kit~04465-0e060 lists 2021 Hybrid LE. Toyota bulletin https://static.nhtsa.gov/odi/tsbs/2022/MC-10224176-9999.pdf distinguishes calipers by plant and production VIN. Only orientation is transferable.",
+              "PR0085: Photographed 2018 Camry pad part 04465-0E060 also listed for 2021 Hybrid LE; generic inboard/outboard orientation for Honda. https://www.toyotapartsnow.com/oem/toyota~disc-brake-pad-kit~04465-0e060",
+              "Available front wheel-off images do not verify exact installed inner/rear views or qualified ECB-isolated access. No owner intrusive work."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0084: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible.",
+              "PR0085: Gloved hand holds removed inboard friction pad beside rotor; CV axle behind disc identifies inboard side.",
+              "Available front wheel-off images do not verify exact installed inner/rear views or qualified ECB-isolated access. No owner intrusive work."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed visual sufficient for stated scope: PR0084",
+              "Displayed visual sufficient for stated scope: PR0085"
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Available front wheel-off images do not verify exact installed inner/rear views or qualified ECB-isolated access. No owner intrusive work."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0082",
+              "PS0082"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide-007.JPG",
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide-016.JPG"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-7330DC24-B00F-4DC7-A979-7A67F888A978.html (actual OEM photo inspected, different assembly)",
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (actual front wheel-off views from earlier batch)",
+              "https://community.cartalk.com/t/2009-toyota-camry-shakes-and-vibrates-when-braking-at-high-speeds/94770 (older Camry forum runout image; incomplete fixture context)",
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM3390U/xhtml/RM1000000012SF2.html?hashId=RM1000000012SF2 (previously inspected matching factory figure)",
+              "https://www.jdmfsm.info/Auto/Japan/Toyota/Camry/XV70%20Camry%20%282017-%29/2017-2022%20Camry%20Hybrid%20AXVH70%20AXVH71%20Service%20Manual%20Europe%20%28N00295%29/N00295/manual/repair/contents/RM100000001H0OC.html (same fixture method; EU market)",
+              "Existing accepted pad/rotor comparisons and measuring images PB010–PB011 reviewed from evidence."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0084",
+              "PR0085"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Partially verified",
+            "evidence": [
+              "Partially covered",
+              "PR0084",
+              "PR0085",
+              "Available front wheel-off images do not verify exact installed inner/rear views or qualified ECB-isolated access. No owner intrusive work."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0084",
+          "PR0085"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-7330DC24-B00F-4DC7-A979-7A67F888A978.html (actual OEM photo inspected, different assembly)",
+          "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (actual front wheel-off views from earlier batch)",
+          "https://community.cartalk.com/t/2009-toyota-camry-shakes-and-vibrates-when-braking-at-high-speeds/94770 (older Camry forum runout image; incomplete fixture context)",
+          "https://estimate.mymitchell.com/t3Portal/document/rm/RM3390U/xhtml/RM1000000012SF2.html?hashId=RM1000000012SF2 (previously inspected matching factory figure)",
+          "https://www.jdmfsm.info/Auto/Japan/Toyota/Camry/XV70%20Camry%20%282017-%29/2017-2022%20Camry%20Hybrid%20AXVH70%20AXVH71%20Service%20Manual%20Europe%20%28N00295%29/N00295/manual/repair/contents/RM100000001H0OC.html (same fixture method; EU market)",
+          "Existing accepted pad/rotor comparisons and measuring images PB010–PB011 reviewed from evidence."
+        ],
+        "remaining_gap": "Available front wheel-off images do not verify exact installed inner/rear views or qualified ECB-isolated access. No owner intrusive work."
+      }
+    },
+    {
+      "requirement_id": "T-CALIPER-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Front wheel-off view and removed rear part available, exact installed front/rear assembly not established.",
+      "initial_batch_id": "PB012",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Installed stock front and rear hardware including rear EPB actuator and access not fully demonstrated.",
+      "added_reference_ids": [
+        "PR0382"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-CALIPER-PHOTO-LOC",
+        "batch_id": "PB012",
+        "priority": "P1",
+        "operation_id": "T-CALIPER",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Caliper and visible brake hardware location",
+              "At wheel hub, caliper body, slide pin bellows, pad abutments, rear EPB actuator; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-CALIPER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0084",
+              "PR0105"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0084: Actual displayed image inspected 2026-12-01: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible.",
+              "PR0105: Actual displayed image inspected 2026-12-01: ADVICS-marked removed caliper, accordion boots, hose port and black actuator."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "PR0084: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible.",
+              "PR0105: ADVICS-marked removed caliper, accordion boots, hose port and black actuator."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0084: Source identifies original pad 04465-0E060; https://www.toyotapartsnow.com/oem/toyota~disc-brake-pad-kit~04465-0e060 lists 2021 Hybrid LE. Toyota bulletin https://static.nhtsa.gov/odi/tsbs/2022/MC-10224176-9999.pdf distinguishes calipers by plant and production VIN. Only orientation is transferable.",
+              "PR0105: Portable passenger-car component condition/measurement; no exact fitment claim.",
+              "Front wheel-off view and removed rear part available, exact installed front/rear assembly not established."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0084: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible.",
+              "PR0105: ADVICS-marked removed caliper, accordion boots, hose port and black actuator.",
+              "Front wheel-off view and removed rear part available, exact installed front/rear assembly not established."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed visual sufficient for stated scope: PR0084",
+              "Displayed visual sufficient for stated scope: PR0105"
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Front wheel-off view and removed rear part available, exact installed front/rear assembly not established."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0082",
+              "PS0098"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide-007.JPG",
+              "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/5xQAAOSw2qNnId5Y/%24_57.PNG?set_id=880000500F"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (2018 wheel-off front only; production change not resolved)",
+              "https://www.youtube.com/watch?v=RtyD-8lBCMI (thumbnail only)",
+              "https://static.nhtsa.gov/odi/tsbs/2020/MC-10183963-0001.pdf (pages 2–3 actual photos reviewed)",
+              "https://www.brakepartsinc.com/dam/jcr%3A6b698f68-b53d-4f91-804c-0b0a3103dece/Problems%20with%20Corrosion%20on%20Calipers.pdf (two mirror screenshot attempts failed, not accepted)",
+              "https://www.hondapartsnow.com/parts-list/2021-honda-cr_v--5dr_ex_awd_indiana-ka_cvt/chassis/rear_brake.html (part numbers checked)",
+              "https://teamghettoracing.com/mechanical/brakes/grease-sliding-caliper-pins/ (actual advanced corrosion photo)",
+              "https://www.lexusownersclub.co.uk/forum/topic/94687-seized-calipers/ (actual rust seat photo)",
+              "https://www.ebay.com/itm/395845925638 (used rear part photo, fitment not certain)",
+              "https://extreme-auto-parts.com/honda-crv-cr-v-rear-electric-brake-caliper-right-43018-txm-a02-oem-c008-19-21-2019-2020-2021-43018-tla-a01-c006 (removed rear assembly photo)"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0084",
+              "PR0105"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Partially verified",
+            "evidence": [
+              "Partially covered",
+              "PR0084",
+              "PR0105",
+              "Front wheel-off view and removed rear part available, exact installed front/rear assembly not established."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0084",
+          "PR0105"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "2018–2024 Camry rear passenger caliper — https://www.ebay.com/itm/395845925638",
+          "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (2018 wheel-off front only; production change not resolved)",
+          "https://www.youtube.com/watch?v=RtyD-8lBCMI (thumbnail only)",
+          "https://static.nhtsa.gov/odi/tsbs/2020/MC-10183963-0001.pdf (pages 2–3 actual photos reviewed)",
+          "https://www.brakepartsinc.com/dam/jcr%3A6b698f68-b53d-4f91-804c-0b0a3103dece/Problems%20with%20Corrosion%20on%20Calipers.pdf (two mirror screenshot attempts failed, not accepted)",
+          "https://www.hondapartsnow.com/parts-list/2021-honda-cr_v--5dr_ex_awd_indiana-ka_cvt/chassis/rear_brake.html (part numbers checked)",
+          "https://teamghettoracing.com/mechanical/brakes/grease-sliding-caliper-pins/ (actual advanced corrosion photo)",
+          "https://www.lexusownersclub.co.uk/forum/topic/94687-seized-calipers/ (actual rust seat photo)",
+          "https://www.ebay.com/itm/395845925638 (used rear part photo, fitment not certain)",
+          "https://extreme-auto-parts.com/honda-crv-cr-v-rear-electric-brake-caliper-right-43018-txm-a02-oem-c008-19-21-2019-2020-2021-43018-tla-a01-c006 (removed rear assembly photo)"
+        ],
+        "remaining_gap": "Front wheel-off view and removed rear part available, exact installed front/rear assembly not established."
+      }
+    },
+    {
+      "requirement_id": "T-CALIPER-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Wheel-off front orientation shown; exact safe rear access view missing.",
+      "initial_batch_id": "PB012",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Installed stock front and rear hardware including rear EPB actuator and access not fully demonstrated.",
+      "added_reference_ids": [
+        "PR0382"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-CALIPER-PHOTO-ACCESS",
+        "batch_id": "PB012",
+        "priority": "P1",
+        "operation_id": "T-CALIPER",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Caliper and visible brake hardware access or controls",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-CALIPER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0084"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0084: Actual displayed image inspected 2026-12-01: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "PR0084: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0084: Source identifies original pad 04465-0E060; https://www.toyotapartsnow.com/oem/toyota~disc-brake-pad-kit~04465-0e060 lists 2021 Hybrid LE. Toyota bulletin https://static.nhtsa.gov/odi/tsbs/2022/MC-10224176-9999.pdf distinguishes calipers by plant and production VIN. Only orientation is transferable.",
+              "Wheel-off front orientation shown; exact safe rear access view missing."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0084: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible.",
+              "Wheel-off front orientation shown; exact safe rear access view missing."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed visual sufficient for stated scope: PR0084"
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Wheel-off front orientation shown; exact safe rear access view missing."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0082"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide-007.JPG"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (2018 wheel-off front only; production change not resolved)",
+              "https://www.youtube.com/watch?v=RtyD-8lBCMI (thumbnail only)",
+              "https://static.nhtsa.gov/odi/tsbs/2020/MC-10183963-0001.pdf (pages 2–3 actual photos reviewed)",
+              "https://www.brakepartsinc.com/dam/jcr%3A6b698f68-b53d-4f91-804c-0b0a3103dece/Problems%20with%20Corrosion%20on%20Calipers.pdf (two mirror screenshot attempts failed, not accepted)",
+              "https://www.hondapartsnow.com/parts-list/2021-honda-cr_v--5dr_ex_awd_indiana-ka_cvt/chassis/rear_brake.html (part numbers checked)",
+              "https://teamghettoracing.com/mechanical/brakes/grease-sliding-caliper-pins/ (actual advanced corrosion photo)",
+              "https://www.lexusownersclub.co.uk/forum/topic/94687-seized-calipers/ (actual rust seat photo)",
+              "https://www.ebay.com/itm/395845925638 (used rear part photo, fitment not certain)",
+              "https://extreme-auto-parts.com/honda-crv-cr-v-rear-electric-brake-caliper-right-43018-txm-a02-oem-c008-19-21-2019-2020-2021-43018-tla-a01-c006 (removed rear assembly photo)"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0084"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Partially verified",
+            "evidence": [
+              "Partially covered",
+              "PR0084",
+              "Wheel-off front orientation shown; exact safe rear access view missing."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0084"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (2018 wheel-off front only; production change not resolved)",
+          "https://www.youtube.com/watch?v=RtyD-8lBCMI (thumbnail only)",
+          "https://static.nhtsa.gov/odi/tsbs/2020/MC-10183963-0001.pdf (pages 2–3 actual photos reviewed)",
+          "https://www.brakepartsinc.com/dam/jcr%3A6b698f68-b53d-4f91-804c-0b0a3103dece/Problems%20with%20Corrosion%20on%20Calipers.pdf (two mirror screenshot attempts failed, not accepted)",
+          "https://www.hondapartsnow.com/parts-list/2021-honda-cr_v--5dr_ex_awd_indiana-ka_cvt/chassis/rear_brake.html (part numbers checked)",
+          "https://teamghettoracing.com/mechanical/brakes/grease-sliding-caliper-pins/ (actual advanced corrosion photo)",
+          "https://www.lexusownersclub.co.uk/forum/topic/94687-seized-calipers/ (actual rust seat photo)",
+          "https://www.ebay.com/itm/395845925638 (used rear part photo, fitment not certain)",
+          "https://extreme-auto-parts.com/honda-crv-cr-v-rear-electric-brake-caliper-right-43018-txm-a02-oem-c008-19-21-2019-2020-2021-43018-tla-a01-c006 (removed rear assembly photo)"
+        ],
+        "remaining_gap": "Wheel-off front orientation shown; exact safe rear access view missing."
+      }
+    },
+    {
+      "requirement_id": "T-CALIPER-PHOTO-INNER",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Removed inner pad orientation only; exact installed inboard friction surface not shown.",
+      "initial_batch_id": "PB012",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Installed inboard pad friction lining and safe model-specific access still not visually demonstrated.",
+      "added_reference_ids": [
+        "PR0383"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-CALIPER-PHOTO-INNER",
+        "batch_id": "PB012",
+        "priority": "P1",
+        "operation_id": "T-CALIPER",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Inner brake friction surface or pad",
+              "Inboard side from safe wheel-off access"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-CALIPER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0085"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0085: Actual displayed image inspected 2026-12-01: Gloved hand holds removed inboard friction pad beside rotor; CV axle behind disc identifies inboard side."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "PR0085: Gloved hand holds removed inboard friction pad beside rotor; CV axle behind disc identifies inboard side."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0085: Photographed 2018 Camry pad part 04465-0E060 also listed for 2021 Hybrid LE; generic inboard/outboard orientation for Honda. https://www.toyotapartsnow.com/oem/toyota~disc-brake-pad-kit~04465-0e060",
+              "Removed inner pad orientation only; exact installed inboard friction surface not shown."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0085: Gloved hand holds removed inboard friction pad beside rotor; CV axle behind disc identifies inboard side.",
+              "Removed inner pad orientation only; exact installed inboard friction surface not shown."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed visual sufficient for stated scope: PR0085"
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Removed inner pad orientation only; exact installed inboard friction surface not shown."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0082"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide-016.JPG"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (2018 wheel-off front only; production change not resolved)",
+              "https://www.youtube.com/watch?v=RtyD-8lBCMI (thumbnail only)",
+              "https://static.nhtsa.gov/odi/tsbs/2020/MC-10183963-0001.pdf (pages 2–3 actual photos reviewed)",
+              "https://www.brakepartsinc.com/dam/jcr%3A6b698f68-b53d-4f91-804c-0b0a3103dece/Problems%20with%20Corrosion%20on%20Calipers.pdf (two mirror screenshot attempts failed, not accepted)",
+              "https://www.hondapartsnow.com/parts-list/2021-honda-cr_v--5dr_ex_awd_indiana-ka_cvt/chassis/rear_brake.html (part numbers checked)",
+              "https://teamghettoracing.com/mechanical/brakes/grease-sliding-caliper-pins/ (actual advanced corrosion photo)",
+              "https://www.lexusownersclub.co.uk/forum/topic/94687-seized-calipers/ (actual rust seat photo)",
+              "https://www.ebay.com/itm/395845925638 (used rear part photo, fitment not certain)",
+              "https://extreme-auto-parts.com/honda-crv-cr-v-rear-electric-brake-caliper-right-43018-txm-a02-oem-c008-19-21-2019-2020-2021-43018-tla-a01-c006 (removed rear assembly photo)"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0085"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Partially verified",
+            "evidence": [
+              "Partially covered",
+              "PR0085",
+              "Removed inner pad orientation only; exact installed inboard friction surface not shown."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0085"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (2018 wheel-off front only; production change not resolved)",
+          "https://www.youtube.com/watch?v=RtyD-8lBCMI (thumbnail only)",
+          "https://static.nhtsa.gov/odi/tsbs/2020/MC-10183963-0001.pdf (pages 2–3 actual photos reviewed)",
+          "https://www.brakepartsinc.com/dam/jcr%3A6b698f68-b53d-4f91-804c-0b0a3103dece/Problems%20with%20Corrosion%20on%20Calipers.pdf (two mirror screenshot attempts failed, not accepted)",
+          "https://www.hondapartsnow.com/parts-list/2021-honda-cr_v--5dr_ex_awd_indiana-ka_cvt/chassis/rear_brake.html (part numbers checked)",
+          "https://teamghettoracing.com/mechanical/brakes/grease-sliding-caliper-pins/ (actual advanced corrosion photo)",
+          "https://www.lexusownersclub.co.uk/forum/topic/94687-seized-calipers/ (actual rust seat photo)",
+          "https://www.ebay.com/itm/395845925638 (used rear part photo, fitment not certain)",
+          "https://extreme-auto-parts.com/honda-crv-cr-v-rear-electric-brake-caliper-right-43018-txm-a02-oem-c008-19-21-2019-2020-2021-43018-tla-a01-c006 (removed rear assembly photo)"
+        ],
+        "remaining_gap": "Removed inner pad orientation only; exact installed inboard friction surface not shown."
+      }
+    },
+    {
+      "requirement_id": "T-PADS-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Front orientation shown, exact donor caliper/market and rear wheel-off access not verified; owner photographs at routine rotation.",
+      "initial_batch_id": "PB010",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-PADS-PHOTO-LOC",
+        "batch_id": "PB010",
+        "priority": "P1",
+        "operation_id": "T-PADS",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Disc brake pad lining inspection location",
+              "Each caliper straddles rotor behind wheel; inner pad against inboard face; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-PADS.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0080",
+              "PR0084"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0080: Actual image displayed in image search or rendered PDF screenshot inspected in this execution. Hybrid badge, wheel arch, strut, five-stud hub and brake caliper straddling disc visible.",
+              "PR0084: Actual displayed image inspected 2026-12-01: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "PR0080: Hybrid badge, wheel arch, strut, five-stud hub and brake caliper straddling disc visible.",
+              "PR0084: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0080: Owner-approved universal passenger-vehicle component or technique example; not an exact fitment or location claim.",
+              "PR0084: Source identifies original pad 04465-0E060; https://www.toyotapartsnow.com/oem/toyota~disc-brake-pad-kit~04465-0e060 lists 2021 Hybrid LE. Toyota bulletin https://static.nhtsa.gov/odi/tsbs/2022/MC-10224176-9999.pdf distinguishes calipers by plant and production VIN. Only orientation is transferable.",
+              "Front orientation shown, exact donor caliper/market and rear wheel-off access not verified; owner photographs at routine rotation."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0080: Hybrid badge, wheel arch, strut, five-stud hub and brake caliper straddling disc visible.",
+              "PR0084: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible.",
+              "Front orientation shown, exact donor caliper/market and rear wheel-off access not verified; owner photographs at routine rotation."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed visual sufficient for stated scope: PR0080",
+              "Displayed visual sufficient for stated scope: PR0084"
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Front orientation shown, exact donor caliper/market and rear wheel-off access not verified; owner photographs at routine rotation."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0077",
+              "PS0082"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://picture1.goo-net.com/shop/017/0171781/M/0171781_20220428234343_315_P_Pit_Blog_00.jpg",
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide-007.JPG"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (photos 007, 016, 017 inspected; 015 returned 429)",
+              "https://www.toyotapartsnow.com/oem/toyota~disc-brake-pad-kit~04465-0e060 (shared pad fitment)",
+              "https://static.nhtsa.gov/odi/tsbs/2022/MC-10224176-9999.pdf (p4 caliper supersessions; p7 orientation)",
+              "https://www.hondafactoryparts.com/v-2021-honda-cr-v--lx--1-5l-l4-gas/brakes--front-brakes (2021 nonhybrid assembly; illustration 403)",
+              "https://www.youtube.com/watch?v=RtyD-8lBCMI (static thumbnail inspected; no frame timestamps)",
+              "https://www.sealey.co.uk/brake-pad-thickness-gauge-8pc-vs059/ (wheel-facing blade)",
+              "https://www.toptul.com/en/product-696829/8PCS-Brake-Pad-Thickness-Gauge.html (two views, blade tip obscured)",
+              "https://www.gsfcarparts.com/knowledge-hub/how-to-check-brake-pad-thickness-the-right-way (both pads; text corroboration)"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0080",
+              "PR0084"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Partially verified",
+            "evidence": [
+              "Partially covered",
+              "PR0080",
+              "PR0084",
+              "Front orientation shown, exact donor caliper/market and rear wheel-off access not verified; owner photographs at routine rotation."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0080",
+          "PR0084"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Wheel-off Camry hybrid brake assembly — https://www.goo-net.com/pit/shop/0171781/blog/426519",
+          "2018–2022 Camry front brake pad guide — https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html",
+          "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (photos 007, 016, 017 inspected; 015 returned 429)",
+          "https://www.toyotapartsnow.com/oem/toyota~disc-brake-pad-kit~04465-0e060 (shared pad fitment)",
+          "https://static.nhtsa.gov/odi/tsbs/2022/MC-10224176-9999.pdf (p4 caliper supersessions; p7 orientation)",
+          "https://www.hondafactoryparts.com/v-2021-honda-cr-v--lx--1-5l-l4-gas/brakes--front-brakes (2021 nonhybrid assembly; illustration 403)",
+          "https://www.youtube.com/watch?v=RtyD-8lBCMI (static thumbnail inspected; no frame timestamps)",
+          "https://www.sealey.co.uk/brake-pad-thickness-gauge-8pc-vs059/ (wheel-facing blade)",
+          "https://www.toptul.com/en/product-696829/8PCS-Brake-Pad-Thickness-Gauge.html (two views, blade tip obscured)",
+          "https://www.gsfcarparts.com/knowledge-hub/how-to-check-brake-pad-thickness-the-right-way (both pads; text corroboration)"
+        ],
+        "remaining_gap": "Front orientation shown, exact donor caliper/market and rear wheel-off access not verified; owner photographs at routine rotation."
+      }
+    },
+    {
+      "requirement_id": "T-PADS-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Front orientation shown, exact donor caliper/market and rear wheel-off access not verified; owner photographs at routine rotation.",
+      "initial_batch_id": "PB010",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-PADS-PHOTO-ACCESS",
+        "batch_id": "PB010",
+        "priority": "P1",
+        "operation_id": "T-PADS",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Disc brake pad lining inspection access or controls",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-PADS.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0080",
+              "PR0084"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0080: Actual image displayed in image search or rendered PDF screenshot inspected in this execution. Hybrid badge, wheel arch, strut, five-stud hub and brake caliper straddling disc visible.",
+              "PR0084: Actual displayed image inspected 2026-12-01: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "PR0080: Hybrid badge, wheel arch, strut, five-stud hub and brake caliper straddling disc visible.",
+              "PR0084: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0080: Owner-approved universal passenger-vehicle component or technique example; not an exact fitment or location claim.",
+              "PR0084: Source identifies original pad 04465-0E060; https://www.toyotapartsnow.com/oem/toyota~disc-brake-pad-kit~04465-0e060 lists 2021 Hybrid LE. Toyota bulletin https://static.nhtsa.gov/odi/tsbs/2022/MC-10224176-9999.pdf distinguishes calipers by plant and production VIN. Only orientation is transferable.",
+              "Front orientation shown, exact donor caliper/market and rear wheel-off access not verified; owner photographs at routine rotation."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0080: Hybrid badge, wheel arch, strut, five-stud hub and brake caliper straddling disc visible.",
+              "PR0084: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible.",
+              "Front orientation shown, exact donor caliper/market and rear wheel-off access not verified; owner photographs at routine rotation."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed visual sufficient for stated scope: PR0080",
+              "Displayed visual sufficient for stated scope: PR0084"
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Front orientation shown, exact donor caliper/market and rear wheel-off access not verified; owner photographs at routine rotation."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0077",
+              "PS0082"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://picture1.goo-net.com/shop/017/0171781/M/0171781_20220428234343_315_P_Pit_Blog_00.jpg",
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide-007.JPG"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (photos 007, 016, 017 inspected; 015 returned 429)",
+              "https://www.toyotapartsnow.com/oem/toyota~disc-brake-pad-kit~04465-0e060 (shared pad fitment)",
+              "https://static.nhtsa.gov/odi/tsbs/2022/MC-10224176-9999.pdf (p4 caliper supersessions; p7 orientation)",
+              "https://www.hondafactoryparts.com/v-2021-honda-cr-v--lx--1-5l-l4-gas/brakes--front-brakes (2021 nonhybrid assembly; illustration 403)",
+              "https://www.youtube.com/watch?v=RtyD-8lBCMI (static thumbnail inspected; no frame timestamps)",
+              "https://www.sealey.co.uk/brake-pad-thickness-gauge-8pc-vs059/ (wheel-facing blade)",
+              "https://www.toptul.com/en/product-696829/8PCS-Brake-Pad-Thickness-Gauge.html (two views, blade tip obscured)",
+              "https://www.gsfcarparts.com/knowledge-hub/how-to-check-brake-pad-thickness-the-right-way (both pads; text corroboration)"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0080",
+              "PR0084"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Partially verified",
+            "evidence": [
+              "Partially covered",
+              "PR0080",
+              "PR0084",
+              "Front orientation shown, exact donor caliper/market and rear wheel-off access not verified; owner photographs at routine rotation."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0080",
+          "PR0084"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Wheel-off Camry hybrid brake assembly — https://www.goo-net.com/pit/shop/0171781/blog/426519",
+          "2018–2022 Camry front brake pad guide — https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html",
+          "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (photos 007, 016, 017 inspected; 015 returned 429)",
+          "https://www.toyotapartsnow.com/oem/toyota~disc-brake-pad-kit~04465-0e060 (shared pad fitment)",
+          "https://static.nhtsa.gov/odi/tsbs/2022/MC-10224176-9999.pdf (p4 caliper supersessions; p7 orientation)",
+          "https://www.hondafactoryparts.com/v-2021-honda-cr-v--lx--1-5l-l4-gas/brakes--front-brakes (2021 nonhybrid assembly; illustration 403)",
+          "https://www.youtube.com/watch?v=RtyD-8lBCMI (static thumbnail inspected; no frame timestamps)",
+          "https://www.sealey.co.uk/brake-pad-thickness-gauge-8pc-vs059/ (wheel-facing blade)",
+          "https://www.toptul.com/en/product-696829/8PCS-Brake-Pad-Thickness-Gauge.html (two views, blade tip obscured)",
+          "https://www.gsfcarparts.com/knowledge-hub/how-to-check-brake-pad-thickness-the-right-way (both pads; text corroboration)"
+        ],
+        "remaining_gap": "Front orientation shown, exact donor caliper/market and rear wheel-off access not verified; owner photographs at routine rotation."
+      }
+    },
+    {
+      "requirement_id": "T-PADS-PHOTO-INNER",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Inboard pad orientation shown by removed-pad photo, but installed inboard lining contact not clearly visible; do not infer hidden pad reading.",
+      "initial_batch_id": "PB010",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Installed inboard pad friction lining and safe model-specific access still not visually demonstrated.",
+      "added_reference_ids": [
+        "PR0383"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-PADS-PHOTO-INNER",
+        "batch_id": "PB010",
+        "priority": "P1",
+        "operation_id": "T-PADS",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Inner brake friction surface or pad",
+              "Inboard side from safe wheel-off access"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-PADS.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0016",
+              "PR0079",
+              "PR0085"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0016: Actual displayed web image or PDF page screenshot visually reviewed",
+              "PR0079: Actual image displayed in image search or rendered PDF screenshot inspected in this execution. Yellow blade reaches beside ventilated disc; green blade passes through rectangular caliper opening.",
+              "PR0085: Actual displayed image inspected 2026-12-01: Gloved hand holds removed inboard friction pad beside rotor; CV axle behind disc identifies inboard side."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "PR0016: Edge-on photos show one pad with markedly thinner lining than the other.",
+              "PR0079: Yellow blade reaches beside ventilated disc; green blade passes through rectangular caliper opening.",
+              "PR0085: Gloved hand holds removed inboard friction pad beside rotor; CV axle behind disc identifies inboard side."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0016: Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged. Relevant component type or portable measuring method, cross-checked against associated mechanical procedure where available.",
+              "PR0079: Owner-approved universal passenger-vehicle component or technique example; not an exact fitment or location claim.",
+              "PR0085: Photographed 2018 Camry pad part 04465-0E060 also listed for 2021 Hybrid LE; generic inboard/outboard orientation for Honda. https://www.toyotapartsnow.com/oem/toyota~disc-brake-pad-kit~04465-0e060",
+              "Inboard pad orientation shown by removed-pad photo, but installed inboard lining contact not clearly visible; do not infer hidden pad reading."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0016: Edge-on photos show one pad with markedly thinner lining than the other.",
+              "PR0079: Yellow blade reaches beside ventilated disc; green blade passes through rectangular caliper opening.",
+              "PR0085: Gloved hand holds removed inboard friction pad beside rotor; CV axle behind disc identifies inboard side.",
+              "Inboard pad orientation shown by removed-pad photo, but installed inboard lining contact not clearly visible; do not infer hidden pad reading."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed visual sufficient for stated scope: PR0016",
+              "Displayed visual sufficient for stated scope: PR0079",
+              "Displayed visual sufficient for stated scope: PR0085"
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Inboard pad orientation shown by removed-pad photo, but installed inboard lining contact not clearly visible; do not infer hidden pad reading."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0012",
+              "PS0076",
+              "PS0082"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.garagegurus.tech/content/dam/garage-gurus/knowledge-center/pdf%27s/trouble-shooting-tracer-charts/braking/JUR026_594x420_JURID_TTC_Brake_Pads_PRMJU2026_EN_02.pdf — Single-page chart, right column third block, UNEVEN WEAR WITHIN A SET; extract photo left of heading.",
+              "https://grandinstrument.ua/storage/app/uploads/public/82f/e9b/4ab/thumb__500_500_0_0_crop.jpg",
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide-016.JPG"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (photos 007, 016, 017 inspected; 015 returned 429)",
+              "https://www.toyotapartsnow.com/oem/toyota~disc-brake-pad-kit~04465-0e060 (shared pad fitment)",
+              "https://static.nhtsa.gov/odi/tsbs/2022/MC-10224176-9999.pdf (p4 caliper supersessions; p7 orientation)",
+              "https://www.hondafactoryparts.com/v-2021-honda-cr-v--lx--1-5l-l4-gas/brakes--front-brakes (2021 nonhybrid assembly; illustration 403)",
+              "https://www.youtube.com/watch?v=RtyD-8lBCMI (static thumbnail inspected; no frame timestamps)",
+              "https://www.sealey.co.uk/brake-pad-thickness-gauge-8pc-vs059/ (wheel-facing blade)",
+              "https://www.toptul.com/en/product-696829/8PCS-Brake-Pad-Thickness-Gauge.html (two views, blade tip obscured)",
+              "https://www.gsfcarparts.com/knowledge-hub/how-to-check-brake-pad-thickness-the-right-way (both pads; text corroboration)"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0016",
+              "PR0079",
+              "PR0085"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Partially verified",
+            "evidence": [
+              "Partially covered",
+              "PR0016",
+              "PR0079",
+              "PR0085",
+              "Inboard pad orientation shown by removed-pad photo, but installed inboard lining contact not clearly visible; do not infer hidden pad reading."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0016",
+          "PR0079",
+          "PR0085"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Uneven brake pad wear within a set — https://www.garagegurus.tech/content/dam/garage-gurus/knowledge-center/pdf%27s/trouble-shooting-tracer-charts/braking/JUR026_594x420_JURID_TTC_Brake_Pads_PRMJU2026_EN_02.pdf",
+          "Two brake gauge access views — https://grandinstrument.ua/ua/jegf0212/",
+          "2018–2022 Camry front brake pad guide — https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html",
+          "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (photos 007, 016, 017 inspected; 015 returned 429)",
+          "https://www.toyotapartsnow.com/oem/toyota~disc-brake-pad-kit~04465-0e060 (shared pad fitment)",
+          "https://static.nhtsa.gov/odi/tsbs/2022/MC-10224176-9999.pdf (p4 caliper supersessions; p7 orientation)",
+          "https://www.hondafactoryparts.com/v-2021-honda-cr-v--lx--1-5l-l4-gas/brakes--front-brakes (2021 nonhybrid assembly; illustration 403)",
+          "https://www.youtube.com/watch?v=RtyD-8lBCMI (static thumbnail inspected; no frame timestamps)",
+          "https://www.sealey.co.uk/brake-pad-thickness-gauge-8pc-vs059/ (wheel-facing blade)",
+          "https://www.toptul.com/en/product-696829/8PCS-Brake-Pad-Thickness-Gauge.html (two views, blade tip obscured)",
+          "https://www.gsfcarparts.com/knowledge-hub/how-to-check-brake-pad-thickness-the-right-way (both pads; text corroboration)"
+        ],
+        "remaining_gap": "Inboard pad orientation shown by removed-pad photo, but installed inboard lining contact not clearly visible; do not infer hidden pad reading."
+      }
+    },
+    {
+      "requirement_id": "T-ROTORS-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Wheel-off front rotor shown but donor assembly and rear access not verified; owner can capture actual wheel-off views at routine rotation.",
+      "initial_batch_id": "PB011",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-ROTORS-PHOTO-LOC",
+        "batch_id": "PB011",
+        "priority": "P1",
+        "operation_id": "T-ROTORS",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Disc brake rotor condition location",
+              "Circular friction disc at each hub; inspect both faces where accessible; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-ROTORS.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0080",
+              "PR0084"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0080: Actual image displayed in image search or rendered PDF screenshot inspected in this execution. Hybrid badge, wheel arch, strut, five-stud hub and brake caliper straddling disc visible.",
+              "PR0084: Actual displayed image inspected 2026-12-01: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "PR0080: Hybrid badge, wheel arch, strut, five-stud hub and brake caliper straddling disc visible.",
+              "PR0084: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0080: Owner-approved universal passenger-vehicle component or technique example; not an exact fitment or location claim.",
+              "PR0084: Source identifies original pad 04465-0E060; https://www.toyotapartsnow.com/oem/toyota~disc-brake-pad-kit~04465-0e060 lists 2021 Hybrid LE. Toyota bulletin https://static.nhtsa.gov/odi/tsbs/2022/MC-10224176-9999.pdf distinguishes calipers by plant and production VIN. Only orientation is transferable.",
+              "Wheel-off front rotor shown but donor assembly and rear access not verified; owner can capture actual wheel-off views at routine rotation."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0080: Hybrid badge, wheel arch, strut, five-stud hub and brake caliper straddling disc visible.",
+              "PR0084: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible.",
+              "Wheel-off front rotor shown but donor assembly and rear access not verified; owner can capture actual wheel-off views at routine rotation."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed visual sufficient for stated scope: PR0080",
+              "Displayed visual sufficient for stated scope: PR0084"
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Wheel-off front rotor shown but donor assembly and rear access not verified; owner can capture actual wheel-off views at routine rotation."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0077",
+              "PS0082"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://picture1.goo-net.com/shop/017/0171781/M/0171781_20220428234343_315_P_Pit_Blog_00.jpg",
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide-007.JPG"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (front rotor visible, exact donor assembly uncertain)",
+              "https://www.youtube.com/watch?v=RtyD-8lBCMI (front rotor thumbnail only)",
+              "https://www.hondafactoryparts.com/v-2021-honda-cr-v--lx--1-5l-l4-gas/brakes--front-brakes (exact model catalog; diagram fetch 403)",
+              "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214242-9999.pdf (page 2 both photos inspected)",
+              "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214771-0001.pdf (page 4 inspected; link-only)",
+              "https://otomotif.kompas.com/read/2023/05/04/143100515/muncul-fenomena-bercak-karat-pada-cakram-mobil-apakah-wajar- (rust photo inspected)",
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM3390U/xhtml/RM1000000012SF2.html?hashId=RM1000000012SF2 (runout diagram inspected)",
+              "https://www.jdmfsm.info/Auto/Japan/Toyota/Camry/XV70%20Camry%20(2017-)/2017-2022%20Camry%20Hybrid%20AXVH70%20AXVH71%20Service%20Manual%20Europe%20(N00295)/N00295/manual/repair/contents/RM100000001H0OC.html (same diagram, European hybrid)",
+              "https://www.hcrv.net/front_brake-1811.html (older CR-V measurement diagrams inspected; exact 2019 service page redirect loop)"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0080",
+              "PR0084"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Partially verified",
+            "evidence": [
+              "Partially covered",
+              "PR0080",
+              "PR0084",
+              "Wheel-off front rotor shown but donor assembly and rear access not verified; owner can capture actual wheel-off views at routine rotation."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0080",
+          "PR0084"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Wheel-off Camry hybrid brake assembly — https://www.goo-net.com/pit/shop/0171781/blog/426519",
+          "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (front rotor visible, exact donor assembly uncertain)",
+          "https://www.youtube.com/watch?v=RtyD-8lBCMI (front rotor thumbnail only)",
+          "https://www.hondafactoryparts.com/v-2021-honda-cr-v--lx--1-5l-l4-gas/brakes--front-brakes (exact model catalog; diagram fetch 403)",
+          "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214242-9999.pdf (page 2 both photos inspected)",
+          "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214771-0001.pdf (page 4 inspected; link-only)",
+          "https://otomotif.kompas.com/read/2023/05/04/143100515/muncul-fenomena-bercak-karat-pada-cakram-mobil-apakah-wajar- (rust photo inspected)",
+          "https://estimate.mymitchell.com/t3Portal/document/rm/RM3390U/xhtml/RM1000000012SF2.html?hashId=RM1000000012SF2 (runout diagram inspected)",
+          "https://www.jdmfsm.info/Auto/Japan/Toyota/Camry/XV70%20Camry%20(2017-)/2017-2022%20Camry%20Hybrid%20AXVH70%20AXVH71%20Service%20Manual%20Europe%20(N00295)/N00295/manual/repair/contents/RM100000001H0OC.html (same diagram, European hybrid)",
+          "https://www.hcrv.net/front_brake-1811.html (older CR-V measurement diagrams inspected; exact 2019 service page redirect loop)"
+        ],
+        "remaining_gap": "Wheel-off front rotor shown but donor assembly and rear access not verified; owner can capture actual wheel-off views at routine rotation."
+      }
+    },
+    {
+      "requirement_id": "T-ROTORS-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Wheel-off front rotor shown but donor assembly and rear access not verified; owner can capture actual wheel-off views at routine rotation.",
+      "initial_batch_id": "PB011",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-ROTORS-PHOTO-ACCESS",
+        "batch_id": "PB011",
+        "priority": "P1",
+        "operation_id": "T-ROTORS",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Disc brake rotor condition access or controls",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-ROTORS.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0080",
+              "PR0084"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0080: Actual image displayed in image search or rendered PDF screenshot inspected in this execution. Hybrid badge, wheel arch, strut, five-stud hub and brake caliper straddling disc visible.",
+              "PR0084: Actual displayed image inspected 2026-12-01: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "PR0080: Hybrid badge, wheel arch, strut, five-stud hub and brake caliper straddling disc visible.",
+              "PR0084: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0080: Owner-approved universal passenger-vehicle component or technique example; not an exact fitment or location claim.",
+              "PR0084: Source identifies original pad 04465-0E060; https://www.toyotapartsnow.com/oem/toyota~disc-brake-pad-kit~04465-0e060 lists 2021 Hybrid LE. Toyota bulletin https://static.nhtsa.gov/odi/tsbs/2022/MC-10224176-9999.pdf distinguishes calipers by plant and production VIN. Only orientation is transferable.",
+              "Wheel-off front rotor shown but donor assembly and rear access not verified; owner can capture actual wheel-off views at routine rotation."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0080: Hybrid badge, wheel arch, strut, five-stud hub and brake caliper straddling disc visible.",
+              "PR0084: Wheel-off rotor, five studs, silver caliper and its front opening; surrounding wheel well visible.",
+              "Wheel-off front rotor shown but donor assembly and rear access not verified; owner can capture actual wheel-off views at routine rotation."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed visual sufficient for stated scope: PR0080",
+              "Displayed visual sufficient for stated scope: PR0084"
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Wheel-off front rotor shown but donor assembly and rear access not verified; owner can capture actual wheel-off views at routine rotation."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0077",
+              "PS0082"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://picture1.goo-net.com/shop/017/0171781/M/0171781_20220428234343_315_P_Pit_Blog_00.jpg",
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide-007.JPG"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (front rotor visible, exact donor assembly uncertain)",
+              "https://www.youtube.com/watch?v=RtyD-8lBCMI (front rotor thumbnail only)",
+              "https://www.hondafactoryparts.com/v-2021-honda-cr-v--lx--1-5l-l4-gas/brakes--front-brakes (exact model catalog; diagram fetch 403)",
+              "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214242-9999.pdf (page 2 both photos inspected)",
+              "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214771-0001.pdf (page 4 inspected; link-only)",
+              "https://otomotif.kompas.com/read/2023/05/04/143100515/muncul-fenomena-bercak-karat-pada-cakram-mobil-apakah-wajar- (rust photo inspected)",
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM3390U/xhtml/RM1000000012SF2.html?hashId=RM1000000012SF2 (runout diagram inspected)",
+              "https://www.jdmfsm.info/Auto/Japan/Toyota/Camry/XV70%20Camry%20(2017-)/2017-2022%20Camry%20Hybrid%20AXVH70%20AXVH71%20Service%20Manual%20Europe%20(N00295)/N00295/manual/repair/contents/RM100000001H0OC.html (same diagram, European hybrid)",
+              "https://www.hcrv.net/front_brake-1811.html (older CR-V measurement diagrams inspected; exact 2019 service page redirect loop)"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0080",
+              "PR0084"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Partially verified",
+            "evidence": [
+              "Partially covered",
+              "PR0080",
+              "PR0084",
+              "Wheel-off front rotor shown but donor assembly and rear access not verified; owner can capture actual wheel-off views at routine rotation."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0080",
+          "PR0084"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Wheel-off Camry hybrid brake assembly — https://www.goo-net.com/pit/shop/0171781/blog/426519",
+          "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (front rotor visible, exact donor assembly uncertain)",
+          "https://www.youtube.com/watch?v=RtyD-8lBCMI (front rotor thumbnail only)",
+          "https://www.hondafactoryparts.com/v-2021-honda-cr-v--lx--1-5l-l4-gas/brakes--front-brakes (exact model catalog; diagram fetch 403)",
+          "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214242-9999.pdf (page 2 both photos inspected)",
+          "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214771-0001.pdf (page 4 inspected; link-only)",
+          "https://otomotif.kompas.com/read/2023/05/04/143100515/muncul-fenomena-bercak-karat-pada-cakram-mobil-apakah-wajar- (rust photo inspected)",
+          "https://estimate.mymitchell.com/t3Portal/document/rm/RM3390U/xhtml/RM1000000012SF2.html?hashId=RM1000000012SF2 (runout diagram inspected)",
+          "https://www.jdmfsm.info/Auto/Japan/Toyota/Camry/XV70%20Camry%20(2017-)/2017-2022%20Camry%20Hybrid%20AXVH70%20AXVH71%20Service%20Manual%20Europe%20(N00295)/N00295/manual/repair/contents/RM100000001H0OC.html (same diagram, European hybrid)",
+          "https://www.hcrv.net/front_brake-1811.html (older CR-V measurement diagrams inspected; exact 2019 service page redirect loop)"
+        ],
+        "remaining_gap": "Wheel-off front rotor shown but donor assembly and rear access not verified; owner can capture actual wheel-off views at routine rotation."
+      }
+    },
+    {
+      "requirement_id": "H-CALIPER-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Front wheel-off view and removed rear part available, exact installed front/rear assembly not established.",
+      "initial_batch_id": "PB012",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Installed stock front and rear hardware including rear EPB actuator and access not fully demonstrated.",
+      "added_reference_ids": [
+        "PR0384"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-CALIPER-PHOTO-LOC",
+        "batch_id": "PB012",
+        "priority": "P1",
+        "operation_id": "H-CALIPER",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Caliper and visible brake hardware location",
+              "At wheel hub, caliper body, slide pin bellows, pad abutments, rear EPB actuator; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-CALIPER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0087"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0087: Actual displayed image inspected 2026-12-01: Wheel studs, silver rotor, pad backing and friction edge in exposed caliper bracket; caliper body removed."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "PR0087: Wheel studs, silver rotor, pad backing and friction edge in exposed caliper bracket; caliper body removed."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0087: Source title fifth-generation CR-V; catalog https://www.hondafactoryparts.com/v-2021-honda-cr-v--lx--1-5l-l4-gas/brakes--front-brakes lists exact 2021 nonhybrid assembly but donor part number unknown.",
+              "Front wheel-off view and removed rear part available, exact installed front/rear assembly not established."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0087: Wheel studs, silver rotor, pad backing and friction edge in exposed caliper bracket; caliper body removed.",
+              "Front wheel-off view and removed rear part available, exact installed front/rear assembly not established."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed visual sufficient for stated scope: PR0087"
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Front wheel-off view and removed rear part available, exact installed front/rear assembly not established."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0083"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://i.ytimg.com/vi/RtyD-8lBCMI/sddefault.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (2018 wheel-off front only; production change not resolved)",
+              "https://www.youtube.com/watch?v=RtyD-8lBCMI (thumbnail only)",
+              "https://static.nhtsa.gov/odi/tsbs/2020/MC-10183963-0001.pdf (pages 2–3 actual photos reviewed)",
+              "https://www.brakepartsinc.com/dam/jcr%3A6b698f68-b53d-4f91-804c-0b0a3103dece/Problems%20with%20Corrosion%20on%20Calipers.pdf (two mirror screenshot attempts failed, not accepted)",
+              "https://www.hondapartsnow.com/parts-list/2021-honda-cr_v--5dr_ex_awd_indiana-ka_cvt/chassis/rear_brake.html (part numbers checked)",
+              "https://teamghettoracing.com/mechanical/brakes/grease-sliding-caliper-pins/ (actual advanced corrosion photo)",
+              "https://www.lexusownersclub.co.uk/forum/topic/94687-seized-calipers/ (actual rust seat photo)",
+              "https://www.ebay.com/itm/395845925638 (used rear part photo, fitment not certain)",
+              "https://extreme-auto-parts.com/honda-crv-cr-v-rear-electric-brake-caliper-right-43018-txm-a02-oem-c008-19-21-2019-2020-2021-43018-tla-a01-c006 (removed rear assembly photo)"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0087"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Partially verified",
+            "evidence": [
+              "Partially covered",
+              "PR0087",
+              "Front wheel-off view and removed rear part available, exact installed front/rear assembly not established."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0087"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (2018 wheel-off front only; production change not resolved)",
+          "https://www.youtube.com/watch?v=RtyD-8lBCMI (thumbnail only)",
+          "https://static.nhtsa.gov/odi/tsbs/2020/MC-10183963-0001.pdf (pages 2–3 actual photos reviewed)",
+          "https://www.brakepartsinc.com/dam/jcr%3A6b698f68-b53d-4f91-804c-0b0a3103dece/Problems%20with%20Corrosion%20on%20Calipers.pdf (two mirror screenshot attempts failed, not accepted)",
+          "https://www.hondapartsnow.com/parts-list/2021-honda-cr_v--5dr_ex_awd_indiana-ka_cvt/chassis/rear_brake.html (part numbers checked)",
+          "https://teamghettoracing.com/mechanical/brakes/grease-sliding-caliper-pins/ (actual advanced corrosion photo)",
+          "https://www.lexusownersclub.co.uk/forum/topic/94687-seized-calipers/ (actual rust seat photo)",
+          "https://www.ebay.com/itm/395845925638 (used rear part photo, fitment not certain)",
+          "https://extreme-auto-parts.com/honda-crv-cr-v-rear-electric-brake-caliper-right-43018-txm-a02-oem-c008-19-21-2019-2020-2021-43018-tla-a01-c006 (removed rear assembly photo)"
+        ],
+        "remaining_gap": "Front wheel-off view and removed rear part available, exact installed front/rear assembly not established."
+      }
+    },
+    {
+      "requirement_id": "H-CALIPER-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Wheel-off front orientation shown; exact safe rear access view missing.",
+      "initial_batch_id": "PB012",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Installed stock front and rear hardware including rear EPB actuator and access not fully demonstrated.",
+      "added_reference_ids": [
+        "PR0384"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-CALIPER-PHOTO-ACCESS",
+        "batch_id": "PB012",
+        "priority": "P1",
+        "operation_id": "H-CALIPER",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Caliper and visible brake hardware access or controls",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-CALIPER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0087"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0087: Actual displayed image inspected 2026-12-01: Wheel studs, silver rotor, pad backing and friction edge in exposed caliper bracket; caliper body removed."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "PR0087: Wheel studs, silver rotor, pad backing and friction edge in exposed caliper bracket; caliper body removed."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0087: Source title fifth-generation CR-V; catalog https://www.hondafactoryparts.com/v-2021-honda-cr-v--lx--1-5l-l4-gas/brakes--front-brakes lists exact 2021 nonhybrid assembly but donor part number unknown.",
+              "Wheel-off front orientation shown; exact safe rear access view missing."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0087: Wheel studs, silver rotor, pad backing and friction edge in exposed caliper bracket; caliper body removed.",
+              "Wheel-off front orientation shown; exact safe rear access view missing."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed visual sufficient for stated scope: PR0087"
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Wheel-off front orientation shown; exact safe rear access view missing."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0083"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://i.ytimg.com/vi/RtyD-8lBCMI/sddefault.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (2018 wheel-off front only; production change not resolved)",
+              "https://www.youtube.com/watch?v=RtyD-8lBCMI (thumbnail only)",
+              "https://static.nhtsa.gov/odi/tsbs/2020/MC-10183963-0001.pdf (pages 2–3 actual photos reviewed)",
+              "https://www.brakepartsinc.com/dam/jcr%3A6b698f68-b53d-4f91-804c-0b0a3103dece/Problems%20with%20Corrosion%20on%20Calipers.pdf (two mirror screenshot attempts failed, not accepted)",
+              "https://www.hondapartsnow.com/parts-list/2021-honda-cr_v--5dr_ex_awd_indiana-ka_cvt/chassis/rear_brake.html (part numbers checked)",
+              "https://teamghettoracing.com/mechanical/brakes/grease-sliding-caliper-pins/ (actual advanced corrosion photo)",
+              "https://www.lexusownersclub.co.uk/forum/topic/94687-seized-calipers/ (actual rust seat photo)",
+              "https://www.ebay.com/itm/395845925638 (used rear part photo, fitment not certain)",
+              "https://extreme-auto-parts.com/honda-crv-cr-v-rear-electric-brake-caliper-right-43018-txm-a02-oem-c008-19-21-2019-2020-2021-43018-tla-a01-c006 (removed rear assembly photo)"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0087"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Partially verified",
+            "evidence": [
+              "Partially covered",
+              "PR0087",
+              "Wheel-off front orientation shown; exact safe rear access view missing."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0087"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (2018 wheel-off front only; production change not resolved)",
+          "https://www.youtube.com/watch?v=RtyD-8lBCMI (thumbnail only)",
+          "https://static.nhtsa.gov/odi/tsbs/2020/MC-10183963-0001.pdf (pages 2–3 actual photos reviewed)",
+          "https://www.brakepartsinc.com/dam/jcr%3A6b698f68-b53d-4f91-804c-0b0a3103dece/Problems%20with%20Corrosion%20on%20Calipers.pdf (two mirror screenshot attempts failed, not accepted)",
+          "https://www.hondapartsnow.com/parts-list/2021-honda-cr_v--5dr_ex_awd_indiana-ka_cvt/chassis/rear_brake.html (part numbers checked)",
+          "https://teamghettoracing.com/mechanical/brakes/grease-sliding-caliper-pins/ (actual advanced corrosion photo)",
+          "https://www.lexusownersclub.co.uk/forum/topic/94687-seized-calipers/ (actual rust seat photo)",
+          "https://www.ebay.com/itm/395845925638 (used rear part photo, fitment not certain)",
+          "https://extreme-auto-parts.com/honda-crv-cr-v-rear-electric-brake-caliper-right-43018-txm-a02-oem-c008-19-21-2019-2020-2021-43018-tla-a01-c006 (removed rear assembly photo)"
+        ],
+        "remaining_gap": "Wheel-off front orientation shown; exact safe rear access view missing."
+      }
+    }
+  ],
+  "search_attempts": [
+    "Toyota 2021 Hybrid LE rear catalog identifies 47850-06160; matching removed rear caliper listing image reviewed, actuator not shown. Toyota front brake TSB 0088-22 PDF page 5 inspected, tool requirements, no adequate installed-location visual on reviewed page. Paul XV70 rear guide captions checked; non-EPB variant, no hybrid procedural authority.",
+    "Lisle gauge contact photo inspected; inboard orientation cannot be confirmed. Honda generation 5 brake upgrade photo reviewed; aftermarket configuration cannot establish stock installed rear EPB. HRG document screenshot blocked by size. Vehicle-specific rear videos retained as uninspected candidates."
+  ],
+  "verification": {
+    "all_items_addressed": true,
+    "actual_visuals_reviewed": true,
+    "original_research_preserved": true,
+    "no_adequate_requirements_reopened": true,
+    "residual_gaps_preserved": true
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "Start routine oil and filter session": {
+    "clicks": 2,
+    "fieldEdits": 0,
+    "controlsOutsideWorkArea": 0,
+    "ms": 330
+  },
+  "Build Honda B167 plan": {
+    "clicks": 1,
+    "fieldEdits": 1,
+    "controlsOutsideWorkArea": 0,
+    "ms": 195
+  },
+  "Prepare Toyota 80,000-mile service": {
+    "clicks": 4,
+    "fieldEdits": 0,
+    "controlsOutsideWorkArea": 3,
+    "ms": 337
+  },
+  "Find AWD CVT fluid specification": {
+    "clicks": 1,
+    "fieldEdits": 0,
+    "controlsOutsideWorkArea": 0,
+    "ms": 182
+  },
+  "Inspect four tires with three matching depths and cold pressure": {
+    "clicks": 8,
+    "fieldEdits": 8,
+    "controlsOutsideWorkArea": 8,
+    "ms": 735
+  },
+  "Finish and generate PDF from review": {
+    "clicks": 2,
+    "fieldEdits": 0,
+    "controlsOutsideWorkArea": 2,
+    "ms": 425
+  },
+  "Inspect and measure both front brakes": {
+    "clicks": 2,
+    "fieldEdits": 4,
+    "controlsOutsideWorkArea": 4,
+    "ms": 242
+  },
+  "Resume interrupted session": {
+    "clicks": 1,
+    "fieldEdits": 0,
+    "controlsOutsideWorkArea": 0,
+    "ms": 129
+  },
+  "Record and photograph damaged CV boot": {
+    "clicks": 4,
+    "fieldEdits": 2,
+    "controlsOutsideWorkArea": 3,
+    "ms": 300
+  },
+  "Compare current and earlier photo once photo panel is open": {
+    "clicks": 2,
+    "fieldEdits": 0,
+    "controlsOutsideWorkArea": 0,
+    "ms": 181
+  },
+  "Review and resolve existing issue": {
+    "clicks": 3,
+    "fieldEdits": 0,
+    "controlsOutsideWorkArea": 1,
+    "ms": 312
+  }
+}

@@ -1,0 +1,1138 @@
+{
+  "id": "SB019",
+  "subject": "TPMS menus",
+  "applicability": "Exact/compatible interface variants",
+  "requirement_ids": [
+    "T-TPMS-PHOTO-LOC",
+    "T-TPMS-PHOTO-ACCESS",
+    "T-TPMS-PHOTO-ACTION",
+    "H-TPMS-PHOTO-LOC",
+    "H-TPMS-PHOTO-ACCESS",
+    "H-TPMS-PHOTO-ACTION",
+    "T-TPMS-PHOTO-DETAIL1",
+    "H-TPMS-PHOTO-DETAIL1"
+  ],
+  "status": "Verified — targeted pass complete",
+  "items": [
+    {
+      "requirement_id": "T-TPMS-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "2019 donor, not exact year; TPWS submenu not open and left control partly cropped. Supplement only, no fitment claim.",
+      "initial_batch_id": "PB003",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by exact-vehicle photographic references",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0432",
+        "PR0433"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-TPMS-PHOTO-LOC",
+        "batch_id": "PB003",
+        "priority": "P1",
+        "operation_id": "T-TPMS",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Tire pressure system initialization/calibration location",
+              "Instrument cluster controls; Honda indirect system, Toyota direct sensors; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-TPMS.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PC0007",
+              "PR0041",
+              "PR0042"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0042: Small central display reads Vehicle Settings; hybrid power gauge at left, speedometer at right; right steering controls visible."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Left drawing shows 4.2-inch cluster pressure graphic, right shows 7-inch graphic; each has TPMS warning icon; numbered text describes Vehicle Settings, TPWS and Set Pressure.",
+              "Small central display reads Vehicle Settings; hybrid power gauge at left, speedometer at right; right steering controls visible."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "2021 Camry/Camry Hybrid Quick Reference Guide, two MID variants. Exact model-year manual, not evidence of which variant owner has.",
+              "Owner-approved universal passenger-vehicle component or technique example; not an exact fitment or location claim."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Left drawing shows 4.2-inch cluster pressure graphic, right shows 7-inch graphic; each has TPMS warning icon; numbered text describes Vehicle Settings, TPWS and Set Pressure.",
+              "Small central display reads Vehicle Settings; hybrid power gauge at left, speedometer at right; right steering controls visible."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed.",
+              "2019 donor, not exact year; TPWS submenu not open and left control partly cropped. Supplement only, no fitment claim."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0041",
+              "PS0042"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.carmanualsonline.info/img/14/42474/w960_42474-57.png",
+              "https://images.dealersync.com/2868/Photos/1140605/2024052220152360028_L_CarPic_D-1177_S-74610_19.jpg?_=86ab4010edffc039f8245c75a7fd32bc509c36be"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "Toyota TPWS reset menu video thumbnail — https://www.youtube.com/watch?v=JJqUIwO92U4 — Thumbnail shows Set Pressure, but exact hybrid LE/model-year and video sequence not verified; no timestamps.",
+              "Toyota TPWS 4.2 and 7 inch display branches — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english-2/?srch=flat+tire",
+              "Camry Hybrid LE small MID Vehicle Settings context — https://www.e-zwayautosales.com/pre-owned-cars/detail/2019-Toyota-Camry/1140605",
+              "Exact 2021 owner guide or Quick Reference Guide compared; actual owner menu branch/confirmation photo preferable to unverified donor screen.",
+              "PR0041",
+              "PR0042"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0041",
+              "PR0042"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "PR0041",
+              "Partially covered",
+              "PR0042",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0041",
+          "PR0042"
+        ],
+        "candidate_reference_ids": [
+          "PC0007"
+        ],
+        "search_attempts": [
+          "Toyota TPWS reset menu video thumbnail — https://www.youtube.com/watch?v=JJqUIwO92U4 — Thumbnail shows Set Pressure, but exact hybrid LE/model-year and video sequence not verified; no timestamps.",
+          "Toyota TPWS 4.2 and 7 inch display branches — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english-2/?srch=flat+tire",
+          "Camry Hybrid LE small MID Vehicle Settings context — https://www.e-zwayautosales.com/pre-owned-cars/detail/2019-Toyota-Camry/1140605",
+          "Exact 2021 owner guide or Quick Reference Guide compared; actual owner menu branch/confirmation photo preferable to unverified donor screen."
+        ],
+        "remaining_gap": "2019 donor, not exact year; TPWS submenu not open and left control partly cropped. Supplement only, no fitment claim.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "T-TPMS-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "2019 donor, not exact year; TPWS submenu not open and left control partly cropped. Supplement only, no fitment claim.",
+      "initial_batch_id": "PB003",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by verified compatible-assembly photographic references",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0432",
+        "PR0433",
+        "PR0434"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-TPMS-PHOTO-ACCESS",
+        "batch_id": "PB003",
+        "priority": "P1",
+        "operation_id": "T-TPMS",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Tire pressure system initialization/calibration access or controls",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-TPMS.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PC0007",
+              "PR0041",
+              "PR0042"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0042: Small central display reads Vehicle Settings; hybrid power gauge at left, speedometer at right; right steering controls visible."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Left drawing shows 4.2-inch cluster pressure graphic, right shows 7-inch graphic; each has TPMS warning icon; numbered text describes Vehicle Settings, TPWS and Set Pressure.",
+              "Small central display reads Vehicle Settings; hybrid power gauge at left, speedometer at right; right steering controls visible."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "2021 Camry/Camry Hybrid Quick Reference Guide, two MID variants. Exact model-year manual, not evidence of which variant owner has.",
+              "Owner-approved universal passenger-vehicle component or technique example; not an exact fitment or location claim."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Left drawing shows 4.2-inch cluster pressure graphic, right shows 7-inch graphic; each has TPMS warning icon; numbered text describes Vehicle Settings, TPWS and Set Pressure.",
+              "Small central display reads Vehicle Settings; hybrid power gauge at left, speedometer at right; right steering controls visible."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed.",
+              "2019 donor, not exact year; TPWS submenu not open and left control partly cropped. Supplement only, no fitment claim."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0041",
+              "PS0042"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.carmanualsonline.info/img/14/42474/w960_42474-57.png",
+              "https://images.dealersync.com/2868/Photos/1140605/2024052220152360028_L_CarPic_D-1177_S-74610_19.jpg?_=86ab4010edffc039f8245c75a7fd32bc509c36be"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "Toyota TPWS reset menu video thumbnail — https://www.youtube.com/watch?v=JJqUIwO92U4 — Thumbnail shows Set Pressure, but exact hybrid LE/model-year and video sequence not verified; no timestamps.",
+              "Toyota TPWS 4.2 and 7 inch display branches — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english-2/?srch=flat+tire",
+              "Camry Hybrid LE small MID Vehicle Settings context — https://www.e-zwayautosales.com/pre-owned-cars/detail/2019-Toyota-Camry/1140605",
+              "Exact 2021 owner guide or Quick Reference Guide compared; actual owner menu branch/confirmation photo preferable to unverified donor screen.",
+              "PR0041",
+              "PR0042"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0041",
+              "PR0042"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "PR0041",
+              "Partially covered",
+              "PR0042",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0041",
+          "PR0042"
+        ],
+        "candidate_reference_ids": [
+          "PC0007"
+        ],
+        "search_attempts": [
+          "Toyota TPWS reset menu video thumbnail — https://www.youtube.com/watch?v=JJqUIwO92U4 — Thumbnail shows Set Pressure, but exact hybrid LE/model-year and video sequence not verified; no timestamps.",
+          "Toyota TPWS 4.2 and 7 inch display branches — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english-2/?srch=flat+tire",
+          "Camry Hybrid LE small MID Vehicle Settings context — https://www.e-zwayautosales.com/pre-owned-cars/detail/2019-Toyota-Camry/1140605",
+          "Exact 2021 owner guide or Quick Reference Guide compared; actual owner menu branch/confirmation photo preferable to unverified donor screen."
+        ],
+        "remaining_gap": "2019 donor, not exact year; TPWS submenu not open and left control partly cropped. Supplement only, no fitment claim.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "T-TPMS-PHOTO-ACTION",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed.",
+      "initial_batch_id": "PB003",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Manufacturer diagram only",
+      "remaining_gap": "Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-TPMS-PHOTO-ACTION",
+        "batch_id": "PB003",
+        "priority": "P1",
+        "operation_id": "T-TPMS",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Tire pressure system initialization/calibration key action or measurement",
+              "Tool contact or reading shown with context"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-TPMS.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PC0007",
+              "PR0041",
+              "PC0010"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Left drawing shows 4.2-inch cluster pressure graphic, right shows 7-inch graphic; each has TPMS warning icon; numbered text describes Vehicle Settings, TPWS and Set Pressure."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "2021 Camry/Camry Hybrid Quick Reference Guide, two MID variants. Exact model-year manual, not evidence of which variant owner has."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Left drawing shows 4.2-inch cluster pressure graphic, right shows 7-inch graphic; each has TPMS warning icon; numbered text describes Vehicle Settings, TPWS and Set Pressure."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0041"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.carmanualsonline.info/img/14/42474/w960_42474-57.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota TPWS reset menu video thumbnail — https://www.youtube.com/watch?v=JJqUIwO92U4 — Thumbnail shows Set Pressure, but exact hybrid LE/model-year and video sequence not verified; no timestamps.",
+              "Toyota TPWS 4.2 and 7 inch display branches — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english-2/?srch=flat+tire",
+              "2021 Toyota Camry (TPWS) reset — https://www.youtube.com/watch?v=KmkTnozitNM — Search result indicates 2021 Camry, but no verified frame or timestamp, and hybrid trim not established.",
+              "Exact 2021 owner guide or Quick Reference Guide compared; actual owner menu branch/confirmation photo preferable to unverified donor screen."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0041"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "PR0041",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0041"
+        ],
+        "candidate_reference_ids": [
+          "PC0007",
+          "PC0010"
+        ],
+        "search_attempts": [
+          "Toyota TPWS reset menu video thumbnail — https://www.youtube.com/watch?v=JJqUIwO92U4 — Thumbnail shows Set Pressure, but exact hybrid LE/model-year and video sequence not verified; no timestamps.",
+          "Toyota TPWS 4.2 and 7 inch display branches — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english-2/?srch=flat+tire",
+          "2021 Toyota Camry (TPWS) reset — https://www.youtube.com/watch?v=KmkTnozitNM — Search result indicates 2021 Camry, but no verified frame or timestamp, and hybrid trim not established.",
+          "Exact 2021 owner guide or Quick Reference Guide compared; actual owner menu branch/confirmation photo preferable to unverified donor screen."
+        ],
+        "remaining_gap": "Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "H-TPMS-PHOTO-LOC",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Manufacturer screen illustrations; no actual initiation confirmation shown; return to menu is not proof that drive-cycle calibration has finished.",
+      "initial_batch_id": "PB003",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by verified compatible-assembly photographic references",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0435",
+        "PR0436"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-TPMS-PHOTO-LOC",
+        "batch_id": "PB003",
+        "priority": "P1",
+        "operation_id": "H-TPMS",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Tire pressure system initialization/calibration location",
+              "Instrument cluster controls; Honda indirect system, Toyota direct sensors; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-TPMS.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0028",
+              "PR0029"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Vehicle Settings gear screen, TPMS Calibration group, Calibrate setup option with 2/2 indicator.",
+              "Home shows Settings; next Vehicle; next TPMS Calibration; final Cancel and Calibrate selections."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Honda 2021 gasoline CR-V owner TPMS guide, PDF pages 3–4, explicitly branches Color Audio and Display Audio. Owner trim unknown; retain both and select actual display."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Vehicle Settings gear screen, TPMS Calibration group, Calibrate setup option with 2/2 indicator.",
+              "Home shows Settings; next Vehicle; next TPMS Calibration; final Cancel and Calibrate selections."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Manufacturer screen illustrations, not photographs; no actual Calibration Started screen depicted, trim must be confirmed.",
+              "Manufacturer screen illustrations; no actual initiation confirmation shown; return to menu is not proof that drive-cycle calibration has finished."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0028"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "PDF page 3 (zero-based 2), left panel of three vertically stacked screens",
+              "PDF page 4 (zero-based 3), left panel of four stacked screens"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0028",
+              "PR0029",
+              "Honda Color Audio TPMS menu sequence — https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2021%2FCR-V%2F2021_CR-V_Tire_Pressure_Monitoring_System.PDF",
+              "Honda Display Audio TPMS menu sequence — https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2021%2FCR-V%2F2021_CR-V_Tire_Pressure_Monitoring_System.PDF",
+              "Exact 2021 owner guide or Quick Reference Guide compared; actual owner menu branch/confirmation photo preferable to unverified donor screen."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0028",
+              "PR0029"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "PR0028",
+              "PR0029",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0028",
+          "PR0029"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Honda Color Audio TPMS menu sequence — https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2021%2FCR-V%2F2021_CR-V_Tire_Pressure_Monitoring_System.PDF",
+          "Honda Display Audio TPMS menu sequence — https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2021%2FCR-V%2F2021_CR-V_Tire_Pressure_Monitoring_System.PDF",
+          "Exact 2021 owner guide or Quick Reference Guide compared; actual owner menu branch/confirmation photo preferable to unverified donor screen."
+        ],
+        "remaining_gap": "Manufacturer screen illustrations; no actual initiation confirmation shown; return to menu is not proof that drive-cycle calibration has finished.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "H-TPMS-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "2019 Canadian example; matches menu shown in US 2021 guide, but exact market/configuration and full initiation sequence not established; supplement only.",
+      "initial_batch_id": "PB003",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by verified compatible-assembly photographic references",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0435",
+        "PR0436"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-TPMS-PHOTO-ACCESS",
+        "batch_id": "PB003",
+        "priority": "P1",
+        "operation_id": "H-TPMS",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Tire pressure system initialization/calibration access or controls",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-TPMS.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0028",
+              "PR0029",
+              "PR0030"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0030: Actual touchscreen menu visibly matches Honda 2021 Display Audio guide’s menu names, order and layout."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Vehicle Settings gear screen, TPMS Calibration group, Calibrate setup option with 2/2 indicator.",
+              "Home shows Settings; next Vehicle; next TPMS Calibration; final Cancel and Calibrate selections.",
+              "Actual touchscreen menu visibly matches Honda 2021 Display Audio guide’s menu names, order and layout."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Honda 2021 gasoline CR-V owner TPMS guide, PDF pages 3–4, explicitly branches Color Audio and Display Audio. Owner trim unknown; retain both and select actual display.",
+              "Compare manufacturer 2021 CR-V TPMS PDF page 4; same visible labels and ordering. Not asserted as exact vehicle or universal branch."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Vehicle Settings gear screen, TPMS Calibration group, Calibrate setup option with 2/2 indicator.",
+              "Home shows Settings; next Vehicle; next TPMS Calibration; final Cancel and Calibrate selections.",
+              "Actual touchscreen menu visibly matches Honda 2021 Display Audio guide’s menu names, order and layout."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Manufacturer screen illustrations, not photographs; no actual Calibration Started screen depicted, trim must be confirmed.",
+              "Manufacturer screen illustrations; no actual initiation confirmation shown; return to menu is not proof that drive-cycle calibration has finished.",
+              "2019 Canadian example; matches menu shown in US 2021 guide, but exact market/configuration and full initiation sequence not established; supplement only."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0028",
+              "PS0029"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "PDF page 3 (zero-based 2), left panel of three vertically stacked screens",
+              "PDF page 4 (zero-based 3), left panel of four stacked screens",
+              "https://images.carpages.ca/inventory/9413728.338690245?h=480&q=75&s=8d60bf4295586c3039053483b97c9ecb&w=640"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0028",
+              "PR0029",
+              "PR0030",
+              "Honda Color Audio TPMS menu sequence — https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2021%2FCR-V%2F2021_CR-V_Tire_Pressure_Monitoring_System.PDF",
+              "Honda Display Audio TPMS menu sequence — https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2021%2FCR-V%2F2021_CR-V_Tire_Pressure_Monitoring_System.PDF",
+              "CR-V Display Audio TPMS menu real screen — https://www.sportmotors.ca/inventory/2019-honda-cr-v/9413728",
+              "Exact 2021 owner guide or Quick Reference Guide compared; actual owner menu branch/confirmation photo preferable to unverified donor screen."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0028",
+              "PR0029",
+              "PR0030"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "PR0028",
+              "PR0029",
+              "Partially covered",
+              "PR0030",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0028",
+          "PR0029",
+          "PR0030"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Honda Color Audio TPMS menu sequence — https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2021%2FCR-V%2F2021_CR-V_Tire_Pressure_Monitoring_System.PDF",
+          "Honda Display Audio TPMS menu sequence — https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2021%2FCR-V%2F2021_CR-V_Tire_Pressure_Monitoring_System.PDF",
+          "CR-V Display Audio TPMS menu real screen — https://www.sportmotors.ca/inventory/2019-honda-cr-v/9413728",
+          "Exact 2021 owner guide or Quick Reference Guide compared; actual owner menu branch/confirmation photo preferable to unverified donor screen."
+        ],
+        "remaining_gap": "2019 Canadian example; matches menu shown in US 2021 guide, but exact market/configuration and full initiation sequence not established; supplement only.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "H-TPMS-PHOTO-ACTION",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Manufacturer screen illustrations; no actual initiation confirmation shown; return to menu is not proof that drive-cycle calibration has finished.",
+      "initial_batch_id": "PB003",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Manufacturer diagram only",
+      "remaining_gap": "Manufacturer screen illustrations; no actual initiation confirmation shown; return to menu is not proof that drive-cycle calibration has finished.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-TPMS-PHOTO-ACTION",
+        "batch_id": "PB003",
+        "priority": "P1",
+        "operation_id": "H-TPMS",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Tire pressure system initialization/calibration key action or measurement",
+              "Tool contact or reading shown with context"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-TPMS.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0028",
+              "PR0029"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Vehicle Settings gear screen, TPMS Calibration group, Calibrate setup option with 2/2 indicator.",
+              "Home shows Settings; next Vehicle; next TPMS Calibration; final Cancel and Calibrate selections."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Honda 2021 gasoline CR-V owner TPMS guide, PDF pages 3–4, explicitly branches Color Audio and Display Audio. Owner trim unknown; retain both and select actual display."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Vehicle Settings gear screen, TPMS Calibration group, Calibrate setup option with 2/2 indicator.",
+              "Home shows Settings; next Vehicle; next TPMS Calibration; final Cancel and Calibrate selections."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Manufacturer screen illustrations, not photographs; no actual Calibration Started screen depicted, trim must be confirmed.",
+              "Manufacturer screen illustrations; no actual initiation confirmation shown; return to menu is not proof that drive-cycle calibration has finished."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0028"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "PDF page 3 (zero-based 2), left panel of three vertically stacked screens",
+              "PDF page 4 (zero-based 3), left panel of four stacked screens"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0028",
+              "PR0029",
+              "Honda Color Audio TPMS menu sequence — https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2021%2FCR-V%2F2021_CR-V_Tire_Pressure_Monitoring_System.PDF",
+              "Honda Display Audio TPMS menu sequence — https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2021%2FCR-V%2F2021_CR-V_Tire_Pressure_Monitoring_System.PDF",
+              "Exact 2021 owner guide or Quick Reference Guide compared; actual owner menu branch/confirmation photo preferable to unverified donor screen."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0028",
+              "PR0029"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "PR0028",
+              "PR0029",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0028",
+          "PR0029"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Honda Color Audio TPMS menu sequence — https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2021%2FCR-V%2F2021_CR-V_Tire_Pressure_Monitoring_System.PDF",
+          "Honda Display Audio TPMS menu sequence — https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2021%2FCR-V%2F2021_CR-V_Tire_Pressure_Monitoring_System.PDF",
+          "Exact 2021 owner guide or Quick Reference Guide compared; actual owner menu branch/confirmation photo preferable to unverified donor screen."
+        ],
+        "remaining_gap": "Manufacturer screen illustrations; no actual initiation confirmation shown; return to menu is not proof that drive-cycle calibration has finished.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "T-TPMS-PHOTO-DETAIL1",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed.",
+      "initial_batch_id": "PB003",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Manufacturer diagram only",
+      "remaining_gap": "Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-TPMS-PHOTO-DETAIL1",
+        "batch_id": "PB003",
+        "priority": "P1",
+        "operation_id": "T-TPMS",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "4.2 and 7 inch TPWS menu branches",
+              "Instrument cluster Vehicle Settings > TPWS > Set Pressure, direct pressure sensors in wheels."
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-TPMS.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PC0007",
+              "PC0008",
+              "PR0041",
+              "PC0010"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Left drawing shows 4.2-inch cluster pressure graphic, right shows 7-inch graphic; each has TPMS warning icon; numbered text describes Vehicle Settings, TPWS and Set Pressure."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "2021 Camry/Camry Hybrid Quick Reference Guide, two MID variants. Exact model-year manual, not evidence of which variant owner has."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Left drawing shows 4.2-inch cluster pressure graphic, right shows 7-inch graphic; each has TPMS warning icon; numbered text describes Vehicle Settings, TPWS and Set Pressure."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0041"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.carmanualsonline.info/img/14/42474/w960_42474-57.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota TPWS reset menu video thumbnail — https://www.youtube.com/watch?v=JJqUIwO92U4 — Thumbnail shows Set Pressure, but exact hybrid LE/model-year and video sequence not verified; no timestamps.",
+              "2021 Toyota Camry Hybrid owner manual TPWS procedure — https://cdn.dealereprocess.org/cdn/servicemanuals/toyota/2021-camryhybrid.pdf — Manual search found both branch settings; exact page illustration still needs rendering and inspection. Not a photograph.",
+              "Toyota TPWS 4.2 and 7 inch display branches — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english-2/?srch=flat+tire",
+              "2021 Toyota Camry (TPWS) reset — https://www.youtube.com/watch?v=KmkTnozitNM — Search result indicates 2021 Camry, but no verified frame or timestamp, and hybrid trim not established.",
+              "Exact 2021 owner guide or Quick Reference Guide compared; actual owner menu branch/confirmation photo preferable to unverified donor screen."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0041"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "PR0041",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0041"
+        ],
+        "candidate_reference_ids": [
+          "PC0007",
+          "PC0008",
+          "PC0010"
+        ],
+        "search_attempts": [
+          "Toyota TPWS reset menu video thumbnail — https://www.youtube.com/watch?v=JJqUIwO92U4 — Thumbnail shows Set Pressure, but exact hybrid LE/model-year and video sequence not verified; no timestamps.",
+          "2021 Toyota Camry Hybrid owner manual TPWS procedure — https://cdn.dealereprocess.org/cdn/servicemanuals/toyota/2021-camryhybrid.pdf — Manual search found both branch settings; exact page illustration still needs rendering and inspection. Not a photograph.",
+          "Toyota TPWS 4.2 and 7 inch display branches — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english-2/?srch=flat+tire",
+          "2021 Toyota Camry (TPWS) reset — https://www.youtube.com/watch?v=KmkTnozitNM — Search result indicates 2021 Camry, but no verified frame or timestamp, and hybrid trim not established.",
+          "Exact 2021 owner guide or Quick Reference Guide compared; actual owner menu branch/confirmation photo preferable to unverified donor screen."
+        ],
+        "remaining_gap": "Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "H-TPMS-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "2019 Canadian example; matches menu shown in US 2021 guide, but exact market/configuration and full initiation sequence not established; supplement only.",
+      "initial_batch_id": "PB003",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "2019 Canadian example; matches menu shown in US 2021 guide, but exact market/configuration and full initiation sequence not established; supplement only.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-TPMS-PHOTO-DETAIL1",
+        "batch_id": "PB003",
+        "priority": "P1",
+        "operation_id": "H-TPMS",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Color audio and Display Audio calibration screens",
+              "Driver information interface or Display Audio settings; indirect TPMS using wheel-speed information."
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-TPMS.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0028",
+              "PR0029",
+              "PR0030",
+              "PC0011"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0030: Actual touchscreen menu visibly matches Honda 2021 Display Audio guide’s menu names, order and layout."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Vehicle Settings gear screen, TPMS Calibration group, Calibrate setup option with 2/2 indicator.",
+              "Home shows Settings; next Vehicle; next TPMS Calibration; final Cancel and Calibrate selections.",
+              "Actual touchscreen menu visibly matches Honda 2021 Display Audio guide’s menu names, order and layout."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Honda 2021 gasoline CR-V owner TPMS guide, PDF pages 3–4, explicitly branches Color Audio and Display Audio. Owner trim unknown; retain both and select actual display.",
+              "Compare manufacturer 2021 CR-V TPMS PDF page 4; same visible labels and ordering. Not asserted as exact vehicle or universal branch."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Vehicle Settings gear screen, TPMS Calibration group, Calibrate setup option with 2/2 indicator.",
+              "Home shows Settings; next Vehicle; next TPMS Calibration; final Cancel and Calibrate selections.",
+              "Actual touchscreen menu visibly matches Honda 2021 Display Audio guide’s menu names, order and layout."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Manufacturer screen illustrations, not photographs; no actual Calibration Started screen depicted, trim must be confirmed.",
+              "Manufacturer screen illustrations; no actual initiation confirmation shown; return to menu is not proof that drive-cycle calibration has finished.",
+              "2019 Canadian example; matches menu shown in US 2021 guide, but exact market/configuration and full initiation sequence not established; supplement only."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0028",
+              "PS0029"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "PDF page 3 (zero-based 2), left panel of three vertically stacked screens",
+              "PDF page 4 (zero-based 3), left panel of four stacked screens",
+              "https://images.carpages.ca/inventory/9413728.338690245?h=480&q=75&s=8d60bf4295586c3039053483b97c9ecb&w=640"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0028",
+              "PR0029",
+              "PR0030",
+              "Honda Color Audio TPMS menu sequence — https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2021%2FCR-V%2F2021_CR-V_Tire_Pressure_Monitoring_System.PDF",
+              "Honda Display Audio TPMS menu sequence — https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2021%2FCR-V%2F2021_CR-V_Tire_Pressure_Monitoring_System.PDF",
+              "CR-V Display Audio TPMS menu real screen — https://www.sportmotors.ca/inventory/2019-honda-cr-v/9413728",
+              "Honda calibration menu image, generation uncertain — https://www.go-parts.com/garage/ps-2015-2024-honda-cr-v-tire-pressure-monitoring-system-tpms-sensor — Image visibly shows TPMS Calibration and Cancel/Calibrate, but filename identifies 2023 and provenance not established; existing 2021 Honda factory guide is stronger.",
+              "Exact 2021 owner guide or Quick Reference Guide compared; actual owner menu branch/confirmation photo preferable to unverified donor screen."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0028",
+              "PR0029",
+              "PR0030"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "PR0028",
+              "PR0029",
+              "Partially covered",
+              "PR0030",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0028",
+          "PR0029",
+          "PR0030"
+        ],
+        "candidate_reference_ids": [
+          "PC0011"
+        ],
+        "search_attempts": [
+          "Honda Color Audio TPMS menu sequence — https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2021%2FCR-V%2F2021_CR-V_Tire_Pressure_Monitoring_System.PDF",
+          "Honda Display Audio TPMS menu sequence — https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2021%2FCR-V%2F2021_CR-V_Tire_Pressure_Monitoring_System.PDF",
+          "CR-V Display Audio TPMS menu real screen — https://www.sportmotors.ca/inventory/2019-honda-cr-v/9413728",
+          "Honda calibration menu image, generation uncertain — https://www.go-parts.com/garage/ps-2015-2024-honda-cr-v-tire-pressure-monitoring-system-tpms-sensor — Image visibly shows TPMS Calibration and Cancel/Calibrate, but filename identifies 2023 and provenance not established; existing 2021 Honda factory guide is stronger.",
+          "Exact 2021 owner guide or Quick Reference Guide compared; actual owner menu branch/confirmation photo preferable to unverified donor screen."
+        ],
+        "remaining_gap": "2019 Canadian example; matches menu shown in US 2021 guide, but exact market/configuration and full initiation sequence not established; supplement only.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    }
+  ],
+  "search_attempts": [
+    "Inspected exact 2021 Camry Hybrid LE cluster plus earlier accepted exact cabin view and 2021 LE left control photograph. Confirmed location and control access with existing owner guide.",
+    "Inspected 2021 LX wheel and 2021 Display Audio cabin photographs; mapped both configuration branches alongside manufacturer menu illustrations and prior real 2019 Display Audio menu photograph.",
+    "No actual final TPWS/TPMS initiation sequence or owner trim confirmation; four action/detail requirements remain incomplete."
+  ],
+  "verification": {
+    "all_items_addressed": true,
+    "actual_visuals_reviewed": true,
+    "original_research_preserved": true,
+    "no_adequate_requirements_reopened": true,
+    "residual_gaps_preserved": true
+  }
+}

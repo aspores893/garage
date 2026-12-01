@@ -1,0 +1,427 @@
+{
+  "title": "Idle speed inspection",
+  "group": 5,
+  "location": "Grounded vehicle in P or N; HDS on DLC for rpm, BARO and ECT; no work near moving engine components.",
+  "tools": "Qualified technician; HDS; Approved ventilated test site. Formal: Factory PCM idle learning when indicated",
+  "steps": [
+    "Qualified technician at 160,000 mi checks MIL/DTC, plugs, air cleaner and PCV prerequisites. Factory states no DTC indicates normal idle; for requested formal measurement use following factory checks. Parking brake, secure vehicle, connect HDS outdoors.",
+    "In P/N hold engine at 3000 rpm until radiator fan operates; allow idle. Turn off electrical loads and wait until radiator fan off.",
+    "Use HDS rpm and BARO readings; no-load normal 720±50 rpm, high-altitude 975±50 rpm when BARO <563 mmHg. Record test condition and value.",
+    "Set A/C max cool, blower high, headlights high; idle one minute and compare 720±50 rpm. If outside, perform factory PCM idle learn then diagnose if persists.",
+    "If idle learn required, technician uses HDS to reset PCM, turn loads off, IG ON for 2 seconds, 3000 rpm in P/N until fan starts or ECT 90°C.",
+    "Idle closed throttle for 5 minutes excluding fan-running time. OFF, jump SCS through HDS, wait 60 seconds and exit SCS. Recheck actual idle; clearing DTCs alone does not require idle learn."
+  ],
+  "acceptable": "Stable factory-range idle",
+  "developing": "Surge, vibration or unstable reading",
+  "stop": "Stalling, severe misfire or warning; diagnose before use",
+  "measurement": "720 ±50 rpm in P/N; no-load altitude exception 975 ±50 rpm.",
+  "unresolved": "Qualified HDS measurement and PCM learn if outside specification. No diagnosis expansion; refer persistent abnormal idle. Actual HDS capability and BARO.",
+  "kind": "inspection",
+  "suitability": "professional or advanced",
+  "consumables": "None for inspection",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "H-IDLE-P01",
+  "operation_id": "H-IDLE",
+  "component_id": "H-IDLE-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OFFLINE-20513",
+    "H-OFFLINE-20520"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-20520. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B13_completed_with_external_dependencies",
+  "execution_readiness": "professional_recommended_HDS",
+  "schedule": {
+    "codes": [],
+    "has_exception": true,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "Every 160,000 miles, outside normal display."
+  },
+  "purpose": "Idle speed inspection to maintain intended function and document condition or completed service.",
+  "preparation": "Qualified tachometer/scan tool, warm engine, exact load and altitude conditions per factory.",
+  "final_checks": [
+    "Idle closed throttle for 5 minutes excluding fan-running time. OFF, jump SCS through HDS, wait 60 seconds and exit SCS. Recheck actual idle; clearing DTCs alone does not require idle learn."
+  ],
+  "common_mistakes": [
+    "Testing with A/C or electrical loads when no-load specified",
+    "ignoring altitude branch."
+  ],
+  "specification_ids": [
+    "H-IDLE-SPEC-1",
+    "H-IDLE-SPEC-2"
+  ],
+  "inspection_criteria_id": "H-IDLE-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Qualified technician at 160,000 mi checks MIL/DTC, plugs, air cleaner and PCV prerequisites. Factory states no DTC indicates normal idle; for requested formal measurement use following factory checks. Parking brake, secure vehicle, connect HDS outdoors.",
+      "phase": "action",
+      "id": "H-IDLE-P01-STEP-01",
+      "component_id": "H-IDLE-C01",
+      "location": "Grounded vehicle in P or N; HDS on DLC for rpm, BARO and ECT; no work near moving engine components.",
+      "source_ids": [
+        "H-MM",
+        "H-OFFLINE-20513"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-IDLE-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-MM",
+          "section": "US subcode 4 and margin exceptions",
+          "finding": "Replace plugs and inspect valve clearance under code 4; adjust valves during A/B/1/2/3 if noisy; idle check every 160,000 mi."
+        },
+        {
+          "source_id": "H-OFFLINE-20513",
+          "section": "Idle speed inspection",
+          "finding": "Prerequisites, P/N, warm 3000 rpm until fan, no load and high load 720±50, no-load high altitude 975±50 below 563 mmHg."
+        }
+      ]
+    },
+    {
+      "action": "In P/N hold engine at 3000 rpm until radiator fan operates; allow idle. Turn off electrical loads and wait until radiator fan off.",
+      "phase": "action",
+      "id": "H-IDLE-P01-STEP-02",
+      "component_id": "H-IDLE-C01",
+      "location": "Grounded vehicle in P or N; HDS on DLC for rpm, BARO and ECT; no work near moving engine components.",
+      "source_ids": [
+        "H-OFFLINE-20513"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-IDLE-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20513",
+          "section": "Idle speed inspection",
+          "finding": "Prerequisites, P/N, warm 3000 rpm until fan, no load and high load 720±50, no-load high altitude 975±50 below 563 mmHg."
+        }
+      ]
+    },
+    {
+      "action": "Use HDS rpm and BARO readings; no-load normal 720±50 rpm, high-altitude 975±50 rpm when BARO <563 mmHg. Record test condition and value.",
+      "phase": "action",
+      "id": "H-IDLE-P01-STEP-02-02",
+      "component_id": "H-IDLE-C01",
+      "location": "Grounded vehicle in P or N; HDS on DLC for rpm, BARO and ECT; no work near moving engine components.",
+      "source_ids": [
+        "H-OFFLINE-20513"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [
+        "H-IDLE-SPEC-1",
+        "H-IDLE-SPEC-2"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "HDS",
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-IDLE-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-20513"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20513",
+          "section": "Idle speed inspection",
+          "finding": "Prerequisites, P/N, warm 3000 rpm until fan, no load and high load 720±50, no-load high altitude 975±50 below 563 mmHg."
+        }
+      ]
+    },
+    {
+      "action": "Set A/C max cool, blower high, headlights high; idle one minute and compare 720±50 rpm. If outside, perform factory PCM idle learn then diagnose if persists.",
+      "phase": "action",
+      "id": "H-IDLE-P01-STEP-03",
+      "component_id": "H-IDLE-C01",
+      "location": "Grounded vehicle in P or N; HDS on DLC for rpm, BARO and ECT; no work near moving engine components.",
+      "source_ids": [
+        "H-OFFLINE-20513"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [
+        "H-IDLE-SPEC-1"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "HDS",
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-IDLE-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-20513"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20513",
+          "section": "Idle speed inspection",
+          "finding": "Prerequisites, P/N, warm 3000 rpm until fan, no load and high load 720±50, no-load high altitude 975±50 below 563 mmHg."
+        }
+      ]
+    },
+    {
+      "action": "If idle learn required, technician uses HDS to reset PCM, turn loads off, IG ON for 2 seconds, 3000 rpm in P/N until fan starts or ECT 90°C.",
+      "phase": "decision",
+      "id": "H-IDLE-P01-STEP-04",
+      "component_id": "H-IDLE-C01",
+      "location": "Grounded vehicle in P or N; HDS on DLC for rpm, BARO and ECT; no work near moving engine components.",
+      "source_ids": [
+        "H-OFFLINE-20520"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-IDLE-P01-STEP-04",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-20520"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20520",
+          "section": "PCM idle learn",
+          "finding": "Loads off, HDS reset, ON 2s, 3000 rpm until fan or 90°C, idle 5 min excluding fan, OFF SCS 60s and exit; clearing DTC alone does not trigger."
+        }
+      ]
+    },
+    {
+      "action": "Idle closed throttle for 5 minutes excluding fan-running time. OFF, jump SCS through HDS, wait 60 seconds and exit SCS. Recheck actual idle; clearing DTCs alone does not require idle learn.",
+      "phase": "action",
+      "id": "H-IDLE-P01-STEP-04-02",
+      "component_id": "H-IDLE-C01",
+      "location": "Grounded vehicle in P or N; HDS on DLC for rpm, BARO and ECT; no work near moving engine components.",
+      "source_ids": [
+        "H-OFFLINE-20520",
+        "H-OFFLINE-20513"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record all final verification results and any referral; no reset for partial work.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-IDLE-P01-STEP-04",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20520",
+          "section": "PCM idle learn",
+          "finding": "Loads off, HDS reset, ON 2s, 3000 rpm until fan or 90°C, idle 5 min excluding fan, OFF SCS 60s and exit; clearing DTC alone does not trigger."
+        },
+        {
+          "source_id": "H-OFFLINE-20513",
+          "section": "Idle speed inspection",
+          "finding": "Prerequisites, P/N, warm 3000 rpm until fan, no load and high load 720±50, no-load high altitude 975±50 below 563 mmHg."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Qualified technician",
+      "HDS",
+      "Approved ventilated test site"
+    ],
+    "optional": [],
+    "formal_measurement_only": [
+      "Factory PCM idle learning when indicated"
+    ],
+    "verify_on_vehicle": [
+      "Actual HDS capability and BARO."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "H-IDLE-PHOTO-ACCESS",
+    "H-IDLE-PHOTO-DETAIL1",
+    "H-IDLE-PHOTO-DETAIL2",
+    "H-IDLE-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Measured no-load and loaded rpm within correct range after factory warm-up.",
+    "developing_or_attention": "Rough or out-of-range idle: factory learn/diagnosis.",
+    "stop_or_professional": "Stalling or warning: professional evaluation before safe release.",
+    "misleading_appearances": "Elevated cold idle or high altitude condition changes expected rpm.",
+    "inspection_limitations": "Qualified HDS measurement and PCM learn if outside specification. No diagnosis expansion; refer persistent abnormal idle. Actual HDS capability and BARO.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "rpm_no_load",
+      "rpm_loaded",
+      "baro_mmhg",
+      "temperature",
+      "loads",
+      "idle_learn"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "At 160k miles or applicable diagnosis: check MIL/DTCs, plugs, air filter and PCV; set parking brake and connect HDS.",
+      "phase": "action",
+      "id": "H-IDLE-P01-STEP-01",
+      "component_id": "H-IDLE-C01",
+      "location": "Honda engine control system; tachometer/scan data",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OFFLINE-20513",
+        "H-OFFLINE-20520"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "In ventilated space hold engine at 3000 rpm in P/N until radiator fan operates; let idle. Turn off headlights, blower, radiator fan, audio and A/C for no-load test; compare 720 ±50 rpm, or high-altitude 975 ±50 when BARO <563 mmHg.",
+      "phase": "action",
+      "id": "H-IDLE-P01-STEP-02",
+      "component_id": "H-IDLE-C01",
+      "location": "Honda engine control system; tachometer/scan data",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OFFLINE-20513",
+        "H-OFFLINE-20520"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Idle one minute with A/C max cool, blower high, high-beam headlights on; compare 720 ±50 rpm. If out of specification perform PCM idle learn and diagnose if still abnormal.",
+      "phase": "action",
+      "id": "H-IDLE-P01-STEP-03",
+      "component_id": "H-IDLE-C01",
+      "location": "Honda engine control system; tachometer/scan data",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OFFLINE-20513",
+        "H-OFFLINE-20520"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "If idle learn is required, technician uses HDS to reset PCM, turns all electrical loads off, switches ignition ON for 2 seconds, runs 3000 rpm in P/N until radiator fan operates or ECT reaches 90°C, idles with throttle closed for 5 minutes excluding fan running time. Switch OFF, use HDS to jump SCS, wait 60 seconds and exit SCS. Clearing DTCs alone does not require idle learning.",
+      "phase": "action",
+      "id": "H-IDLE-P01-STEP-04",
+      "component_id": "H-IDLE-C01",
+      "location": "Honda engine control system; tachometer/scan data",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OFFLINE-20513",
+        "H-OFFLINE-20520"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "rpm_no_load",
+    "rpm_loaded",
+    "baro_mmhg",
+    "temperature",
+    "loads",
+    "idle_learn"
+  ],
+  "measurement_plan": {
+    "instrument": "HDS engine rpm, BARO, ECT",
+    "setup": "Qualified setup, warm engine as specified, P/N, parking brake and ventilation",
+    "placement_and_technique": "Read rpm with all specified loads off and radiator fan off; then with A/C max, blower high, high beams after one minute. Record BARO.",
+    "record_individually": "No-load/loaded rpm, BARO, test conditions",
+    "interpretation": "720±50 rpm; high altitude no-load 975±50 when BARO <563 mmHg.",
+    "measurement_errors": "Cold idle, fan running, wrong loads, unrecorded altitude",
+    "source_ids": [
+      "H-OFFLINE-20513",
+      "H-OFFLINE-20520"
+    ],
+    "owner_path": "Professional."
+  },
+  "completion_pass_status": "B13 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "rpm_no_load",
+      "rpm_loaded",
+      "baro_mmhg",
+      "temperature",
+      "loads",
+      "idle_learn"
+    ],
+    "required_outcome": "All applicable actions and actual required measurements/final checks complete, including conditional learning or sealant cure if applicable.",
+    "final_checks": [
+      "Idle closed throttle for 5 minutes excluding fan-running time. OFF, jump SCS through HDS, wait 60 seconds and exit SCS. Recheck actual idle; clearing DTCs alone does not require idle learn."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "H-IDLE-P01-STEP-02-02",
+      "H-IDLE-P01-STEP-03"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

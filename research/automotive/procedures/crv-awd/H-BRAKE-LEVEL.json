@@ -1,0 +1,357 @@
+{
+  "title": "Brake fluid level and condition",
+  "group": 2,
+  "location": "Black-cap translucent brake-fluid reserve tank near driver-side firewall; H-OM p575 diagram.",
+  "tools": "Light; clean exterior rag",
+  "steps": [
+    "Park level, select P, apply parking brake. Engine/hybrid system OFF for ordinary visual observation. Do not open reservoir merely to inspect.",
+    "Identify Black-cap translucent brake-fluid reserve tank near driver-side firewall; H-OM p575 diagram. Read molded MIN/MAX and clean outside only if markings obscured.",
+    "View at eye level; fluid must be between MIN and MAX. Record level and conditions; at or below MIN dealer checks for leaks or worn pads.",
+    "Inspect tank, visible hoses, seams and connections for leakage. Color or appearance alone cannot establish water content/condition; required fluid condition needs suitable professional evaluation if uncertain. Do not open or contaminate fluid for an unnecessary test.",
+    "If low/declining, warning, abnormal pedal or active leak, stop and arrange evaluation before driving. Honda specifies Honda Heavy Duty DOT3; only sealed DOT3/DOT4 temporary substitute if specified unavailable, flush/refill Honda DOT3 promptly; DOT5 incompatible. Do not simply top up recurrent loss.",
+    "If cap opened in qualified service, ensure closed, contamination avoided and fluid spills cleaned; record level/condition, actual fluid added and reason, referral or no addition. No fluid replacement implied by level check."
+  ],
+  "acceptable": "Between marks, no leak",
+  "developing": "Declining level may reflect pad wear or leak; discoloration not conclusive",
+  "stop": "Below MIN or brake warning/soft pedal/leak: no driving until evaluated",
+  "measurement": "MIN–MAX on tank for owner observation; Honda at/below MIN requires dealer check; no invented moisture condemnation threshold.",
+  "unresolved": "Actual safe access, installed component and required qualified condition/controlled level adjustment if needed.",
+  "kind": "inspection",
+  "suitability": "beginner visual",
+  "consumables": "None for visual observation; specified newly opened brake fluid only if qualified addition required; clean dedicated funnel and eye protection.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "H-BRAKE-LEVEL-P01",
+  "operation_id": "H-BRAKE-LEVEL",
+  "component_id": "H-BRAKE-LEVEL-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OM",
+    "H-OFFLINE-17445"
+  ],
+  "vehicle_specific_evidence": "H-OM, p585: manufacturer text/illustration reviewed; educational handling and safety guidance identified separately.",
+  "verification": "systematic_batch_B05_completed_with_external_dependencies",
+  "execution_readiness": "owner_visual",
+  "schedule": {
+    "codes": [
+      "B"
+    ],
+    "has_exception": false,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "Honda B fluid level and condition; replacement under subcode 7/36-month exception remains separate."
+  },
+  "purpose": "Brake fluid level and condition to maintain intended function and document condition or completed service.",
+  "preparation": "Level ground, correct reservoir diagram, vehicle OFF.",
+  "final_checks": [
+    "Actual state and level recorded; condition assessment separately recorded.",
+    "No topping up to hide loss; correct fluid/level method if professional adjustment, and cap secure."
+  ],
+  "common_mistakes": [
+    "Confusing reservoirs",
+    "Topping off low brake fluid without finding cause",
+    "Reading from angled viewpoint",
+    "Judging fluid condition solely by color"
+  ],
+  "specification_ids": [
+    "H-BRAKE-LEVEL-SPEC-1"
+  ],
+  "inspection_criteria_id": "H-BRAKE-LEVEL-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Park level, engine OFF. View translucent brake reservoir MIN/MAX, do not contaminate fluid. Honda Heavy Duty Brake Fluid DOT 3; temporary sealed DOT3/4 only if needed; never DOT5. If below MIN, have vehicle inspected for leaks/worn pads. Abnormal braking: do not drive. Fluid color alone not a pass."
+  ],
+  "guided_steps": [
+    {
+      "action": "Park level, select P, apply parking brake. Engine/hybrid system OFF for ordinary visual observation. Do not open reservoir merely to inspect.",
+      "phase": "preparation",
+      "id": "H-BRAKE-LEVEL-P01-STEP-01",
+      "component_id": "H-BRAKE-LEVEL-C01",
+      "location": "Black-cap translucent brake-fluid reserve tank near driver-side firewall; H-OM p575 diagram.",
+      "source_ids": [
+        "H-OM",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Secured vehicle; ordinary visual observation distinguished from actual service adjustment.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,585 (PDF pp577,587)",
+          "finding": "Black-cap brake-fluid reserve tank; MIN/MAX; Honda HD DOT3; temporary sealed DOT3 or DOT4 only if unavailable; DOT5 incompatible; at/below MIN dealer check leaks/pads."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    },
+    {
+      "action": "Identify Black-cap translucent brake-fluid reserve tank near driver-side firewall; H-OM p575 diagram. Read molded MIN/MAX and clean outside only if markings obscured.",
+      "phase": "inspection",
+      "tool": "Light; clean exterior cloth",
+      "id": "H-BRAKE-LEVEL-P01-STEP-02",
+      "component_id": "H-BRAKE-LEVEL-C01",
+      "location": "Black-cap translucent brake-fluid reserve tank near driver-side firewall; H-OM p575 diagram.",
+      "source_ids": [
+        "H-OM"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-BRAKE-LEVEL-PHOTO-LOC",
+        "H-BRAKE-LEVEL-PHOTO-DETAIL1"
+      ],
+      "completion_check": "Correct tank and markings identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,585 (PDF pp577,587)",
+          "finding": "Black-cap brake-fluid reserve tank; MIN/MAX; Honda HD DOT3; temporary sealed DOT3 or DOT4 only if unavailable; DOT5 incompatible; at/below MIN dealer check leaks/pads."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,585 (PDF pp577,587)",
+          "finding": "Black-cap brake-fluid reserve tank; MIN/MAX; Honda HD DOT3; temporary sealed DOT3 or DOT4 only if unavailable; DOT5 incompatible; at/below MIN dealer check leaks/pads."
+        }
+      ]
+    },
+    {
+      "action": "View at eye level; fluid must be between MIN and MAX. Record level and conditions; at or below MIN dealer checks for leaks or worn pads.",
+      "phase": "measurement",
+      "tool": "Light",
+      "record_fields": [
+        "circuit",
+        "level_state",
+        "temperature_condition"
+      ],
+      "id": "H-BRAKE-LEVEL-P01-STEP-03",
+      "component_id": "H-BRAKE-LEVEL-C01",
+      "location": "Black-cap translucent brake-fluid reserve tank near driver-side firewall; H-OM p575 diagram.",
+      "source_ids": [
+        "H-OM"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [
+        "H-BRAKE-LEVEL-SPEC-1"
+      ],
+      "photo_requirement_ids": [
+        "H-BRAKE-LEVEL-PHOTO-ACTION"
+      ],
+      "completion_check": "Actual observed level and state recorded; not assumed fill target.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,585 (PDF pp577,587)",
+          "finding": "Black-cap brake-fluid reserve tank; MIN/MAX; Honda HD DOT3; temporary sealed DOT3 or DOT4 only if unavailable; DOT5 incompatible; at/below MIN dealer check leaks/pads."
+        }
+      ]
+    },
+    {
+      "action": "Inspect tank, visible hoses, seams and connections for leakage. Color or appearance alone cannot establish water content/condition; required fluid condition needs suitable professional evaluation if uncertain. Do not open or contaminate fluid for an unnecessary test.",
+      "phase": "inspection",
+      "id": "H-BRAKE-LEVEL-P01-STEP-04",
+      "component_id": "H-BRAKE-LEVEL-C01",
+      "location": "Black-cap translucent brake-fluid reserve tank near driver-side firewall; H-OM p575 diagram.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OM",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Light",
+      "completion_check": "Level, visible defects and actual condition evidence recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "US/KA main item B",
+          "finding": "Brake hoses/lines incl VSA, master cylinder and modulator, fluid level and condition; no separate EPB adjustment."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,585 (PDF pp577,587)",
+          "finding": "Black-cap brake-fluid reserve tank; MIN/MAX; Honda HD DOT3; temporary sealed DOT3 or DOT4 only if unavailable; DOT5 incompatible; at/below MIN dealer check leaks/pads."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    },
+    {
+      "action": "If low/declining, warning, abnormal pedal or active leak, stop and arrange evaluation before driving. Honda specifies Honda Heavy Duty DOT3; only sealed DOT3/DOT4 temporary substitute if specified unavailable, flush/refill Honda DOT3 promptly; DOT5 incompatible. Do not simply top up recurrent loss.",
+      "phase": "decision",
+      "id": "H-BRAKE-LEVEL-P01-STEP-05",
+      "component_id": "H-BRAKE-LEVEL-C01",
+      "location": "Black-cap translucent brake-fluid reserve tank near driver-side firewall; H-OM p575 diagram.",
+      "source_ids": [
+        "H-OM"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [
+        "H-BRAKE-LEVEL-SPEC-1"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Qualified service tools if adjustment required",
+      "completion_check": "No low/unsafe condition passed; applicable fluid and adjustment branch documented.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,585 (PDF pp577,587)",
+          "finding": "Black-cap brake-fluid reserve tank; MIN/MAX; Honda HD DOT3; temporary sealed DOT3 or DOT4 only if unavailable; DOT5 incompatible; at/below MIN dealer check leaks/pads."
+        }
+      ]
+    },
+    {
+      "action": "If cap opened in qualified service, ensure closed, contamination avoided and fluid spills cleaned; record level/condition, actual fluid added and reason, referral or no addition. No fluid replacement implied by level check.",
+      "phase": "verification",
+      "record_fields": [
+        "fluid_product",
+        "amount_added",
+        "disposition"
+      ],
+      "id": "H-BRAKE-LEVEL-P01-STEP-06",
+      "component_id": "H-BRAKE-LEVEL-C01",
+      "location": "Black-cap translucent brake-fluid reserve tank near driver-side firewall; H-OM p575 diagram.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OM",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Level/condition recorded; any required professional evaluation remains pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "US/KA main item B",
+          "finding": "Brake hoses/lines incl VSA, master cylinder and modulator, fluid level and condition; no separate EPB adjustment."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,585 (PDF pp577,587)",
+          "finding": "Black-cap brake-fluid reserve tank; MIN/MAX; Honda HD DOT3; temporary sealed DOT3 or DOT4 only if unavailable; DOT5 incompatible; at/below MIN dealer check leaks/pads."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Light; clean exterior cloth"
+    ],
+    "optional": [
+      "dedicated funnel only if approved refill required"
+    ],
+    "formal_measurement_only": [
+      "Qualified fluid condition evaluation and leak/level diagnosis"
+    ],
+    "verify_on_vehicle": [
+      "Actual safe access, installed component and required qualified condition/controlled level adjustment if needed."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "circuit",
+    "level_state",
+    "temperature_condition",
+    "fluid_added",
+    "leak_observation",
+    "disposition"
+  ],
+  "condition_assessment": {
+    "normal": "Stable appropriate level, no leakage, no warning.",
+    "acceptable_wear": "Small decline with pad wear; assess trend rather than topping off.",
+    "developing_or_attention": "Declining level, residue or uncertain condition; qualified evaluation.",
+    "prompt_professional": "Low or high level, recurring loss or unknown fluid condition.",
+    "do_not_drive": "Active leak, abnormal brake pedal or brake warning/unsafe low level; arrange safe evaluation.",
+    "misleading_appearances": "Color alone cannot determine moisture; MIN/MAX marks are a level check, not a fluid condition test.",
+    "inspection_limitations": "Visual observation cannot certify fluid condition, hydraulic integrity or cause of low level."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "H-BRAKE-LEVEL-PHOTO-ACCESS",
+    "H-BRAKE-LEVEL-PHOTO-ACTION",
+    "H-BRAKE-LEVEL-PHOTO-BAD",
+    "H-BRAKE-LEVEL-PHOTO-DETAIL1",
+    "H-BRAKE-LEVEL-PHOTO-LOC",
+    "H-BRAKE-LEVEL-PHOTO-OK",
+    "H-BRAKE-LEVEL-PHOTO-WARN"
+  ],
+  "measurement_plan": {
+    "instrument": "Visual reservoir marks; light if needed",
+    "setup": "Level parked vehicle, power/engine OFF. Coolant fully cold. Do not open hot cooling cap or brake reservoir for ordinary visual check.",
+    "placement_and_technique": "View at reservoir mark height, distinguish actual liquid boundary from stained plastic. Identify exact circuit and reservoir using linked component diagram.",
+    "record_individually": "Circuit, actual mark/level, temperature state, visible contamination or loss",
+    "interpretation": "MIN/MAX; fluid moisture testing if appropriate by trained technician; unexplained low level requires cause evaluation, not merely topping up.",
+    "measurement_errors": "Wrong reservoir, parallax, staining mistaken for level, hot coolant level compared to cold marks",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OM"
+    ],
+    "owner_path": "Basic visual check; formal pressure or leak testing by qualified service."
+  },
+  "completion_pass_status": "B05 criterion-level evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "circuit",
+      "level_state",
+      "temperature_condition",
+      "fluid_added",
+      "leak_observation",
+      "disposition"
+    ],
+    "required_outcome": "Actual applicable checks and final results recorded; unobserved/unmeasured required checks not passed.",
+    "final_checks": [
+      "Actual state and level recorded; condition assessment separately recorded.",
+      "No topping up to hide loss; correct fluid/level method if professional adjustment, and cap secure."
+    ],
+    "if_unobserved": "Record unobserved or pending required professional check, not satisfactory.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "service_paths": {
+    "owner": "External visual check only, no automatic top-up.",
+    "professional": "Required for low level, cause, unknown condition, or adjustment requiring factory method."
+  }
+}

@@ -1,0 +1,1667 @@
+{
+  "id": "SB015",
+  "subject": "Brake hoses and lines",
+  "applicability": "Exact/compatible routing; universal hose and corrosion identification",
+  "requirement_ids": [
+    "T-BRAKE-HOSE-PHOTO-LOC",
+    "T-BRAKE-HOSE-PHOTO-ACCESS",
+    "T-BRAKE-LINE-PHOTO-LOC",
+    "T-BRAKE-LINE-PHOTO-ACCESS",
+    "H-BRAKE-HOSE-PHOTO-LOC",
+    "H-BRAKE-HOSE-PHOTO-ACCESS",
+    "H-BRAKE-LINE-PHOTO-LOC",
+    "H-BRAKE-LINE-PHOTO-ACCESS",
+    "T-BRAKE-HOSE-PHOTO-DETAIL1",
+    "H-BRAKE-HOSE-PHOTO-DETAIL1",
+    "T-BRAKE-LINE-PHOTO-DETAIL1",
+    "H-BRAKE-LINE-PHOTO-DETAIL1"
+  ],
+  "status": "Verified — targeted pass complete",
+  "items": [
+    {
+      "requirement_id": "T-BRAKE-HOSE-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+      "initial_batch_id": "PB014",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+      "added_reference_ids": [
+        "PR0424",
+        "PR0425"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-BRAKE-HOSE-PHOTO-LOC",
+        "batch_id": "PB014",
+        "priority": "P1",
+        "operation_id": "T-BRAKE-HOSE",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Flexible brake hoses location",
+              "Between rigid body line and caliper at every wheel; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-BRAKE-HOSE.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0107",
+              "PC0022",
+              "PC0023"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0107: Curved rubber hose from caliper to strut-side bracket, clean continuous hose exterior and intact visible crimp; axle boot and rotor provide context."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Curved rubber hose from caliper to strut-side bracket, clean continuous hose exterior and intact visible crimp; axle boot and rotor provide context."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Same type of hydraulic brake component; universal visual condition only."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Curved rubber hose from caliper to strut-side bracket, clean continuous hose exterior and intact visible crimp; axle boot and rotor provide context."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0100",
+              "PS0107",
+              "PS0108"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://image.carnews.com/2017/12/1316/180429022435233478.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+              "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+              "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+              "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0107"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0107"
+        ],
+        "candidate_reference_ids": [
+          "PC0022",
+          "PC0023"
+        ],
+        "search_attempts": [
+          "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+          "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+          "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+          "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+        ],
+        "remaining_gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-BRAKE-HOSE-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+      "initial_batch_id": "PB014",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+      "added_reference_ids": [
+        "PR0424",
+        "PR0425"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-BRAKE-HOSE-PHOTO-ACCESS",
+        "batch_id": "PB014",
+        "priority": "P1",
+        "operation_id": "T-BRAKE-HOSE",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Flexible brake hoses access or controls",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-BRAKE-HOSE.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0107",
+              "PC0022",
+              "PC0023"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0107: Curved rubber hose from caliper to strut-side bracket, clean continuous hose exterior and intact visible crimp; axle boot and rotor provide context."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Curved rubber hose from caliper to strut-side bracket, clean continuous hose exterior and intact visible crimp; axle boot and rotor provide context."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Same type of hydraulic brake component; universal visual condition only."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Curved rubber hose from caliper to strut-side bracket, clean continuous hose exterior and intact visible crimp; axle boot and rotor provide context."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0100",
+              "PS0107",
+              "PS0108"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://image.carnews.com/2017/12/1316/180429022435233478.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+              "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+              "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+              "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0107"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0107"
+        ],
+        "candidate_reference_ids": [
+          "PC0022",
+          "PC0023"
+        ],
+        "search_attempts": [
+          "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+          "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+          "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+          "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+        ],
+        "remaining_gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-BRAKE-LINE-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+      "initial_batch_id": "PB014",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-BRAKE-LINE-PHOTO-LOC",
+        "batch_id": "PB014",
+        "priority": "P1",
+        "operation_id": "T-BRAKE-LINE",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Rigid brake lines and ABS/VSA plumbing location",
+              "Underbody runs from brake hydraulic unit to each wheel; unions and clips; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-BRAKE-LINE.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0115",
+              "PR0116",
+              "PC0022"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0115: Parallel rigid lines along floor pan, four red dashed boxes identify clip sites, lower photo under large arrow.",
+              "PR0116: Metal rigid pipes and their clips in situ, no obvious heavy corrosion in the visible portion; magenta callouts."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Parallel rigid lines along floor pan, four red dashed boxes identify clip sites, lower photo under large arrow.",
+              "Metal rigid pipes and their clips in situ, no obvious heavy corrosion in the visible portion; magenta callouts."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Same type of hydraulic brake component; universal visual condition only.",
+              "Same type of hydraulic brake component; universal visual condition only."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Parallel rigid lines along floor pan, four red dashed boxes identify clip sites, lower photo under large arrow.",
+              "Metal rigid pipes and their clips in situ, no obvious heavy corrosion in the visible portion; magenta callouts."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0104",
+              "PS0105",
+              "PS0107"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "PDF printed page 2 step 2 lower photograph",
+              "PDF printed page 17 Photo E"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+              "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+              "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+              "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0115",
+              "PR0116"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0115",
+          "PR0116"
+        ],
+        "candidate_reference_ids": [
+          "PC0022"
+        ],
+        "search_attempts": [
+          "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+          "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+          "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+          "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+        ],
+        "remaining_gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-BRAKE-LINE-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+      "initial_batch_id": "PB014",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-BRAKE-LINE-PHOTO-ACCESS",
+        "batch_id": "PB014",
+        "priority": "P1",
+        "operation_id": "T-BRAKE-LINE",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Rigid brake lines and ABS/VSA plumbing access or controls",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-BRAKE-LINE.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0115",
+              "PR0116",
+              "PC0022"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0115: Parallel rigid lines along floor pan, four red dashed boxes identify clip sites, lower photo under large arrow.",
+              "PR0116: Metal rigid pipes and their clips in situ, no obvious heavy corrosion in the visible portion; magenta callouts."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Parallel rigid lines along floor pan, four red dashed boxes identify clip sites, lower photo under large arrow.",
+              "Metal rigid pipes and their clips in situ, no obvious heavy corrosion in the visible portion; magenta callouts."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Same type of hydraulic brake component; universal visual condition only.",
+              "Same type of hydraulic brake component; universal visual condition only."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Parallel rigid lines along floor pan, four red dashed boxes identify clip sites, lower photo under large arrow.",
+              "Metal rigid pipes and their clips in situ, no obvious heavy corrosion in the visible portion; magenta callouts."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0104",
+              "PS0105",
+              "PS0107"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "PDF printed page 2 step 2 lower photograph",
+              "PDF printed page 17 Photo E"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+              "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+              "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+              "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0115",
+              "PR0116"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0115",
+          "PR0116"
+        ],
+        "candidate_reference_ids": [
+          "PC0022"
+        ],
+        "search_attempts": [
+          "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+          "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+          "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+          "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+        ],
+        "remaining_gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-BRAKE-HOSE-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+      "initial_batch_id": "PB014",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+      "added_reference_ids": [
+        "PR0423"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-BRAKE-HOSE-PHOTO-LOC",
+        "batch_id": "PB014",
+        "priority": "P1",
+        "operation_id": "H-BRAKE-HOSE",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Flexible brake hoses location",
+              "Between rigid body line and caliper at every wheel; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-BRAKE-HOSE.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0107",
+              "PR0118"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0107: Curved rubber hose from caliper to strut-side bracket, clean continuous hose exterior and intact visible crimp; axle boot and rotor provide context."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Curved rubber hose from caliper to strut-side bracket, clean continuous hose exterior and intact visible crimp; axle boot and rotor provide context.",
+              "Exploded drawing shows four flexible hose branches, long central hard pipes, unions and retainers. Front arrow provides orientation."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Same type of hydraulic brake component; universal visual condition only.",
+              "2021 US KA CVT AWD EX catalog; exact trim/build plant unknown, verify actual routing."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Curved rubber hose from caliper to strut-side bracket, clean continuous hose exterior and intact visible crimp; axle boot and rotor provide context.",
+              "Exploded drawing shows four flexible hose branches, long central hard pipes, unions and retainers. Front arrow provides orientation."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0100",
+              "PS0106"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://image.carnews.com/2017/12/1316/180429022435233478.jpg",
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/634f2a371b87e2ffd5540deeee58b504.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+              "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+              "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+              "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0107",
+              "PR0118"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0107",
+          "PR0118"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+          "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+          "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+          "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+        ],
+        "remaining_gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-BRAKE-HOSE-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+      "initial_batch_id": "PB014",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+      "added_reference_ids": [
+        "PR0423"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-BRAKE-HOSE-PHOTO-ACCESS",
+        "batch_id": "PB014",
+        "priority": "P1",
+        "operation_id": "H-BRAKE-HOSE",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Flexible brake hoses access or controls",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-BRAKE-HOSE.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0107",
+              "PR0118"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0107: Curved rubber hose from caliper to strut-side bracket, clean continuous hose exterior and intact visible crimp; axle boot and rotor provide context."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Curved rubber hose from caliper to strut-side bracket, clean continuous hose exterior and intact visible crimp; axle boot and rotor provide context.",
+              "Exploded drawing shows four flexible hose branches, long central hard pipes, unions and retainers. Front arrow provides orientation."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Same type of hydraulic brake component; universal visual condition only.",
+              "2021 US KA CVT AWD EX catalog; exact trim/build plant unknown, verify actual routing."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Curved rubber hose from caliper to strut-side bracket, clean continuous hose exterior and intact visible crimp; axle boot and rotor provide context.",
+              "Exploded drawing shows four flexible hose branches, long central hard pipes, unions and retainers. Front arrow provides orientation."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0100",
+              "PS0106"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://image.carnews.com/2017/12/1316/180429022435233478.jpg",
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/634f2a371b87e2ffd5540deeee58b504.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+              "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+              "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+              "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0107",
+              "PR0118"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0107",
+          "PR0118"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+          "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+          "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+          "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+        ],
+        "remaining_gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-BRAKE-LINE-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+      "initial_batch_id": "PB014",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-BRAKE-LINE-PHOTO-LOC",
+        "batch_id": "PB014",
+        "priority": "P1",
+        "operation_id": "H-BRAKE-LINE",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Rigid brake lines and ABS/VSA plumbing location",
+              "Underbody runs from brake hydraulic unit to each wheel; unions and clips; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-BRAKE-LINE.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0115",
+              "PR0116",
+              "PR0118"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0115: Parallel rigid lines along floor pan, four red dashed boxes identify clip sites, lower photo under large arrow.",
+              "PR0116: Metal rigid pipes and their clips in situ, no obvious heavy corrosion in the visible portion; magenta callouts."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Parallel rigid lines along floor pan, four red dashed boxes identify clip sites, lower photo under large arrow.",
+              "Metal rigid pipes and their clips in situ, no obvious heavy corrosion in the visible portion; magenta callouts.",
+              "Exploded drawing shows four flexible hose branches, long central hard pipes, unions and retainers. Front arrow provides orientation."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Same type of hydraulic brake component; universal visual condition only.",
+              "Same type of hydraulic brake component; universal visual condition only.",
+              "2021 US KA CVT AWD EX catalog; exact trim/build plant unknown, verify actual routing."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Parallel rigid lines along floor pan, four red dashed boxes identify clip sites, lower photo under large arrow.",
+              "Metal rigid pipes and their clips in situ, no obvious heavy corrosion in the visible portion; magenta callouts.",
+              "Exploded drawing shows four flexible hose branches, long central hard pipes, unions and retainers. Front arrow provides orientation."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0104",
+              "PS0105",
+              "PS0106"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "PDF printed page 2 step 2 lower photograph",
+              "PDF printed page 17 Photo E",
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/634f2a371b87e2ffd5540deeee58b504.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+              "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+              "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+              "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0115",
+              "PR0116",
+              "PR0118"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0115",
+          "PR0116",
+          "PR0118"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+          "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+          "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+          "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+        ],
+        "remaining_gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-BRAKE-LINE-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+      "initial_batch_id": "PB014",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-BRAKE-LINE-PHOTO-ACCESS",
+        "batch_id": "PB014",
+        "priority": "P1",
+        "operation_id": "H-BRAKE-LINE",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Rigid brake lines and ABS/VSA plumbing access or controls",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-BRAKE-LINE.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0115",
+              "PR0116",
+              "PR0118"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0115: Parallel rigid lines along floor pan, four red dashed boxes identify clip sites, lower photo under large arrow.",
+              "PR0116: Metal rigid pipes and their clips in situ, no obvious heavy corrosion in the visible portion; magenta callouts."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Parallel rigid lines along floor pan, four red dashed boxes identify clip sites, lower photo under large arrow.",
+              "Metal rigid pipes and their clips in situ, no obvious heavy corrosion in the visible portion; magenta callouts.",
+              "Exploded drawing shows four flexible hose branches, long central hard pipes, unions and retainers. Front arrow provides orientation."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Same type of hydraulic brake component; universal visual condition only.",
+              "Same type of hydraulic brake component; universal visual condition only.",
+              "2021 US KA CVT AWD EX catalog; exact trim/build plant unknown, verify actual routing."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Parallel rigid lines along floor pan, four red dashed boxes identify clip sites, lower photo under large arrow.",
+              "Metal rigid pipes and their clips in situ, no obvious heavy corrosion in the visible portion; magenta callouts.",
+              "Exploded drawing shows four flexible hose branches, long central hard pipes, unions and retainers. Front arrow provides orientation."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0104",
+              "PS0105",
+              "PS0106"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "PDF printed page 2 step 2 lower photograph",
+              "PDF printed page 17 Photo E",
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/634f2a371b87e2ffd5540deeee58b504.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+              "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+              "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+              "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0115",
+              "PR0116",
+              "PR0118"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0115",
+          "PR0116",
+          "PR0118"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+          "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+          "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+          "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+        ],
+        "remaining_gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-BRAKE-HOSE-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+      "initial_batch_id": "PB014",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Hose/fitting identity photographs and target-layout references available; actual front/rear wheel routing and all corners not photographed.",
+      "added_reference_ids": [
+        "PR0424",
+        "PR0425",
+        "PR0426"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-BRAKE-HOSE-PHOTO-DETAIL1",
+        "batch_id": "PB014",
+        "priority": "P1",
+        "operation_id": "T-BRAKE-HOSE",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Flexible hose full circumference, clamp and wheel-turn clearance",
+              "Between rigid body line and caliper at every wheel"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-BRAKE-HOSE.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0107",
+              "PC0022",
+              "PC0023"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0107: Curved rubber hose from caliper to strut-side bracket, clean continuous hose exterior and intact visible crimp; axle boot and rotor provide context."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Curved rubber hose from caliper to strut-side bracket, clean continuous hose exterior and intact visible crimp; axle boot and rotor provide context."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Same type of hydraulic brake component; universal visual condition only."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Curved rubber hose from caliper to strut-side bracket, clean continuous hose exterior and intact visible crimp; axle boot and rotor provide context."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0100",
+              "PS0107",
+              "PS0108"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://image.carnews.com/2017/12/1316/180429022435233478.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+              "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+              "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+              "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0107"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0107"
+        ],
+        "candidate_reference_ids": [
+          "PC0022",
+          "PC0023"
+        ],
+        "search_attempts": [
+          "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+          "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+          "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+          "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+        ],
+        "remaining_gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-BRAKE-HOSE-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+      "initial_batch_id": "PB014",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Hose/fitting identity photographs and target-layout references available; actual front/rear wheel routing and all corners not photographed.",
+      "added_reference_ids": [
+        "PR0423",
+        "PR0426"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-BRAKE-HOSE-PHOTO-DETAIL1",
+        "batch_id": "PB014",
+        "priority": "P1",
+        "operation_id": "H-BRAKE-HOSE",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Flexible hose full circumference, clamp and wheel-turn clearance",
+              "Between rigid body line and caliper at every wheel"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-BRAKE-HOSE.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0107",
+              "PR0118"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0107: Curved rubber hose from caliper to strut-side bracket, clean continuous hose exterior and intact visible crimp; axle boot and rotor provide context."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Curved rubber hose from caliper to strut-side bracket, clean continuous hose exterior and intact visible crimp; axle boot and rotor provide context.",
+              "Exploded drawing shows four flexible hose branches, long central hard pipes, unions and retainers. Front arrow provides orientation."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Same type of hydraulic brake component; universal visual condition only.",
+              "2021 US KA CVT AWD EX catalog; exact trim/build plant unknown, verify actual routing."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Curved rubber hose from caliper to strut-side bracket, clean continuous hose exterior and intact visible crimp; axle boot and rotor provide context.",
+              "Exploded drawing shows four flexible hose branches, long central hard pipes, unions and retainers. Front arrow provides orientation."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0100",
+              "PS0106"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://image.carnews.com/2017/12/1316/180429022435233478.jpg",
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/634f2a371b87e2ffd5540deeee58b504.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+              "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+              "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+              "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0107",
+              "PR0118"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0107",
+          "PR0118"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+          "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+          "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+          "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+        ],
+        "remaining_gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-BRAKE-LINE-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+      "initial_batch_id": "PB014",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Real union and clip close-ups improve recognition; entire exact-vehicle rigid pipe routing not verified.",
+      "added_reference_ids": [
+        "PR0426",
+        "PR0427"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-BRAKE-LINE-PHOTO-DETAIL1",
+        "batch_id": "PB014",
+        "priority": "P1",
+        "operation_id": "T-BRAKE-LINE",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Rigid brake line routing, grommets, corrosion and union",
+              "Underbody runs from brake hydraulic unit to each wheel; unions and clips"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-BRAKE-LINE.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0115",
+              "PR0116",
+              "PC0022"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0115: Parallel rigid lines along floor pan, four red dashed boxes identify clip sites, lower photo under large arrow.",
+              "PR0116: Metal rigid pipes and their clips in situ, no obvious heavy corrosion in the visible portion; magenta callouts."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Parallel rigid lines along floor pan, four red dashed boxes identify clip sites, lower photo under large arrow.",
+              "Metal rigid pipes and their clips in situ, no obvious heavy corrosion in the visible portion; magenta callouts."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Same type of hydraulic brake component; universal visual condition only.",
+              "Same type of hydraulic brake component; universal visual condition only."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Parallel rigid lines along floor pan, four red dashed boxes identify clip sites, lower photo under large arrow.",
+              "Metal rigid pipes and their clips in situ, no obvious heavy corrosion in the visible portion; magenta callouts."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0104",
+              "PS0105",
+              "PS0107"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "PDF printed page 2 step 2 lower photograph",
+              "PDF printed page 17 Photo E"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+              "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+              "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+              "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0115",
+              "PR0116"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0115",
+          "PR0116"
+        ],
+        "candidate_reference_ids": [
+          "PC0022"
+        ],
+        "search_attempts": [
+          "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+          "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+          "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+          "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+        ],
+        "remaining_gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-BRAKE-LINE-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+      "initial_batch_id": "PB014",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Real union and clip close-ups improve recognition; entire exact-vehicle rigid pipe routing not verified.",
+      "added_reference_ids": [
+        "PR0426",
+        "PR0427"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-BRAKE-LINE-PHOTO-DETAIL1",
+        "batch_id": "PB014",
+        "priority": "P1",
+        "operation_id": "H-BRAKE-LINE",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Rigid brake line routing, grommets, corrosion and union",
+              "Underbody runs from brake hydraulic unit to each wheel; unions and clips"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-BRAKE-LINE.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0115",
+              "PR0116",
+              "PR0118"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0115: Parallel rigid lines along floor pan, four red dashed boxes identify clip sites, lower photo under large arrow.",
+              "PR0116: Metal rigid pipes and their clips in situ, no obvious heavy corrosion in the visible portion; magenta callouts."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Parallel rigid lines along floor pan, four red dashed boxes identify clip sites, lower photo under large arrow.",
+              "Metal rigid pipes and their clips in situ, no obvious heavy corrosion in the visible portion; magenta callouts.",
+              "Exploded drawing shows four flexible hose branches, long central hard pipes, unions and retainers. Front arrow provides orientation."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Same type of hydraulic brake component; universal visual condition only.",
+              "Same type of hydraulic brake component; universal visual condition only.",
+              "2021 US KA CVT AWD EX catalog; exact trim/build plant unknown, verify actual routing."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Parallel rigid lines along floor pan, four red dashed boxes identify clip sites, lower photo under large arrow.",
+              "Metal rigid pipes and their clips in situ, no obvious heavy corrosion in the visible portion; magenta callouts.",
+              "Exploded drawing shows four flexible hose branches, long central hard pipes, unions and retainers. Front arrow provides orientation."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0104",
+              "PS0105",
+              "PS0106"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "PDF printed page 2 step 2 lower photograph",
+              "PDF printed page 17 Photo E",
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/634f2a371b87e2ffd5540deeee58b504.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+              "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+              "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+              "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0115",
+              "PR0116",
+              "PR0118"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0115",
+          "PR0116",
+          "PR0118"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "HELLA technical PDF pages 3–5 viewed; Carnews and Blingstrom installed photographs; B-Line Performance crack/chafe/bulge image retrieval returned HTTP 400; Classic Zcar abrasion photograph.",
+          "Kia SC238A page 2 and Subaru WQK-47 page 17 visually checked; NHTSA source photographs distinguish corrosion and clips.",
+          "ToyotaPartsDeal 2021 NAP catalog confirms hybrid-specific rear hose; ToyotaEPC AXVH7# figures listed but not inspected; Russian ASV70 and right-hand drive results rejected.",
+          "HondaPartsNow 2021 AWD EX diagram visually inspected; EX-L Marysville variant and gasoline parts catalog considered; actual trim/plant not known."
+        ],
+        "remaining_gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    }
+  ],
+  "search_attempts": [
+    "Inspected real Honda removed front hose photograph and checked OEM fitment; reviewed Toyota front/rear routing drawings and generic actual union/clip photographs.",
+    "Excluded sixth-generation Honda wheel photo and unverified donor video frames. Exact target routing/access remains incomplete."
+  ],
+  "verification": {
+    "all_items_addressed": true,
+    "actual_visuals_reviewed": true,
+    "original_research_preserved": true,
+    "no_adequate_requirements_reopened": true,
+    "residual_gaps_preserved": true
+  }
+}

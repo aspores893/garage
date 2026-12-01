@@ -1,0 +1,238 @@
+{
+  "title": "Washer fluid level and operation",
+  "group": 2,
+  "location": "Underhood blue washer cap at front vehicle-right (left viewed from front), p575/p586 reservoir.",
+  "tools": "Freeze-rated washer fluid",
+  "steps": [
+    "Engine OFF, locate blue windshield-spray cap (p575); inspect visible reservoir level. US low-fluid message not assumed; Canadian message explicitly documented.",
+    "If low, fill appropriate washer fluid carefully, do not overflow. No engine antifreeze or vinegar/water solution. Close cap and wipe spills.",
+    "Test front and rear washer from driver seat on wetted glass; record spray/wipe and any loss. Stop if no fluid comes out; do not drive with impaired visibility."
+  ],
+  "acceptable": "Spray reaches glass, no leaks",
+  "developing": "Weak or misdirected spray",
+  "stop": "Visibility cannot be maintained; repair before adverse conditions",
+  "measurement": "Qualitative; volume added",
+  "unresolved": "Actual level and chosen fluid label.",
+  "kind": "inspection",
+  "suitability": "beginner visual",
+  "consumables": "Freeze-rated washer fluid if low, per label.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "H-WASHER-P01",
+  "operation_id": "H-WASHER",
+  "component_id": "H-WASHER-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OM",
+    "H-OFFLINE-17445"
+  ],
+  "vehicle_specific_evidence": "H-OM, p586: manufacturer text/illustration reviewed; educational handling and safety guidance identified separately.",
+  "verification": "systematic_batch_B14_completed_with_external_dependencies",
+  "execution_readiness": "owner",
+  "schedule": {
+    "codes": [
+      "B"
+    ],
+    "has_exception": false,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "US code B includes washer fluid per KA 17445; also normal owner top-up."
+  },
+  "purpose": "Washer fluid level and operation to maintain intended function and document condition or completed service.",
+  "preparation": "Identify filler with windshield spray symbol; choose fluid rated for local freezing temperatures.",
+  "final_checks": [
+    "Reservoir sufficient and cap closed; front/rear spray and visibility checked."
+  ],
+  "common_mistakes": [
+    "Pouring coolant or water alone in cold weather",
+    "overflowing into nearby components."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "H-WASHER-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Engine OFF, locate blue windshield-spray cap (p575); inspect visible reservoir level. US low-fluid message not assumed; Canadian message explicitly documented.",
+      "phase": "action",
+      "id": "H-WASHER-P01-STEP-01",
+      "component_id": "H-WASHER-C01",
+      "location": "Underhood blue washer cap at front vehicle-right (left viewed from front), p575/p586 reservoir.",
+      "source_ids": [
+        "H-OM",
+        "H-OFFLINE-17445"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Engine OFF for refill; stop washer when empty, avoid overflow.",
+      "record_fields": [],
+      "legacy_step_id": "H-WASHER-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "pp575,586",
+          "finding": "Blue washer cap front vehicle-right (viewer left); inspect reservoir, refill carefully; no overflow, no antifreeze or vinegar/water; Canadian low-level message only stated."
+        },
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA B maintenance list",
+          "finding": "Explicit windshield washer fluid in B fluid list."
+        }
+      ]
+    },
+    {
+      "action": "If low, fill appropriate washer fluid carefully, do not overflow. No engine antifreeze or vinegar/water solution. Close cap and wipe spills.",
+      "phase": "action",
+      "id": "H-WASHER-P01-STEP-01-02",
+      "component_id": "H-WASHER-C01",
+      "location": "Underhood blue washer cap at front vehicle-right (left viewed from front), p575/p586 reservoir.",
+      "source_ids": [
+        "H-OM"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Engine OFF for refill; stop washer when empty, avoid overflow.",
+      "record_fields": [],
+      "legacy_step_id": "H-WASHER-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "pp575,586",
+          "finding": "Blue washer cap front vehicle-right (viewer left); inspect reservoir, refill carefully; no overflow, no antifreeze or vinegar/water; Canadian low-level message only stated."
+        }
+      ]
+    },
+    {
+      "action": "Test front and rear washer from driver seat on wetted glass; record spray/wipe and any loss. Stop if no fluid comes out; do not drive with impaired visibility.",
+      "phase": "action",
+      "id": "H-WASHER-P01-STEP-01-03",
+      "component_id": "H-WASHER-C01",
+      "location": "Underhood blue washer cap at front vehicle-right (left viewed from front), p575/p586 reservoir.",
+      "source_ids": [
+        "H-OM"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Verify actual final outcome; record abnormality and any unresolved access.",
+      "prerequisites": [],
+      "precaution": "Engine OFF for refill; stop washer when empty, avoid overflow.",
+      "record_fields": [],
+      "legacy_step_id": "H-WASHER-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "pp575,586",
+          "finding": "Blue washer cap front vehicle-right (viewer left); inspect reservoir, refill carefully; no overflow, no antifreeze or vinegar/water; Canadian low-level message only stated."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "Operating wipers/washers",
+          "finding": "Turn washers off if no fluid comes out."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Freeze-rated washer fluid"
+    ],
+    "optional": [
+      "Clean funnel",
+      "Rag"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [
+      "Actual level and chosen fluid label."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "H-WASHER-PHOTO-ACCESS",
+    "H-WASHER-PHOTO-BAD",
+    "H-WASHER-PHOTO-DETAIL1",
+    "H-WASHER-PHOTO-LOC",
+    "H-WASHER-PHOTO-OK",
+    "H-WASHER-PHOTO-WARN"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Correct fluid, cap closed, spray wets intended glass.",
+    "developing_or_attention": "Weak/uneven jet, low fluid or cracked cap; investigate.",
+    "stop_or_professional": "Inability to clear windshield in conditions requiring washers: do not drive until visibility assured.",
+    "misleading_appearances": "Low fluid warning may not be fitted; no spray can be frozen fluid or blockage, not proof of pump failure.",
+    "inspection_limitations": "Actual level and chosen fluid label. No invented fluid capacity; record volume added.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "fluid_product",
+      "volume_added",
+      "front_spray",
+      "rear_spray_if_equipped"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Engine OFF, view washer reservoir and refill if low, no overflow. Use washer fluid suitable for ambient freezing conditions; no engine antifreeze or vinegar/water. US vehicle does not necessarily have Canadian low-fluid message. Close cap and test front/rear washers from seat.",
+      "phase": "action",
+      "id": "H-WASHER-P01-STEP-01",
+      "component_id": "H-WASHER-C01",
+      "location": "Washer filler with windshield spray symbol; reservoir usually hidden",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OM"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "fluid_product",
+    "volume_added",
+    "front_spray",
+    "rear_spray_if_equipped"
+  ],
+  "completion_pass_status": "B14 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "fluid_product",
+      "volume_added",
+      "front_spray",
+      "rear_spray_if_equipped"
+    ],
+    "required_outcome": "Perform actual applicable operation and all required observations/checks; record omissions, abnormalities and legitimate nonapplicability rather than claiming satisfactory.",
+    "final_checks": [
+      "Reservoir sufficient and cap closed; front/rear spray and visibility checked."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

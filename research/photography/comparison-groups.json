@@ -1,0 +1,739 @@
+[
+  {
+    "id": "CG0001",
+    "component": "Passenger road tire",
+    "inspection_criteria_ids": [
+      "T-TREAD-I01",
+      "H-TREAD-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0008"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0001",
+      "PR0002",
+      "PR0003",
+      "PR0004"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0005",
+      "PR0006",
+      "PR0007"
+    ],
+    "observable_distinguishing_characteristics": "Uniform visible grooves versus locally shallow shoulders/center or scalloped blocks; flush wear bars, bulges and exposed cords are serious.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "USTMA labels several pictured abnormal examples worn out; do not classify all abnormal wear as mild. Use actual depth measurements and damage criteria."
+  },
+  {
+    "id": "CG0002",
+    "component": "Disc brake pad lining",
+    "inspection_criteria_ids": [
+      "T-PADS-I01",
+      "H-PADS-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0015"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0016",
+      "PR0017"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0018",
+      "PR0015"
+    ],
+    "observable_distinguishing_characteristics": "Compare friction layer (exclude backing plate), asymmetry, end-to-end taper and severe loss of lining.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "New/worn photograph contains both states; separate image regions if needed, do not infer measured limits. Toyota hybrid inspection safety gates and factory limits remain in mechanical research."
+  },
+  {
+    "id": "CG0003",
+    "component": "Pleated engine air filter",
+    "inspection_criteria_ids": [
+      "T-AIR-FILTER-I01",
+      "H-AIR-FILTER-I01",
+      "T-AIR-FILTER-INSPECT-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0036"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0036"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0037",
+      "PR0038"
+    ],
+    "observable_distinguishing_characteristics": "Left clean pleats versus right dust-loaded pleats in paired image; gross deformation, torn rim or collapsed media in bulletin photographs.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "Generic appearance only. Color alone does not prove restriction; no shared cleaning instruction. Honda forbids compressed-air cleaning; Toyota procedure has filter-specific conditions."
+  },
+  {
+    "id": "CG0004",
+    "component": "Cabin air filter",
+    "inspection_criteria_ids": [
+      "H-CABIN-FILTER-I01",
+      "T-CABIN-FILTER-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0057"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0021"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0057",
+      "PR0058"
+    ],
+    "observable_distinguishing_characteristics": "Clean intact pleats versus visible debris spanning pleat channels.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "No airflow measurement; carbon media may be dark when clean."
+  },
+  {
+    "id": "CG0005",
+    "component": "Hybrid battery cooling intake filter",
+    "inspection_criteria_ids": [
+      "T-HV-CLEAN-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0066"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0064",
+      "PR0065",
+      "PR0066"
+    ],
+    "excessive_wear_or_damage_reference_ids": [],
+    "observable_distinguishing_characteristics": "Dust and lint bridging pleats; compare unobstructed intact filter media.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid"
+    ],
+    "limitations": "Generic examples and older Camry bulletin; no confirmed damaged or persistently clogged-after-vacuum image. No HV disassembly."
+  },
+  {
+    "id": "CG-CALIPER",
+    "component": "Caliper guide boots and hardware",
+    "acceptable_reference_ids": [
+      "PR0099"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0100"
+    ],
+    "damaged_reference_ids": [
+      "PR0101"
+    ],
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "inspection_criteria_ids": [
+      "T-CALIPER-I01",
+      "H-CALIPER-I01"
+    ],
+    "distinguishing_characteristics": "Compare intact bellows with corrosion at the guide seat and heavy rough rust on exposed pin.",
+    "limitations": "Internal guide corrosion requires qualified access; no photo establishes internal movement. Suspected fluid requires immediate evaluation and cannot be identified by appearance alone."
+  },
+  {
+    "id": "CG0007",
+    "component": "Flexible hydraulic brake hose",
+    "inspection_criteria_ids": [
+      "T-BRAKE-HOSE-I01",
+      "H-BRAKE-HOSE-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0107",
+      "PR0108"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0109"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0110",
+      "PR0111"
+    ],
+    "observable_distinguishing_characteristics": "Continuous exterior vs cracks, localized swelling or severe abrasion; any visible damage needs evaluation.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "No photo proves internal condition; no owner pressure testing."
+  },
+  {
+    "id": "CG0008",
+    "component": "Rigid hydraulic brake tubing",
+    "inspection_criteria_ids": [
+      "T-BRAKE-LINE-I01",
+      "H-BRAKE-LINE-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0116"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0112",
+      "PR0117"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0113",
+      "PR0114"
+    ],
+    "observable_distinguishing_characteristics": "Intact coating vs localized brown surface corrosion vs thick flaking or apparent perforation.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "Kia source labels apply to its campaign only. No numerical corrosion depth or leak diagnosis inferred."
+  },
+  {
+    "id": "CG0009",
+    "component": "Engine oil seepage versus active leakage",
+    "inspection_criteria_ids": [
+      "H-OIL-LEVEL-I01",
+      "T-OIL-LEVEL-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0157"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0153"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0155"
+    ],
+    "observable_distinguishing_characteristics": "Localized residual stain without visible drip versus damp film along joint versus collected liquid forming drops. Seepage need not be a mechanical defect.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "No photo quantifies oil loss, proves level or diagnoses source. Use vehicle-specific inspection criteria; stop if major leak or oil pressure warning."
+  },
+  {
+    "id": "CG0010",
+    "component": "Steering rack housing and attachments",
+    "inspection_criteria_ids": [
+      "H-RACK-I01",
+      "T-RACK-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0164"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0165"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0166",
+      "PR0167"
+    ],
+    "observable_distinguishing_characteristics": "Fully seated fastener vs visible gap vs actual structural crack; unseated fastener is not benign. Do not treat as a progressive wear scale.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "Generic examples, cannot prove safe steering or fastener torque; cracked housing or compromised attachment requires stop and evaluation."
+  },
+  {
+    "id": "CG0011",
+    "component": "Steering rack bellows",
+    "inspection_criteria_ids": [
+      "H-RACK-BOOT-I01",
+      "T-RACK-BOOT-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0169",
+      "PR0170"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0172"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0173",
+      "PR0175"
+    ],
+    "observable_distinguishing_characteristics": "Intact continuous folds and retained end clamps versus visible fissures, then a visibly open separation exposing tie rod. Cracks may already be through the material; no visual depth or serviceability threshold.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "Generic examples; actual rack and access vary. Check both ends; do not mistake rotating CV boot for stationary rack bellows. No powered movement during hands-on inspection."
+  },
+  {
+    "id": "CG0012",
+    "component": "Tie rod ends and linkage",
+    "inspection_criteria_ids": [
+      "H-TIE-ROD-I01",
+      "T-TIE-ROD-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0176"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0178",
+      "PR0179",
+      "PR0182"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0180",
+      "PR0181"
+    ],
+    "observable_distinguishing_characteristics": "Continuous dust boot versus visible split or opening; bent stud or visibly stripped threads are structural damage. Do not assume a torn boot is safe or minor.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "Generic comparison; motion, looseness, internal damage and actual serviceability require qualified assessment; never drive with insecure joint or impaired control."
+  },
+  {
+    "id": "CG0013",
+    "component": "Lower suspension ball joint boot and joint",
+    "inspection_criteria_ids": [
+      "H-BALL-JOINT-I01",
+      "T-BALL-JOINT-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0185",
+      "PR0186"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0187"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0188",
+      "PR0180"
+    ],
+    "observable_distinguishing_characteristics": "Continuous seated rubber boot versus irregular torn seam/contamination; separated spherical stud and empty socket represent critical failure. A torn boot requires evaluation, not automatic safe warning status.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "No photograph demonstrates absence of play. Toyota half-loaded and Honda strong movement checks require qualified verified setup; do not improvise."
+  },
+  {
+    "id": "CG0014",
+    "component": "CV axle boots and clamp leakage",
+    "inspection_criteria_ids": [
+      "H-CV-BOOT-I01",
+      "T-CV-BOOT-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0191",
+      "PR0192"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0022",
+      "PR0195"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0196"
+    ],
+    "observable_distinguishing_characteristics": "Clean continuous folds and both bands; narrow crack near fold; grease at band and surrounding housing. Heavy grease contamination is abnormal but exact rupture/looseness cannot be confirmed from every photo.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "No quantified service limit or play assessment. Actual boot damage and grease loss require referral; separate front/rear axle locations."
+  },
+  {
+    "id": "CG0015",
+    "component": "Control arm bushings and stabilizer links",
+    "inspection_criteria_ids": [
+      "H-SUSPENSION-ARM-I01",
+      "H-SUSPENSION-I01",
+      "H-SUSPENSION-LINK-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0207",
+      "PR0210"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0204",
+      "PR0206"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0205",
+      "PR0208",
+      "PR0209"
+    ],
+    "observable_distinguishing_characteristics": "Continuous rubber and closed boot; cracks and displaced sleeve; separation or exposed joint. The worn examples already show substantial damage, not a calibrated severity scale.",
+    "applicable_vehicle_ids": [
+      "crv-awd"
+    ],
+    "limitations": "Normal examples partial; no numerical play limits or complete bar bushing coverage."
+  },
+  {
+    "id": "CG0016",
+    "component": "Coil spring condition",
+    "inspection_criteria_ids": [
+      "H-SUSPENSION-SPRING-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0213"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0213",
+      "PR0214"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0215",
+      "PR0216"
+    ],
+    "observable_distinguishing_characteristics": "Continuous coating and coil; coating loss and rust; fracture/displaced coil end. No structural strength inference.",
+    "applicable_vehicle_ids": [
+      "crv-awd"
+    ],
+    "limitations": "Spring seats and hidden end views incomplete. Do not handle loaded springs."
+  },
+  {
+    "id": "CG0017",
+    "component": "Damper oil film versus leakage",
+    "inspection_criteria_ids": [
+      "H-SUSPENSION-STRUT-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0219",
+      "PR0220"
+    ],
+    "developing_deterioration_reference_ids": [],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0217",
+      "PR0218",
+      "PR0221"
+    ],
+    "observable_distinguishing_characteristics": "Localized minor residue versus wet running streak from seal area; minor residue is not necessarily a developing fault.",
+    "applicable_vehicle_ids": [
+      "crv-awd"
+    ],
+    "limitations": "No intermediate category invented. Other manufacturers’ guidance does not establish Honda limits or damping performance."
+  },
+  {
+    "id": "CG0018",
+    "component": "Exhaust pipes and hangers",
+    "inspection_criteria_ids": [
+      "H-EXHAUST-I01",
+      "T-EXHAUST-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0224",
+      "PR0226",
+      "PR0227"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0228",
+      "PR0229",
+      "PR0230"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0231"
+    ],
+    "observable_distinguishing_characteristics": "Continuous pipe and rubber hanger versus oxidation, deformed-looking rubber, black residue or heavily corroded flange. Separated flange is disassembly context.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "Do not diagnose exhaust tightness by appearance alone; exact full routing absent."
+  },
+  {
+    "id": "CG0019",
+    "component": "Fuel pipe corrosion",
+    "inspection_criteria_ids": [
+      "H-FUEL-LINES-I01",
+      "T-FUEL-LINES-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0232",
+      "PR0235"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0232",
+      "PR0233"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0233",
+      "PR0234"
+    ],
+    "observable_distinguishing_characteristics": "Continuous coating versus flaking rust and severe corrosion at bends or clips. Leak reported by workshops, not independently proven from stills.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "Filler and supply lines distinct; suspected fuel leak requires no starting, no ignition sources and professional evaluation."
+  },
+  {
+    "id": "CG0020",
+    "component": "Fuel cap gasket",
+    "inspection_criteria_ids": [
+      "T-FUEL-CAP-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0238"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0239",
+      "PR0240"
+    ],
+    "excessive_wear_or_damage_reference_ids": [],
+    "observable_distinguishing_characteristics": "Smooth continuous ring versus fine cracking or compressed aged ring.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid"
+    ],
+    "limitations": "No severe missing gasket accepted; seal performance needs diagnosis."
+  },
+  {
+    "id": "CG0021",
+    "component": "Tank retaining bands",
+    "inspection_criteria_ids": [
+      "T-TANK-BAND-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0241"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0242"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0243",
+      "PR0244"
+    ],
+    "observable_distinguishing_characteristics": "Continuous clean band versus rust, perforations, cracks and separation.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid"
+    ],
+    "limitations": "Ford recall criteria apply only to recall vehicles; use as visual comparison, not Camry acceptance limits; no tank disassembly."
+  },
+  {
+    "id": "CG0022",
+    "component": "Vapor vent hose",
+    "inspection_criteria_ids": [
+      "T-VAPOR-HOSE-I01"
+    ],
+    "acceptable_reference_ids": [],
+    "developing_deterioration_reference_ids": [],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0246",
+      "PR0247"
+    ],
+    "observable_distinguishing_characteristics": "Open longitudinal split in rubber hose and split at purge connection.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid"
+    ],
+    "limitations": "No independent healthy or early deterioration examples accepted."
+  },
+  {
+    "id": "CG0023",
+    "component": "Transmission/transaxle external leak appearance",
+    "inspection_criteria_ids": [
+      "H-TRANS-LEAK-I01",
+      "T-TRANS-LEAK-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0254"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0255",
+      "PR0257"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0256",
+      "PR0258"
+    ],
+    "observable_distinguishing_characteristics": "Dry case versus localized dust/film or wet ring versus widespread wet tracks or a hanging droplet.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "Do not grade rate or identify fluid from photo alone; GM warranty language not applicable to target vehicles."
+  },
+  {
+    "id": "CG0024",
+    "component": "Coolant reservoir level (engine)",
+    "inspection_criteria_ids": [
+      "H-COOL-LEVEL-I01",
+      "T-COOL-LEVEL-I01"
+    ],
+    "acceptable_reference_ids": [],
+    "developing_deterioration_reference_ids": [
+      "PR0266",
+      "PR0267"
+    ],
+    "excessive_wear_or_damage_reference_ids": [],
+    "observable_distinguishing_characteristics": "Fluid boundary relative to vehicle cold marks; photo at MIN and below MIN.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "No clearly normal midrange or empty photograph located in this pass; temperature and repeated loss cannot be inferred."
+  },
+  {
+    "id": "CG0025",
+    "component": "Cooling hose external condition",
+    "inspection_criteria_ids": [
+      "H-COOL-HOSE-I01",
+      "T-COOL-HOSE-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0277"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0278",
+      "PR0280"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0279"
+    ],
+    "observable_distinguishing_characteristics": "Intact contour and clamp versus cracks/residue versus split rubber exposing reinforcement.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "External appearance cannot rule out internal degradation; no hot-system manipulation."
+  },
+  {
+    "id": "CG0026",
+    "component": "Heat exchanger fins",
+    "inspection_criteria_ids": [
+      "H-RADIATOR-I01",
+      "T-RADIATOR-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0282"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0282"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0283"
+    ],
+    "observable_distinguishing_characteristics": "Open uniform rows vs accumulated debris vs visibly distorted and collapsed metal fins.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "Visual only; no internal blockage test or model-specific replacement conclusion."
+  },
+  {
+    "id": "CG0027",
+    "component": "Honda accessory drive belt external condition",
+    "inspection_criteria_ids": [
+      "H-BELT-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0287"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0288"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0287"
+    ],
+    "observable_distinguishing_characteristics": "Uniform ribs vs cracking/abrasion/pilling vs deep cracks and frayed fibers.",
+    "applicable_vehicle_ids": [
+      "crv-awd"
+    ],
+    "limitations": "Honda inspection calls for replacement if damaged; condition photos do not establish remaining life."
+  },
+  {
+    "id": "CG0028",
+    "component": "Spark plug firing ends",
+    "inspection_criteria_ids": [
+      "H-PLUGS-I01",
+      "T-PLUGS-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0322"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0323"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0324"
+    ],
+    "observable_distinguishing_characteristics": "Intact tan firing end vs dry black deposits vs distorted melted electrode.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "Not diagnostic of root cause; use exact plugs and scheduled replacement."
+  },
+  {
+    "id": "CG0029",
+    "component": "Wiper rubber edges",
+    "inspection_criteria_ids": [
+      "H-WIPERS-I01",
+      "T-WIPERS-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0345"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0346"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0347"
+    ],
+    "observable_distinguishing_characteristics": "Straight intact edge vs fine cracks and hardening vs separated wiping strip.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "Actual wiping performance requires wet-glass test; no fixed life implied."
+  },
+  {
+    "id": "CG0030",
+    "component": "Brake rotor visible swept surface",
+    "inspection_criteria_ids": [
+      "T-ROTORS-I01",
+      "H-ROTORS-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0090"
+    ],
+    "developing_deterioration_reference_ids": [
+      "PR0091",
+      "PR0092"
+    ],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0020"
+    ],
+    "observable_distinguishing_characteristics": "Uniform swept face versus visible pitting/grooves versus severe material loss. PR0094 illustrates possible superficial parked rust, not necessarily a fault.",
+    "applicable_vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "limitations": "Do not infer thickness, depth, runout or inboard face condition; actual measured values and factory criteria control. Pitting/grooving is not automatically a severity progression."
+  },
+  {
+    "id": "CG0031",
+    "component": "Damper external film and active leakage (practical supplement)",
+    "inspection_criteria_ids": [
+      "H-SUSPENSION-STRUT-I01"
+    ],
+    "acceptable_reference_ids": [
+      "PR0219",
+      "PR0220"
+    ],
+    "developing_deterioration_reference_ids": [],
+    "excessive_wear_or_damage_reference_ids": [
+      "PR0217",
+      "PR0218",
+      "PR0221"
+    ],
+    "observable_distinguishing_characteristics": "Compare PR0454 six-photo chart: localized dusty or misted areas versus shiny wet streaks. Minor film is not inherently a progressive fault.",
+    "applicable_vehicle_ids": [
+      "crv-awd"
+    ],
+    "limitations": "PR0454 is a paired comparison aid, not a Honda threshold. Confirm actual fluid source and function; no invented middle category.",
+    "comparison_aid_reference_ids": [
+      "PR0454"
+    ]
+  }
+]

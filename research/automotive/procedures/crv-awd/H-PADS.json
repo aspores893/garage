@@ -1,0 +1,446 @@
+{
+  "title": "Disc brake pad lining inspection",
+  "group": 1,
+  "location": "Each caliper straddles rotor behind wheel; inner pad against inboard face",
+  "tools": "Light, inspection mirror, pad gauge or ruler",
+  "steps": [
+    "Identify rotor (disc), caliper housing and both pads at each corner: outer on wheel side, inner inboard; use light/mirror to distinguish lining from backing plate.",
+    "Use safe wheel-off access under H-LIFT; never enter unsupported vehicle. Keep brake components cool, vehicle secured and OFF. Do not actuate pedal/EPB; no compressed-air cleaning.",
+    "Inspect visible lining edge; locate the friction layer facing rotor, separate it from steel backing plate and shim. Compare ends for taper, cracks, chips, oil or brake fluid contamination.",
+    "For factory wheel-off in-place inspection, check both inner and outer lining thickness; use a metric gauge or ruler against the friction layer only, square to its thickness. Do not force a gauge between friction face and rotor. Record thinnest valid reading; hidden material is not measured.",
+    "Compare readings with front 11.0 mm standard, rear 10.0 mm standard; both 1.6 mm service limit. Factory replacement criterion is less than the applicable limit. For safety, at or below limit, detached lining, metal contact, active leak or impaired brakes: do not drive until professionally evaluated. Uneven or tapering wear merits timely evaluation even if above limit.",
+    "Code B requires actual pad thickness, damage and crack checks; both pads at all corners. If hidden, arrange qualified measurement. Reinstall wheel per H-ROTATE if removed; verify torque and normal braking only after all components secure. Log unobserved pad rather than a pass."
+  ],
+  "acceptable": "All accessible linings above factory limit, no contamination or abnormal wear; this does not predict remaining life.",
+  "developing": "Asymmetric or taper wear, cracking or low lining; evaluate cause.",
+  "stop": "Below service limit, metal contact, leaks or unsafe braking: do not drive until evaluated.",
+  "measurement": "front 11.0 mm standard, rear 10.0 mm standard; both 1.6 mm service limit. Record thinnest valid friction lining per inner/outer pad per corner; do not include backing plate. Honda factory wheel-off in-place check.",
+  "unresolved": "Actual assembly/fitment and safe access on vehicle; qualified technician for required inaccessible readings and formal brake measurement or mounting-bolt tightness check.",
+  "kind": "inspection",
+  "suitability": "beginner visual",
+  "consumables": "None for inspection",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "H-PADS-P01",
+  "operation_id": "H-PADS",
+  "component_id": "H-PADS-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OFFLINE-17537",
+    "H-OFFLINE-17543",
+    "H-OFFLINE-17445",
+    "H-OFFLINE-17509"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-17537, H-OFFLINE-17543. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B04_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+  "schedule": {
+    "codes": [
+      "B"
+    ],
+    "has_exception": false,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "Honda B: Pad/disc thickness, damage and cracks; caliper damage, leaks and tightness of mounting bolts."
+  },
+  "purpose": "Disc brake pad lining inspection to maintain intended function and document condition or completed service.",
+  "preparation": "Cool vehicle, safe grounded or verified support, light/mirror; do not operate exposed brakes. Avoid brake dust; no compressed air.",
+  "final_checks": [
+    "All applicable corners and inner/outer pads recorded, actual measurements separate from estimates.",
+    "Manufacturer-required inspections completed by appropriate path; inaccessible measurements remain pending. Wheel torque and normal braking verified after work."
+  ],
+  "common_mistakes": [
+    "Counting backing plate as lining",
+    "Measuring only outer pad",
+    "Treating chamfer as a wear reading",
+    "Assuming equal wear on opposite side",
+    "Actuating brake with exposed assembly"
+  ],
+  "specification_ids": [
+    "H-PADS-SPEC-1",
+    "H-PADS-SPEC-2",
+    "H-PADS-SPEC-3",
+    "H-PADS-SPEC-4"
+  ],
+  "inspection_criteria_id": "H-PADS-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Remove wheels with vehicle supported according to H-LIFT. Use light and pad gauge to measure each inner and outer friction lining, excluding backing plate. Inspect tapered or uneven wear and compare paired pads.",
+    "Front standard 11.0 mm; rear standard 10.0 mm; both service limits 1.6 mm. If any point is below limit, replace pads as a set on that axle. If inaccessible, mark not measured rather than assume.",
+    "Inspect hardware, leaks and rotor surfaces before reinstalling wheels; verify brake pedal/normal braking before road use."
+  ],
+  "guided_steps": [
+    {
+      "action": "Identify rotor (disc), caliper housing and both pads at each corner: outer on wheel side, inner inboard; use light/mirror to distinguish lining from backing plate.",
+      "phase": "inspection",
+      "tool": "Light, mirror",
+      "id": "H-PADS-P01-STEP-01",
+      "component_id": "H-PADS-C01",
+      "location": "Each caliper straddles rotor behind wheel; inner pad against inboard face",
+      "source_ids": [
+        "H-OFFLINE-17537",
+        "H-OFFLINE-17543",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-PADS-PHOTO-LOC",
+        "H-PADS-PHOTO-INNER",
+        "H-PADS-PHOTO-OUTER"
+      ],
+      "completion_check": "Both pad locations identified or marked obscured.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17537",
+          "section": "Front pad inspection; GHH423037 and GHH423038",
+          "finding": "Inspect inner and outer lining in place with wheel removed; excludes backing plate; 11.0 mm standard, 1.6 mm service limit."
+        },
+        {
+          "source_id": "H-OFFLINE-17543",
+          "section": "Rear pad inspection",
+          "finding": "Inspect both pads excluding backing plate; 10.0 mm standard, 1.6 mm service limit."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Use safe wheel-off access under H-LIFT; never enter unsupported vehicle. Keep brake components cool, vehicle secured and OFF. Do not actuate pedal/EPB; no compressed-air cleaning.",
+      "phase": "safety_gate",
+      "precaution": "Stop if unsafe access or vehicle brake/power state uncertain.",
+      "prerequisites": [],
+      "id": "H-PADS-P01-STEP-02",
+      "component_id": "H-PADS-C01",
+      "location": "Each caliper straddles rotor behind wheel; inner pad against inboard face",
+      "source_ids": [
+        "H-OFFLINE-17509",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Approved support; light",
+      "completion_check": "Safe nonintrusive access or shop selected.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17509",
+          "section": "Handling the Brake Parts",
+          "finding": "Avoid dust/compressed air; clean friction surfaces, prevent contamination; hang caliper if removed, never by hose; check hose after reassembly."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Inspect visible lining edge; locate the friction layer facing rotor, separate it from steel backing plate and shim. Compare ends for taper, cracks, chips, oil or brake fluid contamination.",
+      "phase": "inspection",
+      "tool": "Flashlight; mirror",
+      "id": "H-PADS-P01-STEP-03",
+      "component_id": "H-PADS-C01",
+      "location": "Each caliper straddles rotor behind wheel; inner pad against inboard face",
+      "source_ids": [
+        "H-OFFLINE-17537",
+        "H-OFFLINE-17543",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-PADS-PHOTO-TAPER",
+        "H-PADS-PHOTO-INNER",
+        "H-PADS-PHOTO-OUTER"
+      ],
+      "completion_check": "Inner and outer coverage and defects recorded separately.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17537",
+          "section": "Front pad inspection; GHH423037 and GHH423038",
+          "finding": "Inspect inner and outer lining in place with wheel removed; excludes backing plate; 11.0 mm standard, 1.6 mm service limit."
+        },
+        {
+          "source_id": "H-OFFLINE-17543",
+          "section": "Rear pad inspection",
+          "finding": "Inspect both pads excluding backing plate; 10.0 mm standard, 1.6 mm service limit."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "For factory wheel-off in-place inspection, check both inner and outer lining thickness; use a metric gauge or ruler against the friction layer only, square to its thickness. Do not force a gauge between friction face and rotor. Record thinnest valid reading; hidden material is not measured.",
+      "phase": "measurement",
+      "tool": "Metric lining thickness gauge/ruler; light",
+      "record_fields": [
+        "corner",
+        "inner_or_outer",
+        "value_mm",
+        "coverage"
+      ],
+      "id": "H-PADS-P01-STEP-04",
+      "component_id": "H-PADS-C01",
+      "location": "Each caliper straddles rotor behind wheel; inner pad against inboard face",
+      "source_ids": [
+        "H-OFFLINE-17537",
+        "H-OFFLINE-17543",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [
+        "H-PADS-SPEC-1",
+        "H-PADS-SPEC-2",
+        "H-PADS-SPEC-3",
+        "H-PADS-SPEC-4"
+      ],
+      "photo_requirement_ids": [
+        "H-PADS-PHOTO-OUTER",
+        "H-PADS-PHOTO-ACTION"
+      ],
+      "completion_check": "Actual mm reading or not measured per pad.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17537",
+          "section": "Front pad inspection; GHH423037 and GHH423038",
+          "finding": "Inspect inner and outer lining in place with wheel removed; excludes backing plate; 11.0 mm standard, 1.6 mm service limit."
+        },
+        {
+          "source_id": "H-OFFLINE-17543",
+          "section": "Rear pad inspection",
+          "finding": "Inspect both pads excluding backing plate; 10.0 mm standard, 1.6 mm service limit."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Compare readings with front 11.0 mm standard, rear 10.0 mm standard; both 1.6 mm service limit. Factory replacement criterion is less than the applicable limit. For safety, at or below limit, detached lining, metal contact, active leak or impaired brakes: do not drive until professionally evaluated. Uneven or tapering wear merits timely evaluation even if above limit.",
+      "phase": "decision",
+      "specification_ids": [
+        "H-PADS-SPEC-1",
+        "H-PADS-SPEC-2",
+        "H-PADS-SPEC-3",
+        "H-PADS-SPEC-4"
+      ],
+      "id": "H-PADS-P01-STEP-05",
+      "component_id": "H-PADS-C01",
+      "location": "Each caliper straddles rotor behind wheel; inner pad against inboard face",
+      "source_ids": [
+        "H-OFFLINE-17537",
+        "H-OFFLINE-17543",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "photo_requirement_ids": [
+        "H-PADS-PHOTO-TAPER"
+      ],
+      "tool": null,
+      "completion_check": "Limits applied and abnormal conditions referred.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17537",
+          "section": "Front pad inspection; GHH423037 and GHH423038",
+          "finding": "Inspect inner and outer lining in place with wheel removed; excludes backing plate; 11.0 mm standard, 1.6 mm service limit."
+        },
+        {
+          "source_id": "H-OFFLINE-17543",
+          "section": "Rear pad inspection",
+          "finding": "Inspect both pads excluding backing plate; 10.0 mm standard, 1.6 mm service limit."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Code B requires actual pad thickness, damage and crack checks; both pads at all corners. If hidden, arrange qualified measurement. Reinstall wheel per H-ROTATE if removed; verify torque and normal braking only after all components secure. Log unobserved pad rather than a pass.",
+      "phase": "verification",
+      "prerequisites": [
+        "H-ROTORS",
+        "H-CALIPER"
+      ],
+      "record_fields": [
+        "corner",
+        "inner_outer",
+        "lining_mm",
+        "unobserved_reason",
+        "service_path",
+        "disposition"
+      ],
+      "id": "H-PADS-P01-STEP-06",
+      "component_id": "H-PADS-C01",
+      "location": "Each caliper straddles rotor behind wheel; inner pad against inboard face",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-17537",
+        "H-OFFLINE-17543",
+        "H-OFFLINE-17509",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Torque wrench if wheel removed",
+      "completion_check": "All required coverage/measurements or documented pending shop work.",
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "Maintenance Main Items (KA), B",
+          "finding": "Pad/disc thickness, damage and cracks; caliper damage, leaks and tightness of mounting bolts."
+        },
+        {
+          "source_id": "H-OFFLINE-17537",
+          "section": "Front pad inspection; GHH423037 and GHH423038",
+          "finding": "Inspect inner and outer lining in place with wheel removed; excludes backing plate; 11.0 mm standard, 1.6 mm service limit."
+        },
+        {
+          "source_id": "H-OFFLINE-17543",
+          "section": "Rear pad inspection",
+          "finding": "Inspect both pads excluding backing plate; 10.0 mm standard, 1.6 mm service limit."
+        },
+        {
+          "source_id": "H-OFFLINE-17509",
+          "section": "Handling the Brake Parts",
+          "finding": "Avoid dust/compressed air; clean friction surfaces, prevent contamination; hang caliper if removed, never by hose; check hose after reassembly."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "flashlight",
+      "mirror",
+      "metric lining gauge for accessible measurement"
+    ],
+    "optional": [
+      "camera for record"
+    ],
+    "formal_measurement_only": [
+      "Qualified lift/access if inner/outer pad cannot be measured safely with wheel removed. Pad removal not automatically required by Honda pad-inspection article."
+    ],
+    "verify_on_vehicle": [
+      "Actual brake assembly and visibility; correct access and measuring tool range; shop for unverified access."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "corner",
+    "pad_side",
+    "measurement_point",
+    "lining_mm",
+    "method",
+    "unobserved_reason",
+    "disposition"
+  ],
+  "service_paths": {
+    "owner": "Wheel-off in-place thickness measurement if safe and accessible; no removal or actuation.",
+    "professional": "Complete inaccessible/required inspection and assess defects; no pad replacement instructions in scope."
+  },
+  "condition_assessment": {
+    "normal": "Even intact friction layer and dry hardware",
+    "acceptable_wear": "Uniform reduction from new thickness, above limit",
+    "developing_or_attention": "One pad noticeably thinner, taper across pad, glazing or nearing limit",
+    "prompt_professional": "Cracked lining, pronounced uneven wear, contamination or inaccessible required measurement",
+    "do_not_drive": "Metal contact, detached material, fluid leak, at/below limit or compromised braking; do not drive until evaluated",
+    "misleading_appearances": "Steel backing plate and anti-noise shim do not count; factory chamfer is not necessarily wear",
+    "inspection_limitations": "Actual assembly/fitment and safe access on vehicle; qualified technician for required inaccessible readings and formal brake measurement or mounting-bolt tightness check."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "H-PADS-PHOTO-ACCESS",
+    "H-PADS-PHOTO-ACTION",
+    "H-PADS-PHOTO-BAD",
+    "H-PADS-PHOTO-INNER",
+    "H-PADS-PHOTO-LOC",
+    "H-PADS-PHOTO-OK",
+    "H-PADS-PHOTO-OUTER",
+    "H-PADS-PHOTO-TAPER",
+    "H-PADS-PHOTO-WARN",
+    "H-ROTORS-PHOTO-DISC-MIC",
+    "H-ROTORS-PHOTO-RUNOUT"
+  ],
+  "measurement_plan": {
+    "instrument": "Brake lining thickness gauge or mm rule; mirror/light",
+    "setup": "Secure approved access; do not actuate service or parking brake with exposed components.",
+    "placement_and_technique": "Identify steel backing plate vs friction lining; measure friction material only, perpendicular to backing at thinnest accessible portion of both inner/outer pads. Measure tapered edges separately if accessible.",
+    "record_individually": "Corner, inner and outer mm, thinnest observed region, inaccessible area",
+    "interpretation": "Service limit 1.6 mm front/rear; close-to-limit does not guarantee another interval.",
+    "measurement_errors": "Including backing plate, judging only outer pad, measuring at chamfer alone, assuming unseen lining acceptable",
+    "source_ids": [
+      "H-OM",
+      "GEN",
+      "H-OFFLINE-17537",
+      "H-OFFLINE-17543"
+    ],
+    "owner_path": "Owner accessible visual/measurement only with safe access; shop for concealed pads."
+  },
+  "completion_pass_status": "B04 criterion-level evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "corner",
+      "pad_side",
+      "measurement_point",
+      "lining_mm",
+      "method",
+      "unobserved_reason",
+      "disposition"
+    ],
+    "required_outcome": "Actual manufacturer-required checks completed through suitable owner or professional path; inaccessible/required unmeasured checks remain pending.",
+    "final_checks": [
+      "All applicable corners and inner/outer pads recorded, actual measurements separate from estimates.",
+      "Manufacturer-required inspections completed by appropriate path; inaccessible measurements remain pending. Wheel torque and normal braking verified after work."
+    ],
+    "if_unobserved": "Record not inspected/not measured; required manufacturer check stays pending.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility.",
+    "factory_B_gate": "US factory KA 17445 details the required check. Basic accessible visual preview does not satisfy hidden or required formal measurements/fastener checks."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "H-PADS-P01-STEP-05",
+      "H-PADS-P01-STEP-06"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

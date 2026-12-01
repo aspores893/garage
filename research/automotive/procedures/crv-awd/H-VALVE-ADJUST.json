@@ -1,0 +1,710 @@
+{
+  "title": "Valve adjustment if noisy",
+  "group": 5,
+  "location": "1.5L upper cylinder head beneath sealed head cover; two intake and two exhaust valves per cylinder, GHH426977; crank access through right front wheel opening (GHH427005/006).",
+  "tools": "Qualified technician; HDS for ECT1; Feeler gauge set spanning 0.21–0.29 mm; Crank turning socket; 07MAA-PR70120 locknut wrench and 07MAA-PR70110 adjuster; Torque wrenches covering 7/12/14/24 N·m; Correct cover gasket as needed; Specified liquid gasket; New break-head band if cut; Clean oil; approved lift for timing access",
+  "steps": [
+    "Qualified service only. HDS ECT1 below 38°C, then OFF, prevent contamination. Remove coils, resonator bracket, heat insulator and turbo water return pipe, disconnect harness clips/holders and breather/PCV hoses; cut break-head band only if needed without hose damage. Disconnect bypass solenoid pipe hoses and remove pipe; PCV valve only if needed. Remove cover and gasket per 17410.",
+    "Remove right front wheel and engine undercover using approved support. Rotate crank clockwise to No.1 TDC, white pulley mark aligned with case pointer, VTC A UP at top, A/B TDC marks aligned (GHH427005/006). If misaligned, stop and refer; no chain repair in scope.",
+    "Insert clean feeler blade between adjusting screw and valve-stem end per GHH426978; slide back/forth, slight drag. Intake 0.21–0.25 mm, exhaust 0.25–0.29 mm. Record each of four valves per cylinder.",
+    "Rotate crank clockwise to No.3, No.4 and No.2 VTC A marks at top in that order; repeat all four measurements/needed adjustments at each correctly positioned cylinder.",
+    "At each cylinder adjust only out-of-range valves with adjuster 07MAA-PR70110 and locknut wrench 07MAA-PR70120; oil nut threads, hold screw, torque locknut 14 N·m and remeasure; repeat if necessary. Noise triggers service, not blind adjustment.",
+    "Clean groove and mating surfaces, seat gasket, replace if needed; replace cover if plug seals damaged. Apply specified liquid gasket ONLY at exact joint areas/dimensions in GHH426963 (cam chain case, fuel pump base and head); use 08718-0003/-0004/-0009; install within 5 min or remove and reapply. Light coat new oil on seal lips.",
+    "Set seals on tubes, slide cover slightly to seat gasket, inspect seals for damage. Tighten in two stages in numbered sequence GHH426748, final 7 N·m; do not infer bolt order.",
+    "Install PCV valve if removed per source; reconnect bypass solenoid pipe/hoses and harness, breather and PCV hoses. Restore pipe and holder 12 N·m, return pipe/heat insulator 12 N·m, air cleaner stay 24 N·m (GHH426749/750/752). If band cut, use new break-head band, tighten bolt until head twists off, no air tool, verify stopper meets housing (GHH426751).",
+    "Restore coils at 12 N·m and connectors, undercover and right front wheel at 108 N·m using B03; verify all connections and restored access before running.",
+    "After cover installed wait at least 30 minutes before filling engine oil and at least 3 hours before running (20490). No early running for leak test.",
+    "After cure verify no leaks and normal operation; record per-valve readings, adjustment rechecks, cover and connections. Reset code 4 only after plugs plus clearance work complete; noise-triggered adjustment alone cannot reset unrelated codes."
+  ],
+  "acceptable": "Clearances within spec",
+  "developing": "Noise despite correct adjustment needs diagnosis",
+  "stop": "Persistent severe noise or misfire; evaluate",
+  "measurement": "Intake 0.21–0.25 mm; exhaust 0.25–0.29 mm; ECT1 <38 °C; locknut 14 N·m; cover 7 N·m.",
+  "unresolved": "Qualified timing and HDS access, exact valve measurement/adjustment, cover sealing and support. Stop misaligned timing or failed seal; no invasive unrelated repair. Actual cover/gasket, break-head band and hose fitment, crank pulley socket, correct sealant; replace cover only if spark plug seals damaged.",
+  "kind": "adjustment",
+  "suitability": "professional recommended",
+  "consumables": "Correct cover gasket as needed, approved liquid gasket, new break-head band if cut, clean oil for nut threads/seal lips; replacement cover only if damaged plug seals.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "H-VALVE-ADJUST-P01",
+  "operation_id": "H-VALVE-ADJUST",
+  "component_id": "H-VALVE-ADJUST-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OFFLINE-20498",
+    "H-OFFLINE-20499",
+    "H-OFFLINE-20507",
+    "H-OFFLINE-17410",
+    "H-OFFLINE-17411",
+    "H-OFFLINE-20490",
+    "H-OFFLINE-17432"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-20490. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B13_completed_with_external_dependencies",
+  "execution_readiness": "professional_only",
+  "schedule": {
+    "codes": [],
+    "has_exception": true,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "US exception adjust noisy valves during A/B/1/2/3; also if code-4 measured clearance outside range; noise is trigger, not a clearance measurement."
+  },
+  "purpose": "Valve adjustment if noisy to maintain intended function and document condition or completed service.",
+  "preparation": "Qualified cold-engine setup; verify measured clearance and exact timing before adjustment.",
+  "final_checks": [
+    "After cure verify no leaks and normal operation; record per-valve readings, adjustment rechecks, cover and connections. Reset code 4 only after plugs plus clearance work complete; noise-triggered adjustment alone cannot reset unrelated codes."
+  ],
+  "common_mistakes": [
+    "Adjusting from noise alone",
+    "locknut shifts clearance",
+    "running before sealant cure."
+  ],
+  "specification_ids": [
+    "H-VALVE-ADJUST-SPEC-1",
+    "H-VALVE-ADJUST-SPEC-2",
+    "H-VALVE-ADJUST-SPEC-4",
+    "H-VALVE-ADJUST-SPEC-5",
+    "H-VALVE-ADJUST-SPEC-6",
+    "H-VALVE-ADJUST-SPEC-7"
+  ],
+  "inspection_criteria_id": "H-VALVE-ADJUST-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Qualified service only. HDS ECT1 below 38°C, then OFF, prevent contamination. Remove coils, resonator bracket, heat insulator and turbo water return pipe, disconnect harness clips/holders and breather/PCV hoses; cut break-head band only if needed without hose damage. Disconnect bypass solenoid pipe hoses and remove pipe; PCV valve only if needed. Remove cover and gasket per 17410.",
+      "phase": "safety_gate",
+      "id": "H-VALVE-ADJUST-P01-STEP-01",
+      "component_id": "H-VALVE-ADJUST-C01",
+      "location": "1.5L upper cylinder head beneath sealed head cover; two intake and two exhaust valves per cylinder, GHH426977; crank access through right front wheel opening (GHH427005/006).",
+      "source_ids": [
+        "H-OFFLINE-20499",
+        "H-OFFLINE-17410"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [
+        "H-VALVE-CLEARANCE-SPEC-3"
+      ],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-VALVE-ADJUST-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-20499"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20499",
+          "section": "Valve adjustment GHH426977–982",
+          "finding": "HDS ECT1 <38°C, intake 0.21–0.25 mm, exhaust 0.25–0.29 mm, slight drag, oil nut threads and 14 N·m/recheck; cylinder 1,3,4,2."
+        },
+        {
+          "source_id": "H-OFFLINE-17410",
+          "section": "Cover removal",
+          "finding": "Coils, resonator bracket, heat insulator, water return pipe, connectors/clips/holders, breather/PCV hoses, bypass solenoid pipe, PCV if necessary, cover gasket; protect hose if cut band."
+        }
+      ]
+    },
+    {
+      "action": "Remove right front wheel and engine undercover using approved support. Rotate crank clockwise to No.1 TDC, white pulley mark aligned with case pointer, VTC A UP at top, A/B TDC marks aligned (GHH427005/006). If misaligned, stop and refer; no chain repair in scope.",
+      "phase": "action",
+      "id": "H-VALVE-ADJUST-P01-STEP-02",
+      "component_id": "H-VALVE-ADJUST-C01",
+      "location": "1.5L upper cylinder head beneath sealed head cover; two intake and two exhaust valves per cylinder, GHH426977; crank access through right front wheel opening (GHH427005/006).",
+      "source_ids": [
+        "H-OFFLINE-20507"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-VALVE-ADJUST-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-20507"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20507",
+          "section": "Camshaft timing GHH427005/006",
+          "finding": "Remove right front wheel and undercover; align white crank mark to pointer, UP facing up and both TDC marks aligned."
+        }
+      ]
+    },
+    {
+      "action": "Insert clean feeler blade between adjusting screw and valve-stem end per GHH426978; slide back/forth, slight drag. Intake 0.21–0.25 mm, exhaust 0.25–0.29 mm. Record each of four valves per cylinder.",
+      "phase": "action",
+      "id": "H-VALVE-ADJUST-P01-STEP-03",
+      "component_id": "H-VALVE-ADJUST-C01",
+      "location": "1.5L upper cylinder head beneath sealed head cover; two intake and two exhaust valves per cylinder, GHH426977; crank access through right front wheel opening (GHH427005/006).",
+      "source_ids": [
+        "H-OFFLINE-20499"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [
+        "H-VALVE-CLEARANCE-SPEC-1",
+        "H-VALVE-CLEARANCE-SPEC-2"
+      ],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-VALVE-ADJUST-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-20499"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20499",
+          "section": "Valve adjustment GHH426977–982",
+          "finding": "HDS ECT1 <38°C, intake 0.21–0.25 mm, exhaust 0.25–0.29 mm, slight drag, oil nut threads and 14 N·m/recheck; cylinder 1,3,4,2."
+        }
+      ]
+    },
+    {
+      "action": "Rotate crank clockwise to No.3, No.4 and No.2 VTC A marks at top in that order; repeat all four measurements/needed adjustments at each correctly positioned cylinder.",
+      "phase": "action",
+      "id": "H-VALVE-ADJUST-P01-STEP-03-02",
+      "component_id": "H-VALVE-ADJUST-C01",
+      "location": "1.5L upper cylinder head beneath sealed head cover; two intake and two exhaust valves per cylinder, GHH426977; crank access through right front wheel opening (GHH427005/006).",
+      "source_ids": [
+        "H-OFFLINE-20499"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-VALVE-ADJUST-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20499",
+          "section": "Valve adjustment GHH426977–982",
+          "finding": "HDS ECT1 <38°C, intake 0.21–0.25 mm, exhaust 0.25–0.29 mm, slight drag, oil nut threads and 14 N·m/recheck; cylinder 1,3,4,2."
+        }
+      ]
+    },
+    {
+      "action": "At each cylinder adjust only out-of-range valves with adjuster 07MAA-PR70110 and locknut wrench 07MAA-PR70120; oil nut threads, hold screw, torque locknut 14 N·m and remeasure; repeat if necessary. Noise triggers service, not blind adjustment.",
+      "phase": "action",
+      "id": "H-VALVE-ADJUST-P01-STEP-04",
+      "component_id": "H-VALVE-ADJUST-C01",
+      "location": "1.5L upper cylinder head beneath sealed head cover; two intake and two exhaust valves per cylinder, GHH426977; crank access through right front wheel opening (GHH427005/006).",
+      "source_ids": [
+        "H-OFFLINE-20499",
+        "H-OFFLINE-20498"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [
+        "H-VALVE-ADJUST-SPEC-1"
+      ],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-VALVE-ADJUST-P01-STEP-04",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-20499"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20499",
+          "section": "Valve adjustment GHH426977–982",
+          "finding": "HDS ECT1 <38°C, intake 0.21–0.25 mm, exhaust 0.25–0.29 mm, slight drag, oil nut threads and 14 N·m/recheck; cylinder 1,3,4,2."
+        },
+        {
+          "source_id": "H-OFFLINE-20498",
+          "section": "Special tools",
+          "finding": "Adjuster 07MAA-PR70110, locknut wrench 07MAA-PR70120."
+        }
+      ]
+    },
+    {
+      "action": "Clean groove and mating surfaces, seat gasket, replace if needed; replace cover if plug seals damaged. Apply specified liquid gasket ONLY at exact joint areas/dimensions in GHH426963 (cam chain case, fuel pump base and head); use 08718-0003/-0004/-0009; install within 5 min or remove and reapply. Light coat new oil on seal lips.",
+      "phase": "action",
+      "id": "H-VALVE-ADJUST-P01-STEP-05",
+      "component_id": "H-VALVE-ADJUST-C01",
+      "location": "1.5L upper cylinder head beneath sealed head cover; two intake and two exhaust valves per cylinder, GHH426977; crank access through right front wheel opening (GHH427005/006).",
+      "source_ids": [
+        "H-OFFLINE-17411",
+        "H-OFFLINE-20490"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-VALVE-ADJUST-P01-STEP-05",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17411",
+          "section": "Cover installation GHH426746–752",
+          "finding": "Gasket seated, damaged plug seals require cover, seal lips oiled, slide to seat and inspect, 2-stage 1–10 sequence final 7 N·m, pipe and holder 12, return pipe/insulator 12, air cleaner stay 24; new break-head band if cut, no air tool."
+        },
+        {
+          "source_id": "H-OFFLINE-20490",
+          "section": "Liquid gasket GHH426963",
+          "finding": "Specified 08718-0003/-0004/-0009, exact joint locations and dimensions, clean surfaces; install within 5 min, otherwise remove and reapply; wait ≥30 min oil and ≥3h running."
+        }
+      ]
+    },
+    {
+      "action": "Set seals on tubes, slide cover slightly to seat gasket, inspect seals for damage. Tighten in two stages in numbered sequence GHH426748, final 7 N·m; do not infer bolt order.",
+      "phase": "action",
+      "id": "H-VALVE-ADJUST-P01-STEP-05-02",
+      "component_id": "H-VALVE-ADJUST-C01",
+      "location": "1.5L upper cylinder head beneath sealed head cover; two intake and two exhaust valves per cylinder, GHH426977; crank access through right front wheel opening (GHH427005/006).",
+      "source_ids": [
+        "H-OFFLINE-17411"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [
+        "H-VALVE-CLEARANCE-SPEC-7"
+      ],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-VALVE-ADJUST-P01-STEP-05",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-17411"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17411",
+          "section": "Cover installation GHH426746–752",
+          "finding": "Gasket seated, damaged plug seals require cover, seal lips oiled, slide to seat and inspect, 2-stage 1–10 sequence final 7 N·m, pipe and holder 12, return pipe/insulator 12, air cleaner stay 24; new break-head band if cut, no air tool."
+        }
+      ]
+    },
+    {
+      "action": "Install PCV valve if removed per source; reconnect bypass solenoid pipe/hoses and harness, breather and PCV hoses. Restore pipe and holder 12 N·m, return pipe/heat insulator 12 N·m, air cleaner stay 24 N·m (GHH426749/750/752). If band cut, use new break-head band, tighten bolt until head twists off, no air tool, verify stopper meets housing (GHH426751).",
+      "phase": "action",
+      "id": "H-VALVE-ADJUST-P01-STEP-05-03",
+      "component_id": "H-VALVE-ADJUST-C01",
+      "location": "1.5L upper cylinder head beneath sealed head cover; two intake and two exhaust valves per cylinder, GHH426977; crank access through right front wheel opening (GHH427005/006).",
+      "source_ids": [
+        "H-OFFLINE-17411"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [
+        "H-VALVE-CLEARANCE-SPEC-4",
+        "H-VALVE-CLEARANCE-SPEC-5",
+        "H-VALVE-CLEARANCE-SPEC-6"
+      ],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-VALVE-ADJUST-P01-STEP-05",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-17411"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17411",
+          "section": "Cover installation GHH426746–752",
+          "finding": "Gasket seated, damaged plug seals require cover, seal lips oiled, slide to seat and inspect, 2-stage 1–10 sequence final 7 N·m, pipe and holder 12, return pipe/insulator 12, air cleaner stay 24; new break-head band if cut, no air tool."
+        }
+      ]
+    },
+    {
+      "action": "Restore coils at 12 N·m and connectors, undercover and right front wheel at 108 N·m using B03; verify all connections and restored access before running.",
+      "phase": "verification",
+      "id": "H-VALVE-ADJUST-P01-STEP-05-04",
+      "component_id": "H-VALVE-ADJUST-C01",
+      "location": "1.5L upper cylinder head beneath sealed head cover; two intake and two exhaust valves per cylinder, GHH426977; crank access through right front wheel opening (GHH427005/006).",
+      "source_ids": [
+        "H-OFFLINE-17411",
+        "H-OFFLINE-17432",
+        "H-OFFLINE-18231"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [
+        "H-PLUGS-SPEC-3"
+      ],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-VALVE-ADJUST-P01-STEP-05",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17411",
+          "section": "Cover installation GHH426746–752",
+          "finding": "Gasket seated, damaged plug seals require cover, seal lips oiled, slide to seat and inspect, 2-stage 1–10 sequence final 7 N·m, pipe and holder 12, return pipe/insulator 12, air cleaner stay 24; new break-head band if cut, no air tool."
+        },
+        {
+          "source_id": "H-OFFLINE-17432",
+          "section": "Removal/install, GHH428923",
+          "finding": "12 N·m coil, 22 N·m plug; small anti-seize on threads and finger-tight; reverse removal; indicated gauge reset."
+        },
+        {
+          "source_id": "H-OFFLINE-18231",
+          "section": "Wheel fastening GHH431634",
+          "finding": "108 N·m"
+        }
+      ]
+    },
+    {
+      "action": "After cover installed wait at least 30 minutes before filling engine oil and at least 3 hours before running (20490). No early running for leak test.",
+      "phase": "action",
+      "id": "H-VALVE-ADJUST-P01-STEP-06",
+      "component_id": "H-VALVE-ADJUST-C01",
+      "location": "1.5L upper cylinder head beneath sealed head cover; two intake and two exhaust valves per cylinder, GHH426977; crank access through right front wheel opening (GHH427005/006).",
+      "source_ids": [
+        "H-OFFLINE-20490"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-VALVE-ADJUST-P01-STEP-06",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-20490"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20490",
+          "section": "Liquid gasket GHH426963",
+          "finding": "Specified 08718-0003/-0004/-0009, exact joint locations and dimensions, clean surfaces; install within 5 min, otherwise remove and reapply; wait ≥30 min oil and ≥3h running."
+        }
+      ]
+    },
+    {
+      "action": "After cure verify no leaks and normal operation; record per-valve readings, adjustment rechecks, cover and connections. Reset code 4 only after plugs plus clearance work complete; noise-triggered adjustment alone cannot reset unrelated codes.",
+      "phase": "action",
+      "id": "H-VALVE-ADJUST-P01-STEP-06-02",
+      "component_id": "H-VALVE-ADJUST-C01",
+      "location": "1.5L upper cylinder head beneath sealed head cover; two intake and two exhaust valves per cylinder, GHH426977; crank access through right front wheel opening (GHH427005/006).",
+      "source_ids": [
+        "H-MM",
+        "H-OFFLINE-20499",
+        "H-OFFLINE-17411"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record all final verification results and any referral; no reset for partial work.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-VALVE-ADJUST-P01-STEP-06",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-MM",
+          "section": "US subcode 4 and margin exceptions",
+          "finding": "Replace plugs and inspect valve clearance under code 4; adjust valves during A/B/1/2/3 if noisy; idle check every 160,000 mi."
+        },
+        {
+          "source_id": "H-OFFLINE-20499",
+          "section": "Valve adjustment GHH426977–982",
+          "finding": "HDS ECT1 <38°C, intake 0.21–0.25 mm, exhaust 0.25–0.29 mm, slight drag, oil nut threads and 14 N·m/recheck; cylinder 1,3,4,2."
+        },
+        {
+          "source_id": "H-OFFLINE-17411",
+          "section": "Cover installation GHH426746–752",
+          "finding": "Gasket seated, damaged plug seals require cover, seal lips oiled, slide to seat and inspect, 2-stage 1–10 sequence final 7 N·m, pipe and holder 12, return pipe/insulator 12, air cleaner stay 24; new break-head band if cut, no air tool."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Qualified technician",
+      "HDS for ECT1",
+      "Feeler gauge set spanning 0.21–0.29 mm",
+      "Crank turning socket",
+      "07MAA-PR70120 locknut wrench and 07MAA-PR70110 adjuster",
+      "Torque wrenches covering 7/12/14/24 N·m",
+      "Correct cover gasket as needed",
+      "Specified liquid gasket",
+      "New break-head band if cut",
+      "Clean oil"
+    ],
+    "optional": [
+      "Parts tray and numbered readings worksheet"
+    ],
+    "formal_measurement_only": [
+      "Approved lift for required right front wheel/undercover removal"
+    ],
+    "verify_on_vehicle": [
+      "Actual cover/gasket, break-head band and hose fitment, crank pulley socket, correct sealant; replace cover only if spark plug seals damaged."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "H-VALVE-ADJUST-PHOTO-ACTION",
+    "H-VALVE-ADJUST-PHOTO-COVER",
+    "H-VALVE-ADJUST-PHOTO-FEELER",
+    "H-VALVE-ADJUST-PHOTO-PIPE",
+    "H-VALVE-ADJUST-PHOTO-SEAL",
+    "H-VALVE-ADJUST-PHOTO-TDC",
+    "H-VALVE-CLEARANCE-PHOTO-ACCESS",
+    "H-VALVE-CLEARANCE-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Cold readings per valve within intake 0.21–0.25/exhaust 0.25–0.29 mm; all disturbed components restored.",
+    "developing_or_attention": "Reading outside range or uneven drag: qualified adjustment and recheck.",
+    "stop_or_professional": "Timing marks wrong, damaged fastener, leaking cover or abnormal running: stop; professional correction.",
+    "misleading_appearances": "Quiet valves may still be too tight; noise alone does not establish clearance.",
+    "inspection_limitations": "Qualified timing and HDS access, exact valve measurement/adjustment, cover sealing and support. Stop misaligned timing or failed seal; no invasive unrelated repair. Actual cover/gasket, break-head band and hose fitment, crank pulley socket, correct sealant; replace cover only if spark plug seals damaged.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "cylinder",
+      "valve_type",
+      "valve_position",
+      "before_mm",
+      "after_mm",
+      "temperature",
+      "locknut_torque",
+      "cover_torque",
+      "sealant_cure"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Qualified technician connects HDS, verifies ECT1 below 38 °C. Remove ignition coils, turbo water return pipe, heat shield, resonator bracket, hoses/harness and head cover as specified in 17410; protect open engine from dirt.",
+      "phase": "action",
+      "id": "H-VALVE-ADJUST-P01-STEP-01",
+      "component_id": "H-VALVE-ADJUST-C01",
+      "location": "Honda valve train under valve cover",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OFFLINE-20498",
+        "H-OFFLINE-20499",
+        "H-OFFLINE-20507",
+        "H-OFFLINE-17410",
+        "H-OFFLINE-17411",
+        "H-OFFLINE-20490"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Remove right front wheel and undercover as required for timing access. Rotate crank clockwise to No.1 TDC white pulley mark aligned to pointer and VTC A UP at top, VTC timing marks aligned (20507). If timing incorrect, stop for diagnosis.",
+      "phase": "action",
+      "id": "H-VALVE-ADJUST-P01-STEP-02",
+      "component_id": "H-VALVE-ADJUST-C01",
+      "location": "Honda valve train under valve cover",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OFFLINE-20498",
+        "H-OFFLINE-20499",
+        "H-OFFLINE-20507",
+        "H-OFFLINE-17410",
+        "H-OFFLINE-17411",
+        "H-OFFLINE-20490"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Measure each intake/exhaust valve at adjusting screw-to-stem interface with feeler gauge, slight drag. Intake 0.21–0.25 mm, exhaust 0.25–0.29 mm. Rotate clockwise through No.3, No.4, No.2 VTC marks at top and repeat. Record individual readings.",
+      "phase": "action",
+      "id": "H-VALVE-ADJUST-P01-STEP-03",
+      "component_id": "H-VALVE-ADJUST-C01",
+      "location": "Honda valve train under valve cover",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OFFLINE-20498",
+        "H-OFFLINE-20499",
+        "H-OFFLINE-20507",
+        "H-OFFLINE-17410",
+        "H-OFFLINE-17411",
+        "H-OFFLINE-20490"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "If out of range, use locknut wrench and adjuster; turn screw to correct slight drag, oil nut threads, tighten 14 N·m and recheck. Do not adjust based solely on noise.",
+      "phase": "action",
+      "id": "H-VALVE-ADJUST-P01-STEP-04",
+      "component_id": "H-VALVE-ADJUST-C01",
+      "location": "Honda valve train under valve cover",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OFFLINE-20498",
+        "H-OFFLINE-20499",
+        "H-OFFLINE-20507",
+        "H-OFFLINE-17410",
+        "H-OFFLINE-17411",
+        "H-OFFLINE-20490"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Restore head cover per 17411: clean groove/gasket; replace gasket as needed, replace cover if plug seals damaged. Apply liquid gasket at specified cam chain case, fuel pump base and head mating areas (GHH426747); oil plug-seal lips, seat cover. Two-stage bolt sequence 1–10 per GHH426748, final 7 N·m. In figure with oil cap upper-left: bottom row 1,3,7 from left to right; top row 8,4,2,6 left to right; remaining left-side upper 10, lower 5, right-side 9. Use exact figure rather than guess orientation. Restore bypass solenoid pipe bolts 12 N·m (GHH426749), harness holder bolt 12 N·m (GHH426750), water return pipe/heat insulator bolts 12 N·m and air cleaner stay bolt 24 N·m (GHH426752); renew break-head band if cut, hand tighten until break-head separates and stopper contacts housing (GHH426751); restore hoses, connectors and coils. Coil bolts 12 N·m. Observe sealant wait before running; verify no leaks or abnormal operation. Code 4 is only complete with plugs and valve work done.",
+      "phase": "action",
+      "id": "H-VALVE-ADJUST-P01-STEP-05",
+      "component_id": "H-VALVE-ADJUST-C01",
+      "location": "Honda valve train under valve cover",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OFFLINE-20498",
+        "H-OFFLINE-20499",
+        "H-OFFLINE-20507",
+        "H-OFFLINE-17410",
+        "H-OFFLINE-17411",
+        "H-OFFLINE-20490"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Factory liquid-gasket article 20490: specified Honda sealants 08718-0003, -0004 or -0009; remove residue and clean mating surfaces, install within 5 minutes, wait at least 30 minutes before filling oil and at least 3 hours before engine operation. Observe exact bead location and cover sequence in applicable head-cover installation illustration.",
+      "phase": "action",
+      "id": "H-VALVE-ADJUST-P01-STEP-06",
+      "component_id": "H-VALVE-ADJUST-C01",
+      "location": "Honda valve train under valve cover",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OFFLINE-20498",
+        "H-OFFLINE-20499",
+        "H-OFFLINE-20507",
+        "H-OFFLINE-17410",
+        "H-OFFLINE-17411",
+        "H-OFFLINE-20490"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "cylinder",
+    "valve_type",
+    "valve_position",
+    "before_mm",
+    "after_mm",
+    "temperature",
+    "locknut_torque",
+    "cover_torque",
+    "sealant_cure"
+  ],
+  "measurement_plan": {
+    "instrument": "Feeler gauge 0.21–0.29 mm range; HDS ECT1",
+    "setup": "Professional, ECT1 <38°C, each cylinder at specified TDC sequence 1,3,4,2",
+    "placement_and_technique": "Slide flat gauge between adjusting screw and valve stem. Slight drag, not wedged; measure all intake/exhaust valves. After adjustment hold screw while tightening locknut and recheck.",
+    "record_individually": "Cylinder, valve type/position, before/after mm, ECT1",
+    "interpretation": "Intake 0.21–0.25 mm; exhaust 0.25–0.29 mm.",
+    "measurement_errors": "Wrong TDC, warm head, forcing or angling gauge, locknut shifting screw",
+    "source_ids": [
+      "H-OFFLINE-20499",
+      "H-OFFLINE-20507"
+    ],
+    "owner_path": "Professional."
+  },
+  "completion_pass_status": "B13 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "cylinder",
+      "valve_type",
+      "valve_position",
+      "before_mm",
+      "after_mm",
+      "temperature",
+      "locknut_torque",
+      "cover_torque",
+      "sealant_cure"
+    ],
+    "required_outcome": "All applicable actions and actual required measurements/final checks complete, including conditional learning or sealant cure if applicable.",
+    "final_checks": [
+      "After cure verify no leaks and normal operation; record per-valve readings, adjustment rechecks, cover and connections. Reset code 4 only after plugs plus clearance work complete; noise-triggered adjustment alone cannot reset unrelated codes."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

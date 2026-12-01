@@ -1,0 +1,329 @@
+{
+  "title": "Wiper blade inspection",
+  "group": 6,
+  "location": "Front windshield arms, Honda rear window arm",
+  "tools": "Correct insert or blade only if replacement needed; Soft towel to protect glass; Washer fluid for test",
+  "steps": [
+    "Wet front/rear glass, observe streaks, noise, missed areas, hard edges and cracks. Hard rubber can scratch glass. Replace only if deteriorated; satisfactory blades need no removal.",
+    "For fitted OEM front insert lift driver arm first then passenger; hold release tab, slide holder off, cushion glass and control bare arm.",
+    "Unfasten rubber from bottom end cap, slide out in opposite direction, insert correct new rubber from bottom and seat tab in indent.",
+    "Reinstall holder and lock tab; lower passenger first then driver.",
+    "For OEM rear insert raise arm, pivot bottom of holder to release, slide blade out, transfer retainers to correct new rubber and slide into holder.",
+    "Secure and reattach rear holder. Lower arm gently and test all changed blades on wetted glass."
+  ],
+  "acceptable": "Smooth wipe, no streaks or chatter",
+  "developing": "Streaking, skipping or split rubber",
+  "stop": "Detached blade, severe visibility loss; replace before driving in rain",
+  "measurement": "Qualitative; actual installed lengths",
+  "unresolved": "Installed front/rear blade attachment, rubber length/profile; only replace if needed.",
+  "kind": "inspection",
+  "suitability": "beginner visual",
+  "consumables": "Correct matching rubber/blade, retainers if applicable, only if deteriorated.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "H-WIPERS-P01",
+  "operation_id": "H-WIPERS",
+  "component_id": "H-WIPERS-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OM"
+  ],
+  "vehicle_specific_evidence": "H-OM, pp592–595: manufacturer text/illustration reviewed; educational handling and safety guidance identified separately.",
+  "verification": "systematic_batch_B14_completed_with_external_dependencies",
+  "execution_readiness": "owner",
+  "schedule": "Owner periodic check at least every six months (H-OM p566), not an independent Minder code.",
+  "purpose": "Wiper blade inspection to maintain intended function and document condition or completed service.",
+  "preparation": "Wet glass, correct blade/interface, power OFF before lifting arms.",
+  "final_checks": [
+    "Blades latched, arms restored, wet-glass sweep and washer check."
+  ],
+  "common_mistakes": [
+    "Letting spring-loaded bare arm hit glass",
+    "dry wiping",
+    "reversing front arm lowering order."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "H-WIPERS-I01",
+  "scope_class": "supporting_owner_care_or_prerequisite",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Wet front/rear glass, observe streaks, noise, missed areas, hard edges and cracks. Hard rubber can scratch glass. Replace only if deteriorated; satisfactory blades need no removal.",
+      "phase": "action",
+      "id": "H-WIPERS-P01-STEP-01",
+      "component_id": "H-WIPERS-C01",
+      "location": "Front windshield arms, Honda rear window arm",
+      "source_ids": [
+        "H-OM"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Control raised bare arm and protect glass; front driver first to lift, passenger first to lower.",
+      "record_fields": [],
+      "legacy_step_id": "H-WIPERS-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "p566",
+          "finding": "Periodic exterior lights monthly; wiper blades at least every six months; daily inspections before trips/washing/refueling."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "pp592–595",
+          "finding": "Front driver first then passenger, tab release, bottom end cap, new insert from bottom and indent engagement, lower passenger then driver; rear holder pivot and transfer retainers."
+        }
+      ]
+    },
+    {
+      "action": "For fitted OEM front insert lift driver arm first then passenger; hold release tab, slide holder off, cushion glass and control bare arm.",
+      "phase": "action",
+      "id": "H-WIPERS-P01-STEP-01-02",
+      "component_id": "H-WIPERS-C01",
+      "location": "Front windshield arms, Honda rear window arm",
+      "source_ids": [
+        "H-OM"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Control raised bare arm and protect glass; front driver first to lift, passenger first to lower.",
+      "record_fields": [],
+      "legacy_step_id": "H-WIPERS-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "pp592–595",
+          "finding": "Front driver first then passenger, tab release, bottom end cap, new insert from bottom and indent engagement, lower passenger then driver; rear holder pivot and transfer retainers."
+        }
+      ]
+    },
+    {
+      "action": "Unfasten rubber from bottom end cap, slide out in opposite direction, insert correct new rubber from bottom and seat tab in indent.",
+      "phase": "action",
+      "id": "H-WIPERS-P01-STEP-01-03",
+      "component_id": "H-WIPERS-C01",
+      "location": "Front windshield arms, Honda rear window arm",
+      "source_ids": [
+        "H-OM"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Control raised bare arm and protect glass; front driver first to lift, passenger first to lower.",
+      "record_fields": [],
+      "legacy_step_id": "H-WIPERS-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "pp592–595",
+          "finding": "Front driver first then passenger, tab release, bottom end cap, new insert from bottom and indent engagement, lower passenger then driver; rear holder pivot and transfer retainers."
+        }
+      ]
+    },
+    {
+      "action": "Reinstall holder and lock tab; lower passenger first then driver.",
+      "phase": "action",
+      "id": "H-WIPERS-P01-STEP-01-04",
+      "component_id": "H-WIPERS-C01",
+      "location": "Front windshield arms, Honda rear window arm",
+      "source_ids": [
+        "H-OM"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Control raised bare arm and protect glass; front driver first to lift, passenger first to lower.",
+      "record_fields": [],
+      "legacy_step_id": "H-WIPERS-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "pp592–595",
+          "finding": "Front driver first then passenger, tab release, bottom end cap, new insert from bottom and indent engagement, lower passenger then driver; rear holder pivot and transfer retainers."
+        }
+      ]
+    },
+    {
+      "action": "For OEM rear insert raise arm, pivot bottom of holder to release, slide blade out, transfer retainers to correct new rubber and slide into holder.",
+      "phase": "action",
+      "id": "H-WIPERS-P01-STEP-02",
+      "component_id": "H-WIPERS-C01",
+      "location": "Front windshield arms, Honda rear window arm",
+      "source_ids": [
+        "H-OM"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Control raised bare arm and protect glass; front driver first to lift, passenger first to lower.",
+      "record_fields": [],
+      "legacy_step_id": "H-WIPERS-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "pp592–595",
+          "finding": "Front driver first then passenger, tab release, bottom end cap, new insert from bottom and indent engagement, lower passenger then driver; rear holder pivot and transfer retainers."
+        }
+      ]
+    },
+    {
+      "action": "Secure and reattach rear holder. Lower arm gently and test all changed blades on wetted glass.",
+      "phase": "action",
+      "id": "H-WIPERS-P01-STEP-02-02",
+      "component_id": "H-WIPERS-C01",
+      "location": "Front windshield arms, Honda rear window arm",
+      "source_ids": [
+        "H-OM"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Verify actual final outcome; record abnormality and any unresolved access.",
+      "prerequisites": [],
+      "precaution": "Control raised bare arm and protect glass; front driver first to lift, passenger first to lower.",
+      "record_fields": [],
+      "legacy_step_id": "H-WIPERS-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "pp592–595",
+          "finding": "Front driver first then passenger, tab release, bottom end cap, new insert from bottom and indent engagement, lower passenger then driver; rear holder pivot and transfer retainers."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Correct insert or blade only if replacement needed",
+      "Soft towel to protect glass",
+      "Washer fluid for test"
+    ],
+    "optional": [
+      "Light"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [
+      "Installed front/rear blade attachment, rubber length/profile; only replace if needed."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "H-WIPERS-PHOTO-ACCESS",
+    "H-WIPERS-PHOTO-BAD",
+    "H-WIPERS-PHOTO-DETAIL1",
+    "H-WIPERS-PHOTO-LOC",
+    "H-WIPERS-PHOTO-OK",
+    "H-WIPERS-PHOTO-WARN"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Continuous flexible edge wipes wet glass evenly without skipping; holder retained.",
+    "developing_or_attention": "Streaks, chatter, split ends, hardened edge or missed band: clean and replace if persists.",
+    "stop_or_professional": "Loose holder or impaired visibility: correct before driving in wet conditions.",
+    "misleading_appearances": "Dry-glass chatter is not a meaningful wet test; dirt/wax may streak sound blade.",
+    "inspection_limitations": "Installed front/rear blade attachment, rubber length/profile; only replace if needed. Confirm installed blade attachment; no forced arm lift.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "blade_position",
+      "edge",
+      "retainer",
+      "wet_test"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Check wetted front/rear glass for streaks, noise and missed areas, rubber cracks or hardened edge. Front OEM insert: raise driver side first then passenger, hold tab up, slide holder off arm; protect glass. Unfasten rubber from bottom end cap, slide out opposite direction. Insert new rubber from bottom, tab seated in indent, install holder and lock tab. Lower passenger first then driver.",
+      "phase": "action",
+      "id": "H-WIPERS-P01-STEP-01",
+      "component_id": "H-WIPERS-C01",
+      "location": "Front windshield arms, Honda rear window arm",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OM"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Rear OEM insert: raise arm, pivot bottom of holder to release, slide blade out, transfer retainers onto correct new rubber, slide into holder, secure and reattach. Do not drop bare arms; test on wetted glass.",
+      "phase": "action",
+      "id": "H-WIPERS-P01-STEP-02",
+      "component_id": "H-WIPERS-C01",
+      "location": "Front windshield arms, Honda rear window arm",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OM"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "blade_position",
+    "edge",
+    "retainer",
+    "wet_test"
+  ],
+  "completion_pass_status": "B14 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "blade_position",
+      "edge",
+      "retainer",
+      "wet_test"
+    ],
+    "required_outcome": "Perform actual applicable operation and all required observations/checks; record omissions, abnormalities and legitimate nonapplicability rather than claiming satisfactory.",
+    "final_checks": [
+      "Blades latched, arms restored, wet-glass sweep and washer check."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

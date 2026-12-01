@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:17.12-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: garage
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: garage
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD","pg_isready","-U","garage","-d","garage"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://garage:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/garage
+    ports:
+      - "${GARAGE_BIND:-127.0.0.1}:${GARAGE_PORT:-8030}:3000"
+    volumes:
+      - media:/app/media
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/api/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  media:
+  database:

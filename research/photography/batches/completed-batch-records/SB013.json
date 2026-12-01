@@ -1,0 +1,1837 @@
+{
+  "id": "SB013",
+  "subject": "CV and steering rack boots",
+  "applicability": "Exact/compatible routing, universal boot condition and inner/outer identification",
+  "requirement_ids": [
+    "T-CV-BOOT-PHOTO-LOC",
+    "T-CV-BOOT-PHOTO-ACCESS",
+    "T-CV-BOOT-PHOTO-INNER",
+    "T-RACK-BOOT-PHOTO-LOC",
+    "T-RACK-BOOT-PHOTO-ACCESS",
+    "H-CV-BOOT-PHOTO-LOC",
+    "H-CV-BOOT-PHOTO-ACCESS",
+    "H-CV-BOOT-PHOTO-INNER",
+    "H-RACK-BOOT-PHOTO-LOC",
+    "H-RACK-BOOT-PHOTO-ACCESS",
+    "T-CV-BOOT-PHOTO-DETAIL1",
+    "H-CV-BOOT-PHOTO-DETAIL1"
+  ],
+  "status": "Verified — targeted pass complete",
+  "items": [
+    {
+      "requirement_id": "T-CV-BOOT-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well.",
+      "initial_batch_id": "PB024",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Generic both-end distinction and hybrid factory figures available; exact installed hybrid axle layout/access still missing.",
+      "added_reference_ids": [
+        "PR0418"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-CV-BOOT-PHOTO-LOC",
+        "batch_id": "PB024",
+        "priority": "P1",
+        "operation_id": "T-CV-BOOT",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Front LH/RH halfshafts from P710 hybrid transaxle to hubs; 4 boots total, no rear driven shafts. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+              "Front LH/RH halfshafts from P710 transaxle to wheel hubs; both inboard and outboard accordion boots, clamps at both ends."
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-CV-BOOT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0191",
+              "PR0193",
+              "PC0035",
+              "PC0036"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0191: Close-up from wheel well: large outer boot folds intact, large and small metal bands, shaft label, lower control arm and brake hose.",
+              "PR0193: Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close-up from wheel well: large outer boot folds intact, large and small metal bands, shaft label, lower control arm and brake hose.",
+              "Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Real CV halfshaft accordion boot visible; transferable generic component-condition education only, not fitment or access.",
+              "Government training photo generic FWD layout, not target fitment."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close-up from wheel well: large outer boot folds intact, large and small metal bands, shaft label, lower control arm and brake hose.",
+              "Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0172",
+              "PS0174",
+              "PS0179",
+              "PS0180"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.team-bhp.com/sites/default/files/pictures2021/2024_toyota_camry_engine_02.jpg",
+              "PDF page 12 (printed page 7), top photo only"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Vehicle-specific Camry Hybrid front and CR-V AWD front/rear image searches, manual and OEM Honda front/rear catalog diagrams inspected; 2017–22 Honda lift guide page 4 original axle photo reviewed.",
+              "Hawaii inspection training PDF pages 12–13 top FWD/bottom independent rear labelled photos inspected. Toyota 4Runner TSB page 2 actual clamp leak; generic Team-BHP, Maurice Hamel and Caradisiac photos inspected.",
+              "Previously bundled cracked boot PR0022 retained. Annotated Go-Parts and unusually rendered Parts Pioneer images rejected because authenticity/source not established; exact through-tear and loose band evidence remains partial."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0191",
+              "PR0193"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0191",
+          "PR0193"
+        ],
+        "candidate_reference_ids": [
+          "PC0035",
+          "PC0036"
+        ],
+        "search_attempts": [
+          "Vehicle-specific Camry Hybrid front and CR-V AWD front/rear image searches, manual and OEM Honda front/rear catalog diagrams inspected; 2017–22 Honda lift guide page 4 original axle photo reviewed.",
+          "Hawaii inspection training PDF pages 12–13 top FWD/bottom independent rear labelled photos inspected. Toyota 4Runner TSB page 2 actual clamp leak; generic Team-BHP, Maurice Hamel and Caradisiac photos inspected.",
+          "Previously bundled cracked boot PR0022 retained. Annotated Go-Parts and unusually rendered Parts Pioneer images rejected because authenticity/source not established; exact through-tear and loose band evidence remains partial."
+        ],
+        "remaining_gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-CV-BOOT-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well.",
+      "initial_batch_id": "PB024",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Generic both-end distinction and hybrid factory figures available; exact installed hybrid axle layout/access still missing.",
+      "added_reference_ids": [
+        "PR0418"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-CV-BOOT-PHOTO-ACCESS",
+        "batch_id": "PB024",
+        "priority": "P1",
+        "operation_id": "T-CV-BOOT",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Front LH/RH halfshafts from P710 hybrid transaxle to hubs; 4 boots total, no rear driven shafts. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-CV-BOOT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0191",
+              "PR0193",
+              "PC0035",
+              "PC0036"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0191: Close-up from wheel well: large outer boot folds intact, large and small metal bands, shaft label, lower control arm and brake hose.",
+              "PR0193: Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close-up from wheel well: large outer boot folds intact, large and small metal bands, shaft label, lower control arm and brake hose.",
+              "Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Real CV halfshaft accordion boot visible; transferable generic component-condition education only, not fitment or access.",
+              "Government training photo generic FWD layout, not target fitment."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close-up from wheel well: large outer boot folds intact, large and small metal bands, shaft label, lower control arm and brake hose.",
+              "Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0172",
+              "PS0174",
+              "PS0179",
+              "PS0180"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.team-bhp.com/sites/default/files/pictures2021/2024_toyota_camry_engine_02.jpg",
+              "PDF page 12 (printed page 7), top photo only"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Vehicle-specific Camry Hybrid front and CR-V AWD front/rear image searches, manual and OEM Honda front/rear catalog diagrams inspected; 2017–22 Honda lift guide page 4 original axle photo reviewed.",
+              "Hawaii inspection training PDF pages 12–13 top FWD/bottom independent rear labelled photos inspected. Toyota 4Runner TSB page 2 actual clamp leak; generic Team-BHP, Maurice Hamel and Caradisiac photos inspected.",
+              "Previously bundled cracked boot PR0022 retained. Annotated Go-Parts and unusually rendered Parts Pioneer images rejected because authenticity/source not established; exact through-tear and loose band evidence remains partial."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0191",
+              "PR0193"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0191",
+          "PR0193"
+        ],
+        "candidate_reference_ids": [
+          "PC0035",
+          "PC0036"
+        ],
+        "search_attempts": [
+          "Vehicle-specific Camry Hybrid front and CR-V AWD front/rear image searches, manual and OEM Honda front/rear catalog diagrams inspected; 2017–22 Honda lift guide page 4 original axle photo reviewed.",
+          "Hawaii inspection training PDF pages 12–13 top FWD/bottom independent rear labelled photos inspected. Toyota 4Runner TSB page 2 actual clamp leak; generic Team-BHP, Maurice Hamel and Caradisiac photos inspected.",
+          "Previously bundled cracked boot PR0022 retained. Annotated Go-Parts and unusually rendered Parts Pioneer images rejected because authenticity/source not established; exact through-tear and loose band evidence remains partial."
+        ],
+        "remaining_gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-CV-BOOT-PHOTO-INNER",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well.",
+      "initial_batch_id": "PB024",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by appropriate general educational photographs",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0418"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-CV-BOOT-PHOTO-INNER",
+        "batch_id": "PB024",
+        "priority": "P1",
+        "operation_id": "T-CV-BOOT",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Inner CV boot vs outer CV boot",
+              "Wide view of both ends of shaft"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-CV-BOOT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0192",
+              "PR0193",
+              "PC0035",
+              "PC0036"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0192: Black accordion boot between cylindrical differential-side joint and shaft, two shiny metal bands and visible surrounding structure.",
+              "PR0193: Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black accordion boot between cylindrical differential-side joint and shaft, two shiny metal bands and visible surrounding structure.",
+              "Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Real CV halfshaft accordion boot visible; transferable generic component-condition education only, not fitment or access.",
+              "Government training photo generic FWD layout, not target fitment."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black accordion boot between cylindrical differential-side joint and shaft, two shiny metal bands and visible surrounding structure.",
+              "Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0173",
+              "PS0174",
+              "PS0179",
+              "PS0180"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://static.wixstatic.com/media/6e2736_824ae30d24a94470a2e4beeb30d259c8~mv2.jpeg/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_auto/6e2736_824ae30d24a94470a2e4beeb30d259c8~mv2.jpeg",
+              "PDF page 12 (printed page 7), top photo only"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Vehicle-specific Camry Hybrid front and CR-V AWD front/rear image searches, manual and OEM Honda front/rear catalog diagrams inspected; 2017–22 Honda lift guide page 4 original axle photo reviewed.",
+              "Hawaii inspection training PDF pages 12–13 top FWD/bottom independent rear labelled photos inspected. Toyota 4Runner TSB page 2 actual clamp leak; generic Team-BHP, Maurice Hamel and Caradisiac photos inspected.",
+              "Previously bundled cracked boot PR0022 retained. Annotated Go-Parts and unusually rendered Parts Pioneer images rejected because authenticity/source not established; exact through-tear and loose band evidence remains partial."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0192",
+              "PR0193"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0192",
+          "PR0193"
+        ],
+        "candidate_reference_ids": [
+          "PC0035",
+          "PC0036"
+        ],
+        "search_attempts": [
+          "Vehicle-specific Camry Hybrid front and CR-V AWD front/rear image searches, manual and OEM Honda front/rear catalog diagrams inspected; 2017–22 Honda lift guide page 4 original axle photo reviewed.",
+          "Hawaii inspection training PDF pages 12–13 top FWD/bottom independent rear labelled photos inspected. Toyota 4Runner TSB page 2 actual clamp leak; generic Team-BHP, Maurice Hamel and Caradisiac photos inspected.",
+          "Previously bundled cracked boot PR0022 retained. Annotated Go-Parts and unusually rendered Parts Pioneer images rejected because authenticity/source not established; exact through-tear and loose band evidence remains partial."
+        ],
+        "remaining_gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-RACK-BOOT-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle.",
+      "initial_batch_id": "PB021",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-RACK-BOOT-PHOTO-LOC",
+        "batch_id": "PB021",
+        "priority": "P1",
+        "operation_id": "T-RACK-BOOT",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Stationary accordion bellows on both ends of steering gearbox, inner tie rods passing through; not rotating CV boots. GTY774416: left/right boots, clamps and clips.",
+              "Accordion boots on both ends of steering rack; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-RACK-BOOT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0158",
+              "PR0159",
+              "PR0170",
+              "PR0174"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0158: Side-on photograph of elongated aluminum rack, electrical motor, wiring and one bellows; four round mounting holes visible on opposite face.",
+              "PR0159: Close-up black end of motor, metallic cylinder, harness and intact black accordion bellows beside round mount bushing.",
+              "PR0170: Black accordion folds and narrow metal clamp around nonrotating inner tie rod; curved suspension member and separate CV boot visible behind.",
+              "PR0174: Wide underbody view shows small horizontal rack bellows to right of much larger rotating CV boot, tie rod near wheel, and nearby control arm."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Side-on photograph of elongated aluminum rack, electrical motor, wiring and one bellows; four round mounting holes visible on opposite face.",
+              "Close-up black end of motor, metallic cylinder, harness and intact black accordion bellows beside round mount bushing.",
+              "Black accordion folds and narrow metal clamp around nonrotating inner tie rod; curved suspension member and separate CV boot visible behind.",
+              "Wide underbody view shows small horizontal rack bellows to right of much larger rotating CV boot, tie rod near wheel, and nearby control arm."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Advertised 2018–21 Camry but dealer catalog lists multiple 44250 variants for AXVH70 LE; photographed JG code not verified to exact OEM assembly.",
+              "Camry generation general identification; exact part variant not verified.",
+              "Actual stationary steering rack bellows with tie rod passing through narrow end; generic component condition, not exact installed vehicle fitment.",
+              "Actual stationary steering rack bellows with tie rod passing through narrow end; generic component condition, not exact installed vehicle fitment."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Side-on photograph of elongated aluminum rack, electrical motor, wiring and one bellows; four round mounting holes visible on opposite face.",
+              "Close-up black end of motor, metallic cylinder, harness and intact black accordion bellows beside round mount bushing.",
+              "Black accordion folds and narrow metal clamp around nonrotating inner tie rod; curved suspension member and separate CV boot visible behind.",
+              "Wide underbody view shows small horizontal rack bellows to right of much larger rotating CV boot, tie rod near wheel, and nearby control arm."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0141",
+              "PS0141",
+              "PS0150",
+              "PS0153"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://sfvauto.s3-us-west-1.amazonaws.com/sfv/images/51143_toyota-camry-rack-and-pinion-steering-gear-2018-2019-2020-2021-jg402-00314-oem-LBw0NEfvQZ.jpg",
+              "https://sfvauto.s3-us-west-1.amazonaws.com/sfv/images/51143_toyota-camry-rack-and-pinion-steering-gear-2018-2019-2020-2021-jg402-00314-oem-K1LD8STCe7.jpg",
+              "https://www.send-freedom.com/wp-content/uploads/2021/06/img_2744-scaled.jpg",
+              "https://picture1.goo-net.com/shop/012/0121046/M/0121046_20200416105747_732_P_Pit_Blog_04.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact 2018–2024 Camry Hybrid and 2017–2022 CR-V installed rack boot image searches: no verified target underbody view; earlier Toyota service manual (GTY774416) and Honda parts diagram checked; target fitment variants prevent exact claims.",
+              "Independent Freedom and Japanese Goo-net workshop galleries inspected for narrow and large clamps and distinction from CV boot; SGAF and Stayer condition photos compared; Goo-net torn boot independently confirms open failure."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0158",
+              "PR0159",
+              "PR0170",
+              "PR0174"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0158",
+          "PR0159",
+          "PR0170",
+          "PR0174"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Exact 2018–2024 Camry Hybrid and 2017–2022 CR-V installed rack boot image searches: no verified target underbody view; earlier Toyota service manual (GTY774416) and Honda parts diagram checked; target fitment variants prevent exact claims.",
+          "Independent Freedom and Japanese Goo-net workshop galleries inspected for narrow and large clamps and distinction from CV boot; SGAF and Stayer condition photos compared; Goo-net torn boot independently confirms open failure."
+        ],
+        "remaining_gap": "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-RACK-BOOT-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle.",
+      "initial_batch_id": "PB021",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-RACK-BOOT-PHOTO-ACCESS",
+        "batch_id": "PB021",
+        "priority": "P1",
+        "operation_id": "T-RACK-BOOT",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Stationary accordion bellows on both ends of steering gearbox, inner tie rods passing through; not rotating CV boots. GTY774416: left/right boots, clamps and clips.",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-RACK-BOOT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0158",
+              "PR0159",
+              "PR0170",
+              "PR0174"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0158: Side-on photograph of elongated aluminum rack, electrical motor, wiring and one bellows; four round mounting holes visible on opposite face.",
+              "PR0159: Close-up black end of motor, metallic cylinder, harness and intact black accordion bellows beside round mount bushing.",
+              "PR0170: Black accordion folds and narrow metal clamp around nonrotating inner tie rod; curved suspension member and separate CV boot visible behind.",
+              "PR0174: Wide underbody view shows small horizontal rack bellows to right of much larger rotating CV boot, tie rod near wheel, and nearby control arm."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Side-on photograph of elongated aluminum rack, electrical motor, wiring and one bellows; four round mounting holes visible on opposite face.",
+              "Close-up black end of motor, metallic cylinder, harness and intact black accordion bellows beside round mount bushing.",
+              "Black accordion folds and narrow metal clamp around nonrotating inner tie rod; curved suspension member and separate CV boot visible behind.",
+              "Wide underbody view shows small horizontal rack bellows to right of much larger rotating CV boot, tie rod near wheel, and nearby control arm."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Advertised 2018–21 Camry but dealer catalog lists multiple 44250 variants for AXVH70 LE; photographed JG code not verified to exact OEM assembly.",
+              "Camry generation general identification; exact part variant not verified.",
+              "Actual stationary steering rack bellows with tie rod passing through narrow end; generic component condition, not exact installed vehicle fitment.",
+              "Actual stationary steering rack bellows with tie rod passing through narrow end; generic component condition, not exact installed vehicle fitment."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Side-on photograph of elongated aluminum rack, electrical motor, wiring and one bellows; four round mounting holes visible on opposite face.",
+              "Close-up black end of motor, metallic cylinder, harness and intact black accordion bellows beside round mount bushing.",
+              "Black accordion folds and narrow metal clamp around nonrotating inner tie rod; curved suspension member and separate CV boot visible behind.",
+              "Wide underbody view shows small horizontal rack bellows to right of much larger rotating CV boot, tie rod near wheel, and nearby control arm."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0141",
+              "PS0141",
+              "PS0150",
+              "PS0153"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://sfvauto.s3-us-west-1.amazonaws.com/sfv/images/51143_toyota-camry-rack-and-pinion-steering-gear-2018-2019-2020-2021-jg402-00314-oem-LBw0NEfvQZ.jpg",
+              "https://sfvauto.s3-us-west-1.amazonaws.com/sfv/images/51143_toyota-camry-rack-and-pinion-steering-gear-2018-2019-2020-2021-jg402-00314-oem-K1LD8STCe7.jpg",
+              "https://www.send-freedom.com/wp-content/uploads/2021/06/img_2744-scaled.jpg",
+              "https://picture1.goo-net.com/shop/012/0121046/M/0121046_20200416105747_732_P_Pit_Blog_04.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact 2018–2024 Camry Hybrid and 2017–2022 CR-V installed rack boot image searches: no verified target underbody view; earlier Toyota service manual (GTY774416) and Honda parts diagram checked; target fitment variants prevent exact claims.",
+              "Independent Freedom and Japanese Goo-net workshop galleries inspected for narrow and large clamps and distinction from CV boot; SGAF and Stayer condition photos compared; Goo-net torn boot independently confirms open failure."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0158",
+              "PR0159",
+              "PR0170",
+              "PR0174"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0158",
+          "PR0159",
+          "PR0170",
+          "PR0174"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Exact 2018–2024 Camry Hybrid and 2017–2022 CR-V installed rack boot image searches: no verified target underbody view; earlier Toyota service manual (GTY774416) and Honda parts diagram checked; target fitment variants prevent exact claims.",
+          "Independent Freedom and Japanese Goo-net workshop galleries inspected for narrow and large clamps and distinction from CV boot; SGAF and Stayer condition photos compared; Goo-net torn boot independently confirms open failure."
+        ],
+        "remaining_gap": "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-CV-BOOT-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well.",
+      "initial_batch_id": "PB024",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Compatible removed front axle and supplemental rear axle photographs available; mounted front/rear access and all four actual shafts not shown.",
+      "added_reference_ids": [
+        "PR0419",
+        "PR0420"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-CV-BOOT-PHOTO-LOC",
+        "batch_id": "PB024",
+        "priority": "P1",
+        "operation_id": "H-CV-BOOT",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Front LH/RH halfshafts from CVT/front drive to hubs, AWD rear LH/RH halfshafts from rear differential to hubs; 8 boots total. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+              "Inner and outer boots on front halfshafts; Honda AWD also rear halfshafts; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-CV-BOOT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0191",
+              "PR0193",
+              "PR0194",
+              "PR0197",
+              "PR0198",
+              "PR0199"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0191: Close-up from wheel well: large outer boot folds intact, large and small metal bands, shaft label, lower control arm and brake hose.",
+              "PR0193: Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable.",
+              "PR0194: Sepia underbody photograph labels rear differential 1, longitudinal driveshaft 2, inner boot 3, outer boot 4 and transverse halfshafts 5.",
+              "PR0197: Page 4 top shows original boot beside brake rotor and hub during disassembly; wide boot band visible."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close-up from wheel well: large outer boot folds intact, large and small metal bands, shaft label, lower control arm and brake hose.",
+              "Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable.",
+              "Sepia underbody photograph labels rear differential 1, longitudinal driveshaft 2, inner boot 3, outer boot 4 and transverse halfshafts 5.",
+              "Page 4 top shows original boot beside brake rotor and hub during disassembly; wide boot band visible.",
+              "Left and right rear halfshaft exploded; boot item 1/2, large band 7 and small band 8, inner and outer joints 5/6.",
+              "Exploded left/right front halfshaft, inner/outer boot folds, bands 8–11 and intermediate shaft 13."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Real CV halfshaft accordion boot visible; transferable generic component-condition education only, not fitment or access.",
+              "Government training photo generic FWD layout, not target fitment.",
+              "Independent rear suspension with differential and transverse CV axles; generic layout only.",
+              "Guide explicitly 2017–2022 CR-V; specific donor drivetrain and trim not stated. Original front assembly shown prior to modification.",
+              "2021 EX-L AWD KA CVT parts diagram; relevant AWD assembly, unknown trim and factory.",
+              "2021 EX-L AWD KA CVT parts diagram; relevant AWD assembly, unknown trim and factory."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close-up from wheel well: large outer boot folds intact, large and small metal bands, shaft label, lower control arm and brake hose.",
+              "Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable.",
+              "Sepia underbody photograph labels rear differential 1, longitudinal driveshaft 2, inner boot 3, outer boot 4 and transverse halfshafts 5.",
+              "Page 4 top shows original boot beside brake rotor and hub during disassembly; wide boot band visible.",
+              "Left and right rear halfshaft exploded; boot item 1/2, large band 7 and small band 8, inner and outer joints 5/6.",
+              "Exploded left/right front halfshaft, inner/outer boot folds, bands 8–11 and intermediate shaft 13."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0172",
+              "PS0174",
+              "PS0174",
+              "PS0170",
+              "PS0177",
+              "PS0178"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.team-bhp.com/sites/default/files/pictures2021/2024_toyota_camry_engine_02.jpg",
+              "PDF page 12 (printed page 7), top photo only",
+              "PDF page 13 (printed page 8), bottom photo only",
+              "PDF page 4, top photograph before spacer installation",
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/23cc5843a69de046783fbcfbaa6fe19d.png",
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/3b40644ac5a1978ade529e556141ec16.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Vehicle-specific Camry Hybrid front and CR-V AWD front/rear image searches, manual and OEM Honda front/rear catalog diagrams inspected; 2017–22 Honda lift guide page 4 original axle photo reviewed.",
+              "Hawaii inspection training PDF pages 12–13 top FWD/bottom independent rear labelled photos inspected. Toyota 4Runner TSB page 2 actual clamp leak; generic Team-BHP, Maurice Hamel and Caradisiac photos inspected.",
+              "Previously bundled cracked boot PR0022 retained. Annotated Go-Parts and unusually rendered Parts Pioneer images rejected because authenticity/source not established; exact through-tear and loose band evidence remains partial."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0191",
+              "PR0193",
+              "PR0194",
+              "PR0197",
+              "PR0198",
+              "PR0199"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0191",
+          "PR0193",
+          "PR0194",
+          "PR0197",
+          "PR0198",
+          "PR0199"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Vehicle-specific Camry Hybrid front and CR-V AWD front/rear image searches, manual and OEM Honda front/rear catalog diagrams inspected; 2017–22 Honda lift guide page 4 original axle photo reviewed.",
+          "Hawaii inspection training PDF pages 12–13 top FWD/bottom independent rear labelled photos inspected. Toyota 4Runner TSB page 2 actual clamp leak; generic Team-BHP, Maurice Hamel and Caradisiac photos inspected.",
+          "Previously bundled cracked boot PR0022 retained. Annotated Go-Parts and unusually rendered Parts Pioneer images rejected because authenticity/source not established; exact through-tear and loose band evidence remains partial."
+        ],
+        "remaining_gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-CV-BOOT-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well.",
+      "initial_batch_id": "PB024",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Compatible removed front axle and supplemental rear axle photographs available; mounted front/rear access and all four actual shafts not shown.",
+      "added_reference_ids": [
+        "PR0419",
+        "PR0420"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-CV-BOOT-PHOTO-ACCESS",
+        "batch_id": "PB024",
+        "priority": "P1",
+        "operation_id": "H-CV-BOOT",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Front LH/RH halfshafts from CVT/front drive to hubs, AWD rear LH/RH halfshafts from rear differential to hubs; 8 boots total. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-CV-BOOT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0191",
+              "PR0193",
+              "PR0194",
+              "PR0197"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0191: Close-up from wheel well: large outer boot folds intact, large and small metal bands, shaft label, lower control arm and brake hose.",
+              "PR0193: Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable.",
+              "PR0194: Sepia underbody photograph labels rear differential 1, longitudinal driveshaft 2, inner boot 3, outer boot 4 and transverse halfshafts 5.",
+              "PR0197: Page 4 top shows original boot beside brake rotor and hub during disassembly; wide boot band visible."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close-up from wheel well: large outer boot folds intact, large and small metal bands, shaft label, lower control arm and brake hose.",
+              "Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable.",
+              "Sepia underbody photograph labels rear differential 1, longitudinal driveshaft 2, inner boot 3, outer boot 4 and transverse halfshafts 5.",
+              "Page 4 top shows original boot beside brake rotor and hub during disassembly; wide boot band visible."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Real CV halfshaft accordion boot visible; transferable generic component-condition education only, not fitment or access.",
+              "Government training photo generic FWD layout, not target fitment.",
+              "Independent rear suspension with differential and transverse CV axles; generic layout only.",
+              "Guide explicitly 2017–2022 CR-V; specific donor drivetrain and trim not stated. Original front assembly shown prior to modification."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close-up from wheel well: large outer boot folds intact, large and small metal bands, shaft label, lower control arm and brake hose.",
+              "Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable.",
+              "Sepia underbody photograph labels rear differential 1, longitudinal driveshaft 2, inner boot 3, outer boot 4 and transverse halfshafts 5.",
+              "Page 4 top shows original boot beside brake rotor and hub during disassembly; wide boot band visible."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0172",
+              "PS0174",
+              "PS0174",
+              "PS0170"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.team-bhp.com/sites/default/files/pictures2021/2024_toyota_camry_engine_02.jpg",
+              "PDF page 12 (printed page 7), top photo only",
+              "PDF page 13 (printed page 8), bottom photo only",
+              "PDF page 4, top photograph before spacer installation"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Vehicle-specific Camry Hybrid front and CR-V AWD front/rear image searches, manual and OEM Honda front/rear catalog diagrams inspected; 2017–22 Honda lift guide page 4 original axle photo reviewed.",
+              "Hawaii inspection training PDF pages 12–13 top FWD/bottom independent rear labelled photos inspected. Toyota 4Runner TSB page 2 actual clamp leak; generic Team-BHP, Maurice Hamel and Caradisiac photos inspected.",
+              "Previously bundled cracked boot PR0022 retained. Annotated Go-Parts and unusually rendered Parts Pioneer images rejected because authenticity/source not established; exact through-tear and loose band evidence remains partial."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0191",
+              "PR0193",
+              "PR0194",
+              "PR0197"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0191",
+          "PR0193",
+          "PR0194",
+          "PR0197"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Vehicle-specific Camry Hybrid front and CR-V AWD front/rear image searches, manual and OEM Honda front/rear catalog diagrams inspected; 2017–22 Honda lift guide page 4 original axle photo reviewed.",
+          "Hawaii inspection training PDF pages 12–13 top FWD/bottom independent rear labelled photos inspected. Toyota 4Runner TSB page 2 actual clamp leak; generic Team-BHP, Maurice Hamel and Caradisiac photos inspected.",
+          "Previously bundled cracked boot PR0022 retained. Annotated Go-Parts and unusually rendered Parts Pioneer images rejected because authenticity/source not established; exact through-tear and loose band evidence remains partial."
+        ],
+        "remaining_gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-CV-BOOT-PHOTO-INNER",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well.",
+      "initial_batch_id": "PB024",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by appropriate general educational photographs",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0419",
+        "PR0420"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-CV-BOOT-PHOTO-INNER",
+        "batch_id": "PB024",
+        "priority": "P1",
+        "operation_id": "H-CV-BOOT",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Inner CV boot vs outer CV boot",
+              "Wide view of both ends of shaft"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-CV-BOOT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0192",
+              "PR0193",
+              "PR0194",
+              "PR0198",
+              "PR0199"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0192: Black accordion boot between cylindrical differential-side joint and shaft, two shiny metal bands and visible surrounding structure.",
+              "PR0193: Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable.",
+              "PR0194: Sepia underbody photograph labels rear differential 1, longitudinal driveshaft 2, inner boot 3, outer boot 4 and transverse halfshafts 5."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black accordion boot between cylindrical differential-side joint and shaft, two shiny metal bands and visible surrounding structure.",
+              "Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable.",
+              "Sepia underbody photograph labels rear differential 1, longitudinal driveshaft 2, inner boot 3, outer boot 4 and transverse halfshafts 5.",
+              "Left and right rear halfshaft exploded; boot item 1/2, large band 7 and small band 8, inner and outer joints 5/6.",
+              "Exploded left/right front halfshaft, inner/outer boot folds, bands 8–11 and intermediate shaft 13."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Real CV halfshaft accordion boot visible; transferable generic component-condition education only, not fitment or access.",
+              "Government training photo generic FWD layout, not target fitment.",
+              "Independent rear suspension with differential and transverse CV axles; generic layout only.",
+              "2021 EX-L AWD KA CVT parts diagram; relevant AWD assembly, unknown trim and factory.",
+              "2021 EX-L AWD KA CVT parts diagram; relevant AWD assembly, unknown trim and factory."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black accordion boot between cylindrical differential-side joint and shaft, two shiny metal bands and visible surrounding structure.",
+              "Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable.",
+              "Sepia underbody photograph labels rear differential 1, longitudinal driveshaft 2, inner boot 3, outer boot 4 and transverse halfshafts 5.",
+              "Left and right rear halfshaft exploded; boot item 1/2, large band 7 and small band 8, inner and outer joints 5/6.",
+              "Exploded left/right front halfshaft, inner/outer boot folds, bands 8–11 and intermediate shaft 13."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0173",
+              "PS0174",
+              "PS0174",
+              "PS0177",
+              "PS0178"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://static.wixstatic.com/media/6e2736_824ae30d24a94470a2e4beeb30d259c8~mv2.jpeg/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_auto/6e2736_824ae30d24a94470a2e4beeb30d259c8~mv2.jpeg",
+              "PDF page 12 (printed page 7), top photo only",
+              "PDF page 13 (printed page 8), bottom photo only",
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/23cc5843a69de046783fbcfbaa6fe19d.png",
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/3b40644ac5a1978ade529e556141ec16.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Vehicle-specific Camry Hybrid front and CR-V AWD front/rear image searches, manual and OEM Honda front/rear catalog diagrams inspected; 2017–22 Honda lift guide page 4 original axle photo reviewed.",
+              "Hawaii inspection training PDF pages 12–13 top FWD/bottom independent rear labelled photos inspected. Toyota 4Runner TSB page 2 actual clamp leak; generic Team-BHP, Maurice Hamel and Caradisiac photos inspected.",
+              "Previously bundled cracked boot PR0022 retained. Annotated Go-Parts and unusually rendered Parts Pioneer images rejected because authenticity/source not established; exact through-tear and loose band evidence remains partial."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0192",
+              "PR0193",
+              "PR0194",
+              "PR0198",
+              "PR0199"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0192",
+          "PR0193",
+          "PR0194",
+          "PR0198",
+          "PR0199"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Vehicle-specific Camry Hybrid front and CR-V AWD front/rear image searches, manual and OEM Honda front/rear catalog diagrams inspected; 2017–22 Honda lift guide page 4 original axle photo reviewed.",
+          "Hawaii inspection training PDF pages 12–13 top FWD/bottom independent rear labelled photos inspected. Toyota 4Runner TSB page 2 actual clamp leak; generic Team-BHP, Maurice Hamel and Caradisiac photos inspected.",
+          "Previously bundled cracked boot PR0022 retained. Annotated Go-Parts and unusually rendered Parts Pioneer images rejected because authenticity/source not established; exact through-tear and loose band evidence remains partial."
+        ],
+        "remaining_gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-RACK-BOOT-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle.",
+      "initial_batch_id": "PB021",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "One rack end visible on removed same-generation assembly; no verified installed access.",
+      "added_reference_ids": [
+        "PR0421"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-RACK-BOOT-PHOTO-LOC",
+        "batch_id": "PB021",
+        "priority": "P1",
+        "operation_id": "H-RACK-BOOT",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Stationary accordion bellows on both ends of steering gearbox, inner tie rods passing through; not rotating CV boots. GHH431082.",
+              "Accordion boots on both ends of steering rack; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-RACK-BOOT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0160",
+              "PR0161",
+              "PR0170",
+              "PR0174"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0160: Complete silver rack assembly on cardboard, motor, four mounting ears, pinion and two bellows visible.",
+              "PR0170: Black accordion folds and narrow metal clamp around nonrotating inner tie rod; curved suspension member and separate CV boot visible behind.",
+              "PR0174: Wide underbody view shows small horizontal rack bellows to right of much larger rotating CV boot, tie rod near wheel, and nearby control arm."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Complete silver rack assembly on cardboard, motor, four mounting ears, pinion and two bellows visible.",
+              "Exploded diagram with rack casting, motor, mount bolts 22, stiffeners 5/6, bellows 2, clamp 4, clips 3, tie rods 9/10.",
+              "Black accordion folds and narrow metal clamp around nonrotating inner tie rod; curved suspension member and separate CV boot visible behind.",
+              "Wide underbody view shows small horizontal rack bellows to right of much larger rotating CV boot, tie rod near wheel, and nearby control arm."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Seller describes 2020–22 1.5 AWD; 2021 Honda catalog service rack is 53620-TLA-A30/A31, assembly equivalence not established.",
+              "2021 US EX AWD CVT catalog; unknown trim, same 1.5T AWD configuration but verify exact parts against VIN.",
+              "Actual stationary steering rack bellows with tie rod passing through narrow end; generic component condition, not exact installed vehicle fitment.",
+              "Actual stationary steering rack bellows with tie rod passing through narrow end; generic component condition, not exact installed vehicle fitment."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Complete silver rack assembly on cardboard, motor, four mounting ears, pinion and two bellows visible.",
+              "Exploded diagram with rack casting, motor, mount bolts 22, stiffeners 5/6, bellows 2, clamp 4, clips 3, tie rods 9/10.",
+              "Black accordion folds and narrow metal clamp around nonrotating inner tie rod; curved suspension member and separate CV boot visible behind.",
+              "Wide underbody view shows small horizontal rack bellows to right of much larger rotating CV boot, tie rod near wheel, and nearby control arm."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0142",
+              "PS0143",
+              "PS0150",
+              "PS0153"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://images.octopus-center.com/img/p/1/2/1/1/3/6/121136-large_default.jpg",
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/82d136574dfeb60758534154ba275190.png",
+              "https://www.send-freedom.com/wp-content/uploads/2021/06/img_2744-scaled.jpg",
+              "https://picture1.goo-net.com/shop/012/0121046/M/0121046_20200416105747_732_P_Pit_Blog_04.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact 2018–2024 Camry Hybrid and 2017–2022 CR-V installed rack boot image searches: no verified target underbody view; earlier Toyota service manual (GTY774416) and Honda parts diagram checked; target fitment variants prevent exact claims.",
+              "Independent Freedom and Japanese Goo-net workshop galleries inspected for narrow and large clamps and distinction from CV boot; SGAF and Stayer condition photos compared; Goo-net torn boot independently confirms open failure."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0160",
+              "PR0161",
+              "PR0170",
+              "PR0174"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0160",
+          "PR0161",
+          "PR0170",
+          "PR0174"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Exact 2018–2024 Camry Hybrid and 2017–2022 CR-V installed rack boot image searches: no verified target underbody view; earlier Toyota service manual (GTY774416) and Honda parts diagram checked; target fitment variants prevent exact claims.",
+          "Independent Freedom and Japanese Goo-net workshop galleries inspected for narrow and large clamps and distinction from CV boot; SGAF and Stayer condition photos compared; Goo-net torn boot independently confirms open failure."
+        ],
+        "remaining_gap": "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-RACK-BOOT-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle.",
+      "initial_batch_id": "PB021",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "One rack end visible on removed same-generation assembly; no verified installed access.",
+      "added_reference_ids": [
+        "PR0421"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-RACK-BOOT-PHOTO-ACCESS",
+        "batch_id": "PB021",
+        "priority": "P1",
+        "operation_id": "H-RACK-BOOT",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Stationary accordion bellows on both ends of steering gearbox, inner tie rods passing through; not rotating CV boots. GHH431082.",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-RACK-BOOT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0160",
+              "PR0161",
+              "PR0170",
+              "PR0174"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0160: Complete silver rack assembly on cardboard, motor, four mounting ears, pinion and two bellows visible.",
+              "PR0170: Black accordion folds and narrow metal clamp around nonrotating inner tie rod; curved suspension member and separate CV boot visible behind.",
+              "PR0174: Wide underbody view shows small horizontal rack bellows to right of much larger rotating CV boot, tie rod near wheel, and nearby control arm."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Complete silver rack assembly on cardboard, motor, four mounting ears, pinion and two bellows visible.",
+              "Exploded diagram with rack casting, motor, mount bolts 22, stiffeners 5/6, bellows 2, clamp 4, clips 3, tie rods 9/10.",
+              "Black accordion folds and narrow metal clamp around nonrotating inner tie rod; curved suspension member and separate CV boot visible behind.",
+              "Wide underbody view shows small horizontal rack bellows to right of much larger rotating CV boot, tie rod near wheel, and nearby control arm."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Seller describes 2020–22 1.5 AWD; 2021 Honda catalog service rack is 53620-TLA-A30/A31, assembly equivalence not established.",
+              "2021 US EX AWD CVT catalog; unknown trim, same 1.5T AWD configuration but verify exact parts against VIN.",
+              "Actual stationary steering rack bellows with tie rod passing through narrow end; generic component condition, not exact installed vehicle fitment.",
+              "Actual stationary steering rack bellows with tie rod passing through narrow end; generic component condition, not exact installed vehicle fitment."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Complete silver rack assembly on cardboard, motor, four mounting ears, pinion and two bellows visible.",
+              "Exploded diagram with rack casting, motor, mount bolts 22, stiffeners 5/6, bellows 2, clamp 4, clips 3, tie rods 9/10.",
+              "Black accordion folds and narrow metal clamp around nonrotating inner tie rod; curved suspension member and separate CV boot visible behind.",
+              "Wide underbody view shows small horizontal rack bellows to right of much larger rotating CV boot, tie rod near wheel, and nearby control arm."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0142",
+              "PS0143",
+              "PS0150",
+              "PS0153"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://images.octopus-center.com/img/p/1/2/1/1/3/6/121136-large_default.jpg",
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/82d136574dfeb60758534154ba275190.png",
+              "https://www.send-freedom.com/wp-content/uploads/2021/06/img_2744-scaled.jpg",
+              "https://picture1.goo-net.com/shop/012/0121046/M/0121046_20200416105747_732_P_Pit_Blog_04.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact 2018–2024 Camry Hybrid and 2017–2022 CR-V installed rack boot image searches: no verified target underbody view; earlier Toyota service manual (GTY774416) and Honda parts diagram checked; target fitment variants prevent exact claims.",
+              "Independent Freedom and Japanese Goo-net workshop galleries inspected for narrow and large clamps and distinction from CV boot; SGAF and Stayer condition photos compared; Goo-net torn boot independently confirms open failure."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0160",
+              "PR0161",
+              "PR0170",
+              "PR0174"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0160",
+          "PR0161",
+          "PR0170",
+          "PR0174"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Exact 2018–2024 Camry Hybrid and 2017–2022 CR-V installed rack boot image searches: no verified target underbody view; earlier Toyota service manual (GTY774416) and Honda parts diagram checked; target fitment variants prevent exact claims.",
+          "Independent Freedom and Japanese Goo-net workshop galleries inspected for narrow and large clamps and distinction from CV boot; SGAF and Stayer condition photos compared; Goo-net torn boot independently confirms open failure."
+        ],
+        "remaining_gap": "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-CV-BOOT-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well.",
+      "initial_batch_id": "PB024",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Generic both-end distinction and hybrid factory figures available; exact installed hybrid axle layout/access still missing.",
+      "added_reference_ids": [
+        "PR0418"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-CV-BOOT-PHOTO-DETAIL1",
+        "batch_id": "PB024",
+        "priority": "P1",
+        "operation_id": "T-CV-BOOT",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Inner and outer front CV boots and clamps",
+              "Front left and right halfshafts, inner and outer boots; no rear driven axles."
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-CV-BOOT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0191",
+              "PR0192",
+              "PR0193",
+              "PC0035",
+              "PC0036"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0191: Close-up from wheel well: large outer boot folds intact, large and small metal bands, shaft label, lower control arm and brake hose.",
+              "PR0192: Black accordion boot between cylindrical differential-side joint and shaft, two shiny metal bands and visible surrounding structure.",
+              "PR0193: Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close-up from wheel well: large outer boot folds intact, large and small metal bands, shaft label, lower control arm and brake hose.",
+              "Black accordion boot between cylindrical differential-side joint and shaft, two shiny metal bands and visible surrounding structure.",
+              "Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Real CV halfshaft accordion boot visible; transferable generic component-condition education only, not fitment or access.",
+              "Real CV halfshaft accordion boot visible; transferable generic component-condition education only, not fitment or access.",
+              "Government training photo generic FWD layout, not target fitment."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close-up from wheel well: large outer boot folds intact, large and small metal bands, shaft label, lower control arm and brake hose.",
+              "Black accordion boot between cylindrical differential-side joint and shaft, two shiny metal bands and visible surrounding structure.",
+              "Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0172",
+              "PS0173",
+              "PS0174",
+              "PS0179",
+              "PS0180"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.team-bhp.com/sites/default/files/pictures2021/2024_toyota_camry_engine_02.jpg",
+              "https://static.wixstatic.com/media/6e2736_824ae30d24a94470a2e4beeb30d259c8~mv2.jpeg/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_auto/6e2736_824ae30d24a94470a2e4beeb30d259c8~mv2.jpeg",
+              "PDF page 12 (printed page 7), top photo only"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Vehicle-specific Camry Hybrid front and CR-V AWD front/rear image searches, manual and OEM Honda front/rear catalog diagrams inspected; 2017–22 Honda lift guide page 4 original axle photo reviewed.",
+              "Hawaii inspection training PDF pages 12–13 top FWD/bottom independent rear labelled photos inspected. Toyota 4Runner TSB page 2 actual clamp leak; generic Team-BHP, Maurice Hamel and Caradisiac photos inspected.",
+              "Previously bundled cracked boot PR0022 retained. Annotated Go-Parts and unusually rendered Parts Pioneer images rejected because authenticity/source not established; exact through-tear and loose band evidence remains partial."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0191",
+              "PR0192",
+              "PR0193"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0191",
+          "PR0192",
+          "PR0193"
+        ],
+        "candidate_reference_ids": [
+          "PC0035",
+          "PC0036"
+        ],
+        "search_attempts": [
+          "Vehicle-specific Camry Hybrid front and CR-V AWD front/rear image searches, manual and OEM Honda front/rear catalog diagrams inspected; 2017–22 Honda lift guide page 4 original axle photo reviewed.",
+          "Hawaii inspection training PDF pages 12–13 top FWD/bottom independent rear labelled photos inspected. Toyota 4Runner TSB page 2 actual clamp leak; generic Team-BHP, Maurice Hamel and Caradisiac photos inspected.",
+          "Previously bundled cracked boot PR0022 retained. Annotated Go-Parts and unusually rendered Parts Pioneer images rejected because authenticity/source not established; exact through-tear and loose band evidence remains partial."
+        ],
+        "remaining_gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-CV-BOOT-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well.",
+      "initial_batch_id": "PB024",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Compatible removed front axle and supplemental rear axle photographs available; mounted front/rear access and all four actual shafts not shown.",
+      "added_reference_ids": [
+        "PR0419",
+        "PR0420"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-CV-BOOT-PHOTO-DETAIL1",
+        "batch_id": "PB024",
+        "priority": "P1",
+        "operation_id": "H-CV-BOOT",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Front and rear AWD inner and outer CV boots",
+              "Inner and outer boots on front halfshafts; Honda AWD also rear halfshafts"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-CV-BOOT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0191",
+              "PR0192",
+              "PR0193",
+              "PR0194",
+              "PR0197",
+              "PR0198",
+              "PR0199"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0191: Close-up from wheel well: large outer boot folds intact, large and small metal bands, shaft label, lower control arm and brake hose.",
+              "PR0192: Black accordion boot between cylindrical differential-side joint and shaft, two shiny metal bands and visible surrounding structure.",
+              "PR0193: Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable.",
+              "PR0194: Sepia underbody photograph labels rear differential 1, longitudinal driveshaft 2, inner boot 3, outer boot 4 and transverse halfshafts 5.",
+              "PR0197: Page 4 top shows original boot beside brake rotor and hub during disassembly; wide boot band visible."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close-up from wheel well: large outer boot folds intact, large and small metal bands, shaft label, lower control arm and brake hose.",
+              "Black accordion boot between cylindrical differential-side joint and shaft, two shiny metal bands and visible surrounding structure.",
+              "Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable.",
+              "Sepia underbody photograph labels rear differential 1, longitudinal driveshaft 2, inner boot 3, outer boot 4 and transverse halfshafts 5.",
+              "Page 4 top shows original boot beside brake rotor and hub during disassembly; wide boot band visible.",
+              "Left and right rear halfshaft exploded; boot item 1/2, large band 7 and small band 8, inner and outer joints 5/6.",
+              "Exploded left/right front halfshaft, inner/outer boot folds, bands 8–11 and intermediate shaft 13."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Real CV halfshaft accordion boot visible; transferable generic component-condition education only, not fitment or access.",
+              "Real CV halfshaft accordion boot visible; transferable generic component-condition education only, not fitment or access.",
+              "Government training photo generic FWD layout, not target fitment.",
+              "Independent rear suspension with differential and transverse CV axles; generic layout only.",
+              "Guide explicitly 2017–2022 CR-V; specific donor drivetrain and trim not stated. Original front assembly shown prior to modification.",
+              "2021 EX-L AWD KA CVT parts diagram; relevant AWD assembly, unknown trim and factory.",
+              "2021 EX-L AWD KA CVT parts diagram; relevant AWD assembly, unknown trim and factory."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close-up from wheel well: large outer boot folds intact, large and small metal bands, shaft label, lower control arm and brake hose.",
+              "Black accordion boot between cylindrical differential-side joint and shaft, two shiny metal bands and visible surrounding structure.",
+              "Sepia underbody photograph labels outer boot (1), inboard boots (2) and intermediate shaft bearing (3), shows transaxle and both halfshafts. Lower resolution, but labels readable.",
+              "Sepia underbody photograph labels rear differential 1, longitudinal driveshaft 2, inner boot 3, outer boot 4 and transverse halfshafts 5.",
+              "Page 4 top shows original boot beside brake rotor and hub during disassembly; wide boot band visible.",
+              "Left and right rear halfshaft exploded; boot item 1/2, large band 7 and small band 8, inner and outer joints 5/6.",
+              "Exploded left/right front halfshaft, inner/outer boot folds, bands 8–11 and intermediate shaft 13."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0172",
+              "PS0173",
+              "PS0174",
+              "PS0174",
+              "PS0170",
+              "PS0177",
+              "PS0178"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.team-bhp.com/sites/default/files/pictures2021/2024_toyota_camry_engine_02.jpg",
+              "https://static.wixstatic.com/media/6e2736_824ae30d24a94470a2e4beeb30d259c8~mv2.jpeg/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_auto/6e2736_824ae30d24a94470a2e4beeb30d259c8~mv2.jpeg",
+              "PDF page 12 (printed page 7), top photo only",
+              "PDF page 13 (printed page 8), bottom photo only",
+              "PDF page 4, top photograph before spacer installation",
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/23cc5843a69de046783fbcfbaa6fe19d.png",
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/3b40644ac5a1978ade529e556141ec16.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Vehicle-specific Camry Hybrid front and CR-V AWD front/rear image searches, manual and OEM Honda front/rear catalog diagrams inspected; 2017–22 Honda lift guide page 4 original axle photo reviewed.",
+              "Hawaii inspection training PDF pages 12–13 top FWD/bottom independent rear labelled photos inspected. Toyota 4Runner TSB page 2 actual clamp leak; generic Team-BHP, Maurice Hamel and Caradisiac photos inspected.",
+              "Previously bundled cracked boot PR0022 retained. Annotated Go-Parts and unusually rendered Parts Pioneer images rejected because authenticity/source not established; exact through-tear and loose band evidence remains partial."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0191",
+              "PR0192",
+              "PR0193",
+              "PR0194",
+              "PR0197",
+              "PR0198",
+              "PR0199"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0191",
+          "PR0192",
+          "PR0193",
+          "PR0194",
+          "PR0197",
+          "PR0198",
+          "PR0199"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Vehicle-specific Camry Hybrid front and CR-V AWD front/rear image searches, manual and OEM Honda front/rear catalog diagrams inspected; 2017–22 Honda lift guide page 4 original axle photo reviewed.",
+          "Hawaii inspection training PDF pages 12–13 top FWD/bottom independent rear labelled photos inspected. Toyota 4Runner TSB page 2 actual clamp leak; generic Team-BHP, Maurice Hamel and Caradisiac photos inspected.",
+          "Previously bundled cracked boot PR0022 retained. Annotated Go-Parts and unusually rendered Parts Pioneer images rejected because authenticity/source not established; exact through-tear and loose band evidence remains partial."
+        ],
+        "remaining_gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    }
+  ],
+  "search_attempts": [
+    "Inspected actual full-shaft and rack photographs via image search; verified Honda front part fitment against US AWD catalog.",
+    "Toyota catalog distinguishes 43410-06A01 / 43420-06B41 hybrid shafts from nonhybrid 43410-06870; excluded mislabeled/older Toyota shafts from exact applicability. Universal inner/outer distinction only accepted with factory layout reference.",
+    "No sufficiently clear installed bilateral axle/rack photograph retrieved."
+  ],
+  "verification": {
+    "all_items_addressed": true,
+    "actual_visuals_reviewed": true,
+    "original_research_preserved": true,
+    "no_adequate_requirements_reopened": true,
+    "residual_gaps_preserved": true
+  }
+}

@@ -1,0 +1,411 @@
+[
+  {
+    "batch_id": "PF01",
+    "status": "completed with documented residual gaps",
+    "research_evidence": [
+      {
+        "url": "https://minkara.carview.co.jp/userid/2412353/car/2930972/6633121/note.aspx",
+        "result": "Preview shows red jack touching metal through round under-cover aperture; donor profile https://minkara.carview.co.jp/userid/2412353/car/2930972/profile.aspx explicitly AXVH75 E-Four. Excluded for lift approval."
+      },
+      {
+        "url": "https://hondaforum.com/forum/cr-v-forum-13/howto-tire-rotation-jacking-jack-points-2017-2022-crv-16527/",
+        "result": "Text-only 2020 AWD forum post; not accepted as safe procedure."
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=BsP7V8WLkTA",
+        "result": "Existing PC0102; still no frames."
+      }
+    ],
+    "added_or_reused_reference_ids": [
+      "PC0120",
+      "PC0121"
+    ],
+    "retained_reference_ids": [
+      "PR0069",
+      "PR0072",
+      "PR0073",
+      "PR0074",
+      "PR0076",
+      "PR0377",
+      "PR0412"
+    ],
+    "remaining_gaps": [
+      "Front/rear floor jack and stand contact for both vehicles; owner photo/technician-confirmed setup."
+    ],
+    "verification": {
+      "operation_ids_valid": true,
+      "reference_ids_exist": true,
+      "no_uninspected_video_promoted": true,
+      "mechanical_gates_retained": true,
+      "practical_readiness_recorded": true
+    },
+    "findings": "No new approved exact lifting photograph. The Camry source profile explicitly identifies AXVH75 E-Four, not the owner FWD car. Honda 2020 AWD text guide describes locations but contains no photographs and includes unsafe/non-authoritative shortcuts; not an instruction source. Preserve factory diagrams as controlling. Two chapter/procedure candidates added."
+  },
+  {
+    "batch_id": "PF02",
+    "status": "completed with documented residual gaps",
+    "research_evidence": [
+      {
+        "url": "https://www.valleyhonda.com/what-should-my-tire-pressure-be/",
+        "result": "Preview of bilingual placard legible but donor configuration not owner vehicle; redundant and not adopted."
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=MLAQaVDAWfw",
+        "result": "Chapter 1:40 listed, not visually verified."
+      }
+    ],
+    "added_or_reused_reference_ids": [
+      "PC0122"
+    ],
+    "retained_reference_ids": [
+      "PR0025",
+      "PR0374",
+      "PR0001",
+      "PR0008",
+      "PR0027",
+      "PR0041",
+      "PR0028",
+      "PR0029"
+    ],
+    "remaining_gaps": [
+      "Actual placards and TPMS control branch confirmation."
+    ],
+    "verification": {
+      "operation_ids_valid": true,
+      "reference_ids_exist": true,
+      "no_uninspected_video_promoted": true,
+      "mechanical_gates_retained": true,
+      "practical_readiness_recorded": true
+    },
+    "findings": "Existing generic tire photos collectively illustrate condition and measurement; no repeat wear searches. Owner placards remain mandatory for personalized pressure targets. One candidate chapter for Honda display confirmation."
+  },
+  {
+    "batch_id": "PF03",
+    "status": "completed with documented residual gaps",
+    "research_evidence": [
+      {
+        "url": "https://www.tooltruck-uk.com/lisle-combination-brake-lining-thickness-gauge-set/",
+        "result": "Preview duplicates PR0383, retained."
+      },
+      {
+        "url": "https://www.nb-performance.com/news_detail?cid=18&lang=en",
+        "result": "Preview duplicates PR0389, modified rotor and caliper raised; orientation only."
+      },
+      {
+        "url": "https://www.mustang6g.com/forums/threads/replace-brakes.206934/",
+        "result": "Displayed photograph visually reviewed; gauge color/measurement not established."
+      },
+      {
+        "url": "https://www.go-parts.com/garage/disc-brake-caliper-honda-hr-v-acura-adx-honda-cr-v-2017-2026",
+        "result": "Comparison preview cropped; no new accepted numeric/severity claim."
+      }
+    ],
+    "added_or_reused_reference_ids": [
+      "PC0123",
+      "PC0124",
+      "PR0440"
+    ],
+    "retained_reference_ids": [
+      "PR0078",
+      "PR0080",
+      "PR0085",
+      "PR0086",
+      "PR0383",
+      "PR0389",
+      "PR0090",
+      "PR0020",
+      "PR0109",
+      "PR0110"
+    ],
+    "remaining_gaps": [
+      "Exact installed inboard/rear access and complete hose routing."
+    ],
+    "verification": {
+      "operation_ids_valid": true,
+      "reference_ids_exist": true,
+      "no_uninspected_video_promoted": true,
+      "mechanical_gates_retained": true,
+      "practical_readiness_recorded": true
+    },
+    "findings": "Existing useful universal tools and condition comparisons retained. Added a verified generic close-up illustrating tight gauge access; no numerical thickness inferred. CR-V front/rear technician videos recorded as frame candidates. No fabricated installed location or brake service approval."
+  },
+  {
+    "batch_id": "PF04",
+    "status": "completed with documented residual gaps",
+    "research_evidence": [
+      {
+        "url": "https://www.goo-net.com/pit/shop/0128425/blog/1157357",
+        "result": "Photos opened individually, accepted visible context. One cleaning image excluded as not necessary; no shop torque/fluid spec adopted."
+      }
+    ],
+    "added_or_reused_reference_ids": [
+      "PR0441",
+      "PR0442",
+      "PR0443",
+      "PR0444",
+      "PR0445",
+      "PR0446",
+      "PR0447",
+      "PC0125"
+    ],
+    "retained_reference_ids": [
+      "PR0404",
+      "PR0408",
+      "PR0409",
+      "PR0410",
+      "PR0147",
+      "PR0153"
+    ],
+    "remaining_gaps": [
+      "Camry stock drain and cover; CR-V cover fastener sequence and seated filter; safe owner lifting gate."
+    ],
+    "verification": {
+      "operation_ids_valid": true,
+      "reference_ids_exist": true,
+      "no_uninspected_video_promoted": true,
+      "mechanical_gates_retained": true,
+      "practical_readiness_recorded": true
+    },
+    "findings": "Visually inspected eight workshop frames from 2021 RW2 gallery, accepted seven targeted photos. Compatible AWD engine layout evidence comes from registration/type table. New photos strengthen CR-V oil workflow substantially; Camry exact drain remains unresolved."
+  },
+  {
+    "batch_id": "PF05",
+    "status": "completed with documented residual gaps",
+    "research_evidence": [
+      {
+        "url": "https://www.ifixit.com/Guide/2017+2018+2019+2020+2021+2022+Honda+CR-V+Engine+Air+Filter+Replacement/200476",
+        "result": "Inspected steps 2–4 individual real photographs; selected five most useful."
+      },
+      {
+        "url": "https://minkara.carview.co.jp/userid/223361/car/2431036/4584600/note.aspx",
+        "result": "AXVH70 caption and stock-to-aftermarket sequence; click-through pages text only; no new approved photo."
+      }
+    ],
+    "added_or_reused_reference_ids": [
+      "PR0448",
+      "PR0032",
+      "PR0449",
+      "PR0450",
+      "PR0451",
+      "PC0126"
+    ],
+    "retained_reference_ids": [
+      "PR0031",
+      "PR0036",
+      "PR0037",
+      "PR0038",
+      "PR0391",
+      "PR0392",
+      "PR0395",
+      "PR0396",
+      "PR0054",
+      "PR0060"
+    ],
+    "remaining_gaps": [
+      "Toyota stock airbox clip/cap/element seating; actual marking on filter tray."
+    ],
+    "verification": {
+      "operation_ids_valid": true,
+      "reference_ids_exist": true,
+      "no_uninspected_video_promoted": true,
+      "mechanical_gates_retained": true,
+      "practical_readiness_recorded": true
+    },
+    "findings": "Five real iFixit photographs inspected and accepted for Honda engine airbox workflow. Camry stock airbox candidate has precise steps but images not returned. Cabin workflows already have useful sequences; no broad repeat search."
+  },
+  {
+    "batch_id": "PF06",
+    "status": "completed with documented residual gaps",
+    "research_evidence": [
+      {
+        "url": "https://www.goo-net.com/pit/shop/0128425/blog/1158856",
+        "result": "Individual real images inspected; two useful views accepted, including supplemental brake view for existing documented gap."
+      },
+      {
+        "url": "https://www.goo-net.com/pit/shop/0703974/blog/1993114",
+        "result": "Page timed out; not approved."
+      },
+      {
+        "url": "https://www.carid.com/articles/when-should-i-replace-my-shock-absorbers.html",
+        "result": "Full six-photo chart opened; use visible appearance, not blanket rejection thresholds."
+      }
+    ],
+    "added_or_reused_reference_ids": [
+      "PR0452",
+      "PR0453",
+      "PR0454"
+    ],
+    "retained_reference_ids": [
+      "PR0418",
+      "PR0419",
+      "PR0420",
+      "PR0422",
+      "PR0207",
+      "PR0210",
+      "PR0219"
+    ],
+    "remaining_gaps": [
+      "Camry installed joints and rack; hidden inner boot and rear views; no play certification."
+    ],
+    "verification": {
+      "operation_ids_valid": true,
+      "reference_ids_exist": true,
+      "no_uninspected_video_promoted": true,
+      "mechanical_gates_retained": true,
+      "practical_readiness_recorded": true
+    },
+    "findings": "Existing condition groups retained; two inspected RW2 images clarify front wheel-well orientation, one damper comparison clarifies misting vs leakage. Camry workshop inspection page timed out. No work on structural fasteners."
+  },
+  {
+    "batch_id": "PF07",
+    "status": "completed with documented residual gaps",
+    "research_evidence": [
+      {
+        "url": "https://www.hondaautomotiveparts.com/v-2021-honda-cr-v--ex-l--1-5l-l4-gas/cooling-system--belts-and-pulleys",
+        "result": "2021 1.5L belt routing parts listing, not installed photograph."
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=8UhG9KQ4XMk",
+        "result": "Title/description explicitly 2017–22 1.5T; frame not inspected."
+      }
+    ],
+    "added_or_reused_reference_ids": [
+      "PC0127"
+    ],
+    "retained_reference_ids": [
+      "PR0429",
+      "PR0265",
+      "PR0277",
+      "PR0280",
+      "PR0279",
+      "PR0287",
+      "PR0288",
+      "PR0254",
+      "PR0258",
+      "PR0361"
+    ],
+    "remaining_gaps": [
+      "Installed belt, actual cold reservoir marks, installed transmission case/axle seal view."
+    ],
+    "verification": {
+      "operation_ids_valid": true,
+      "reference_ids_exist": true,
+      "no_uninspected_video_promoted": true,
+      "mechanical_gates_retained": true,
+      "practical_readiness_recorded": true
+    },
+    "findings": "Retained useful reservoir, condition and ground leak sequences; search yielded exact Honda parts listing but no useful installed belt photograph. Added one matching-generation video candidate for belt viewing. No artificial coverage promotion."
+  },
+  {
+    "batch_id": "PF08",
+    "status": "completed with documented residual gaps",
+    "research_evidence": [
+      {
+        "url": "https://minkara.carview.co.jp/userid/545826/car/3475705/7779089/note.aspx",
+        "result": "Captioned items 2–4; no visually inspected photo."
+      },
+      {
+        "url": "https://minkara.carview.co.jp/userid/198281/car/3346915/7103407/note.aspx",
+        "result": "Captioned items 1, 2, 4; no visually inspected photo."
+      },
+      {
+        "url": "https://club.autohome.com.cn/bbs/thread/988c7bb8e2ead5f8/110744870-1.html",
+        "result": "Image previews for items 4–5 are diagrams, not photographs; direct links timed out. Unsupported washing suggestion excluded."
+      }
+    ],
+    "added_or_reused_reference_ids": [
+      "PC0128",
+      "PC0129"
+    ],
+    "retained_reference_ids": [
+      "PR0061",
+      "PR0062",
+      "PR0063",
+      "PR0064",
+      "PR0065",
+      "PR0066",
+      "PR0067",
+      "PR0068",
+      "PR0428"
+    ],
+    "remaining_gaps": [
+      "Actual vehicle grille, clip and permitted external vacuum angle; removal/reinstall only as owner manual allows."
+    ],
+    "verification": {
+      "operation_ids_valid": true,
+      "reference_ids_exist": true,
+      "no_uninspected_video_promoted": true,
+      "mechanical_gates_retained": true,
+      "practical_readiness_recorded": true
+    },
+    "findings": "Two detailed same-generation captioned galleries identified; original frames not available. Chinese forum gallery images are factory illustrations or inaccessible, and includes unsupported washing advice; not promoted. Existing OEM illustrations control, owner external grille photo is practical."
+  },
+  {
+    "batch_id": "PF09",
+    "status": "completed",
+    "research_evidence": [
+      {
+        "source": "baseline/master-inventory.json",
+        "result": "Professional, advanced or equipment-dependent execution classifications retained."
+      }
+    ],
+    "added_or_reused_reference_ids": [],
+    "retained_reference_ids": [
+      "PR0290",
+      "PR0296",
+      "PR0303",
+      "PR0308",
+      "PR0313",
+      "PR0301",
+      "PR0294"
+    ],
+    "remaining_gaps": [],
+    "verification": {
+      "operation_ids_valid": true,
+      "reference_ids_exist": true,
+      "no_uninspected_video_promoted": true,
+      "mechanical_gates_retained": true,
+      "practical_readiness_recorded": true
+    },
+    "findings": "Reviewed existing mechanical execution readiness for seven scheduled fluid replacement operations. All retained for schedule tracking and service explanation; none promoted to beginner DIY. No additional web research necessary under this scope."
+  },
+  {
+    "batch_id": "PF10",
+    "status": "completed with documented residual gaps",
+    "research_evidence": [
+      {
+        "source": "baseline/master-inventory.json and retained PR0338–PR0373",
+        "result": "Operation-level review of important owner tasks only."
+      }
+    ],
+    "added_or_reused_reference_ids": [],
+    "retained_reference_ids": [
+      "PR0322",
+      "PR0325",
+      "PR0338",
+      "PR0341",
+      "PR0343",
+      "PR0345",
+      "PR0347",
+      "PR0353",
+      "PR0354",
+      "PR0356",
+      "PR0357",
+      "PR0370",
+      "PR0371",
+      "PR0372",
+      "PR0373"
+    ],
+    "remaining_gaps": [
+      "Actual reset branch and completion display, installed blade adapter and owner auxiliary battery labeling."
+    ],
+    "verification": {
+      "operation_ids_valid": true,
+      "reference_ids_exist": true,
+      "no_uninspected_video_promoted": true,
+      "mechanical_gates_retained": true,
+      "practical_readiness_recorded": true
+    },
+    "findings": "Existing washer, wiper, auxiliary battery and reset images selected as complete practical sequences or minor deficiencies. Spark plug replacement remains intermediate/advanced explanation. No new research for already adequate examples."
+  }
+]

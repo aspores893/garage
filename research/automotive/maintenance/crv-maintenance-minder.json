@@ -1,0 +1,180 @@
+{
+  "vehicle_id": "crv-awd",
+  "status": "manufacturer US table verified",
+  "source_id": "H-MM",
+  "code_map": {
+    "A": [
+      "H-OIL"
+    ],
+    "B": [
+      "H-OIL",
+      "H-OIL-FILTER",
+      "H-PADS",
+      "H-ROTORS",
+      "H-CALIPER",
+      "H-TIE-ROD",
+      "H-RACK",
+      "H-RACK-BOOT",
+      "H-SUSPENSION",
+      "H-SUSPENSION-STRUT",
+      "H-SUSPENSION-SPRING",
+      "H-SUSPENSION-ARM",
+      "H-SUSPENSION-LINK",
+      "H-BALL-JOINT",
+      "H-CV-BOOT",
+      "H-BRAKE-HOSE",
+      "H-BRAKE-LINE",
+      "H-COOL-LEVEL",
+      "H-BRAKE-LEVEL",
+      "H-WASHER",
+      "H-TRANS-LEAK",
+      "H-EXHAUST",
+      "H-FUEL-LINES",
+      "H-CVT-LEVEL",
+      "H-DIFF-LEVEL"
+    ],
+    "1": [
+      "H-ROTATE"
+    ],
+    "2": [
+      "H-AIR-FILTER",
+      "H-CABIN-FILTER",
+      "H-BELT"
+    ],
+    "3": [
+      "H-TRANS-FLUID"
+    ],
+    "4": [
+      "H-PLUGS",
+      "H-VALVE-CLEARANCE"
+    ],
+    "5": [
+      "H-ENGINE-COOLANT"
+    ],
+    "6": [
+      "H-DIFF-FLUID"
+    ],
+    "7": [
+      "H-BRAKE-FLUID"
+    ]
+  },
+  "code_notes": {
+    "A": "Oil only; filter not required by A.",
+    "B": "Oil and filter plus brake, steering, suspension, driveline boots, brake plumbing, fluid, exhaust and fuel inspections. Expanded inspection components are research decomposition. CVT and rear differential fluid level/condition checks separated from external leak observations. Factory KA 17445 calls for pad/disc thickness, caliper mounting bolt tightness, suspension bolt tightness, boot band tightness, master cylinder/VSA unit and catalytic heat shield checks; parking brake functional check remains supporting, not standalone required item. Factory KA 17445 calls for pad/disc thickness, caliper mounting bolt tightness, suspension bolt tightness, boot band tightness, master cylinder/VSA unit and catalytic heat shield checks; parking brake functional check remains supporting, not standalone required item.",
+    "1": "Rotate tires.",
+    "2": "Engine and cabin filters and belt inspection.",
+    "3": "CVT fluid.",
+    "4": "Plugs and valve clearance.",
+    "5": "Engine coolant.",
+    "6": "Rear differential applies to AWD.",
+    "7": "Brake fluid."
+  },
+  "combined_code_rule": "Union main and each displayed subcode. Keep each code and mapped actions individually. Do not treat predicted codes as observed.",
+  "exceptions": [
+    {
+      "operation_ids": [
+        "H-OIL"
+      ],
+      "months": 12,
+      "trigger": "no Minder message within 12 months after reset"
+    },
+    {
+      "operation_ids": [
+        "H-AIR-FILTER"
+      ],
+      "miles": 15000,
+      "trigger": "dusty conditions"
+    },
+    {
+      "operation_ids": [
+        "H-CABIN-FILTER"
+      ],
+      "miles": 15000,
+      "trigger": "primarily urban areas with high industrial/diesel soot"
+    },
+    {
+      "operation_ids": [
+        "H-TRANS-FLUID"
+      ],
+      "miles": 25000,
+      "trigger": "regular very-low-speed mountainous driving or trailer towing"
+    },
+    {
+      "operation_ids": [
+        "H-BRAKE-FLUID"
+      ],
+      "months": 36,
+      "trigger": "no item 7 message within 36 months after item 7 reset"
+    },
+    {
+      "operation_ids": [
+        "H-IDLE"
+      ],
+      "miles": 160000,
+      "trigger": "every 160000 mi; fixed mileage planning, verify baseline if missed"
+    },
+    {
+      "operation_ids": [
+        "H-VALVE-ADJUST"
+      ],
+      "trigger": "noisy valves during A/B/1/2/3"
+    }
+  ],
+  "oil_life_display": {
+    "100": "91–100",
+    "90": "81–90",
+    "80": "71–80",
+    "70": "61–70",
+    "60": "51–60",
+    "50": "41–50",
+    "40": "31–40",
+    "30": "21–30",
+    "20": "16–20",
+    "15": "11–15",
+    "10": "6–10",
+    "5": "1–5",
+    "0": "0"
+  },
+  "reset": {
+    "steps": [
+      "Ignition ON without starting",
+      "Display/information button until wrench appears",
+      "ENTER",
+      "Hold ENTER approximately ten seconds",
+      "Select specific completed item, or All Due Items only if all due work completed",
+      "ENTER to reset; repeat for another completed item"
+    ],
+    "partial": "Reset selected items only when every operation under that item is complete. No evidence for resetting a constituent action within code B or 2 independently; preserve deferred work separately.",
+    "alternate": "Owner p574: Display Audio alternative p366 if equipped. Factory 17443 without MID: press SEL/RESET to oil life, hold >=10 s until blinking, rotate to choose individual item, hold >=5 s; All Due only if all due work complete.",
+    "off_cycle": "Factory service articles for oil (18176), CVT (20249), rear differential (20206), engine coolant (20323) specify HDS individual-item reset when the service was not requested by the Minder. Do not erase unrelated codes.",
+    "off_cycle_hds_menu": "BODY ELECTRICAL > GAUGES > ADJUSTMENT > MAINTENANCE INFORMATION > MAINTENANCE MINDER > individual completed item (17440/17444).",
+    "verification": "Record actual before/after codes and oil-life. 100% only expected for oil-life reset or all relevant items, not necessarily an individual non-oil subcode."
+  },
+  "excluded": [
+    "Canadian 0 and 9",
+    "Hybrid ATF DW-1 and hybrid repair-kit bottle table",
+    "Unverified fixed mileage estimates for codes 1–7"
+  ],
+  "supporting_for_B": [
+    "H-PARK-BRAKE"
+  ],
+  "ongoing_tire_owner_checks": {
+    "H-PRESSURE": "Daily visual; gauge monthly and before long trips, spare included (H-OM p596).",
+    "H-TREAD": "Inspect tires and valve stems when checking inflation. Annual inspections from age five; all tires including spare removed at ten years (H-OM pp596,601).",
+    "H-TPMS": "Calibrate after adjusting regular tire pressure, rotating, or replacing one or more tires (H-OM p529)."
+  },
+  "ongoing_oil_owner_check": {
+    "operation_id": "H-OIL-LEVEL",
+    "cadence": "every refuel per H-OM p578; also mandatory final check for H-OIL and H-OIL-FILTER",
+    "source_ids": [
+      "H-OM",
+      "H-OFFLINE-18176",
+      "H-OFFLINE-17445"
+    ]
+  },
+  "ongoing_periodic_owner_checks": {
+    "H-WIPERS": "At least every six months (H-OM p566).",
+    "H-BATTERY": "Check terminal corrosion monthly (H-OM p605).",
+    "H-LAMPS": "Check exterior-light operation monthly (H-OM p566)."
+  }
+}

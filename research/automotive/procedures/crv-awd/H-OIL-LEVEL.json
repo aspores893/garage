@@ -1,0 +1,314 @@
+{
+  "title": "Engine oil level and visible leakage",
+  "group": 2,
+  "location": "Underhood orange dipstick and engine oil filler per owner p575; GHH429289.",
+  "tools": "Rag, light, funnel",
+  "steps": [
+    "Park level, engine warm and OFF. Owner ordinary check wait about 3 minutes; formal 18182 specifies P/N 3000 rpm no load until fan, then OFF >3 minutes.",
+    "Identify dipstick and oil filler from engine compartment diagram. Withdraw dipstick with clean rag beneath; avoid hot/moving parts.",
+    "Wipe clean, reinsert fully, withdraw smoothly and read between low/full marks. Repeat if smear/unclear; record actual level and visible leak signs.",
+    "If near/below low, inspect for leaks then add matching approved oil in small increments through oil filler; wait 3 minutes after adding, recheck. Do not overfill. Unexpected/rising level can occur in some conditions; consult dealer if concerned, do not dismiss substantial unexplained rise.",
+    "Fully seat dipstick and filler cap, wipe spills and record amount/level/leaks. If no readable oil, pressure warning, severe leak or significant overfill, stop and evaluate before driving."
+  ],
+  "acceptable": "Between marks, stable level",
+  "developing": "Falling or rising level; seepage; fuel odor is a lead not diagnosis",
+  "stop": "Oil pressure warning, no readable oil, major leak, overfill; stop and assess",
+  "measurement": "Warm-off dipstick upper/lower marks; more than 3 minutes (factory), ~3 minutes ordinary owner check; owner notes some driving conditions may raise level above upper mark; consult dealer if concerned; do not deliberately overfill.",
+  "unresolved": "No pending research; actual observed oil level and condition per session; abnormal findings require evaluation.",
+  "kind": "inspection",
+  "suitability": "Beginner owner warm-off observation; abnormal condition qualified diagnosis",
+  "consumables": "None to inspect; matching approved oil if needed, clean funnel.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "H-OIL-LEVEL-P01",
+  "operation_id": "H-OIL-LEVEL",
+  "component_id": "H-OIL-LEVEL-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OFFLINE-18182",
+    "H-OM",
+    "H-OFFLINE-18176",
+    "H-OFFLINE-18086",
+    "H-OFFLINE-18087",
+    "H-OFFLINE-17436",
+    "H-OFFLINE-17445"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-18182. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B06_completed",
+  "execution_readiness": "owner",
+  "schedule": {
+    "codes": [],
+    "has_exception": false,
+    "source_id": "H-OM",
+    "status": "Owner check and oil-service completion prerequisite; not an independent B item",
+    "systematic_verification_note": "Honda owner p578 check each refuel; required final oil level in A/B service; US factory 17445 separately enumerates coolant, CVT, rear differential, brake and washer fluids under B, not oil."
+  },
+  "purpose": "Engine oil level and visible leakage to maintain intended function and document condition or completed service.",
+  "preparation": "Level surface, warm engine then OFF, wait 3 minutes as specified.",
+  "final_checks": [
+    "Cap/dipstick secure; actual level and any abnormality recorded."
+  ],
+  "common_mistakes": [
+    "Reading before drain-back",
+    "Reading a smeared stick",
+    "Adding full capacity to partially filled engine",
+    "Using dark oil alone as a failure indicator"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "H-OIL-LEVEL-I01",
+  "scope_class": "manufacturer_ongoing_owner_check",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "On level ground in P, engine warmed to operating temperature then OFF. Factory controlled check holds 3000 rpm in P/N until fan runs, then waits more than 3 minutes. Owner routine check after at least 3 minutes. Wipe dipstick, fully reinsert, withdraw and compare upper/lower marks.",
+    "If low, look for leaks, add correct 0W-20 in small increments and recheck. Do not exceed upper mark; close cap and reinstall dipstick."
+  ],
+  "guided_steps": [
+    {
+      "action": "Park level, engine warm and OFF. Owner ordinary check wait about 3 minutes; formal 18182 specifies P/N 3000 rpm no load until fan, then OFF >3 minutes.",
+      "phase": "preparation",
+      "record_fields": [
+        "warm_off_wait_minutes"
+      ],
+      "id": "H-OIL-LEVEL-P01-STEP-01",
+      "component_id": "H-OIL-LEVEL-C01",
+      "location": "Underhood orange dipstick and engine oil filler per owner p575; GHH429289.",
+      "source_ids": [
+        "H-OM",
+        "H-OFFLINE-18182"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Correct level ground, engine state and wait recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,577–581 (PDF pp577,579–583)",
+          "finding": "Orange dipstick, API-certified 0W-20, check each refueling, level ground ~3 minutes; addition wait 3 min; dealer recommendation despite supplied oil/filter steps; quarter-turn slotted and Phillips cover fasteners; new washer 40 N·m, with filter 3.5 L, low oil pressure lamp extinguish within 5 s; stop if not."
+        },
+        {
+          "source_id": "H-OFFLINE-18182",
+          "section": "1.5L engine oil level, GHH429289",
+          "finding": "P/N no load 3000 rpm until fan, engine OFF >3 min; dipstick between marks, low check leakage/add to upper mark."
+        }
+      ]
+    },
+    {
+      "action": "Identify dipstick and oil filler from engine compartment diagram. Withdraw dipstick with clean rag beneath; avoid hot/moving parts.",
+      "phase": "action",
+      "tool": "Lint-free rag",
+      "id": "H-OIL-LEVEL-P01-STEP-02",
+      "component_id": "H-OIL-LEVEL-C01",
+      "location": "Underhood orange dipstick and engine oil filler per owner p575; GHH429289.",
+      "source_ids": [
+        "H-OM",
+        "H-OFFLINE-18182"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-OIL-LEVEL-PHOTO-LOC"
+      ],
+      "completion_check": "Correct dipstick identified and removed safely.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,577–581 (PDF pp577,579–583)",
+          "finding": "Orange dipstick, API-certified 0W-20, check each refueling, level ground ~3 minutes; addition wait 3 min; dealer recommendation despite supplied oil/filter steps; quarter-turn slotted and Phillips cover fasteners; new washer 40 N·m, with filter 3.5 L, low oil pressure lamp extinguish within 5 s; stop if not."
+        },
+        {
+          "source_id": "H-OFFLINE-18182",
+          "section": "1.5L engine oil level, GHH429289",
+          "finding": "P/N no load 3000 rpm until fan, engine OFF >3 min; dipstick between marks, low check leakage/add to upper mark."
+        }
+      ]
+    },
+    {
+      "action": "Wipe clean, reinsert fully, withdraw smoothly and read between low/full marks. Repeat if smear/unclear; record actual level and visible leak signs.",
+      "phase": "measurement",
+      "tool": "Dipstick; rag",
+      "record_fields": [
+        "dipstick_level"
+      ],
+      "id": "H-OIL-LEVEL-P01-STEP-03",
+      "component_id": "H-OIL-LEVEL-C01",
+      "location": "Underhood orange dipstick and engine oil filler per owner p575; GHH429289.",
+      "source_ids": [
+        "H-OM",
+        "H-OFFLINE-18182"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-OIL-LEVEL-PHOTO-ACTION"
+      ],
+      "completion_check": "Repeatable reading and inspection recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,577–581 (PDF pp577,579–583)",
+          "finding": "Orange dipstick, API-certified 0W-20, check each refueling, level ground ~3 minutes; addition wait 3 min; dealer recommendation despite supplied oil/filter steps; quarter-turn slotted and Phillips cover fasteners; new washer 40 N·m, with filter 3.5 L, low oil pressure lamp extinguish within 5 s; stop if not."
+        },
+        {
+          "source_id": "H-OFFLINE-18182",
+          "section": "1.5L engine oil level, GHH429289",
+          "finding": "P/N no load 3000 rpm until fan, engine OFF >3 min; dipstick between marks, low check leakage/add to upper mark."
+        }
+      ]
+    },
+    {
+      "action": "If near/below low, inspect for leaks then add matching approved oil in small increments through oil filler; wait 3 minutes after adding, recheck. Do not overfill. Unexpected/rising level can occur in some conditions; consult dealer if concerned, do not dismiss substantial unexplained rise.",
+      "phase": "action",
+      "tool": "Matching oil; clean funnel",
+      "record_fields": [
+        "oil_added_ml"
+      ],
+      "id": "H-OIL-LEVEL-P01-STEP-04",
+      "component_id": "H-OIL-LEVEL-C01",
+      "location": "Underhood orange dipstick and engine oil filler per owner p575; GHH429289.",
+      "source_ids": [
+        "H-OM",
+        "H-OFFLINE-18182"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "completion_check": "Level between marks or qualified follow-up if abnormal.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,577–581 (PDF pp577,579–583)",
+          "finding": "Orange dipstick, API-certified 0W-20, check each refueling, level ground ~3 minutes; addition wait 3 min; dealer recommendation despite supplied oil/filter steps; quarter-turn slotted and Phillips cover fasteners; new washer 40 N·m, with filter 3.5 L, low oil pressure lamp extinguish within 5 s; stop if not."
+        },
+        {
+          "source_id": "H-OFFLINE-18182",
+          "section": "1.5L engine oil level, GHH429289",
+          "finding": "P/N no load 3000 rpm until fan, engine OFF >3 min; dipstick between marks, low check leakage/add to upper mark."
+        }
+      ]
+    },
+    {
+      "action": "Fully seat dipstick and filler cap, wipe spills and record amount/level/leaks. If no readable oil, pressure warning, severe leak or significant overfill, stop and evaluate before driving.",
+      "phase": "verification",
+      "id": "H-OIL-LEVEL-P01-STEP-05",
+      "component_id": "H-OIL-LEVEL-C01",
+      "location": "Underhood orange dipstick and engine oil filler per owner p575; GHH429289.",
+      "source_ids": [
+        "H-OM",
+        "H-OFFLINE-18182"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service log",
+      "completion_check": "Cap/dipstick secure; actual level and any abnormality recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,577–581 (PDF pp577,579–583)",
+          "finding": "Orange dipstick, API-certified 0W-20, check each refueling, level ground ~3 minutes; addition wait 3 min; dealer recommendation despite supplied oil/filter steps; quarter-turn slotted and Phillips cover fasteners; new washer 40 N·m, with filter 3.5 L, low oil pressure lamp extinguish within 5 s; stop if not."
+        },
+        {
+          "source_id": "H-OFFLINE-18182",
+          "section": "1.5L engine oil level, GHH429289",
+          "finding": "P/N no load 3000 rpm until fan, engine OFF >3 min; dipstick between marks, low check leakage/add to upper mark."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Clean lint-free rag",
+      "Dipstick; level ground"
+    ],
+    "optional": [
+      "Clean funnel; matching approved oil if needed"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "warm_off_wait",
+    "dipstick_level",
+    "oil_added_ml",
+    "leaks"
+  ],
+  "condition_assessment": {
+    "normal": "Between marks, stable level",
+    "acceptable_wear": "Darkening in service can be normal",
+    "developing_or_attention": "Level trending down or up; seepage",
+    "prompt_professional": "Recurring low level, fuel smell with rising level, unexpected contamination",
+    "do_not_drive": "Oil pressure warning, no reading, major leak or significant overfill; stop and evaluate",
+    "misleading_appearances": "Color alone does not establish oil life",
+    "inspection_limitations": "Dipstick reading does not establish pressure/internal wear; dark oil alone not failure. Owner p578 notes some conditions can cause oil level above upper mark; seek dealer advice for abnormal rise, never deliberately overfill."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY",
+    "SHARED-WASTE"
+  ],
+  "active_photo_requirement_ids": [
+    "H-OIL-LEVEL-PHOTO-ACCESS",
+    "H-OIL-LEVEL-PHOTO-ACTION",
+    "H-OIL-LEVEL-PHOTO-BAD",
+    "H-OIL-LEVEL-PHOTO-DETAIL1",
+    "H-OIL-LEVEL-PHOTO-LOC",
+    "H-OIL-LEVEL-PHOTO-OK",
+    "H-OIL-LEVEL-PHOTO-WARN"
+  ],
+  "measurement_plan": {
+    "instrument": "Factory dipstick, lint-free rag",
+    "setup": "Warm engine, level surface, fully OFF; wait at least 3 minutes",
+    "placement_and_technique": "Withdraw, wipe, fully reinsert then withdraw straight; read oil wet boundary between low and full marks, repeat if smeared; add correct oil in small increments.",
+    "record_individually": "Power state, wait time, level relative to marks, volume added",
+    "interpretation": "Between marks, no overfill; unexpected loss requires inspection.",
+    "measurement_errors": "Sloped vehicle, oil still draining, incompletely inserted dipstick, smear up tube, confusion with fluid elsewhere",
+    "source_ids": [
+      "H-OM",
+      "GEN"
+    ],
+    "owner_path": "Owner suitable; keep engine OFF while measuring."
+  },
+  "completion_pass_status": "B06 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "warm_off_wait",
+      "dipstick_level",
+      "oil_added_ml",
+      "leaks"
+    ],
+    "required_outcome": "Actual required steps and measured final checks recorded; required leak/level test cannot be assumed.",
+    "final_checks": [
+      "Cap/dipstick secure; actual level and any abnormality recorded."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "H-OIL-LEVEL-P01-STEP-01"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

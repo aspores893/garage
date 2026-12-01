@@ -1,0 +1,87 @@
+{
+  "batch_id": "PB038",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-PLUGS-PHOTO-LOC",
+    "T-PLUGS-PHOTO-ACCESS",
+    "T-PLUGS-PHOTO-OK",
+    "T-PLUGS-PHOTO-WARN",
+    "T-PLUGS-PHOTO-BAD",
+    "T-PLUGS-PHOTO-ACTION",
+    "T-PLUGS-PHOTO-DETAIL1",
+    "T-PLUGS-PHOTO-DETAIL2",
+    "T-PLUGS-PHOTO-DETAIL3",
+    "H-PLUGS-PHOTO-LOC",
+    "H-PLUGS-PHOTO-ACCESS",
+    "H-PLUGS-PHOTO-OK",
+    "H-PLUGS-PHOTO-WARN",
+    "H-PLUGS-PHOTO-BAD",
+    "H-PLUGS-PHOTO-ACTION",
+    "H-PLUGS-PHOTO-DETAIL1",
+    "H-PLUGS-PHOTO-DETAIL2",
+    "H-PLUGS-PHOTO-DETAIL3"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0322",
+    "PR0323",
+    "PR0324",
+    "PR0325",
+    "PR0326",
+    "PR0327",
+    "PR0328",
+    "PR0329"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-PLUGS-PHOTO-LOC",
+      "gap": "Installed exact-engine context or complete technique not confirmed."
+    },
+    {
+      "requirement_id": "T-PLUGS-PHOTO-ACCESS",
+      "gap": "Installed exact-engine context or complete technique not confirmed."
+    },
+    {
+      "requirement_id": "T-PLUGS-PHOTO-ACTION",
+      "gap": "Installed exact-engine context or complete technique not confirmed."
+    },
+    {
+      "requirement_id": "T-PLUGS-PHOTO-DETAIL1",
+      "gap": "Installed exact-engine context or complete technique not confirmed."
+    },
+    {
+      "requirement_id": "T-PLUGS-PHOTO-DETAIL3",
+      "gap": "Exact part catalog rendering available; authentic real plug close-up still needed."
+    },
+    {
+      "requirement_id": "H-PLUGS-PHOTO-LOC",
+      "gap": "Installed exact-engine context or complete technique not confirmed."
+    },
+    {
+      "requirement_id": "H-PLUGS-PHOTO-ACCESS",
+      "gap": "Installed exact-engine context or complete technique not confirmed."
+    },
+    {
+      "requirement_id": "H-PLUGS-PHOTO-ACTION",
+      "gap": "Installed exact-engine context or complete technique not confirmed."
+    },
+    {
+      "requirement_id": "H-PLUGS-PHOTO-DETAIL1",
+      "gap": "Installed exact-engine context or complete technique not confirmed."
+    },
+    {
+      "requirement_id": "H-PLUGS-PHOTO-DETAIL3",
+      "gap": "Installed exact-engine context or complete technique not confirmed."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "batch_id": "PB022",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-TIE-ROD-PHOTO-LOC",
+    "T-TIE-ROD-PHOTO-ACCESS",
+    "T-TIE-ROD-PHOTO-OK",
+    "T-TIE-ROD-PHOTO-WARN",
+    "T-TIE-ROD-PHOTO-BAD",
+    "T-TIE-ROD-PHOTO-DETAIL1",
+    "H-TIE-ROD-PHOTO-LOC",
+    "H-TIE-ROD-PHOTO-ACCESS",
+    "H-TIE-ROD-PHOTO-OK",
+    "H-TIE-ROD-PHOTO-WARN",
+    "H-TIE-ROD-PHOTO-BAD",
+    "H-TIE-ROD-PHOTO-DETAIL1",
+    "T-STEERING-WHEEL-PHOTO-LOC",
+    "T-STEERING-WHEEL-PHOTO-ACTION"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0161",
+    "PR0162",
+    "PR0176",
+    "PR0177",
+    "PR0178",
+    "PR0179",
+    "PR0180",
+    "PR0181",
+    "PR0182",
+    "PR0183",
+    "PR0184"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-TIE-ROD-PHOTO-LOC",
+      "gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+    },
+    {
+      "requirement_id": "T-TIE-ROD-PHOTO-ACCESS",
+      "gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+    },
+    {
+      "requirement_id": "T-TIE-ROD-PHOTO-DETAIL1",
+      "gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+    },
+    {
+      "requirement_id": "H-TIE-ROD-PHOTO-LOC",
+      "gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+    },
+    {
+      "requirement_id": "H-TIE-ROD-PHOTO-ACCESS",
+      "gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+    },
+    {
+      "requirement_id": "H-TIE-ROD-PHOTO-DETAIL1",
+      "gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+    },
+    {
+      "requirement_id": "T-STEERING-WHEEL-PHOTO-LOC",
+      "gap": "Exact cabin photo identifies rim; front-wheel straight-ahead position not visible in same photograph."
+    },
+    {
+      "requirement_id": "T-STEERING-WHEEL-PHOTO-ACTION",
+      "gap": "Generic ruler placement visible; two-direction movement and initial wheel response not visually demonstrated. Follow target Toyota instructions."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

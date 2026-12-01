@@ -1,0 +1,179 @@
+{
+  "owner_clarification": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged.",
+  "generic_allowed_examples": [
+    "Tire tread depth gauge placement",
+    "Tire wear patterns",
+    "Tire valve pressure measurement",
+    "Brake lining thickness gauge concept",
+    "Disc pad and rotor condition comparisons",
+    "Rubber CV boot deterioration",
+    "Similar pleated filter debris"
+  ],
+  "exact_or_compatible_required": [
+    "Lifting and support points",
+    "Fluid drain/fill plugs",
+    "Vehicle-specific electrical controls and menu variants",
+    "Vehicle-specific fastener access and identification",
+    "Hybrid-system access and safety boundaries",
+    "Exact assembly access where geometry matters"
+  ],
+  "requirement_level_notes": [
+    {
+      "requirement_id": "T-PADS-PHOTO-ACTION",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact for plugs, lifting, menus, torque and drain/fill; general for measurement concepts",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "T-PADS-PHOTO-INNER",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact axle layout preferred; general measurement example labeled",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "T-PRESSURE-PHOTO-LOC",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact vehicle/powertrain; prove fitment",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "T-PRESSURE-PHOTO-ACCESS",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact vehicle or verified identical assembly",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "T-PRESSURE-PHOTO-ACTION",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact for plugs, lifting, menus, torque and drain/fill; general for measurement concepts",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "T-TREAD-PHOTO-ACCESS",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact vehicle or verified identical assembly",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "T-TREAD-PHOTO-ACTION",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact for plugs, lifting, menus, torque and drain/fill; general for measurement concepts",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "H-PADS-PHOTO-ACTION",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact for plugs, lifting, menus, torque and drain/fill; general for measurement concepts",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "H-PADS-PHOTO-INNER",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact axle layout preferred; general measurement example labeled",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "H-PRESSURE-PHOTO-LOC",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact vehicle/powertrain; prove fitment",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "H-PRESSURE-PHOTO-ACCESS",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact vehicle or verified identical assembly",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "H-PRESSURE-PHOTO-ACTION",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact for plugs, lifting, menus, torque and drain/fill; general for measurement concepts",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "H-TREAD-PHOTO-ACCESS",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact vehicle or verified identical assembly",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "H-TREAD-PHOTO-ACTION",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact for plugs, lifting, menus, torque and drain/fill; general for measurement concepts",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "T-PADS-PHOTO-OUTER",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact vehicle and assembly or documented identical fitment",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "T-PADS-PHOTO-TAPER",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "general educational example; never use to identify exact component position or fastener",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "H-PADS-PHOTO-OUTER",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact vehicle and assembly or documented identical fitment",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "H-PADS-PHOTO-TAPER",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "general educational example; never use to identify exact component position or fastener",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "T-PRESSURE-PHOTO-DETAIL1",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact vehicle and assembly or documented identical fitment",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "H-PRESSURE-PHOTO-DETAIL1",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact vehicle and assembly or documented identical fitment",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "T-TREAD-PHOTO-DETAIL1",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact vehicle and assembly or documented identical fitment",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "T-TREAD-PHOTO-DETAIL2",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact vehicle and assembly or documented identical fitment",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "T-TREAD-PHOTO-DETAIL3",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact vehicle and assembly or documented identical fitment",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "H-TREAD-PHOTO-DETAIL1",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact vehicle and assembly or documented identical fitment",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "H-TREAD-PHOTO-DETAIL2",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact vehicle and assembly or documented identical fitment",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    },
+    {
+      "requirement_id": "H-TREAD-PHOTO-DETAIL3",
+      "effective_applicability": "Generic educational permitted for portable method or condition only",
+      "baseline_applicability": "exact vehicle and assembly or documented identical fitment",
+      "rationale": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged."
+    }
+  ],
+  "continuation_rule_2026_12_01": "Apply generic real photos to mechanically universal inspection/measurement and condition examples; require exact or verified compatible assembly only for meaningful location, access, configuration or procedure differences. Complete initial batches sequentially, then finite secondary queue for remaining realistically resolvable essential gaps, without reopening adequate items. Prefer direct image URLs; downloads optional."
+}

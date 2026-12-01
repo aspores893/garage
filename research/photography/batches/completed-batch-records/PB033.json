@@ -1,0 +1,89 @@
+{
+  "batch_id": "PB033",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-RADIATOR-PHOTO-LOC",
+    "T-RADIATOR-PHOTO-ACCESS",
+    "T-RADIATOR-PHOTO-OK",
+    "T-RADIATOR-PHOTO-WARN",
+    "T-RADIATOR-PHOTO-BAD",
+    "T-RADIATOR-PHOTO-DETAIL1",
+    "H-RADIATOR-PHOTO-LOC",
+    "H-RADIATOR-PHOTO-ACCESS",
+    "H-RADIATOR-PHOTO-OK",
+    "H-RADIATOR-PHOTO-WARN",
+    "H-RADIATOR-PHOTO-BAD",
+    "H-RADIATOR-PHOTO-DETAIL1",
+    "H-BELT-PHOTO-LOC",
+    "H-BELT-PHOTO-ACCESS",
+    "H-BELT-PHOTO-OK",
+    "H-BELT-PHOTO-WARN",
+    "H-BELT-PHOTO-BAD",
+    "H-BELT-PHOTO-POINTER",
+    "H-BELT-PHOTO-DETAIL1",
+    "H-BELT-PHOTO-DETAIL2"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0282",
+    "PR0283",
+    "PR0284",
+    "PR0285",
+    "PR0286",
+    "PR0287",
+    "PR0288",
+    "PR0289"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-RADIATOR-PHOTO-LOC",
+      "gap": "Illustrative reference found, but exact installed layout, access or route not verified."
+    },
+    {
+      "requirement_id": "T-RADIATOR-PHOTO-ACCESS",
+      "gap": "Illustrative reference found, but exact installed layout, access or route not verified."
+    },
+    {
+      "requirement_id": "T-RADIATOR-PHOTO-DETAIL1",
+      "gap": "Illustrative reference found, but exact installed layout, access or route not verified."
+    },
+    {
+      "requirement_id": "H-RADIATOR-PHOTO-LOC",
+      "gap": "Illustrative reference found, but exact installed layout, access or route not verified."
+    },
+    {
+      "requirement_id": "H-RADIATOR-PHOTO-ACCESS",
+      "gap": "Illustrative reference found, but exact installed layout, access or route not verified."
+    },
+    {
+      "requirement_id": "H-RADIATOR-PHOTO-DETAIL1",
+      "gap": "Illustrative reference found, but exact installed layout, access or route not verified."
+    },
+    {
+      "requirement_id": "H-BELT-PHOTO-LOC",
+      "gap": "Relevant DIY videos located; no inspected installed frame showing belt or access."
+    },
+    {
+      "requirement_id": "H-BELT-PHOTO-ACCESS",
+      "gap": "Relevant DIY videos located; no inspected installed frame showing belt or access."
+    },
+    {
+      "requirement_id": "H-BELT-PHOTO-POINTER",
+      "gap": "Civic drawing and exact CR-V procedure text corroborate pointer concept; exact installed pointer/route photo absent."
+    },
+    {
+      "requirement_id": "H-BELT-PHOTO-DETAIL1",
+      "gap": "Civic drawing and exact CR-V procedure text corroborate pointer concept; exact installed pointer/route photo absent."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

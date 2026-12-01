@@ -1,0 +1,16 @@
+Applied 001_initial.sql
+Applied 002_stock.sql
+Applied 003_setup.sql
+
+Running 1 test using 1 worker
+
+(node:246) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:246) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/1] tests/rotation.spec.ts:4:5 › rotates a configured CR-V set, resumes a wheel, and protects the completed tire identities
+  1 passed (8.5s)

@@ -1,0 +1,51 @@
+Applied 001_initial.sql
+Applied 002_stock.sql
+Applied 003_setup.sql
+
+Running 1 test using 1 worker
+
+(node:93) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:93) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/1] tests/garage.spec.ts:18:5 › Honda B167, persistence, photo conversion, PDF revision and vehicle isolation
+  1 passed (7.7s)
+verification-backup.dump: OK
+verification-media.tar: OK
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42P07',
+  message: 'relation "garage_migrations" already exists, skipping',
+  file: 'parse_utilcmd.c',
+  line: '207',
+  routine: 'transformCreateStmt'
+}
+Applied 003_setup.sql
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42P07',
+  message: 'relation "garage_migrations" already exists, skipping',
+  file: 'parse_utilcmd.c',
+  line: '207',
+  routine: 'transformCreateStmt'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42P07',
+  message: 'relation "garage_migrations" already exists, skipping',
+  file: 'parse_utilcmd.c',
+  line: '207',
+  routine: 'transformCreateStmt'
+}
+Upgrade and restore passed. Counts (sessions/media/reports/entries): 5|2|1|1. Legacy work and procedure fingerprints matched. Photo and PDF bytes matched before and after restarting PostgreSQL and Next.js.
+Applied 001_initial.sql
+Applied 002_stock.sql
+Applied 003_setup.sql
+Scripted workflow benchmark passed.

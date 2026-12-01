@@ -1,0 +1,2261 @@
+[
+  {
+    "id": "PC0001",
+    "photographic_requirement_ids": [
+      "T-PADS-PHOTO-ACTION",
+      "H-PADS-PHOTO-ACTION"
+    ],
+    "source_id": "PS0017",
+    "source_page_url": "https://www.youtube.com/watch?v=DKDwIvDizlg",
+    "title": "Brake Lining Thickness Gauge by Pittsburgh from Harbor Freight",
+    "creator": null,
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Video discovered; no frames/timestamps inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0002",
+    "photographic_requirement_ids": [
+      "T-PADS-PHOTO-ACTION",
+      "H-PADS-PHOTO-ACTION"
+    ],
+    "source_id": "PS0018",
+    "source_page_url": "https://www.harborfreight.com/brake-lining-thickness-gauge-set-58799.html",
+    "title": "Pittsburgh Brake Lining Thickness Gauge Set",
+    "creator": "Harbor Freight",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Exact tool product page located; no tool-in-use image verified.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0003",
+    "photographic_requirement_ids": [
+      "T-TREAD-PHOTO-DETAIL1",
+      "H-TREAD-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0019",
+    "source_page_url": "https://www.tirerack.com/upgrade-garage/how-do-i-measure-tread-depth-with-a-tire-gauge",
+    "title": "How Do I Measure Tread Depth With A Tire Gauge?",
+    "creator": "Tire Rack",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Text supports multi-zone measurement; individual instructional photographs not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0004",
+    "photographic_requirement_ids": [
+      "T-TREAD-PHOTO-OK",
+      "H-TREAD-PHOTO-OK"
+    ],
+    "source_id": "PS0020",
+    "source_page_url": "https://www.lesschwab.com/article/tires/how-to-read-tire-wear-patterns.html",
+    "title": "How to Read Tire Wear Patterns",
+    "creator": "Les Schwab",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Source gallery located; individual photos not visually inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0005",
+    "photographic_requirement_ids": [
+      "T-PADS-PHOTO-WARN",
+      "H-PADS-PHOTO-WARN",
+      "T-PADS-PHOTO-BAD",
+      "H-PADS-PHOTO-BAD"
+    ],
+    "source_id": "PS0021",
+    "source_page_url": "https://www.wagnerbrake.com/technical/technical-tips/disc-brake-trouble.html",
+    "title": "Signs of Worn Brake Pads",
+    "creator": "Wagner",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Alternative chart located; individual photographs not visually inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0006",
+    "photographic_requirement_ids": [
+      "T-TREAD-PHOTO-DETAIL1",
+      "H-TREAD-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0025",
+    "source_page_url": "https://www.caaquebec.com/en/advices/videos/how-to-take-proper-care-of-your-vehicle/vehicle-maintenance-testing-tires",
+    "title": "CAA-Quebec tire inspection demonstration",
+    "creator": "CAA-Quebec",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Transcript describes three groove locations; video frames not inspected; no timestamp verified.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0007",
+    "photographic_requirement_ids": [
+      "T-TPMS-PHOTO-LOC",
+      "T-TPMS-PHOTO-ACCESS",
+      "T-TPMS-PHOTO-ACTION",
+      "T-TPMS-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0030",
+    "source_page_url": "https://www.youtube.com/watch?v=JJqUIwO92U4",
+    "title": "Toyota TPWS reset menu video thumbnail",
+    "creator": "YouTube",
+    "visual_verification_status": "Thumbnail inspected; applicability unverified",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Thumbnail shows Set Pressure, but exact hybrid LE/model-year and video sequence not verified; no timestamps.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0008",
+    "photographic_requirement_ids": [
+      "T-TPMS-PHOTO-DETAIL1",
+      "T-TPMS-PHOTO-DETAIL2"
+    ],
+    "source_id": "PS0031",
+    "source_page_url": "https://cdn.dealereprocess.org/cdn/servicemanuals/toyota/2021-camryhybrid.pdf",
+    "title": "2021 Toyota Camry Hybrid owner manual TPWS procedure",
+    "creator": "Toyota via Dealer eProcess",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Manual search found both branch settings; exact page illustration still needs rendering and inspection. Not a photograph.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0009",
+    "photographic_requirement_ids": [
+      "T-AIR-FILTER-PHOTO-ACCESS",
+      "T-AIR-FILTER-PHOTO-DETAIL1",
+      "T-AIR-FILTER-PHOTO-DETAIL2"
+    ],
+    "source_id": "PS0037",
+    "source_page_url": "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide-019.html",
+    "title": "Camry air filter replacement photos, gasoline engine variant",
+    "creator": "Paul’s Travel Pictures",
+    "visual_verification_status": "Image inspected; applicability unverified",
+    "video_timestamp": null,
+    "direct_image_url": "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide-019.JPG",
+    "reason": "Image shows airbox beside conventional underhood 12V battery; hybrid fitment not established. Do not use as exact hybrid procedure.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0010",
+    "photographic_requirement_ids": [
+      "T-TPMS-PHOTO-ACTION",
+      "T-TPMS-PHOTO-DETAIL1",
+      "T-TPMS-PHOTO-DETAIL2"
+    ],
+    "source_id": "PS0043",
+    "source_page_url": "https://www.youtube.com/watch?v=KmkTnozitNM",
+    "title": "2021 Toyota Camry (TPWS) reset",
+    "creator": "YouTube creator not verified",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Search result indicates 2021 Camry, but no verified frame or timestamp, and hybrid trim not established.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0011",
+    "photographic_requirement_ids": [
+      "H-TPMS-PHOTO-DISPLAY-MENU",
+      "H-TPMS-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0044",
+    "source_page_url": "https://www.go-parts.com/garage/ps-2015-2024-honda-cr-v-tire-pressure-monitoring-system-tpms-sensor",
+    "title": "Honda calibration menu image, generation uncertain",
+    "creator": "Go-Parts",
+    "visual_verification_status": "Image inspected; applicability unverified",
+    "video_timestamp": null,
+    "direct_image_url": "https://www.go-parts.com/media/garage-images/ps-2015-2024-honda-cr-v-tire-pressure-monitoring-system-tpms-sensor/ps-2015-2024-honda-cr-v-tire-pressure-monitoring-system-tpms-sensor-2023-infotainment-calibration-screen-400w.webp",
+    "reason": "Image visibly shows TPMS Calibration and Cancel/Calibrate, but filename identifies 2023 and provenance not established; existing 2021 Honda factory guide is stronger.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0012",
+    "photographic_requirement_ids": [
+      "T-AIR-FILTER-INSPECT-PHOTO-DETAIL2"
+    ],
+    "source_id": "PS0050",
+    "source_page_url": "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/xhtml/RM100000001K0LV.html?hashId=RM100000001K0LV_01_0010&linkId=d535e8170",
+    "title": "A25A-FXS on-vehicle inspection 2020–2024",
+    "creator": "Toyota repair information via Mitchell",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Text supports compressed-air cleaning for applicable OEM element; actual direction illustration not inspected. Do not generalize to aftermarket or Honda elements.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0013",
+    "photographic_requirement_ids": [
+      "T-AIR-FILTER-PHOTO-LOC",
+      "T-AIR-FILTER-PHOTO-ACCESS",
+      "T-AIR-FILTER-PHOTO-DETAIL1",
+      "T-AIR-FILTER-PHOTO-DETAIL2"
+    ],
+    "source_id": "PS0051",
+    "source_page_url": "https://www.youtube.com/watch?v=Ey0nR__Bzg0",
+    "title": "Camry Hybrid air filter replacement 2018–2022",
+    "creator": "YouTube creator",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Hybrid-specific title, frames not accessible for inspection, no timestamp claimed.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0014",
+    "photographic_requirement_ids": [
+      "T-CABIN-FILTER-PHOTO-ACTION",
+      "T-CABIN-FILTER-PHOTO-DETAIL2",
+      "T-CABIN-FILTER-PHOTO-LOC"
+    ],
+    "source_id": "PS0052",
+    "source_page_url": "https://paulstravelpictures.com/2018-2022-Toyota-Camry-Cabin-Air-Filter-Replacement-Guide/index.html",
+    "title": "Camry slide-out tray and seating photographs",
+    "creator": "Paul B. Michaels",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Gallery captions Slide Out Filter Tray, Seat Filter In Tray and 2018 Camry Glove Box identified; individual corresponding photos not visually inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0015",
+    "photographic_requirement_ids": [
+      "T-HV-INTAKE-PHOTO-DETAIL1",
+      "T-HV-CLEAN-PHOTO-LOC",
+      "T-HV-CLEAN-PHOTO-ACCESS",
+      "T-HV-CLEAN-PHOTO-CLIP",
+      "T-HV-CLEAN-PHOTO-CLAWS",
+      "T-HV-CLEAN-PHOTO-REINSTALL",
+      "T-HV-CLEAN-PHOTO-DETAIL2"
+    ],
+    "source_id": "PS0061",
+    "source_page_url": "https://www.youtube.com/watch?v=5pcvpp_lvjA",
+    "title": "2018–2024 Camry Hybrid battery filter replacement",
+    "creator": "YouTube creator",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Relevant model generation title; frames not inspectable; no timestamp assigned.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0016",
+    "photographic_requirement_ids": [
+      "T-LIFT-PHOTO-LOC",
+      "T-LIFT-PHOTO-ACCESS",
+      "T-LIFT-PHOTO-ACTION",
+      "T-LIFT-PHOTO-FRONT",
+      "T-LIFT-PHOTO-REAR",
+      "T-LIFT-PHOTO-FRONT-CENTER",
+      "T-LIFT-PHOTO-REAR-CENTER"
+    ],
+    "source_id": "PS0065",
+    "source_page_url": "https://www.youtube.com/watch?v=j8tzZTviVnU",
+    "title": "2018–2024 Camry and Camry Hybrid Center Jack Points",
+    "creator": "YouTube creator",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Relevant title, no frames inspected; use factory figure as controlling reference.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0017",
+    "photographic_requirement_ids": [
+      "H-LIFT-PHOTO-LOC",
+      "H-LIFT-PHOTO-ACCESS",
+      "H-LIFT-PHOTO-ACTION",
+      "H-LIFT-PHOTO-FRONT",
+      "H-LIFT-PHOTO-REAR",
+      "H-LIFT-PHOTO-STAND",
+      "H-LIFT-PHOTO-DETAIL1",
+      "H-LIFT-PHOTO-DETAIL2"
+    ],
+    "source_id": "PS0067",
+    "source_page_url": "https://www.youtube.com/watch?v=y3UcSAnR9CA",
+    "title": "2017–2022 CR-V 90k mile service jack points",
+    "creator": "YouTube creator",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Relevant generation video, frames not inspected. Factory GHH428400 and GHH428399 remain controlling; do not infer central jacking point from differential.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0018",
+    "photographic_requirement_ids": [
+      "H-LIFT-PHOTO-ACTION",
+      "H-LIFT-PHOTO-FRONT",
+      "H-LIFT-PHOTO-REAR",
+      "H-LIFT-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0068",
+    "source_page_url": "https://www.youtube.com/watch?v=iXhirLUlphQ",
+    "title": "Honda CR-V B1 Maintenance Procedure 2017–2020 1.5L",
+    "creator": "Fix It John",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Source chapter labels front/rear points; no timestamp visually verified. 2021 compatibility not confirmed.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0019",
+    "photographic_requirement_ids": [
+      "H-ROTATE-PHOTO-DETAIL1",
+      "H-ROTATE-PHOTO-DETAIL2"
+    ],
+    "source_id": "PS0072",
+    "source_page_url": "https://www.manualslib.com/manual/3105665/Honda-Cr-V-2021.html?page=605",
+    "title": "2021 US CR-V printed p603 rotation",
+    "creator": "Honda",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Correct manual text consulted; actual page figure not rendered here. Generic matching pattern diagram accepted separately.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0020",
+    "photographic_requirement_ids": [
+      "H-ROTATE-PHOTO-DETAIL2"
+    ],
+    "source_id": "PS0074",
+    "source_page_url": "https://www.nucarcdjrtilton.com/how-to-tell-if-tires-are-directional/",
+    "title": "Directional marking image",
+    "creator": "Nucar",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Image appears overly stylized with unusual simultaneous mounting phrases; authenticity uncertain, not accepted as actual tire photo.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0021",
+    "photographic_requirement_ids": [
+      "H-PADS-PHOTO-LOC",
+      "H-PADS-PHOTO-ACCESS",
+      "H-ROTORS-PHOTO-LOC",
+      "H-ROTORS-PHOTO-ACCESS"
+    ],
+    "source_id": "PS0078",
+    "source_page_url": "https://www.1aauto.com/how-to-replace-front-brakes-2017-2022-honda-cr-v/video/63913",
+    "title": "2017–2022 Honda CR-V front brake job",
+    "creator": "1A Auto",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Model generation video; frames not inspected; no timestamp verified.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0022",
+    "photographic_requirement_ids": [
+      "T-BRAKE-HOSE-PHOTO-LOC",
+      "T-BRAKE-HOSE-PHOTO-ACCESS",
+      "T-BRAKE-HOSE-PHOTO-DETAIL1",
+      "T-BRAKE-LINE-PHOTO-LOC",
+      "T-BRAKE-LINE-PHOTO-ACCESS",
+      "T-BRAKE-LINE-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0107",
+    "source_page_url": "https://toyotaepc.com/toyota/camry-hybrid-nap/US/brake-tube-clamp?model_dir=2834A0",
+    "title": "Camry XV70 North America group 4708",
+    "creator": "ToyotaEPC",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Hybrid-specific figures 47A823F and 47A822D identified in catalog, but displayed default figure is nonhybrid; actual hybrid figures not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0023",
+    "photographic_requirement_ids": [
+      "T-BRAKE-HOSE-PHOTO-LOC",
+      "T-BRAKE-HOSE-PHOTO-ACCESS",
+      "T-BRAKE-HOSE-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0108",
+    "source_page_url": "https://www.youtube.com/watch?v=PxjMp7vCagM",
+    "title": "How to Replace Front Brake Hoses 2018–2024 Toyota Camry",
+    "creator": "1A Auto",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Video uses 2022 nonhybrid AWD; potential shared front hose (90947-A2104/A2105 in NAP catalog) but installed frame and fitment not visually verified.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0024",
+    "photographic_requirement_ids": [
+      "T-BRAKE-LEVEL-PHOTO-BAD",
+      "H-BRAKE-LEVEL-PHOTO-BAD"
+    ],
+    "source_id": "PS0115",
+    "source_page_url": "https://www.go-parts.com/garage/obd-c0049",
+    "title": "Brake fluid low-level illustration",
+    "creator": "Go-Parts",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Annotated image lacks unambiguous meniscus and photographic provenance; not accepted as verified below MIN.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0025",
+    "photographic_requirement_ids": [
+      "H-OIL-PHOTO-LOC",
+      "H-OIL-PHOTO-DETAIL1",
+      "H-OIL-PHOTO-DETAIL2",
+      "H-OIL-PHOTO-ACTION"
+    ],
+    "source_id": "PS0128",
+    "source_page_url": "https://www.youtube.com/watch?v=dMOwKtw0I34",
+    "title": "Honda CR-V 1.5L Oil Change (2017–2022)",
+    "creator": "Video creator",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Thumbnail shows gloved hand below vehicle but obscured by text; no precise frame inspected, no timestamp invented.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0026",
+    "photographic_requirement_ids": [
+      "H-OIL-FILTER-PHOTO-LOC",
+      "H-OIL-FILTER-PHOTO-ACCESS",
+      "H-OIL-FILTER-PHOTO-DETAIL1",
+      "H-OIL-FILTER-PHOTO-ACTION"
+    ],
+    "source_id": "PS0128",
+    "source_page_url": "https://www.youtube.com/watch?v=dMOwKtw0I34",
+    "title": "Honda CR-V 1.5L Oil Change (2017–2022)",
+    "creator": "YouTube creator not verified",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "2017 1.5T described; thumbnail obscures tool area; sequence not visually inspected, timestamp unavailable.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0027",
+    "photographic_requirement_ids": [
+      "T-OIL-LEVEL-PHOTO-DETAIL1",
+      "H-OIL-LEVEL-PHOTO-DETAIL1",
+      "T-OIL-LEVEL-PHOTO-OK",
+      "H-OIL-LEVEL-PHOTO-OK",
+      "T-OIL-LEVEL-PHOTO-BAD",
+      "H-OIL-LEVEL-PHOTO-BAD"
+    ],
+    "source_id": "PS0140",
+    "source_page_url": "https://www.testingautos.com/car_care/how-to-check-engine-oil.html",
+    "title": "How to check the oil level and read the dipstick",
+    "creator": "TestingAutos",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Article describes four real examples and wipe/reinsert sequence; individual images not retrievable in accessible page text; do not count as verified.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0028",
+    "photographic_requirement_ids": [
+      "T-RACK-PHOTO-LOC",
+      "T-RACK-PHOTO-ACCESS",
+      "T-RACK-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0148",
+    "source_page_url": "https://lemon-manuals.la/Toyota/2018/Camry%20Hybrid%20SE/Repair%20and%20Diagnosis%20%28Single%20Page%29/Steering/Steering%20Gear/Steering%20Gear%20-%20Service%20Information%20%28Hybrid%29/Steering%20Gear/Components%20%5B07%2F2017%20-%20%5D/",
+    "title": "Toyota hybrid steering gear component diagram GTY764043",
+    "creator": "Toyota factory-derived service information mirror",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Search indexed exact diagram ID from mechanical record, page redirect loop; actual figure not inspected; candidate only.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0029",
+    "photographic_requirement_ids": [
+      "T-TIE-ROD-PHOTO-LOC",
+      "T-TIE-ROD-PHOTO-ACCESS",
+      "T-TIE-ROD-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0160",
+    "source_page_url": "https://www.youtube.com/watch?v=ISk3aooGw34",
+    "title": "How to Replace Front Outer Tie Rods 2018-2024 Toyota Camry",
+    "creator": "Video creator unverified",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Target generation stated, exact hybrid compatibility and frames not inspected; no timestamp established.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0030",
+    "photographic_requirement_ids": [
+      "H-TIE-ROD-PHOTO-LOC",
+      "H-TIE-ROD-PHOTO-ACCESS",
+      "H-TIE-ROD-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0161",
+    "source_page_url": "https://www.carguideinfo.com/how-to/tie-rod-ends/how-to-replace-tie-rod-ends-on-honda-cr-v",
+    "title": "How to replace tie rod ends on Honda CR-V",
+    "creator": "Carguideinfo",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Thumbnail depicts gloved hands and socket at joint; generation, drivetrain, exact inspection access and frame sequence not verified.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0031",
+    "photographic_requirement_ids": [
+      "T-BALL-JOINT-PHOTO-DETAIL2"
+    ],
+    "source_id": "PS0168",
+    "source_page_url": "https://www.tocamry.com/chassis-2116.html",
+    "title": "Toyota Camry XV70 chassis general maintenance",
+    "creator": "Toyota repair manual reproduction",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Article text agrees with half-loaded 180–200 mm blocks and lever check; exact illustration not displayed/inspected. Do not use as visual verification.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0032",
+    "photographic_requirement_ids": [
+      "T-BALL-JOINT-PHOTO-LOC",
+      "T-BALL-JOINT-PHOTO-ACCESS",
+      "T-BALL-JOINT-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0169",
+    "source_page_url": "https://www.youtube.com/watch?v=WkRTMyyHni0",
+    "title": "How to Replace Lower Ball Joints on a 2018-2023 Toyota Camry",
+    "creator": "Video creator unverified",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Relevant model range; hybrid applicability and exact frame not inspected, no timestamp verified.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0033",
+    "photographic_requirement_ids": [
+      "H-BALL-JOINT-PHOTO-LOC",
+      "H-BALL-JOINT-PHOTO-ACCESS",
+      "H-BALL-JOINT-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0170",
+    "source_page_url": "https://hrgoffroad.com/wp-content/uploads/2024/01/2017-2022-CRV-1.5-Lift-Kit.pdf",
+    "title": "2017–2022 CR-V lift kit guide",
+    "creator": "HRG Off-road",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Pages 3–4 viewed; strut, link and CV visible, but lower ball joint boot not clearly shown. Not accepted as ball joint photograph or guidance for maintenance.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0034",
+    "photographic_requirement_ids": [
+      "H-BALL-JOINT-PHOTO-DETAIL2"
+    ],
+    "source_id": "PS0171",
+    "source_page_url": "https://www.moogparts.com/en-ca/technical/bulletins/tech-tips/how-to-test-ball-joints-for-movement-dodge-ram-jeep.html",
+    "title": "Measuring ball joint movement",
+    "creator": "MOOG",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Displayed gauge contact photo shows unrelated Ram/Jeep measurement method; rejected as Honda movement check, not transferable.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0035",
+    "photographic_requirement_ids": [
+      "T-CV-BOOT-PHOTO-LOC",
+      "T-CV-BOOT-PHOTO-ACCESS",
+      "T-CV-BOOT-PHOTO-INNER",
+      "T-CV-BOOT-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0179",
+    "source_page_url": "https://lemon-manuals.gy/Toyota/2021/Camry%20Hybrid%20LE/Repair%20and%20Diagnosis%20%28Single%20Page%29/Drivelines%20%26%20Axles/Axle%20Shafts/Front%20Drive%20Shaft%20Assembly%20-%20Service%20Information%20%28Hybrid%29/Front%20Drive%20Shaft%20Assembly/Reassembly%20%5B07%2F2017%20-%20%5D/Procedure/",
+    "title": "2021 Camry Hybrid LE front drive shaft reassembly",
+    "creator": "Toyota manual reproduction",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Text confirms inner and outer clamps; actual images not inspected. Use precise offline record T-OFFLINE-32866 for diagrams.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0036",
+    "photographic_requirement_ids": [
+      "T-CV-BOOT-PHOTO-LOC",
+      "T-CV-BOOT-PHOTO-ACCESS",
+      "T-CV-BOOT-PHOTO-INNER",
+      "T-CV-BOOT-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0180",
+    "source_page_url": "https://www.youtube.com/watch?v=_idJZukVR3Q",
+    "title": "How to Replace Front Left CV Axle Assembly 2018-2024 Toyota Camry 2.5L L4",
+    "creator": "TRQ",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "2.5L model range; no verified hybrid fitment or inspected frame/timestamp.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0037",
+    "photographic_requirement_ids": [
+      "H-SUSPENSION-LINK-PHOTO-BAD"
+    ],
+    "source_id": "PS0189",
+    "source_page_url": "https://www.flickr.com/photos/daveseven/52684346387",
+    "title": "Sway bar end link broken",
+    "creator": "dave_7",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Source description mentions cutting old part during removal; cannot separate original damage from removal without visual confirmation.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0038",
+    "photographic_requirement_ids": [
+      "T-EXHAUST-PHOTO-LOC",
+      "T-EXHAUST-PHOTO-ACCESS",
+      "T-EXHAUST-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0212",
+    "source_page_url": "https://parts.olathetoyota.com/v-2021-toyota-camry--hybrid-le--2-5l-l4-electric-gas/exhaust--exhaust-components",
+    "title": "2021 Camry Hybrid LE exhaust catalog",
+    "creator": "Olathe Toyota",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Image endpoint returned 403; catalog also lists mixed conventional configurations. Mechanical GTY753273/771271 remain controlling.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0039",
+    "photographic_requirement_ids": [
+      "T-FUEL-LINES-PHOTO-LOC",
+      "T-FUEL-LINES-PHOTO-ACCESS",
+      "T-FUEL-LINES-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0213",
+    "source_page_url": "https://www.oempartstoyou.com/v-2021-toyota-camry--hybrid-le--2-5l-l4-electric-gas/fuel-system--fuel-system-components",
+    "title": "2021 Camry Hybrid LE fuel catalog",
+    "creator": "OEM Parts To You",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Diagram endpoint returned 403; mixed parts listed, not accepted as visually verified. Mechanical GTY753622/759851 controlling.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0040",
+    "photographic_requirement_ids": [
+      "T-TANK-BAND-PHOTO-LOC",
+      "T-TANK-BAND-PHOTO-ACCESS",
+      "T-TANK-BAND-PHOTO-DETAIL1",
+      "T-VAPOR-HOSE-PHOTO-LOC",
+      "T-VAPOR-HOSE-PHOTO-ACCESS",
+      "T-VAPOR-HOSE-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0222",
+    "source_page_url": "https://www.toyotapartsdeal.com/parts-list/2021-toyota-camry-nap_hybrid/body/fuel_tank_tube.html",
+    "title": "2021 Camry NAP Hybrid fuel tank and tube",
+    "creator": "ToyotaPartsDeal",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Catalog identifies AXVH7# band and vapor tube part numbers; installed views not obtained. GTY745175 and GTY1001588 remain controlling mechanical illustrations. Catalog not accepted as visual evidence.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0041",
+    "photographic_requirement_ids": [
+      "T-FUEL-CAP-PHOTO-LOC",
+      "T-FUEL-CAP-PHOTO-ACCESS"
+    ],
+    "source_id": "PS0031",
+    "source_page_url": "https://cdn.dealereprocess.org/cdn/servicemanuals/toyota/2021-camryhybrid.pdf",
+    "title": "2021 Camry Hybrid owner manual",
+    "creator": "Toyota",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Refueling section listed at p243; screenshot request returned 403; not visually verified.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0042",
+    "photographic_requirement_ids": [
+      "T-FASTENERS-PHOTO-SEAT",
+      "T-FASTENERS-PHOTO-SEAT-F",
+      "T-FASTENERS-PHOTO-SEAT-R",
+      "T-FASTENERS-PHOTO-ACCESS"
+    ],
+    "source_id": "PS0228",
+    "source_page_url": "https://www.youtube.com/watch?v=E3Z97y7Z6wU",
+    "title": "Toyota Camry 70 removing front seats",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Same-generation seat removal video discovered; frames and timestamps not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0043",
+    "photographic_requirement_ids": [
+      "T-FASTENERS-PHOTO-SEAT",
+      "T-FASTENERS-PHOTO-SEAT-F",
+      "T-FASTENERS-PHOTO-SEAT-R",
+      "T-FASTENERS-PHOTO-ACCESS"
+    ],
+    "source_id": "PS0229",
+    "source_page_url": "https://www.youtube.com/watch?v=-iaI9dHN2v8",
+    "title": "2018 Toyota Camry XLE front power seat removal",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Video found; trim differs and frames not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0044",
+    "photographic_requirement_ids": [
+      "H-TRANS-LEAK-PHOTO-LOC",
+      "H-TRANS-LEAK-PHOTO-ACCESS",
+      "H-TRANS-LEAK-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0235",
+    "source_page_url": "https://www.youtube.com/watch?v=jYx5bXiBD3c",
+    "title": "2017–2022 CR-V CVT fluid change",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "2017 EX-L AWD donor; video frames and timestamps not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0045",
+    "photographic_requirement_ids": [
+      "H-TRANS-LEAK-PHOTO-LOC",
+      "H-TRANS-LEAK-PHOTO-ACCESS",
+      "H-TRANS-LEAK-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0236",
+    "source_page_url": "https://www.youtube.com/watch?v=FfEc8zI2Wz0",
+    "title": "2017–2022 CR-V AWD rear differential fluid change",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Installed AWD differential service video; frames and timestamps not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0046",
+    "photographic_requirement_ids": [
+      "T-TRANS-LEAK-PHOTO-LOC",
+      "T-TRANS-LEAK-PHOTO-ACCESS",
+      "T-TRANS-LEAK-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0237",
+    "source_page_url": "https://www.youtube.com/watch?v=cNcecuGzTDg",
+    "title": "Toyota transaxle level check no dipstick",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Video donor unspecified; P710 applicability and frames not established.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0047",
+    "photographic_requirement_ids": [
+      "T-COOL-LEVEL-PHOTO-LOC",
+      "T-COOL-LEVEL-PHOTO-ACCESS",
+      "T-COOL-LEVEL-PHOTO-RESERVOIR-MARK"
+    ],
+    "source_id": "PS0247",
+    "source_page_url": "https://www.carcarekiosk.com/video/2022_Toyota_Camry_Hybrid_XLE_2.5L_4_Cyl._FHEV/coolant_antifreeze/check_coolant_level",
+    "title": "2022 Camry Hybrid coolant level video",
+    "creator": "CarCareKiosk",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Frames and circuit distinction not checked.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0048",
+    "photographic_requirement_ids": [
+      "H-COOL-LEVEL-PHOTO-ACTION",
+      "H-COOL-LEVEL-PHOTO-OK",
+      "H-COOL-LEVEL-PHOTO-BAD"
+    ],
+    "source_id": "PS0248",
+    "source_page_url": "https://www.carcarekiosk.com/video/2017_Honda_CR-V_EX_1.5L_4_Cyl._Turbo/coolant_antifreeze/check_coolant_level",
+    "title": "2017 CR-V 1.5 turbo coolant check",
+    "creator": "CarCareKiosk",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Frames not inspected; potential same assembly; actual level cannot be inferred.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0049",
+    "photographic_requirement_ids": [
+      "H-COOL-LEVEL-PHOTO-ACTION"
+    ],
+    "source_id": "PS0249",
+    "source_page_url": "https://www.youtube.com/watch?v=sSjgOHVIoGs",
+    "title": "Honda CR-V coolant check and add",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Video frames not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0050",
+    "photographic_requirement_ids": [
+      "H-COOL-HOSE-PHOTO-LOC",
+      "H-COOL-HOSE-PHOTO-ACCESS",
+      "H-COOL-HOSE-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0259",
+    "source_page_url": "https://www.youtube.com/watch?v=Mk7hH-tD6IY",
+    "title": "2017–2022 CR-V 1.5L coolant replacement",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Frames not verified; may show radiator access and lines.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0051",
+    "photographic_requirement_ids": [
+      "T-INV-LEVEL-PHOTO-OK",
+      "T-INV-LEVEL-PHOTO-BAD",
+      "T-INV-LEVEL-PHOTO-RESERVOIR-MARK"
+    ],
+    "source_id": "PS0260",
+    "source_page_url": "https://www.youtube.com/watch?v=xnOpOdEKfao",
+    "title": "2024 Toyota Camry Hybrid Coolant Change",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "2024 A25A-FXS donor; frames unverified and mid-2021 reservoir change noted.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0052",
+    "photographic_requirement_ids": [
+      "H-BELT-PHOTO-LOC",
+      "H-BELT-PHOTO-ACCESS",
+      "H-BELT-PHOTO-POINTER",
+      "H-BELT-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0272",
+    "source_page_url": "https://www.youtube.com/watch?v=8UhG9KQ4XMk",
+    "title": "2017–2022 Honda CR-V 1.5T serpentine belt replacement",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Model and engine stated; frames not inspected, no pointer confirmation.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0053",
+    "photographic_requirement_ids": [
+      "H-BELT-PHOTO-LOC",
+      "H-BELT-PHOTO-ACCESS",
+      "H-BELT-PHOTO-POINTER",
+      "H-BELT-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0273",
+    "source_page_url": "https://www.youtube.com/watch?v=F3Kxolv3Mbo",
+    "title": "2017+ Honda CR-V 1.5L turbo serpentine belt replacement",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Relevant model; frames not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0054",
+    "photographic_requirement_ids": [
+      "T-ENGINE-COOLANT-PHOTO-DRAIN",
+      "T-ENGINE-COOLANT-PHOTO-DETAIL1",
+      "T-ENGINE-COOLANT-PHOTO-ACCESS",
+      "T-ENGINE-COOLANT-PHOTO-ACTION",
+      "T-ENGINE-COOLANT-PHOTO-DETAIL3"
+    ],
+    "source_id": "PS0276",
+    "source_page_url": "https://minkara.carview.co.jp/userid/514491/car/3092734/8534294/4/note.aspx",
+    "title": "XV70 Camry two drain cocks, step 4",
+    "creator": "Minkara / ぶっちゃん★",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Author identifies upper yellow engine cock and lower inverter cock. Photo inaccessible through current visual retrieval; donor US assembly equivalence unverified.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0055",
+    "photographic_requirement_ids": [
+      "T-ENGINE-COOLANT-PHOTO-ACTION",
+      "T-ENGINE-COOLANT-PHOTO-FILL"
+    ],
+    "source_id": "PS0277",
+    "source_page_url": "https://minkara.carview.co.jp/userid/514491/car/3092734/8534294/7/note.aspx",
+    "title": "XV70 Camry engine fill, step 7",
+    "creator": "Minkara / ぶっちゃん★",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Article caption available; photo inaccessible through current visual retrieval.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0056",
+    "photographic_requirement_ids": [
+      "T-ENGINE-COOLANT-PHOTO-DRAIN",
+      "T-ENGINE-COOLANT-PHOTO-ACCESS",
+      "T-ENGINE-COOLANT-PHOTO-ACTION",
+      "T-ENGINE-COOLANT-PHOTO-FILL"
+    ],
+    "source_id": "PS0278",
+    "source_page_url": "https://www.youtube.com/watch?v=dZ1eESMPQ5M",
+    "title": "2021 Camry coolant service video",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Potential exact-year footage; frames not independently inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0057",
+    "photographic_requirement_ids": [
+      "H-ENGINE-COOLANT-PHOTO-LOC",
+      "H-ENGINE-COOLANT-PHOTO-ACCESS",
+      "H-ENGINE-COOLANT-PHOTO-ACTION",
+      "H-ENGINE-COOLANT-PHOTO-DRAIN",
+      "H-ENGINE-COOLANT-PHOTO-FILL",
+      "H-ENGINE-COOLANT-PHOTO-DETAIL1",
+      "H-ENGINE-COOLANT-PHOTO-DETAIL2"
+    ],
+    "source_id": "PS0281",
+    "source_page_url": "https://www.carcarekiosk.com/video/2017_Honda_CR-V_EX_1.5L_4_Cyl._Turbo/coolant_antifreeze/flush_coolant/1000",
+    "title": "2017 CR-V EX 1.5 turbo coolant flush",
+    "creator": "CarCareKiosk",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Engine and generation match, but video frames and drain applicability not verified.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0058",
+    "photographic_requirement_ids": [
+      "H-ENGINE-COOLANT-PHOTO-LOC",
+      "H-ENGINE-COOLANT-PHOTO-ACCESS",
+      "H-ENGINE-COOLANT-PHOTO-ACTION",
+      "H-ENGINE-COOLANT-PHOTO-DRAIN",
+      "H-ENGINE-COOLANT-PHOTO-FILL",
+      "H-ENGINE-COOLANT-PHOTO-DETAIL1",
+      "H-ENGINE-COOLANT-PHOTO-DETAIL2"
+    ],
+    "source_id": "PS0259",
+    "source_page_url": "https://www.youtube.com/watch?v=Mk7hH-tD6IY",
+    "title": "Honda CR-V coolant replacement DIY",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Potential relevant installed footage; no inspected frame.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0059",
+    "photographic_requirement_ids": [
+      "T-INVERTER-COOLANT-PHOTO-DRAIN",
+      "T-INVERTER-COOLANT-PHOTO-ACCESS",
+      "T-INVERTER-COOLANT-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0276",
+    "source_page_url": "https://minkara.carview.co.jp/userid/514491/car/3092734/8534294/4/note.aspx",
+    "title": "XV70 Camry two coolant drain cocks",
+    "creator": "Minkara / ぶっちゃん★",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Caption identifies upper engine and lower inverter drains; actual image inaccessible, Japanese-to-US assembly compatibility unresolved.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0060",
+    "photographic_requirement_ids": [
+      "T-INVERTER-COOLANT-PHOTO-ACTION",
+      "T-INVERTER-COOLANT-PHOTO-FILL",
+      "T-INVERTER-COOLANT-PHOTO-DETAIL3"
+    ],
+    "source_id": "PS0283",
+    "source_page_url": "https://minkara.carview.co.jp/userid/514491/car/3092734/8534294/8/note.aspx",
+    "title": "XV70 Camry inverter coolant fill and pump activation",
+    "creator": "Minkara / ぶっちゃん★",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Step 8 discusses inverter refill and diagnostic pump operation; photo inaccessible.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0061",
+    "photographic_requirement_ids": [
+      "T-INVERTER-COOLANT-PHOTO-DRAIN",
+      "T-INVERTER-COOLANT-PHOTO-ACTION",
+      "T-INVERTER-COOLANT-PHOTO-FILL",
+      "T-INVERTER-COOLANT-PHOTO-DETAIL3"
+    ],
+    "source_id": "PS0260",
+    "source_page_url": "https://www.youtube.com/watch?v=xnOpOdEKfao",
+    "title": "2024 Camry LE hybrid coolant replacement",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Same generation LE; upper/lower drain distinction in description, video frames unverified.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0062",
+    "photographic_requirement_ids": [
+      "H-BRAKE-FLUID-PHOTO-LOC",
+      "H-BRAKE-FLUID-PHOTO-ACCESS",
+      "H-BRAKE-FLUID-PHOTO-ACTION",
+      "H-BRAKE-FLUID-PHOTO-DETAIL1",
+      "H-BRAKE-FLUID-PHOTO-DETAIL2"
+    ],
+    "source_id": "PS0286",
+    "source_page_url": "https://www.youtube.com/watch?v=FuRZcnFN8Gk",
+    "title": "2018 Honda CR-V brake fluid change",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Same generation service video; specific installed frames not reviewed.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0063",
+    "photographic_requirement_ids": [
+      "H-BRAKE-FLUID-PHOTO-ACCESS",
+      "H-BRAKE-FLUID-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0287",
+    "source_page_url": "https://www.youtube.com/watch?v=B13APMQfEeM",
+    "title": "2017–2022 Honda CR-V front brakes",
+    "creator": "TRQ / YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "2019 EX-L 1.5L AWD donor; front caliper frames not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0064",
+    "photographic_requirement_ids": [
+      "T-TRANS-FLUID-PHOTO-LOC",
+      "T-TRANS-FLUID-PHOTO-ACCESS",
+      "T-TRANS-FLUID-PHOTO-ACTION",
+      "T-TRANS-FLUID-PHOTO-DRAIN",
+      "T-TRANS-FLUID-PHOTO-FILL",
+      "T-TRANS-FLUID-PHOTO-DETAIL1",
+      "T-TRANS-FLUID-PHOTO-DETAIL2",
+      "T-TRANS-FLUID-PHOTO-DETAIL3"
+    ],
+    "source_id": "PS0291",
+    "source_page_url": "https://www.youtube.com/watch?v=-hDb3Jpl1SM",
+    "title": "2018–2024 Toyota Camry Hybrid Transmission Fluid Change",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "2024 P710 donor explicitly stated. Secondary index https://www.go-parts.com/garage/transmission-assembly-toyota-camry-2018-2024 gives 1:51 cover, 4:05 plugs, 6:37 drain, 8:52 fill. These timestamps are source-reported and frames unverified.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0065",
+    "photographic_requirement_ids": [
+      "T-TRANS-FLUID-PHOTO-ACTION",
+      "T-TRANS-FLUID-PHOTO-DRAIN",
+      "T-TRANS-FLUID-PHOTO-FILL"
+    ],
+    "source_id": "PS0292",
+    "source_page_url": "https://minkara.carview.co.jp/userid/1999656/car/3871973/8729737/note.aspx",
+    "title": "XV70 Camry DIY ATF exchange",
+    "creator": "Minkara / まっちゃん2013",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Same-generation article; photos not visually retrieved, procedure deviates from exact US manual; do not copy non-OEM fluid or repeated exchange.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0066",
+    "photographic_requirement_ids": [
+      "H-TRANS-FLUID-PHOTO-LOC",
+      "H-TRANS-FLUID-PHOTO-ACCESS",
+      "H-TRANS-FLUID-PHOTO-ACTION",
+      "H-TRANS-FLUID-PHOTO-DRAIN",
+      "H-TRANS-FLUID-PHOTO-FILL",
+      "H-TRANS-FLUID-PHOTO-CHECK-PORT",
+      "H-TRANS-FLUID-PHOTO-DETAIL1",
+      "H-CVT-LEVEL-PHOTO-LOC",
+      "H-CVT-LEVEL-PHOTO-ACTION",
+      "H-CVT-LEVEL-PHOTO-CHECK",
+      "H-CVT-LEVEL-PHOTO-FILL"
+    ],
+    "source_id": "PS0298",
+    "source_page_url": "https://www.youtube.com/watch?v=bKegh5sDfX4",
+    "title": "2020 Honda CR-V AWD 1.5 Turbo CVT drain fill and check level",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "2020 AWD gasoline 1.5T donor, exact-generation service. Source lists 12:58 drain; video not playable here. No actual check-port, fill-cap or flow frame confirmed.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0067",
+    "photographic_requirement_ids": [
+      "H-DIFF-FLUID-PHOTO-LOC",
+      "H-DIFF-FLUID-PHOTO-ACCESS",
+      "H-DIFF-FLUID-PHOTO-DRAIN",
+      "H-DIFF-FLUID-PHOTO-FILL",
+      "H-DIFF-FLUID-PHOTO-LEVEL",
+      "H-DIFF-FLUID-PHOTO-DETAIL1",
+      "H-DIFF-FLUID-PHOTO-DETAIL3",
+      "H-DIFF-LEVEL-PHOTO-LOC",
+      "H-DIFF-LEVEL-PHOTO-ACTION",
+      "H-DIFF-LEVEL-PHOTO-FILL"
+    ],
+    "source_id": "PS0236",
+    "source_page_url": "https://www.youtube.com/watch?v=FfEc8zI2Wz0",
+    "title": "2017–22 CR-V AWD rear differential fluid service",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Same-generation DIY service candidate; actual frames not independently accessible or inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0068",
+    "photographic_requirement_ids": [
+      "H-DIFF-FLUID-PHOTO-LOC",
+      "H-DIFF-FLUID-PHOTO-ACCESS",
+      "H-DIFF-FLUID-PHOTO-DRAIN",
+      "H-DIFF-FLUID-PHOTO-FILL",
+      "H-DIFF-FLUID-PHOTO-LEVEL",
+      "H-DIFF-FLUID-PHOTO-DETAIL1",
+      "H-DIFF-FLUID-PHOTO-DETAIL3",
+      "H-DIFF-LEVEL-PHOTO-LOC",
+      "H-DIFF-LEVEL-PHOTO-ACTION",
+      "H-DIFF-LEVEL-PHOTO-FILL"
+    ],
+    "source_id": "PS0306",
+    "source_page_url": "https://www.youtube.com/watch?v=PktUxLb7XPg",
+    "title": "Vortex 2018 fifth-generation CR-V rear differential service",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Same-generation DIY service candidate; actual frames not independently accessible or inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0069",
+    "photographic_requirement_ids": [
+      "T-PLUGS-PHOTO-LOC",
+      "T-PLUGS-PHOTO-ACCESS",
+      "T-PLUGS-PHOTO-DETAIL1",
+      "T-PLUGS-PHOTO-ACTION"
+    ],
+    "source_id": "PS0313",
+    "source_page_url": "https://carfixdiy.com/diy-car-repair-videos/toyota/how-to-change-spark-plugs-on-toyotas-new-engine-a25a-and-m20a/",
+    "title": "Toyota master technician A25A/M20A spark plug video",
+    "creator": "Video tutorial",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Actual frames not independently inspected; candidate only.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0070",
+    "photographic_requirement_ids": [
+      "H-PLUGS-PHOTO-LOC",
+      "H-PLUGS-PHOTO-ACCESS",
+      "H-PLUGS-PHOTO-ACTION",
+      "H-PLUGS-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0314",
+    "source_page_url": "https://www.youtube.com/watch?v=wgEcOhpAm_Y",
+    "title": "2017–22 Honda CR-V spark plug replacement",
+    "creator": "Video tutorial",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Actual frames not independently inspected; candidate only.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0071",
+    "photographic_requirement_ids": [
+      "T-PLUGS-PHOTO-LOC",
+      "T-PLUGS-PHOTO-ACCESS",
+      "T-PLUGS-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0315",
+    "source_page_url": "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Spark-Plugs-Replacement-Guide/index.html",
+    "title": "XV70 A25A-FKS spark plug DIY",
+    "creator": "Paul’s Travel Pictures",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Non-hybrid FKS donor; exact hybrid access not verified.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0072",
+    "photographic_requirement_ids": [
+      "H-VALVE-CLEARANCE-PHOTO-FEELER",
+      "H-VALVE-ADJUST-PHOTO-FEELER",
+      "H-VALVE-CLEARANCE-PHOTO-TDC",
+      "H-VALVE-ADJUST-PHOTO-TDC",
+      "H-VALVE-ADJUST-PHOTO-ACTION"
+    ],
+    "source_id": "PS0323",
+    "source_page_url": "https://lemon-manuals.org.ua/Honda/2019/CR-V%20EX%2C%20Eng%20CD%20L15BY/Repair%20and%20Diagnosis%20%28Single%20Page%29/Engine%20Performance/Remove%2C%20Overhaul%20%26%20Install/Engine%20Control%20System%20%2F%20Engine%20Mechanical%20-%20Testing%20%26%20Troubleshooting%20%28Except%20Hybrid%29/Adjustment/Valve%20Clearance%20Adjustment%20%281.5%20L%20Engine%29/Adjustment/",
+    "title": "2019 CR-V L15BY factory valve adjustment",
+    "creator": "Honda service information",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Same factory figure IDs GHH426978–982 as 2021 baseline; text confirms screw/valve stem interface and VTC marks; illustrations not visually retrieved.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0073",
+    "photographic_requirement_ids": [
+      "H-VALVE-CLEARANCE-PHOTO-COVER",
+      "H-VALVE-ADJUST-PHOTO-COVER",
+      "H-VALVE-CLEARANCE-PHOTO-PIPE",
+      "H-VALVE-ADJUST-PHOTO-PIPE",
+      "H-VALVE-CLEARANCE-PHOTO-SEAL",
+      "H-VALVE-ADJUST-PHOTO-SEAL"
+    ],
+    "source_id": "PS0324",
+    "source_page_url": "https://lemon-manuals.org.ua/Honda/2019/CR-V%20EX%2C%20Eng%20CD%20L15BY/Repair%20and%20Diagnosis%20%28Single%20Page%29/Engine%20Mechanical/Mechanical/Cylinder%20Head%20Assembly%20-%20Testing%20%26%20Troubleshooting%20%28Except%20Hybrid%29/Removal%20and%20Installation/Cylinder%20Head%20Cover%20Removal%20and%20Installation%20%281.5%20L%20Engine%29/Installation/",
+    "title": "2019 CR-V L15BY head cover installation",
+    "creator": "Honda service information",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Matching factory figure identifiers and exact sealant/pipe text confirmed; actual figures not visually retrieved.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0074",
+    "photographic_requirement_ids": [
+      "H-WASHER-PHOTO-LOC",
+      "H-WASHER-PHOTO-ACCESS",
+      "H-WASHER-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0332",
+    "source_page_url": "https://www.youtube.com/watch?v=0oESBM2_Vcs",
+    "title": "2017–22 CR-V washer refill",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Same generation refill video; frames not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0075",
+    "photographic_requirement_ids": [
+      "H-WASHER-PHOTO-LOC",
+      "H-WASHER-PHOTO-ACCESS",
+      "H-WASHER-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0333",
+    "source_page_url": "https://cdn.dealereprocess.org/cdn/servicemanuals/honda/2021-crv.pdf#page=588",
+    "title": "2021 CR-V owner manual washer refill",
+    "creator": "Honda",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Text parsed, screenshot denied (403). Baseline printed p586.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0076",
+    "photographic_requirement_ids": [
+      "T-WASHER-PHOTO-LOC",
+      "T-WASHER-PHOTO-ACCESS",
+      "T-WASHER-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0334",
+    "source_page_url": "https://www.carcarekiosk.com/videos/Toyota/Camry/2022",
+    "title": "2022 Camry hybrid maintenance videos",
+    "creator": "CarCareKiosk",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Same-generation hybrid video index located, frames not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0077",
+    "photographic_requirement_ids": [
+      "H-WIPERS-PHOTO-ACCESS",
+      "H-WIPERS-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0342",
+    "source_page_url": "https://www.youtube.com/watch?v=HN_-vGiX0v8",
+    "title": "2017–22 CR-V rear wiper refill",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Actual video frames not independently inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0078",
+    "photographic_requirement_ids": [
+      "H-WIPERS-PHOTO-ACCESS",
+      "H-WIPERS-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0343",
+    "source_page_url": "https://www.youtube.com/watch?v=8tJ6P0F7kxo",
+    "title": "2016–22 CR-V front and rear rubber insert",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Actual video frames not independently inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0079",
+    "photographic_requirement_ids": [
+      "T-WIPERS-PHOTO-OK",
+      "H-WIPERS-PHOTO-OK",
+      "T-WIPERS-PHOTO-BAD",
+      "H-WIPERS-PHOTO-BAD"
+    ],
+    "source_id": "PS0344",
+    "source_page_url": "https://skilledtradesbc.ca/media/2668/download#page=43",
+    "title": "Workshop guide good and poor wiper comparison",
+    "creator": "SkilledTradesBC",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "PDF text describes comparison; screenshot denied due to file size.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0080",
+    "photographic_requirement_ids": [
+      "T-BATTERY-PHOTO-BAD"
+    ],
+    "source_id": "PS0348",
+    "source_page_url": "https://www.hawthornecat.com/wp-content/uploads/2024/01/Cat-Batteries-Management-Guide.pdf#page=8",
+    "title": "Cat battery management guide cracked case",
+    "creator": "Caterpillar",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "PDF describes damaged case photo; screenshot denied because file exceeds size limit.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0081",
+    "photographic_requirement_ids": [
+      "H-BATTERY-PHOTO-BAD"
+    ],
+    "source_id": "PS0348",
+    "source_page_url": "https://www.hawthornecat.com/wp-content/uploads/2024/01/Cat-Batteries-Management-Guide.pdf#page=8",
+    "title": "Cat battery management guide cracked case",
+    "creator": "Caterpillar",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "PDF describes damaged case photo; screenshot denied because file exceeds size limit.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0082",
+    "photographic_requirement_ids": [
+      "T-MAT-PHOTO-OK"
+    ],
+    "source_id": "PS0357",
+    "source_page_url": "https://www.youtube.com/watch?v=xD1ggwkdqHc",
+    "title": "Toyota floor mat installation demonstration",
+    "creator": "Toyota",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Older Camry; video not inspected; verify exact retainer type.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0083",
+    "photographic_requirement_ids": [
+      "T-MAT-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0357",
+    "source_page_url": "https://www.youtube.com/watch?v=xD1ggwkdqHc",
+    "title": "Toyota floor mat installation demonstration",
+    "creator": "Toyota",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Older Camry; video not inspected; verify exact retainer type.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0084",
+    "photographic_requirement_ids": [
+      "T-HOOD-PHOTO-LOC",
+      "T-HOOD-PHOTO-ACTION"
+    ],
+    "source_id": "PS0359",
+    "source_page_url": "https://www.youtube.com/watch?v=JiD8vOmoJYs",
+    "title": "XV70 hood opening",
+    "creator": "Paul’s Travel Pictures",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Video not frame-inspected; possible wider installed latch context.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0085",
+    "photographic_requirement_ids": [
+      "T-RESET-PHOTO-DETAIL2",
+      "T-RESET-PHOTO-ACTION"
+    ],
+    "source_id": "PS0361",
+    "source_page_url": "https://www.youtube.com/watch?v=iA1wJZbFdX4",
+    "title": "Camry maintenance required reset",
+    "creator": "Morozov Automotive",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Video frames not inspected; confirm 2021 hybrid menu variant.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0086",
+    "photographic_requirement_ids": [
+      "H-RESET-PHOTO-ACTION",
+      "H-RESET-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0362",
+    "source_page_url": "https://www.howtoautomotive.com/videos-2/2020/4/15/how-to-reset-the-maintenance-light-on-a-2017-2020-honda-cr-v",
+    "title": "2017–2020 CR-V reset tutorial",
+    "creator": "How to Automotive",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Actual video frames beyond displayed still not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0087",
+    "photographic_requirement_ids": [
+      "T-BRAKE-MEASURE-PHOTO-LOC",
+      "T-BRAKE-MEASURE-PHOTO-ACCESS",
+      "T-CALIPER-PHOTO-LOC",
+      "T-CALIPER-PHOTO-ACCESS",
+      "T-CALIPER-PHOTO-INNER",
+      "T-PADS-PHOTO-LOC",
+      "T-PADS-PHOTO-ACCESS",
+      "T-PADS-PHOTO-INNER",
+      "T-ROTORS-PHOTO-LOC",
+      "T-ROTORS-PHOTO-ACCESS"
+    ],
+    "source_id": "PS0372",
+    "source_page_url": "https://www.youtube.com/watch?v=aQcCEQPyqk8",
+    "title": "2018-2024 Toyota Camry Rear Brake Pad & Rotor Replacement",
+    "creator": "YouTube creator",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Description identifies 2019 Camry Hybrid; actual installed rear views and 2021 configuration compatibility not inspected. Prioritize frame verification.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0088",
+    "photographic_requirement_ids": [
+      "T-BRAKE-MEASURE-PHOTO-LOC",
+      "T-BRAKE-MEASURE-PHOTO-ACCESS",
+      "T-CALIPER-PHOTO-LOC",
+      "T-CALIPER-PHOTO-ACCESS",
+      "T-CALIPER-PHOTO-INNER",
+      "T-PADS-PHOTO-LOC",
+      "T-PADS-PHOTO-ACCESS",
+      "T-PADS-PHOTO-INNER",
+      "T-ROTORS-PHOTO-LOC",
+      "T-ROTORS-PHOTO-ACCESS"
+    ],
+    "source_id": "PS0373",
+    "source_page_url": "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Rear-Brake-Pads-Replacement-Guide/",
+    "title": "Toyota Camry rear disc brake pads replacement guide",
+    "creator": "Paul B. Michaels",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "2018 XV70 gallery captions identify wheel-off rotor/caliper, inner pad, clips and pins; article depicts non-EPB variant and warns about EPB differences. Actual gallery images not inspected in this pass; not hybrid procedure.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0089",
+    "photographic_requirement_ids": [
+      "H-CALIPER-PHOTO-LOC",
+      "H-CALIPER-PHOTO-ACCESS"
+    ],
+    "source_id": "PS0374",
+    "source_page_url": "https://www.1aauto.com/how-to-replace-rear-brakes-2017-2022-honda-cr-v/video/63998",
+    "title": "2017–2022 Honda CR-V rear brakes",
+    "creator": "1A Auto",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Relevant generation-specific video; installed views, trim applicability and frames not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0090",
+    "photographic_requirement_ids": [
+      "H-CALIPER-PHOTO-LOC",
+      "H-CALIPER-PHOTO-ACCESS"
+    ],
+    "source_id": "PS0375",
+    "source_page_url": "https://hrgoffroad.com/wp-content/uploads/2024/06/CRV_2017-2022_1.5_inch_kit_Installation.pdf",
+    "title": "CR-V 2017–2022 lift installation",
+    "creator": "HRG Offroad",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "PDF visual inspection blocked by document size; wheel-off access photo candidate only.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0091",
+    "photographic_requirement_ids": [
+      "H-PADS-PHOTO-LOC",
+      "H-PADS-PHOTO-ACCESS",
+      "H-ROTORS-PHOTO-LOC",
+      "H-ROTORS-PHOTO-ACCESS",
+      "H-CALIPER-PHOTO-INNER",
+      "H-PADS-PHOTO-INNER"
+    ],
+    "source_id": "PS0374",
+    "source_page_url": "https://www.1aauto.com/how-to-replace-rear-brakes-2017-2022-honda-cr-v/video/63998",
+    "title": "2017–2022 CR-V rear brake service",
+    "creator": "1A Auto",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Generation-specific video; frames and donor stock trim not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0092",
+    "photographic_requirement_ids": [
+      "T-BRAKE-MEASURE-PHOTO-RUNOUT-GAUGE",
+      "T-ROTORS-PHOTO-RUNOUT",
+      "H-ROTORS-PHOTO-RUNOUT"
+    ],
+    "source_id": "PS0378",
+    "source_page_url": "https://www.brakepartsinc.com/dam/image-catalog%3A92d261eb-3a2d-4515-8184-4b47d0fb4e6f/BPI%2013-05%20Raybestos.pdf",
+    "title": "Checking Rotor Run-out Correctly BPI 13-05",
+    "creator": "Raybestos",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Text documents 2/3/all nut comparison; PDF screenshot returned 502, photos not independently inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0093",
+    "photographic_requirement_ids": [
+      "T-CALIPER-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0380",
+    "source_page_url": "https://www.youtube.com/watch?v=t4Re0WxvY2o",
+    "title": "2018–2024 Toyota Camry rear brake job",
+    "creator": "YouTube creator",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "2021 donor and EPB stated; frames not inspected, hybrid trim unknown.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0094",
+    "photographic_requirement_ids": [
+      "T-AIR-FILTER-PHOTO-LOC",
+      "T-AIR-FILTER-PHOTO-ACCESS",
+      "T-AIR-FILTER-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0051",
+    "source_page_url": "https://www.youtube.com/watch?v=Ey0nR__Bzg0",
+    "title": "Camry Hybrid 2018–2022 engine air filter replacement",
+    "creator": "YouTube creator",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Hybrid donor specifically stated, filter 17801-F0020; frames not inspected. Exact housing 17700-F0021 and upper cap 17705-F0020 catalogued at https://toyotaparts.lakelandtoyota.com/v-2021-toyota-camry--hybrid-le--2-5l-l4-electric-gas/maintenance-and-lubrication--filters.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0095",
+    "photographic_requirement_ids": [
+      "H-OIL-LEVEL-PHOTO-LOC",
+      "H-OIL-LEVEL-PHOTO-ACCESS"
+    ],
+    "source_id": "PS0388",
+    "source_page_url": "https://www.youtube.com/watch?v=LyDHir8Rcwk",
+    "title": "2017–2020 1.5L Honda CR-V oil change",
+    "creator": "YouTube creator",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Same generation gas 1.5L procedure; video frames not visually checked.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0096",
+    "photographic_requirement_ids": [
+      "T-OIL-PHOTO-LOC",
+      "T-OIL-PHOTO-ACTION",
+      "T-OIL-PHOTO-FILL",
+      "T-OIL-FILTER-PHOTO-LOC",
+      "T-OIL-FILTER-PHOTO-ACCESS",
+      "T-OIL-FILTER-PHOTO-ACTION",
+      "T-OIL-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0390",
+    "source_page_url": "https://www.youtube.com/watch?v=ir9_ptXSwEU",
+    "title": "2018–2024 Camry oil change",
+    "creator": "YouTube creator",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Gas and hybrid described; exact hybrid frames not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0097",
+    "photographic_requirement_ids": [
+      "H-OIL-PHOTO-LOC",
+      "H-OIL-PHOTO-ACTION",
+      "H-OIL-FILTER-PHOTO-LOC",
+      "H-OIL-FILTER-PHOTO-ACCESS",
+      "H-OIL-FILTER-PHOTO-ACTION"
+    ],
+    "source_id": "PS0391",
+    "source_page_url": "https://www.carcarekiosk.com/video/2017_Honda_CR-V_EX_1.5L_4_Cyl._Turbo/oil/change_oil_and_oil_filter",
+    "title": "2017 Honda CR-V EX 1.5T oil and filter change",
+    "creator": "CarCareKiosk",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Same generation 1.5T; individual service-point frames not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0098",
+    "photographic_requirement_ids": [
+      "H-OIL-PHOTO-DETAIL1",
+      "H-OIL-FILTER-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0395",
+    "source_page_url": "https://www.youtube.com/watch?v=OFAN_BOhOXo",
+    "title": "Honda CR-V oil and filter change 2017–2021",
+    "creator": "YouTube creator",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Potential installed cover and filter wrench views; frames not visually inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0099",
+    "photographic_requirement_ids": [
+      "T-LIFT-PHOTO-LOC",
+      "T-LIFT-PHOTO-ACCESS",
+      "T-LIFT-PHOTO-FRONT"
+    ],
+    "source_id": "PS0396",
+    "source_page_url": "https://minkara.carview.co.jp/userid/1159664/car/2767953/5310907/2/note.aspx",
+    "title": "2019 AXVH70 Camry front jacking point, gallery step 2",
+    "creator": "Minkara / Tanacchi",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Caption identifies front point and under-cover. Donor profile confirms DAA-AXVH70-AEXSB(L), not E-Four. Image not retrieved; compare to US factory figure before use.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0100",
+    "photographic_requirement_ids": [
+      "T-LIFT-PHOTO-LOC",
+      "T-LIFT-PHOTO-ACCESS",
+      "T-LIFT-PHOTO-REAR"
+    ],
+    "source_id": "PS0397",
+    "source_page_url": "https://minkara.carview.co.jp/userid/1159664/car/2767953/5311051/2/note.aspx",
+    "title": "2019 AXVH70 Camry rear jacking point, gallery step 2",
+    "creator": "Minkara / Tanacchi",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Caption identifies rear protrusion; profile confirms AXVH70. Image not retrieved. Do not infer from caption alone.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0101",
+    "photographic_requirement_ids": [
+      "T-LIFT-PHOTO-LOC",
+      "T-LIFT-PHOTO-ACCESS",
+      "T-LIFT-PHOTO-ACTION",
+      "T-LIFT-PHOTO-FRONT",
+      "T-LIFT-PHOTO-REAR",
+      "T-LIFT-PHOTO-STAND"
+    ],
+    "source_id": "PS0065",
+    "source_page_url": "https://www.youtube.com/watch?v=j8tzZTviVnU",
+    "title": "2018–2024 Camry and Camry Hybrid Center Jack Points",
+    "creator": "YouTube creator",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Frames and exact donor not independently inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0102",
+    "photographic_requirement_ids": [
+      "H-LIFT-PHOTO-LOC",
+      "H-LIFT-PHOTO-ACCESS",
+      "H-LIFT-PHOTO-ACTION",
+      "H-LIFT-PHOTO-FRONT",
+      "H-LIFT-PHOTO-REAR",
+      "H-LIFT-PHOTO-STAND"
+    ],
+    "source_id": "PS0398",
+    "source_page_url": "https://www.youtube.com/watch?v=BsP7V8WLkTA",
+    "title": "2017–2022 Honda CR-V Jack & Jack Stand Locations",
+    "creator": "Paul Naylor",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "2017 EX-L AWD series; intended to show central and four side locations. Frames uninspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0103",
+    "photographic_requirement_ids": [
+      "H-LIFT-PHOTO-LOC",
+      "H-LIFT-PHOTO-ACCESS",
+      "H-LIFT-PHOTO-FRONT"
+    ],
+    "source_id": "PS0399",
+    "source_page_url": "https://www.reddit.com/r/crv/comments/1k9hhqb/is_this_my_front_jack_point_2019_crv/",
+    "title": "2019 CR-V owner front jack point question",
+    "creator": "Reddit owner",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Photo link redirected to thread; no image inspected. Conflicting advice, no authority to approve lifting location.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0104",
+    "photographic_requirement_ids": [
+      "H-LIFT-PHOTO-LOC",
+      "H-LIFT-PHOTO-ACTION",
+      "H-LIFT-PHOTO-STAND"
+    ],
+    "source_id": "PS0400",
+    "source_page_url": "https://hrgoffroad.com/wp-content/uploads/2024/06/CRV_2017-2022_1.5_inch_kit_Installation.pdf#page=7",
+    "title": "2017–2022 CR-V suspension lift kit installation, p.7",
+    "creator": "HRG Offroad",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Search index describes raised SUV; PDF exceeds retrieval size limit, image and actual stand contact uninspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0105",
+    "photographic_requirement_ids": [
+      "T-LIFT-PHOTO-FRONT-CENTER",
+      "T-LIFT-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0396",
+    "source_page_url": "https://minkara.carview.co.jp/userid/1159664/car/2767953/5310907/2/note.aspx",
+    "title": "2019 AXVH70 front jacking point, step 2",
+    "creator": "Minkara / Tanacchi",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Donor model verified AXVH70; caption relevant, actual image unavailable.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0106",
+    "photographic_requirement_ids": [
+      "T-LIFT-PHOTO-REAR-CENTER",
+      "T-LIFT-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0397",
+    "source_page_url": "https://minkara.carview.co.jp/userid/1159664/car/2767953/5311051/2/note.aspx",
+    "title": "2019 AXVH70 rear jacking point, step 2",
+    "creator": "Minkara / Tanacchi",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Donor model verified AXVH70; caption relevant, actual image unavailable.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0107",
+    "photographic_requirement_ids": [
+      "H-LIFT-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0402",
+    "source_page_url": "https://www.youtube.com/watch?v=LyDHir8Rcwk&t=229s",
+    "title": "2017–2020 CR-V 1.5L oil change, 03:49 passenger side stand",
+    "creator": "FixItJohn",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Chapter identifies passenger stand location; frames and donor drivetrain not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0108",
+    "photographic_requirement_ids": [
+      "H-LIFT-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0403",
+    "source_page_url": "https://www.youtube.com/watch?v=0YSR4aE6huk",
+    "title": "2017–2022 Honda CR-V jack points",
+    "creator": "Paul Naylor",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "2017 EX-L AWD identified in description; frames uninspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0109",
+    "photographic_requirement_ids": [
+      "T-BALL-JOINT-PHOTO-LOC",
+      "T-BALL-JOINT-PHOTO-ACCESS"
+    ],
+    "source_id": "PS0408",
+    "source_page_url": "https://www.youtube.com/watch?v=SORDQgYHB8E",
+    "title": "2020 Camry ball joint replacement",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Same generation and catalog cross-reference; actual video frames uninspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0110",
+    "photographic_requirement_ids": [
+      "H-TIE-ROD-PHOTO-LOC",
+      "H-TIE-ROD-PHOTO-ACCESS",
+      "H-TIE-ROD-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0409",
+    "source_page_url": "https://www.youtube.com/watch?v=cutV6XLZXGs",
+    "title": "2021 Honda CR-V tie rod replacement",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Model-year relevant; actual video frames uninspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0111",
+    "photographic_requirement_ids": [
+      "T-CV-BOOT-PHOTO-LOC",
+      "T-CV-BOOT-PHOTO-ACCESS",
+      "T-CV-BOOT-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0413",
+    "source_page_url": "https://www.partrequest.com/auto-parts-detail/2019-2022-toyota-avalon-2-5l-fwd-front-passenger-256390729404",
+    "title": "Avalon hybrid-compatible shaft 43410-06A01",
+    "creator": "PartRequest",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Part number confirmed in Toyota hybrid catalog, listing photo not inspected. Removed component candidate only.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0112",
+    "photographic_requirement_ids": [
+      "T-BRAKE-HOSE-PHOTO-LOC",
+      "T-BRAKE-HOSE-PHOTO-ACCESS",
+      "T-BRAKE-HOSE-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0108",
+    "source_page_url": "https://www.youtube.com/watch?v=PxjMp7vCagM",
+    "title": "2018–2024 Camry front brake hose replacement",
+    "creator": "TRQ",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Same generation video; donor hybrid applicability and frames not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0113",
+    "photographic_requirement_ids": [
+      "T-HV-CLEAN-PHOTO-LOC",
+      "T-HV-CLEAN-PHOTO-ACCESS",
+      "T-HV-CLEAN-PHOTO-ACTION",
+      "T-HV-CLEAN-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0420",
+    "source_page_url": "https://minkara.carview.co.jp/userid/2468358/car/3002757/6375162/note.aspx",
+    "title": "XV70 battery filter cleaning gallery",
+    "creator": "horser36 / Minkara",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "2021-05-16 dated DIY gallery, photos 1–3 described; page fetch failed, actual photos not viewed.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0114",
+    "photographic_requirement_ids": [
+      "T-HV-CLEAN-PHOTO-LOC",
+      "T-HV-CLEAN-PHOTO-ACCESS",
+      "T-HV-CLEAN-PHOTO-ACTION",
+      "T-HV-CLEAN-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0421",
+    "source_page_url": "https://www.youtube.com/watch?v=qdHFdRhCxP8",
+    "title": "2018–2021 Camry Hybrid intake cleaning",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "2018 Camry owner documents passenger-side rear seat intake; frames not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0115",
+    "photographic_requirement_ids": [
+      "T-HV-CLEAN-PHOTO-LOC",
+      "T-HV-CLEAN-PHOTO-ACCESS",
+      "T-HV-CLEAN-PHOTO-ACTION",
+      "T-HV-CLEAN-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0061",
+    "source_page_url": "https://www.youtube.com/watch?v=5pcvpp_lvjA",
+    "title": "2018–2024 Camry Hybrid battery filter replacement",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Exact-generation owner procedure video; frames not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0116",
+    "photographic_requirement_ids": [
+      "T-ENGINE-COOLANT-PHOTO-DRAIN",
+      "T-INVERTER-COOLANT-PHOTO-DRAIN",
+      "T-INVERTER-COOLANT-PHOTO-FILL",
+      "T-ENGINE-COOLANT-PHOTO-FILL"
+    ],
+    "source_id": "PS0424",
+    "source_page_url": "https://ameblo.jp/met4cdf8/entry-12903236393.html",
+    "title": "Camry hybrid coolant replacement shop gallery",
+    "creator": "Mozu Jidosha",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Shop article for AXVH70 coolant service, drain/fill images not visually inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0117",
+    "photographic_requirement_ids": [
+      "T-TRANS-FLUID-PHOTO-DRAIN",
+      "T-TRANS-FLUID-PHOTO-FILL"
+    ],
+    "source_id": "PS0426",
+    "source_page_url": "https://ameblo.jp/ymgc-ms/entry-12691632819.html",
+    "title": "P710 Camry transaxle fluid shop gallery",
+    "creator": "Yamaguichi MS",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Text identifies P710 and separate fill/drain locations, but actual images inaccessible; do not adopt repeated flushing as maintenance guidance.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0118",
+    "photographic_requirement_ids": [
+      "H-TRANS-FLUID-PHOTO-DRAIN",
+      "H-TRANS-FLUID-PHOTO-FILL",
+      "H-TRANS-FLUID-PHOTO-CHECK-PORT",
+      "H-CVT-LEVEL-PHOTO-CHECK",
+      "H-CVT-LEVEL-PHOTO-FILL"
+    ],
+    "source_id": "PS0427",
+    "source_page_url": "https://www.youtube.com/watch?v=ognTKb-Rr2w",
+    "title": "CR-V CVT drain/check service video",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Candidate drain/check sequence around 0:21; frames not visually inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0119",
+    "photographic_requirement_ids": [
+      "H-DIFF-FLUID-PHOTO-DRAIN",
+      "H-DIFF-FLUID-PHOTO-FILL",
+      "H-DIFF-FLUID-PHOTO-LEVEL",
+      "H-DIFF-LEVEL-PHOTO-FILL"
+    ],
+    "source_id": "PS0428",
+    "source_page_url": "https://www.youtube.com/watch?v=uRu_uqqmSV0",
+    "title": "2017–2022 CR-V rear differential fluid service",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Thumbnail visually inspected, no identifiable service ports; actual frames unavailable.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0120",
+    "photographic_requirement_ids": [
+      "H-LIFT-PHOTO-FRONT",
+      "H-LIFT-PHOTO-DETAIL1"
+    ],
+    "source_id": "PS0434",
+    "source_page_url": "https://www.youtube.com/watch?v=LyDHir8Rcwk&t=177s",
+    "title": "5th generation 1.5L CR-V oil change: front jack point chapter",
+    "creator": "FixItJohn",
+    "visual_verification_status": "Pending",
+    "video_timestamp": "02:57 (chapter candidate, not frame verified)",
+    "direct_image_url": null,
+    "reason": "Published chapter 02:57 identifies front jack point; frame not inspected. Donor drivetrain and contact must be cross-checked against factory AWD lift figure.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0121",
+    "photographic_requirement_ids": [
+      "H-LIFT-PHOTO-FRONT",
+      "H-LIFT-PHOTO-REAR",
+      "H-LIFT-PHOTO-STAND"
+    ],
+    "source_id": "PS0435",
+    "source_page_url": "https://www.youtube.com/watch?v=HVAWlKm3M_Q",
+    "title": "2017–2019 Honda CR-V tire rotation and brake inspection",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Video title and description mention front center lifting point. Frames unavailable; reject any improvised or non-factory support points. No timestamp established.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0122",
+    "photographic_requirement_ids": [
+      "H-TPMS-PHOTO-ACTION",
+      "H-TPMS-PHOTO-DETAIL2"
+    ],
+    "source_id": "PS0436",
+    "source_page_url": "https://www.youtube.com/watch?v=MLAQaVDAWfw&t=100s",
+    "title": "2020–2022 Honda CR-V EX vehicle settings TPMS chapter",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": "01:40 (chapter candidate)",
+    "direct_image_url": null,
+    "reason": "Published chapter 01:40 TPMS calibration; actual menu and confirmation frame not inspected. EX display branch only, verify owner trim.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0123",
+    "photographic_requirement_ids": [
+      "H-PADS-PHOTO-INNER",
+      "H-PADS-PHOTO-LOC",
+      "H-CALIPER-PHOTO-LOC"
+    ],
+    "source_id": "PS0374",
+    "source_page_url": "https://www.1aauto.com/how-to-replace-rear-brakes-2017-2022-honda-cr-v/video/63998",
+    "title": "5th generation CR-V rear brakes technician demonstration",
+    "creator": "1A Auto",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Same-generation rear brake video; acquire frames BEFORE caliper disassembly of installed body and inner/outer pad access. No verified timestamp; use for inspection orientation only.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0124",
+    "photographic_requirement_ids": [
+      "H-PADS-PHOTO-INNER",
+      "H-PADS-PHOTO-LOC",
+      "H-CALIPER-PHOTO-LOC"
+    ],
+    "source_id": "PS0437",
+    "source_page_url": "https://www.1aauto.com/how-to-replace-front-brakes-2017-2022-honda-cr-v/video/67432",
+    "title": "5th generation CR-V front brakes technician demonstration",
+    "creator": "1A Auto",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Same-generation front brake video; capture intact assembly and visible inboard side, verify donor hardware. Frames not inspected.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0125",
+    "photographic_requirement_ids": [
+      "T-OIL-PHOTO-DETAIL1",
+      "T-OIL-PHOTO-DETAIL2"
+    ],
+    "source_id": "PS0440",
+    "source_page_url": "https://www.youtube.com/watch?v=DvdD7gSY0jM",
+    "title": "Camry hybrid oil service before aftermarket valve installation",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Inspect stock drain and service cover before modification; no approved frame or timestamp. Do not recommend aftermarket valve.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0126",
+    "photographic_requirement_ids": [
+      "T-AIR-FILTER-PHOTO-DETAIL1",
+      "T-AIR-FILTER-PHOTO-DETAIL2"
+    ],
+    "source_id": "PS0442",
+    "source_page_url": "https://minkara.carview.co.jp/userid/223361/car/2431036/4584600/note.aspx",
+    "title": "AXVH70 stock airbox removal before K&N installation",
+    "creator": "nekobasusann, Minkara",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Gallery item 3 shows stock box per caption, item 4 open stock element, item 7 OEM filter. Images not returned for inspection. Use only stock housing and original filter, not aftermarket maintenance advice.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0127",
+    "photographic_requirement_ids": [
+      "H-BELT-PHOTO-LOC",
+      "H-BELT-PHOTO-ACCESS",
+      "H-BELT-PHOTO-DETAIL1",
+      "H-BELT-PHOTO-DETAIL2"
+    ],
+    "source_id": "PS0272",
+    "source_page_url": "https://www.youtube.com/watch?v=8UhG9KQ4XMk",
+    "title": "2017–2022 CR-V 1.5T serpentine belt demonstration",
+    "creator": "YouTube",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Acquire stationary installed belt and visible ribs before tensioner release. Frame and timestamp not verified; use for inspection orientation only.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0128",
+    "photographic_requirement_ids": [
+      "T-HV-CLEAN-PHOTO-LOC",
+      "T-HV-CLEAN-PHOTO-CLIP",
+      "T-HV-CLEAN-PHOTO-CLAWS"
+    ],
+    "source_id": "PS0445",
+    "source_page_url": "https://minkara.carview.co.jp/userid/545826/car/3475705/7779089/note.aspx",
+    "title": "XV70 right rear hybrid intake filter replacement gallery",
+    "creator": "TK@, Minkara",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Items 2–4: right rear location, resin screw, slide-out assembly; images not inspected, exact donor model must be verified against US parts. Use factory procedure only.",
+    "date_checked": "2026-12-01"
+  },
+  {
+    "id": "PC0129",
+    "photographic_requirement_ids": [
+      "T-HV-CLEAN-PHOTO-CLIP",
+      "T-HV-CLEAN-PHOTO-CLAWS",
+      "T-HV-CLEAN-PHOTO-ACTION"
+    ],
+    "source_id": "PS0446",
+    "source_page_url": "https://minkara.carview.co.jp/userid/198281/car/3346915/7103407/note.aspx",
+    "title": "XV70 intake filter cleaning gallery",
+    "creator": "Minkara owner",
+    "visual_verification_status": "Pending",
+    "video_timestamp": null,
+    "direct_image_url": null,
+    "reason": "Items 1, 2 and 4 captions identify grille clip, opposite-side tabs and filter retaining claws; photos not returned. Exclude item 3 exposed battery area; do not extend owner work to HV parts.",
+    "date_checked": "2026-12-01"
+  }
+]

@@ -1,0 +1,67 @@
+Applied 001_initial.sql
+Applied 002_stock.sql
+Applied 003_setup.sql
+
+Running 7 tests using 1 worker
+
+(node:92) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:92) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/7] tests/garage.spec.ts:12:5 › local access without sign-in, readiness, and typed input validation
+[2/7] tests/garage.spec.ts:18:5 › Honda B167, persistence, photo conversion, PDF revision and vehicle isolation
+  1) tests/garage.spec.ts:18:5 › Honda B167, persistence, photo conversion, PDF revision and vehicle isolation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Replace AWD rear differential fluid', { exact: true })
+    Expected: visible
+    Error: strict mode violation: getByText('Replace AWD rear differential fluid', { exact: true }) resolved to 2 elements:
+        1) <p class="MuiTypography-root MuiTypography-body1 mui-tpin6r">Replace AWD rear differential fluid</p> aka getByText('Replace AWD rear differential').first()
+        2) <p class="MuiTypography-root MuiTypography-body1 mui-ffaegh">Replace AWD rear differential fluid</p> aka getByRole('paragraph').filter({ hasText: 'Replace AWD rear differential' })
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('Replace AWD rear differential fluid', { exact: true })
+
+
+      23 |   await page.getByLabel('Odometer (mi)').fill('60263');
+      24 |   await page.getByRole('button',{name:'Generate checklist'}).click();
+    > 25 |   await expect(page.getByText('Replace AWD rear differential fluid',{exact:true})).toBeVisible();
+         |                                                                                    ^
+      26 |   await expect(page.getByRole('checkbox',{name:'Include Replace brake fluid',exact:true})).toBeVisible();
+      27 |   await page.evaluate(()=>window.scrollTo(0,0));
+      28 |   await page.screenshot({path:'evidence/honda-planner.png',fullPage:true});
+        at /workspace/scratch/117519a92c8f/runtime/clean/tests/garage.spec.ts:25:84
+
+    Error Context: test-results/garage-Honda-B167-persiste-24e90-ision-and-vehicle-isolation/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/garage-Honda-B167-persiste-24e90-ision-and-vehicle-isolation/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/garage-Honda-B167-persiste-24e90-ision-and-vehicle-isolation/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:198) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:198) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[3/7] tests/garage.spec.ts:75:5 › API integration rejects an out-of-range result and makes repeated completion idempotent
+[4/7] tests/garage.spec.ts:97:5 › captures live mobile, tablet and desktop widths with both themes and checks accessibility
+[5/7] tests/garage.spec.ts:121:5 › historical positions, replacement grouping and stock consumption are isolated and repeatable
+[6/7] tests/garage.spec.ts:161:5 › mobile recording advances one position at a time and preserves an uninspected corner
+[7/7] tests/rotation.spec.ts:4:5 › rotates a configured CR-V set, resumes a wheel, and protects the completed tire identities
+  1 failed
+    tests/garage.spec.ts:18:5 › Honda B167, persistence, photo conversion, PDF revision and vehicle isolation 
+  6 passed (17.3s)

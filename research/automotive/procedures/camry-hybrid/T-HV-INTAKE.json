@@ -1,0 +1,565 @@
+{
+  "title": "Hybrid battery cooling intake inspection",
+  "group": 2,
+  "location": "Below right side of rear seat, intake grille in battery service-hole cover; owner p84 and pp477–481. Adjacent service plug is exclusion zone.",
+  "tools": "Vacuum with nozzle; Flashlight",
+  "steps": [
+    "Park safely, shift P, switch hybrid power fully OFF (READY extinguished). Locate intake below right side of rear seat.",
+    "Inspect grille for dust, lint, hair and obstruction. If dusty or clogged, vacuum the grille; if clear and no warning, record inspection only. Never blow into installed intake.",
+    "If warning displayed or dust/clogs remain after installed vacuuming, use a Phillips screwdriver to remove the clip. Release seven cover claws starting upper right and slide cover forward.",
+    "Disengage three filter claws, then free the filter from the remaining two claws; handle only filter and cover.",
+    "Keep the service plug and HV wiring untouched. If cover/filter damage or foreign matter inside the blower is observed, stop owner work and arrange qualified service; do not attempt blower disassembly.",
+    "Vacuum removed filter and inner surface of cover. Inspect mesh for remaining clogs and damage. Use no water or liquids or wire brush.",
+    "Owner method is vacuum only. Factory article 24625 documents a separate bench method using compressed air through rear side from at least 30 mm; not an owner step and never apply to installed grille. Do not perform technician method as part of this workflow.",
+    "Check mesh and cover again. If broken, distorted or still clogged, arrange dealer replacement or evaluation; never operate without correct filter and reinstalled cover.",
+    "Engage two filter claws first, then remaining three; make sure filter is flat and not deformed.",
+    "Insert cover tab/guide, press seven claws into place, then reinstall Phillips clip. Check cover flush and no loose items.",
+    "If warning was displayed, after complete reassembly start hybrid system and check warning. If otherwise safe to drive, Toyota allows up to about 20 minutes normal driving for message to disappear; if it persists, contact dealer. If no warning, no special driving cycle is needed.",
+    "Record visual result, vacuum cleaning performed or not, filter removal branch, condition, cover security and warning disposition. Technician learning-value reset in factory article 24626 is a professional branch for displayed warning; no owner DTC clearing."
+  ],
+  "acceptable": "Clean, intact filter and grille securely fitted.",
+  "developing": "Lint, dust, hair accumulation or restricted openings.",
+  "stop": "Damaged filter, persistent hybrid warning, broken clips, exposed HV hardware; do not touch.",
+  "measurement": "Qualitative: unobstructed mesh, no deformation or missing clips.",
+  "unresolved": "Actual trim clips, mesh integrity and warning condition checked in session; dealer confirms correct filter and battery chemistry only if replacement/technician reset needed.",
+  "kind": "inspection",
+  "suitability": "beginner visual",
+  "consumables": "No routine replacement part required; G92DH-33050 catalog candidate for lithium-ion assembly only, dealer replacement when damaged, confirm VIN/battery configuration.",
+  "access": "Grounded, vehicle OFF; no lifting. Follow component-specific guided access; stop if retainers differ or damaged.",
+  "id": "T-HV-INTAKE-P01",
+  "operation_id": "T-HV-INTAKE",
+  "component_id": "T-HV-INTAKE-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OM",
+    "T-OFFLINE-24624",
+    "T-OFFLINE-24625",
+    "T-OFFLINE-24626",
+    "T-B01-HV-CATALOG"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: T-OFFLINE-24624, T-OFFLINE-24625, T-OFFLINE-24626. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "routine_scope_source_reviewed",
+  "execution_readiness": "owner_vacuum_and_cover_only",
+  "schedule": {
+    "fixed_milestones_miles": [
+      5000,
+      10000,
+      15000,
+      20000,
+      25000,
+      30000,
+      35000,
+      40000,
+      45000,
+      50000,
+      55000,
+      60000,
+      65000,
+      70000,
+      75000,
+      80000,
+      85000,
+      90000,
+      95000,
+      100000,
+      105000,
+      110000,
+      115000,
+      120000
+    ],
+    "conditional_branches": [],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "Toyota guide footnote (e.g. p41): visual inspection every 5k miles and clean when required; scheduled cleaning every 20k. Cleaning includes inspection, no duplicate work."
+  },
+  "purpose": "Hybrid battery cooling intake inspection to maintain intended function and document condition or completed service.",
+  "preparation": "Confirm vehicle and filter configuration, park on stable ground, power/ignition OFF, prepare tools before opening cover.",
+  "final_checks": [
+    "Required visual inspection or scheduled vacuum cleaning completed and recorded; cover/filter/clip secure if removed; warning absent or referral recorded."
+  ],
+  "common_mistakes": [
+    "Using compressed air into installed intake",
+    "Touching service plug",
+    "Removing cover unnecessarily",
+    "Using water or operating without filter",
+    "Recording inspection as scheduled cleaning"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-HV-INTAKE-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Vehicle power OFF. Inspect rear-seat-area traction-battery air intake for dust/clogs; vacuum the installed grille only (never use compressed air into installed vent).",
+    "If dust remains or warning is displayed, remove Phillips clip; release seven cover claws starting upper-right, draw cover forward. Release three filter claws, withdraw filter from two remaining claws. Do not touch service plug or any high-voltage parts.",
+    "Vacuum removed filter and cover; no liquids or wire brush. Factory bench-only alternative is blowing through rear side from at least 30 mm, not while installed; prefer owner vacuum method. Replace damaged filter and seek service if debris has entered blower.",
+    "Engage two then three filter claws; ensure no distortion. Engage guide and seven cover claws, reinstall clip. Check warning after starting and if necessary up to ~20 minutes normal driving; if warning persists seek service. Factory reset of learned values via DTC clear is a separate technician branch, identify battery chemistry first."
+  ],
+  "guided_steps": [
+    {
+      "action": "Park safely, shift P, switch hybrid power fully OFF (READY extinguished). Locate intake below right side of rear seat.",
+      "phase": "preparation",
+      "id": "T-HV-INTAKE-P01-STEP-01",
+      "component_id": "T-HV-INTAKE-C01",
+      "location": "Below right side of rear seat, intake grille in battery service-hole cover; owner p84 and pp477–481. Adjacent service plug is exclusion zone.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "specific articles/sections independently checked in batch B01; ordinary safety and recordkeeping checks are editorial",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-HV-CLEAN-PHOTO-LOC"
+      ],
+      "tool": "Hands; light",
+      "completion_check": "READY off; correct intake identified",
+      "prerequisites": [
+        "vehicle OFF"
+      ],
+      "precaution": "Do not touch nearby service plug or orange components.",
+      "record_fields": [],
+      "conditional": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "Printed pp431–481; specific procedures cited in operation records"
+        }
+      ]
+    },
+    {
+      "action": "Inspect grille for dust, lint, hair and obstruction. If dusty or clogged, vacuum the grille; if clear and no warning, record inspection only. Never blow into installed intake.",
+      "phase": "inspection",
+      "id": "T-HV-INTAKE-P01-STEP-02",
+      "component_id": "T-HV-INTAKE-C01",
+      "location": "Below right side of rear seat, intake grille in battery service-hole cover; owner p84 and pp477–481. Adjacent service plug is exclusion zone.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "specific articles/sections independently checked in batch B01; ordinary safety and recordkeeping checks are editorial",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Vacuum; light",
+      "completion_check": "Grille assessed; required vacuum cleaning recorded",
+      "prerequisites": [
+        "vehicle OFF"
+      ],
+      "precaution": "No compressed air, liquids or foreign objects into vent.",
+      "record_fields": [],
+      "conditional": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "Printed pp431–481; specific procedures cited in operation records"
+        }
+      ]
+    },
+    {
+      "action": "If warning displayed or dust/clogs remain after installed vacuuming, use a Phillips screwdriver to remove the clip. Release seven cover claws starting upper right and slide cover forward.",
+      "phase": "action",
+      "id": "T-HV-INTAKE-P01-STEP-03",
+      "component_id": "T-HV-INTAKE-C01",
+      "location": "Below right side of rear seat, intake grille in battery service-hole cover; owner p84 and pp477–481. Adjacent service plug is exclusion zone.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24624"
+      ],
+      "source_granularity": "specific articles/sections independently checked in batch B01; ordinary safety and recordkeeping checks are editorial",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-HV-CLEAN-PHOTO-ACCESS"
+      ],
+      "tool": "Phillips screwdriver; hands",
+      "completion_check": "Cover free without broken claws",
+      "prerequisites": [
+        "vehicle OFF"
+      ],
+      "precaution": "Do not touch service plug; stop for exposed or damaged HV hardware.",
+      "record_fields": [],
+      "conditional": "If warning displayed or installed vacuum cleaning cannot fully remove dust/clogs; otherwise skip cover-removal steps.",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "Printed pp431–481; specific procedures cited in operation records"
+        },
+        {
+          "source_id": "T-OFFLINE-24624",
+          "section": "LEMON Manuals : Even more car manuals for everyone: 1960-2025 Home >> Toyota >> 2021 >> Camry Hybrid LE >> Repair and Diagnosis >> Maintenance >> Procedures >> Maintenance - Service Information (Hybrid) >> Battery Cooling Filter >> Removal [07/2017 - ] >> Procedure"
+        }
+      ]
+    },
+    {
+      "action": "Disengage three filter claws, then free the filter from the remaining two claws; handle only filter and cover.",
+      "phase": "action",
+      "id": "T-HV-INTAKE-P01-STEP-04",
+      "component_id": "T-HV-INTAKE-C01",
+      "location": "Below right side of rear seat, intake grille in battery service-hole cover; owner p84 and pp477–481. Adjacent service plug is exclusion zone.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24624"
+      ],
+      "source_granularity": "specific articles/sections independently checked in batch B01; ordinary safety and recordkeeping checks are editorial",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Hands",
+      "completion_check": "Filter separated intact",
+      "prerequisites": [
+        "vehicle OFF"
+      ],
+      "precaution": "Do not reach into battery intake.",
+      "record_fields": [],
+      "conditional": "If warning displayed or installed vacuum cleaning cannot fully remove dust/clogs; otherwise skip cover-removal steps.",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "Printed pp431–481; specific procedures cited in operation records"
+        },
+        {
+          "source_id": "T-OFFLINE-24624",
+          "section": "LEMON Manuals : Even more car manuals for everyone: 1960-2025 Home >> Toyota >> 2021 >> Camry Hybrid LE >> Repair and Diagnosis >> Maintenance >> Procedures >> Maintenance - Service Information (Hybrid) >> Battery Cooling Filter >> Removal [07/2017 - ] >> Procedure"
+        }
+      ]
+    },
+    {
+      "action": "Keep the service plug and HV wiring untouched. If cover/filter damage or foreign matter inside the blower is observed, stop owner work and arrange qualified service; do not attempt blower disassembly.",
+      "phase": "safety_gate",
+      "id": "T-HV-INTAKE-P01-STEP-05",
+      "component_id": "T-HV-INTAKE-C01",
+      "location": "Below right side of rear seat, intake grille in battery service-hole cover; owner p84 and pp477–481. Adjacent service plug is exclusion zone.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24625"
+      ],
+      "source_granularity": "specific articles/sections independently checked in batch B01; ordinary safety and recordkeeping checks are editorial",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Visual only",
+      "completion_check": "No HV work performed; damage referred",
+      "prerequisites": [
+        "vehicle OFF"
+      ],
+      "precaution": "Do not operate with exposed or damaged HV parts.",
+      "record_fields": [],
+      "conditional": "If warning displayed or installed vacuum cleaning cannot fully remove dust/clogs; otherwise skip cover-removal steps.",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "Printed pp431–481; specific procedures cited in operation records"
+        },
+        {
+          "source_id": "T-OFFLINE-24625",
+          "section": "LEMON Manuals : Even more car manuals for everyone: 1960-2025 Home >> Toyota >> 2021 >> Camry Hybrid LE >> Repair and Diagnosis >> Maintenance >> Procedures >> Maintenance - Service Information (Hybrid) >> Battery Cooling Filter >> Inspection [07/2017 - ] >> Procedure"
+        }
+      ]
+    },
+    {
+      "action": "Vacuum removed filter and inner surface of cover. Inspect mesh for remaining clogs and damage. Use no water or liquids or wire brush.",
+      "phase": "action",
+      "id": "T-HV-INTAKE-P01-STEP-06",
+      "component_id": "T-HV-INTAKE-C01",
+      "location": "Below right side of rear seat, intake grille in battery service-hole cover; owner p84 and pp477–481. Adjacent service plug is exclusion zone.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "specific articles/sections independently checked in batch B01; ordinary safety and recordkeeping checks are editorial",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-HV-CLEAN-PHOTO-OK",
+        "T-HV-CLEAN-PHOTO-WARN"
+      ],
+      "tool": "Vacuum; light",
+      "completion_check": "Filter and cover clear and intact or referred",
+      "prerequisites": [
+        "vehicle OFF"
+      ],
+      "precaution": "If damaged, have dealer replace with exclusive correct filter.",
+      "record_fields": [],
+      "conditional": "If warning displayed or installed vacuum cleaning cannot fully remove dust/clogs; otherwise skip cover-removal steps.",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "Printed pp431–481; specific procedures cited in operation records"
+        }
+      ]
+    },
+    {
+      "action": "Owner method is vacuum only. Factory article 24625 documents a separate bench method using compressed air through rear side from at least 30 mm; not an owner step and never apply to installed grille. Do not perform technician method as part of this workflow.",
+      "phase": "decision",
+      "id": "T-HV-INTAKE-P01-STEP-07",
+      "component_id": "T-HV-INTAKE-C01",
+      "location": "Below right side of rear seat, intake grille in battery service-hole cover; owner p84 and pp477–481. Adjacent service plug is exclusion zone.",
+      "source_ids": [
+        "T-OFFLINE-24625",
+        "T-OM"
+      ],
+      "source_granularity": "specific articles/sections independently checked in batch B01; ordinary safety and recordkeeping checks are editorial",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Owner workflow does not use compressed air",
+      "prerequisites": [
+        "vehicle OFF"
+      ],
+      "precaution": "Factory bench method not interchangeable with owner method.",
+      "record_fields": [],
+      "conditional": "If warning displayed or installed vacuum cleaning cannot fully remove dust/clogs; otherwise skip cover-removal steps.",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24625",
+          "section": "LEMON Manuals : Even more car manuals for everyone: 1960-2025 Home >> Toyota >> 2021 >> Camry Hybrid LE >> Repair and Diagnosis >> Maintenance >> Procedures >> Maintenance - Service Information (Hybrid) >> Battery Cooling Filter >> Inspection [07/2017 - ] >> Procedure"
+        },
+        {
+          "source_id": "T-OM",
+          "section": "Printed pp431–481; specific procedures cited in operation records"
+        }
+      ]
+    },
+    {
+      "action": "Check mesh and cover again. If broken, distorted or still clogged, arrange dealer replacement or evaluation; never operate without correct filter and reinstalled cover.",
+      "phase": "inspection",
+      "id": "T-HV-INTAKE-P01-STEP-08",
+      "component_id": "T-HV-INTAKE-C01",
+      "location": "Below right side of rear seat, intake grille in battery service-hole cover; owner p84 and pp477–481. Adjacent service plug is exclusion zone.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24625"
+      ],
+      "source_granularity": "specific articles/sections independently checked in batch B01; ordinary safety and recordkeeping checks are editorial",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-HV-CLEAN-PHOTO-BAD",
+        "T-HV-CLEAN-PHOTO-WARN"
+      ],
+      "tool": "Light",
+      "completion_check": "Intact clear filter or referral recorded",
+      "prerequisites": [
+        "vehicle OFF"
+      ],
+      "precaution": "Do not drive without filter.",
+      "record_fields": [],
+      "conditional": "If warning displayed or installed vacuum cleaning cannot fully remove dust/clogs; otherwise skip cover-removal steps.",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "Printed pp431–481; specific procedures cited in operation records"
+        },
+        {
+          "source_id": "T-OFFLINE-24625",
+          "section": "LEMON Manuals : Even more car manuals for everyone: 1960-2025 Home >> Toyota >> 2021 >> Camry Hybrid LE >> Repair and Diagnosis >> Maintenance >> Procedures >> Maintenance - Service Information (Hybrid) >> Battery Cooling Filter >> Inspection [07/2017 - ] >> Procedure"
+        }
+      ]
+    },
+    {
+      "action": "Engage two filter claws first, then remaining three; make sure filter is flat and not deformed.",
+      "phase": "action",
+      "id": "T-HV-INTAKE-P01-STEP-09",
+      "component_id": "T-HV-INTAKE-C01",
+      "location": "Below right side of rear seat, intake grille in battery service-hole cover; owner p84 and pp477–481. Adjacent service plug is exclusion zone.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24626"
+      ],
+      "source_granularity": "specific articles/sections independently checked in batch B01; ordinary safety and recordkeeping checks are editorial",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Hands",
+      "completion_check": "Five filter claws engaged; filter flat",
+      "prerequisites": [
+        "vehicle OFF"
+      ],
+      "precaution": "Do not force clips.",
+      "record_fields": [],
+      "conditional": "If warning displayed or installed vacuum cleaning cannot fully remove dust/clogs; otherwise skip cover-removal steps.",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "Printed pp431–481; specific procedures cited in operation records"
+        },
+        {
+          "source_id": "T-OFFLINE-24626",
+          "section": "LEMON Manuals : Even more car manuals for everyone: 1960-2025 Home >> Toyota >> 2021 >> Camry Hybrid LE >> Repair and Diagnosis >> Maintenance >> Procedures >> Maintenance - Service Information (Hybrid) >> Battery Cooling Filter >> Installation [07/2017 - ] >> Procedure"
+        }
+      ]
+    },
+    {
+      "action": "Insert cover tab/guide, press seven claws into place, then reinstall Phillips clip. Check cover flush and no loose items.",
+      "phase": "verification",
+      "id": "T-HV-INTAKE-P01-STEP-10",
+      "component_id": "T-HV-INTAKE-C01",
+      "location": "Below right side of rear seat, intake grille in battery service-hole cover; owner p84 and pp477–481. Adjacent service plug is exclusion zone.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24626"
+      ],
+      "source_granularity": "specific articles/sections independently checked in batch B01; ordinary safety and recordkeeping checks are editorial",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Hands; Phillips screwdriver",
+      "completion_check": "Seven claws, guide and retaining clip secured",
+      "prerequisites": [
+        "vehicle OFF"
+      ],
+      "precaution": "Do not operate with cover removed.",
+      "record_fields": [],
+      "conditional": "If warning displayed or installed vacuum cleaning cannot fully remove dust/clogs; otherwise skip cover-removal steps.",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "Printed pp431–481; specific procedures cited in operation records"
+        },
+        {
+          "source_id": "T-OFFLINE-24626",
+          "section": "LEMON Manuals : Even more car manuals for everyone: 1960-2025 Home >> Toyota >> 2021 >> Camry Hybrid LE >> Repair and Diagnosis >> Maintenance >> Procedures >> Maintenance - Service Information (Hybrid) >> Battery Cooling Filter >> Installation [07/2017 - ] >> Procedure"
+        }
+      ]
+    },
+    {
+      "action": "If warning was displayed, after complete reassembly start hybrid system and check warning. If otherwise safe to drive, Toyota allows up to about 20 minutes normal driving for message to disappear; if it persists, contact dealer. If no warning, no special driving cycle is needed.",
+      "phase": "verification",
+      "id": "T-HV-INTAKE-P01-STEP-11",
+      "component_id": "T-HV-INTAKE-C01",
+      "location": "Below right side of rear seat, intake grille in battery service-hole cover; owner p84 and pp477–481. Adjacent service plug is exclusion zone.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "specific articles/sections independently checked in batch B01; ordinary safety and recordkeeping checks are editorial",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Instrument display",
+      "completion_check": "Warning absent or persistent warning referred",
+      "prerequisites": [],
+      "precaution": "Do not drive with other serious warnings or unsafe conditions.",
+      "record_fields": [],
+      "conditional": "Warning branch only; otherwise record warning absent.",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "Printed pp431–481; specific procedures cited in operation records"
+        }
+      ]
+    },
+    {
+      "action": "Record visual result, vacuum cleaning performed or not, filter removal branch, condition, cover security and warning disposition. Technician learning-value reset in factory article 24626 is a professional branch for displayed warning; no owner DTC clearing.",
+      "phase": "recordkeeping",
+      "id": "T-HV-INTAKE-P01-STEP-12",
+      "component_id": "T-HV-INTAKE-C01",
+      "location": "Below right side of rear seat, intake grille in battery service-hole cover; owner p84 and pp477–481. Adjacent service plug is exclusion zone.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24626"
+      ],
+      "source_granularity": "specific articles/sections independently checked in batch B01; ordinary safety and recordkeeping checks are editorial",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Recordkeeping",
+      "completion_check": "Required inspection or cleaning recorded separately; unresolved warning not satisfactory",
+      "prerequisites": [],
+      "precaution": "Do not reset or clear warnings to conceal a fault.",
+      "record_fields": [],
+      "conditional": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "Printed pp431–481; specific procedures cited in operation records"
+        },
+        {
+          "source_id": "T-OFFLINE-24626",
+          "section": "LEMON Manuals : Even more car manuals for everyone: 1960-2025 Home >> Toyota >> 2021 >> Camry Hybrid LE >> Repair and Diagnosis >> Maintenance >> Procedures >> Maintenance - Service Information (Hybrid) >> Battery Cooling Filter >> Installation [07/2017 - ] >> Procedure"
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Vacuum with nozzle",
+      "Flashlight"
+    ],
+    "optional": [
+      "Phillips screwdriver if clogged after grille vacuum or warning requires cover removal"
+    ],
+    "formal_measurement_only": [
+      "Technician warning learning-value reset; not an owner maintenance action."
+    ],
+    "verify_on_vehicle": [
+      "Actual trim clips, mesh integrity and warning condition checked in session; dealer confirms correct filter and battery chemistry only if replacement/technician reset needed."
+    ],
+    "note": "No additional disassembly beyond filter access. Catalog candidates not unconditional compatibility claims."
+  },
+  "active_photo_requirement_ids": [
+    "T-HV-CLEAN-PHOTO-ACCESS",
+    "T-HV-CLEAN-PHOTO-BAD",
+    "T-HV-CLEAN-PHOTO-LOC",
+    "T-HV-CLEAN-PHOTO-OK",
+    "T-HV-CLEAN-PHOTO-WARN",
+    "T-HV-INTAKE-PHOTO-DETAIL1",
+    "T-HV-INTAKE-PHOTO-DETAIL2"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Intake grille and filter unobstructed, intact, securely installed.",
+    "developing_or_attention": "Hair/lint matting and dust restricting open area: clean by approved vacuum method.",
+    "stop_or_professional": "Broken cover/mesh, debris inside blower, exposed HV parts, persistent warning: stop owner work and arrange dealer evaluation; do not operate without correct installed filter.",
+    "misleading_appearances": "Visible grille clean does not prove internal filter clean.",
+    "inspection_limitations": "Do not blow compressed air into installed grille or access HV components.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "grille_condition",
+      "filter_condition",
+      "cleaning",
+      "warning"
+    ]
+  },
+  "observation_fields": [
+    "grille_condition",
+    "filter_condition",
+    "cleaning",
+    "warning"
+  ],
+  "completion_pass_status": {
+    "action_sequence": "operation-specific revised or prior expansion retained",
+    "tool_plan": "structured",
+    "condition_assessment": "expanded",
+    "measurement_plan": "existing procedure/measurement text; qualitative when applicable",
+    "individual_step_metadata": "partially populated; absent fields must not be interpreted as verified",
+    "independent_verification": "Systematic batch B01 checked; see field evidence and external dependencies in verification ledger."
+  },
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "grille_condition",
+      "filter_condition",
+      "cleaning",
+      "warning"
+    ],
+    "required_outcome": "Actual visual inspection for T-HV-INTAKE, actual vacuum cleaning for T-HV-CLEAN. At 20k milestones cleaning includes inspection and may satisfy both records once; no duplicate disassembly.",
+    "final_checks": [
+      "Required visual inspection or scheduled vacuum cleaning completed and recorded; cover/filter/clip secure if removed; warning absent or referral recorded."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility.",
+    "cleaning_gate": "Cleaning required at 20k even when grille looks clear; cover removal only when clogs remain or message displayed."
+  },
+  "parts_plan": {
+    "catalog_reference": "No routine replacement part required; G92DH-33050 catalog candidate for lithium-ion assembly only, dealer replacement when damaged, confirm VIN/battery configuration.",
+    "source_id": "T-B01-HV-CATALOG",
+    "fitment_gate": "Actual trim clips, mesh integrity and warning condition checked in session; dealer confirms correct filter and battery chemistry only if replacement/technician reset needed.",
+    "washers_seals_gaskets": "No routine separate washer/gasket; filter sealing rim integral; replace damaged cover retainers only if needed."
+  },
+  "numeric_specification_note": "Owner vacuum-only method; factory 24625 detached-filter shop method min 30 mm rear-side air distance, no liquids/wire brush. Owner closure: 2+3 filter claws, 7 cover claws, guide and clip. Warning can take ~20 min driving to disappear (owner p480); no arbitrary airflow limit.",
+  "workflow_dependency_note": "Grounded cabin work, READY OFF. Inspect before cleaning; clean if due/dirty, remove only if warning or persistent clogs. No lifting, HV disconnect or DTC clearing by owner.",
+  "systematic_verification": {
+    "batch_id": "B01",
+    "status": "Verified with external fitment confirmation as applicable",
+    "ledger": "coverage/verification-ledger.json",
+    "changes": "Separated routine inspection and mandatory cleaning outcome; explicit conditional cover steps, no owner DTC reset or compressed-air branch, dealer-only replacement/referral. Corrected right-side location and no duplicate 20k work."
+  },
+  "prior_source_reviewed_steps_status": "Historical baseline only; current guided_steps and steps control; any conflicting prior text superseded by B01."
+}

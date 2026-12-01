@@ -1,0 +1,309 @@
+{
+  "title": "Wheel nut presence and security",
+  "group": 1,
+  "location": "Five wheel nuts at each of four hubs; center wheel cap/trim where fitted. Identify correct seats/studs and actual lock nut if present.",
+  "tools": "Flashlight for routine visual check; Calibrated torque wrench covering 103 N·m and compatible six-point socket if torque verification required",
+  "steps": [
+    "On level stable ground, P, walk around all four wheels; count five nuts each, inspect seats/heads for missing, displaced, damaged or obviously loose hardware. If wheel cap hides nuts, use documented removal or mark inaccessible. Visual check alone cannot prove torque.",
+    "If torque verification required (after wheel installation or owner aluminum-wheel follow-up), verify compatible original-style clean dry studs/nuts and seat, fit six-point socket and calibrated wrench within working range. At grounded vehicle tighten in five-lug star order per diagram to 103 N·m (76 ft-lb); slow steady pull, stop at first indication. If nut moves unexpectedly, damaged seat/stud or unknown wheel specs, stop and obtain qualified assessment.",
+    "Record visual check separately from actual torque verification; any missing/loose nut, distorted wheel seat, damaged/cross-threaded stud or suspect wheel movement requires correction and qualified inspection before driving. Torque click cannot establish prior overtorque or stud integrity."
+  ],
+  "acceptable": "All correct nuts present, securely seated",
+  "developing": "Corrosion, damaged seat or uncertain torque",
+  "stop": "Missing or loose nuts/stud failure",
+  "measurement": "103 N·m OEM wheel nuts, verify installed hardware",
+  "unresolved": "Actual wheel/nut seat, lock key, hex size and compatibility; if aftermarket wheel follow verified applicable specs, do not automatically use OEM torque.",
+  "kind": "inspection",
+  "suitability": "owner visual/function check",
+  "consumables": "No routine replacement; compatible actual wheel nut/stud/seat required; damaged hardware professional correction.",
+  "access": "Grounded, vehicle safely parked; hidden surfaces or incompatible configuration require verified access/professional path. No unsupported lifting.",
+  "id": "T-WHEEL-NUT-P01",
+  "operation_id": "T-WHEEL-NUT",
+  "component_id": "T-WHEEL-NUT-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "T-OM",
+    "T-OFFLINE-24602",
+    "T-OFFLINE-24600"
+  ],
+  "vehicle_specific_evidence": "Relevant manufacturer owner guidance and offline factory article identified in source register.",
+  "verification": "routine_scope_source_reviewed",
+  "execution_readiness": "owner_visual_or_function_check",
+  "schedule": "Toyota owner general maintenance, pp430 and 433–435; ongoing/daily observation separate from fixed log milestones (T-GUIDE p39).",
+  "purpose": "Wheel nut presence and security",
+  "preparation": "Grounded vehicle, correct OEM or verified replacement fastener and torque specification.",
+  "final_checks": [
+    "Visual or measured result accurately recorded, unsafe defects referred"
+  ],
+  "common_mistakes": [
+    "Lubricating studs",
+    "using impact for final torque",
+    "tightening wrong seat style."
+  ],
+  "specification_ids": [
+    "T-WHEEL-NUT-SPEC-1"
+  ],
+  "inspection_criteria_id": "T-WHEEL-NUT-I01",
+  "scope_class": "manufacturer_general_owner_care",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "On level stable ground, P, walk around all four wheels; count five nuts each, inspect seats/heads for missing, displaced, damaged or obviously loose hardware. If wheel cap hides nuts, use documented removal or mark inaccessible. Visual check alone cannot prove torque.",
+      "phase": "inspection",
+      "id": "T-WHEEL-NUT-P01-STEP-01",
+      "component_id": "T-WHEEL-NUT-C01",
+      "location": "Five wheel nuts at each of four hubs; center wheel cap/trim where fitted. Identify correct seats/studs and actual lock nut if present.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24602"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-WHEEL-NUT-PHOTO-LOC"
+      ],
+      "tool": "Flashlight; proper cap tool if applicable",
+      "completion_check": "All accessible nuts counted and condition recorded",
+      "prerequisites": [],
+      "precaution": "Do not drive if missing/loose hardware suspected.",
+      "record_fields": [],
+      "legacy_step_id": "T-WHEEL-NUT-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "p435; p473"
+        },
+        {
+          "source_id": "T-OFFLINE-24602",
+          "section": "Wheel Nuts"
+        }
+      ],
+      "conditional": null
+    },
+    {
+      "action": "If torque verification required (after wheel installation or owner aluminum-wheel follow-up), verify compatible original-style clean dry studs/nuts and seat, fit six-point socket and calibrated wrench within working range. At grounded vehicle tighten in five-lug star order per diagram to 103 N·m (76 ft-lb); slow steady pull, stop at first indication. If nut moves unexpectedly, damaged seat/stud or unknown wheel specs, stop and obtain qualified assessment.",
+      "phase": "measurement",
+      "id": "T-WHEEL-NUT-P01-STEP-01-02",
+      "component_id": "T-WHEEL-NUT-C01",
+      "location": "Five wheel nuts at each of four hubs; center wheel cap/trim where fitted. Identify correct seats/studs and actual lock nut if present.",
+      "source_ids": [
+        "T-OFFLINE-24600",
+        "T-OM"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [
+        "T-WHEEL-NUT-SPEC-1"
+      ],
+      "photo_requirement_ids": [
+        "T-WHEEL-NUT-PHOTO-ACTION"
+      ],
+      "tool": "Calibrated torque wrench covering 103 N·m; correctly fitting socket",
+      "completion_check": "If required, all five per corner torqued and recorded; no unknown seat",
+      "prerequisites": [
+        "Applicable preparation and safety gate satisfied"
+      ],
+      "precaution": "No oil/grease, impact final torque, forced cross-threaded nut, or casual torque check to hide damage.",
+      "record_fields": [],
+      "legacy_step_id": "T-WHEEL-NUT-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "T-OFFLINE-24600"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24600",
+          "section": "Install wheel assembly; Fig 1 five-bolt sequence; 103 N·m"
+        },
+        {
+          "source_id": "T-OM",
+          "section": "p473 wheel precautions; wheel-nut installation and specification table"
+        }
+      ],
+      "conditional": "If torque verification required; original/compatible hardware and safe grounded setup"
+    },
+    {
+      "action": "Record visual check separately from actual torque verification; any missing/loose nut, distorted wheel seat, damaged/cross-threaded stud or suspect wheel movement requires correction and qualified inspection before driving. Torque click cannot establish prior overtorque or stud integrity.",
+      "phase": "verification",
+      "id": "T-WHEEL-NUT-P01-STEP-02",
+      "component_id": "T-WHEEL-NUT-C01",
+      "location": "Five wheel nuts at each of four hubs; center wheel cap/trim where fitted. Identify correct seats/studs and actual lock nut if present.",
+      "source_ids": [
+        "T-OFFLINE-24602",
+        "T-OFFLINE-24600"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Recordkeeping",
+      "completion_check": "Visual or measured result accurately recorded, unsafe defects referred",
+      "prerequisites": [
+        "Applicable preparation and safety gate satisfied"
+      ],
+      "precaution": "Do not simply tighten a damaged/loose wheel and declare safe.",
+      "record_fields": [],
+      "legacy_step_id": "T-WHEEL-NUT-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24602",
+          "section": "Wheel nuts check"
+        },
+        {
+          "source_id": "T-OFFLINE-24600",
+          "section": "Compatible nut, clean contact faces, hand rotation and installation"
+        }
+      ],
+      "conditional": null
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Flashlight for routine visual check",
+      "Calibrated torque wrench covering 103 N·m and compatible six-point socket if torque verification required"
+    ],
+    "optional": [
+      "Correct wheel cap or lock key if fitted"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [
+      "Actual wheel/nut seat, lock key, hex size and compatibility; if aftermarket wheel follow verified applicable specs, do not automatically use OEM torque."
+    ]
+  },
+  "active_photo_requirement_ids": [
+    "T-WHEEL-NUT-PHOTO-ACTION",
+    "T-WHEEL-NUT-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "All five nuts per wheel present, correctly seated and verified torque.",
+    "developing_or_attention": "Corroded/rounded hardware or obscured seats; confirm compatibility and access.",
+    "stop_or_professional": "Missing/loose nut, damaged stud or cross-threading: no driving until corrected.",
+    "misleading_appearances": "Torque click does not prove stud undamaged or previous torque correct.",
+    "inspection_limitations": "Visual presence does not prove torque; click does not prove previous torque/stud health.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "corner",
+      "nut_count",
+      "torque_nm",
+      "stud_condition"
+    ],
+    "normal": "Five compatible seated nuts per wheel; no visible defects; torque recorded only if actually verified.",
+    "do_not_drive_or_professional": "Missing/loose nuts, damaged studs/seats or wheel movement; no driving before safe evaluation."
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Inspect each wheel for missing, visibly loose or damaged nuts. Verify OEM hardware and torque using suitable calibrated wrench when safe; do not lubricate studs/nut seats. Refer T-ROTATE for tightening and support.",
+      "phase": "action",
+      "id": "T-WHEEL-NUT-P01-STEP-01",
+      "component_id": "T-WHEEL-NUT-C01",
+      "location": "Five wheel nuts on each OEM wheel",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24602",
+        "T-OFFLINE-24600"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "If nut missing/loose or stud damaged do not drive until proper repair or qualified assessment.",
+      "phase": "action",
+      "id": "T-WHEEL-NUT-P01-STEP-02",
+      "component_id": "T-WHEEL-NUT-C01",
+      "location": "Five wheel nuts on each OEM wheel",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24602",
+        "T-OFFLINE-24600"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "corner",
+    "nut_count",
+    "torque_nm",
+    "stud_condition"
+  ],
+  "completion_pass_status": {
+    "action_sequence": "operation-specific revised or prior expansion retained",
+    "tool_plan": "structured",
+    "condition_assessment": "expanded",
+    "measurement_plan": "existing procedure/measurement text; qualitative when applicable",
+    "individual_step_metadata": "partially populated; absent fields must not be interpreted as verified",
+    "independent_verification": "Systematic B02 criterion-level review; see ledger"
+  },
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "corner",
+      "nut_count",
+      "torque_nm",
+      "stud_condition"
+    ],
+    "required_outcome": "Visual or measured result accurately recorded, unsafe defects referred",
+    "final_checks": [
+      "Visual or measured result accurately recorded, unsafe defects referred"
+    ],
+    "if_unobserved": "Record as unobserved/unmeasured/pending, never satisfactory; seek safe access or qualified assistance.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "T-WHEEL-NUT-P01-STEP-01-02"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  },
+  "parts_plan": {
+    "routine": "No routine replacement; compatible actual wheel nut/stud/seat required; damaged hardware professional correction.",
+    "fitment_gate": "Actual wheel/nut seat, lock key, hex size and compatibility; if aftermarket wheel follow verified applicable specs, do not automatically use OEM torque."
+  },
+  "numeric_specification_note": "Factory 103 N·m (76 ft-lb) compatible wheel/nuts, clean dry faces and threads; five-bolt sequence Fig 1; owner aluminum-wheel check at 1,000 mi after tire rotation/repair/change.",
+  "workflow_dependency_note": "After installation T-ROTATE; no lifting needed for grounded check; actual wheel installation prerequisites from T-ROTATE/T-LIFT.",
+  "schedule_verification_note": "General owner check for missing/loose nuts; factory 24602 tighten if necessary. Aluminum wheels: after rotation/repair/change check nuts still tight after 1,000 mi (1,600 km) per owner p473. Not a fixed recurring torque interval.",
+  "measurement_plan": {
+    "verified_technique": "Grounded compatible wheel, correct calibrated wrench/socket, slow steady star-order torque to 103 N·m when required; record separate visual/torque; click does not prove prior torque.",
+    "applicable_specification_ids": [
+      "T-WHEEL-NUT-SPEC-1"
+    ],
+    "source_ids": [
+      "T-OM",
+      "T-OFFLINE-24602",
+      "T-OFFLINE-24600"
+    ],
+    "limits": "Actual condition, target or configuration gates apply."
+  },
+  "safety_gate_note": "No driving with missing/loose/damaged hardware; never lubricate, overtorque or force incompatible nut; professional evaluation if suspect.",
+  "systematic_verification": {
+    "batch_id": "B02",
+    "status": "Verified with documented external confirmation",
+    "ledger": "coverage/verification-ledger.json",
+    "changes": "Separated visual from actual measured torque, conditional aluminum-wheel post-service check, compatible wheel/seat and no-drive gates."
+  },
+  "prior_source_reviewed_steps_status": "Historical baseline only; current guided_steps and steps control; any conflicting prior text superseded by B02."
+}

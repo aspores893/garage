@@ -1,0 +1,878 @@
+{
+  "id": "SB007",
+  "subject": "Oil level and dipstick",
+  "applicability": "Universal technique; exact/compatible dipstick and landmarks",
+  "requirement_ids": [
+    "T-OIL-LEVEL-PHOTO-LOC",
+    "T-OIL-LEVEL-PHOTO-ACCESS",
+    "H-OIL-LEVEL-PHOTO-LOC",
+    "H-OIL-LEVEL-PHOTO-ACCESS",
+    "T-OIL-LEVEL-PHOTO-DETAIL1",
+    "H-OIL-LEVEL-PHOTO-DETAIL1"
+  ],
+  "status": "Verified — targeted pass complete",
+  "items": [
+    {
+      "requirement_id": "T-OIL-LEVEL-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access.",
+      "initial_batch_id": "PB019",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Underhood dipstick and cap available, technician pan seam photo supplemental; exact installed lower pan/filter context still incomplete.",
+      "added_reference_ids": [
+        "PR0403"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-OIL-LEVEL-PHOTO-LOC",
+        "batch_id": "PB019",
+        "priority": "P1",
+        "operation_id": "T-OIL-LEVEL",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Engine oil level and visible leakage location",
+              "Dipstick and filler cap on engine; oil pan, filter area; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-OIL-LEVEL.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0031",
+              "PR0133",
+              "PR0134"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0031: Hybrid engine cover, pink coolant reservoir, intake tube leading to black rectangular airbox at image right. Full original photo re-opened: recessed black oil filler cap left of Toyota engine-cover emblem and orange dipstick loop at front edge; hybrid inverter and two coolant vessels visible. Brake reservoir fully visible at right rear near strut and cowl.",
+              "PR0134: Stamped black pan, silver plug and adjacent spin-on filter visible through access opening."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Hybrid engine cover, pink coolant reservoir, intake tube leading to black rectangular airbox at image right. Full original photo re-opened: recessed black oil filler cap left of Toyota engine-cover emblem and orange dipstick loop at front edge; hybrid inverter and two coolant vessels visible. Brake reservoir fully visible at right rear near strut and cowl.",
+              "Color-highlighted underside illustration, four fasteners indicated by arrows and panel perimeter near wheel.",
+              "Stamped black pan, silver plug and adjacent spin-on filter visible through access opening."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Dealer listing identifies 2021 Toyota Camry Hybrid LE; pictured engine bay matches relevant hybrid intake layout. US dealer.",
+              "2021 Camry HV 10/2020–08/2021 factory article; four screws in mechanical baseline.",
+              "Conventional FKS engine, not FXS; photo useful to recognize stamped pan and filter only, not plug coordinates."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Hybrid engine cover, pink coolant reservoir, intake tube leading to black rectangular airbox at image right. Full original photo re-opened: recessed black oil filler cap left of Toyota engine-cover emblem and orange dipstick loop at front edge; hybrid inverter and two coolant vessels visible. Brake reservoir fully visible at right rear near strut and cowl.",
+              "Color-highlighted underside illustration, four fasteners indicated by arrows and panel perimeter near wheel.",
+              "Stamped black pan, silver plug and adjacent spin-on filter visible through access opening."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0032",
+              "PS0122",
+              "PS0123"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://images.dealersync.com/2554/Photos/1365684/20250918102619940_96ba3a8e2850e6da2a1c6102459bd833.jpg?_=c2ce6483f804ffd6ecd021b3b8a1feb2e813ca4a",
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/images/A402129.png",
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Engine-Oil-Change-Guide/2018-2022-Toyota-Camry-Oil-Change-Filter-Replacement-Guide-011.JPG"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Reviewed both exact oil-level procedures and previously verified underhood photographs.",
+              "Searched real two-hole dipstick readings, low/normal and rag technique; excluded unclear oil color diagnoses and suspected rendered oil leak stock images.",
+              "Toyota T-SB-0008-20 printed pp3–4 and GM 15-00-89-004F p1 actual photographs inspected; no severe flow example established.",
+              "TestingAutos visual article located but image retrieval blocked by inaccessible direct networking; candidate only."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0031",
+              "PR0133",
+              "PR0134"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0031",
+          "PR0133",
+          "PR0134"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Reviewed both exact oil-level procedures and previously verified underhood photographs.",
+          "Searched real two-hole dipstick readings, low/normal and rag technique; excluded unclear oil color diagnoses and suspected rendered oil leak stock images.",
+          "Toyota T-SB-0008-20 printed pp3–4 and GM 15-00-89-004F p1 actual photographs inspected; no severe flow example established.",
+          "TestingAutos visual article located but image retrieval blocked by inaccessible direct networking; candidate only."
+        ],
+        "remaining_gap": "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-OIL-LEVEL-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access.",
+      "initial_batch_id": "PB019",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Underhood dipstick and cap available, technician pan seam photo supplemental; exact installed lower pan/filter context still incomplete.",
+      "added_reference_ids": [
+        "PR0403"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-OIL-LEVEL-PHOTO-ACCESS",
+        "batch_id": "PB019",
+        "priority": "P1",
+        "operation_id": "T-OIL-LEVEL",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Engine oil level and visible leakage access or controls",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-OIL-LEVEL.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0031",
+              "PR0133",
+              "PR0134"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0031: Hybrid engine cover, pink coolant reservoir, intake tube leading to black rectangular airbox at image right. Full original photo re-opened: recessed black oil filler cap left of Toyota engine-cover emblem and orange dipstick loop at front edge; hybrid inverter and two coolant vessels visible. Brake reservoir fully visible at right rear near strut and cowl.",
+              "PR0134: Stamped black pan, silver plug and adjacent spin-on filter visible through access opening."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Hybrid engine cover, pink coolant reservoir, intake tube leading to black rectangular airbox at image right. Full original photo re-opened: recessed black oil filler cap left of Toyota engine-cover emblem and orange dipstick loop at front edge; hybrid inverter and two coolant vessels visible. Brake reservoir fully visible at right rear near strut and cowl.",
+              "Color-highlighted underside illustration, four fasteners indicated by arrows and panel perimeter near wheel.",
+              "Stamped black pan, silver plug and adjacent spin-on filter visible through access opening."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Dealer listing identifies 2021 Toyota Camry Hybrid LE; pictured engine bay matches relevant hybrid intake layout. US dealer.",
+              "2021 Camry HV 10/2020–08/2021 factory article; four screws in mechanical baseline.",
+              "Conventional FKS engine, not FXS; photo useful to recognize stamped pan and filter only, not plug coordinates."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Hybrid engine cover, pink coolant reservoir, intake tube leading to black rectangular airbox at image right. Full original photo re-opened: recessed black oil filler cap left of Toyota engine-cover emblem and orange dipstick loop at front edge; hybrid inverter and two coolant vessels visible. Brake reservoir fully visible at right rear near strut and cowl.",
+              "Color-highlighted underside illustration, four fasteners indicated by arrows and panel perimeter near wheel.",
+              "Stamped black pan, silver plug and adjacent spin-on filter visible through access opening."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0032",
+              "PS0122",
+              "PS0123"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://images.dealersync.com/2554/Photos/1365684/20250918102619940_96ba3a8e2850e6da2a1c6102459bd833.jpg?_=c2ce6483f804ffd6ecd021b3b8a1feb2e813ca4a",
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/images/A402129.png",
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Engine-Oil-Change-Guide/2018-2022-Toyota-Camry-Oil-Change-Filter-Replacement-Guide-011.JPG"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Reviewed both exact oil-level procedures and previously verified underhood photographs.",
+              "Searched real two-hole dipstick readings, low/normal and rag technique; excluded unclear oil color diagnoses and suspected rendered oil leak stock images.",
+              "Toyota T-SB-0008-20 printed pp3–4 and GM 15-00-89-004F p1 actual photographs inspected; no severe flow example established.",
+              "TestingAutos visual article located but image retrieval blocked by inaccessible direct networking; candidate only."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0031",
+              "PR0133",
+              "PR0134"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0031",
+          "PR0133",
+          "PR0134"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Reviewed both exact oil-level procedures and previously verified underhood photographs.",
+          "Searched real two-hole dipstick readings, low/normal and rag technique; excluded unclear oil color diagnoses and suspected rendered oil leak stock images.",
+          "Toyota T-SB-0008-20 printed pp3–4 and GM 15-00-89-004F p1 actual photographs inspected; no severe flow example established.",
+          "TestingAutos visual article located but image retrieval blocked by inaccessible direct networking; candidate only."
+        ],
+        "remaining_gap": "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-OIL-LEVEL-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access.",
+      "initial_batch_id": "PB019",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-OIL-LEVEL-PHOTO-LOC",
+        "batch_id": "PB019",
+        "priority": "P1",
+        "operation_id": "H-OIL-LEVEL",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Engine oil level and visible leakage location",
+              "Dipstick and filler cap on engine; oil pan, filter area; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-OIL-LEVEL.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0132",
+              "PR0139"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0132: Black filler cap left of rectangular Earth Dreams Turbo engine cover; orange dipstick lower left, just behind intake tract."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black filler cap left of rectangular Earth Dreams Turbo engine cover; orange dipstick lower left, just behind intake tract.",
+              "Rendered underside with access cover arrows and screw head insets; slotted fastener rotation illustrated."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Article explicitly 2017+ 1.5L CR-V; matches previously verified 2021 engine bay and owner manual underhood diagram. Upper engine orientation only; AWD lower layout not inferred.",
+              "Matching 2021 gasoline owner manual p580 text/figure descriptions and 3.7 qt/40 Nm specifications; mirror covers multiple years. Compare actual hardware."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black filler cap left of rectangular Earth Dreams Turbo engine cover; orange dipstick lower left, just behind intake tract.",
+              "Rendered underside with access cover arrows and screw head insets; slotted fastener rotation illustrated."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0121",
+              "PS0126"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://theweekendmechanic.com/wp-content/uploads/2020/07/D43263B0-D763-492A-B613-5C68F8868F8E-1024x768.jpeg",
+              "https://www.hocrv.com/images/changing_the_engine_oil_and_oil_filter-388/1/honda_crv_changing_the_engine_oil_and_oil_filter_1170.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Reviewed both exact oil-level procedures and previously verified underhood photographs.",
+              "Searched real two-hole dipstick readings, low/normal and rag technique; excluded unclear oil color diagnoses and suspected rendered oil leak stock images.",
+              "Toyota T-SB-0008-20 printed pp3–4 and GM 15-00-89-004F p1 actual photographs inspected; no severe flow example established.",
+              "TestingAutos visual article located but image retrieval blocked by inaccessible direct networking; candidate only."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0132",
+              "PR0139"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0132",
+          "PR0139"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Reviewed both exact oil-level procedures and previously verified underhood photographs.",
+          "Searched real two-hole dipstick readings, low/normal and rag technique; excluded unclear oil color diagnoses and suspected rendered oil leak stock images.",
+          "Toyota T-SB-0008-20 printed pp3–4 and GM 15-00-89-004F p1 actual photographs inspected; no severe flow example established.",
+          "TestingAutos visual article located but image retrieval blocked by inaccessible direct networking; candidate only."
+        ],
+        "remaining_gap": "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-OIL-LEVEL-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access.",
+      "initial_batch_id": "PB019",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-OIL-LEVEL-PHOTO-ACCESS",
+        "batch_id": "PB019",
+        "priority": "P1",
+        "operation_id": "H-OIL-LEVEL",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Engine oil level and visible leakage access or controls",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-OIL-LEVEL.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0132",
+              "PR0139"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0132: Black filler cap left of rectangular Earth Dreams Turbo engine cover; orange dipstick lower left, just behind intake tract."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black filler cap left of rectangular Earth Dreams Turbo engine cover; orange dipstick lower left, just behind intake tract.",
+              "Rendered underside with access cover arrows and screw head insets; slotted fastener rotation illustrated."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Article explicitly 2017+ 1.5L CR-V; matches previously verified 2021 engine bay and owner manual underhood diagram. Upper engine orientation only; AWD lower layout not inferred.",
+              "Matching 2021 gasoline owner manual p580 text/figure descriptions and 3.7 qt/40 Nm specifications; mirror covers multiple years. Compare actual hardware."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black filler cap left of rectangular Earth Dreams Turbo engine cover; orange dipstick lower left, just behind intake tract.",
+              "Rendered underside with access cover arrows and screw head insets; slotted fastener rotation illustrated."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0121",
+              "PS0126"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://theweekendmechanic.com/wp-content/uploads/2020/07/D43263B0-D763-492A-B613-5C68F8868F8E-1024x768.jpeg",
+              "https://www.hocrv.com/images/changing_the_engine_oil_and_oil_filter-388/1/honda_crv_changing_the_engine_oil_and_oil_filter_1170.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Reviewed both exact oil-level procedures and previously verified underhood photographs.",
+              "Searched real two-hole dipstick readings, low/normal and rag technique; excluded unclear oil color diagnoses and suspected rendered oil leak stock images.",
+              "Toyota T-SB-0008-20 printed pp3–4 and GM 15-00-89-004F p1 actual photographs inspected; no severe flow example established.",
+              "TestingAutos visual article located but image retrieval blocked by inaccessible direct networking; candidate only."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0132",
+              "PR0139"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0132",
+          "PR0139"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Reviewed both exact oil-level procedures and previously verified underhood photographs.",
+          "Searched real two-hole dipstick readings, low/normal and rag technique; excluded unclear oil color diagnoses and suspected rendered oil leak stock images.",
+          "Toyota T-SB-0008-20 printed pp3–4 and GM 15-00-89-004F p1 actual photographs inspected; no severe flow example established.",
+          "TestingAutos visual article located but image retrieval blocked by inaccessible direct networking; candidate only."
+        ],
+        "remaining_gap": "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-OIL-LEVEL-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Marks and oil film illustrated; unambiguous measured acceptable level and complete correct reading sequence not independently demonstrated; do not infer oil quality from color.",
+      "initial_batch_id": "PB019",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by appropriate general educational photographs",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0401",
+        "PR0402"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-OIL-LEVEL-PHOTO-DETAIL1",
+        "batch_id": "PB019",
+        "priority": "P1",
+        "operation_id": "T-OIL-LEVEL",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Dipstick full/low marks and correct reading",
+              "Dipstick and filler cap underhood, p443 positions 3 and 2."
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-OIL-LEVEL.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0135",
+              "PR0136",
+              "PR0150",
+              "PR0151",
+              "PC0027"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0136: Metal dipstick with two circular marks; overlaid labels at full and low; visible oil droplets and film.",
+              "PR0150: Actual metal stick with embossed LOW and FULL, amber film visible toward FULL and a smear on the opposite edge.",
+              "PR0151: Two holes visible on flattened dipstick end; amber oil film near lower hole and lighter area toward upper hole."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Upper illustration points to dipstick loop; lower illustration depicts two circular marks and low/normal/high ranges.",
+              "Metal dipstick with two circular marks; overlaid labels at full and low; visible oil droplets and film.",
+              "Actual metal stick with embossed LOW and FULL, amber film visible toward FULL and a smear on the opposite edge.",
+              "Two holes visible on flattened dipstick end; amber oil film near lower hole and lighter area toward upper hole."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "2021 Camry Hybrid owner manual, correct engine and model.",
+              "Generic two-hole dipstick matches mark style illustrated in Toyota manual; depicts scale, not verified current level.",
+              "Generic low/full reading range.",
+              "Common two-hole dipstick layout."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Upper illustration points to dipstick loop; lower illustration depicts two circular marks and low/normal/high ranges.",
+              "Metal dipstick with two circular marks; overlaid labels at full and low; visible oil droplets and film.",
+              "Actual metal stick with embossed LOW and FULL, amber film visible toward FULL and a smear on the opposite edge.",
+              "Two holes visible on flattened dipstick end; amber oil film near lower hole and lighter area toward upper hole."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Marks and oil film illustrated; unambiguous measured acceptable level and complete correct reading sequence not independently demonstrated; do not infer oil quality from color."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0064",
+              "PS0124",
+              "PS0135",
+              "PS0136",
+              "PS0140"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.carmanualsonline.info/img/14/42473/w960_42473-443.png",
+              "https://d1hv7ee95zft1i.cloudfront.net/custom/blog-post-photo/gallery/oil-dipstick-level-full-oil-and-low-oil-60508167ef276.jpg",
+              "https://offroad-forum.de/pserv.php?img=up.picr.de%2F31667582sl.jpg",
+              "https://cdn.club-magazin.autodoc.de/uploads/sites/11/2020/01/1-3.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Reviewed both exact oil-level procedures and previously verified underhood photographs.",
+              "Searched real two-hole dipstick readings, low/normal and rag technique; excluded unclear oil color diagnoses and suspected rendered oil leak stock images.",
+              "Toyota T-SB-0008-20 printed pp3–4 and GM 15-00-89-004F p1 actual photographs inspected; no severe flow example established.",
+              "TestingAutos visual article located but image retrieval blocked by inaccessible direct networking; candidate only."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0135",
+              "PR0136",
+              "PR0150",
+              "PR0151"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Marks and oil film illustrated; unambiguous measured acceptable level and complete correct reading sequence not independently demonstrated; do not infer oil quality from color."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0135",
+          "PR0136",
+          "PR0150",
+          "PR0151"
+        ],
+        "candidate_reference_ids": [
+          "PC0027"
+        ],
+        "search_attempts": [
+          "Reviewed both exact oil-level procedures and previously verified underhood photographs.",
+          "Searched real two-hole dipstick readings, low/normal and rag technique; excluded unclear oil color diagnoses and suspected rendered oil leak stock images.",
+          "Toyota T-SB-0008-20 printed pp3–4 and GM 15-00-89-004F p1 actual photographs inspected; no severe flow example established.",
+          "TestingAutos visual article located but image retrieval blocked by inaccessible direct networking; candidate only."
+        ],
+        "remaining_gap": "Marks and oil film illustrated; unambiguous measured acceptable level and complete correct reading sequence not independently demonstrated; do not infer oil quality from color.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-OIL-LEVEL-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Marks and oil film illustrated; unambiguous measured acceptable level and complete correct reading sequence not independently demonstrated; do not infer oil quality from color.",
+      "initial_batch_id": "PB019",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by appropriate general educational photographs",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0401",
+        "PR0402"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-OIL-LEVEL-PHOTO-DETAIL1",
+        "batch_id": "PB019",
+        "priority": "P1",
+        "operation_id": "H-OIL-LEVEL",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Dipstick full/low marks and correct reading",
+              "Dipstick and filler cap on engine; oil pan, filter area"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-OIL-LEVEL.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0136",
+              "PR0150",
+              "PR0151",
+              "PC0027"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0136: Metal dipstick with two circular marks; overlaid labels at full and low; visible oil droplets and film.",
+              "PR0150: Actual metal stick with embossed LOW and FULL, amber film visible toward FULL and a smear on the opposite edge.",
+              "PR0151: Two holes visible on flattened dipstick end; amber oil film near lower hole and lighter area toward upper hole."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Metal dipstick with two circular marks; overlaid labels at full and low; visible oil droplets and film.",
+              "Actual metal stick with embossed LOW and FULL, amber film visible toward FULL and a smear on the opposite edge.",
+              "Two holes visible on flattened dipstick end; amber oil film near lower hole and lighter area toward upper hole."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic two-hole dipstick matches mark style illustrated in Toyota manual; depicts scale, not verified current level.",
+              "Generic low/full reading range.",
+              "Common two-hole dipstick layout."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Metal dipstick with two circular marks; overlaid labels at full and low; visible oil droplets and film.",
+              "Actual metal stick with embossed LOW and FULL, amber film visible toward FULL and a smear on the opposite edge.",
+              "Two holes visible on flattened dipstick end; amber oil film near lower hole and lighter area toward upper hole."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Marks and oil film illustrated; unambiguous measured acceptable level and complete correct reading sequence not independently demonstrated; do not infer oil quality from color."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0124",
+              "PS0135",
+              "PS0136",
+              "PS0140"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://d1hv7ee95zft1i.cloudfront.net/custom/blog-post-photo/gallery/oil-dipstick-level-full-oil-and-low-oil-60508167ef276.jpg",
+              "https://offroad-forum.de/pserv.php?img=up.picr.de%2F31667582sl.jpg",
+              "https://cdn.club-magazin.autodoc.de/uploads/sites/11/2020/01/1-3.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Reviewed both exact oil-level procedures and previously verified underhood photographs.",
+              "Searched real two-hole dipstick readings, low/normal and rag technique; excluded unclear oil color diagnoses and suspected rendered oil leak stock images.",
+              "Toyota T-SB-0008-20 printed pp3–4 and GM 15-00-89-004F p1 actual photographs inspected; no severe flow example established.",
+              "TestingAutos visual article located but image retrieval blocked by inaccessible direct networking; candidate only."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0136",
+              "PR0150",
+              "PR0151"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Marks and oil film illustrated; unambiguous measured acceptable level and complete correct reading sequence not independently demonstrated; do not infer oil quality from color."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0136",
+          "PR0150",
+          "PR0151"
+        ],
+        "candidate_reference_ids": [
+          "PC0027"
+        ],
+        "search_attempts": [
+          "Reviewed both exact oil-level procedures and previously verified underhood photographs.",
+          "Searched real two-hole dipstick readings, low/normal and rag technique; excluded unclear oil color diagnoses and suspected rendered oil leak stock images.",
+          "Toyota T-SB-0008-20 printed pp3–4 and GM 15-00-89-004F p1 actual photographs inspected; no severe flow example established.",
+          "TestingAutos visual article located but image retrieval blocked by inaccessible direct networking; candidate only."
+        ],
+        "remaining_gap": "Marks and oil film illustrated; unambiguous measured acceptable level and complete correct reading sequence not independently demonstrated; do not infer oil quality from color.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    }
+  ],
+  "search_attempts": [
+    "Direct Practical Mechanic close-up inspected; continuous oil film clearly between two marks. Dealer montage inspected for wiping, paired with prior target-specific mark diagrams and exact written wait/reinsert procedure.",
+    "Toyota Tech Tip T-TT-0672-21 page 1 screenshot visually inspected; lower pan seam applicable but donor configuration not specified.",
+    "Honda 1.5L video candidate located; no frame verification, existing lower pan diagram remains."
+  ],
+  "verification": {
+    "all_items_addressed": true,
+    "actual_visuals_reviewed": true,
+    "original_research_preserved": true,
+    "no_adequate_requirements_reopened": true,
+    "residual_gaps_preserved": true
+  }
+}

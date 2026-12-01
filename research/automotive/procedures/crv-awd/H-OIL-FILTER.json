@@ -1,0 +1,424 @@
+{
+  "title": "Engine oil filter replacement",
+  "group": 2,
+  "location": "Spin-on filter on lower engine oil housing, accessible through engine oil service lid; GHH429329 shows filter and feed pipe; do not remove feed pipe for routine service.",
+  "tools": "correct spin-on filter; filter wrench matching actual filter; clean oil; drain pan",
+  "steps": [
+    "Confirm filter part, gasket and internal bypass; Honda dealer recommendation and actual matching filter wrench. Use safe support and engine OFF, open oil service access, place drain pan under filter.",
+    "Loosen filter counterclockwise with fitted wrench; unscrew by hand, support filter and catch residual oil. Do not remove oil filter feed pipe.",
+    "Inspect seating face for old gasket; remove it if stuck, wipe clean without scratching.",
+    "Inspect new filter threads and gasket, lightly oil gasket with clean approved engine oil. Filter must contain built-in bypass.",
+    "Hand-thread new filter until gasket first contacts seat; stop if binding or cross-thread.",
+    "Tighten by 12 N·m or 3/4 clockwise turn. Use marks if present (three quarter-turn marks), per 18087; owner says follow supplied filter instructions. Do not apply both methods.",
+    "Refill and complete H-OIL running leak and final level checks. Do not call filter complete solely because dry before starting. Restore lid and recycle old filter."
+  ],
+  "acceptable": "Dry joint, correct filter",
+  "developing": "Old gasket sticks, damaged seal or debris",
+  "stop": "Double gasket, stripped threads, leakage; stop engine immediately",
+  "measurement": "12 N·m or 3/4 clockwise turn; after gasket contact, alternative methods, not cumulative.",
+  "unresolved": "Actual filter part and wrench fit, compatible replacement instructions.; Safe running leak-check and support capability per H-OIL.",
+  "kind": "replacement",
+  "suitability": "Qualified service per owner manual; filter service reference",
+  "consumables": "VIN-compatible spin-on filter with new gasket; clean approved engine oil; built-in bypass required.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "H-OIL-FILTER-P01",
+  "operation_id": "H-OIL-FILTER",
+  "component_id": "H-OIL-FILTER-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "H-OIL",
+    "GEN",
+    "H-OFFLINE-18086",
+    "H-OFFLINE-18087",
+    "H-TOOL-CATALOG-1",
+    "H-OM",
+    "H-OFFLINE-18176",
+    "H-OFFLINE-18182",
+    "H-OFFLINE-17436"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-18086, H-OFFLINE-18087. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B06_completed_with_external_dependencies",
+  "execution_readiness": "conditional_on_exact_access_and_source",
+  "schedule": {
+    "codes": [
+      "B"
+    ],
+    "has_exception": false,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "B requires filter with oil; A and annual oil exception alone do not mandate filter."
+  },
+  "purpose": "Engine oil filter replacement to maintain intended function and document condition or completed service.",
+  "preparation": "Correct filter, cup/wrench fit, engine off, oil catch pan, verified access. Normally share the oil-drain session.",
+  "final_checks": [
+    "No running leak, final level correct and access restored."
+  ],
+  "common_mistakes": [
+    "Double gasket",
+    "Dry seal",
+    "Cross-threading",
+    "Overtightening after already applying torque",
+    "Removing filter feed pipe"
+  ],
+  "specification_ids": [
+    "H-OIL-FILTER-SPEC-1"
+  ],
+  "inspection_criteria_id": "H-OIL-FILTER-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Safely lift, remove undercover lid; position catch pan. Remove filter with fitted filter wrench. Do not remove feed pipe for ordinary filter replacement.",
+    "Ensure old rubber seal is not stuck to oil pan mounting face. Check new filter threads and gasket; use a correct filter with internal bypass. Clean face, lubricate seal lightly with clean new oil.",
+    "Thread by hand to contact; use 12 N·m or 3/4 clockwise turn for OEM filter. If aftermarket instructions differ, verify filter fitment and installation instructions.",
+    "Refill engine to prescribed level, run more than 3 minutes, check filter and drain for leaks; shut down and recheck level before closing cover. Reset B only after all represented work is complete."
+  ],
+  "guided_steps": [
+    {
+      "action": "Confirm filter part, gasket and internal bypass; Honda dealer recommendation and actual matching filter wrench. Use safe support and engine OFF, open oil service access, place drain pan under filter.",
+      "phase": "preparation",
+      "tool": "Matching filter wrench; drain pan; approved support",
+      "id": "H-OIL-FILTER-P01-STEP-01",
+      "component_id": "H-OIL-FILTER-C01",
+      "location": "Spin-on filter on lower engine oil housing, accessible through engine oil service lid; GHH429329 shows filter and feed pipe; do not remove feed pipe for routine service.",
+      "source_ids": [
+        "H-OFFLINE-18086",
+        "H-OFFLINE-18087",
+        "H-OM"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-OIL-FILTER-PHOTO-ACCESS",
+        "H-OIL-FILTER-PHOTO-LOC"
+      ],
+      "completion_check": "Correct filter and access confirmed.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18086",
+          "section": "Oil filter removal GHH429329",
+          "finding": "Lift and remove undercover lid; oil filter on pan, use filter wrench; feed pipe removal is separate repair, not routine."
+        },
+        {
+          "source_id": "H-OFFLINE-18087",
+          "section": "Oil filter installation GHH429334–336",
+          "finding": "Remove old gasket, inspect new threads/seal, oil lightly, built-in bypass, hand start, 12 N·m or 3/4 clockwise after seal seats; >3 min leak check; USA reset if requested."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,577–581 (PDF pp577,579–583)",
+          "finding": "Orange dipstick, API-certified 0W-20, check each refueling, level ground ~3 minutes; addition wait 3 min; dealer recommendation despite supplied oil/filter steps; quarter-turn slotted and Phillips cover fasteners; new washer 40 N·m, with filter 3.5 L, low oil pressure lamp extinguish within 5 s; stop if not."
+        }
+      ]
+    },
+    {
+      "action": "Loosen filter counterclockwise with fitted wrench; unscrew by hand, support filter and catch residual oil. Do not remove oil filter feed pipe.",
+      "phase": "action",
+      "tool": "Filter wrench; drain pan",
+      "precaution": "Hot oil and filter can burn; keep face away from drain.",
+      "id": "H-OIL-FILTER-P01-STEP-02",
+      "component_id": "H-OIL-FILTER-C01",
+      "location": "Spin-on filter on lower engine oil housing, accessible through engine oil service lid; GHH429329 shows filter and feed pipe; do not remove feed pipe for routine service.",
+      "source_ids": [
+        "H-OFFLINE-18086",
+        "H-OFFLINE-18087"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "completion_check": "Old filter removed without damaging housing.",
+      "prerequisites": [],
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18086",
+          "section": "Oil filter removal GHH429329",
+          "finding": "Lift and remove undercover lid; oil filter on pan, use filter wrench; feed pipe removal is separate repair, not routine."
+        },
+        {
+          "source_id": "H-OFFLINE-18087",
+          "section": "Oil filter installation GHH429334–336",
+          "finding": "Remove old gasket, inspect new threads/seal, oil lightly, built-in bypass, hand start, 12 N·m or 3/4 clockwise after seal seats; >3 min leak check; USA reset if requested."
+        }
+      ]
+    },
+    {
+      "action": "Inspect seating face for old gasket; remove it if stuck, wipe clean without scratching.",
+      "phase": "inspection",
+      "tool": "Clean lint-free cloth",
+      "completion_check": "No old gasket or debris on sealing surface.",
+      "id": "H-OIL-FILTER-P01-STEP-03",
+      "component_id": "H-OIL-FILTER-C01",
+      "location": "Spin-on filter on lower engine oil housing, accessible through engine oil service lid; GHH429329 shows filter and feed pipe; do not remove feed pipe for routine service.",
+      "source_ids": [
+        "H-OFFLINE-18086",
+        "H-OFFLINE-18087"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-OIL-FILTER-PHOTO-DETAIL1"
+      ],
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18086",
+          "section": "Oil filter removal GHH429329",
+          "finding": "Lift and remove undercover lid; oil filter on pan, use filter wrench; feed pipe removal is separate repair, not routine."
+        },
+        {
+          "source_id": "H-OFFLINE-18087",
+          "section": "Oil filter installation GHH429334–336",
+          "finding": "Remove old gasket, inspect new threads/seal, oil lightly, built-in bypass, hand start, 12 N·m or 3/4 clockwise after seal seats; >3 min leak check; USA reset if requested."
+        }
+      ]
+    },
+    {
+      "action": "Inspect new filter threads and gasket, lightly oil gasket with clean approved engine oil. Filter must contain built-in bypass.",
+      "phase": "preparation",
+      "tool": "New compatible filter; clean oil",
+      "id": "H-OIL-FILTER-P01-STEP-04",
+      "component_id": "H-OIL-FILTER-C01",
+      "location": "Spin-on filter on lower engine oil housing, accessible through engine oil service lid; GHH429329 shows filter and feed pipe; do not remove feed pipe for routine service.",
+      "source_ids": [
+        "H-OFFLINE-18086",
+        "H-OFFLINE-18087"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-OIL-FILTER-PHOTO-DETAIL2"
+      ],
+      "completion_check": "Seal and threads sound, gasket lightly oiled.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18086",
+          "section": "Oil filter removal GHH429329",
+          "finding": "Lift and remove undercover lid; oil filter on pan, use filter wrench; feed pipe removal is separate repair, not routine."
+        },
+        {
+          "source_id": "H-OFFLINE-18087",
+          "section": "Oil filter installation GHH429334–336",
+          "finding": "Remove old gasket, inspect new threads/seal, oil lightly, built-in bypass, hand start, 12 N·m or 3/4 clockwise after seal seats; >3 min leak check; USA reset if requested."
+        }
+      ]
+    },
+    {
+      "action": "Hand-thread new filter until gasket first contacts seat; stop if binding or cross-thread.",
+      "phase": "action",
+      "tool": "Hand",
+      "id": "H-OIL-FILTER-P01-STEP-05",
+      "component_id": "H-OIL-FILTER-C01",
+      "location": "Spin-on filter on lower engine oil housing, accessible through engine oil service lid; GHH429329 shows filter and feed pipe; do not remove feed pipe for routine service.",
+      "source_ids": [
+        "H-OFFLINE-18086",
+        "H-OFFLINE-18087"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "completion_check": "Gasket first contact achieved without binding.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18086",
+          "section": "Oil filter removal GHH429329",
+          "finding": "Lift and remove undercover lid; oil filter on pan, use filter wrench; feed pipe removal is separate repair, not routine."
+        },
+        {
+          "source_id": "H-OFFLINE-18087",
+          "section": "Oil filter installation GHH429334–336",
+          "finding": "Remove old gasket, inspect new threads/seal, oil lightly, built-in bypass, hand start, 12 N·m or 3/4 clockwise after seal seats; >3 min leak check; USA reset if requested."
+        }
+      ]
+    },
+    {
+      "action": "Tighten by 12 N·m or 3/4 clockwise turn. Use marks if present (three quarter-turn marks), per 18087; owner says follow supplied filter instructions. Do not apply both methods.",
+      "phase": "measurement",
+      "tool": "Filter wrench; suitable low-range torque wrench or marked rotation",
+      "specification_ids": [
+        "H-OIL-FILTER-SPEC-1"
+      ],
+      "source_ids": [
+        "H-OFFLINE-18086",
+        "H-OFFLINE-18087"
+      ],
+      "id": "H-OIL-FILTER-P01-STEP-06",
+      "component_id": "H-OIL-FILTER-C01",
+      "location": "Spin-on filter on lower engine oil housing, accessible through engine oil service lid; GHH429329 shows filter and feed pipe; do not remove feed pipe for routine service.",
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "photo_requirement_ids": [
+        "H-OIL-FILTER-PHOTO-ACTION"
+      ],
+      "completion_check": "Selected method and torque/turn recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18086",
+          "section": "Oil filter removal GHH429329",
+          "finding": "Lift and remove undercover lid; oil filter on pan, use filter wrench; feed pipe removal is separate repair, not routine."
+        },
+        {
+          "source_id": "H-OFFLINE-18087",
+          "section": "Oil filter installation GHH429334–336",
+          "finding": "Remove old gasket, inspect new threads/seal, oil lightly, built-in bypass, hand start, 12 N·m or 3/4 clockwise after seal seats; >3 min leak check; USA reset if requested."
+        }
+      ]
+    },
+    {
+      "action": "Refill and complete H-OIL running leak and final level checks. Do not call filter complete solely because dry before starting. Restore lid and recycle old filter.",
+      "phase": "verification",
+      "prerequisites": [
+        "H-OIL",
+        "H-OIL-LEVEL"
+      ],
+      "id": "H-OIL-FILTER-P01-STEP-07",
+      "component_id": "H-OIL-FILTER-C01",
+      "location": "Spin-on filter on lower engine oil housing, accessible through engine oil service lid; GHH429329 shows filter and feed pipe; do not remove feed pipe for routine service.",
+      "source_ids": [
+        "H-OFFLINE-18086",
+        "H-OFFLINE-18087",
+        "H-OFFLINE-18176",
+        "H-OM"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Oil-service equipment",
+      "completion_check": "No running leak, final level correct and access restored.",
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18086",
+          "section": "Oil filter removal GHH429329",
+          "finding": "Lift and remove undercover lid; oil filter on pan, use filter wrench; feed pipe removal is separate repair, not routine."
+        },
+        {
+          "source_id": "H-OFFLINE-18087",
+          "section": "Oil filter installation GHH429334–336",
+          "finding": "Remove old gasket, inspect new threads/seal, oil lightly, built-in bypass, hand start, 12 N·m or 3/4 clockwise after seal seats; >3 min leak check; USA reset if requested."
+        },
+        {
+          "source_id": "H-OFFLINE-18176",
+          "section": "1.5L oil replacement GHH429277–278",
+          "finding": "Warm 3000 rpm until fan, OFF; lift, lid, new washer 40 N·m, 3.2 L without /3.5 L with /4.0 L overhaul; >3 min engine run, level and leak check; on-cycle gauge reset, off-cycle HDS."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,577–581 (PDF pp577,579–583)",
+          "finding": "Orange dipstick, API-certified 0W-20, check each refueling, level ground ~3 minutes; addition wait 3 min; dealer recommendation despite supplied oil/filter steps; quarter-turn slotted and Phillips cover fasteners; new washer 40 N·m, with filter 3.5 L, low oil pressure lamp extinguish within 5 s; stop if not."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Verified support and oil service access",
+      "Compatible spin-on filter with bypass",
+      "Matching filter wrench",
+      "Clean approved oil, drain pan, cloth"
+    ],
+    "optional": [
+      "Calibrated low-range torque wrench"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [
+      "VIN-compatible filter, actual gasket and matching wrench; aftermarket instructions if applicable."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions.",
+    "part_catalog_candidates": [
+      {
+        "part": "15400-RTA-003",
+        "description": "Honda oil filter",
+        "source_id": "H-TOOL-CATALOG-1",
+        "status": "2020–22 dealer catalog listing; confirm current VIN fitment/supersession"
+      }
+    ]
+  },
+  "observation_fields": [
+    "filter_part",
+    "old_gasket_removed",
+    "installation_method",
+    "torque_or_turn",
+    "leak_check",
+    "part",
+    "old_seal_removed",
+    "new_seal_oiled",
+    "tightening_method",
+    "leak"
+  ],
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY",
+    "SHARED-WASTE"
+  ],
+  "active_photo_requirement_ids": [
+    "H-OIL-FILTER-PHOTO-ACCESS",
+    "H-OIL-FILTER-PHOTO-ACTION",
+    "H-OIL-FILTER-PHOTO-DETAIL1",
+    "H-OIL-FILTER-PHOTO-DETAIL2",
+    "H-OIL-FILTER-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "One new gasket seated, threads hand-started and filter tightened by specified method, no leak.",
+    "developing_or_attention": "Old gasket stuck or seal surface debris: clean before installation.",
+    "stop_or_professional": "Double gasket, cross-thread or running leak: stop engine and correct.",
+    "misleading_appearances": "Dry before startup not proof of seal under pressure.",
+    "inspection_limitations": "Verify installed filter compatibility and tightening instruction; no cumulative angle plus torque.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "part",
+      "old_seal_removed",
+      "new_seal_oiled",
+      "tightening_method",
+      "leak"
+    ]
+  },
+  "completion_pass_status": "B06 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "part",
+      "old_seal_removed",
+      "new_seal_oiled",
+      "tightening_method",
+      "leak",
+      "filter_part",
+      "old_gasket_removed",
+      "installation_method",
+      "torque_or_turn",
+      "leak_check"
+    ],
+    "required_outcome": "Actual required steps and measured final checks recorded; required leak/level test cannot be assumed.",
+    "final_checks": [
+      "No running leak, final level correct and access restored."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "H-OIL-FILTER-P01-STEP-06",
+      "H-OIL-FILTER-P01-STEP-07"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

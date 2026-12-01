@@ -1,0 +1,117 @@
+{
+  "batch_id": "PB008",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-LIFT-PHOTO-LOC",
+    "T-LIFT-PHOTO-ACCESS",
+    "T-LIFT-PHOTO-ACTION",
+    "T-LIFT-PHOTO-FRONT",
+    "T-LIFT-PHOTO-REAR",
+    "T-LIFT-PHOTO-STAND",
+    "T-LIFT-PHOTO-FRONT-CENTER",
+    "T-LIFT-PHOTO-REAR-CENTER",
+    "T-LIFT-PHOTO-SIDE-STANDS",
+    "T-LIFT-PHOTO-DETAIL1",
+    "T-LIFT-PHOTO-DETAIL2",
+    "T-LIFT-PHOTO-DETAIL3",
+    "H-LIFT-PHOTO-LOC",
+    "H-LIFT-PHOTO-ACCESS",
+    "H-LIFT-PHOTO-ACTION",
+    "H-LIFT-PHOTO-FRONT",
+    "H-LIFT-PHOTO-REAR",
+    "H-LIFT-PHOTO-STAND",
+    "H-LIFT-PHOTO-DETAIL1",
+    "H-LIFT-PHOTO-DETAIL2"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0069",
+    "PR0070",
+    "PR0071",
+    "PR0072",
+    "PR0073"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-LIFT-PHOTO-LOC",
+      "gap": "Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points."
+    },
+    {
+      "requirement_id": "T-LIFT-PHOTO-ACCESS",
+      "gap": "Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points."
+    },
+    {
+      "requirement_id": "T-LIFT-PHOTO-ACTION",
+      "gap": "Manufacturer diagram, not actual underbody photo."
+    },
+    {
+      "requirement_id": "T-LIFT-PHOTO-FRONT",
+      "gap": "Manufacturer diagram, not actual underbody photo."
+    },
+    {
+      "requirement_id": "T-LIFT-PHOTO-REAR",
+      "gap": "Manufacturer diagram, not actual underbody photo."
+    },
+    {
+      "requirement_id": "T-LIFT-PHOTO-STAND",
+      "gap": "No real stand or chock placement photo; use rated attachment and factory positions on level ground."
+    },
+    {
+      "requirement_id": "T-LIFT-PHOTO-FRONT-CENTER",
+      "gap": "Manufacturer diagram, not actual underbody photo."
+    },
+    {
+      "requirement_id": "T-LIFT-PHOTO-REAR-CENTER",
+      "gap": "Manufacturer diagram, not actual underbody photo."
+    },
+    {
+      "requirement_id": "T-LIFT-PHOTO-SIDE-STANDS",
+      "gap": "No real stand or chock placement photo; use rated attachment and factory positions on level ground."
+    },
+    {
+      "requirement_id": "T-LIFT-PHOTO-DETAIL1",
+      "gap": "Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points."
+    },
+    {
+      "requirement_id": "T-LIFT-PHOTO-DETAIL2",
+      "gap": "Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points."
+    },
+    {
+      "requirement_id": "T-LIFT-PHOTO-DETAIL3",
+      "gap": "Generic chock placement only; not an approved jack stand attachment or proof ground is level."
+    },
+    {
+      "requirement_id": "H-LIFT-PHOTO-LOC",
+      "gap": "Professional lift illustration; not an actual stand saddle or central jack photo. Bulletin lists AWD EX/EX-L/SE/Touring; owner trim unknown."
+    },
+    {
+      "requirement_id": "H-LIFT-PHOTO-ACCESS",
+      "gap": "Professional lift illustration; not an actual stand saddle or central jack photo. Bulletin lists AWD EX/EX-L/SE/Touring; owner trim unknown."
+    },
+    {
+      "requirement_id": "H-LIFT-PHOTO-ACTION",
+      "gap": "Generic chock placement only; not an approved jack stand attachment or proof ground is level."
+    },
+    {
+      "requirement_id": "H-LIFT-PHOTO-FRONT",
+      "gap": "Relevant generation video, frames not inspected. Factory GHH428400 and GHH428399 remain controlling; do not infer central jacking point from differential."
+    },
+    {
+      "requirement_id": "H-LIFT-PHOTO-REAR",
+      "gap": "Relevant generation video, frames not inspected. Factory GHH428400 and GHH428399 remain controlling; do not infer central jacking point from differential."
+    },
+    {
+      "requirement_id": "H-LIFT-PHOTO-STAND",
+      "gap": "Professional lift illustration; not an actual stand saddle or central jack photo. Bulletin lists AWD EX/EX-L/SE/Touring; owner trim unknown."
+    },
+    {
+      "requirement_id": "H-LIFT-PHOTO-DETAIL1",
+      "gap": "Relevant generation video, frames not inspected. Factory GHH428400 and GHH428399 remain controlling; do not infer central jacking point from differential."
+    },
+    {
+      "requirement_id": "H-LIFT-PHOTO-DETAIL2",
+      "gap": "Professional lift illustration; not an actual stand saddle or central jack photo. Bulletin lists AWD EX/EX-L/SE/Touring; owner trim unknown."
+    }
+  ]
+}

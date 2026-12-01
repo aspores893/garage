@@ -1,0 +1,79 @@
+{
+  "batch_id": "PB005",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-AIR-FILTER-PHOTO-LOC",
+    "T-AIR-FILTER-PHOTO-ACCESS",
+    "T-AIR-FILTER-PHOTO-OK",
+    "T-AIR-FILTER-PHOTO-WARN",
+    "T-AIR-FILTER-PHOTO-BAD",
+    "T-AIR-FILTER-PHOTO-DETAIL1",
+    "T-AIR-FILTER-PHOTO-DETAIL2",
+    "H-AIR-FILTER-PHOTO-LOC",
+    "H-AIR-FILTER-PHOTO-ACCESS",
+    "H-AIR-FILTER-PHOTO-OK",
+    "H-AIR-FILTER-PHOTO-WARN",
+    "H-AIR-FILTER-PHOTO-BAD",
+    "H-AIR-FILTER-PHOTO-DETAIL1",
+    "H-AIR-FILTER-PHOTO-DETAIL2",
+    "T-AIR-FILTER-INSPECT-PHOTO-DETAIL1",
+    "T-AIR-FILTER-INSPECT-PHOTO-DETAIL2"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0031",
+    "PR0032",
+    "PR0033",
+    "PR0034",
+    "PR0035",
+    "PR0036",
+    "PR0037",
+    "PR0038",
+    "PR0047",
+    "PR0048",
+    "PR0049"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-AIR-FILTER-PHOTO-LOC",
+      "gap": "Airbox partly cropped, clamps/guides and seating not shown; find closer exact view before marking full location/access coverage."
+    },
+    {
+      "requirement_id": "T-AIR-FILTER-PHOTO-ACCESS",
+      "gap": "A25A-FKS gasoline engine, not A25A-FXS. Generic clip technique only; do not use to identify exact location or all clips."
+    },
+    {
+      "requirement_id": "T-AIR-FILTER-PHOTO-DETAIL1",
+      "gap": "A25A-FKS gasoline engine, not A25A-FXS. Generic clip technique only; do not use to identify exact location or all clips."
+    },
+    {
+      "requirement_id": "T-AIR-FILTER-PHOTO-DETAIL2",
+      "gap": "Image shows airbox beside conventional underhood 12V battery; hybrid fitment not established. Do not use as exact hybrid procedure."
+    },
+    {
+      "requirement_id": "H-AIR-FILTER-PHOTO-LOC",
+      "gap": "No all-four-fasteners view or complete perimeter view. Confirm exact engine against mechanical record."
+    },
+    {
+      "requirement_id": "H-AIR-FILTER-PHOTO-ACCESS",
+      "gap": "No all-four-fasteners view or complete perimeter view. Confirm exact engine against mechanical record."
+    },
+    {
+      "requirement_id": "H-AIR-FILTER-PHOTO-DETAIL1",
+      "gap": "Hands obscure socket contact and remaining screw positions; paired with screw close-up. Guide specifies 8 mm; confirm retainer fit."
+    },
+    {
+      "requirement_id": "H-AIR-FILTER-PHOTO-DETAIL2",
+      "gap": "No all-four-fasteners view or complete perimeter view. Confirm exact engine against mechanical record."
+    },
+    {
+      "requirement_id": "T-AIR-FILTER-INSPECT-PHOTO-DETAIL1",
+      "gap": "GM labels this moisture damage; the image alone cannot establish moisture source or oil contamination on an owner vehicle."
+    },
+    {
+      "requirement_id": "T-AIR-FILTER-INSPECT-PHOTO-DETAIL2",
+      "gap": "Text supports compressed-air cleaning for applicable OEM element; actual direction illustration not inspected. Do not generalize to aftermarket or Honda elements."
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "title": "Rigid brake lines and ABS/VSA plumbing",
+  "group": 1,
+  "location": "Small rigid hydraulic pipes from master cylinder and VSA modulator in engine compartment to underbody and wheel hoses; GHH422987 shows A front caliper, B rear, C hose/line, D master, E VSA.",
+  "tools": "Light, mirror",
+  "steps": [
+    "Identify narrow rigid brake pipes by tracing from brake hydraulic unit/master cylinder to wheel-hose connections; do not confuse with fuel or coolant lines. Locate master cylinder and VSA modulator connections using GHH422987.",
+    "On level ground set steering for access before beginning; turn engine OFF and secure vehicle. Never enter under a jack-only vehicle; use verified H-LIFT or shop if below access required.",
+    "Use light and mirror to inspect full visible length and circumference of rigid lines and joints. Look for rust scale/pitting, cracks, crushed or bent sections, chafing, kinks, leakage, loose clips, misplaced grommets and proximity to moving parts, sharp edges or exhaust. Check VSA and master cylinder for damage/leakage, including unions.",
+    "Record each corner/line segment, connection and clamp/grommet condition. Any fluid leak, bulge, exposed reinforcement, severe corrosion or damaged hydraulic pipe: do not drive; arrange tow/evaluation. Cracked/chafed material, suspected corrosion or looseness merits prompt professional inspection. No pressure testing or flexing a questionable hose.",
+    "Factory allows retightening only if necessary; qualified technician identifies exact connection and torque, evaluates leaks and repairs as appropriate. For reference only: master cylinder flare 22 N·m; VSA 10 mm flare 15 N·m, 12 mm flare 22 N·m. Never loosen hydraulic fittings merely to inspect. If wheel access used, verify wheel torque and brake operation after restoration."
+  ],
+  "acceptable": "Secure dry lines, superficial discoloration only",
+  "developing": "Corrosion at brackets or coating loss",
+  "stop": "Wet brake fluid, deep pitting or damaged line; tow",
+  "measurement": "Visual examination of entire circumference/length and connections; no numerical crack/corrosion threshold. Torque references only for qualified follow-up, no routine hydraulic opening.",
+  "unresolved": "Actual safe access, installed component and required qualified inspection of hidden sections and any needed hydraulic fitting evaluation.",
+  "kind": "inspection",
+  "suitability": "beginner visual",
+  "consumables": "No routine replacement parts for inspection; damaged/leaking component professionally evaluated.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "H-BRAKE-LINE-P01",
+  "operation_id": "H-BRAKE-LINE",
+  "component_id": "H-BRAKE-LINE-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OFFLINE-17498",
+    "H-OFFLINE-17445"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-17498. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B05_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+  "schedule": {
+    "codes": [
+      "B"
+    ],
+    "has_exception": false,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "Honda B includes hoses, hard lines, VSA lines, master cylinder and modulator."
+  },
+  "purpose": "Rigid brake lines and ABS/VSA plumbing to maintain intended function and document condition or completed service.",
+  "preparation": "Locate rigid brake lines and abs/vsa plumbing from the linked vehicle-specific diagram; cool/OFF and safely secure before inspection.",
+  "final_checks": [
+    "Full applicable length/circumference, clamps/grommets and unions inspected; all hidden portions recorded separately.",
+    "Any unsafe hydraulic defect referred; wheels and normal brake function verified after access."
+  ],
+  "common_mistakes": [
+    "Do not assume every metal tube is a brake line",
+    "Treating unobserved areas as satisfactory",
+    "Performing removal or tightening not required for inspection"
+  ],
+  "specification_ids": [
+    "H-BRAKE-LINE-SPEC-1",
+    "H-BRAKE-LINE-SPEC-2",
+    "H-BRAKE-LINE-SPEC-3"
+  ],
+  "inspection_criteria_id": "H-BRAKE-LINE-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "On safely supported vehicle, use light and mirror to follow hoses and rigid lines end-to-end, including hose bends, connections, clamps, master cylinder and VSA unit. Check hose damage, aging, leakage, interference and twist; rigid pipes for rust, bends and leaks.",
+    "Check joints for wetness and secure routing. Do not loosen hydraulic joints during inspection; leaks or damaged pipes/hoses require repair. Inspect caliper for leakage and abnormal pad wear."
+  ],
+  "guided_steps": [
+    {
+      "action": "Identify narrow rigid brake pipes by tracing from brake hydraulic unit/master cylinder to wheel-hose connections; do not confuse with fuel or coolant lines. Locate master cylinder and VSA modulator connections using GHH422987.",
+      "phase": "inspection",
+      "tool": "Light; mirror",
+      "id": "H-BRAKE-LINE-P01-STEP-01",
+      "component_id": "H-BRAKE-LINE-C01",
+      "location": "Small rigid hydraulic pipes from master cylinder and VSA modulator in engine compartment to underbody and wheel hoses; GHH422987 shows A front caliper, B rear, C hose/line, D master, E VSA.",
+      "source_ids": [
+        "H-OFFLINE-17498",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-BRAKE-LINE-PHOTO-LOC"
+      ],
+      "completion_check": "Correct component and connections identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17498",
+          "section": "Brake hose and line inspection; GHH422987",
+          "finding": "Hoses damage, deterioration, leaks, interference, twisting; lines damage, rust, leakage, bends; joints/connections; master cylinder and VSA modulator damage/leaks; retighten only if necessary with exact specified connection torque."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    },
+    {
+      "action": "On level ground set steering for access before beginning; turn engine OFF and secure vehicle. Never enter under a jack-only vehicle; use verified H-LIFT or shop if below access required.",
+      "phase": "preparation",
+      "prerequisites": [
+        "H-LIFT"
+      ],
+      "id": "H-BRAKE-LINE-P01-STEP-02",
+      "component_id": "H-BRAKE-LINE-C01",
+      "location": "Small rigid hydraulic pipes from master cylinder and VSA modulator in engine compartment to underbody and wheel hoses; GHH422987 shows A front caliper, B rear, C hose/line, D master, E VSA.",
+      "source_ids": [
+        "H-OFFLINE-17498",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Wheel chocks; approved access",
+      "completion_check": "Vehicle stationary and secured; steering adjusted before access.",
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17498",
+          "section": "Brake hose and line inspection; GHH422987",
+          "finding": "Hoses damage, deterioration, leaks, interference, twisting; lines damage, rust, leakage, bends; joints/connections; master cylinder and VSA modulator damage/leaks; retighten only if necessary with exact specified connection torque."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    },
+    {
+      "action": "Use light and mirror to inspect full visible length and circumference of rigid lines and joints. Look for rust scale/pitting, cracks, crushed or bent sections, chafing, kinks, leakage, loose clips, misplaced grommets and proximity to moving parts, sharp edges or exhaust. Check VSA and master cylinder for damage/leakage, including unions.",
+      "phase": "inspection",
+      "tool": "Flashlight; inspection mirror",
+      "record_fields": [
+        "component_position",
+        "condition",
+        "observed_area"
+      ],
+      "id": "H-BRAKE-LINE-P01-STEP-03",
+      "component_id": "H-BRAKE-LINE-C01",
+      "location": "Small rigid hydraulic pipes from master cylinder and VSA modulator in engine compartment to underbody and wheel hoses; GHH422987 shows A front caliper, B rear, C hose/line, D master, E VSA.",
+      "source_ids": [
+        "H-OFFLINE-17498",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-BRAKE-LINE-PHOTO-ACCESS",
+        "T-BRAKE-LINE-PHOTO-BAD",
+        "T-BRAKE-LINE-PHOTO-WARN"
+      ],
+      "completion_check": "Full required coverage and defects recorded, unobserved sections flagged.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17498",
+          "section": "Brake hose and line inspection; GHH422987",
+          "finding": "Hoses damage, deterioration, leaks, interference, twisting; lines damage, rust, leakage, bends; joints/connections; master cylinder and VSA modulator damage/leaks; retighten only if necessary with exact specified connection torque."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    },
+    {
+      "action": "Record each corner/line segment, connection and clamp/grommet condition. Any fluid leak, bulge, exposed reinforcement, severe corrosion or damaged hydraulic pipe: do not drive; arrange tow/evaluation. Cracked/chafed material, suspected corrosion or looseness merits prompt professional inspection. No pressure testing or flexing a questionable hose.",
+      "phase": "decision",
+      "record_fields": [
+        "unobserved_reason",
+        "disposition"
+      ],
+      "id": "H-BRAKE-LINE-P01-STEP-04",
+      "component_id": "H-BRAKE-LINE-C01",
+      "location": "Small rigid hydraulic pipes from master cylinder and VSA modulator in engine compartment to underbody and wheel hoses; GHH422987 shows A front caliper, B rear, C hose/line, D master, E VSA.",
+      "source_ids": [
+        "H-OFFLINE-17498",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "No unsafe defect treated satisfactory; all unobserved sections pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17498",
+          "section": "Brake hose and line inspection; GHH422987",
+          "finding": "Hoses damage, deterioration, leaks, interference, twisting; lines damage, rust, leakage, bends; joints/connections; master cylinder and VSA modulator damage/leaks; retighten only if necessary with exact specified connection torque."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    },
+    {
+      "action": "Factory allows retightening only if necessary; qualified technician identifies exact connection and torque, evaluates leaks and repairs as appropriate. For reference only: master cylinder flare 22 N·m; VSA 10 mm flare 15 N·m, 12 mm flare 22 N·m. Never loosen hydraulic fittings merely to inspect. If wheel access used, verify wheel torque and brake operation after restoration.",
+      "phase": "verification",
+      "id": "H-BRAKE-LINE-P01-STEP-05",
+      "component_id": "H-BRAKE-LINE-C01",
+      "location": "Small rigid hydraulic pipes from master cylinder and VSA modulator in engine compartment to underbody and wheel hoses; GHH422987 shows A front caliper, B rear, C hose/line, D master, E VSA.",
+      "source_ids": [
+        "H-OFFLINE-17498",
+        "H-OFFLINE-17445",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [
+        "H-BRAKE-LINE-SPEC-1",
+        "H-BRAKE-LINE-SPEC-2",
+        "H-BRAKE-LINE-SPEC-3"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Qualified tools for exact connection only; no routine wrenching",
+      "completion_check": "All components/required hidden sections inspected or professional work pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17498",
+          "section": "Brake hose and line inspection; GHH422987",
+          "finding": "Hoses damage, deterioration, leaks, interference, twisting; lines damage, rust, leakage, bends; joints/connections; master cylinder and VSA modulator damage/leaks; retighten only if necessary with exact specified connection torque."
+        },
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "US/KA main item B",
+          "finding": "Brake hoses/lines incl VSA, master cylinder and modulator, fluid level and condition; no separate EPB adjustment."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Light",
+      "Inspection mirror",
+      "Verified support/chocks if required"
+    ],
+    "optional": [
+      "camera"
+    ],
+    "formal_measurement_only": [
+      "Qualified full access and exact hydraulic fitting tools/torque if necessary; no routine pressure test."
+    ],
+    "verify_on_vehicle": [
+      "Actual safe access, installed component and required qualified inspection of hidden sections and any needed hydraulic fitting evaluation."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "component_position",
+    "observed_area",
+    "condition",
+    "unobserved_reason",
+    "disposition"
+  ],
+  "service_paths": {
+    "owner": "Accessible visual preview, without hydraulic manipulation.",
+    "professional": "Full required B inspection and any necessary fitting/defect evaluation."
+  },
+  "condition_assessment": {
+    "normal": "Dry secure lines",
+    "acceptable_wear": "Light surface discoloration",
+    "developing_or_attention": "Coating loss or scaling near clips",
+    "prompt_professional": "Significant corrosion or suspected damaged line",
+    "do_not_drive": "Active fluid leak, perforation or damaged line; tow",
+    "misleading_appearances": "Do not assume every metal tube is a brake line",
+    "inspection_limitations": "No pressure integrity inferred; hidden portions remain unobserved; full manufacturer check may require professional access."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "H-BRAKE-LINE-PHOTO-ACCESS",
+    "H-BRAKE-LINE-PHOTO-DETAIL1",
+    "H-BRAKE-LINE-PHOTO-LOC",
+    "H-BRAKE-LINE-PHOTO-OK",
+    "T-BRAKE-LINE-PHOTO-BAD",
+    "T-BRAKE-LINE-PHOTO-WARN"
+  ],
+  "completion_pass_status": "B05 criterion-level evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "component_position",
+      "observed_area",
+      "condition",
+      "unobserved_reason",
+      "disposition"
+    ],
+    "required_outcome": "Actual applicable checks and final results recorded; unobserved/unmeasured required checks not passed.",
+    "final_checks": [
+      "Full applicable length/circumference, clamps/grommets and unions inspected; all hidden portions recorded separately.",
+      "Any unsafe hydraulic defect referred; wheels and normal brake function verified after access."
+    ],
+    "if_unobserved": "Record unobserved or pending required professional check, not satisfactory.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility.",
+    "factory_B_gate": "US factory KA 17445 details the required check. Basic accessible visual preview does not satisfy hidden or required formal measurements/fastener checks."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "H-BRAKE-LINE-P01-STEP-05"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

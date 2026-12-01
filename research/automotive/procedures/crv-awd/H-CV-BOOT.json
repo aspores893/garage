@@ -1,0 +1,391 @@
+{
+  "title": "Driveshaft CV boots",
+  "group": 3,
+  "location": "Front LH/RH halfshafts from CVT/front drive to hubs, AWD rear LH/RH halfshafts from rear differential to hubs; 8 boots total. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+  "tools": "Light, mirror",
+  "steps": [
+    "Locate four driven halfshafts (front hubs to front drive, rear hubs to AWD rear differential). Identify exact axle position and use approved access.",
+    "Identify each inboard and outboard bellows and both bands; distinguish nonrotating rack boot and nearby damper. Engine/hybrid fully OFF and secured. Use verified support per H-LIFT for underside/wheel-off access; do not move steering or rotate drivetrain under power while anyone near components.",
+    "Inspect entire accessible circumference and folds, both bands for looseness/displacement, cracks, grease leaks, damage and shaft/joint cracking or damage per Honda 18205. Use mirror; no boot prying.",
+    "Look for grease escape/spray on adjacent surfaces, split fold roots, loose band, distorted boot or contact marks. Factory 18205 also calls for holding inboard joint and turning front wheel by hand to assess excessive looseness; qualified safe support/rotation only, no invented tolerance.",
+    "Record each boot by axle/side/inner/outer, intact/deteriorating/failed/unobserved, band security and leaks. Torn boot or grease escape: prompt professional evaluation; serious looseness/vibration or compromised drive/steering: do not drive.",
+    "Arrange qualified access for hidden required surfaces and formal joint evaluation if needed. No axle teardown or clamp retightening merely to inspect. Restore support/wheel as applicable; required unobserved checks stay pending."
+  ],
+  "acceptable": "Dry supple intact boot, clamps seated",
+  "developing": "Cracked folds, fresh grease film",
+  "stop": "Torn boot, grease sling, clicking or vibration; prompt repair; stop if severe vibration/looseness",
+  "measurement": "Qualitative boot damage/cracks, grease leakage, bands/clamps; factory front joint manual play check no numerical tolerance; no powered test.",
+  "unresolved": "Safe access to entire boot circumference including concealed inner surfaces; qualified front joint manual movement check where needed.",
+  "kind": "inspection",
+  "suitability": "Accessible owner visual preview only; qualified service for required hidden, movement or fastener checks.",
+  "consumables": "None for routine inspection; repairs and replacement outside scope.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "H-CV-BOOT-P01",
+  "operation_id": "H-CV-BOOT",
+  "component_id": "H-CV-BOOT-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OFFLINE-18205",
+    "H-OFFLINE-17445",
+    "H-OFFLINE-18633"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-18205. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B08_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_professional_play_test",
+  "schedule": {
+    "codes": [
+      "B"
+    ],
+    "has_exception": false,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "Honda US code B suspension/drive shaft inspection; no fixed mileage."
+  },
+  "purpose": "Driveshaft CV boots to maintain intended function and document condition or completed service.",
+  "preparation": "Vehicle off, secure; use safe wheel opening or approved lift. No energized axle rotation.",
+  "final_checks": [
+    "Required findings and unresolved access clearly recorded."
+  ],
+  "common_mistakes": [
+    "Checking only outer boots",
+    "Mistaking grease for ordinary dirt",
+    "Forcing folds apart",
+    "Calling hidden boot intact"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "H-CV-BOOT-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Use H-LIFT or shop lift; identify inboard and outboard boots on each applicable halfshaft, inspect folds around circumference, bands, grease sling and shaft/joint damage. Do not force boot open or ignore inner boot.",
+    "If joint or boot damaged, grease leaking or band loose, replace applicable boot/bands or joint/shaft professionally. Factory play check holds inboard joint and turns front wheel by hand; qualified setup must prevent vehicle movement."
+  ],
+  "guided_steps": [
+    {
+      "action": "Locate four driven halfshafts (front hubs to front drive, rear hubs to AWD rear differential). Identify exact axle position and use approved access.",
+      "phase": "inspection",
+      "tool": "Light; diagram",
+      "id": "H-CV-BOOT-P01-STEP-01",
+      "component_id": "H-CV-BOOT-C01",
+      "location": "Front LH/RH halfshafts from CVT/front drive to hubs, AWD rear LH/RH halfshafts from rear differential to hubs; 8 boots total. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-18205",
+        "H-OFFLINE-18633"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-CV-BOOT-PHOTO-INNER",
+        "H-CV-BOOT-PHOTO-LOC"
+      ],
+      "completion_check": "All applicable shafts identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Suspension bolts tightness and ball joint boot deterioration/damage; driveshaft boots cracks and bands tightness."
+        },
+        {
+          "source_id": "H-OFFLINE-18205",
+          "section": "Driveshaft inspection GHH423963",
+          "finding": "Inboard/outboard boots cracks, damage, grease leaks, loose bands; inspect shaft and joints for cracks/damage; hold inboard joint and manually turn front wheel to assess excessive looseness; no numeric limit."
+        },
+        {
+          "source_id": "H-OFFLINE-18633",
+          "section": "AWD rear driveshaft article",
+          "finding": "AWD rear halfshafts have inboard connection to rear differential and outboard joint at hub; identification only, no removal in routine service."
+        }
+      ]
+    },
+    {
+      "action": "Identify each inboard and outboard bellows and both bands; distinguish nonrotating rack boot and nearby damper. Engine/hybrid fully OFF and secured. Use verified support per H-LIFT for underside/wheel-off access; do not move steering or rotate drivetrain under power while anyone near components.",
+      "phase": "safety_gate",
+      "tool": "Light; mirror; approved support",
+      "id": "H-CV-BOOT-P01-STEP-02",
+      "component_id": "H-CV-BOOT-C01",
+      "location": "Front LH/RH halfshafts from CVT/front drive to hubs, AWD rear LH/RH halfshafts from rear differential to hubs; 8 boots total. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-18205",
+        "H-OFFLINE-18633"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-CV-BOOT-PHOTO-INNER"
+      ],
+      "completion_check": "All applicable boots located and safe viewing state set.",
+      "prerequisites": [],
+      "precaution": "Identify each inboard and outboard bellows and both bands; distinguish nonrotating rack boot and nearby damper. Engine/hybrid fully OFF and secured. Use verified support per H-LIFT for underside/wheel-off access; do not move steering or rotate drivetrain under power while anyone near components.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Suspension bolts tightness and ball joint boot deterioration/damage; driveshaft boots cracks and bands tightness."
+        },
+        {
+          "source_id": "H-OFFLINE-18205",
+          "section": "Driveshaft inspection GHH423963",
+          "finding": "Inboard/outboard boots cracks, damage, grease leaks, loose bands; inspect shaft and joints for cracks/damage; hold inboard joint and manually turn front wheel to assess excessive looseness; no numeric limit."
+        },
+        {
+          "source_id": "H-OFFLINE-18633",
+          "section": "AWD rear driveshaft article",
+          "finding": "AWD rear halfshafts have inboard connection to rear differential and outboard joint at hub; identification only, no removal in routine service."
+        }
+      ]
+    },
+    {
+      "action": "Inspect entire accessible circumference and folds, both bands for looseness/displacement, cracks, grease leaks, damage and shaft/joint cracking or damage per Honda 18205. Use mirror; no boot prying.",
+      "phase": "inspection",
+      "tool": "Flashlight; mirror",
+      "id": "H-CV-BOOT-P01-STEP-03",
+      "component_id": "H-CV-BOOT-C01",
+      "location": "Front LH/RH halfshafts from CVT/front drive to hubs, AWD rear LH/RH halfshafts from rear differential to hubs; 8 boots total. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-18205",
+        "H-OFFLINE-18633"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-CV-BOOT-PHOTO-ACCESS"
+      ],
+      "completion_check": "All accessible folds/bands and shaft/joint condition recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Suspension bolts tightness and ball joint boot deterioration/damage; driveshaft boots cracks and bands tightness."
+        },
+        {
+          "source_id": "H-OFFLINE-18205",
+          "section": "Driveshaft inspection GHH423963",
+          "finding": "Inboard/outboard boots cracks, damage, grease leaks, loose bands; inspect shaft and joints for cracks/damage; hold inboard joint and manually turn front wheel to assess excessive looseness; no numeric limit."
+        },
+        {
+          "source_id": "H-OFFLINE-18633",
+          "section": "AWD rear driveshaft article",
+          "finding": "AWD rear halfshafts have inboard connection to rear differential and outboard joint at hub; identification only, no removal in routine service."
+        }
+      ]
+    },
+    {
+      "action": "Look for grease escape/spray on adjacent surfaces, split fold roots, loose band, distorted boot or contact marks. Factory 18205 also calls for holding inboard joint and turning front wheel by hand to assess excessive looseness; qualified safe support/rotation only, no invented tolerance.",
+      "phase": "inspection",
+      "tool": "Light; qualified manual check if applicable",
+      "id": "H-CV-BOOT-P01-STEP-04",
+      "component_id": "H-CV-BOOT-C01",
+      "location": "Front LH/RH halfshafts from CVT/front drive to hubs, AWD rear LH/RH halfshafts from rear differential to hubs; 8 boots total. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-18205",
+        "H-OFFLINE-18633"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-CV-BOOT-PHOTO-DETAIL2",
+        "T-CV-BOOT-PHOTO-BAD",
+        "T-CV-BOOT-PHOTO-WARN"
+      ],
+      "completion_check": "Defects identified; no powered rotation.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Suspension bolts tightness and ball joint boot deterioration/damage; driveshaft boots cracks and bands tightness."
+        },
+        {
+          "source_id": "H-OFFLINE-18205",
+          "section": "Driveshaft inspection GHH423963",
+          "finding": "Inboard/outboard boots cracks, damage, grease leaks, loose bands; inspect shaft and joints for cracks/damage; hold inboard joint and manually turn front wheel to assess excessive looseness; no numeric limit."
+        },
+        {
+          "source_id": "H-OFFLINE-18633",
+          "section": "AWD rear driveshaft article",
+          "finding": "AWD rear halfshafts have inboard connection to rear differential and outboard joint at hub; identification only, no removal in routine service."
+        }
+      ]
+    },
+    {
+      "action": "Record each boot by axle/side/inner/outer, intact/deteriorating/failed/unobserved, band security and leaks. Torn boot or grease escape: prompt professional evaluation; serious looseness/vibration or compromised drive/steering: do not drive.",
+      "phase": "recordkeeping",
+      "record_fields": [
+        "axle",
+        "side",
+        "inner_outer",
+        "fold_condition",
+        "clamp_condition",
+        "grease_sling",
+        "coverage"
+      ],
+      "id": "H-CV-BOOT-P01-STEP-05",
+      "component_id": "H-CV-BOOT-C01",
+      "location": "Front LH/RH halfshafts from CVT/front drive to hubs, AWD rear LH/RH halfshafts from rear differential to hubs; 8 boots total. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-18205",
+        "H-OFFLINE-18633"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "All 8 boot positions recorded independently.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Suspension bolts tightness and ball joint boot deterioration/damage; driveshaft boots cracks and bands tightness."
+        },
+        {
+          "source_id": "H-OFFLINE-18205",
+          "section": "Driveshaft inspection GHH423963",
+          "finding": "Inboard/outboard boots cracks, damage, grease leaks, loose bands; inspect shaft and joints for cracks/damage; hold inboard joint and manually turn front wheel to assess excessive looseness; no numeric limit."
+        },
+        {
+          "source_id": "H-OFFLINE-18633",
+          "section": "AWD rear driveshaft article",
+          "finding": "AWD rear halfshafts have inboard connection to rear differential and outboard joint at hub; identification only, no removal in routine service."
+        }
+      ]
+    },
+    {
+      "action": "Arrange qualified access for hidden required surfaces and formal joint evaluation if needed. No axle teardown or clamp retightening merely to inspect. Restore support/wheel as applicable; required unobserved checks stay pending.",
+      "phase": "verification",
+      "id": "H-CV-BOOT-P01-STEP-06",
+      "component_id": "H-CV-BOOT-C01",
+      "location": "Front LH/RH halfshafts from CVT/front drive to hubs, AWD rear LH/RH halfshafts from rear differential to hubs; 8 boots total. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-18205",
+        "H-OFFLINE-18633"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "Required findings and unresolved access clearly recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Suspension bolts tightness and ball joint boot deterioration/damage; driveshaft boots cracks and bands tightness."
+        },
+        {
+          "source_id": "H-OFFLINE-18205",
+          "section": "Driveshaft inspection GHH423963",
+          "finding": "Inboard/outboard boots cracks, damage, grease leaks, loose bands; inspect shaft and joints for cracks/damage; hold inboard joint and manually turn front wheel to assess excessive looseness; no numeric limit."
+        },
+        {
+          "source_id": "H-OFFLINE-18633",
+          "section": "AWD rear driveshaft article",
+          "finding": "AWD rear halfshafts have inboard connection to rear differential and outboard joint at hub; identification only, no removal in routine service."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Light; inspection mirror",
+      "Approved access/support; factory diagrams"
+    ],
+    "optional": [
+      "camera"
+    ],
+    "formal_measurement_only": [
+      "Safe access to entire boot circumference including concealed inner surfaces; qualified front joint manual movement check where needed."
+    ],
+    "verify_on_vehicle": [
+      "Actual component/access and approved support equipment."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "axle",
+    "side",
+    "inner_outer",
+    "fold_condition",
+    "clamps",
+    "grease",
+    "coverage",
+    "disposition"
+  ],
+  "condition_assessment": {
+    "normal": "Dry flexible bellows; clamps seated",
+    "acceptable_wear": "Superficial dust and stable molding lines",
+    "developing_or_attention": "Fine cracks in fold roots, wet grease or band migration",
+    "prompt_professional": "Tear, lost clamp, grease sling or clicking; prompt shop assessment",
+    "do_not_drive": "Severe joint looseness, vibration or compromised driveability; do not drive",
+    "misleading_appearances": "Road dirt can be dry; grease sling is thick and radiates from rotating joint",
+    "inspection_limitations": "Safe access to entire boot circumference including concealed inner surfaces; qualified front joint manual movement check where needed.",
+    "status": "B08 qualitative educational cues distinguished from explicit factory inspection and limits."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "H-CV-BOOT-PHOTO-ACCESS",
+    "H-CV-BOOT-PHOTO-DETAIL1",
+    "H-CV-BOOT-PHOTO-DETAIL2",
+    "H-CV-BOOT-PHOTO-DETAIL3",
+    "H-CV-BOOT-PHOTO-INNER",
+    "H-CV-BOOT-PHOTO-LOC",
+    "H-CV-BOOT-PHOTO-OK",
+    "T-CV-BOOT-PHOTO-BAD",
+    "T-CV-BOOT-PHOTO-WARN"
+  ],
+  "completion_pass_status": "B08 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "axle",
+      "side",
+      "inner_outer",
+      "fold_condition",
+      "clamps",
+      "grease",
+      "coverage",
+      "disposition"
+    ],
+    "required_outcome": "All required positions, formal movement and hardware checks as applicable recorded; incomplete access not satisfactory.",
+    "final_checks": [
+      "Required findings and unresolved access clearly recorded."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility.",
+    "factory_B_gate": "US factory KA 17445 details the required check. Basic accessible visual preview does not satisfy hidden or required formal measurements/fastener checks."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "H-CV-BOOT-P01-STEP-06"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

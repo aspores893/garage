@@ -1,0 +1,70 @@
+{
+  "batch_id": "PB041",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-WIPERS-PHOTO-LOC",
+    "T-WIPERS-PHOTO-ACCESS",
+    "T-WIPERS-PHOTO-OK",
+    "T-WIPERS-PHOTO-WARN",
+    "T-WIPERS-PHOTO-BAD",
+    "T-WIPERS-PHOTO-DETAIL1",
+    "H-WIPERS-PHOTO-LOC",
+    "H-WIPERS-PHOTO-ACCESS",
+    "H-WIPERS-PHOTO-OK",
+    "H-WIPERS-PHOTO-WARN",
+    "H-WIPERS-PHOTO-BAD",
+    "H-WIPERS-PHOTO-DETAIL1"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0345",
+    "PR0346",
+    "PR0347",
+    "PR0348",
+    "PR0349",
+    "PR0350",
+    "PR0351",
+    "PR0352",
+    "PR0353"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-WIPERS-PHOTO-LOC",
+      "gap": "Reference available; full required view or fitted holder detail not established."
+    },
+    {
+      "requirement_id": "T-WIPERS-PHOTO-ACCESS",
+      "gap": "Reference available; full required view or fitted holder detail not established."
+    },
+    {
+      "requirement_id": "T-WIPERS-PHOTO-OK",
+      "gap": "Intact rubber shown, actual clear wet-glass wipe and flexibility must be checked."
+    },
+    {
+      "requirement_id": "T-WIPERS-PHOTO-DETAIL1",
+      "gap": "Reference available; full required view or fitted holder detail not established."
+    },
+    {
+      "requirement_id": "H-WIPERS-PHOTO-ACCESS",
+      "gap": "Reference available; full required view or fitted holder detail not established."
+    },
+    {
+      "requirement_id": "H-WIPERS-PHOTO-OK",
+      "gap": "Intact rubber shown, actual clear wet-glass wipe and flexibility must be checked."
+    },
+    {
+      "requirement_id": "H-WIPERS-PHOTO-DETAIL1",
+      "gap": "Reference available; full required view or fitted holder detail not established."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

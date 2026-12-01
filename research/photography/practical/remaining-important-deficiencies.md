@@ -1,0 +1,69 @@
+# Remaining important practical deficiencies
+
+Do not restart a broad search. Resolve during safe actual vehicle capture or technician service. Professional-only gaps are explanation-only, not a request to acquire more photos.
+
+- **T-LIFT** (Requires photographs of my actual vehicle): Actual front/rear contact and side stand saddle interface must be confirmed; do not rely on a photograph of an AWD Camry or an emergency jack.
+- **T-ROTATE** (Missing important instructional photographs): Support gate unresolved; photograph OEM nut seat, wheel seating and correct stand contact on actual vehicle. Rotation diagram is adequate without a photo.
+- **H-LIFT** (Requires photographs of my actual vehicle): Actual front/rear contact and side stand saddle interface must be confirmed; do not rely on a photograph of an AWD Camry or an emergency jack.
+- **H-ROTATE** (Missing important instructional photographs): Support gate unresolved; photograph OEM nut seat, wheel seating and correct stand contact on actual vehicle. Rotation diagram is adequate without a photo.
+- **T-WHEEL-NUT** (Usable with minor photographic deficiencies): OEM seat/wheel combination must be physically confirmed if wheels have changed.
+- **T-PRESSURE** (Requires photographs of my actual vehicle): Owner-specific cold pressure label and actual tire size/direction are not established.
+- **T-TPMS** (Usable with minor photographic deficiencies): Actual menu initiation/confirmation photo and owner display branch; diagrams convey sequence.
+- **H-PRESSURE** (Requires photographs of my actual vehicle): Owner-specific cold pressure label and actual tire size/direction are not established.
+- **H-TPMS** (Usable with minor photographic deficiencies): Actual menu initiation/confirmation photo and owner display branch; diagrams convey sequence.
+- **T-PADS** (Missing important instructional photographs): Unobstructed installed inboard pad and exact access to both pads on front and rear calipers not verified.
+- **T-ROTORS** (Usable with minor photographic deficiencies): Inner swept face may be hidden; full thickness/runout procedure may require professional access.
+- **T-CALIPER** (Missing important instructional photographs): Installed rear EPB and intact caliper viewing window not sufficiently documented.
+- **T-BRAKE-HOSE** (Usable with minor photographic deficiencies): Complete installed routing and hidden rear areas not visible.
+- **H-PADS** (Missing important instructional photographs): Unobstructed installed inboard pad and exact access to both pads on front and rear calipers not verified.
+- **H-ROTORS** (Usable with minor photographic deficiencies): Inner swept face may be hidden; full thickness/runout procedure may require professional access.
+- **H-CALIPER** (Missing important instructional photographs): Installed rear EPB and intact caliper viewing window not sufficiently documented.
+- **H-BRAKE-HOSE** (Usable with minor photographic deficiencies): Complete installed routing and hidden rear areas not visible.
+- **T-BRAKE-MEASURE** (Appropriate for professional-service explanation rather than DIY guidance): Full hidden pad and disc measurement cannot be established without additional access; rotor runout requires verified setup.
+- **T-OIL** (Missing important instructional photographs): Stock drain bolt vs P710 plug and four-screw cover access remain insufficiently photographed.
+- **T-OIL-FILTER** (Usable with minor photographic deficiencies): Wrench engagement and seat view on owner vehicle not established.
+- **H-OIL** (Usable with minor photographic deficiencies): Service lid fastener removal sequence and installed new washer not photographed; US factory diagram controls.
+- **H-OIL-FILTER** (Usable with minor photographic deficiencies): Actual filter seating and post-tightening view not shown.
+- **T-AIR-FILTER** (Missing important instructional photographs): Hybrid-specific installed clip release, cap guides and seated stock element not visually confirmed.
+- **T-AIR-FILTER-INSPECT** (Missing important instructional photographs): Hybrid-specific installed clip release, cap guides and seated stock element not visually confirmed.
+- **T-CABIN-FILTER** (Usable with minor photographic deficiencies): Clear photograph of installed UP marking and rim not present; factory illustration adequate for orientation.
+- **T-BALL-JOINT** (Missing important instructional photographs): Actual installed Toyota viewpoint missing; Honda underside contact surfaces may be obscured.
+- **T-CV-BOOT** (Usable with minor photographic deficiencies): Inner installed viewing angle and hidden boot folds remain incomplete; actual vehicle inspection limited to visible surfaces.
+- **T-RACK-BOOT** (Missing important instructional photographs): Exact installed inboard viewing path not established; generic examples alone cannot guide underbody search.
+- **T-TIE-ROD** (Missing important instructional photographs): Toyota installed joint orientation not verified.
+- **H-BALL-JOINT** (Usable with minor photographic deficiencies): Some viewing angles remain obscured; no photo establishes joint play.
+- **H-CV-BOOT** (Usable with minor photographic deficiencies): Inner installed viewing angle and hidden boot folds remain incomplete; actual vehicle inspection limited to visible surfaces.
+- **H-RACK-BOOT** (Missing important instructional photographs): Exact installed inboard viewing path not established; generic examples alone cannot guide underbody search.
+- **H-TIE-ROD** (Usable with minor photographic deficiencies): Inner joint concealed by bellows; no claim of complete inspection.
+- **H-SUSPENSION-ARM** (Usable with minor photographic deficiencies): Hidden rear bushing surfaces not visible.
+- **H-SUSPENSION-LINK** (Usable with minor photographic deficiencies): Rear link context diagram only; limited accessible surfaces.
+- **H-SUSPENSION-STRUT** (Usable with minor photographic deficiencies): Hidden rear damper surface; static photo cannot establish damping.
+- **T-BRAKE-LEVEL** (Usable with minor photographic deficiencies): Actual legible marks and fluid level not established.
+- **T-COOL-HOSE** (Usable with minor photographic deficiencies): Hidden hose routing not fully photographed; visible areas only.
+- **T-COOL-LEVEL** (Usable with minor photographic deficiencies): Actual reservoir MIN/MAX marks and fluid meniscus close-up still needed.
+- **T-RADIATOR** (Usable with minor photographic deficiencies): Installed view through grille does not separate hidden condenser/radiator surfaces.
+- **T-TRANS-LEAK** (Missing important instructional photographs): Exact installed accessible case and axle seal sightlines not sufficiently photographed.
+- **H-BRAKE-LEVEL** (Usable with minor photographic deficiencies): Actual legible marks and fluid level not established.
+- **H-COOL-HOSE** (Usable with minor photographic deficiencies): Hidden hose routing not fully photographed; visible areas only.
+- **H-COOL-LEVEL** (Usable with minor photographic deficiencies): Actual reservoir MIN/MAX marks and fluid meniscus close-up still needed.
+- **H-RADIATOR** (Usable with minor photographic deficiencies): Installed view through grille does not separate hidden condenser/radiator surfaces.
+- **H-TRANS-LEAK** (Missing important instructional photographs): Exact installed accessible case and axle seal sightlines not sufficiently photographed.
+- **T-INV-LEVEL** (Usable with minor photographic deficiencies): Actual legible cold level marks missing; no confusion with engine coolant.
+- **H-BELT** (Missing important instructional photographs): Installed belt/rib viewing path and exact pointer position not verified; 1.5T video candidate available.
+- **T-HV-INTAKE** (Usable with minor photographic deficiencies): Owner right-rear grille identification photo still useful; factory location diagram is clear.
+- **T-HV-CLEAN** (Missing important instructional photographs): Actual owner grille and clip close-up; approved external vacuum technique photograph; removed filter clip release and reseating images not verified.
+- **T-ENGINE-COOLANT** (Appropriate for professional-service explanation rather than DIY guidance): Installed service-port photographs and full procedural checks remain incomplete; do not spend more practical beginner research on advanced service ports.
+- **T-INVERTER-COOLANT** (Appropriate for professional-service explanation rather than DIY guidance): Installed service-port photographs and full procedural checks remain incomplete; do not spend more practical beginner research on advanced service ports.
+- **T-TRANS-FLUID** (Appropriate for professional-service explanation rather than DIY guidance): Installed service-port photographs and full procedural checks remain incomplete; do not spend more practical beginner research on advanced service ports.
+- **H-BRAKE-FLUID** (Appropriate for professional-service explanation rather than DIY guidance): Installed service-port photographs and full procedural checks remain incomplete; do not spend more practical beginner research on advanced service ports.
+- **H-DIFF-FLUID** (Appropriate for professional-service explanation rather than DIY guidance): Installed service-port photographs and full procedural checks remain incomplete; do not spend more practical beginner research on advanced service ports.
+- **H-ENGINE-COOLANT** (Appropriate for professional-service explanation rather than DIY guidance): Installed service-port photographs and full procedural checks remain incomplete; do not spend more practical beginner research on advanced service ports.
+- **H-TRANS-FLUID** (Appropriate for professional-service explanation rather than DIY guidance): Installed service-port photographs and full procedural checks remain incomplete; do not spend more practical beginner research on advanced service ports.
+- **T-PLUGS** (Appropriate for professional-service explanation rather than DIY guidance): Exact access, removal and installation sequence incomplete.
+- **T-RESET** (Usable with minor photographic deficiencies): Actual menu branch and confirmation screen not photographed.
+- **T-WIPERS** (Usable with minor photographic deficiencies): Exact replacement adapter geometry depends on installed blade; condition inspection adequate.
+- **T-BATTERY** (Usable with minor photographic deficiencies): Owner terminal covers/hold-down and actual battery type not established; accessible visual only.
+- **H-PLUGS** (Appropriate for professional-service explanation rather than DIY guidance): Exact access, removal and installation sequence incomplete.
+- **H-RESET** (Usable with minor photographic deficiencies): Actual menu branch and confirmation screen not photographed.
+- **H-WIPERS** (Usable with minor photographic deficiencies): Exact replacement adapter geometry depends on installed blade; condition inspection adequate.
+- **H-BATTERY** (Usable with minor photographic deficiencies): Owner terminal covers/hold-down and actual battery type not established; accessible visual only.

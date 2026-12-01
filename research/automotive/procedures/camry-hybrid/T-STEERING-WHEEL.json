@@ -1,0 +1,278 @@
+{
+  "title": "Steering wheel function and free play",
+  "group": 6,
+  "location": "Steering wheel rim; front wheels pointing straight ahead, vehicle stationary.",
+  "tools": "Ruler graduated in mm; Vehicle controls. Formal: Qualified steering play diagnosis if excessive",
+  "steps": [
+    "Park on level ground, select P, apply parking brake and align front wheels straight. Driver seated; nobody under hood/vehicle. For factory measurement switch READY so steering assist works; never perform lifted or with anyone in moving wheel paths.",
+    "Place mm ruler by wheel rim without impeding movement; gently rock right and left until initial steering response, using a safe external observer if needed. Record total rim travel, not degrees or one-sided motion.",
+    "Compare with factory 30 mm maximum and owner less than 30 mm. Treat boundary or excessive play, binding, abnormal noise or poor steering response as needing professional evaluation; do not drive if control compromised. Turn hybrid fully OFF and record."
+  ],
+  "acceptable": "Smooth movement, no noise and below 30 mm rim play",
+  "developing": "Increasing free play or new noise",
+  "stop": "Steering binds, excessive play or control impaired",
+  "measurement": "Total free play measured at rim in mm, factory maximum 30 mm, owner less than 30 mm; refer at 30 mm or above.",
+  "unresolved": "No pending research; actual free play and steering condition per session; refer abnormal/boundary reading.",
+  "kind": "inspection",
+  "suitability": "Owner cabin observation; formal measurement if safe and competent; qualified fault evaluation.",
+  "consumables": "None for routine inspection; repair parts outside scope.",
+  "access": "Hard level surface; follow specific power state and access in steps; no unsupported underbody access.",
+  "id": "T-STEERING-WHEEL-P01",
+  "operation_id": "T-STEERING-WHEEL",
+  "component_id": "T-STEERING-WHEEL-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "T-OM",
+    "T-OFFLINE-24603",
+    "T-OFFLINE-35646",
+    "T-OFFLINE-24607",
+    "T-OFFLINE-27154"
+  ],
+  "vehicle_specific_evidence": "Relevant manufacturer owner guidance and offline factory article identified in source register.",
+  "verification": "systematic_batch_B07_completed",
+  "execution_readiness": "owner_stationary_check_professional_if_uncertain",
+  "schedule": "Toyota ongoing owner check per p435; linked chassis steering inspection at applicable scheduled milestones; no independent fixed mileage service.",
+  "purpose": "Steering wheel function and free play",
+  "preparation": "Secure stationary vehicle with wheels straight; follow exact power state for formal check.",
+  "final_checks": [
+    "Value and smoothness/noise recorded; safe parked state restored."
+  ],
+  "common_mistakes": [
+    "Checking free play while vehicle rolls",
+    "confusing tire flex with steering movement."
+  ],
+  "specification_ids": [
+    "T-STEERING-WHEEL-SPEC-1"
+  ],
+  "inspection_criteria_id": "T-STEERING-WHEEL-I01",
+  "scope_class": "manufacturer_general_owner_care",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Park on level ground, select P, apply parking brake and align front wheels straight. Driver seated; nobody under hood/vehicle. For factory measurement switch READY so steering assist works; never perform lifted or with anyone in moving wheel paths.",
+      "phase": "safety_gate",
+      "id": "T-STEERING-WHEEL-P01-STEP-01",
+      "component_id": "T-STEERING-WHEEL-C01",
+      "location": "Steering wheel rim; front wheels pointing straight ahead, vehicle stationary.",
+      "source_ids": [
+        "T-OFFLINE-35646",
+        "T-OM"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Vehicle controls",
+      "completion_check": "Stationary, straight wheels, READY, secure cabin check.",
+      "prerequisites": [],
+      "precaution": "Park on level ground, select P, apply parking brake and align front wheels straight. Driver seated; nobody under hood/vehicle. For factory measurement switch READY so steering assist works; never perform lifted or with anyone in moving wheel paths.",
+      "record_fields": [],
+      "legacy_step_id": "T-STEERING-WHEEL-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-35646",
+          "section": "On-vehicle inspection, steering wheel free play",
+          "finding": "READY, vehicle stationary, front wheels straight, gently move wheel left/right; maximum 30 mm; investigate excessive play."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp435,561",
+          "finding": "Ongoing steering wheel smoothness, correct free play and no unusual sounds; specification less than 30 mm."
+        }
+      ]
+    },
+    {
+      "action": "Place mm ruler by wheel rim without impeding movement; gently rock right and left until initial steering response, using a safe external observer if needed. Record total rim travel, not degrees or one-sided motion.",
+      "phase": "measurement",
+      "id": "T-STEERING-WHEEL-P01-STEP-01-02",
+      "component_id": "T-STEERING-WHEEL-C01",
+      "location": "Steering wheel rim; front wheels pointing straight ahead, vehicle stationary.",
+      "source_ids": [
+        "T-OFFLINE-35646"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [
+        "T-STEERING-WHEEL-SPEC-1"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "mm ruler; helper outside danger zones",
+      "completion_check": "Actual reproducible total mm, no forced turning.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-STEERING-WHEEL-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-35646",
+          "section": "On-vehicle inspection, steering wheel free play",
+          "finding": "READY, vehicle stationary, front wheels straight, gently move wheel left/right; maximum 30 mm; investigate excessive play."
+        }
+      ]
+    },
+    {
+      "action": "Compare with factory 30 mm maximum and owner less than 30 mm. Treat boundary or excessive play, binding, abnormal noise or poor steering response as needing professional evaluation; do not drive if control compromised. Turn hybrid fully OFF and record.",
+      "phase": "verification",
+      "id": "T-STEERING-WHEEL-P01-STEP-02",
+      "component_id": "T-STEERING-WHEEL-C01",
+      "location": "Steering wheel rim; front wheels pointing straight ahead, vehicle stationary.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-35646"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [
+        "T-STEERING-WHEEL-SPEC-1"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Service log",
+      "completion_check": "Value and smoothness/noise recorded; safe parked state restored.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-STEERING-WHEEL-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "T-OFFLINE-35646"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp435,561",
+          "finding": "Ongoing steering wheel smoothness, correct free play and no unusual sounds; specification less than 30 mm."
+        },
+        {
+          "source_id": "T-OFFLINE-35646",
+          "section": "On-vehicle inspection, steering wheel free play",
+          "finding": "READY, vehicle stationary, front wheels straight, gently move wheel left/right; maximum 30 mm; investigate excessive play."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "mm ruler; vehicle controls"
+    ],
+    "optional": [
+      "Helper observing front wheel from safe position"
+    ],
+    "formal_measurement_only": [
+      "Qualified steering play diagnosis if excessive"
+    ],
+    "verify_on_vehicle": [],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "T-STEERING-WHEEL-PHOTO-ACTION",
+    "T-STEERING-WHEEL-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Less than 30 mm, smooth and quiet; do not treat boundary as unconditional pass.",
+    "developing_or_attention": "Increasing play or intermittent stiffness.",
+    "stop_or_professional": "Excess play, binding or loss of steering control: no driving until evaluated.",
+    "misleading_appearances": "Rim motion measured in mm, not angle; tire response may be slight near center.",
+    "inspection_limitations": "Measures whole steering free play; does not isolate cause or certify individual linkage.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "play_mm",
+      "power_state",
+      "noise",
+      "effort"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "On level ground, driver seated, vehicle stopped and secured, front wheels straight. Factory free-play check requires READY with power steering operating; no person under hood/vehicle. Gently rock steering wheel left/right until resistance/road-wheel motion begins; measure total rim movement.",
+      "phase": "action",
+      "id": "T-STEERING-WHEEL-P01-STEP-01",
+      "component_id": "T-STEERING-WHEEL-C01",
+      "location": "Steering wheel rim, front wheels straight",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24603",
+        "T-OFFLINE-35646"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "OEM maximum 30 mm, owner lists less than 30 mm; abnormal noise, difficulty or excess play requires technician inspection. Do not remove steering parts.",
+      "phase": "action",
+      "id": "T-STEERING-WHEEL-P01-STEP-02",
+      "component_id": "T-STEERING-WHEEL-C01",
+      "location": "Steering wheel rim, front wheels straight",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24603",
+        "T-OFFLINE-35646"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "play_mm",
+    "power_state",
+    "noise",
+    "effort"
+  ],
+  "measurement_plan": {
+    "instrument": "Millimeter ruler at steering rim",
+    "setup": "Secure vehicle, front wheels straight, READY, no one beneath vehicle",
+    "placement_and_technique": "Rock gently until onset of resistance/road-wheel movement; record total rim displacement.",
+    "record_individually": "Total mm, power state, wheels straight",
+    "interpretation": "30 mm factory max; owner wording less than 30 mm.",
+    "measurement_errors": "Measuring angle instead of rim distance, wrong power state",
+    "source_ids": [
+      "T-OFFLINE-35646",
+      "T-OM"
+    ],
+    "owner_path": "Owner stationary check if safe; professional diagnosis for abnormality."
+  },
+  "completion_pass_status": "B07 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "play_mm",
+      "power_state",
+      "noise",
+      "effort"
+    ],
+    "required_outcome": "All required observed and movement/looseness checks recorded; unobserved components cannot pass.",
+    "final_checks": [
+      "Value and smoothness/noise recorded; safe parked state restored."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "T-STEERING-WHEEL-P01-STEP-02"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "batch_id": "PB016",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-PARK-BRAKE-PHOTO-LOC",
+    "T-PARK-BRAKE-PHOTO-ACCESS",
+    "T-PARK-BRAKE-PHOTO-DETAIL1",
+    "H-PARK-BRAKE-PHOTO-LOC",
+    "H-PARK-BRAKE-PHOTO-ACCESS",
+    "H-PARK-BRAKE-PHOTO-DETAIL1"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0104",
+    "PR0105",
+    "PR0129",
+    "PR0130",
+    "PR0131"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-PARK-BRAKE-PHOTO-LOC",
+      "gap": "Console switch photo plus removed caliper motor identification; installed rear actuator landmarks not verified."
+    },
+    {
+      "requirement_id": "T-PARK-BRAKE-PHOTO-DETAIL1",
+      "gap": "Switch indicator strip visible but illumination and separate cluster confirmation not established."
+    },
+    {
+      "requirement_id": "H-PARK-BRAKE-PHOTO-LOC",
+      "gap": "Console switch photo plus removed caliper motor identification; installed rear actuator landmarks not verified."
+    },
+    {
+      "requirement_id": "H-PARK-BRAKE-PHOTO-DETAIL1",
+      "gap": "Switch and removed rear motor images available; actual installed actuator and operating state not verified."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

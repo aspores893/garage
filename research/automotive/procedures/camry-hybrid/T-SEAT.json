@@ -1,0 +1,197 @@
+{
+  "title": "Seat controls and locking",
+  "group": 6,
+  "location": "Front seat rails/manual levers or power switches; rear folding seatback releases in trunk, rear latches and belt guides (pp177–180).",
+  "tools": "Vehicle controls; no hand tools needed for basic check",
+  "steps": [
+    "Level/P/parking brake. Clear objects and keep hands/feet out of moving mechanisms. Test actual fitted front controls: slide, recline, lifter, front cushion angle and driver lumbar where equipped. Release manual adjusters and gently verify secure locking. Avoid headliner/passengers/luggage.",
+    "Test each fitted rear fold-down seatback via trunk release, no passengers/children in trunk; return upright, press top forward/rearward to verify lock. Check belts not caught/twisted and guide routing correct. Restore safe driving position. Record actual functions; do not disconnect SRS wiring."
+  ],
+  "acceptable": "Smooth movement and secure lock",
+  "developing": "Binding, looseness or erratic adjustment",
+  "stop": "Seat or seatback does not lock",
+  "measurement": "Qualitative",
+  "unresolved": "Actual power/manual controls and rear fold-down seatback arrangement; skip only genuinely not equipped.",
+  "kind": "inspection",
+  "suitability": "owner visual/function check",
+  "consumables": "None",
+  "access": "Hard level surface; follow specific power state and access in steps; no unsupported underbody access.",
+  "id": "T-SEAT-P01",
+  "operation_id": "T-SEAT",
+  "component_id": "T-SEAT-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "T-OM",
+    "T-OFFLINE-24603"
+  ],
+  "vehicle_specific_evidence": "Relevant manufacturer owner guidance and offline factory article identified in source register.",
+  "verification": "systematic_batch_B15_completed_with_external_dependencies",
+  "execution_readiness": "owner_visual_or_function_check",
+  "schedule": "Toyota general owner maintenance p430/433–435; no standalone fixed mileage interval.",
+  "purpose": "Seat controls and locking",
+  "preparation": "Stationary; inspect slider, recliner and lock without putting fingers in track.",
+  "final_checks": [
+    "Each fitted seat control and latch, including rear seatback lock and belt routing, checked; safe seating position restored."
+  ],
+  "common_mistakes": [
+    "Adjusting while driving",
+    "forcing stuck powered track."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-SEAT-I01",
+  "scope_class": "manufacturer_general_owner_care",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Level/P/parking brake. Clear objects and keep hands/feet out of moving mechanisms. Test actual fitted front controls: slide, recline, lifter, front cushion angle and driver lumbar where equipped. Release manual adjusters and gently verify secure locking. Avoid headliner/passengers/luggage.",
+      "phase": "action",
+      "id": "T-SEAT-P01-STEP-01",
+      "component_id": "T-SEAT-C01",
+      "location": "Front seat rails/manual levers or power switches; rear folding seatback releases in trunk, rear latches and belt guides (pp177–180).",
+      "source_ids": [
+        "T-OFFLINE-24603",
+        "T-OM"
+      ],
+      "source_granularity": "B15 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Park level, P, parking brake, hybrid OFF unless specific controls require power; no moving test.",
+      "record_fields": [],
+      "legacy_step_id": "T-SEAT-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Seats GTY750422",
+          "finding": "Seat controls, recliners, latches, headrest locking; power slide, recline, lifter, cushion front vertical, driver lumbar as equipped."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp177–180 illustrated",
+          "finding": "Manual and power adjustment; no moving adjustments or hands in mechanisms; rear release in trunk, fold on level/P/parking brake, lock after return and route belts correctly."
+        }
+      ]
+    },
+    {
+      "action": "Test each fitted rear fold-down seatback via trunk release, no passengers/children in trunk; return upright, press top forward/rearward to verify lock. Check belts not caught/twisted and guide routing correct. Restore safe driving position. Record actual functions; do not disconnect SRS wiring.",
+      "phase": "action",
+      "id": "T-SEAT-P01-STEP-01-02",
+      "component_id": "T-SEAT-C01",
+      "location": "Front seat rails/manual levers or power switches; rear folding seatback releases in trunk, rear latches and belt guides (pp177–180).",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "B15 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Verify actual final outcome; record abnormality and any unresolved access.",
+      "prerequisites": [],
+      "precaution": "Park level, P, parking brake, hybrid OFF unless specific controls require power; no moving test.",
+      "record_fields": [],
+      "legacy_step_id": "T-SEAT-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp177–180 illustrated",
+          "finding": "Manual and power adjustment; no moving adjustments or hands in mechanisms; rear release in trunk, fold on level/P/parking brake, lock after return and route belts correctly."
+        },
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Seats GTY750422",
+          "finding": "Seat controls, recliners, latches, headrest locking; power slide, recline, lifter, cushion front vertical, driver lumbar as equipped."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Vehicle controls; no hand tools needed for basic check"
+    ],
+    "optional": [
+      "Flashlight for obscured area"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [
+      "Actual power/manual controls and rear fold-down seatback arrangement; skip only genuinely not equipped."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "T-SEAT-PHOTO-ACTION",
+    "T-SEAT-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Controls smooth and track/seatback locks.",
+    "developing_or_attention": "Stiff or intermittent movement, unusual noise.",
+    "stop_or_professional": "Seat shifts after locking or mounting loose: no use until corrected.",
+    "misleading_appearances": "Power seat motor sound can be normal.",
+    "inspection_limitations": "Actual power/manual controls and rear fold-down seatback arrangement; skip only genuinely not equipped. Do not disturb SRS wiring; no hidden frame inspection.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "seat_position",
+      "control",
+      "lock",
+      "movement"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "With vehicle parked, operate each installed control through ordinary range; verify smooth movement and positive seat/seatback lock. Keep hands clear of rails, avoid objects below seat. No SRS wiring removal.",
+      "phase": "action",
+      "id": "T-SEAT-P01-STEP-01",
+      "component_id": "T-SEAT-C01",
+      "location": "Front seat rails, recliners, power/manual controls",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "seat_position",
+    "control",
+    "lock",
+    "movement"
+  ],
+  "completion_pass_status": "B15 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "seat_position",
+      "control",
+      "lock",
+      "movement"
+    ],
+    "required_outcome": "Perform actual applicable operation and all required observations/checks; record omissions, abnormalities and legitimate nonapplicability rather than claiming satisfactory.",
+    "final_checks": [
+      "Each fitted seat control and latch, including rear seatback lock and belt routing, checked; safe seating position restored."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

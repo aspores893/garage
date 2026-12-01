@@ -1,0 +1,68 @@
+{
+  "batch_id": "PB029",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-FASTENERS-PHOTO-LOC",
+    "T-FASTENERS-PHOTO-ACCESS",
+    "T-FASTENERS-PHOTO-ACTION",
+    "T-FASTENERS-PHOTO-SEAT",
+    "T-FASTENERS-PHOTO-MEMBERS",
+    "T-FASTENERS-PHOTO-SEAT-F",
+    "T-FASTENERS-PHOTO-SEAT-R",
+    "T-FASTENERS-PHOTO-FRONT-MEMBER",
+    "T-FASTENERS-PHOTO-REAR-MEMBER"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0248",
+    "PR0249",
+    "PR0250",
+    "PR0251",
+    "PR0252",
+    "PR0253"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-FASTENERS-PHOTO-LOC",
+      "gap": "Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members."
+    },
+    {
+      "requirement_id": "T-FASTENERS-PHOTO-ACCESS",
+      "gap": "Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members."
+    },
+    {
+      "requirement_id": "T-FASTENERS-PHOTO-SEAT",
+      "gap": "Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members."
+    },
+    {
+      "requirement_id": "T-FASTENERS-PHOTO-MEMBERS",
+      "gap": "Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members."
+    },
+    {
+      "requirement_id": "T-FASTENERS-PHOTO-SEAT-F",
+      "gap": "Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members."
+    },
+    {
+      "requirement_id": "T-FASTENERS-PHOTO-SEAT-R",
+      "gap": "Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members."
+    },
+    {
+      "requirement_id": "T-FASTENERS-PHOTO-REAR-MEMBER",
+      "gap": "Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members."
+    },
+    {
+      "requirement_id": "T-FASTENERS-PHOTO-FRONT-MEMBER",
+      "gap": "XV70 assembly diagram not exact C/E map; exact installed photo unavailable, use GTY760674 with professional confirmation."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

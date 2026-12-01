@@ -1,0 +1,14 @@
+.next/
+node_modules/
+.env
+*.tsbuildinfo
+test-results/
+playwright-report/
+private-media/
+backups/
+
+# Local development credentials and personal records
+.env.*
+!.env.example
+media/
+local-manuals/

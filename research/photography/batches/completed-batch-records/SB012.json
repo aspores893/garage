@@ -1,0 +1,1734 @@
+{
+  "id": "SB012",
+  "subject": "Ball joints and tie rods",
+  "applicability": "Exact/compatible component location; universal inspection close-up",
+  "requirement_ids": [
+    "T-BALL-JOINT-PHOTO-LOC",
+    "T-BALL-JOINT-PHOTO-ACCESS",
+    "T-TIE-ROD-PHOTO-LOC",
+    "T-TIE-ROD-PHOTO-ACCESS",
+    "H-BALL-JOINT-PHOTO-LOC",
+    "H-BALL-JOINT-PHOTO-ACCESS",
+    "H-TIE-ROD-PHOTO-LOC",
+    "H-TIE-ROD-PHOTO-ACCESS",
+    "T-BALL-JOINT-PHOTO-DETAIL1",
+    "H-BALL-JOINT-PHOTO-DETAIL1",
+    "T-TIE-ROD-PHOTO-DETAIL1",
+    "H-TIE-ROD-PHOTO-DETAIL1"
+  ],
+  "status": "Verified — targeted pass complete",
+  "items": [
+    {
+      "requirement_id": "T-BALL-JOINT-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established.",
+      "initial_batch_id": "PB023",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Compatible OEM close-up and factory location reference available; exact installed wheel-well access remains unverified.",
+      "added_reference_ids": [
+        "PR0413"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-BALL-JOINT-PHOTO-LOC",
+        "batch_id": "PB023",
+        "priority": "P1",
+        "operation_id": "T-BALL-JOINT",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Both front lower control arm-to-knuckle ball joints and small rubber dust boots; distinguish steering tie-rod end. GTY745014 and GTY773451.",
+              "Front lower control arm to steering knuckle; rear joints if specified; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-BALL-JOINT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0187",
+              "PR0190",
+              "PC0032"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0187: Close-up of lower arm at knuckle beneath CV boot; split rubber and dark contamination around seam.",
+              "PR0190: Off-car cast triangular flange, two studs and threaded hole, black boot, castellated nut and cotter pin."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close-up of lower arm at knuckle beneath CV boot; split rubber and dark contamination around seam.",
+              "Off-car cast triangular flange, two studs and threaded hole, black boot, castellated nut and cotter pin."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Actual lower suspension ball-joint component, common sealed boot condition or visible damage; not a claim of identical assembly or fitment.",
+              "Seller labels AXVH70 and OE 43330-19275. Parts catalog variants and international donor prevent exact US vehicle fitment claim."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close-up of lower arm at knuckle beneath CV boot; split rubber and dark contamination around seam.",
+              "Off-car cast triangular flange, two studs and threaded hole, black boot, castellated nut and cotter pin."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0164",
+              "PS0167",
+              "PS0169"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://dekiteru.media/open/11670/img/11670_100_r45_free01_01_1_img.jpg.webp",
+              "https://www.j-grab.com/cdn/shop/files/158_800x.png?v=1734360911"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact generation Honda and Camry Hybrid searches, OEM Honda EX/LX/EX-L AWD catalog and Toyota NAP Hybrid catalog cross-check; Honda diagram inspected. HRG pages 3–4 visually reviewed, lower boot not sufficiently visible.",
+              "Independent Japanese workshop photos for clean, split and separated joints inspected; RepairCert NZ page 10 bent stud reused.",
+              "Toyota XV70 chassis half-loaded article and separate Honda 18159 mechanical procedure checked; MOOG Ram/Jeep and 4Runner gauge imagery unsuitable for these specific tests."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0187",
+              "PR0190"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0187",
+          "PR0190"
+        ],
+        "candidate_reference_ids": [
+          "PC0032"
+        ],
+        "search_attempts": [
+          "Exact generation Honda and Camry Hybrid searches, OEM Honda EX/LX/EX-L AWD catalog and Toyota NAP Hybrid catalog cross-check; Honda diagram inspected. HRG pages 3–4 visually reviewed, lower boot not sufficiently visible.",
+          "Independent Japanese workshop photos for clean, split and separated joints inspected; RepairCert NZ page 10 bent stud reused.",
+          "Toyota XV70 chassis half-loaded article and separate Honda 18159 mechanical procedure checked; MOOG Ram/Jeep and 4Runner gauge imagery unsuitable for these specific tests."
+        ],
+        "remaining_gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-BALL-JOINT-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established.",
+      "initial_batch_id": "PB023",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Compatible OEM close-up and factory location reference available; exact installed wheel-well access remains unverified.",
+      "added_reference_ids": [
+        "PR0413"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-BALL-JOINT-PHOTO-ACCESS",
+        "batch_id": "PB023",
+        "priority": "P1",
+        "operation_id": "T-BALL-JOINT",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Both front lower control arm-to-knuckle ball joints and small rubber dust boots; distinguish steering tie-rod end. GTY745014 and GTY773451.",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-BALL-JOINT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0187",
+              "PC0032"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0187: Close-up of lower arm at knuckle beneath CV boot; split rubber and dark contamination around seam."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close-up of lower arm at knuckle beneath CV boot; split rubber and dark contamination around seam."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Actual lower suspension ball-joint component, common sealed boot condition or visible damage; not a claim of identical assembly or fitment."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close-up of lower arm at knuckle beneath CV boot; split rubber and dark contamination around seam."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0164",
+              "PS0169"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://dekiteru.media/open/11670/img/11670_100_r45_free01_01_1_img.jpg.webp"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact generation Honda and Camry Hybrid searches, OEM Honda EX/LX/EX-L AWD catalog and Toyota NAP Hybrid catalog cross-check; Honda diagram inspected. HRG pages 3–4 visually reviewed, lower boot not sufficiently visible.",
+              "Independent Japanese workshop photos for clean, split and separated joints inspected; RepairCert NZ page 10 bent stud reused.",
+              "Toyota XV70 chassis half-loaded article and separate Honda 18159 mechanical procedure checked; MOOG Ram/Jeep and 4Runner gauge imagery unsuitable for these specific tests."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0187"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0187"
+        ],
+        "candidate_reference_ids": [
+          "PC0032"
+        ],
+        "search_attempts": [
+          "Exact generation Honda and Camry Hybrid searches, OEM Honda EX/LX/EX-L AWD catalog and Toyota NAP Hybrid catalog cross-check; Honda diagram inspected. HRG pages 3–4 visually reviewed, lower boot not sufficiently visible.",
+          "Independent Japanese workshop photos for clean, split and separated joints inspected; RepairCert NZ page 10 bent stud reused.",
+          "Toyota XV70 chassis half-loaded article and separate Honda 18159 mechanical procedure checked; MOOG Ram/Jeep and 4Runner gauge imagery unsuitable for these specific tests."
+        ],
+        "remaining_gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-TIE-ROD-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements.",
+      "initial_batch_id": "PB022",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "OEM outer joint photograph verified; installed tie rod, locknut and inner linkage routing still lack matching photographs.",
+      "added_reference_ids": [
+        "PR0415"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-TIE-ROD-PHOTO-LOC",
+        "batch_id": "PB022",
+        "priority": "P1",
+        "operation_id": "T-TIE-ROD",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Left/right outer tie-rod ball joint at steering knuckle; rod and locknut toward inner rack boot. GTY742420 shows LH/RH tie rod assemblies; GTY766450 shows cotter pin and knuckle connection.",
+              "From rack bellows to steering knuckle behind front wheels; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-TIE-ROD.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0177",
+              "PC0029"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0177: Wide close-up shows slender cast steering link leading to joint at wheel, black boot and securing nut; separate CV axle boot and brake rotor visible. Boot surface glossy; hidden condition not established."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Wide close-up shows slender cast steering link leading to joint at wheel, black boot and securing nut; separate CV axle boot and brake rotor visible. Boot surface glossy; hidden condition not established."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Photograph shows generic rack-and-pinion linkage or dust boot condition common to both target vehicles; no fitment equivalence asserted."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Wide close-up shows slender cast steering link leading to joint at wheel, black boot and securing nut; separate CV axle boot and brake rotor visible. Boot surface glossy; hidden condition not established."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0155",
+              "PS0160"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://static.wixstatic.com/media/aafa7d_b9ad1d36db8847c2ac018395bb150d64~mv2.jpg/v1/fill/w_1000%2Ch_750%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/aafa7d_b9ad1d36db8847c2ac018395bb150d64~mv2.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact-generation Camry Hybrid and CR-V tie rod photo searches and Toyota service article comparison; Honda exact parts diagram inspected; target vehicle video candidates lack inspected timestamps.",
+              "RepairCert NZ bulletin pages 7 and 10 visually reviewed for removed components, bent stud, thread and boot damage; independent Act Japan, Goo-net and PM Repair installed examples inspected.",
+              "Exact Camry Hybrid LE dealer cabin photo and independent ruler placement image reviewed; no complete free-play sequence verified."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0177"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0177"
+        ],
+        "candidate_reference_ids": [
+          "PC0029"
+        ],
+        "search_attempts": [
+          "Exact-generation Camry Hybrid and CR-V tie rod photo searches and Toyota service article comparison; Honda exact parts diagram inspected; target vehicle video candidates lack inspected timestamps.",
+          "RepairCert NZ bulletin pages 7 and 10 visually reviewed for removed components, bent stud, thread and boot damage; independent Act Japan, Goo-net and PM Repair installed examples inspected.",
+          "Exact Camry Hybrid LE dealer cabin photo and independent ruler placement image reviewed; no complete free-play sequence verified."
+        ],
+        "remaining_gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-TIE-ROD-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements.",
+      "initial_batch_id": "PB022",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "OEM outer joint photograph verified; installed tie rod, locknut and inner linkage routing still lack matching photographs.",
+      "added_reference_ids": [
+        "PR0415"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-TIE-ROD-PHOTO-ACCESS",
+        "batch_id": "PB022",
+        "priority": "P1",
+        "operation_id": "T-TIE-ROD",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Left/right outer tie-rod ball joint at steering knuckle; rod and locknut toward inner rack boot. GTY742420 shows LH/RH tie rod assemblies; GTY766450 shows cotter pin and knuckle connection.",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-TIE-ROD.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0177",
+              "PC0029"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0177: Wide close-up shows slender cast steering link leading to joint at wheel, black boot and securing nut; separate CV axle boot and brake rotor visible. Boot surface glossy; hidden condition not established."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Wide close-up shows slender cast steering link leading to joint at wheel, black boot and securing nut; separate CV axle boot and brake rotor visible. Boot surface glossy; hidden condition not established."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Photograph shows generic rack-and-pinion linkage or dust boot condition common to both target vehicles; no fitment equivalence asserted."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Wide close-up shows slender cast steering link leading to joint at wheel, black boot and securing nut; separate CV axle boot and brake rotor visible. Boot surface glossy; hidden condition not established."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0155",
+              "PS0160"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://static.wixstatic.com/media/aafa7d_b9ad1d36db8847c2ac018395bb150d64~mv2.jpg/v1/fill/w_1000%2Ch_750%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/aafa7d_b9ad1d36db8847c2ac018395bb150d64~mv2.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact-generation Camry Hybrid and CR-V tie rod photo searches and Toyota service article comparison; Honda exact parts diagram inspected; target vehicle video candidates lack inspected timestamps.",
+              "RepairCert NZ bulletin pages 7 and 10 visually reviewed for removed components, bent stud, thread and boot damage; independent Act Japan, Goo-net and PM Repair installed examples inspected.",
+              "Exact Camry Hybrid LE dealer cabin photo and independent ruler placement image reviewed; no complete free-play sequence verified."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0177"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0177"
+        ],
+        "candidate_reference_ids": [
+          "PC0029"
+        ],
+        "search_attempts": [
+          "Exact-generation Camry Hybrid and CR-V tie rod photo searches and Toyota service article comparison; Honda exact parts diagram inspected; target vehicle video candidates lack inspected timestamps.",
+          "RepairCert NZ bulletin pages 7 and 10 visually reviewed for removed components, bent stud, thread and boot damage; independent Act Japan, Goo-net and PM Repair installed examples inspected.",
+          "Exact Camry Hybrid LE dealer cabin photo and independent ruler placement image reviewed; no complete free-play sequence verified."
+        ],
+        "remaining_gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-BALL-JOINT-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established.",
+      "initial_batch_id": "PB023",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Compatible OEM close-up and factory location reference available; exact installed wheel-well access remains unverified.",
+      "added_reference_ids": [
+        "PR0414",
+        "PR0416",
+        "PR0417"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-BALL-JOINT-PHOTO-LOC",
+        "batch_id": "PB023",
+        "priority": "P1",
+        "operation_id": "H-BALL-JOINT",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Both front lower control arm-to-knuckle ball joints and small rubber dust boots; distinguish steering tie-rod end. GHH431582/583 and front index GHH431587.",
+              "Front lower control arm to steering knuckle; rear joints if specified; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-BALL-JOINT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0187",
+              "PR0189",
+              "PC0033"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0187: Close-up of lower arm at knuckle beneath CV boot; split rubber and dark contamination around seam."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close-up of lower arm at knuckle beneath CV boot; split rubber and dark contamination around seam.",
+              "Exploded front suspension shows joint item 5 at outer end of lower arm 9/10, knuckle 3/4 and stabilizer 6/8."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Actual lower suspension ball-joint component, common sealed boot condition or visible damage; not a claim of identical assembly or fitment.",
+              "2021 AWD CVT catalog EX lists ball joint 51220-TLA-A51; checked LX AWD and EX-L AWD catalog listings same joint; actual trim unknown."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close-up of lower arm at knuckle beneath CV boot; split rubber and dark contamination around seam.",
+              "Exploded front suspension shows joint item 5 at outer end of lower arm 9/10, knuckle 3/4 and stabilizer 6/8."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0164",
+              "PS0166",
+              "PS0170"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://dekiteru.media/open/11670/img/11670_100_r45_free01_01_1_img.jpg.webp",
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/07658ddbc9ea8524f274c5c67b98e491.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact generation Honda and Camry Hybrid searches, OEM Honda EX/LX/EX-L AWD catalog and Toyota NAP Hybrid catalog cross-check; Honda diagram inspected. HRG pages 3–4 visually reviewed, lower boot not sufficiently visible.",
+              "Independent Japanese workshop photos for clean, split and separated joints inspected; RepairCert NZ page 10 bent stud reused.",
+              "Toyota XV70 chassis half-loaded article and separate Honda 18159 mechanical procedure checked; MOOG Ram/Jeep and 4Runner gauge imagery unsuitable for these specific tests."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0187",
+              "PR0189"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0187",
+          "PR0189"
+        ],
+        "candidate_reference_ids": [
+          "PC0033"
+        ],
+        "search_attempts": [
+          "Exact generation Honda and Camry Hybrid searches, OEM Honda EX/LX/EX-L AWD catalog and Toyota NAP Hybrid catalog cross-check; Honda diagram inspected. HRG pages 3–4 visually reviewed, lower boot not sufficiently visible.",
+          "Independent Japanese workshop photos for clean, split and separated joints inspected; RepairCert NZ page 10 bent stud reused.",
+          "Toyota XV70 chassis half-loaded article and separate Honda 18159 mechanical procedure checked; MOOG Ram/Jeep and 4Runner gauge imagery unsuitable for these specific tests."
+        ],
+        "remaining_gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-BALL-JOINT-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established.",
+      "initial_batch_id": "PB023",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Compatible OEM close-up and factory location reference available; exact installed wheel-well access remains unverified.",
+      "added_reference_ids": [
+        "PR0414",
+        "PR0416",
+        "PR0417"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-BALL-JOINT-PHOTO-ACCESS",
+        "batch_id": "PB023",
+        "priority": "P1",
+        "operation_id": "H-BALL-JOINT",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Both front lower control arm-to-knuckle ball joints and small rubber dust boots; distinguish steering tie-rod end. GHH431582/583 and front index GHH431587.",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-BALL-JOINT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0187",
+              "PR0189",
+              "PC0033"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0187: Close-up of lower arm at knuckle beneath CV boot; split rubber and dark contamination around seam."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close-up of lower arm at knuckle beneath CV boot; split rubber and dark contamination around seam.",
+              "Exploded front suspension shows joint item 5 at outer end of lower arm 9/10, knuckle 3/4 and stabilizer 6/8."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Actual lower suspension ball-joint component, common sealed boot condition or visible damage; not a claim of identical assembly or fitment.",
+              "2021 AWD CVT catalog EX lists ball joint 51220-TLA-A51; checked LX AWD and EX-L AWD catalog listings same joint; actual trim unknown."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close-up of lower arm at knuckle beneath CV boot; split rubber and dark contamination around seam.",
+              "Exploded front suspension shows joint item 5 at outer end of lower arm 9/10, knuckle 3/4 and stabilizer 6/8."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0164",
+              "PS0166",
+              "PS0170"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://dekiteru.media/open/11670/img/11670_100_r45_free01_01_1_img.jpg.webp",
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/07658ddbc9ea8524f274c5c67b98e491.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact generation Honda and Camry Hybrid searches, OEM Honda EX/LX/EX-L AWD catalog and Toyota NAP Hybrid catalog cross-check; Honda diagram inspected. HRG pages 3–4 visually reviewed, lower boot not sufficiently visible.",
+              "Independent Japanese workshop photos for clean, split and separated joints inspected; RepairCert NZ page 10 bent stud reused.",
+              "Toyota XV70 chassis half-loaded article and separate Honda 18159 mechanical procedure checked; MOOG Ram/Jeep and 4Runner gauge imagery unsuitable for these specific tests."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0187",
+              "PR0189"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0187",
+          "PR0189"
+        ],
+        "candidate_reference_ids": [
+          "PC0033"
+        ],
+        "search_attempts": [
+          "Exact generation Honda and Camry Hybrid searches, OEM Honda EX/LX/EX-L AWD catalog and Toyota NAP Hybrid catalog cross-check; Honda diagram inspected. HRG pages 3–4 visually reviewed, lower boot not sufficiently visible.",
+          "Independent Japanese workshop photos for clean, split and separated joints inspected; RepairCert NZ page 10 bent stud reused.",
+          "Toyota XV70 chassis half-loaded article and separate Honda 18159 mechanical procedure checked; MOOG Ram/Jeep and 4Runner gauge imagery unsuitable for these specific tests."
+        ],
+        "remaining_gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-TIE-ROD-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements.",
+      "initial_batch_id": "PB022",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Factory drawings establish geometry; exact installed tie rod and inner linkage photograph still missing.",
+      "added_reference_ids": [
+        "PR0416"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-TIE-ROD-PHOTO-LOC",
+        "batch_id": "PB022",
+        "priority": "P1",
+        "operation_id": "H-TIE-ROD",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Left/right outer tie-rod ball joint at steering knuckle; rod and locknut toward inner rack boot. GHH431082 shows outer joint, locknut and boot.",
+              "From rack bellows to steering knuckle behind front wheels; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-TIE-ROD.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0161",
+              "PR0162",
+              "PR0177",
+              "PC0030"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0177: Wide close-up shows slender cast steering link leading to joint at wheel, black boot and securing nut; separate CV axle boot and brake rotor visible. Boot surface glossy; hidden condition not established."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exploded diagram with rack casting, motor, mount bolts 22, stiffeners 5/6, bellows 2, clamp 4, clips 3, tie rods 9/10.",
+              "Technical illustration shows rack with both tie rods above front subframe, mounting bolts and stiffeners.",
+              "Wide close-up shows slender cast steering link leading to joint at wheel, black boot and securing nut; separate CV axle boot and brake rotor visible. Boot surface glossy; hidden condition not established."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "2021 US EX AWD CVT catalog; unknown trim, same 1.5T AWD configuration but verify exact parts against VIN.",
+              "2017–18 Honda CR-V generation orientation, 2021 catalog also shows stiffeners; not confirmed identical parts.",
+              "Photograph shows generic rack-and-pinion linkage or dust boot condition common to both target vehicles; no fitment equivalence asserted."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exploded diagram with rack casting, motor, mount bolts 22, stiffeners 5/6, bellows 2, clamp 4, clips 3, tie rods 9/10.",
+              "Technical illustration shows rack with both tie rods above front subframe, mounting bolts and stiffeners.",
+              "Wide close-up shows slender cast steering link leading to joint at wheel, black boot and securing nut; separate CV axle boot and brake rotor visible. Boot surface glossy; hidden condition not established."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0143",
+              "PS0144",
+              "PS0155",
+              "PS0161"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/82d136574dfeb60758534154ba275190.png",
+              "https://static.oemdtc.com/Uploads/A18-103-06.jpg",
+              "https://static.wixstatic.com/media/aafa7d_b9ad1d36db8847c2ac018395bb150d64~mv2.jpg/v1/fill/w_1000%2Ch_750%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/aafa7d_b9ad1d36db8847c2ac018395bb150d64~mv2.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact-generation Camry Hybrid and CR-V tie rod photo searches and Toyota service article comparison; Honda exact parts diagram inspected; target vehicle video candidates lack inspected timestamps.",
+              "RepairCert NZ bulletin pages 7 and 10 visually reviewed for removed components, bent stud, thread and boot damage; independent Act Japan, Goo-net and PM Repair installed examples inspected.",
+              "Exact Camry Hybrid LE dealer cabin photo and independent ruler placement image reviewed; no complete free-play sequence verified."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0161",
+              "PR0162",
+              "PR0177"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0161",
+          "PR0162",
+          "PR0177"
+        ],
+        "candidate_reference_ids": [
+          "PC0030"
+        ],
+        "search_attempts": [
+          "Exact-generation Camry Hybrid and CR-V tie rod photo searches and Toyota service article comparison; Honda exact parts diagram inspected; target vehicle video candidates lack inspected timestamps.",
+          "RepairCert NZ bulletin pages 7 and 10 visually reviewed for removed components, bent stud, thread and boot damage; independent Act Japan, Goo-net and PM Repair installed examples inspected.",
+          "Exact Camry Hybrid LE dealer cabin photo and independent ruler placement image reviewed; no complete free-play sequence verified."
+        ],
+        "remaining_gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-TIE-ROD-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements.",
+      "initial_batch_id": "PB022",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Factory drawings establish geometry; exact installed tie rod and inner linkage photograph still missing.",
+      "added_reference_ids": [
+        "PR0416"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-TIE-ROD-PHOTO-ACCESS",
+        "batch_id": "PB022",
+        "priority": "P1",
+        "operation_id": "H-TIE-ROD",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Left/right outer tie-rod ball joint at steering knuckle; rod and locknut toward inner rack boot. GHH431082 shows outer joint, locknut and boot.",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-TIE-ROD.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0161",
+              "PR0177",
+              "PC0030"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0177: Wide close-up shows slender cast steering link leading to joint at wheel, black boot and securing nut; separate CV axle boot and brake rotor visible. Boot surface glossy; hidden condition not established."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exploded diagram with rack casting, motor, mount bolts 22, stiffeners 5/6, bellows 2, clamp 4, clips 3, tie rods 9/10.",
+              "Wide close-up shows slender cast steering link leading to joint at wheel, black boot and securing nut; separate CV axle boot and brake rotor visible. Boot surface glossy; hidden condition not established."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "2021 US EX AWD CVT catalog; unknown trim, same 1.5T AWD configuration but verify exact parts against VIN.",
+              "Photograph shows generic rack-and-pinion linkage or dust boot condition common to both target vehicles; no fitment equivalence asserted."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exploded diagram with rack casting, motor, mount bolts 22, stiffeners 5/6, bellows 2, clamp 4, clips 3, tie rods 9/10.",
+              "Wide close-up shows slender cast steering link leading to joint at wheel, black boot and securing nut; separate CV axle boot and brake rotor visible. Boot surface glossy; hidden condition not established."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0143",
+              "PS0155",
+              "PS0161"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/82d136574dfeb60758534154ba275190.png",
+              "https://static.wixstatic.com/media/aafa7d_b9ad1d36db8847c2ac018395bb150d64~mv2.jpg/v1/fill/w_1000%2Ch_750%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/aafa7d_b9ad1d36db8847c2ac018395bb150d64~mv2.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact-generation Camry Hybrid and CR-V tie rod photo searches and Toyota service article comparison; Honda exact parts diagram inspected; target vehicle video candidates lack inspected timestamps.",
+              "RepairCert NZ bulletin pages 7 and 10 visually reviewed for removed components, bent stud, thread and boot damage; independent Act Japan, Goo-net and PM Repair installed examples inspected.",
+              "Exact Camry Hybrid LE dealer cabin photo and independent ruler placement image reviewed; no complete free-play sequence verified."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0161",
+              "PR0177"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0161",
+          "PR0177"
+        ],
+        "candidate_reference_ids": [
+          "PC0030"
+        ],
+        "search_attempts": [
+          "Exact-generation Camry Hybrid and CR-V tie rod photo searches and Toyota service article comparison; Honda exact parts diagram inspected; target vehicle video candidates lack inspected timestamps.",
+          "RepairCert NZ bulletin pages 7 and 10 visually reviewed for removed components, bent stud, thread and boot damage; independent Act Japan, Goo-net and PM Repair installed examples inspected.",
+          "Exact Camry Hybrid LE dealer cabin photo and independent ruler placement image reviewed; no complete free-play sequence verified."
+        ],
+        "remaining_gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-BALL-JOINT-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established.",
+      "initial_batch_id": "PB023",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by verified compatible-assembly photographic references",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0413"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-BALL-JOINT-PHOTO-DETAIL1",
+        "batch_id": "PB023",
+        "priority": "P1",
+        "operation_id": "T-BALL-JOINT",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Front lower ball joint boot",
+              "Front lower control arm to steering knuckle; rear joints if specified"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-BALL-JOINT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0185",
+              "PR0186",
+              "PR0187",
+              "PR0190",
+              "PC0032"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0185: Black continuous boot fitted on lower arm, stud protrudes above. No visible split at the boot. The joint is disconnected for service.",
+              "PR0186: Black rubber boot fitted around stud, continuous folds and seating lip visible. Joint disconnected from knuckle.",
+              "PR0187: Close-up of lower arm at knuckle beneath CV boot; split rubber and dark contamination around seam.",
+              "PR0190: Off-car cast triangular flange, two studs and threaded hole, black boot, castellated nut and cotter pin."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black continuous boot fitted on lower arm, stud protrudes above. No visible split at the boot. The joint is disconnected for service.",
+              "Black rubber boot fitted around stud, continuous folds and seating lip visible. Joint disconnected from knuckle.",
+              "Close-up of lower arm at knuckle beneath CV boot; split rubber and dark contamination around seam.",
+              "Off-car cast triangular flange, two studs and threaded hole, black boot, castellated nut and cotter pin."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Actual lower suspension ball-joint component, common sealed boot condition or visible damage; not a claim of identical assembly or fitment.",
+              "Actual lower suspension ball-joint component, common sealed boot condition or visible damage; not a claim of identical assembly or fitment.",
+              "Actual lower suspension ball-joint component, common sealed boot condition or visible damage; not a claim of identical assembly or fitment.",
+              "Seller labels AXVH70 and OE 43330-19275. Parts catalog variants and international donor prevent exact US vehicle fitment claim."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black continuous boot fitted on lower arm, stud protrudes above. No visible split at the boot. The joint is disconnected for service.",
+              "Black rubber boot fitted around stud, continuous folds and seating lip visible. Joint disconnected from knuckle.",
+              "Close-up of lower arm at knuckle beneath CV boot; split rubber and dark contamination around seam.",
+              "Off-car cast triangular flange, two studs and threaded hole, black boot, castellated nut and cotter pin."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0162",
+              "PS0163",
+              "PS0164",
+              "PS0167",
+              "PS0169"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://stat.ameba.jp/user_images/20220917/17/nakajimajikou1339/0a/f3/j/o0600045015175917699.jpg",
+              "https://cdn.snsimg.carview.co.jp/minkara/note/000/008/289/847/8289847/p10.jpg?ct=334a9cd34a67",
+              "https://dekiteru.media/open/11670/img/11670_100_r45_free01_01_1_img.jpg.webp",
+              "https://www.j-grab.com/cdn/shop/files/158_800x.png?v=1734360911"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact generation Honda and Camry Hybrid searches, OEM Honda EX/LX/EX-L AWD catalog and Toyota NAP Hybrid catalog cross-check; Honda diagram inspected. HRG pages 3–4 visually reviewed, lower boot not sufficiently visible.",
+              "Independent Japanese workshop photos for clean, split and separated joints inspected; RepairCert NZ page 10 bent stud reused.",
+              "Toyota XV70 chassis half-loaded article and separate Honda 18159 mechanical procedure checked; MOOG Ram/Jeep and 4Runner gauge imagery unsuitable for these specific tests."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0185",
+              "PR0186",
+              "PR0187",
+              "PR0190"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0185",
+          "PR0186",
+          "PR0187",
+          "PR0190"
+        ],
+        "candidate_reference_ids": [
+          "PC0032"
+        ],
+        "search_attempts": [
+          "Exact generation Honda and Camry Hybrid searches, OEM Honda EX/LX/EX-L AWD catalog and Toyota NAP Hybrid catalog cross-check; Honda diagram inspected. HRG pages 3–4 visually reviewed, lower boot not sufficiently visible.",
+          "Independent Japanese workshop photos for clean, split and separated joints inspected; RepairCert NZ page 10 bent stud reused.",
+          "Toyota XV70 chassis half-loaded article and separate Honda 18159 mechanical procedure checked; MOOG Ram/Jeep and 4Runner gauge imagery unsuitable for these specific tests."
+        ],
+        "remaining_gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-BALL-JOINT-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established.",
+      "initial_batch_id": "PB023",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by verified compatible-assembly photographic references",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0414"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-BALL-JOINT-PHOTO-DETAIL1",
+        "batch_id": "PB023",
+        "priority": "P1",
+        "operation_id": "H-BALL-JOINT",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Front lower ball joint and boot",
+              "Front lower control arm to steering knuckle; rear joints if specified"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-BALL-JOINT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0185",
+              "PR0186",
+              "PR0187",
+              "PR0189",
+              "PC0033"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0185: Black continuous boot fitted on lower arm, stud protrudes above. No visible split at the boot. The joint is disconnected for service.",
+              "PR0186: Black rubber boot fitted around stud, continuous folds and seating lip visible. Joint disconnected from knuckle.",
+              "PR0187: Close-up of lower arm at knuckle beneath CV boot; split rubber and dark contamination around seam."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black continuous boot fitted on lower arm, stud protrudes above. No visible split at the boot. The joint is disconnected for service.",
+              "Black rubber boot fitted around stud, continuous folds and seating lip visible. Joint disconnected from knuckle.",
+              "Close-up of lower arm at knuckle beneath CV boot; split rubber and dark contamination around seam.",
+              "Exploded front suspension shows joint item 5 at outer end of lower arm 9/10, knuckle 3/4 and stabilizer 6/8."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Actual lower suspension ball-joint component, common sealed boot condition or visible damage; not a claim of identical assembly or fitment.",
+              "Actual lower suspension ball-joint component, common sealed boot condition or visible damage; not a claim of identical assembly or fitment.",
+              "Actual lower suspension ball-joint component, common sealed boot condition or visible damage; not a claim of identical assembly or fitment.",
+              "2021 AWD CVT catalog EX lists ball joint 51220-TLA-A51; checked LX AWD and EX-L AWD catalog listings same joint; actual trim unknown."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black continuous boot fitted on lower arm, stud protrudes above. No visible split at the boot. The joint is disconnected for service.",
+              "Black rubber boot fitted around stud, continuous folds and seating lip visible. Joint disconnected from knuckle.",
+              "Close-up of lower arm at knuckle beneath CV boot; split rubber and dark contamination around seam.",
+              "Exploded front suspension shows joint item 5 at outer end of lower arm 9/10, knuckle 3/4 and stabilizer 6/8."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0162",
+              "PS0163",
+              "PS0164",
+              "PS0166",
+              "PS0170"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://stat.ameba.jp/user_images/20220917/17/nakajimajikou1339/0a/f3/j/o0600045015175917699.jpg",
+              "https://cdn.snsimg.carview.co.jp/minkara/note/000/008/289/847/8289847/p10.jpg?ct=334a9cd34a67",
+              "https://dekiteru.media/open/11670/img/11670_100_r45_free01_01_1_img.jpg.webp",
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/07658ddbc9ea8524f274c5c67b98e491.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact generation Honda and Camry Hybrid searches, OEM Honda EX/LX/EX-L AWD catalog and Toyota NAP Hybrid catalog cross-check; Honda diagram inspected. HRG pages 3–4 visually reviewed, lower boot not sufficiently visible.",
+              "Independent Japanese workshop photos for clean, split and separated joints inspected; RepairCert NZ page 10 bent stud reused.",
+              "Toyota XV70 chassis half-loaded article and separate Honda 18159 mechanical procedure checked; MOOG Ram/Jeep and 4Runner gauge imagery unsuitable for these specific tests."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0185",
+              "PR0186",
+              "PR0187",
+              "PR0189"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0185",
+          "PR0186",
+          "PR0187",
+          "PR0189"
+        ],
+        "candidate_reference_ids": [
+          "PC0033"
+        ],
+        "search_attempts": [
+          "Exact generation Honda and Camry Hybrid searches, OEM Honda EX/LX/EX-L AWD catalog and Toyota NAP Hybrid catalog cross-check; Honda diagram inspected. HRG pages 3–4 visually reviewed, lower boot not sufficiently visible.",
+          "Independent Japanese workshop photos for clean, split and separated joints inspected; RepairCert NZ page 10 bent stud reused.",
+          "Toyota XV70 chassis half-loaded article and separate Honda 18159 mechanical procedure checked; MOOG Ram/Jeep and 4Runner gauge imagery unsuitable for these specific tests."
+        ],
+        "remaining_gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-TIE-ROD-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements.",
+      "initial_batch_id": "PB022",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "OEM outer joint photograph verified; installed tie rod, locknut and inner linkage routing still lack matching photographs.",
+      "added_reference_ids": [
+        "PR0415"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-TIE-ROD-PHOTO-DETAIL1",
+        "batch_id": "PB022",
+        "priority": "P1",
+        "operation_id": "T-TIE-ROD",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Outer tie rod and dust boot, inner link location",
+              "From rack bellows to steering knuckle behind front wheels"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-TIE-ROD.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0176",
+              "PR0177",
+              "PR0178",
+              "PR0179",
+              "PC0029"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0176: Off-car inner rod with ball housing and threaded shaft, separate outer ball joint with intact dust boot and nut, accordion bellows alongside.",
+              "PR0177: Wide close-up shows slender cast steering link leading to joint at wheel, black boot and securing nut; separate CV axle boot and brake rotor visible. Boot surface glossy; hidden condition not established.",
+              "PR0178: Installed joint beside rotor and CV axle; rubber boot has irregular split-looking mark at upper edge. Depth not established.",
+              "PR0179: Detached joint stud and housing; large split in dusty rubber boot, contamination at opening. This is already a damaged boot, not necessarily a minor condition."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Off-car inner rod with ball housing and threaded shaft, separate outer ball joint with intact dust boot and nut, accordion bellows alongside.",
+              "Wide close-up shows slender cast steering link leading to joint at wheel, black boot and securing nut; separate CV axle boot and brake rotor visible. Boot surface glossy; hidden condition not established.",
+              "Installed joint beside rotor and CV axle; rubber boot has irregular split-looking mark at upper edge. Depth not established.",
+              "Detached joint stud and housing; large split in dusty rubber boot, contamination at opening. This is already a damaged boot, not necessarily a minor condition."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Photograph shows generic rack-and-pinion linkage or dust boot condition common to both target vehicles; no fitment equivalence asserted.",
+              "Photograph shows generic rack-and-pinion linkage or dust boot condition common to both target vehicles; no fitment equivalence asserted.",
+              "Photograph shows generic rack-and-pinion linkage or dust boot condition common to both target vehicles; no fitment equivalence asserted.",
+              "Photograph shows generic rack-and-pinion linkage or dust boot condition common to both target vehicles; no fitment equivalence asserted."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Off-car inner rod with ball housing and threaded shaft, separate outer ball joint with intact dust boot and nut, accordion bellows alongside.",
+              "Wide close-up shows slender cast steering link leading to joint at wheel, black boot and securing nut; separate CV axle boot and brake rotor visible. Boot surface glossy; hidden condition not established.",
+              "Installed joint beside rotor and CV axle; rubber boot has irregular split-looking mark at upper edge. Depth not established.",
+              "Detached joint stud and housing; large split in dusty rubber boot, contamination at opening. This is already a damaged boot, not necessarily a minor condition."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0147",
+              "PS0155",
+              "PS0156",
+              "PS0157",
+              "PS0160"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "Page 7, Image 8",
+              "https://static.wixstatic.com/media/aafa7d_b9ad1d36db8847c2ac018395bb150d64~mv2.jpg/v1/fill/w_1000%2Ch_750%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/aafa7d_b9ad1d36db8847c2ac018395bb150d64~mv2.jpg",
+              "https://image.jimcdn.com/cdn-cgi/image/width%3D4000%2Cheight%3D3000%2Cfit%3Dcontain%2Cformat%3Djpg%2C/app/cms/storage/image/path/s7d3eaa4b3040a965/image/i1d20d43e38ee0f2d/version/1660781257/%E5%8A%A3%E5%8C%96%E3%81%97%E3%81%9F%E3%82%BF%E3%82%A4%E3%83%AD%E3%83%83%E3%83%89%E3%82%A8%E3%83%B3%E3%83%89%E3%81%AE6%E3%81%A4%E3%81%AE%E7%97%87%E7%8A%B6.jpg",
+              "https://picture1.goo-net.com/shop/073/0730147/M/0730147_20191215113352_706_P_Pit_Blog_02.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact-generation Camry Hybrid and CR-V tie rod photo searches and Toyota service article comparison; Honda exact parts diagram inspected; target vehicle video candidates lack inspected timestamps.",
+              "RepairCert NZ bulletin pages 7 and 10 visually reviewed for removed components, bent stud, thread and boot damage; independent Act Japan, Goo-net and PM Repair installed examples inspected.",
+              "Exact Camry Hybrid LE dealer cabin photo and independent ruler placement image reviewed; no complete free-play sequence verified."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0176",
+              "PR0177",
+              "PR0178",
+              "PR0179"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0176",
+          "PR0177",
+          "PR0178",
+          "PR0179"
+        ],
+        "candidate_reference_ids": [
+          "PC0029"
+        ],
+        "search_attempts": [
+          "Exact-generation Camry Hybrid and CR-V tie rod photo searches and Toyota service article comparison; Honda exact parts diagram inspected; target vehicle video candidates lack inspected timestamps.",
+          "RepairCert NZ bulletin pages 7 and 10 visually reviewed for removed components, bent stud, thread and boot damage; independent Act Japan, Goo-net and PM Repair installed examples inspected.",
+          "Exact Camry Hybrid LE dealer cabin photo and independent ruler placement image reviewed; no complete free-play sequence verified."
+        ],
+        "remaining_gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-TIE-ROD-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements.",
+      "initial_batch_id": "PB022",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Factory drawings establish geometry; exact installed tie rod and inner linkage photograph still missing.",
+      "added_reference_ids": [
+        "PR0416"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-TIE-ROD-PHOTO-DETAIL1",
+        "batch_id": "PB022",
+        "priority": "P1",
+        "operation_id": "H-TIE-ROD",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Outer tie rod and dust boot, inner link location",
+              "Inner/outer steering tie rods to front knuckles"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-TIE-ROD.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0161",
+              "PR0162",
+              "PR0176",
+              "PR0177",
+              "PR0178",
+              "PR0179",
+              "PC0030"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0176: Off-car inner rod with ball housing and threaded shaft, separate outer ball joint with intact dust boot and nut, accordion bellows alongside.",
+              "PR0177: Wide close-up shows slender cast steering link leading to joint at wheel, black boot and securing nut; separate CV axle boot and brake rotor visible. Boot surface glossy; hidden condition not established.",
+              "PR0178: Installed joint beside rotor and CV axle; rubber boot has irregular split-looking mark at upper edge. Depth not established.",
+              "PR0179: Detached joint stud and housing; large split in dusty rubber boot, contamination at opening. This is already a damaged boot, not necessarily a minor condition."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exploded diagram with rack casting, motor, mount bolts 22, stiffeners 5/6, bellows 2, clamp 4, clips 3, tie rods 9/10.",
+              "Technical illustration shows rack with both tie rods above front subframe, mounting bolts and stiffeners.",
+              "Off-car inner rod with ball housing and threaded shaft, separate outer ball joint with intact dust boot and nut, accordion bellows alongside.",
+              "Wide close-up shows slender cast steering link leading to joint at wheel, black boot and securing nut; separate CV axle boot and brake rotor visible. Boot surface glossy; hidden condition not established.",
+              "Installed joint beside rotor and CV axle; rubber boot has irregular split-looking mark at upper edge. Depth not established.",
+              "Detached joint stud and housing; large split in dusty rubber boot, contamination at opening. This is already a damaged boot, not necessarily a minor condition."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "2021 US EX AWD CVT catalog; unknown trim, same 1.5T AWD configuration but verify exact parts against VIN.",
+              "2017–18 Honda CR-V generation orientation, 2021 catalog also shows stiffeners; not confirmed identical parts.",
+              "Photograph shows generic rack-and-pinion linkage or dust boot condition common to both target vehicles; no fitment equivalence asserted.",
+              "Photograph shows generic rack-and-pinion linkage or dust boot condition common to both target vehicles; no fitment equivalence asserted.",
+              "Photograph shows generic rack-and-pinion linkage or dust boot condition common to both target vehicles; no fitment equivalence asserted.",
+              "Photograph shows generic rack-and-pinion linkage or dust boot condition common to both target vehicles; no fitment equivalence asserted."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exploded diagram with rack casting, motor, mount bolts 22, stiffeners 5/6, bellows 2, clamp 4, clips 3, tie rods 9/10.",
+              "Technical illustration shows rack with both tie rods above front subframe, mounting bolts and stiffeners.",
+              "Off-car inner rod with ball housing and threaded shaft, separate outer ball joint with intact dust boot and nut, accordion bellows alongside.",
+              "Wide close-up shows slender cast steering link leading to joint at wheel, black boot and securing nut; separate CV axle boot and brake rotor visible. Boot surface glossy; hidden condition not established.",
+              "Installed joint beside rotor and CV axle; rubber boot has irregular split-looking mark at upper edge. Depth not established.",
+              "Detached joint stud and housing; large split in dusty rubber boot, contamination at opening. This is already a damaged boot, not necessarily a minor condition."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0143",
+              "PS0144",
+              "PS0147",
+              "PS0155",
+              "PS0156",
+              "PS0157",
+              "PS0161"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/82d136574dfeb60758534154ba275190.png",
+              "https://static.oemdtc.com/Uploads/A18-103-06.jpg",
+              "Page 7, Image 8",
+              "https://static.wixstatic.com/media/aafa7d_b9ad1d36db8847c2ac018395bb150d64~mv2.jpg/v1/fill/w_1000%2Ch_750%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/aafa7d_b9ad1d36db8847c2ac018395bb150d64~mv2.jpg",
+              "https://image.jimcdn.com/cdn-cgi/image/width%3D4000%2Cheight%3D3000%2Cfit%3Dcontain%2Cformat%3Djpg%2C/app/cms/storage/image/path/s7d3eaa4b3040a965/image/i1d20d43e38ee0f2d/version/1660781257/%E5%8A%A3%E5%8C%96%E3%81%97%E3%81%9F%E3%82%BF%E3%82%A4%E3%83%AD%E3%83%83%E3%83%89%E3%82%A8%E3%83%B3%E3%83%89%E3%81%AE6%E3%81%A4%E3%81%AE%E7%97%87%E7%8A%B6.jpg",
+              "https://picture1.goo-net.com/shop/073/0730147/M/0730147_20191215113352_706_P_Pit_Blog_02.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact-generation Camry Hybrid and CR-V tie rod photo searches and Toyota service article comparison; Honda exact parts diagram inspected; target vehicle video candidates lack inspected timestamps.",
+              "RepairCert NZ bulletin pages 7 and 10 visually reviewed for removed components, bent stud, thread and boot damage; independent Act Japan, Goo-net and PM Repair installed examples inspected.",
+              "Exact Camry Hybrid LE dealer cabin photo and independent ruler placement image reviewed; no complete free-play sequence verified."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0161",
+              "PR0162",
+              "PR0176",
+              "PR0177",
+              "PR0178",
+              "PR0179"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0161",
+          "PR0162",
+          "PR0176",
+          "PR0177",
+          "PR0178",
+          "PR0179"
+        ],
+        "candidate_reference_ids": [
+          "PC0030"
+        ],
+        "search_attempts": [
+          "Exact-generation Camry Hybrid and CR-V tie rod photo searches and Toyota service article comparison; Honda exact parts diagram inspected; target vehicle video candidates lack inspected timestamps.",
+          "RepairCert NZ bulletin pages 7 and 10 visually reviewed for removed components, bent stud, thread and boot damage; independent Act Japan, Goo-net and PM Repair installed examples inspected.",
+          "Exact Camry Hybrid LE dealer cabin photo and independent ruler placement image reviewed; no complete free-play sequence verified."
+        ],
+        "remaining_gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    }
+  ],
+  "search_attempts": [
+    "Direct OEM product photos visually inspected for intact boots and mounting geometry; fitment checked in both catalogs. Combined with existing universal deterioration photos and factory figures; only joint detail requirements fully covered, not access.",
+    "Honda 22-053 PDF pages 21–22 and HRG installation PDF page 4 screenshot inspected. Lift kit installation is supplemental orientation only.",
+    "Video candidate frames unavailable; mismatched prior-generation and unknown donor listings excluded."
+  ],
+  "verification": {
+    "all_items_addressed": true,
+    "actual_visuals_reviewed": true,
+    "original_research_preserved": true,
+    "no_adequate_requirements_reopened": true,
+    "residual_gaps_preserved": true
+  }
+}

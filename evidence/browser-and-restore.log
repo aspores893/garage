@@ -1,0 +1,41 @@
+Applied 001_initial.sql
+Applied 002_stock.sql
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42P07',
+  message: 'relation "garage_migrations" already exists, skipping',
+  file: 'parse_utilcmd.c',
+  line: '207',
+  routine: 'transformCreateStmt'
+}
+$ playwright test
+
+Running 6 tests using 1 worker
+
+(node:317) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:317) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/garage.spec.ts:12:5 › local access without sign-in, readiness, and typed input validation (512ms)
+  ✓  2 tests/garage.spec.ts:18:5 › Honda B167, persistence, photo conversion, PDF revision and vehicle isolation (5.9s)
+  ✓  3 tests/garage.spec.ts:76:5 › API integration rejects an out-of-range result and makes repeated completion idempotent (399ms)
+  ✓  4 tests/garage.spec.ts:94:5 › captures live mobile, tablet and desktop widths with both themes and checks accessibility (1.8s)
+  ✓  5 tests/garage.spec.ts:118:5 › historical positions, replacement grouping and stock consumption are isolated and repeatable (471ms)
+  ✓  6 tests/garage.spec.ts:151:5 › mobile recording advances one position at a time and preserves an uninspected corner (1.3s)
+
+  6 passed (11.9s)
+database.dump: OK
+media.tar: OK
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42P07',
+  message: 'relation "garage_migrations" already exists, skipping',
+  file: 'parse_utilcmd.c',
+  line: '207',
+  routine: 'transformCreateStmt'
+}
+Restored WebP served byte-for-byte.
+Restored PDF served byte-for-byte.
+Restored 6 sessions; media volume comparison passed.

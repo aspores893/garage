@@ -1,0 +1,349 @@
+{
+  "scope": "Targeted mechanical accuracy audit, no new repair scope; source-reviewed actions only, not whole-library certification.",
+  "changes": [
+    {
+      "operation_id": "H-TRANS-FLUID",
+      "step_id": "H-TRANS-FLUID-P01-STEP-02",
+      "before": "Use a level lift; professional recommended.",
+      "after": "Dealer service required by Honda owner manual p584; use a level approved lift. Do not present this as an owner DIY option.",
+      "sources": [
+        "H-OM",
+        "H-OFFLINE-20249"
+      ]
+    },
+    {
+      "operation_id": "H-TRANS-FLUID",
+      "step_id": "H-TRANS-FLUID-P01-STEP-04",
+      "before": "Warm engine at about 3000 rpm until fan operates, then stop; heed cool-engine drain warning and protect against hot components.",
+      "after": "Factory sequence: warm engine at about 3000 rpm without load until fan operates, then switch OFF. The article also cautions to drain when the engine is cool; technician must allow safe handling and avoid burns before removing plug.",
+      "sources": [
+        "H-OFFLINE-20249"
+      ]
+    },
+    {
+      "operation_id": "H-TRANS-FLUID",
+      "step_id": "H-TRANS-FLUID-P01-STEP-15",
+      "before": "No drip: check for leaks and rectify before adding fluid through filler cap and rechecking.",
+      "after": "No drip: inspect for and correct leaks. Temporarily reinstall check bolt and washer before lowering; add HCF-2 via filler, replace filler cap lever toward front, raise on approved level lift, repeat the full selector sequence and immediately recheck. Repeat until gradual drip.",
+      "sources": [
+        "H-OFFLINE-20250"
+      ]
+    },
+    {
+      "operation_id": "H-TRANS-FLUID",
+      "step_id": "H-TRANS-FLUID-P01-STEP-18",
+      "before": "Restore covers; check leaks/normal operation and record/reset code only when complete.",
+      "after": "Restore covers; verify leaks and normal operation. If code 3 was indicated, reset only that completed item; if service was performed before it was indicated, dealer uses HDS individual-item reset per 20249. Record original code, actual service and reset outcome.",
+      "sources": [
+        "H-OFFLINE-20249",
+        "H-OFFLINE-20250",
+        "H-OM"
+      ]
+    },
+    {
+      "operation_id": "H-DIFF-FLUID",
+      "step_id": "H-DIFF-FLUID-P01-STEP-02-02",
+      "before": "Add Honda DPSF-II through filler until fluid reaches lower edge of opening; nominal 1.2 L, actual level controls. Fit fresh filler washer, torque 47 N·m.",
+      "after": "Fill Honda DPSF-II to lower edge of filler opening. Factory 20206 gives 1.2 L (1.3 US qt); owner specification gives 1.247 L (1.32 US qt). Treat both as references, not fixed dose. Install fresh filler washer and torque 47 N·m.",
+      "sources": [
+        "H-OFFLINE-20206",
+        "H-SPEC"
+      ]
+    },
+    {
+      "operation_id": "H-DIFF-FLUID",
+      "step_id": "H-DIFF-FLUID-P01-STEP-03",
+      "before": "Qualified-shop post-service check only: block all wheels, apply parking brake, perform four engine idle/start-stop cycles (>6 seconds each) and four controlled D-mode brake-held accelerator applications (2 seconds each) per article 20206. Do not attempt driveway test; if AWD warning appears, service diagnosis.",
+      "after": "Qualified-shop post-service test only, with vehicle grounded and all wheels blocked, parking brake applied and service brake held for D-mode portion: follow article 20206 four start/idle (>6 s)/stop cycles and four controlled D-mode accelerator applications (2 s each) followed by idle. Use ventilation and secure test area; never perform from underneath. AWD indicator must remain off.",
+      "sources": [
+        "H-OFFLINE-20206"
+      ]
+    },
+    {
+      "operation_id": "H-DIFF-FLUID",
+      "step_id": "H-DIFF-FLUID-P01-STEP-04",
+      "before": "Confirm level and no leakage, record volume, washers and torques; reset code 6 only after full completion.",
+      "after": "Confirm no leakage and record actual refill, washers, torques and post-service check. If code 6 indicated reset it; if off-cycle, dealer uses HDS individual-item reset per 20206.",
+      "sources": [
+        "H-OFFLINE-20206"
+      ]
+    },
+    {
+      "operation_id": "H-PADS",
+      "step_id": "H-PADS-P01-STEP-06",
+      "before": "Inspect rotor, caliper and hoses through separate records. For formal measurements requiring pad removal or isolation, arrange qualified shop and record actual readings.",
+      "after": "US factory maintenance main item B (17445) calls for pad and disc wear/thickness, damage and crack checks. A visual preview is useful but hidden lining or missing required thickness readings must be completed by a qualified technician. Record actual inner and outer readings and refer to H-ROTORS and H-CALIPER.",
+      "sources": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-17537",
+        "H-OFFLINE-17543"
+      ]
+    },
+    {
+      "operation_id": "H-ROTORS",
+      "step_id": "H-ROTORS-P01-STEP-03",
+      "before": "Determine whether manufacturer measured inspection is due or a defect warrants measurement; do not disassemble just to complete a routine visual check.",
+      "after": "Factory US B article 17445 specifies disc thickness, damage and cracks. Record a basic visual inspection separately; if required thickness cannot be obtained safely, arrange qualified measurement. Runout/parallelism formal checks are appropriate when indicated, not automatically a separate B requirement.",
+      "sources": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-17533",
+        "H-OFFLINE-17539"
+      ]
+    },
+    {
+      "operation_id": "H-CALIPER",
+      "step_id": "H-CALIPER-P01-STEP-05",
+      "before": "If required formal test is not accessible, arrange qualified evaluation; original factory technique is retained in the source-reviewed procedure notes.",
+      "after": "If required formal test is not accessible, arrange qualified evaluation; original factory technique is retained in the source-reviewed procedure notes. B factory article 17445 additionally calls for checking tightness of caliper mounting bolts; qualified shop identifies exact fastener and applicable torque. Do not tighten unknown bolts.",
+      "sources": [
+        "H-OFFLINE-17445"
+      ]
+    },
+    {
+      "operation_id": "H-SUSPENSION",
+      "step_id": "H-SUSPENSION-P01-STEP-03",
+      "before": "Record each position and visible defect. If a load-bearing component is loose/broken or vehicle unstable, do not drive. Visual check cannot establish loaded play or damper performance.",
+      "after": "Record each position and visible defect. If a load-bearing component is loose/broken or vehicle unstable, do not drive. Visual check cannot establish loaded play or damper performance. B factory article 17445 calls for suspension bolt tightness and ball joint boot condition. Qualified shop verifies designated hardware; do not apply guessed torque.",
+      "sources": [
+        "H-OFFLINE-17445"
+      ]
+    },
+    {
+      "operation_id": "H-CV-BOOT",
+      "step_id": "H-CV-BOOT-P01-STEP-06",
+      "before": "If inner or rear surfaces hidden, arrange shop access. Factory joint play test requires qualified safe setup; do not infer from visual condition.",
+      "after": "If inner or rear surfaces hidden, arrange shop access. Factory joint play test requires qualified safe setup; do not infer from visual condition. B factory article 17445 explicitly includes boot band tightness; loose or displaced clamp requires evaluation, not arbitrary tightening.",
+      "sources": [
+        "H-OFFLINE-17445"
+      ]
+    },
+    {
+      "operation_id": "H-BRAKE-LINE",
+      "step_id": "H-BRAKE-LINE-P01-STEP-05",
+      "before": "If required formal test is not accessible, arrange qualified evaluation; original factory technique is retained in the source-reviewed procedure notes.",
+      "after": "If required formal test is not accessible, arrange qualified evaluation; original factory technique is retained in the source-reviewed procedure notes. B factory article 17445 includes master cylinder and VSA modulator-control unit for damage/leakage; inspect accessible body and unions; shop checks hidden portions.",
+      "sources": [
+        "H-OFFLINE-17445"
+      ]
+    },
+    {
+      "operation_id": "H-EXHAUST",
+      "step_id": "H-EXHAUST-P01-STEP-05",
+      "before": "If required formal test is not accessible, arrange qualified evaluation; original factory technique is retained in the source-reviewed procedure notes.",
+      "after": "If required formal test is not accessible, arrange qualified evaluation; original factory technique is retained in the source-reviewed procedure notes. B factory article 17445 specifically includes catalytic-converter heat shields, pipes and muffler for damage, leaks and tightness; verify accessible shield/mount integrity, shop for uncertain hardware.",
+      "sources": [
+        "H-OFFLINE-17445"
+      ]
+    },
+    {
+      "operation_id": "H-OIL",
+      "step_id": "H-OIL-P01-STEP-02",
+      "before": "Warm engine according to factory procedure, then switch fully OFF. Work in ventilated area; allow hot components to become safe to handle.",
+      "after": "On level ground outdoors, in P or N with no load, warm at 3000 rpm until cooling fan comes on; turn engine OFF. Allow safe access before draining hot oil.",
+      "sources": [
+        "H-OFFLINE-18176"
+      ]
+    },
+    {
+      "operation_id": "H-OIL",
+      "step_id": "H-OIL-P01-STEP-13",
+      "before": "Reset maintenance display only after all represented work is completed, using the vehicle-specific reset record.",
+      "after": "Record actual service and indicated A/B before resetting. Reset only complete represented items. For engine oil replaced outside a Minder request, factory 18176 specifies HDS individual-item reset; have dealer perform it rather than erasing unrelated items.",
+      "sources": [
+        "H-OFFLINE-18176",
+        "H-OM"
+      ]
+    },
+    {
+      "operation_id": "H-OIL-LEVEL",
+      "step_id": "H-OIL-LEVEL-P01-STEP-01",
+      "before": "Park level, warm engine normally, switch vehicle fully OFF and wait at least 3 minutes.",
+      "after": "Park level; factory 18182 specifies engine warm at 3000 rpm no load until fan comes on, turn engine OFF, wait more than 3 minutes. Owner ordinary check may use warm engine and about three minutes; for formal factory check follow stricter condition.",
+      "sources": [
+        "H-OFFLINE-18182",
+        "H-OM"
+      ]
+    },
+    {
+      "operation_id": "T-AIR-FILTER",
+      "step_id": "T-AIR-FILTER-P01-STEP-05",
+      "before": "Remove loose dirt from dirty side with clean rag without introducing debris to clean side; seat correct element flat in original orientation.",
+      "after": "Clean loose debris from dirty side with clean rag, keeping clean intake free of debris. Install a NEW correctly fitted element for this scheduled replacement; seat its sealing edge flat in the original orientation. Reuse of old element does not complete replacement.",
+      "sources": [
+        "T-OFFLINE-24622"
+      ]
+    },
+    {
+      "operation_id": "T-AIR-FILTER",
+      "step_id": "T-AIR-FILTER-P01-STEP-04",
+      "before": "Inspect pleats for heavy loading, torn media, wetness or damaged rubber seal. Only OEM-style reusable element may be cleaned by factory downstream-side compressed-air method; otherwise replace per instructions.",
+      "after": "Inspect removed element for abnormal oil/water contamination, damage or debris on clean side. Scheduled replacement requires new element even if old element looks clean; use separate T-AIR-FILTER-INSPECT for permitted inspection/reuse.",
+      "sources": [
+        "T-OFFLINE-24621"
+      ]
+    },
+    {
+      "operation_id": "H-AIR-FILTER",
+      "step_id": "H-AIR-FILTER-P01-STEP-05",
+      "before": "Remove loose dirt from dirty side with clean rag without introducing debris to clean side; seat correct element flat in original orientation.",
+      "after": "Clean loose debris from dirty side with clean rag, keeping clean intake free of debris. Install a NEW correctly fitted element for this scheduled replacement; seat its sealing edge flat in the original orientation. Reuse of old element does not complete replacement.",
+      "sources": [
+        "H-OFFLINE-20540"
+      ]
+    },
+    {
+      "operation_id": "T-ENGINE-COOLANT",
+      "step_id": "T-ENGINE-COOLANT-P01-STEP-05",
+      "before": "Qualified leak test if required: article 26992 specifies 103 kPa test pressure; observe no drop. Ensure cold safe handling, no leak or warning and correct final level. Dispose of coolant safely.",
+      "after": "Factory replacement ends with coolant leak inspection per 26992; qualified technician uses 103 kPa specified test pressure and checks for pressure loss/leaks. Confirm level and caps after cold safe handling; no leak or warning; dispose safely. Do not release as complete if required test not performed.",
+      "sources": [
+        "T-OFFLINE-24619",
+        "T-OFFLINE-26992"
+      ]
+    },
+    {
+      "operation_id": "T-INVERTER-COOLANT",
+      "step_id": "T-INVERTER-COOLANT-P01-STEP-05",
+      "before": "Qualified leak test if required uses 122 kPa on inverter circuit per article 36323. Record cold level, actual quantity and disposal.",
+      "after": "Factory replacement ends with inverter coolant leak inspection per 36323: qualified technician uses 122 kPa specified test pressure; verify correct cold level, circulation, no leak or warnings, record actual quantity and disposal. Do not release as complete without required inspection.",
+      "sources": [
+        "T-OFFLINE-24616",
+        "T-OFFLINE-36323"
+      ]
+    },
+    {
+      "operation_id": "H-RESET",
+      "step_id": "H-RESET-P01-STEP-07",
+      "before": "No reset if partial A/B or 2/4 group remains incomplete.",
+      "after": "Never reset an incomplete represented A/B or subcode 2/4 group. For an independently performed off-cycle oil, CVT, differential or coolant service not requested by Minder, relevant factory service articles specify HDS individual-item reset. Record off-cycle service and dealer reset separately; do not erase unrelated due codes.",
+      "sources": [
+        "H-OFFLINE-17439",
+        "H-OFFLINE-17443",
+        "H-OFFLINE-18176",
+        "H-OFFLINE-20249",
+        "H-OFFLINE-20206",
+        "H-OFFLINE-20323"
+      ]
+    },
+    {
+      "operation_id": "H-PARK-BRAKE",
+      "step_id": "H-PARK-BRAKE-P01-STEP-03",
+      "before": "Rear caliper HDS maintenance mode is for pad service, not external code B inspection; never retract piston for this check.",
+      "after": "Rear caliper service mode is for pad service, not external functional check; never retract piston for this check. The US B table and exact KA article 17445 do not list a separate manual parking brake adjustment. Keep this as supporting guidance.",
+      "sources": [
+        "H-OFFLINE-17445"
+      ]
+    }
+  ],
+  "focused_reviewed_operations": [
+    "H-AIR-FILTER",
+    "H-BRAKE-FLUID",
+    "H-BRAKE-LINE",
+    "H-CALIPER",
+    "H-CV-BOOT",
+    "H-CVT-LEVEL",
+    "H-DIFF-FLUID",
+    "H-DIFF-LEVEL",
+    "H-ENGINE-COOLANT",
+    "H-EXHAUST",
+    "H-IDLE",
+    "H-OIL",
+    "H-OIL-FILTER",
+    "H-OIL-LEVEL",
+    "H-PADS",
+    "H-PARK-BRAKE",
+    "H-PLUGS",
+    "H-RESET",
+    "H-ROTATE",
+    "H-ROTORS",
+    "H-SUSPENSION",
+    "H-TPMS",
+    "H-TRANS-FLUID",
+    "T-AIR-FILTER",
+    "T-BRAKE-MEASURE",
+    "T-BRAKE-PEDAL",
+    "T-ENGINE-COOLANT",
+    "T-FASTENERS",
+    "T-INVERTER-COOLANT",
+    "T-OIL",
+    "T-OIL-FILTER",
+    "T-PADS",
+    "T-PLUGS",
+    "T-ROTATE",
+    "T-STEERING-WHEEL",
+    "T-TRANS-FLUID",
+    "T-WHEEL-NUT"
+  ],
+  "focused_reviewed_action_count": 84,
+  "specific_source_ids_used": [
+    "H-OFFLINE-17427",
+    "H-OFFLINE-17432",
+    "H-OFFLINE-17439",
+    "H-OFFLINE-17443",
+    "H-OFFLINE-17445",
+    "H-OFFLINE-17496",
+    "H-OFFLINE-17498",
+    "H-OFFLINE-17533",
+    "H-OFFLINE-17537",
+    "H-OFFLINE-17539",
+    "H-OFFLINE-17543",
+    "H-OFFLINE-18087",
+    "H-OFFLINE-18176",
+    "H-OFFLINE-18182",
+    "H-OFFLINE-18231",
+    "H-OFFLINE-20205",
+    "H-OFFLINE-20206",
+    "H-OFFLINE-20249",
+    "H-OFFLINE-20250",
+    "H-OFFLINE-20323",
+    "H-OFFLINE-20513",
+    "H-OFFLINE-20540",
+    "H-OM",
+    "H-SPEC",
+    "T-OFFLINE-24600",
+    "T-OFFLINE-24613",
+    "T-OFFLINE-24616",
+    "T-OFFLINE-24619",
+    "T-OFFLINE-24621",
+    "T-OFFLINE-24622",
+    "T-OFFLINE-24635",
+    "T-OFFLINE-24639",
+    "T-OFFLINE-26973",
+    "T-OFFLINE-26984",
+    "T-OFFLINE-26991",
+    "T-OFFLINE-26992",
+    "T-OFFLINE-27071",
+    "T-OFFLINE-27170",
+    "T-OFFLINE-27362",
+    "T-OFFLINE-27424",
+    "T-OFFLINE-30935",
+    "T-OFFLINE-35646",
+    "T-OFFLINE-36323",
+    "T-OFFLINE-36381",
+    "T-OFFLINE-39844",
+    "T-OM"
+  ],
+  "photo_requirements_refined": [
+    "T-ENGINE-COOLANT-PHOTO-DRAIN",
+    "T-INVERTER-COOLANT-PHOTO-DRAIN",
+    "T-TRANS-FLUID-PHOTO-FILL",
+    "H-DIFF-FLUID-PHOTO-FILL",
+    "H-TRANS-FLUID-PHOTO-CHECK-PORT",
+    "H-ENGINE-COOLANT-PHOTO-BLOCK-DRAIN"
+  ],
+  "guided_action_field_populated_counts": {
+    "tool": 231,
+    "completion_check": 82,
+    "prerequisites": 63,
+    "precaution": 10,
+    "specification_ids": 47,
+    "source_ids": 652
+  },
+  "unresolved": [
+    "Independent claim-level verification of every other action remains incomplete.",
+    "Factory illustration-only torques previously reviewed not all reopened here; retain prior evidence and exact diagram applicability gates.",
+    "Actual VIN, installed parts, garage setup and professional measurements remain external confirmation requirements.",
+    "Photo subject review targeted corrected fluid ports; remaining generic photo requests need validation during collection.",
+    "Honda CVT and differential nominal refill differences unresolved; level procedure controls."
+  ]
+}

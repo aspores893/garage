@@ -1,0 +1,83 @@
+[
+  {
+    "workflow_id": "WF-WHEEL",
+    "vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "prerequisites": [
+      "lift",
+      "pressure/tread baseline",
+      "verified wheel configuration"
+    ],
+    "shared_access": [
+      "rotate",
+      "pads",
+      "rotors",
+      "caliper",
+      "brake-hose",
+      "cv-boot",
+      "suspension"
+    ],
+    "sequence": [
+      "grounded readings",
+      "verified lift",
+      "wheel-off inspections",
+      "rotation",
+      "wheel installation/torque",
+      "cold pressure",
+      "TPMS"
+    ],
+    "blocked_by": "actual safe level surface, rated equipment and feasible support sequence; factory points documented"
+  },
+  {
+    "workflow_id": "WF-UNDERHOOD",
+    "vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "sequence": [
+      "cold coolant and brake levels",
+      "cold visual inspection",
+      "filters while OFF",
+      "warm/off/wait oil level"
+    ],
+    "incompatibilities": [
+      "cold coolant versus warm oil",
+      "READY state versus hands in bay"
+    ]
+  },
+  {
+    "workflow_id": "WF-FLUID",
+    "vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "prerequisites": [
+      "correct circuit",
+      "level verified access",
+      "correct refill procedure"
+    ],
+    "incompatibilities": [
+      "mixing fluids",
+      "draining before verifying fill access",
+      "using capacity as fill-level substitute"
+    ]
+  },
+  {
+    "workflow_id": "WF-RESET",
+    "vehicle_ids": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "prerequisites": [
+      "all actions in selected item completed"
+    ],
+    "sequence": [
+      "capture before display",
+      "reset selected eligible item",
+      "capture after display",
+      "record reset independently"
+    ]
+  }
+]

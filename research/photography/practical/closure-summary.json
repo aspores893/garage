@@ -1,0 +1,31 @@
+{
+  "practical_batches_total": 10,
+  "practical_batches_processed": 10,
+  "targeted_existing_requirement_count": 155,
+  "operations_assessed": 74,
+  "visual_readiness_counts": {
+    "Requires photographs of my actual vehicle": 4,
+    "Missing important instructional photographs": 17,
+    "Usable with minor photographic deficiencies": 34,
+    "Ready for application integration": 9,
+    "Appropriate for professional-service explanation rather than DIY guidance": 10
+  },
+  "accepted_reference_count": 454,
+  "new_accepted_photographs": 15,
+  "candidate_count": 129,
+  "new_candidates": 10,
+  "comparison_groups": 31,
+  "original_coverage_counts_retained": {
+    "Partially covered": 301,
+    "Fully covered by appropriate general educational photographs": 190,
+    "Unverified candidate only": 41,
+    "Manufacturer diagram only": 51,
+    "Fully covered by verified compatible-assembly photographic references": 23,
+    "Fully covered by exact-vehicle photographic references": 10,
+    "Blocked by unavailable reference material": 19,
+    "Requires actual vehicle photography": 2
+  },
+  "owner_requests_original_count": 36,
+  "owner_requests_prioritized_count": 51,
+  "scope_note": "Finite practical queue processed, not complete photographic coverage. Individual original coverage statuses deliberately retained; operation readiness separate."
+}

@@ -1,0 +1,367 @@
+{
+  "title": "Tire pressure system initialization/calibration",
+  "group": 1,
+  "location": "Steering-wheel meter controls and 4.2-inch or 7-inch multi-information display; with/without individual pressure readout.",
+  "tools": "Accurate pressure gauge; Inflator; Vehicle controls",
+  "steps": [
+    "Park safely, shift P and stop hybrid system for at least 20 minutes; independently meet cold-tire conditions before setting approved pressure at all regular road tires.",
+    "Start hybrid system, remain stationary. On 4.2-inch display select gear settings and Vehicle Settings then OK. On 7-inch display select settings, then vehicle icon and hold OK. Select TPWS and press OK.",
+    "Select Set Pressure and hold OK until tire pressure warning light blinks three times; confirm message. Pressure-display models temporarily show dashes.",
+    "On models with individual pressure display, drive safely approximately 25 mph or more for approximately 10–30 min; lower speed may require longer. Actual completion when tire pressures display.",
+    "If pressure-display learning incomplete after 30 min continue as safe; after approximately one hour or more, park ~20 minutes then drive again. Avoid repeated reset; if still incomplete contact dealer.",
+    "On models without individual pressure display, initialization may complete in a few minutes. If light does not blink three times on start, or after about 20 min driving it blinks ~1 min then remains illuminated, settings not recorded; retry per manual then seek dealer if repeated failure.",
+    "Record reason, cold readings, exact interface, three-blink start and learning result. New transmitter/second wheel-set ID registration is a separate procedure; professional service if unsure or warning persists. Never use Set Pressure to hide low pressure."
+  ],
+  "acceptable": "Warning clears, learned pressure display positions where equipped, correct cold pressures.",
+  "developing": "Positions not displayed yet or incomplete learning.",
+  "stop": "Persistent low pressure, warning flash/steady or sensor registration fault; do not mask fault by reset.",
+  "measurement": "Three warning blinks; applicable drive >=25 mph approx 10–30 minutes for pressure display.",
+  "unresolved": "Actual trim/display interface and fitted tire/wheel configuration; Toyota sensor registration only if relevant.",
+  "kind": "calibration",
+  "suitability": "beginner visual",
+  "consumables": "No routine parts. Sensor/wheel replacement or registration is a separate service; only compatible equipment.",
+  "access": "Grounded, vehicle safely parked; hidden surfaces or incompatible configuration require verified access/professional path. No unsupported lifting.",
+  "id": "T-TPMS-P01",
+  "operation_id": "T-TPMS",
+  "component_id": "T-TPMS-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "BASE",
+    "GEN",
+    "T-OM"
+  ],
+  "vehicle_specific_evidence": "T-OM, pp457–461: manufacturer text/illustration reviewed; educational handling and safety guidance identified separately.",
+  "verification": "routine_scope_source_reviewed",
+  "execution_readiness": "owner",
+  "schedule": "supporting owner care, not scheduled as a standalone operation",
+  "purpose": "Tire pressure system initialization/calibration to maintain intended function and document condition or completed service.",
+  "preparation": "Verify actual cold placard targets, tire fit and instrument/display branch; stationary initiation.",
+  "final_checks": [
+    "Completed versus learning pending/referral accurately recorded"
+  ],
+  "common_mistakes": [
+    "Setting pressure benchmark before measuring cold tires",
+    "treating calibration as a repair for leaks."
+  ],
+  "specification_ids": [
+    "T-TPMS-B02-SPEC-1",
+    "T-TPMS-B02-SPEC-2",
+    "T-TPMS-B02-SPEC-3",
+    "T-TPMS-B02-SPEC-4"
+  ],
+  "inspection_criteria_id": "T-TPMS-I01",
+  "scope_class": "necessary_prerequisite",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Park safely, hybrid system OFF at least 20 minutes; set all cold tires to placard pressure. Start hybrid system; stationary select settings on MID, Vehicle Settings (4.2 in) or hold settings (7 in). Select TPWS then Set Pressure and hold confirmation until warning light blinks three times.",
+    "With tire pressure display, drive about ≥25 mph for ~10–30 min; display shows dashes until complete. If not finished after ≥1 hour, stop 20 min then retry; persistent warning requires diagnosis, not repeated resets. Without pressure display follow indicator confirmation in owner manual.",
+    "Do not set benchmark with incorrect pressures; transmitter replacement/ID registration is separate and depends on display variant."
+  ],
+  "guided_steps": [
+    {
+      "action": "Park safely, shift P and stop hybrid system for at least 20 minutes; independently meet cold-tire conditions before setting approved pressure at all regular road tires.",
+      "phase": "safety_gate",
+      "id": "T-TPMS-P01-STEP-01",
+      "component_id": "T-TPMS-C01",
+      "location": "Steering-wheel meter controls and 4.2-inch or 7-inch multi-information display; with/without individual pressure readout.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [
+        "T-TPMS-B02-SPEC-1"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Gauge; inflator",
+      "completion_check": "Correct pressures and stationary >=20 min OFF",
+      "prerequisites": [],
+      "precaution": "20-min wait is not a substitute for cold measurement; do not reset low pressure.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "p457"
+        }
+      ],
+      "conditional": null
+    },
+    {
+      "action": "Start hybrid system, remain stationary. On 4.2-inch display select gear settings and Vehicle Settings then OK. On 7-inch display select settings, then vehicle icon and hold OK. Select TPWS and press OK.",
+      "phase": "action",
+      "id": "T-TPMS-P01-STEP-02",
+      "component_id": "T-TPMS-C01",
+      "location": "Steering-wheel meter controls and 4.2-inch or 7-inch multi-information display; with/without individual pressure readout.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-TPMS-PHOTO-LOC",
+        "T-TPMS-PHOTO-ACCESS"
+      ],
+      "tool": "Steering-wheel meter controls",
+      "completion_check": "TPWS menu displayed on actual interface",
+      "prerequisites": [
+        "Applicable preparation and safety gate satisfied"
+      ],
+      "precaution": "Do not select registration instead of pressure initialization.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "p457"
+        }
+      ],
+      "conditional": null
+    },
+    {
+      "action": "Select Set Pressure and hold OK until tire pressure warning light blinks three times; confirm message. Pressure-display models temporarily show dashes.",
+      "phase": "action",
+      "id": "T-TPMS-P01-STEP-03",
+      "component_id": "T-TPMS-C01",
+      "location": "Steering-wheel meter controls and 4.2-inch or 7-inch multi-information display; with/without individual pressure readout.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [
+        "T-TPMS-B02-SPEC-2"
+      ],
+      "photo_requirement_ids": [
+        "T-TPMS-PHOTO-ACTION",
+        "T-TPMS-PHOTO-DETAIL1"
+      ],
+      "tool": "Meter controls",
+      "completion_check": "Three blinks/message recorded; initialization started",
+      "prerequisites": [
+        "Applicable preparation and safety gate satisfied"
+      ],
+      "precaution": "If no three blinks, do not count initialization started.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "p458"
+        }
+      ],
+      "conditional": null
+    },
+    {
+      "action": "On models with individual pressure display, drive safely approximately 25 mph or more for approximately 10–30 min; lower speed may require longer. Actual completion when tire pressures display.",
+      "phase": "action",
+      "id": "T-TPMS-P01-STEP-04",
+      "component_id": "T-TPMS-C01",
+      "location": "Steering-wheel meter controls and 4.2-inch or 7-inch multi-information display; with/without individual pressure readout.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [
+        "T-TPMS-B02-SPEC-3",
+        "T-TPMS-B02-SPEC-4"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Vehicle; safe route",
+      "completion_check": "Individual pressures displayed or learning pending",
+      "prerequisites": [
+        "Applicable preparation and safety gate satisfied"
+      ],
+      "precaution": "Legal safe conditions; do not watch app while driving.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "p458"
+        }
+      ],
+      "conditional": "With individual tire pressure display"
+    },
+    {
+      "action": "If pressure-display learning incomplete after 30 min continue as safe; after approximately one hour or more, park ~20 minutes then drive again. Avoid repeated reset; if still incomplete contact dealer.",
+      "phase": "decision",
+      "id": "T-TPMS-P01-STEP-05",
+      "component_id": "T-TPMS-C01",
+      "location": "Steering-wheel meter controls and 4.2-inch or 7-inch multi-information display; with/without individual pressure readout.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Vehicle; timer estimate",
+      "completion_check": "Retry performed only if needed; outcome recorded",
+      "prerequisites": [
+        "Applicable preparation and safety gate satisfied"
+      ],
+      "precaution": "Unpaved roads, reversing and nearby vehicles can delay recognition.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp458,465"
+        }
+      ],
+      "conditional": "Display learning incomplete"
+    },
+    {
+      "action": "On models without individual pressure display, initialization may complete in a few minutes. If light does not blink three times on start, or after about 20 min driving it blinks ~1 min then remains illuminated, settings not recorded; retry per manual then seek dealer if repeated failure.",
+      "phase": "verification",
+      "id": "T-TPMS-P01-STEP-06",
+      "component_id": "T-TPMS-C01",
+      "location": "Steering-wheel meter controls and 4.2-inch or 7-inch multi-information display; with/without individual pressure readout.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Warning light",
+      "completion_check": "Actual branch outcome recorded",
+      "prerequisites": [
+        "Applicable preparation and safety gate satisfied"
+      ],
+      "precaution": "Do not infer completion from no pressure readout; verify warning pattern and actual gauge pressures.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "p464"
+        }
+      ],
+      "conditional": "Without individual tire pressure display"
+    },
+    {
+      "action": "Record reason, cold readings, exact interface, three-blink start and learning result. New transmitter/second wheel-set ID registration is a separate procedure; professional service if unsure or warning persists. Never use Set Pressure to hide low pressure.",
+      "phase": "verification",
+      "id": "T-TPMS-P01-STEP-07",
+      "component_id": "T-TPMS-C01",
+      "location": "Steering-wheel meter controls and 4.2-inch or 7-inch multi-information display; with/without individual pressure readout.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-TPMS-PHOTO-DETAIL2"
+      ],
+      "tool": "Recordkeeping",
+      "completion_check": "Completed versus learning pending/referral accurately recorded",
+      "prerequisites": [
+        "Applicable preparation and safety gate satisfied"
+      ],
+      "precaution": "Only use actual compatible tire/sensor configuration.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp457–459,464–465"
+        }
+      ],
+      "conditional": null
+    }
+  ],
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Accurate pressure gauge",
+      "Inflator",
+      "Vehicle controls"
+    ],
+    "optional": [],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [
+      "Actual trim/display interface and fitted tire/wheel configuration; Toyota sensor registration only if relevant."
+    ]
+  },
+  "active_photo_requirement_ids": [
+    "T-TPMS-PHOTO-ACCESS",
+    "T-TPMS-PHOTO-ACTION",
+    "T-TPMS-PHOTO-DETAIL1",
+    "T-TPMS-PHOTO-DETAIL2",
+    "T-TPMS-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Cold placard pressure set, vehicle-specific initialization performed, normal warning after learning.",
+    "developing_or_attention": "Learning pending or failed start; follow exact branch and verify pressure.",
+    "stop_or_professional": "Do not reset to mask low pressure or unsafe tire condition.",
+    "misleading_appearances": "Warning extinguished is not proof pressure correct; use gauge.",
+    "inspection_limitations": "TPMS is not tire inspection or gauge substitute; warning light alone not proof of correct pressure.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "cold_pressure_by_corner",
+      "initialization",
+      "learning",
+      "warning"
+    ],
+    "normal": "Correct cold pressure; eligible setup, initialization start confirmed and learning complete.",
+    "do_not_drive_or_professional": "Do not drive with damaged/flat tire; persistent warning with correct tires/pressure requires dealer evaluation."
+  },
+  "observation_fields": [
+    "cold_pressure_by_corner",
+    "initialization",
+    "learning",
+    "warning"
+  ],
+  "completion_pass_status": {
+    "action_sequence": "operation-specific revised or prior expansion retained",
+    "tool_plan": "structured",
+    "condition_assessment": "expanded",
+    "measurement_plan": "existing procedure/measurement text; qualitative when applicable",
+    "individual_step_metadata": "partially populated; absent fields must not be interpreted as verified",
+    "independent_verification": "Systematic B02 criterion-level review; see ledger"
+  },
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "cold_pressure_by_corner",
+      "initialization",
+      "learning",
+      "warning"
+    ],
+    "required_outcome": "Completed versus learning pending/referral accurately recorded",
+    "final_checks": [
+      "Completed versus learning pending/referral accurately recorded"
+    ],
+    "if_unobserved": "Record as unobserved/unmeasured/pending, never satisfactory; seek safe access or qualified assistance.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "parts_plan": {
+    "routine": "No routine parts. Sensor/wheel replacement or registration is a separate service; only compatible equipment.",
+    "fitment_gate": "Actual trim/display interface and fitted tire/wheel configuration; Toyota sensor registration only if relevant."
+  },
+  "numeric_specification_note": ">=20 minutes OFF before starting, 3 blinks, display branch approximately >=25 mph for 10–30 minutes, >=1 hour incomplete then ~20-min park/retry; non-display branch differs.",
+  "workflow_dependency_note": "After completed rotation or pressure adjustment trigger; before reset ensure pressure and tire condition correct. Calibration completion distinct from actual rotation completion.",
+  "schedule_verification_note": "Initialize after rotation, changed benchmark pressure (e.g. speed/load or size), or after transmitter registration on pressure-display vehicles; sensor registration itself separate. Never initialize with wrong pressure.",
+  "measurement_plan": {
+    "verified_technique": "Gauge actual cold pressure before initiation; record branch, observed start and learning status, never treat display icon as proof of correct pressure.",
+    "applicable_specification_ids": [
+      "T-TPMS-B02-SPEC-1",
+      "T-TPMS-B02-SPEC-2",
+      "T-TPMS-B02-SPEC-3",
+      "T-TPMS-B02-SPEC-4"
+    ],
+    "source_ids": [
+      "T-OM",
+      "T-OM"
+    ],
+    "limits": "Actual condition, target or configuration gates apply."
+  },
+  "safety_gate_note": "Stationary setup in P, correct cold pressure, regular safe tires, safe/legal driving only. Persistent warnings after correcting pressures require qualified evaluation.",
+  "systematic_verification": {
+    "batch_id": "B02",
+    "status": "Verified with documented external confirmation",
+    "ledger": "coverage/verification-ledger.json",
+    "changes": "Verified both actual display branches and trigger; corrected start-vs-learning completion, timing and failure handling."
+  },
+  "prior_source_reviewed_steps_status": "Historical baseline only; current guided_steps and steps control; any conflicting prior text superseded by B02."
+}

@@ -1,0 +1,320 @@
+{
+  "title": "Suspension components",
+  "group": 3,
+  "location": "Honda front strut/coil and lower arm, rear AWD upper/lower A/lower B/trailing arms and separate spring/damper, front/rear stabilizers and links (GHH431587/589).",
+  "tools": "Flashlight; Inspection mirror. Formal: Approved lift/access for hidden areas",
+  "steps": [
+    "Use verified wheel-opening/underbody access per H-LIFT; engine OFF. Identify front strut/coil, lower arm and stabilizer; rear AWD multi-link, separate spring/shock and stabilizer per GHH431587/589.",
+    "Inspect using H-SUSPENSION-ARM/LINK/SPRING/STRUT and H-BALL-JOINT; check each applicable mount, bushing and boot. Factory code B requires suspension bolt tightness and ball-joint boot condition; qualified technician checks exact hardware without guessed universal torque.",
+    "Record all required observed components and any formal/hidden checks pending. Broken/loose load-bearing component or unstable vehicle: do not drive. Visual appearance cannot establish joint play or damper performance; refer abnormality and restore wheels/support."
+  ],
+  "acceptable": "Intact springs, mounts and rubber; secure geometry",
+  "developing": "Cracked rubber, persistent wet shock, cupping, noise",
+  "stop": "Broken spring near tire, bent arm, detached link or unsafe instability; stop/evaluate",
+  "measurement": "Qualitative condition plus actual suspension bolt tightness and ball-joint boots; no universal torque or ride-height limit for routine B.",
+  "unresolved": "Qualified checks of designated suspension fastener tightness, concealed bushings and lower-arm movement; no universal retorque.",
+  "kind": "inspection",
+  "suitability": "Accessible owner visual preview only; qualified service for required hidden, movement or fastener checks.",
+  "consumables": "None for routine inspection; repairs and replacement outside scope.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "H-SUSPENSION-P01",
+  "operation_id": "H-SUSPENSION",
+  "component_id": "H-SUSPENSION-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OFFLINE-18162",
+    "H-OFFLINE-18159",
+    "H-OFFLINE-18165",
+    "H-OFFLINE-17445"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-18162, H-OFFLINE-18159, H-OFFLINE-18165. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B08_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_professional_for_play",
+  "schedule": {
+    "codes": [
+      "B"
+    ],
+    "has_exception": false,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "Honda US code B suspension/drive shaft inspection; no fixed mileage."
+  },
+  "purpose": "Suspension components to maintain intended function and document condition or completed service.",
+  "preparation": "Safe access to front struts/arms and rear multi-link; use component-specific inspection records.",
+  "final_checks": [
+    "Linked operation results complete or explicitly pending."
+  ],
+  "common_mistakes": [
+    "Treating overall suspension appearance as proof of each hidden joint",
+    "unsafe levering."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "H-SUSPENSION-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Use verified wheel-opening/underbody access per H-LIFT; engine OFF. Identify front strut/coil, lower arm and stabilizer; rear AWD multi-link, separate spring/shock and stabilizer per GHH431587/589.",
+      "phase": "inspection",
+      "id": "H-SUSPENSION-P01-STEP-01",
+      "component_id": "H-SUSPENSION-C01",
+      "location": "Honda front strut/coil and lower arm, rear AWD upper/lower A/lower B/trailing arms and separate spring/damper, front/rear stabilizers and links (GHH431587/589).",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-18162",
+        "H-OFFLINE-18159"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Light; mirror; verified support",
+      "completion_check": "Front and rear AWD components identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-SUSPENSION-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Suspension bolts tightness and ball joint boot deterioration/damage; driveshaft boots cracks and bands tightness."
+        },
+        {
+          "source_id": "H-OFFLINE-18162",
+          "section": "Front GHH431587, AWD rear GHH431589",
+          "finding": "Front damper/spring, lower arm, ball joint, bar/link, hub; AWD rear upper/lower A/lower B/trailing arms, separate spring/damper, bar/link. Exclude 2WD diagram."
+        },
+        {
+          "source_id": "H-OFFLINE-18159",
+          "section": "Front lower arm ball joint inspection GHH431582/583",
+          "finding": "Strong shaking warning, suitable front jacking bracket support, lift and remove front wheel, inspect all suspension bolts/nuts/bushings, hold outside lower arm up/down for noise/wobble, boot weakness/cracks/damage/grease; abnormal joint or boot replace joint."
+        }
+      ]
+    },
+    {
+      "action": "Inspect using H-SUSPENSION-ARM/LINK/SPRING/STRUT and H-BALL-JOINT; check each applicable mount, bushing and boot. Factory code B requires suspension bolt tightness and ball-joint boot condition; qualified technician checks exact hardware without guessed universal torque.",
+      "phase": "inspection",
+      "id": "H-SUSPENSION-P01-STEP-02",
+      "component_id": "H-SUSPENSION-C01",
+      "location": "Honda front strut/coil and lower arm, rear AWD upper/lower A/lower B/trailing arms and separate spring/damper, front/rear stabilizers and links (GHH431587/589).",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-18162",
+        "H-OFFLINE-18159"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Light; qualified hardware inspection",
+      "completion_check": "Each required position, actual hardware and boot checks recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-SUSPENSION-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Suspension bolts tightness and ball joint boot deterioration/damage; driveshaft boots cracks and bands tightness."
+        },
+        {
+          "source_id": "H-OFFLINE-18162",
+          "section": "Front GHH431587, AWD rear GHH431589",
+          "finding": "Front damper/spring, lower arm, ball joint, bar/link, hub; AWD rear upper/lower A/lower B/trailing arms, separate spring/damper, bar/link. Exclude 2WD diagram."
+        },
+        {
+          "source_id": "H-OFFLINE-18159",
+          "section": "Front lower arm ball joint inspection GHH431582/583",
+          "finding": "Strong shaking warning, suitable front jacking bracket support, lift and remove front wheel, inspect all suspension bolts/nuts/bushings, hold outside lower arm up/down for noise/wobble, boot weakness/cracks/damage/grease; abnormal joint or boot replace joint."
+        }
+      ]
+    },
+    {
+      "action": "Record all required observed components and any formal/hidden checks pending. Broken/loose load-bearing component or unstable vehicle: do not drive. Visual appearance cannot establish joint play or damper performance; refer abnormality and restore wheels/support.",
+      "phase": "verification",
+      "id": "H-SUSPENSION-P01-STEP-03",
+      "component_id": "H-SUSPENSION-C01",
+      "location": "Honda front strut/coil and lower arm, rear AWD upper/lower A/lower B/trailing arms and separate spring/damper, front/rear stabilizers and links (GHH431587/589).",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-18162",
+        "H-OFFLINE-18159"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "Linked operation results complete or explicitly pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-SUSPENSION-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Suspension bolts tightness and ball joint boot deterioration/damage; driveshaft boots cracks and bands tightness."
+        },
+        {
+          "source_id": "H-OFFLINE-18162",
+          "section": "Front GHH431587, AWD rear GHH431589",
+          "finding": "Front damper/spring, lower arm, ball joint, bar/link, hub; AWD rear upper/lower A/lower B/trailing arms, separate spring/damper, bar/link. Exclude 2WD diagram."
+        },
+        {
+          "source_id": "H-OFFLINE-18159",
+          "section": "Front lower arm ball joint inspection GHH431582/583",
+          "finding": "Strong shaking warning, suitable front jacking bracket support, lift and remove front wheel, inspect all suspension bolts/nuts/bushings, hold outside lower arm up/down for noise/wobble, boot weakness/cracks/damage/grease; abnormal joint or boot replace joint."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Light; inspection mirror",
+      "Approved access/support; factory diagrams"
+    ],
+    "optional": [
+      "Camera"
+    ],
+    "formal_measurement_only": [
+      "Qualified checks of designated suspension fastener tightness, concealed bushings and lower-arm movement; no universal retorque."
+    ],
+    "verify_on_vehicle": [
+      "Actual component/access and approved support equipment."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "H-SUSPENSION-PHOTO-ACCESS",
+    "H-SUSPENSION-PHOTO-BAD",
+    "H-SUSPENSION-PHOTO-DETAIL1",
+    "H-SUSPENSION-PHOTO-LOC",
+    "H-SUSPENSION-PHOTO-OK",
+    "H-SUSPENSION-PHOTO-WARN"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "All accessible mounts, boots, coils, arms and bushings intact; no displaced component.",
+    "developing_or_attention": "Cracked rubber, damp damper film, corrosion or torn boot: inspect individually.",
+    "stop_or_professional": "Broken coil, bent arm, loose mounting or unstable vehicle: no driving.",
+    "misleading_appearances": "Surface rust and light damper mist not automatically structural failure.",
+    "inspection_limitations": "Qualified checks of designated suspension fastener tightness, concealed bushings and lower-arm movement; no universal retorque.",
+    "status": "B08 qualitative educational cues distinguished from explicit factory inspection and limits.",
+    "record_fields": [
+      "corner",
+      "component",
+      "condition",
+      "coverage"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Use appropriate safe wheel access, compare left and right at axle. Identify Front strut/lower arm and AWD rear multi-link.",
+      "phase": "action",
+      "id": "H-SUSPENSION-P01-STEP-01",
+      "component_id": "H-SUSPENSION-C01",
+      "location": "Front strut/lower arm and AWD rear multi-link",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OFFLINE-18162",
+        "H-OFFLINE-18159",
+        "H-OFFLINE-18165"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Check all mounts, links, bushings, boots, springs and dampers; use component-specific records.",
+      "phase": "action",
+      "id": "H-SUSPENSION-P01-STEP-02",
+      "component_id": "H-SUSPENSION-C01",
+      "location": "Front strut/lower arm and AWD rear multi-link",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OFFLINE-18162",
+        "H-OFFLINE-18159",
+        "H-OFFLINE-18165"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Record location and photo of defects. No invented numeric service limit for visual condition; unstable/loose/broken load-bearing component: stop driving. Do not dismantle spring assemblies for scheduled visual inspection.",
+      "phase": "action",
+      "id": "H-SUSPENSION-P01-STEP-03",
+      "component_id": "H-SUSPENSION-C01",
+      "location": "Front strut/lower arm and AWD rear multi-link",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OFFLINE-18162",
+        "H-OFFLINE-18159",
+        "H-OFFLINE-18165"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "corner",
+    "component",
+    "condition",
+    "coverage"
+  ],
+  "completion_pass_status": "B08 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "corner",
+      "component",
+      "condition",
+      "coverage"
+    ],
+    "required_outcome": "All required positions, formal movement and hardware checks as applicable recorded; incomplete access not satisfactory.",
+    "final_checks": [
+      "Linked operation results complete or explicitly pending."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility.",
+    "factory_B_gate": "US factory KA 17445 details the required check. Basic accessible visual preview does not satisfy hidden or required formal measurements/fastener checks."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "H-SUSPENSION-P01-STEP-03"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

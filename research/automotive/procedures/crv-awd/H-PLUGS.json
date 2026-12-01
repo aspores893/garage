@@ -1,0 +1,509 @@
+{
+  "title": "Spark plug replacement",
+  "group": 5,
+  "location": "Four coils along top of 1.5L head, plugs immediately beneath in wells; GHH428923.",
+  "tools": "Four correct plugs; 14 mm thin-wall spark plug retaining socket for named original plug and extension; Torque wrenches covering 12 and 22 N·m; Small amount of anti-seize only as specified for original-type plug",
+  "steps": [
+    "Engine OFF and cool; verify four VIN-correct plugs (NGK ILZKAR8J8SY owner specification). Remove only intake resonator/access pieces specified in diagram.",
+    "Unlatch coil connectors without pulling wires, remove coil bolts, lift coils out and retain positions.",
+    "Clean around wells, fit retaining spark plug socket squarely and withdraw plugs without dropping dirt into cylinders.",
+    "Inspect insulator, gasket, threads and electrodes per GHH428917. New gap 0.70–0.75 mm (GHH428918); no iridium gap adjustment or plug cleaner; replace damaged/rounded/out-of-range plugs.",
+    "Factory 17432 calls for small amount of anti-seize on original-type plug threads. If replacement instructions conflict, obtain verified installation guidance rather than applying both methods.",
+    "Hand-thread plug into head until seated; if resistance before seat, stop. Torque to 22 N·m using suitable calibrated wrench.",
+    "Reinstall coils and torque bolts to 12 N·m. Reconnect connectors, restore resonator and access pieces.",
+    "Verify all coils and access parts restored, normal running and no warnings. Code 4 includes valve-clearance work; reset only once all code 4 work complete."
+  ],
+  "acceptable": "Smooth running; no misfire",
+  "developing": "Oil or deposits on plugs may suggest underlying issue",
+  "stop": "Cross-thread, dropped plug, damaged coil connector, persistent misfire; stop",
+  "measurement": "NGK ILZKAR8J8SY, 0.70–0.75 mm new gap, 22 N·m plug and 12 N·m coil bolts per applicable 1.5L articles and owner specification. Confirm original-type fitment.",
+  "unresolved": "Cool stopped engine; protect wells, hand start, stop cross-thread/abnormal operation. Actual VIN/plug hex, coil bolt head; 14 mm catalog guidance for exact original, not universal. Honda factory small anti-seize for original-type plug; resolve replacement instructions before installation.",
+  "kind": "replacement",
+  "suitability": "intermediate/advanced",
+  "consumables": "Four VIN-correct plugs",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "H-PLUGS-P01",
+  "operation_id": "H-PLUGS",
+  "component_id": "H-PLUGS-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OM-TEXT",
+    "H-GENSPEC",
+    "H-OFFLINE-17432",
+    "H-OFFLINE-17427",
+    "H-PLUG-HEX",
+    "H-OM"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-17432, H-OFFLINE-17427. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B13_completed_with_external_dependencies",
+  "execution_readiness": "intermediate",
+  "schedule": {
+    "codes": [
+      "4"
+    ],
+    "has_exception": false,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "US code 4 plug replacement and valve inspection; neither alone completes code 4."
+  },
+  "purpose": "Spark plug replacement to maintain intended function and document condition or completed service.",
+  "preparation": "Cold engine, correct plugs by exact engine/VIN and fitted socket, clean coil area.",
+  "final_checks": [
+    "Verify all coils and access parts restored, normal running and no warnings. Code 4 includes valve-clearance work; reset only once all code 4 work complete."
+  ],
+  "common_mistakes": [
+    "Cross-threading into aluminum head",
+    "dropping debris into wells",
+    "incorrect torque or bending fine-wire electrodes."
+  ],
+  "specification_ids": [
+    "H-PLUGS-SPEC-1",
+    "H-PLUGS-SPEC-2",
+    "H-PLUGS-SPEC-3"
+  ],
+  "inspection_criteria_id": "H-PLUGS-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Engine OFF and cool; verify four VIN-correct plugs (NGK ILZKAR8J8SY owner specification). Remove only intake resonator/access pieces specified in diagram.",
+      "phase": "action",
+      "id": "H-PLUGS-P01-STEP-01",
+      "component_id": "H-PLUGS-C01",
+      "location": "Four coils along top of 1.5L head, plugs immediately beneath in wells; GHH428923.",
+      "source_ids": [
+        "H-MM",
+        "H-OM",
+        "H-OFFLINE-17432"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-PLUGS-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-MM",
+          "section": "US subcode 4 and margin exceptions",
+          "finding": "Replace plugs and inspect valve clearance under code 4; adjust valves during A/B/1/2/3 if noisy; idle check every 160,000 mi."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "Specifications, 1498 cm³ engine",
+          "finding": "NGK ILZKAR8J8SY."
+        },
+        {
+          "source_id": "H-OFFLINE-17432",
+          "section": "Removal/install, GHH428923",
+          "finding": "12 N·m coil, 22 N·m plug; small anti-seize on threads and finger-tight; reverse removal; indicated gauge reset."
+        }
+      ]
+    },
+    {
+      "action": "Unlatch coil connectors without pulling wires, remove coil bolts, lift coils out and retain positions.",
+      "phase": "action",
+      "id": "H-PLUGS-P01-STEP-01-02",
+      "component_id": "H-PLUGS-C01",
+      "location": "Four coils along top of 1.5L head, plugs immediately beneath in wells; GHH428923.",
+      "source_ids": [
+        "H-OFFLINE-17432"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [
+        "H-PLUGS-SPEC-3"
+      ],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-PLUGS-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17432",
+          "section": "Removal/install, GHH428923",
+          "finding": "12 N·m coil, 22 N·m plug; small anti-seize on threads and finger-tight; reverse removal; indicated gauge reset."
+        }
+      ]
+    },
+    {
+      "action": "Clean around wells, fit retaining spark plug socket squarely and withdraw plugs without dropping dirt into cylinders.",
+      "phase": "action",
+      "id": "H-PLUGS-P01-STEP-01-03",
+      "component_id": "H-PLUGS-C01",
+      "location": "Four coils along top of 1.5L head, plugs immediately beneath in wells; GHH428923.",
+      "source_ids": [
+        "H-OFFLINE-17432"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "14 mm thin-wall retaining socket for named original plug; match actual hex profile",
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-PLUGS-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17432",
+          "section": "Removal/install, GHH428923",
+          "finding": "12 N·m coil, 22 N·m plug; small anti-seize on threads and finger-tight; reverse removal; indicated gauge reset."
+        }
+      ]
+    },
+    {
+      "action": "Inspect insulator, gasket, threads and electrodes per GHH428917. New gap 0.70–0.75 mm (GHH428918); no iridium gap adjustment or plug cleaner; replace damaged/rounded/out-of-range plugs.",
+      "phase": "action",
+      "id": "H-PLUGS-P01-STEP-02",
+      "component_id": "H-PLUGS-C01",
+      "location": "Four coils along top of 1.5L head, plugs immediately beneath in wells; GHH428923.",
+      "source_ids": [
+        "H-OFFLINE-17427"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [
+        "H-PLUGS-SPEC-2"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Non-damaging gap gauge",
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-PLUGS-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-17427"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17427",
+          "section": "Inspection GHH428917/918",
+          "finding": "Iridium electrodes/ceramic, new 0.70–0.75 mm, do not adjust gap or use plug cleaner."
+        }
+      ]
+    },
+    {
+      "action": "Factory 17432 calls for small amount of anti-seize on original-type plug threads. If replacement instructions conflict, obtain verified installation guidance rather than applying both methods.",
+      "phase": "action",
+      "id": "H-PLUGS-P01-STEP-03",
+      "component_id": "H-PLUGS-C01",
+      "location": "Four coils along top of 1.5L head, plugs immediately beneath in wells; GHH428923.",
+      "source_ids": [
+        "H-OFFLINE-17432"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-PLUGS-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17432",
+          "section": "Removal/install, GHH428923",
+          "finding": "12 N·m coil, 22 N·m plug; small anti-seize on threads and finger-tight; reverse removal; indicated gauge reset."
+        }
+      ]
+    },
+    {
+      "action": "Hand-thread plug into head until seated; if resistance before seat, stop. Torque to 22 N·m using suitable calibrated wrench.",
+      "phase": "action",
+      "id": "H-PLUGS-P01-STEP-03-02",
+      "component_id": "H-PLUGS-C01",
+      "location": "Four coils along top of 1.5L head, plugs immediately beneath in wells; GHH428923.",
+      "source_ids": [
+        "H-OFFLINE-17432"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [
+        "H-PLUGS-SPEC-1"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Retaining socket and calibrated torque wrench",
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-PLUGS-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-17432"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17432",
+          "section": "Removal/install, GHH428923",
+          "finding": "12 N·m coil, 22 N·m plug; small anti-seize on threads and finger-tight; reverse removal; indicated gauge reset."
+        }
+      ]
+    },
+    {
+      "action": "Reinstall coils and torque bolts to 12 N·m. Reconnect connectors, restore resonator and access pieces.",
+      "phase": "action",
+      "id": "H-PLUGS-P01-STEP-03-03",
+      "component_id": "H-PLUGS-C01",
+      "location": "Four coils along top of 1.5L head, plugs immediately beneath in wells; GHH428923.",
+      "source_ids": [
+        "H-OFFLINE-17432"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [
+        "H-PLUGS-SPEC-3"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Calibrated low-range torque wrench",
+      "completion_check": "Record actual action/reading and correct result; do not skip applicable gate.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-PLUGS-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-17432"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17432",
+          "section": "Removal/install, GHH428923",
+          "finding": "12 N·m coil, 22 N·m plug; small anti-seize on threads and finger-tight; reverse removal; indicated gauge reset."
+        }
+      ]
+    },
+    {
+      "action": "Verify all coils and access parts restored, normal running and no warnings. Code 4 includes valve-clearance work; reset only once all code 4 work complete.",
+      "phase": "verification",
+      "id": "H-PLUGS-P01-STEP-04",
+      "component_id": "H-PLUGS-C01",
+      "location": "Four coils along top of 1.5L head, plugs immediately beneath in wells; GHH428923.",
+      "source_ids": [
+        "H-MM",
+        "H-OFFLINE-17432"
+      ],
+      "source_granularity": "B13 exact article and specified figures reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record all final verification results and any referral; no reset for partial work.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-PLUGS-P01-STEP-04",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-MM",
+          "section": "US subcode 4 and margin exceptions",
+          "finding": "Replace plugs and inspect valve clearance under code 4; adjust valves during A/B/1/2/3 if noisy; idle check every 160,000 mi."
+        },
+        {
+          "source_id": "H-OFFLINE-17432",
+          "section": "Removal/install, GHH428923",
+          "finding": "12 N·m coil, 22 N·m plug; small anti-seize on threads and finger-tight; reverse removal; indicated gauge reset."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Four correct plugs",
+      "14 mm thin-wall spark plug retaining socket for named original plug and extension",
+      "Torque wrenches covering 12 and 22 N·m",
+      "Small amount of anti-seize only as specified for original-type plug"
+    ],
+    "optional": [
+      "Connector release tool",
+      "Non-damaging wire gap gauge"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [
+      "Actual VIN/plug hex, coil bolt head; 14 mm catalog guidance for exact original, not universal. Honda factory small anti-seize for original-type plug; resolve replacement instructions before installation."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate.",
+    "source_ids": [
+      "H-PLUG-HEX"
+    ]
+  },
+  "active_photo_requirement_ids": [
+    "H-PLUGS-PHOTO-ACCESS",
+    "H-PLUGS-PHOTO-ACTION",
+    "H-PLUGS-PHOTO-BAD",
+    "H-PLUGS-PHOTO-DETAIL1",
+    "H-PLUGS-PHOTO-DETAIL2",
+    "H-PLUGS-PHOTO-DETAIL3",
+    "H-PLUGS-PHOTO-LOC",
+    "H-PLUGS-PHOTO-OK",
+    "H-PLUGS-PHOTO-WARN"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Correct plugs installed hand-started then torqued; all coils connected and normal running.",
+    "developing_or_attention": "Rounded electrodes, deposits, fouling or oil in well: document and assess cause.",
+    "stop_or_professional": "Dropped/cracked plug, cross-thread resistance, damaged connector or persistent misfire: stop, technician.",
+    "misleading_appearances": "Color alone cannot diagnose mixture; fine-wire electrode is intentionally small.",
+    "inspection_limitations": "Cool stopped engine; protect wells, hand start, stop cross-thread/abnormal operation. Actual VIN/plug hex, coil bolt head; 14 mm catalog guidance for exact original, not universal. Honda factory small anti-seize for original-type plug; resolve replacement instructions before installation.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "cylinder",
+      "removed_plug_condition",
+      "new_part",
+      "gap_mm",
+      "plug_torque_nm",
+      "coil_torque_nm",
+      "post_service_running"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Engine OFF, cool; remove only necessary intake resonator parts per diagram, disconnect coils, remove coil bolts and lift out coils. Clean around plug wells, remove plugs with correctly fitted socket.",
+      "phase": "action",
+      "id": "H-PLUGS-P01-STEP-01",
+      "component_id": "H-PLUGS-C01",
+      "location": "Four coil-on-plug assemblies on cylinder head",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OM-TEXT",
+        "H-GENSPEC",
+        "H-OFFLINE-17432",
+        "H-OFFLINE-17427"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Inspect insulator and electrodes for wear/damage/fouling. Use correct plug NGK ILZKAR8J8SY per owner specifications; verify against actual vehicle. Replace if gap out of 0.70–0.75 mm or electrode rounded. Never adjust iridium gap or use plug cleaner.",
+      "phase": "action",
+      "id": "H-PLUGS-P01-STEP-02",
+      "component_id": "H-PLUGS-C01",
+      "location": "Four coil-on-plug assemblies on cylinder head",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OM-TEXT",
+        "H-GENSPEC",
+        "H-OFFLINE-17432",
+        "H-OFFLINE-17427"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Factory explicitly specifies small amount anti-seize on threads, hand-start then torque to 22 N·m. Confirm replacement is original type; resolve differing aftermarket installation instructions rather than combining incompatible methods. Install coil bolts at 12 N·m, connect coils, restore resonator.",
+      "phase": "action",
+      "id": "H-PLUGS-P01-STEP-03",
+      "component_id": "H-PLUGS-C01",
+      "location": "Four coil-on-plug assemblies on cylinder head",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OM-TEXT",
+        "H-GENSPEC",
+        "H-OFFLINE-17432",
+        "H-OFFLINE-17427"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Start and verify normal operation; code 4 also includes valve clearance, so do not clear code 4 until all represented work completed.",
+      "phase": "action",
+      "id": "H-PLUGS-P01-STEP-04",
+      "component_id": "H-PLUGS-C01",
+      "location": "Four coil-on-plug assemblies on cylinder head",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OM-TEXT",
+        "H-GENSPEC",
+        "H-OFFLINE-17432",
+        "H-OFFLINE-17427"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "cylinder",
+    "removed_plug_condition",
+    "new_part",
+    "gap_mm",
+    "plug_torque_nm",
+    "coil_torque_nm",
+    "post_service_running"
+  ],
+  "completion_pass_status": "B13 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "cylinder",
+      "removed_plug_condition",
+      "new_part",
+      "gap_mm",
+      "plug_torque_nm",
+      "coil_torque_nm",
+      "post_service_running"
+    ],
+    "required_outcome": "All applicable actions and actual required measurements/final checks complete, including conditional learning or sealant cure if applicable.",
+    "final_checks": [
+      "Verify all coils and access parts restored, normal running and no warnings. Code 4 includes valve-clearance work; reset only once all code 4 work complete."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "H-PLUGS-P01-STEP-02",
+      "H-PLUGS-P01-STEP-03-02",
+      "H-PLUGS-P01-STEP-03-03"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "operation_count": 110,
+  "specification_count": 112,
+  "source_count": 145,
+  "photo_count": 775,
+  "scope_counts": {
+    "manufacturer_conditional_region_not_applicable_to_current_Indiana_use": 1,
+    "manufacturer_scheduled": 79,
+    "manufacturer_general_owner_care": 18,
+    "necessary_prerequisite": 2,
+    "supporting_owner_care_or_prerequisite": 10
+  },
+  "json_readable": true,
+  "id_reference_errors": [],
+  "schedule_reference_checks": "passed",
+  "verification": "Routine scope reviewed and improved; no blanket certification of all inherited claims. See unresolved.md."
+}

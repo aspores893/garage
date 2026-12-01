@@ -1,0 +1,265 @@
+{
+  "id": "SB020",
+  "subject": "Chassis fasteners",
+  "applicability": "Exact/compatible attachment identification",
+  "requirement_ids": [
+    "T-FASTENERS-PHOTO-FRONT-MEMBER",
+    "T-FASTENERS-PHOTO-REAR-MEMBER"
+  ],
+  "status": "Verified — targeted pass complete",
+  "items": [
+    {
+      "requirement_id": "T-FASTENERS-PHOTO-FRONT-MEMBER",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "XV70 assembly diagram not exact C/E map; exact installed photo unavailable, use GTY760674 with professional confirmation.",
+      "initial_batch_id": "PB029",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Manufacturer diagram only",
+      "remaining_gap": "XV70 assembly diagram not exact C/E map; exact installed photo unavailable, use GTY760674 with professional confirmation.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-FASTENERS-PHOTO-FRONT-MEMBER",
+        "batch_id": "PB029",
+        "priority": "P1",
+        "operation_id": "T-FASTENERS",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Front suspension member C/E retaining bolts vs A/B/D",
+              "underbody looking upward, GTY760674"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-FASTENERS.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0253"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Not applicable",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Blue frame drawing with four mounting cushion positions and separate fasteners."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "XV70 service illustration, not the specific GTY760674 C/E torque map."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Blue frame drawing with four mounting cushion positions and separate fasteners."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "XV70 assembly diagram not exact C/E map; exact installed photo unavailable, use GTY760674 with professional confirmation."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0227"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.tocamry.com/images/books/3984/C373261C01.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Targeted Camry XV70 seat rail DIY, T50 bolt, front/rear subframe installed photographs and chassis torque wrench image searches. Toyota 23TA15 NHTSA PDF pages 5, 8, 9 visually inspected; only rail photographs used, not recall repair instructions.",
+              "AXVH70 workshop underside and XV70 component diagram visually inspected; exact C/E and A/B retaining locations not established. 2018 XLE and Camry 70 seat videos found without frame verification.",
+              "Mechanical T-FASTENERS procedure identifies GTY760674 and GTY742881, manual/power seat variants, safety and professional boundaries."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0253"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "XV70 assembly diagram not exact C/E map; exact installed photo unavailable, use GTY760674 with professional confirmation."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0253"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Targeted Camry XV70 seat rail DIY, T50 bolt, front/rear subframe installed photographs and chassis torque wrench image searches. Toyota 23TA15 NHTSA PDF pages 5, 8, 9 visually inspected; only rail photographs used, not recall repair instructions.",
+          "AXVH70 workshop underside and XV70 component diagram visually inspected; exact C/E and A/B retaining locations not established. 2018 XLE and Camry 70 seat videos found without frame verification.",
+          "Mechanical T-FASTENERS procedure identifies GTY760674 and GTY742881, manual/power seat variants, safety and professional boundaries."
+        ],
+        "remaining_gap": "XV70 assembly diagram not exact C/E map; exact installed photo unavailable, use GTY760674 with professional confirmation.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "T-FASTENERS-PHOTO-REAR-MEMBER",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members.",
+      "initial_batch_id": "PB029",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members.",
+      "added_reference_ids": [
+        "PR0437"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-FASTENERS-PHOTO-REAR-MEMBER",
+        "batch_id": "PB029",
+        "priority": "P1",
+        "operation_id": "T-FASTENERS",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Rear suspension member A/B vs C brace nuts",
+              "underbody looking upward, GTY742881"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-FASTENERS.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0251"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0251: Actual underside shows rear lower link, brake assembly, exhaust/muffler, nearby body structure and hardware."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Actual underside shows rear lower link, brake assembly, exhaust/muffler, nearby body structure and hardware."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Source identifies Japanese AXVH70 Camry hybrid; exact US build and primary member bolts not established."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Actual underside shows rear lower link, brake assembly, exhaust/muffler, nearby body structure and hardware."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0225"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://picture1.goo-net.com/shop/012/0128814/M/0128814_20200419155914_590_P_Pit_Blog_00.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Targeted Camry XV70 seat rail DIY, T50 bolt, front/rear subframe installed photographs and chassis torque wrench image searches. Toyota 23TA15 NHTSA PDF pages 5, 8, 9 visually inspected; only rail photographs used, not recall repair instructions.",
+              "AXVH70 workshop underside and XV70 component diagram visually inspected; exact C/E and A/B retaining locations not established. 2018 XLE and Camry 70 seat videos found without frame verification.",
+              "Mechanical T-FASTENERS procedure identifies GTY760674 and GTY742881, manual/power seat variants, safety and professional boundaries."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0251"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0251"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Targeted Camry XV70 seat rail DIY, T50 bolt, front/rear subframe installed photographs and chassis torque wrench image searches. Toyota 23TA15 NHTSA PDF pages 5, 8, 9 visually inspected; only rail photographs used, not recall repair instructions.",
+          "AXVH70 workshop underside and XV70 component diagram visually inspected; exact C/E and A/B retaining locations not established. 2018 XLE and Camry 70 seat videos found without frame verification.",
+          "Mechanical T-FASTENERS procedure identifies GTY760674 and GTY742881, manual/power seat variants, safety and professional boundaries."
+        ],
+        "remaining_gap": "Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    }
+  ],
+  "search_attempts": [
+    "Searched Japanese AXVH70 underbody shop galleries and Chinese rear suspension analysis. Existing PR0251 actual rear view retained, additional annotated rear link image reviewed. Front image results were diagrams or unrelated AVV50 donor.",
+    "Removed 2019 rear subframe photo cannot establish installed fastener locations. No exact GTY760674 or GTY742881 bolt-position correspondence verified. Structural fastening remains professional-confirmation only."
+  ],
+  "verification": {
+    "all_items_addressed": true,
+    "actual_visuals_reviewed": true,
+    "original_research_preserved": true,
+    "no_adequate_requirements_reopened": true,
+    "residual_gaps_preserved": true
+  }
+}

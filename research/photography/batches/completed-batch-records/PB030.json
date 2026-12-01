@@ -1,0 +1,65 @@
+{
+  "batch_id": "PB030",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-TRANS-LEAK-PHOTO-LOC",
+    "T-TRANS-LEAK-PHOTO-ACCESS",
+    "T-TRANS-LEAK-PHOTO-OK",
+    "T-TRANS-LEAK-PHOTO-WARN",
+    "T-TRANS-LEAK-PHOTO-BAD",
+    "T-TRANS-LEAK-PHOTO-DETAIL1",
+    "H-TRANS-LEAK-PHOTO-LOC",
+    "H-TRANS-LEAK-PHOTO-ACCESS",
+    "H-TRANS-LEAK-PHOTO-OK",
+    "H-TRANS-LEAK-PHOTO-WARN",
+    "H-TRANS-LEAK-PHOTO-BAD",
+    "H-TRANS-LEAK-PHOTO-DETAIL1"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0254",
+    "PR0255",
+    "PR0256",
+    "PR0257",
+    "PR0258",
+    "PR0259",
+    "PR0260",
+    "PR0261"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-TRANS-LEAK-PHOTO-LOC",
+      "gap": "Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete."
+    },
+    {
+      "requirement_id": "T-TRANS-LEAK-PHOTO-ACCESS",
+      "gap": "Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete."
+    },
+    {
+      "requirement_id": "T-TRANS-LEAK-PHOTO-DETAIL1",
+      "gap": "Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete."
+    },
+    {
+      "requirement_id": "H-TRANS-LEAK-PHOTO-LOC",
+      "gap": "Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete."
+    },
+    {
+      "requirement_id": "H-TRANS-LEAK-PHOTO-ACCESS",
+      "gap": "Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete."
+    },
+    {
+      "requirement_id": "H-TRANS-LEAK-PHOTO-DETAIL1",
+      "gap": "Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

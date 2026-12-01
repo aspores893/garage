@@ -1,0 +1,502 @@
+{
+  "title": "Engine coolant level",
+  "group": 2,
+  "location": "Engine coolant reservoir, owner diagram item 9; GTY746996 F/L. Separate radiator cap/filler.",
+  "tools": "Light; clean cloth; exact diagrams; Correct premix; clean dedicated funnel only if addition needed.; Calibrated ethylene-glycol refractometer and dedicated clean sampler for freezing point; qualified sampling if inaccessible.",
+  "steps": [
+    "Level ground; engine/hybrid fully OFF, allow cooling system and heat exchangers to become cold. Stay clear of fan blades and moving parts. Never open hot reservoir/radiator caps.",
+    "Identify Engine coolant reservoir, owner diagram item 9; GTY746996 F/L. Separate radiator cap/filler. Verify correct circuit before touching cap; read translucent tank at eye level.",
+    "Record cold level relative to L/F; do not confuse the other reservoir markings.",
+    "Inspect visible circuit, hoses, seams and caps for wetness or dried residue; condition check includes rust/scale at cold radiator cap/filler, and coolant free of oil. Qualified check if opening or representative condition cannot be safely assessed; do not infer quality from color.",
+    "If at/below L and no active leak or unsafe condition, use only identified compatible cold coolant, add to F following owner directions. If empty, recurring loss, major leak or overheating, stop and refer; no repeated blind top-up.",
+    "Measure freezing point separately with calibrated ethylene-glycol refractometer and clean representative cold sample; follow instrument instructions, prevent cross-contamination and record actual °C/°F. Qualified sampling if no safe representative sample. Reference new US premix -35°C; no invented discard threshold.",
+    "Secure any opened cap, clean spills; record cold level, condition and freezing point separately. Refer recurring loss or suspected contamination. Separate qualified pressure test only if needed (not required for every routine level check)."
+  ],
+  "acceptable": "Between cold marks, stable level",
+  "developing": "Repeated loss, residue or hose deterioration",
+  "stop": "Overheat warning, steam, empty reservoir or active major leak; stop driving",
+  "measurement": "Cold L–F level; condition and separate ethylene glycol freeze point. US premix reference -35°C, not a used coolant discard threshold; separate professional pressure test 103 kPa.",
+  "unresolved": "Qualified cap/filler condition and freeze-point check if safe representative sample cannot be obtained; recurring/hidden leakage and separate pressure testing require appropriate equipment and exact source procedure.",
+  "kind": "inspection",
+  "suitability": "Owner accessible cold visual/level check; qualified required inspection or service where indicated.",
+  "consumables": "Toyota Super Long Life Coolant US 50/50 premix or documented equivalent meeting full owner-manual chemistry only if needed. No plain water, straight antifreeze or additives in routine refill.",
+  "access": "Level ground; engine/hybrid fully OFF, allow cooling system and heat exchangers to become cold. Stay clear of fan blades and moving parts.",
+  "id": "T-COOL-LEVEL-P01",
+  "operation_id": "T-COOL-LEVEL",
+  "component_id": "T-COOL-LEVEL-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OM",
+    "T-OFFLINE-24604",
+    "T-OFFLINE-26992",
+    "GEN-REFRACT"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: . See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B10_completed_with_external_dependencies",
+  "execution_readiness": "owner_cold_level_only_professional_test",
+  "schedule": {
+    "fixed_milestones_miles": [
+      5000,
+      10000,
+      15000,
+      20000,
+      25000,
+      30000,
+      35000,
+      40000,
+      45000,
+      50000,
+      55000,
+      60000,
+      65000,
+      70000,
+      75000,
+      80000,
+      85000,
+      90000,
+      95000,
+      100000,
+      105000,
+      110000,
+      115000,
+      120000
+    ],
+    "conditional_branches": [],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "Toyota log 5k/6mo footnote: level, condition and freezing point, both circuits; not just visible level."
+  },
+  "purpose": "Engine coolant level to maintain intended function and document condition or completed service.",
+  "preparation": "Level ground, correct reservoir diagram, fully cold circuit.",
+  "final_checks": [
+    "All 3 required checks recorded or pending."
+  ],
+  "common_mistakes": [
+    "Confusing reservoirs",
+    "Opening hot cooling circuit",
+    "Reading from angled viewpoint",
+    "Judging fluid condition solely by color"
+  ],
+  "specification_ids": [
+    "T-COOL-LEVEL-SPEC-1",
+    "T-COOL-LEVEL-SPEC-2"
+  ],
+  "inspection_criteria_id": "T-COOL-LEVEL-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Park level, power OFF, both coolant circuits fully cold. Identify engine reservoir from owner p443; view level through translucent tank, compare to F/L.",
+    "Look for wetness, dried deposits, hose deterioration and unexplained loss. If low, inspect for leaks before adding specified Toyota SLLC to upper line. Never open cap hot or substitute water for coolant.",
+    "Freeze protection and fluid condition: only sample from correct circuit when fully cold, power OFF, with clean dedicated pipette (or qualified shop if access unsafe). Calibrate a temperature-compensated coolant refractometer per its instructions with distilled water, dry prism, apply a few drops of sample, close plate and read ethylene-glycol freeze-point scale; record °C or °F, product if known and sample location. Clean instrument and discard sample safely, never return contaminated sample. Compare to stated Toyota US premix protection −35°C/−31°F; unexpectedly weak or unknown mixture, oil, excessive rust/scale or debris requires evaluation. Refractometer does not establish additive life or coolant chemistry/compatibility; mixed/unknown coolant must not be pronounced compatible by color or freeze point alone.",
+    "If loss suspected, professional factory test 103 kPa, no pressure drop; engine requires controlled warm-up in Techstream inspection mode with tester installed from cold. Stop for overheating, leaks, HV warnings.",
+    "Owner manual p447 gives US SLLC premix as 50% coolant and 50% deionized water, with protection to −35°C (−31°F). Record measured freeze protection versus intended mixture; do not infer a separate factory used-fluid discard limit."
+  ],
+  "guided_steps": [
+    {
+      "action": "Level ground; engine/hybrid fully OFF, allow cooling system and heat exchangers to become cold. Stay clear of fan blades and moving parts. Never open hot reservoir/radiator caps.",
+      "phase": "safety_gate",
+      "id": "T-COOL-LEVEL-P01-STEP-01",
+      "component_id": "T-COOL-LEVEL-C01",
+      "location": "Engine coolant reservoir, owner diagram item 9; GTY746996 F/L. Separate radiator cap/filler.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24604",
+        "T-OFFLINE-26992",
+        "GEN-REFRACT"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "None",
+      "completion_check": "Hybrid and circuit cold, safe access.",
+      "prerequisites": [],
+      "precaution": "Level ground; engine/hybrid fully OFF, allow cooling system and heat exchangers to become cold. Stay clear of fan blades and moving parts. Never open hot reservoir/radiator caps.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55 footnote 1; pp57–58",
+          "finding": "At log milestones inspect engine/inverter coolant level, condition, freezing point; radiator/condenser/intercooler 15k/18mo; hoses/connections inspect for corrosion/leakage in applicable cooling work."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp438,447–448",
+          "finding": "Cold engine F/L and PCU FULL/LOW; fill to upper mark at/below lower, no hot cap; US SLLC 50% deionized water / -35°C; leaks, caps, drain cock, pumps; clear foreign objects, refer extremely dirty heat exchangers."
+        },
+        {
+          "source_id": "T-OFFLINE-24604",
+          "section": "Under hood",
+          "finding": "Check coolant levels and radiator/hoses for debris, cracks, damage, kinks, corrosion, rot, clogging and leaks."
+        },
+        {
+          "source_id": "T-OFFLINE-26992",
+          "section": "Engine coolant; GTY746996",
+          "finding": "Cold F/L, check leaks and add to F; cold radiator cap/filler rust, scale and oil; pressure test separate professional maintenance mode 103 kPa."
+        },
+        {
+          "source_id": "GEN-REFRACT",
+          "section": "Ethylene-glycol refractometer instructions",
+          "finding": "Use calibrated correct glycol scale, representative uncontaminated separate cold sample; instrument-specific technique, not factory discard limit."
+        }
+      ]
+    },
+    {
+      "action": "Identify Engine coolant reservoir, owner diagram item 9; GTY746996 F/L. Separate radiator cap/filler. Verify correct circuit before touching cap; read translucent tank at eye level.",
+      "phase": "inspection",
+      "tool": "Light; diagram",
+      "id": "T-COOL-LEVEL-P01-STEP-02",
+      "component_id": "T-COOL-LEVEL-C01",
+      "location": "Engine coolant reservoir, owner diagram item 9; GTY746996 F/L. Separate radiator cap/filler.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24604",
+        "T-OFFLINE-26992",
+        "GEN-REFRACT"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-COOL-LEVEL-PHOTO-LOC",
+        "T-COOL-LEVEL-PHOTO-RESERVOIR-MARK"
+      ],
+      "completion_check": "Correct separate coolant circuit identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55 footnote 1; pp57–58",
+          "finding": "At log milestones inspect engine/inverter coolant level, condition, freezing point; radiator/condenser/intercooler 15k/18mo; hoses/connections inspect for corrosion/leakage in applicable cooling work."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp438,447–448",
+          "finding": "Cold engine F/L and PCU FULL/LOW; fill to upper mark at/below lower, no hot cap; US SLLC 50% deionized water / -35°C; leaks, caps, drain cock, pumps; clear foreign objects, refer extremely dirty heat exchangers."
+        },
+        {
+          "source_id": "T-OFFLINE-24604",
+          "section": "Under hood",
+          "finding": "Check coolant levels and radiator/hoses for debris, cracks, damage, kinks, corrosion, rot, clogging and leaks."
+        },
+        {
+          "source_id": "T-OFFLINE-26992",
+          "section": "Engine coolant; GTY746996",
+          "finding": "Cold F/L, check leaks and add to F; cold radiator cap/filler rust, scale and oil; pressure test separate professional maintenance mode 103 kPa."
+        },
+        {
+          "source_id": "GEN-REFRACT",
+          "section": "Ethylene-glycol refractometer instructions",
+          "finding": "Use calibrated correct glycol scale, representative uncontaminated separate cold sample; instrument-specific technique, not factory discard limit."
+        }
+      ]
+    },
+    {
+      "action": "Record cold level relative to L/F; do not confuse the other reservoir markings.",
+      "phase": "measurement",
+      "tool": "Light",
+      "record_fields": [
+        "circuit",
+        "level_state",
+        "temperature_condition"
+      ],
+      "id": "T-COOL-LEVEL-P01-STEP-03",
+      "component_id": "T-COOL-LEVEL-C01",
+      "location": "Engine coolant reservoir, owner diagram item 9; GTY746996 F/L. Separate radiator cap/filler.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-26992"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "completion_check": "Actual cold level recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55 footnote 1; pp57–58",
+          "finding": "At log milestones inspect engine/inverter coolant level, condition, freezing point; radiator/condenser/intercooler 15k/18mo; hoses/connections inspect for corrosion/leakage in applicable cooling work."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp438,447–448",
+          "finding": "Cold engine F/L and PCU FULL/LOW; fill to upper mark at/below lower, no hot cap; US SLLC 50% deionized water / -35°C; leaks, caps, drain cock, pumps; clear foreign objects, refer extremely dirty heat exchangers."
+        },
+        {
+          "source_id": "T-OFFLINE-26992",
+          "section": "Engine coolant; GTY746996",
+          "finding": "Cold F/L, check leaks and add to F; cold radiator cap/filler rust, scale and oil; pressure test separate professional maintenance mode 103 kPa."
+        }
+      ]
+    },
+    {
+      "action": "Inspect visible circuit, hoses, seams and caps for wetness or dried residue; condition check includes rust/scale at cold radiator cap/filler, and coolant free of oil. Qualified check if opening or representative condition cannot be safely assessed; do not infer quality from color.",
+      "phase": "inspection",
+      "id": "T-COOL-LEVEL-P01-STEP-04",
+      "component_id": "T-COOL-LEVEL-C01",
+      "location": "Engine coolant reservoir, owner diagram item 9; GTY746996 F/L. Separate radiator cap/filler.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-26992"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Light; qualified inspection",
+      "completion_check": "Actual condition and leaks recorded or pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55 footnote 1; pp57–58",
+          "finding": "At log milestones inspect engine/inverter coolant level, condition, freezing point; radiator/condenser/intercooler 15k/18mo; hoses/connections inspect for corrosion/leakage in applicable cooling work."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp438,447–448",
+          "finding": "Cold engine F/L and PCU FULL/LOW; fill to upper mark at/below lower, no hot cap; US SLLC 50% deionized water / -35°C; leaks, caps, drain cock, pumps; clear foreign objects, refer extremely dirty heat exchangers."
+        },
+        {
+          "source_id": "T-OFFLINE-26992",
+          "section": "Engine coolant; GTY746996",
+          "finding": "Cold F/L, check leaks and add to F; cold radiator cap/filler rust, scale and oil; pressure test separate professional maintenance mode 103 kPa."
+        }
+      ]
+    },
+    {
+      "action": "If at/below L and no active leak or unsafe condition, use only identified compatible cold coolant, add to F following owner directions. If empty, recurring loss, major leak or overheating, stop and refer; no repeated blind top-up.",
+      "phase": "action",
+      "id": "T-COOL-LEVEL-P01-STEP-05",
+      "component_id": "T-COOL-LEVEL-C01",
+      "location": "Engine coolant reservoir, owner diagram item 9; GTY746996 F/L. Separate radiator cap/filler.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-26992"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [
+        "T-COOL-LEVEL-SPEC-2"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Correct premix; clean funnel",
+      "completion_check": "Correct level and any amount added recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp438,447–448",
+          "finding": "Cold engine F/L and PCU FULL/LOW; fill to upper mark at/below lower, no hot cap; US SLLC 50% deionized water / -35°C; leaks, caps, drain cock, pumps; clear foreign objects, refer extremely dirty heat exchangers."
+        },
+        {
+          "source_id": "T-OFFLINE-26992",
+          "section": "Engine coolant; GTY746996",
+          "finding": "Cold F/L, check leaks and add to F; cold radiator cap/filler rust, scale and oil; pressure test separate professional maintenance mode 103 kPa."
+        }
+      ]
+    },
+    {
+      "action": "Measure freezing point separately with calibrated ethylene-glycol refractometer and clean representative cold sample; follow instrument instructions, prevent cross-contamination and record actual °C/°F. Qualified sampling if no safe representative sample. Reference new US premix -35°C; no invented discard threshold.",
+      "phase": "measurement",
+      "tool": "Calibrated refractometer; clean sampler",
+      "record_fields": [
+        "circuit",
+        "freeze_point_c",
+        "method"
+      ],
+      "id": "T-COOL-LEVEL-P01-STEP-06",
+      "component_id": "T-COOL-LEVEL-C01",
+      "location": "Engine coolant reservoir, owner diagram item 9; GTY746996 F/L. Separate radiator cap/filler.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "GEN-REFRACT"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [
+        "T-COOL-LEVEL-SPEC-2"
+      ],
+      "photo_requirement_ids": [
+        "T-COOL-LEVEL-PHOTO-FREEZE",
+        "T-COOL-LEVEL-PHOTO-REFRACT"
+      ],
+      "completion_check": "Actual freezing point recorded or qualified pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55 footnote 1; pp57–58",
+          "finding": "At log milestones inspect engine/inverter coolant level, condition, freezing point; radiator/condenser/intercooler 15k/18mo; hoses/connections inspect for corrosion/leakage in applicable cooling work."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp438,447–448",
+          "finding": "Cold engine F/L and PCU FULL/LOW; fill to upper mark at/below lower, no hot cap; US SLLC 50% deionized water / -35°C; leaks, caps, drain cock, pumps; clear foreign objects, refer extremely dirty heat exchangers."
+        },
+        {
+          "source_id": "GEN-REFRACT",
+          "section": "Ethylene-glycol refractometer instructions",
+          "finding": "Use calibrated correct glycol scale, representative uncontaminated separate cold sample; instrument-specific technique, not factory discard limit."
+        }
+      ]
+    },
+    {
+      "action": "Secure any opened cap, clean spills; record cold level, condition and freezing point separately. Refer recurring loss or suspected contamination. Separate qualified pressure test only if needed (not required for every routine level check).",
+      "phase": "verification",
+      "record_fields": [
+        "fluid_product",
+        "amount_added",
+        "disposition"
+      ],
+      "id": "T-COOL-LEVEL-P01-STEP-07",
+      "component_id": "T-COOL-LEVEL-C01",
+      "location": "Engine coolant reservoir, owner diagram item 9; GTY746996 F/L. Separate radiator cap/filler.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24604",
+        "T-OFFLINE-26992",
+        "GEN-REFRACT"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [
+        "T-COOL-LEVEL-SPEC-1"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "All 3 required checks recorded or pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55 footnote 1; pp57–58",
+          "finding": "At log milestones inspect engine/inverter coolant level, condition, freezing point; radiator/condenser/intercooler 15k/18mo; hoses/connections inspect for corrosion/leakage in applicable cooling work."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp438,447–448",
+          "finding": "Cold engine F/L and PCU FULL/LOW; fill to upper mark at/below lower, no hot cap; US SLLC 50% deionized water / -35°C; leaks, caps, drain cock, pumps; clear foreign objects, refer extremely dirty heat exchangers."
+        },
+        {
+          "source_id": "T-OFFLINE-24604",
+          "section": "Under hood",
+          "finding": "Check coolant levels and radiator/hoses for debris, cracks, damage, kinks, corrosion, rot, clogging and leaks."
+        },
+        {
+          "source_id": "T-OFFLINE-26992",
+          "section": "Engine coolant; GTY746996",
+          "finding": "Cold F/L, check leaks and add to F; cold radiator cap/filler rust, scale and oil; pressure test separate professional maintenance mode 103 kPa."
+        },
+        {
+          "source_id": "GEN-REFRACT",
+          "section": "Ethylene-glycol refractometer instructions",
+          "finding": "Use calibrated correct glycol scale, representative uncontaminated separate cold sample; instrument-specific technique, not factory discard limit."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Light; clean cloth; exact diagrams",
+      "Correct premix; clean dedicated funnel only if addition needed.",
+      "Calibrated ethylene-glycol refractometer and dedicated clean sampler for freezing point; qualified sampling if inaccessible."
+    ],
+    "optional": [
+      "dedicated funnel only if approved refill required"
+    ],
+    "formal_measurement_only": [
+      "Qualified cap/filler condition and freeze-point check if safe representative sample cannot be obtained; recurring/hidden leakage and separate pressure testing require appropriate equipment and exact source procedure."
+    ],
+    "verify_on_vehicle": [
+      "Actual component and safe access; compatible existing fluid where relevant."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "circuit",
+    "level_state",
+    "temperature_condition",
+    "fluid_added",
+    "leak_observation",
+    "disposition"
+  ],
+  "condition_assessment": {
+    "normal": "Stable level between marks",
+    "acceptable_wear": "Normal small variation with operating conditions",
+    "developing_or_attention": "Declining level or residue",
+    "prompt_professional": "Recurring loss or condition concern; shop",
+    "do_not_drive": "Major coolant leak, empty reservoir, steam or overheating: stop safely and arrange professional evaluation.",
+    "misleading_appearances": "Color alone does not establish condition",
+    "inspection_limitations": "Qualified cap/filler condition and freeze-point check if safe representative sample cannot be obtained; recurring/hidden leakage and separate pressure testing require appropriate equipment and exact source procedure.",
+    "status": "B10 exact routine factory and owner sources reviewed; qualitative educational cues distinguished from published criteria."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "T-COOL-LEVEL-PHOTO-ACCESS",
+    "T-COOL-LEVEL-PHOTO-ACTION",
+    "T-COOL-LEVEL-PHOTO-BAD",
+    "T-COOL-LEVEL-PHOTO-FREEZE",
+    "T-COOL-LEVEL-PHOTO-LOC",
+    "T-COOL-LEVEL-PHOTO-OK",
+    "T-COOL-LEVEL-PHOTO-REFRACT",
+    "T-COOL-LEVEL-PHOTO-RESERVOIR-MARK",
+    "T-COOL-LEVEL-PHOTO-WARN"
+  ],
+  "measurement_plan": {
+    "instrument": "Visual reservoir marks; light if needed",
+    "setup": "Level parked vehicle, power/engine OFF. Coolant fully cold. Do not open hot cooling cap or brake reservoir for ordinary visual check.",
+    "placement_and_technique": "View at reservoir mark height, distinguish actual liquid boundary from stained plastic. Identify exact circuit and reservoir using linked component diagram.",
+    "record_individually": "Circuit, actual mark/level, temperature state, visible contamination or loss",
+    "interpretation": "Cold level between F/L; US Toyota SLLC premix 50/50, stated protection to -31°F/-35°C. This is product protection, not an invented failure threshold.; unexplained low level requires cause evaluation, not merely topping up.",
+    "measurement_errors": "Wrong reservoir, parallax, staining mistaken for level, hot coolant level compared to cold marks",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OM",
+      "T-OFFLINE-24604",
+      "T-OFFLINE-26992",
+      "GEN-REFRACT"
+    ],
+    "owner_path": "Basic visual check; formal pressure or leak testing by qualified service."
+  },
+  "completion_pass_status": "B10 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "circuit",
+      "level_state",
+      "temperature_condition",
+      "fluid_added",
+      "leak_observation",
+      "disposition"
+    ],
+    "required_outcome": "Actual cold level, coolant condition, leak check and freezing point recorded; unavailable required check remains pending.",
+    "final_checks": [
+      "All 3 required checks recorded or pending."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

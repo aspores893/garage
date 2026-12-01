@@ -1,0 +1,1534 @@
+{
+  "id": "SB006",
+  "subject": "Engine and cabin air filtration",
+  "applicability": "Universal contamination; exact/compatible housing access",
+  "requirement_ids": [
+    "T-AIR-FILTER-PHOTO-LOC",
+    "T-AIR-FILTER-PHOTO-ACCESS",
+    "T-CABIN-FILTER-PHOTO-LOC",
+    "T-CABIN-FILTER-PHOTO-ACTION",
+    "H-AIR-FILTER-PHOTO-LOC",
+    "H-AIR-FILTER-PHOTO-ACCESS",
+    "H-CABIN-FILTER-PHOTO-DETAIL1",
+    "T-CABIN-FILTER-PHOTO-DETAIL1",
+    "H-AIR-FILTER-PHOTO-DETAIL1",
+    "T-AIR-FILTER-PHOTO-DETAIL1",
+    "T-AIR-FILTER-INSPECT-PHOTO-DETAIL1"
+  ],
+  "status": "Verified — targeted pass complete",
+  "items": [
+    {
+      "requirement_id": "T-AIR-FILTER-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Airbox partly cropped, clamps/guides and seating not shown; find closer exact view before marking full location/access coverage.",
+      "initial_batch_id": "PB005",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Airbox partly cropped, clamps/guides and seating not shown; find closer exact view before marking full location/access coverage.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-AIR-FILTER-PHOTO-LOC",
+        "batch_id": "PB005",
+        "priority": "P1",
+        "operation_id": "T-AIR-FILTER",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Engine air filter location",
+              "Vehicle-left front engine compartment, rectangular plastic air cleaner housing behind headlamp near intake duct, accessed above hood; compare GTY772978/GTY754167. Wide shot with fixed landmark."
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-AIR-FILTER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0031",
+              "PC0013"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0031: Hybrid engine cover, pink coolant reservoir, intake tube leading to black rectangular airbox at image right."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Hybrid engine cover, pink coolant reservoir, intake tube leading to black rectangular airbox at image right."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Dealer listing identifies 2021 Toyota Camry Hybrid LE; pictured engine bay matches relevant hybrid intake layout. US dealer."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Hybrid engine cover, pink coolant reservoir, intake tube leading to black rectangular airbox at image right."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Airbox partly cropped, clamps/guides and seating not shown; find closer exact view before marking full location/access coverage."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0032"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://images.dealersync.com/2554/Photos/1365684/20250918102619940_96ba3a8e2850e6da2a1c6102459bd833.jpg?_=c2ce6483f804ffd6ecd021b3b8a1feb2e813ca4a"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "2021 Camry Hybrid LE underhood airbox orientation — https://www.fontanamotorsdirect.com/pre-owned-cars/detail/2021-Toyota-Camry/1365684",
+              "Camry Hybrid air filter replacement 2018–2022 — https://www.youtube.com/watch?v=Ey0nR__Bzg0 — Hybrid-specific title, frames not accessible for inspection, no timestamp claimed."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0031"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "PR0031",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0031"
+        ],
+        "candidate_reference_ids": [
+          "PC0013"
+        ],
+        "search_attempts": [
+          "2021 Camry Hybrid LE underhood airbox orientation — https://www.fontanamotorsdirect.com/pre-owned-cars/detail/2021-Toyota-Camry/1365684",
+          "Camry Hybrid air filter replacement 2018–2022 — https://www.youtube.com/watch?v=Ey0nR__Bzg0 — Hybrid-specific title, frames not accessible for inspection, no timestamp claimed."
+        ],
+        "remaining_gap": "Airbox partly cropped, clamps/guides and seating not shown; find closer exact view before marking full location/access coverage.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "T-AIR-FILTER-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "A25A-FKS gasoline engine, not A25A-FXS. Generic clip technique only; do not use to identify exact location or all clips.",
+      "initial_batch_id": "PB005",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "A25A-FKS gasoline engine, not A25A-FXS. Generic clip technique only; do not use to identify exact location or all clips.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-AIR-FILTER-PHOTO-ACCESS",
+        "batch_id": "PB005",
+        "priority": "P1",
+        "operation_id": "T-AIR-FILTER",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Engine air filter access or controls",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-AIR-FILTER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PC0009",
+              "PR0049",
+              "PC0013"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0049: Finger lifting silver spring clip from molded plastic housing."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Finger lifting silver spring clip from molded plastic housing."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Owner-approved universal passenger-vehicle component or technique example; not an exact fitment or location claim."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Finger lifting silver spring clip from molded plastic housing."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "A25A-FKS gasoline engine, not A25A-FXS. Generic clip technique only; do not use to identify exact location or all clips."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0049"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide-021.JPG"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Camry air filter replacement photos, gasoline engine variant — https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide-019.html — Image shows airbox beside conventional underhood 12V battery; hybrid fitment not established. Do not use as exact hybrid procedure.",
+              "Spring clip release on conventional Camry airbox — https://paulstravelpictures.com/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide/index.html",
+              "Camry Hybrid air filter replacement 2018–2022 — https://www.youtube.com/watch?v=Ey0nR__Bzg0 — Hybrid-specific title, frames not accessible for inspection, no timestamp claimed."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0049"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "PR0049",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0049"
+        ],
+        "candidate_reference_ids": [
+          "PC0009",
+          "PC0013"
+        ],
+        "search_attempts": [
+          "Camry air filter replacement photos, gasoline engine variant — https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide-019.html — Image shows airbox beside conventional underhood 12V battery; hybrid fitment not established. Do not use as exact hybrid procedure.",
+          "Spring clip release on conventional Camry airbox — https://paulstravelpictures.com/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide/index.html",
+          "Camry Hybrid air filter replacement 2018–2022 — https://www.youtube.com/watch?v=Ey0nR__Bzg0 — Hybrid-specific title, frames not accessible for inspection, no timestamp claimed."
+        ],
+        "remaining_gap": "A25A-FKS gasoline engine, not A25A-FXS. Generic clip technique only; do not use to identify exact location or all clips.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "T-CABIN-FILTER-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Factory diagram not photograph; actual withdrawal photo remains a candidate.",
+      "initial_batch_id": "PB006",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by verified compatible-assembly photographic references",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0391",
+        "PR0392",
+        "PR0393",
+        "PR0394"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-CABIN-FILTER-PHOTO-LOC",
+        "batch_id": "PB006",
+        "priority": "P1",
+        "operation_id": "T-CABIN-FILTER",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Cabin dust/pollen filter location",
+              "Passenger-side glovebox, behind internal glovebox cover, then separate filter cover and slide-out case; no lowering of glovebox necessary. Wide shot with fixed landmark."
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-CABIN-FILTER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0050",
+              "PC0014",
+              "PR0059"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0050: Rectangular opening in glovebox with black tray and molded UP marking; removed cover in foreground."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Rectangular opening in glovebox with black tray and molded UP marking; removed cover in foreground.",
+              "Three drawings: inner glovebox cover, filter-cover release tabs, tray pulling forward."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "XV70 guide matches 2021 Camry Hybrid owner manual pp475–476: internal glovebox cover and removable filter case with UP marking.",
+              "Exact 2021 Camry Hybrid US owner manual, printed pages 475–479."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Rectangular opening in glovebox with black tray and molded UP marking; removed cover in foreground.",
+              "Three drawings: inner glovebox cover, filter-cover release tabs, tray pulling forward."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Photo not wide enough to show dashboard and does not show actual tray withdrawal.",
+              "Factory diagram not photograph; actual withdrawal photo remains a candidate."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0052",
+              "PS0056"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Cabin-Air-Filter-Replacement-Guide/2018-2022-Toyota-Camry-Cabin-Air-Filter-Replacement-Guide-032.JPG",
+              "https://www.carmanualsonline.info/img/14/42473/w960_42473-474.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "Camry inner filter cover and exposed case — https://paulstravelpictures.com/2018-2022-Toyota-Camry-Cabin-Air-Filter-Replacement-Guide/index.html",
+              "Camry slide-out tray and seating photographs — https://paulstravelpictures.com/2018-2022-Toyota-Camry-Cabin-Air-Filter-Replacement-Guide/index.html — Gallery captions Slide Out Filter Tray, Seat Filter In Tray and 2018 Camry Glove Box identified; individual corresponding photos not visually inspected.",
+              "Toyota glovebox cover, latch and tray withdrawal diagram — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/?srch=air+filter",
+              "PR0050",
+              "PR0059"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0050",
+              "PR0059"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "PR0050",
+              "PR0059",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0050",
+          "PR0059"
+        ],
+        "candidate_reference_ids": [
+          "PC0014"
+        ],
+        "search_attempts": [
+          "Camry inner filter cover and exposed case — https://paulstravelpictures.com/2018-2022-Toyota-Camry-Cabin-Air-Filter-Replacement-Guide/index.html",
+          "Camry slide-out tray and seating photographs — https://paulstravelpictures.com/2018-2022-Toyota-Camry-Cabin-Air-Filter-Replacement-Guide/index.html — Gallery captions Slide Out Filter Tray, Seat Filter In Tray and 2018 Camry Glove Box identified; individual corresponding photos not visually inspected.",
+          "Toyota glovebox cover, latch and tray withdrawal diagram — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/?srch=air+filter"
+        ],
+        "remaining_gap": "Factory diagram not photograph; actual withdrawal photo remains a candidate.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "T-CABIN-FILTER-PHOTO-ACTION",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Factory diagram not photograph; actual withdrawal photo remains a candidate.",
+      "initial_batch_id": "PB006",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by verified compatible-assembly photographic references",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0391",
+        "PR0392",
+        "PR0393",
+        "PR0394"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-CABIN-FILTER-PHOTO-ACTION",
+        "batch_id": "PB006",
+        "priority": "P1",
+        "operation_id": "T-CABIN-FILTER",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Cabin filter being withdrawn level",
+              "Hands sliding old filter out of exposed housing without spilling debris; not an airflow measurement."
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-CABIN-FILTER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PC0014",
+              "PR0059"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Three drawings: inner glovebox cover, filter-cover release tabs, tray pulling forward."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact 2021 Camry Hybrid US owner manual, printed pages 475–479."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Three drawings: inner glovebox cover, filter-cover release tabs, tray pulling forward."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory diagram not photograph; actual withdrawal photo remains a candidate."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0056"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.carmanualsonline.info/img/14/42473/w960_42473-474.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Camry slide-out tray and seating photographs — https://paulstravelpictures.com/2018-2022-Toyota-Camry-Cabin-Air-Filter-Replacement-Guide/index.html — Gallery captions Slide Out Filter Tray, Seat Filter In Tray and 2018 Camry Glove Box identified; individual corresponding photos not visually inspected.",
+              "Toyota glovebox cover, latch and tray withdrawal diagram — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/?srch=air+filter"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0059"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "PR0059",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0059"
+        ],
+        "candidate_reference_ids": [
+          "PC0014"
+        ],
+        "search_attempts": [
+          "Camry slide-out tray and seating photographs — https://paulstravelpictures.com/2018-2022-Toyota-Camry-Cabin-Air-Filter-Replacement-Guide/index.html — Gallery captions Slide Out Filter Tray, Seat Filter In Tray and 2018 Camry Glove Box identified; individual corresponding photos not visually inspected.",
+          "Toyota glovebox cover, latch and tray withdrawal diagram — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/?srch=air+filter"
+        ],
+        "remaining_gap": "Factory diagram not photograph; actual withdrawal photo remains a candidate.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "H-AIR-FILTER-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "No all-four-fasteners view or complete perimeter view. Confirm exact engine against mechanical record.",
+      "initial_batch_id": "PB005",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by verified compatible-assembly photographic references",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0399"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-AIR-FILTER-PHOTO-LOC",
+        "batch_id": "PB005",
+        "priority": "P1",
+        "operation_id": "H-AIR-FILTER",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Engine air filter location",
+              "Vehicle-left front engine compartment, rectangular plastic air cleaner housing behind headlamp near intake duct, accessed above hood; compare GHH427031/GHH427032. Wide shot with fixed landmark."
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-AIR-FILTER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0034",
+              "PR0035",
+              "PR0047",
+              "PR0048"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0034: Lid lifted with intake attached; filter pleats and rim visible beside front warning label.",
+              "PR0035: White pleated panel seated in black rectangular lower housing; black crossbars, visible perimeter and adjacent duct.",
+              "PR0047: White panel element seated within black perimeter rim; lifted housing lid and radiator support visible.",
+              "PR0048: Hand reaches into rectangular panel filter below lifted cover; front radiator label and intake hose visible."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Lid lifted with intake attached; filter pleats and rim visible beside front warning label.",
+              "White pleated panel seated in black rectangular lower housing; black crossbars, visible perimeter and adjacent duct.",
+              "White panel element seated within black perimeter rim; lifted housing lid and radiator support visible.",
+              "Hand reaches into rectangular panel filter below lifted cover; front radiator label and intake hose visible."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Guide title spans 2017–2022 CR-V and specifies four screws and 8 mm socket; observed four-bolt-style airbox details agree with H-AIR-FILTER factory/guide research. Verify actual retainer style before work; exact donor engine/trim not identified.",
+              "Same component type, installed clean filter; generic condition acceptable, location/fitment partial.",
+              "Source identifies 2020 CR-V; same fifth-generation 1.5L airbox layout corroborated by existing Honda mechanical procedure and PR0032–35.",
+              "Same-generation CR-V guide; visible lid and rectangular filter with four-screw housing geometry consistent with existing verified 1.5L source."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Lid lifted with intake attached; filter pleats and rim visible beside front warning label.",
+              "White pleated panel seated in black rectangular lower housing; black crossbars, visible perimeter and adjacent duct.",
+              "White panel element seated within black perimeter rim; lifted housing lid and radiator support visible.",
+              "Hand reaches into rectangular panel filter below lifted cover; front radiator label and intake hose visible."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Close view only; exact engine identity and complete seating rim still need corroboration.",
+              "Model year 2020, product page not verified for donor engine; exact rim orientation compatibility remains unproven. Clean example only.",
+              "2020 CR-V 1.5L configuration shown; not proof of all four screw heads. Existing PR0035 similar view.",
+              "No all-four-fasteners view or complete perimeter view. Confirm exact engine against mechanical record."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0033",
+              "PS0034"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://guide-images.cdn.ifixit.com/igi/HsTeFvjI1GKPQfdR.medium",
+              "https://images.etrailer.com/static/images/pics/3/5/351pa10498_2020~honda~cr-v_2_1000.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0034",
+              "PR0035",
+              "Honda CR-V airbox lifted to expose element — https://www.ifixit.com/Guide/2017%2B2018%2B2019%2B2020%2B2021%2B2022%2BHonda%2BCR-V%2BEngine%2BAir%2BFilter%2BReplacement/200476",
+              "2020 CR-V installed engine filter and sealing rim — https://www.etrailer.com/Air-Intake-Filter/Honda/CR-V/2020/351PA10498.html",
+              "CR-V installed filter with lid raised — https://www.etrailer.com/Air-Intake-Filter/Honda/CR-V/2020/351PA10498.html",
+              "Honda raised lid and hand on filter — https://www.ifixit.com/Guide/2017%2B2018%2B2019%2B2020%2B2021%2B2022%2BHonda%2BCR-V%2BEngine%2BAir%2BFilter%2BReplacement/200476",
+              "PR0047",
+              "PR0048"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0034",
+              "PR0035",
+              "PR0047",
+              "PR0048"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "PR0034",
+              "PR0035",
+              "PR0047",
+              "PR0048",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0034",
+          "PR0035",
+          "PR0047",
+          "PR0048"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Honda CR-V airbox lifted to expose element — https://www.ifixit.com/Guide/2017%2B2018%2B2019%2B2020%2B2021%2B2022%2BHonda%2BCR-V%2BEngine%2BAir%2BFilter%2BReplacement/200476",
+          "2020 CR-V installed engine filter and sealing rim — https://www.etrailer.com/Air-Intake-Filter/Honda/CR-V/2020/351PA10498.html",
+          "CR-V installed filter with lid raised — https://www.etrailer.com/Air-Intake-Filter/Honda/CR-V/2020/351PA10498.html",
+          "Honda raised lid and hand on filter — https://www.ifixit.com/Guide/2017%2B2018%2B2019%2B2020%2B2021%2B2022%2BHonda%2BCR-V%2BEngine%2BAir%2BFilter%2BReplacement/200476"
+        ],
+        "remaining_gap": "No all-four-fasteners view or complete perimeter view. Confirm exact engine against mechanical record.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "H-AIR-FILTER-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "No all-four-fasteners view or complete perimeter view. Confirm exact engine against mechanical record.",
+      "initial_batch_id": "PB005",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "No all-four-fasteners view or complete perimeter view. Confirm exact engine against mechanical record.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-AIR-FILTER-PHOTO-ACCESS",
+        "batch_id": "PB005",
+        "priority": "P1",
+        "operation_id": "H-AIR-FILTER",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Four captive engine air cleaner cover screws; 8 mm socket placement",
+              "View over left-front airbox showing all four lid screw heads, plus close-up of seated socket; exclude housing-mount bolts."
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-AIR-FILTER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0032",
+              "PR0033",
+              "PR0048"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0032: Phillips cross recess and hex outer head seated in airbox corner pocket.",
+              "PR0033: Ratchet and extension aimed vertically at cover fastener, airbox beside battery.",
+              "PR0048: Hand reaches into rectangular panel filter below lifted cover; front radiator label and intake hose visible."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Phillips cross recess and hex outer head seated in airbox corner pocket.",
+              "Ratchet and extension aimed vertically at cover fastener, airbox beside battery.",
+              "Hand reaches into rectangular panel filter below lifted cover; front radiator label and intake hose visible."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Guide title spans 2017–2022 CR-V and specifies four screws and 8 mm socket; observed four-bolt-style airbox details agree with H-AIR-FILTER factory/guide research. Verify actual retainer style before work; exact donor engine/trim not identified.",
+              "Same-generation CR-V guide; visible lid and rectangular filter with four-screw housing geometry consistent with existing verified 1.5L source."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Phillips cross recess and hex outer head seated in airbox corner pocket.",
+              "Ratchet and extension aimed vertically at cover fastener, airbox beside battery.",
+              "Hand reaches into rectangular panel filter below lifted cover; front radiator label and intake hose visible."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Only one screw visible; need wide view of all four and exact 1.5T identity. Do not loosen housing mounting bolts.",
+              "Hands obscure socket contact and remaining screw positions; paired with screw close-up. Guide specifies 8 mm; confirm retainer fit.",
+              "No all-four-fasteners view or complete perimeter view. Confirm exact engine against mechanical record."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0033"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://guide-images.cdn.ifixit.com/igi/cDsTdcJQWmtkIMMM.medium",
+              "https://guide-images.cdn.ifixit.com/igi/jYKXg6IkerHK1eaj.medium",
+              "https://guide-images.cdn.ifixit.com/igi/HsTeFvjI1GKPQfdR.medium"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0032",
+              "PR0033",
+              "Honda CR-V airbox cover screw head — https://www.ifixit.com/Guide/2017%2B2018%2B2019%2B2020%2B2021%2B2022%2BHonda%2BCR-V%2BEngine%2BAir%2BFilter%2BReplacement/200476",
+              "Honda CR-V airbox screw loosening with ratchet — https://www.ifixit.com/Guide/2017%2B2018%2B2019%2B2020%2B2021%2B2022%2BHonda%2BCR-V%2BEngine%2BAir%2BFilter%2BReplacement/200476",
+              "Honda raised lid and hand on filter — https://www.ifixit.com/Guide/2017%2B2018%2B2019%2B2020%2B2021%2B2022%2BHonda%2BCR-V%2BEngine%2BAir%2BFilter%2BReplacement/200476",
+              "PR0048"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0032",
+              "PR0033",
+              "PR0048"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "PR0032",
+              "PR0033",
+              "PR0048",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0032",
+          "PR0033",
+          "PR0048"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Honda CR-V airbox cover screw head — https://www.ifixit.com/Guide/2017%2B2018%2B2019%2B2020%2B2021%2B2022%2BHonda%2BCR-V%2BEngine%2BAir%2BFilter%2BReplacement/200476",
+          "Honda CR-V airbox screw loosening with ratchet — https://www.ifixit.com/Guide/2017%2B2018%2B2019%2B2020%2B2021%2B2022%2BHonda%2BCR-V%2BEngine%2BAir%2BFilter%2BReplacement/200476",
+          "Honda raised lid and hand on filter — https://www.ifixit.com/Guide/2017%2B2018%2B2019%2B2020%2B2021%2B2022%2BHonda%2BCR-V%2BEngine%2BAir%2BFilter%2BReplacement/200476"
+        ],
+        "remaining_gap": "No all-four-fasteners view or complete perimeter view. Confirm exact engine against mechanical record.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "H-CABIN-FILTER-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Damper and exact stops not visible.",
+      "initial_batch_id": "PB006",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by verified compatible-assembly photographic references",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0395",
+        "PR0396",
+        "PR0397",
+        "PR0398"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-CABIN-FILTER-PHOTO-DETAIL1",
+        "batch_id": "PB006",
+        "priority": "P1",
+        "operation_id": "H-CABIN-FILTER",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Glovebox stop and damper release",
+              "Behind glove box in passenger dashboard"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-CABIN-FILTER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0052"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0052: Lowered glovebox tray with rectangular filter cover directly above and dashboard structure around it."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Lowered glovebox tray with rectangular filter cover directly above and dashboard structure around it."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Source identifies fifth-generation CR-V 2017–2022; glovebox and blower cover configuration matches mechanical record H-CABIN-FILTER; no powertrain-dependent procedure asserted."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Lowered glovebox tray with rectangular filter cover directly above and dashboard structure around it."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Damper and exact stops not visible."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0053"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://guide-images.cdn.ifixit.com/igi/SVGevItWoMGewOLZ.medium"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "CR-V lowered glovebox and filter housing — https://www.ifixit.com/Guide/2017%2B2018%2B2019%2B2020%2B2021%2B2022%2BHonda%2BCRV%2BCabin%2BAir%2BFilter%2BReplacement/165270"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0052"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "PR0052",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0052"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "CR-V lowered glovebox and filter housing — https://www.ifixit.com/Guide/2017%2B2018%2B2019%2B2020%2B2021%2B2022%2BHonda%2BCRV%2BCabin%2BAir%2BFilter%2BReplacement/165270"
+        ],
+        "remaining_gap": "Damper and exact stops not visible.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "T-CABIN-FILTER-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Factory diagram not photograph; actual withdrawal photo remains a candidate.",
+      "initial_batch_id": "PB006",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by verified compatible-assembly photographic references",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0391",
+        "PR0392",
+        "PR0393",
+        "PR0394"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-CABIN-FILTER-PHOTO-DETAIL1",
+        "batch_id": "PB006",
+        "priority": "P1",
+        "operation_id": "T-CABIN-FILTER",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Glovebox inner cover and filter cover latch",
+              "Behind glove box; filter case and cover inside glove compartment per pp475–476."
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-CABIN-FILTER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0050",
+              "PR0051",
+              "PR0059"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0050: Rectangular opening in glovebox with black tray and molded UP marking; removed cover in foreground.",
+              "PR0051: Right-hand latch tabs on black Denso cover within glovebox opening."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Rectangular opening in glovebox with black tray and molded UP marking; removed cover in foreground.",
+              "Right-hand latch tabs on black Denso cover within glovebox opening.",
+              "Three drawings: inner glovebox cover, filter-cover release tabs, tray pulling forward."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "XV70 guide matches 2021 Camry Hybrid owner manual pp475–476: internal glovebox cover and removable filter case with UP marking.",
+              "Same XV70 filter cover geometry as 2021 Hybrid owner manual p475.",
+              "Exact 2021 Camry Hybrid US owner manual, printed pages 475–479."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Rectangular opening in glovebox with black tray and molded UP marking; removed cover in foreground.",
+              "Right-hand latch tabs on black Denso cover within glovebox opening.",
+              "Three drawings: inner glovebox cover, filter-cover release tabs, tray pulling forward."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Photo not wide enough to show dashboard and does not show actual tray withdrawal.",
+              "Outer access cover not visible in this close-up; pair with manual diagram.",
+              "Factory diagram not photograph; actual withdrawal photo remains a candidate."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0052",
+              "PS0056"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Cabin-Air-Filter-Replacement-Guide/2018-2022-Toyota-Camry-Cabin-Air-Filter-Replacement-Guide-032.JPG",
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Cabin-Air-Filter-Replacement-Guide/2018-2022-Toyota-Camry-Cabin-Air-Filter-Replacement-Guide-010.JPG",
+              "https://www.carmanualsonline.info/img/14/42473/w960_42473-474.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "Camry inner filter cover and exposed case — https://paulstravelpictures.com/2018-2022-Toyota-Camry-Cabin-Air-Filter-Replacement-Guide/index.html",
+              "Camry filter-cover latch close-up — https://paulstravelpictures.com/2018-2022-Toyota-Camry-Cabin-Air-Filter-Replacement-Guide/index.html",
+              "Toyota glovebox cover, latch and tray withdrawal diagram — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/?srch=air+filter",
+              "PR0050",
+              "PR0051",
+              "PR0059"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0050",
+              "PR0051",
+              "PR0059"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "PR0050",
+              "PR0051",
+              "PR0059",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0050",
+          "PR0051",
+          "PR0059"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Camry inner filter cover and exposed case — https://paulstravelpictures.com/2018-2022-Toyota-Camry-Cabin-Air-Filter-Replacement-Guide/index.html",
+          "Camry filter-cover latch close-up — https://paulstravelpictures.com/2018-2022-Toyota-Camry-Cabin-Air-Filter-Replacement-Guide/index.html",
+          "Toyota glovebox cover, latch and tray withdrawal diagram — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/?srch=air+filter"
+        ],
+        "remaining_gap": "Factory diagram not photograph; actual withdrawal photo remains a candidate.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "H-AIR-FILTER-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Hands obscure socket contact and remaining screw positions; paired with screw close-up. Guide specifies 8 mm; confirm retainer fit.",
+      "initial_batch_id": "PB005",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Hands obscure socket contact and remaining screw positions; paired with screw close-up. Guide specifies 8 mm; confirm retainer fit.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-AIR-FILTER-PHOTO-DETAIL1",
+        "batch_id": "PB005",
+        "priority": "P1",
+        "operation_id": "H-AIR-FILTER",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Four captive engine air cleaner cover screws; 8 mm socket placement",
+              "View over left-front airbox showing all four lid screw heads, plus close-up of seated socket; exclude housing-mount bolts."
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-AIR-FILTER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0032",
+              "PR0033"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0032: Phillips cross recess and hex outer head seated in airbox corner pocket.",
+              "PR0033: Ratchet and extension aimed vertically at cover fastener, airbox beside battery."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Phillips cross recess and hex outer head seated in airbox corner pocket.",
+              "Ratchet and extension aimed vertically at cover fastener, airbox beside battery."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Guide title spans 2017–2022 CR-V and specifies four screws and 8 mm socket; observed four-bolt-style airbox details agree with H-AIR-FILTER factory/guide research. Verify actual retainer style before work; exact donor engine/trim not identified."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Phillips cross recess and hex outer head seated in airbox corner pocket.",
+              "Ratchet and extension aimed vertically at cover fastener, airbox beside battery."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Only one screw visible; need wide view of all four and exact 1.5T identity. Do not loosen housing mounting bolts.",
+              "Hands obscure socket contact and remaining screw positions; paired with screw close-up. Guide specifies 8 mm; confirm retainer fit."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0033"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://guide-images.cdn.ifixit.com/igi/cDsTdcJQWmtkIMMM.medium",
+              "https://guide-images.cdn.ifixit.com/igi/jYKXg6IkerHK1eaj.medium"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0032",
+              "PR0033",
+              "Honda CR-V airbox cover screw head — https://www.ifixit.com/Guide/2017%2B2018%2B2019%2B2020%2B2021%2B2022%2BHonda%2BCR-V%2BEngine%2BAir%2BFilter%2BReplacement/200476",
+              "Honda CR-V airbox screw loosening with ratchet — https://www.ifixit.com/Guide/2017%2B2018%2B2019%2B2020%2B2021%2B2022%2BHonda%2BCR-V%2BEngine%2BAir%2BFilter%2BReplacement/200476"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0032",
+              "PR0033"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "PR0032",
+              "PR0033",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0032",
+          "PR0033"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Honda CR-V airbox cover screw head — https://www.ifixit.com/Guide/2017%2B2018%2B2019%2B2020%2B2021%2B2022%2BHonda%2BCR-V%2BEngine%2BAir%2BFilter%2BReplacement/200476",
+          "Honda CR-V airbox screw loosening with ratchet — https://www.ifixit.com/Guide/2017%2B2018%2B2019%2B2020%2B2021%2B2022%2BHonda%2BCR-V%2BEngine%2BAir%2BFilter%2BReplacement/200476"
+        ],
+        "remaining_gap": "Hands obscure socket contact and remaining screw positions; paired with screw close-up. Guide specifies 8 mm; confirm retainer fit.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "T-AIR-FILTER-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "A25A-FKS gasoline engine, not A25A-FXS. Generic clip technique only; do not use to identify exact location or all clips.",
+      "initial_batch_id": "PB005",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "A25A-FKS gasoline engine, not A25A-FXS. Generic clip technique only; do not use to identify exact location or all clips.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-AIR-FILTER-PHOTO-DETAIL1",
+        "batch_id": "PB005",
+        "priority": "P1",
+        "operation_id": "T-AIR-FILTER",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Air cleaner cap two clamps and guides",
+              "Airbox connected to intake duct in engine bay"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-AIR-FILTER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PC0009",
+              "PR0049",
+              "PC0013"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0049: Finger lifting silver spring clip from molded plastic housing."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Finger lifting silver spring clip from molded plastic housing."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Owner-approved universal passenger-vehicle component or technique example; not an exact fitment or location claim."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Finger lifting silver spring clip from molded plastic housing."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "A25A-FKS gasoline engine, not A25A-FXS. Generic clip technique only; do not use to identify exact location or all clips."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0049"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide-021.JPG"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Camry air filter replacement photos, gasoline engine variant — https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide-019.html — Image shows airbox beside conventional underhood 12V battery; hybrid fitment not established. Do not use as exact hybrid procedure.",
+              "Spring clip release on conventional Camry airbox — https://paulstravelpictures.com/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide/index.html",
+              "Camry Hybrid air filter replacement 2018–2022 — https://www.youtube.com/watch?v=Ey0nR__Bzg0 — Hybrid-specific title, frames not accessible for inspection, no timestamp claimed."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0049"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "PR0049",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0049"
+        ],
+        "candidate_reference_ids": [
+          "PC0009",
+          "PC0013"
+        ],
+        "search_attempts": [
+          "Camry air filter replacement photos, gasoline engine variant — https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide-019.html — Image shows airbox beside conventional underhood 12V battery; hybrid fitment not established. Do not use as exact hybrid procedure.",
+          "Spring clip release on conventional Camry airbox — https://paulstravelpictures.com/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide/index.html",
+          "Camry Hybrid air filter replacement 2018–2022 — https://www.youtube.com/watch?v=Ey0nR__Bzg0 — Hybrid-specific title, frames not accessible for inspection, no timestamp claimed."
+        ],
+        "remaining_gap": "A25A-FKS gasoline engine, not A25A-FXS. Generic clip technique only; do not use to identify exact location or all clips.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "T-AIR-FILTER-INSPECT-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "GM labels this moisture damage; the image alone cannot establish moisture source or oil contamination on an owner vehicle.",
+      "initial_batch_id": "PB005",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Generic clean/dust, collapsed and moisture-damaged examples plus removed seal photograph; actual oil-contaminated media and clean-side debris still not shown.",
+      "added_reference_ids": [
+        "PR0400"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-AIR-FILTER-INSPECT-PHOTO-DETAIL1",
+        "batch_id": "PB005",
+        "priority": "P1",
+        "operation_id": "T-AIR-FILTER-INSPECT",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Dirty/oily/damaged filter vs intact clean element",
+              "Airbox connected to intake duct in engine bay"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-AIR-FILTER-INSPECT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0036",
+              "PR0037",
+              "PR0038"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0036: New white pleated panel at left beside dark gray dust-loaded pleats at right, matching frame shapes.",
+              "PR0037: Orange frame split and bowed, reinforcement mesh bent; filter media hanging out of distorted frame.",
+              "PR0038: Pleats wavy and irregular, compressed dirty-looking material near lower edge."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "New white pleated panel at left beside dark gray dust-loaded pleats at right, matching frame shapes.",
+              "Orange frame split and bowed, reinforcement mesh bent; filter media hanging out of distorted frame.",
+              "Pleats wavy and irregular, compressed dirty-looking material near lower edge."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Owner-approved universal passenger-vehicle component or technique example; not an exact fitment or location claim.",
+              "GM bulletin depicts 2017–2019 Silverado/Sierra 6.6 L diesel panel elements, not the owner vehicles; generic evidence of structural failure modes in pleated filter media only."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "New white pleated panel at left beside dark gray dust-loaded pleats at right, matching frame shapes.",
+              "Orange frame split and bowed, reinforcement mesh bent; filter media hanging out of distorted frame.",
+              "Pleats wavy and irregular, compressed dirty-looking material near lower edge."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Color alone does not quantify restriction or remaining life; compare actual seal, tears and scheduled replacement. Not exact fitment.",
+              "Different diesel filter construction; compare structural damage only, not fitment or cause; damaged filter should not be reused.",
+              "GM labels this moisture damage; the image alone cannot establish moisture source or oil contamination on an owner vehicle."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0035",
+              "PS0036"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.yasaka-sekiyu.co.jp/images/uji/images20230722174237.jpg",
+              "PDF page 4 (zero-based 3), lower photograph marked 4",
+              "PDF page 5 (zero-based 4), bottom photograph marked 7"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0036",
+              "PR0037",
+              "PR0038",
+              "Clean and dust-loaded engine air filter comparison — https://www.yasaka-sekiyu.co.jp/blog/2023/07/90172/",
+              "Collapsed engine air filter — https://static.nhtsa.gov/odi/tsbs/2018/MC-10144469-9999.pdf",
+              "Moisture-damaged filter pleats — https://static.nhtsa.gov/odi/tsbs/2018/MC-10144469-9999.pdf"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0036",
+              "PR0037",
+              "PR0038"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "PR0036",
+              "PR0037",
+              "PR0038",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0036",
+          "PR0037",
+          "PR0038"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Clean and dust-loaded engine air filter comparison — https://www.yasaka-sekiyu.co.jp/blog/2023/07/90172/",
+          "Collapsed engine air filter — https://static.nhtsa.gov/odi/tsbs/2018/MC-10144469-9999.pdf",
+          "Moisture-damaged filter pleats — https://static.nhtsa.gov/odi/tsbs/2018/MC-10144469-9999.pdf"
+        ],
+        "remaining_gap": "GM labels this moisture damage; the image alone cannot establish moisture source or oil contamination on an owner vehicle.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    }
+  ],
+  "search_attempts": [
+    "Inspected direct Camry cabin guide photographs 004, 020, 014, 032; cross-checked access geometry against 2021 factory baseline and dealer guide.",
+    "iFixit CR-V cabin steps 2–3 direct photos reviewed, compatible access mechanism verified.",
+    "2022 Touring underhood donor shows location; existing 2020 filter and opened lid references corroborate. All four screw heads and unobscured tool contact not verified.",
+    "Hybrid-specific video located; nonhybrid airbox guide not applicable for exact access. OEM assembly and upper cap part numbers confirmed; no matching installed close-up.",
+    "Generic removed element seal photo reviewed; retained remaining contamination gaps."
+  ],
+  "verification": {
+    "all_items_addressed": true,
+    "actual_visuals_reviewed": true,
+    "original_research_preserved": true,
+    "no_adequate_requirements_reopened": true,
+    "residual_gaps_preserved": true
+  }
+}

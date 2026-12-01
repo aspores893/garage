@@ -1,0 +1,72 @@
+{
+  "batch_id": "PB023",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-BALL-JOINT-PHOTO-LOC",
+    "T-BALL-JOINT-PHOTO-ACCESS",
+    "T-BALL-JOINT-PHOTO-OK",
+    "T-BALL-JOINT-PHOTO-WARN",
+    "T-BALL-JOINT-PHOTO-BAD",
+    "T-BALL-JOINT-PHOTO-DETAIL1",
+    "T-BALL-JOINT-PHOTO-DETAIL2",
+    "H-BALL-JOINT-PHOTO-LOC",
+    "H-BALL-JOINT-PHOTO-ACCESS",
+    "H-BALL-JOINT-PHOTO-OK",
+    "H-BALL-JOINT-PHOTO-DETAIL1",
+    "H-BALL-JOINT-PHOTO-DETAIL2"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0180",
+    "PR0185",
+    "PR0186",
+    "PR0187",
+    "PR0188",
+    "PR0189",
+    "PR0190"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-BALL-JOINT-PHOTO-LOC",
+      "gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+    },
+    {
+      "requirement_id": "T-BALL-JOINT-PHOTO-ACCESS",
+      "gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+    },
+    {
+      "requirement_id": "T-BALL-JOINT-PHOTO-DETAIL1",
+      "gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+    },
+    {
+      "requirement_id": "T-BALL-JOINT-PHOTO-DETAIL2",
+      "gap": "Factory half-loaded lever method documented in mechanical record and matching chassis article; actual lever illustration/photo not visually inspected. Unrelated dial indicator technique intentionally excluded."
+    },
+    {
+      "requirement_id": "H-BALL-JOINT-PHOTO-LOC",
+      "gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+    },
+    {
+      "requirement_id": "H-BALL-JOINT-PHOTO-ACCESS",
+      "gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+    },
+    {
+      "requirement_id": "H-BALL-JOINT-PHOTO-DETAIL1",
+      "gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+    },
+    {
+      "requirement_id": "H-BALL-JOINT-PHOTO-DETAIL2",
+      "gap": "Factory movement check location in offline article 18159; no exact demonstration inspected; unrelated MOOG method rejected. Qualified inspection remains required."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

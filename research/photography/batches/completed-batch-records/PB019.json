@@ -1,0 +1,89 @@
+{
+  "batch_id": "PB019",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-OIL-LEVEL-PHOTO-LOC",
+    "T-OIL-LEVEL-PHOTO-ACCESS",
+    "T-OIL-LEVEL-PHOTO-OK",
+    "T-OIL-LEVEL-PHOTO-WARN",
+    "T-OIL-LEVEL-PHOTO-BAD",
+    "T-OIL-LEVEL-PHOTO-DETAIL1",
+    "H-OIL-LEVEL-PHOTO-LOC",
+    "H-OIL-LEVEL-PHOTO-ACCESS",
+    "H-OIL-LEVEL-PHOTO-OK",
+    "H-OIL-LEVEL-PHOTO-WARN",
+    "H-OIL-LEVEL-PHOTO-BAD",
+    "H-OIL-LEVEL-PHOTO-ACTION",
+    "H-OIL-LEVEL-PHOTO-DETAIL1"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0031",
+    "PR0132",
+    "PR0133",
+    "PR0134",
+    "PR0135",
+    "PR0136",
+    "PR0139",
+    "PR0150",
+    "PR0151",
+    "PR0152",
+    "PR0153",
+    "PR0154",
+    "PR0155",
+    "PR0156",
+    "PR0157"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-OIL-LEVEL-PHOTO-LOC",
+      "gap": "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access."
+    },
+    {
+      "requirement_id": "T-OIL-LEVEL-PHOTO-ACCESS",
+      "gap": "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access."
+    },
+    {
+      "requirement_id": "T-OIL-LEVEL-PHOTO-OK",
+      "gap": "Marks and oil film illustrated; unambiguous measured acceptable level and complete correct reading sequence not independently demonstrated; do not infer oil quality from color."
+    },
+    {
+      "requirement_id": "T-OIL-LEVEL-PHOTO-BAD",
+      "gap": "Manufacturer photos verify active oil droplets; neither major flow nor no-readable-oil/pressure-warning condition visually verified. Never use photograph alone to infer severity."
+    },
+    {
+      "requirement_id": "T-OIL-LEVEL-PHOTO-DETAIL1",
+      "gap": "Marks and oil film illustrated; unambiguous measured acceptable level and complete correct reading sequence not independently demonstrated; do not infer oil quality from color."
+    },
+    {
+      "requirement_id": "H-OIL-LEVEL-PHOTO-LOC",
+      "gap": "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access."
+    },
+    {
+      "requirement_id": "H-OIL-LEVEL-PHOTO-ACCESS",
+      "gap": "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access."
+    },
+    {
+      "requirement_id": "H-OIL-LEVEL-PHOTO-OK",
+      "gap": "Marks and oil film illustrated; unambiguous measured acceptable level and complete correct reading sequence not independently demonstrated; do not infer oil quality from color."
+    },
+    {
+      "requirement_id": "H-OIL-LEVEL-PHOTO-BAD",
+      "gap": "Manufacturer photos verify active oil droplets; neither major flow nor no-readable-oil/pressure-warning condition visually verified. Never use photograph alone to infer severity."
+    },
+    {
+      "requirement_id": "H-OIL-LEVEL-PHOTO-DETAIL1",
+      "gap": "Marks and oil film illustrated; unambiguous measured acceptable level and complete correct reading sequence not independently demonstrated; do not infer oil quality from color."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

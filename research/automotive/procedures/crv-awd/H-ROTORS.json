@@ -1,0 +1,508 @@
+{
+  "title": "Disc brake rotor condition",
+  "group": 1,
+  "location": "Circular friction disc at each hub; inspect both faces where accessible",
+  "tools": "Light, mirror, micrometer for measured service",
+  "steps": [
+    "Identify rotor swept faces between hub and caliper at each wheel; inspect both outer and inboard faces with safe wheel access.",
+    "Look for cracks, deep circular scoring, persistent pitting, heat discoloration and uneven swept band. Light rust film after rain and rust on unswept hat can be normal; neither lip height nor color is a thickness reading. Avoid dust and never touch hot brakes.",
+    "Code B calls for actual disc thickness and damage/crack check. A visual preview does not meet thickness requirement. Shop path for factory measurement which removes pads. Runout/parallelism is part of formal factory disc inspection when applicable; not separately printed as B requirement.",
+    "Qualified technician: after safe wheel/pad access, place calibrated disc micrometer anvils square across both swept faces 10 mm inward from outer edge at eight points approximately 45° apart. Avoid unworn lip, grit or burrs; record eight readings for each disc.",
+    "Calculate largest minus smallest of the eight readings. Front nominal 25.0 mm, maximum refinishing limit 23.0 mm; rear 10.0/8.0 mm. Parallelism maximum 0.015 mm. Below the refinishing limit replacement is required by factory; no machining authorization or DIY repair. At or below limit or unsafe defect, arrange evaluation before driving.",
+    "When formal runout measurement applies, shop cleans disc-to-hub surfaces, fits suitable flat washers and wheel nuts to hold disc at 108 N·m, rigidly mounts dial gauge against disc 10 mm inward from outer edge, and turns by hand. Record max minus min over full rotation; 0.04 mm maximum both axles. Avoid unsupported spinning and remove fixture after measurement.",
+    "Shop restores brake pads and wheels, checks for correct brake operation and wheel torque before release; record missing measurements and failed limits, never mark visual preview as code B completion."
+  ],
+  "acceptable": "Smooth reasonably even contact band; light temporary rust after rain can be normal",
+  "developing": "Pitting, persistent rust, lip, scoring, uneven contact",
+  "stop": "Cracks, severe loss of material, thickness below limit or braking vibration requiring evaluation",
+  "measurement": "Front 25.0 mm nominal / 23.0 mm maximum refinishing limit; rear 10.0/8.0 mm. Eight thickness points 10 mm inboard at 45° spacing. Both maximum variation 0.015 mm and runout 0.04 mm. Temporary wheel-nut torque 108 N·m with suitable flat washers. Professional formal method.",
+  "unresolved": "Actual assembly/fitment and safe access on vehicle; qualified technician for required inaccessible readings and formal brake measurement or mounting-bolt tightness check.",
+  "kind": "inspection",
+  "suitability": "beginner visual",
+  "consumables": "None for inspection",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "H-ROTORS-P01",
+  "operation_id": "H-ROTORS",
+  "component_id": "H-ROTORS-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OFFLINE-17533",
+    "H-OFFLINE-17539",
+    "H-OFFLINE-17445",
+    "H-OFFLINE-17509"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-17533, H-OFFLINE-17539. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B04_completed_with_external_dependencies",
+  "execution_readiness": "professional_for_pad_removal_and_runout",
+  "schedule": {
+    "codes": [
+      "B"
+    ],
+    "has_exception": false,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "Honda B: Pad/disc thickness, damage and cracks; caliper damage, leaks and tightness of mounting bolts."
+  },
+  "purpose": "Disc brake rotor condition to maintain intended function and document condition or completed service.",
+  "preparation": "Cool vehicle, safe grounded or verified support, light/mirror; do not operate exposed brakes. Avoid brake dust; no compressed air.",
+  "final_checks": [
+    "Both faces observed or unobserved recorded; required thickness measurements at correct corners, formal runout when required/applicable; safe brake operation and wheel torque after access."
+  ],
+  "common_mistakes": [
+    "Judging thickness by lip",
+    "Measuring across rust lip",
+    "Mistaking flash rust for deep pitting",
+    "Confusing thickness variation and runout"
+  ],
+  "specification_ids": [
+    "H-ROTORS-SPEC-1",
+    "H-ROTORS-SPEC-2",
+    "H-ROTORS-SPEC-3",
+    "H-ROTORS-SPEC-4",
+    "H-ROTORS-SPEC-5",
+    "H-ROTORS-SPEC-6",
+    "H-ROTORS-SPEC-7",
+    "H-ROTORS-SPEC-8",
+    "H-ROTORS-SPEC-9",
+    "H-ROTORS-SPEC-10"
+  ],
+  "inspection_criteria_id": "H-ROTORS-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "During wheel-off inspection inspect both rotor faces for cracks, scoring, overheating, corrosion and contamination. Do not confuse a thin rust film with severe pitting.",
+    "Factory quantitative inspection requires pad removal. A qualified technician measures at eight equally spaced points 10 mm inward from outer edge using micrometer. Record minimum and max-minus-min; compare with axle-specific figures.",
+    "Clean seating surface, secure disc to hub using suitable flat washers and wheel nuts torqued to specified wheel torque, then use dial indicator 10 mm from edge. Check runout. Honda-approved on-car lathe refinishing only within minimum thickness requirement; otherwise replacement. Restore pads, calipers, wheels and pedal function."
+  ],
+  "guided_steps": [
+    {
+      "action": "Identify rotor swept faces between hub and caliper at each wheel; inspect both outer and inboard faces with safe wheel access.",
+      "phase": "inspection",
+      "tool": "Flashlight; inspection mirror",
+      "id": "H-ROTORS-P01-STEP-01",
+      "component_id": "H-ROTORS-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "H-OFFLINE-17533",
+        "H-OFFLINE-17539",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-ROTORS-PHOTO-LOC",
+        "H-ROTORS-PHOTO-ACCESS"
+      ],
+      "completion_check": "Both faces observed or explicitly inaccessible.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17533",
+          "section": "Thickness and parallelism; GHH423030, GHH423031",
+          "finding": "8 thickness points, 45 degrees apart, 10 mm from edge; 25 mm standard, 23 mm maximum refinishing limit; 0.015 mm parallelism, 0.04 mm runout; 108 N·m retaining nuts with suitable washers."
+        },
+        {
+          "source_id": "H-OFFLINE-17539",
+          "section": "Thickness and parallelism; GHH423040, GHH423041",
+          "finding": "Same method rear; 10 mm standard, 8 mm maximum refinishing limit; 0.015 mm parallelism, 0.04 mm runout; 108 N·m temporary nuts."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Look for cracks, deep circular scoring, persistent pitting, heat discoloration and uneven swept band. Light rust film after rain and rust on unswept hat can be normal; neither lip height nor color is a thickness reading. Avoid dust and never touch hot brakes.",
+      "phase": "inspection",
+      "tool": "Light; mirror",
+      "id": "H-ROTORS-P01-STEP-02",
+      "component_id": "H-ROTORS-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "H-OFFLINE-17533",
+        "H-OFFLINE-17539",
+        "H-OFFLINE-17509",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-ROTORS-PHOTO-WARN",
+        "H-ROTORS-PHOTO-BAD"
+      ],
+      "completion_check": "Defects and both face conditions recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17533",
+          "section": "Thickness and parallelism; GHH423030, GHH423031",
+          "finding": "8 thickness points, 45 degrees apart, 10 mm from edge; 25 mm standard, 23 mm maximum refinishing limit; 0.015 mm parallelism, 0.04 mm runout; 108 N·m retaining nuts with suitable washers."
+        },
+        {
+          "source_id": "H-OFFLINE-17539",
+          "section": "Thickness and parallelism; GHH423040, GHH423041",
+          "finding": "Same method rear; 10 mm standard, 8 mm maximum refinishing limit; 0.015 mm parallelism, 0.04 mm runout; 108 N·m temporary nuts."
+        },
+        {
+          "source_id": "H-OFFLINE-17509",
+          "section": "Handling the Brake Parts",
+          "finding": "Avoid dust/compressed air; clean friction surfaces, prevent contamination; hang caliper if removed, never by hose; check hose after reassembly."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Code B calls for actual disc thickness and damage/crack check. A visual preview does not meet thickness requirement. Shop path for factory measurement which removes pads. Runout/parallelism is part of formal factory disc inspection when applicable; not separately printed as B requirement.",
+      "phase": "decision",
+      "id": "H-ROTORS-P01-STEP-03",
+      "component_id": "H-ROTORS-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-17533",
+        "H-OFFLINE-17539"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Correct inspection path chosen, missing measurements not passed.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "Maintenance Main Items (KA), B",
+          "finding": "Pad/disc thickness, damage and cracks; caliper damage, leaks and tightness of mounting bolts."
+        },
+        {
+          "source_id": "H-OFFLINE-17533",
+          "section": "Thickness and parallelism; GHH423030, GHH423031",
+          "finding": "8 thickness points, 45 degrees apart, 10 mm from edge; 25 mm standard, 23 mm maximum refinishing limit; 0.015 mm parallelism, 0.04 mm runout; 108 N·m retaining nuts with suitable washers."
+        },
+        {
+          "source_id": "H-OFFLINE-17539",
+          "section": "Thickness and parallelism; GHH423040, GHH423041",
+          "finding": "Same method rear; 10 mm standard, 8 mm maximum refinishing limit; 0.015 mm parallelism, 0.04 mm runout; 108 N·m temporary nuts."
+        }
+      ]
+    },
+    {
+      "action": "Qualified technician: after safe wheel/pad access, place calibrated disc micrometer anvils square across both swept faces 10 mm inward from outer edge at eight points approximately 45° apart. Avoid unworn lip, grit or burrs; record eight readings for each disc.",
+      "phase": "measurement",
+      "tool": "Disc micrometer with suitable range and precision",
+      "source_ids": [
+        "H-OFFLINE-17533",
+        "H-OFFLINE-17539"
+      ],
+      "record_fields": [
+        "corner",
+        "measurement_kind",
+        "value_mm",
+        "coverage"
+      ],
+      "id": "H-ROTORS-P01-STEP-04",
+      "component_id": "H-ROTORS-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [
+        "H-ROTORS-SPEC-1",
+        "H-ROTORS-SPEC-2",
+        "H-ROTORS-SPEC-3",
+        "H-ROTORS-SPEC-4",
+        "H-ROTORS-SPEC-5",
+        "H-ROTORS-SPEC-6",
+        "H-ROTORS-SPEC-7",
+        "H-ROTORS-SPEC-8",
+        "H-ROTORS-SPEC-9",
+        "H-ROTORS-SPEC-10"
+      ],
+      "photo_requirement_ids": [
+        "H-ROTORS-PHOTO-DISC-MIC"
+      ],
+      "completion_check": "Eight thickness readings per disc; minimum recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17533",
+          "section": "Thickness and parallelism; GHH423030, GHH423031",
+          "finding": "8 thickness points, 45 degrees apart, 10 mm from edge; 25 mm standard, 23 mm maximum refinishing limit; 0.015 mm parallelism, 0.04 mm runout; 108 N·m retaining nuts with suitable washers."
+        },
+        {
+          "source_id": "H-OFFLINE-17539",
+          "section": "Thickness and parallelism; GHH423040, GHH423041",
+          "finding": "Same method rear; 10 mm standard, 8 mm maximum refinishing limit; 0.015 mm parallelism, 0.04 mm runout; 108 N·m temporary nuts."
+        }
+      ]
+    },
+    {
+      "action": "Calculate largest minus smallest of the eight readings. Front nominal 25.0 mm, maximum refinishing limit 23.0 mm; rear 10.0/8.0 mm. Parallelism maximum 0.015 mm. Below the refinishing limit replacement is required by factory; no machining authorization or DIY repair. At or below limit or unsafe defect, arrange evaluation before driving.",
+      "phase": "decision",
+      "specification_ids": [
+        "H-ROTORS-SPEC-1",
+        "H-ROTORS-SPEC-2",
+        "H-ROTORS-SPEC-3",
+        "H-ROTORS-SPEC-4",
+        "H-ROTORS-SPEC-5",
+        "H-ROTORS-SPEC-6",
+        "H-ROTORS-SPEC-7",
+        "H-ROTORS-SPEC-8",
+        "H-ROTORS-SPEC-9",
+        "H-ROTORS-SPEC-10"
+      ],
+      "id": "H-ROTORS-P01-STEP-05",
+      "component_id": "H-ROTORS-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "H-OFFLINE-17533",
+        "H-OFFLINE-17539",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Minimum and variation compared with correct axle limits.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17533",
+          "section": "Thickness and parallelism; GHH423030, GHH423031",
+          "finding": "8 thickness points, 45 degrees apart, 10 mm from edge; 25 mm standard, 23 mm maximum refinishing limit; 0.015 mm parallelism, 0.04 mm runout; 108 N·m retaining nuts with suitable washers."
+        },
+        {
+          "source_id": "H-OFFLINE-17539",
+          "section": "Thickness and parallelism; GHH423040, GHH423041",
+          "finding": "Same method rear; 10 mm standard, 8 mm maximum refinishing limit; 0.015 mm parallelism, 0.04 mm runout; 108 N·m temporary nuts."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "When formal runout measurement applies, shop cleans disc-to-hub surfaces, fits suitable flat washers and wheel nuts to hold disc at 108 N·m, rigidly mounts dial gauge against disc 10 mm inward from outer edge, and turns by hand. Record max minus min over full rotation; 0.04 mm maximum both axles. Avoid unsupported spinning and remove fixture after measurement.",
+      "phase": "measurement",
+      "tool": "Approved fixture, torque wrench, dial indicator",
+      "source_ids": [
+        "H-OFFLINE-17533",
+        "H-OFFLINE-17539"
+      ],
+      "record_fields": [
+        "corner",
+        "measurement_kind",
+        "value_mm",
+        "coverage"
+      ],
+      "id": "H-ROTORS-P01-STEP-06",
+      "component_id": "H-ROTORS-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [
+        "H-ROTORS-SPEC-1",
+        "H-ROTORS-SPEC-2",
+        "H-ROTORS-SPEC-3",
+        "H-ROTORS-SPEC-4",
+        "H-ROTORS-SPEC-5",
+        "H-ROTORS-SPEC-6",
+        "H-ROTORS-SPEC-7",
+        "H-ROTORS-SPEC-8",
+        "H-ROTORS-SPEC-9",
+        "H-ROTORS-SPEC-10"
+      ],
+      "photo_requirement_ids": [
+        "H-ROTORS-PHOTO-RUNOUT"
+      ],
+      "completion_check": "Runout recorded with correct fixture/position.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17533",
+          "section": "Thickness and parallelism; GHH423030, GHH423031",
+          "finding": "8 thickness points, 45 degrees apart, 10 mm from edge; 25 mm standard, 23 mm maximum refinishing limit; 0.015 mm parallelism, 0.04 mm runout; 108 N·m retaining nuts with suitable washers."
+        },
+        {
+          "source_id": "H-OFFLINE-17539",
+          "section": "Thickness and parallelism; GHH423040, GHH423041",
+          "finding": "Same method rear; 10 mm standard, 8 mm maximum refinishing limit; 0.015 mm parallelism, 0.04 mm runout; 108 N·m temporary nuts."
+        }
+      ]
+    },
+    {
+      "action": "Shop restores brake pads and wheels, checks for correct brake operation and wheel torque before release; record missing measurements and failed limits, never mark visual preview as code B completion.",
+      "phase": "verification",
+      "record_fields": [
+        "corner",
+        "face",
+        "visual_condition",
+        "unobserved_reason",
+        "disposition"
+      ],
+      "id": "H-ROTORS-P01-STEP-07",
+      "component_id": "H-ROTORS-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "H-OFFLINE-17533",
+        "H-OFFLINE-17539",
+        "H-OFFLINE-17509",
+        "H-OFFLINE-17445",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Factory restoration tools; torque wrench",
+      "completion_check": "All required thickness readings/condition checks and restoration confirmed.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17533",
+          "section": "Thickness and parallelism; GHH423030, GHH423031",
+          "finding": "8 thickness points, 45 degrees apart, 10 mm from edge; 25 mm standard, 23 mm maximum refinishing limit; 0.015 mm parallelism, 0.04 mm runout; 108 N·m retaining nuts with suitable washers."
+        },
+        {
+          "source_id": "H-OFFLINE-17539",
+          "section": "Thickness and parallelism; GHH423040, GHH423041",
+          "finding": "Same method rear; 10 mm standard, 8 mm maximum refinishing limit; 0.015 mm parallelism, 0.04 mm runout; 108 N·m temporary nuts."
+        },
+        {
+          "source_id": "H-OFFLINE-17509",
+          "section": "Handling the Brake Parts",
+          "finding": "Avoid dust/compressed air; clean friction surfaces, prevent contamination; hang caliper if removed, never by hose; check hose after reassembly."
+        },
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "Maintenance Main Items (KA), B",
+          "finding": "Pad/disc thickness, damage and cracks; caliper damage, leaks and tightness of mounting bolts."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "light",
+      "mirror"
+    ],
+    "optional": [],
+    "formal_measurement_only": [
+      "Calibrated disc micrometer spanning actual thickness (0–25 and/or 25–50 mm as needed), with resolution suitable for required limits",
+      "Rigid dial indicator with resolution appropriate to runout limit; approved retaining washers/fixture and torque wrench",
+      "Qualified brake access and safe restoration"
+    ],
+    "verify_on_vehicle": [
+      "Actual brake assembly and visibility; correct access and measuring tool range; shop for unverified access."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "corner",
+    "face",
+    "min_thickness_mm",
+    "max_thickness_mm",
+    "variation_mm",
+    "runout_mm",
+    "method",
+    "unobserved_reason"
+  ],
+  "service_paths": {
+    "owner": "Visual checks only where safely accessible.",
+    "professional": "Formal thickness/runout when required or indicated."
+  },
+  "condition_assessment": {
+    "normal": "Smooth even swept area",
+    "acceptable_wear": "Thin transient surface rust after rain, normal unswept hat corrosion",
+    "developing_or_attention": "Persistent rust patches, pitting, uneven band or grooves",
+    "prompt_professional": "Heat discoloration, deep grooves, measured limits exceeded or vibration",
+    "do_not_drive": "Cracked disc, severe material loss, impaired braking; do not drive",
+    "misleading_appearances": "Flash rust and outer lip are not reliable thickness indicators",
+    "inspection_limitations": "Actual assembly/fitment and safe access on vehicle; qualified technician for required inaccessible readings and formal brake measurement or mounting-bolt tightness check."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "H-PADS-PHOTO-INNER",
+    "H-PADS-PHOTO-OUTER",
+    "H-PADS-PHOTO-TAPER",
+    "H-ROTORS-PHOTO-ACCESS",
+    "H-ROTORS-PHOTO-ACTION",
+    "H-ROTORS-PHOTO-BAD",
+    "H-ROTORS-PHOTO-DISC-MIC",
+    "H-ROTORS-PHOTO-LOC",
+    "H-ROTORS-PHOTO-OK",
+    "H-ROTORS-PHOTO-RUNOUT",
+    "H-ROTORS-PHOTO-WARN"
+  ],
+  "measurement_plan": {
+    "instrument": "Disc micrometer, fine-resolution dial indicator and rigid base",
+    "setup": "Professional approved support, pad removal where specified, clean rotor/hub and correct fixture",
+    "placement_and_technique": "Measure thickness 10 mm inward from edge at eight positions approximately 45° apart; max minus min is thickness variation. Seat rotor using specified nuts/fixture and torque; probe dial indicator 10 mm inward and rotate disc manually.",
+    "record_individually": "Corner, eight thickness readings, minimum, variation, runout",
+    "interpretation": "Front 23 mm/rear 8 mm maximum refinishing limits; variation max 0.015 mm both; runout max 0.04 mm both. Technician determines corrective action.",
+    "measurement_errors": "Unworn lip, dirty hub, bearing movement, loose fixture, incorrect dial orientation",
+    "source_ids": [
+      "H-OFFLINE-17533",
+      "H-OFFLINE-17539"
+    ],
+    "owner_path": "Owner visual inspection only; professional measurements where disassembly needed."
+  },
+  "completion_pass_status": "B04 criterion-level evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "corner",
+      "face",
+      "min_thickness_mm",
+      "max_thickness_mm",
+      "variation_mm",
+      "runout_mm",
+      "method",
+      "unobserved_reason"
+    ],
+    "required_outcome": "Actual manufacturer-required checks completed through suitable owner or professional path; inaccessible/required unmeasured checks remain pending.",
+    "final_checks": [
+      "Both faces observed or unobserved recorded; required thickness measurements at correct corners, formal runout when required/applicable; safe brake operation and wheel torque after access."
+    ],
+    "if_unobserved": "Record not inspected/not measured; required manufacturer check stays pending.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility.",
+    "factory_B_gate": "US factory KA 17445 details the required check. Basic accessible visual preview does not satisfy hidden or required formal measurements/fastener checks."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "H-ROTORS-P01-STEP-03",
+      "H-ROTORS-P01-STEP-05",
+      "H-ROTORS-P01-STEP-06"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

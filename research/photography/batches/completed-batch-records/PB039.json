@@ -1,0 +1,125 @@
+{
+  "batch_id": "PB039",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "H-IDLE-PHOTO-LOC",
+    "H-IDLE-PHOTO-ACCESS",
+    "H-IDLE-PHOTO-DETAIL1",
+    "H-IDLE-PHOTO-DETAIL2",
+    "H-VALVE-CLEARANCE-PHOTO-LOC",
+    "H-VALVE-CLEARANCE-PHOTO-ACCESS",
+    "H-VALVE-CLEARANCE-PHOTO-OK",
+    "H-VALVE-CLEARANCE-PHOTO-WARN",
+    "H-VALVE-CLEARANCE-PHOTO-BAD",
+    "H-VALVE-CLEARANCE-PHOTO-FEELER",
+    "H-VALVE-CLEARANCE-PHOTO-TDC",
+    "H-VALVE-CLEARANCE-PHOTO-COVER",
+    "H-VALVE-CLEARANCE-PHOTO-SEAL",
+    "H-VALVE-CLEARANCE-PHOTO-PIPE",
+    "H-VALVE-ADJUST-PHOTO-ACTION",
+    "H-VALVE-ADJUST-PHOTO-FEELER",
+    "H-VALVE-ADJUST-PHOTO-TDC",
+    "H-VALVE-ADJUST-PHOTO-COVER",
+    "H-VALVE-ADJUST-PHOTO-SEAL",
+    "H-VALVE-ADJUST-PHOTO-PIPE"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0330",
+    "PR0331",
+    "PR0332",
+    "PR0333",
+    "PR0334",
+    "PR0335",
+    "PR0336",
+    "PR0337"
+  ],
+  "issues": [
+    {
+      "requirement_id": "H-IDLE-PHOTO-LOC",
+      "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+    },
+    {
+      "requirement_id": "H-IDLE-PHOTO-ACCESS",
+      "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+    },
+    {
+      "requirement_id": "H-IDLE-PHOTO-DETAIL1",
+      "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+    },
+    {
+      "requirement_id": "H-IDLE-PHOTO-DETAIL2",
+      "gap": "No photograph simultaneously establishes gear P/N and all required load-off conditions; capture actual vehicle when performing scan."
+    },
+    {
+      "requirement_id": "H-VALVE-CLEARANCE-PHOTO-LOC",
+      "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+    },
+    {
+      "requirement_id": "H-VALVE-CLEARANCE-PHOTO-ACCESS",
+      "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+    },
+    {
+      "requirement_id": "H-VALVE-CLEARANCE-PHOTO-OK",
+      "gap": "Feeler blade technique shown; acceptable versus out-of-spec actual measured drag/clearance and before/after log cannot be proven from these images."
+    },
+    {
+      "requirement_id": "H-VALVE-CLEARANCE-PHOTO-WARN",
+      "gap": "Feeler blade technique shown; acceptable versus out-of-spec actual measured drag/clearance and before/after log cannot be proven from these images."
+    },
+    {
+      "requirement_id": "H-VALVE-CLEARANCE-PHOTO-FEELER",
+      "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+    },
+    {
+      "requirement_id": "H-VALVE-CLEARANCE-PHOTO-TDC",
+      "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+    },
+    {
+      "requirement_id": "H-VALVE-CLEARANCE-PHOTO-COVER",
+      "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+    },
+    {
+      "requirement_id": "H-VALVE-CLEARANCE-PHOTO-SEAL",
+      "gap": "Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found."
+    },
+    {
+      "requirement_id": "H-VALVE-CLEARANCE-PHOTO-PIPE",
+      "gap": "Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found."
+    },
+    {
+      "requirement_id": "H-VALVE-ADJUST-PHOTO-ACTION",
+      "gap": "Feeler blade technique shown; acceptable versus out-of-spec actual measured drag/clearance and before/after log cannot be proven from these images."
+    },
+    {
+      "requirement_id": "H-VALVE-ADJUST-PHOTO-FEELER",
+      "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+    },
+    {
+      "requirement_id": "H-VALVE-ADJUST-PHOTO-TDC",
+      "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+    },
+    {
+      "requirement_id": "H-VALVE-ADJUST-PHOTO-COVER",
+      "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+    },
+    {
+      "requirement_id": "H-VALVE-ADJUST-PHOTO-SEAL",
+      "gap": "Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found."
+    },
+    {
+      "requirement_id": "H-VALVE-ADJUST-PHOTO-PIPE",
+      "gap": "Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

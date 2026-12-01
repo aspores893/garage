@@ -1,0 +1,22 @@
+{
+  "batch_id": "PB004",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-WHEEL-NUT-PHOTO-LOC",
+    "T-WHEEL-NUT-PHOTO-ACTION"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0043",
+    "PR0044",
+    "PR0045",
+    "PR0046"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-WHEEL-NUT-PHOTO-LOC",
+      "gap": "Generic steel wheel example; not Toyota nut style or actual torque tool verification. Pair with grounded wrench photo; use verified vehicle torque."
+    }
+  ]
+}

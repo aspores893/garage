@@ -1,0 +1,132 @@
+[
+  {
+    "id": "WF-WHEELS",
+    "type": "application_workflow_recommendation",
+    "vehicles": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "phases": [
+      {
+        "action": "Grounded: identify tires, placard and current corners; measure tread and cold pressure before moving tires."
+      },
+      {
+        "action": "Determine rotation compatibility and support plan; stop if no hard level rated setup. Do not use a sloped driveway."
+      },
+      {
+        "action": "Wheel-off access: record each visible brake pad, rotor face, hose, steering/suspension joint and CV boot; do not actuate brakes or move calipers. Camry only: ECB isolation is required for intrusive measurements. Honda code B requires thickness and applicable fastener/boot-band checks; basic visible checks alone may be incomplete."
+      },
+      {
+        "action": "Complete rotation only with verified plan; reinstall nuts by hand, snug then final grounded torque."
+      },
+      {
+        "action": "Set cold pressure; perform vehicle-specific TPMS. Commit actual tire positions when successfully mounted; track calibration pending separately if a driving cycle is needed."
+      }
+    ],
+    "dependencies": [
+      "T-LIFT",
+      "H-LIFT",
+      "T-ROTATE",
+      "H-ROTATE"
+    ],
+    "limits": "Visual coverage is not formal brake measurement or loaded play test. All-wheel support not assumed."
+  },
+  {
+    "id": "WF-OIL",
+    "type": "application_workflow_recommendation",
+    "vehicles": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "phases": [
+      {
+        "action": "Cold underhood checks first: coolant levels, hoses, reservoirs, accessible filters before warming engine."
+      },
+      {
+        "action": "Warm per oil procedure, OFF, establish correct support and open service cover."
+      },
+      {
+        "action": "Drain oil and change filter as indicated. During safe OFF underbody access inspect exposed brake/fuel lines, exhaust, CV boots and transmission case only where reachable; no additional unsafe lift."
+      },
+      {
+        "action": "Refill, secure cap and establish safe prescribed running leak-check setup. Never run with a person underneath. After engine OFF and verification, restore service cover; return to level ground for final warm-off dipstick check. If required inspection cannot be safely made, use shop."
+      },
+      {
+        "action": "Warm-off dipstick check with specified wait. Record exact completion, then reset only represented work."
+      }
+    ],
+    "limits": "Never perform underbody inspections during energized running test. An axle lift may not be level for measurements."
+  },
+  {
+    "id": "WF-GROUNDED",
+    "type": "application_workflow_recommendation",
+    "vehicles": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "phases": [
+      {
+        "action": "Cold vehicle OFF: identify reservoir circuits; inspect coolant, brake fluid, washer fluid, hoses, 12 V battery, visible radiator and belt if fitted."
+      },
+      {
+        "action": "Replace air/cabin filters when scheduled; inspection or cleaning alone is not replacement. Maintain correct orientations. Camry only: clean rear-seat traction battery intake as indicated."
+      },
+      {
+        "action": "Confirm caps, clips and glovebox restored; perform blower/wiper and functional checks from seat when safe."
+      }
+    ],
+    "limits": "Do not open hot cooling circuit. Toyota separate engine and inverter fluid records. Honda turbo plumbing distinct."
+  },
+  {
+    "id": "WF-SHOP",
+    "type": "application_workflow_recommendation",
+    "vehicles": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "phases": [
+      {
+        "action": "Identify required formal measurements and inaccessible areas from session; provide manufacturer checklist."
+      },
+      {
+        "action": "Request individual measured values, methods, actual fluids, torque/parts and source-applicable completion from technician. For Honda B include actual pad/disc thickness, caliper/suspension fasteners, boot bands, VSA/master cylinder and heat shields when applicable."
+      },
+      {
+        "action": "Record partial work; maintain open requirements until documented, do not infer completion from invoice label alone."
+      }
+    ],
+    "limits": "Honda CVT owner manual directs dealer; Toyota formal ECB brake and loaded ball-joint tests not beginner driveway procedures."
+  },
+  {
+    "id": "WF-FLUIDS",
+    "type": "application_workflow_recommendation",
+    "vehicles": [
+      "camry-hybrid",
+      "crv-awd"
+    ],
+    "phases": [
+      {
+        "action": "Plan individual fluid service with exact fluid/parts and vehicle state. Cold coolant service separate from warm oil level checks."
+      },
+      {
+        "action": "Toyota P710: qualified repeated level lift, two interim drain/refill/circulation cycles and final fill. Honda CVT: dealer, prescribed shift/level and auxiliary pump bleed as fitted. Honda rear differential: level lift plus qualified post-service check."
+      },
+      {
+        "action": "Do not share a tilted axle lift for any level-based fluid service. Never combine underbody visual inspections with running or READY tests."
+      },
+      {
+        "action": "Document individual volumes, actual level, leak checks and completed codes; leave incomplete items open."
+      }
+    ],
+    "dependencies": [
+      "T-TRANS-FLUID",
+      "H-TRANS-FLUID",
+      "H-DIFF-FLUID",
+      "T-ENGINE-COOLANT",
+      "T-INVERTER-COOLANT",
+      "H-ENGINE-COOLANT",
+      "H-BRAKE-FLUID"
+    ],
+    "limits": "Professional/dealer restrictions and actual approved setup govern; no assumed shared support arrangement."
+  }
+]

@@ -1,0 +1,1613 @@
+{
+  "id": "SB008",
+  "subject": "Engine oil and filter replacement",
+  "applicability": "Exact/compatible service port, access and fitted filter",
+  "requirement_ids": [
+    "T-OIL-PHOTO-LOC",
+    "T-OIL-PHOTO-ACTION",
+    "T-OIL-PHOTO-FILL",
+    "T-OIL-FILTER-PHOTO-LOC",
+    "T-OIL-FILTER-PHOTO-ACCESS",
+    "T-OIL-FILTER-PHOTO-ACTION",
+    "H-OIL-PHOTO-LOC",
+    "H-OIL-PHOTO-ACTION",
+    "H-OIL-FILTER-PHOTO-LOC",
+    "H-OIL-FILTER-PHOTO-ACCESS",
+    "H-OIL-FILTER-PHOTO-ACTION",
+    "T-OIL-PHOTO-DETAIL1"
+  ],
+  "status": "Verified — targeted pass complete",
+  "items": [
+    {
+      "requirement_id": "T-OIL-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Underhood cap/dipstick shown; exact installed engine drain context not photographically established.",
+      "initial_batch_id": "PB017",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Compatible engine-side fill and installed filter landmarks now available; installed engine drain versus P710 still unresolved.",
+      "added_reference_ids": [
+        "PR0406",
+        "PR0407"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-OIL-PHOTO-LOC",
+        "batch_id": "PB017",
+        "priority": "P1",
+        "operation_id": "T-OIL",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Engine oil replacement location",
+              "Engine filler, dipstick, engine oil pan drain (not transmission); wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-OIL.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0031",
+              "PR0133",
+              "PR0134"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0031: Hybrid engine cover, pink coolant reservoir, intake tube leading to black rectangular airbox at image right. Full original photo re-opened: recessed black oil filler cap left of Toyota engine-cover emblem and orange dipstick loop at front edge; hybrid inverter and two coolant vessels visible. Brake reservoir fully visible at right rear near strut and cowl.",
+              "PR0134: Stamped black pan, silver plug and adjacent spin-on filter visible through access opening."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Hybrid engine cover, pink coolant reservoir, intake tube leading to black rectangular airbox at image right. Full original photo re-opened: recessed black oil filler cap left of Toyota engine-cover emblem and orange dipstick loop at front edge; hybrid inverter and two coolant vessels visible. Brake reservoir fully visible at right rear near strut and cowl.",
+              "Color-highlighted underside illustration, four fasteners indicated by arrows and panel perimeter near wheel.",
+              "Stamped black pan, silver plug and adjacent spin-on filter visible through access opening."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Dealer listing identifies 2021 Toyota Camry Hybrid LE; pictured engine bay matches relevant hybrid intake layout. US dealer.",
+              "2021 Camry HV 10/2020–08/2021 factory article; four screws in mechanical baseline.",
+              "Conventional FKS engine, not FXS; photo useful to recognize stamped pan and filter only, not plug coordinates."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Hybrid engine cover, pink coolant reservoir, intake tube leading to black rectangular airbox at image right. Full original photo re-opened: recessed black oil filler cap left of Toyota engine-cover emblem and orange dipstick loop at front edge; hybrid inverter and two coolant vessels visible. Brake reservoir fully visible at right rear near strut and cowl.",
+              "Color-highlighted underside illustration, four fasteners indicated by arrows and panel perimeter near wheel.",
+              "Stamped black pan, silver plug and adjacent spin-on filter visible through access opening."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Underhood cap/dipstick shown; exact installed engine drain context not photographically established."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0032",
+              "PS0122",
+              "PS0123"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://images.dealersync.com/2554/Photos/1365684/20250918102619940_96ba3a8e2850e6da2a1c6102459bd833.jpg?_=c2ce6483f804ffd6ecd021b3b8a1feb2e813ca4a",
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/images/A402129.png",
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Engine-Oil-Change-Guide/2018-2022-Toyota-Camry-Oil-Change-Filter-Replacement-Guide-011.JPG"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota 2021 HV factory replacement A402129 and OM p444 visual diagrams inspected; full 2021 Hybrid LE engine bay photo reopened",
+              "Conventional FKS illustrated guide images 011, 023 visually inspected; 009, 016, 037 direct requests throttled 429; no exact P710 comparison",
+              "Honda 2017+ 1.5L photo and 2021 owner-manual text checked; owner PDF screenshot 403; matching hocrv.com service-lid and drain illustrations visually inspected",
+              "Generic AutoZone catch-pan photo and annotated two-hole dipstick photo inspected; Honda packaged washer photo inspected",
+              "Honda and Toyota exact-configuration oil change video search; relevant Honda video thumbnail only, no frame verified"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0031",
+              "PR0133",
+              "PR0134"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Underhood cap/dipstick shown; exact installed engine drain context not photographically established."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0031",
+          "PR0133",
+          "PR0134"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Toyota 2021 HV factory replacement A402129 and OM p444 visual diagrams inspected; full 2021 Hybrid LE engine bay photo reopened",
+          "Conventional FKS illustrated guide images 011, 023 visually inspected; 009, 016, 037 direct requests throttled 429; no exact P710 comparison",
+          "Honda 2017+ 1.5L photo and 2021 owner-manual text checked; owner PDF screenshot 403; matching hocrv.com service-lid and drain illustrations visually inspected",
+          "Generic AutoZone catch-pan photo and annotated two-hole dipstick photo inspected; Honda packaged washer photo inspected",
+          "Honda and Toyota exact-configuration oil change video search; relevant Honda video thumbnail only, no frame verified"
+        ],
+        "remaining_gap": "Underhood cap/dipstick shown; exact installed engine drain context not photographically established.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-OIL-PHOTO-ACTION",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic draining technique shown; correct installed bolt/tool contact still unverified.",
+      "initial_batch_id": "PB017",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Generic draining technique shown; correct installed bolt/tool contact still unverified.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-OIL-PHOTO-ACTION",
+        "batch_id": "PB017",
+        "priority": "P1",
+        "operation_id": "T-OIL",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Engine oil replacement key action or measurement",
+              "Tool contact or reading shown with context"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-OIL.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0137"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0137: Black catch pan beneath oil stream, mechanic in gloves and eye protection, drain area above."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black catch pan beneath oil stream, mechanic in gloves and eye protection, drain area above."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic capture-pan placement during drain; applies to either engine oil service."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black catch pan beneath oil stream, mechanic in gloves and eye protection, drain area above."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic draining technique shown; correct installed bolt/tool contact still unverified."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0125"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.autozone.com/cdn/images/Blog/2024/03/oil-change-draining-oil-2-1-scaled.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota 2021 HV factory replacement A402129 and OM p444 visual diagrams inspected; full 2021 Hybrid LE engine bay photo reopened",
+              "Conventional FKS illustrated guide images 011, 023 visually inspected; 009, 016, 037 direct requests throttled 429; no exact P710 comparison",
+              "Honda 2017+ 1.5L photo and 2021 owner-manual text checked; owner PDF screenshot 403; matching hocrv.com service-lid and drain illustrations visually inspected",
+              "Generic AutoZone catch-pan photo and annotated two-hole dipstick photo inspected; Honda packaged washer photo inspected",
+              "Honda and Toyota exact-configuration oil change video search; relevant Honda video thumbnail only, no frame verified"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0137"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic draining technique shown; correct installed bolt/tool contact still unverified."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0137"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Toyota 2021 HV factory replacement A402129 and OM p444 visual diagrams inspected; full 2021 Hybrid LE engine bay photo reopened",
+          "Conventional FKS illustrated guide images 011, 023 visually inspected; 009, 016, 037 direct requests throttled 429; no exact P710 comparison",
+          "Honda 2017+ 1.5L photo and 2021 owner-manual text checked; owner PDF screenshot 403; matching hocrv.com service-lid and drain illustrations visually inspected",
+          "Generic AutoZone catch-pan photo and annotated two-hole dipstick photo inspected; Honda packaged washer photo inspected",
+          "Honda and Toyota exact-configuration oil change video search; relevant Honda video thumbnail only, no frame verified"
+        ],
+        "remaining_gap": "Generic draining technique shown; correct installed bolt/tool contact still unverified.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-OIL-PHOTO-FILL",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Exact vehicle cap and dipstick locations visible plus factory dipstick diagram; actual close-up of both correct fill opening and markings missing.",
+      "initial_batch_id": "PB017",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by verified compatible-assembly photographic references",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0406",
+        "PR0407",
+        "PR0408"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-OIL-PHOTO-FILL",
+        "batch_id": "PB017",
+        "priority": "P1",
+        "operation_id": "T-OIL",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Correct fill and level-check point",
+              "Close-up with landmarks and reference marks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-OIL.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0031",
+              "PR0135"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0031: Hybrid engine cover, pink coolant reservoir, intake tube leading to black rectangular airbox at image right. Full original photo re-opened: recessed black oil filler cap left of Toyota engine-cover emblem and orange dipstick loop at front edge; hybrid inverter and two coolant vessels visible. Brake reservoir fully visible at right rear near strut and cowl."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Hybrid engine cover, pink coolant reservoir, intake tube leading to black rectangular airbox at image right. Full original photo re-opened: recessed black oil filler cap left of Toyota engine-cover emblem and orange dipstick loop at front edge; hybrid inverter and two coolant vessels visible. Brake reservoir fully visible at right rear near strut and cowl.",
+              "Upper illustration points to dipstick loop; lower illustration depicts two circular marks and low/normal/high ranges."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Dealer listing identifies 2021 Toyota Camry Hybrid LE; pictured engine bay matches relevant hybrid intake layout. US dealer.",
+              "2021 Camry Hybrid owner manual, correct engine and model."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Hybrid engine cover, pink coolant reservoir, intake tube leading to black rectangular airbox at image right. Full original photo re-opened: recessed black oil filler cap left of Toyota engine-cover emblem and orange dipstick loop at front edge; hybrid inverter and two coolant vessels visible. Brake reservoir fully visible at right rear near strut and cowl.",
+              "Upper illustration points to dipstick loop; lower illustration depicts two circular marks and low/normal/high ranges."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact vehicle cap and dipstick locations visible plus factory dipstick diagram; actual close-up of both correct fill opening and markings missing."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0032",
+              "PS0064"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://images.dealersync.com/2554/Photos/1365684/20250918102619940_96ba3a8e2850e6da2a1c6102459bd833.jpg?_=c2ce6483f804ffd6ecd021b3b8a1feb2e813ca4a",
+              "https://www.carmanualsonline.info/img/14/42473/w960_42473-443.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota 2021 HV factory replacement A402129 and OM p444 visual diagrams inspected; full 2021 Hybrid LE engine bay photo reopened",
+              "Conventional FKS illustrated guide images 011, 023 visually inspected; 009, 016, 037 direct requests throttled 429; no exact P710 comparison",
+              "Honda 2017+ 1.5L photo and 2021 owner-manual text checked; owner PDF screenshot 403; matching hocrv.com service-lid and drain illustrations visually inspected",
+              "Generic AutoZone catch-pan photo and annotated two-hole dipstick photo inspected; Honda packaged washer photo inspected",
+              "Honda and Toyota exact-configuration oil change video search; relevant Honda video thumbnail only, no frame verified"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0031",
+              "PR0135"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Exact vehicle cap and dipstick locations visible plus factory dipstick diagram; actual close-up of both correct fill opening and markings missing."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0031",
+          "PR0135"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Toyota 2021 HV factory replacement A402129 and OM p444 visual diagrams inspected; full 2021 Hybrid LE engine bay photo reopened",
+          "Conventional FKS illustrated guide images 011, 023 visually inspected; 009, 016, 037 direct requests throttled 429; no exact P710 comparison",
+          "Honda 2017+ 1.5L photo and 2021 owner-manual text checked; owner PDF screenshot 403; matching hocrv.com service-lid and drain illustrations visually inspected",
+          "Generic AutoZone catch-pan photo and annotated two-hole dipstick photo inspected; Honda packaged washer photo inspected",
+          "Honda and Toyota exact-configuration oil change video search; relevant Honda video thumbnail only, no frame verified"
+        ],
+        "remaining_gap": "Exact vehicle cap and dipstick locations visible plus factory dipstick diagram; actual close-up of both correct fill opening and markings missing.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-OIL-FILTER-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Conventional A25A-FKS pan view is supplementary; A25A-FXS installed filter landmark photo not verified.",
+      "initial_batch_id": "PB018",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by verified compatible-assembly photographic references",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0404",
+        "PR0405"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-OIL-FILTER-PHOTO-LOC",
+        "batch_id": "PB018",
+        "priority": "P1",
+        "operation_id": "T-OIL-FILTER",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Engine oil filter replacement location",
+              "Spin-on filter adjacent to engine lower access area; confirm exact part; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-OIL-FILTER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0134",
+              "PR0143"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0134: Stamped black pan, silver plug and adjacent spin-on filter visible through access opening.",
+              "PR0143: Black filter with white installation text mounted next to black pan and aluminum casting."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Stamped black pan, silver plug and adjacent spin-on filter visible through access opening.",
+              "Black filter with white installation text mounted next to black pan and aluminum casting."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Conventional FKS engine, not FXS; photo useful to recognize stamped pan and filter only, not plug coordinates.",
+              "Conventional A25A-FKS, same general spin-on construction only."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Stamped black pan, silver plug and adjacent spin-on filter visible through access opening.",
+              "Black filter with white installation text mounted next to black pan and aluminum casting."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Conventional A25A-FKS pan view is supplementary; A25A-FXS installed filter landmark photo not verified."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0123",
+              "PS0129"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Engine-Oil-Change-Guide/2018-2022-Toyota-Camry-Oil-Change-Filter-Replacement-Guide-011.JPG",
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Engine-Oil-Change-Guide/2018-2022-Toyota-Camry-Oil-Change-Filter-Replacement-Guide-013.JPG"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact Honda 1.5T oil filter and lower access search: factory manual, model-specific oil service videos; no verified still of installed wrench.",
+              "Toyota A25A-FXS search: conventional A25A-FKS photo excluded from exact fitment; exact SST part photo and generic cup engagement found.",
+              "GM 15-00-90-001 pp3,5 actual photographs inspected; DieselHub retained gasket image inspected, direct access challenged; independent Quadratec sealing face comparison."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0134",
+              "PR0143"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Conventional A25A-FKS pan view is supplementary; A25A-FXS installed filter landmark photo not verified."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0134",
+          "PR0143"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Exact Honda 1.5T oil filter and lower access search: factory manual, model-specific oil service videos; no verified still of installed wrench.",
+          "Toyota A25A-FXS search: conventional A25A-FKS photo excluded from exact fitment; exact SST part photo and generic cup engagement found.",
+          "GM 15-00-90-001 pp3,5 actual photographs inspected; DieselHub retained gasket image inspected, direct access challenged; independent Quadratec sealing face comparison."
+        ],
+        "remaining_gap": "Conventional A25A-FKS pan view is supplementary; A25A-FXS installed filter landmark photo not verified.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-OIL-FILTER-PHOTO-ACCESS",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Exact under-cover diagram identifies screws; actual hybrid access photo unavailable.",
+      "initial_batch_id": "PB018",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Compatible installed filter visible after access; US service lid and fasteners not shown.",
+      "added_reference_ids": [
+        "PR0404"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-OIL-FILTER-PHOTO-ACCESS",
+        "batch_id": "PB018",
+        "priority": "P1",
+        "operation_id": "T-OIL-FILTER",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Engine oil filter replacement access or controls",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-OIL-FILTER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0133"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Not applicable",
+            "evidence": [
+              "No accepted photograph; diagram/candidate is not a photograph."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Color-highlighted underside illustration, four fasteners indicated by arrows and panel perimeter near wheel."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "2021 Camry HV 10/2020–08/2021 factory article; four screws in mechanical baseline."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Color-highlighted underside illustration, four fasteners indicated by arrows and panel perimeter near wheel."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact under-cover diagram identifies screws; actual hybrid access photo unavailable."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0122"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/images/A402129.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact Honda 1.5T oil filter and lower access search: factory manual, model-specific oil service videos; no verified still of installed wrench.",
+              "Toyota A25A-FXS search: conventional A25A-FKS photo excluded from exact fitment; exact SST part photo and generic cup engagement found.",
+              "GM 15-00-90-001 pp3,5 actual photographs inspected; DieselHub retained gasket image inspected, direct access challenged; independent Quadratec sealing face comparison."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0133"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "Exact under-cover diagram identifies screws; actual hybrid access photo unavailable."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0133"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Exact Honda 1.5T oil filter and lower access search: factory manual, model-specific oil service videos; no verified still of installed wrench.",
+          "Toyota A25A-FXS search: conventional A25A-FKS photo excluded from exact fitment; exact SST part photo and generic cup engagement found.",
+          "GM 15-00-90-001 pp3,5 actual photographs inspected; DieselHub retained gasket image inspected, direct access challenged; independent Quadratec sealing face comparison."
+        ],
+        "remaining_gap": "Exact under-cover diagram identifies screws; actual hybrid access photo unavailable.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-OIL-FILTER-PHOTO-ACTION",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Rotation reference and generic cup engagement are visible, but not actual installed tool contact with vehicle clearance.",
+      "initial_batch_id": "PB018",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Compatible installed filter photo and generic tool engagement available; installed wrench contact/clearance missing.",
+      "added_reference_ids": [
+        "PR0404"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-OIL-FILTER-PHOTO-ACTION",
+        "batch_id": "PB018",
+        "priority": "P1",
+        "operation_id": "T-OIL-FILTER",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Engine oil filter replacement key action or measurement",
+              "Tool contact or reading shown with context"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-OIL-FILTER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0145",
+              "PR0146"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0145: Black cup fully seated over blue filter on bench, square-drive recess visible.",
+              "PR0146: Two photographs of installed blue spin-on filter with reference mark and arrows at starting and finishing angles."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black cup fully seated over blue filter on bench, square-drive recess visible.",
+              "Two photographs of installed blue spin-on filter with reference mark and arrows at starting and finishing angles."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "General spin-on cup wrench engagement; not part fitment proof.",
+              "Spin-on seal-contact rotation technique common to both vehicles; exact tightening specification from each vehicle record."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black cup fully seated over blue filter on bench, square-drive recess visible.",
+              "Two photographs of installed blue spin-on filter with reference mark and arrows at starting and finishing angles."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Rotation reference and generic cup engagement are visible, but not actual installed tool contact with vehicle clearance."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0131",
+              "PS0132"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://a.allegroimg.com/original/11756f/204c2444409bbb29dc8f2cb29cff/KLUCZ-NASADKA-DO-FILTRA-OLEJU-HONDA-CIVIC-ACCORD-CR-V-65mm-14-KAT-Kod-producenta-klucz-filtra",
+              "Printed p5 (PDF index 4), top two photos"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact Honda 1.5T oil filter and lower access search: factory manual, model-specific oil service videos; no verified still of installed wrench.",
+              "Toyota A25A-FXS search: conventional A25A-FKS photo excluded from exact fitment; exact SST part photo and generic cup engagement found.",
+              "GM 15-00-90-001 pp3,5 actual photographs inspected; DieselHub retained gasket image inspected, direct access challenged; independent Quadratec sealing face comparison."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0145",
+              "PR0146"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Rotation reference and generic cup engagement are visible, but not actual installed tool contact with vehicle clearance."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0145",
+          "PR0146"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Exact Honda 1.5T oil filter and lower access search: factory manual, model-specific oil service videos; no verified still of installed wrench.",
+          "Toyota A25A-FXS search: conventional A25A-FKS photo excluded from exact fitment; exact SST part photo and generic cup engagement found.",
+          "GM 15-00-90-001 pp3,5 actual photographs inspected; DieselHub retained gasket image inspected, direct access challenged; independent Quadratec sealing face comparison."
+        ],
+        "remaining_gap": "Rotation reference and generic cup engagement are visible, but not actual installed tool contact with vehicle clearance.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-OIL-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Underhood cap/dipstick shown; exact installed engine drain context not photographically established.",
+      "initial_batch_id": "PB017",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Underhood cap/dipstick shown; exact installed engine drain context not photographically established.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-OIL-PHOTO-LOC",
+        "batch_id": "PB017",
+        "priority": "P1",
+        "operation_id": "H-OIL",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Engine oil replacement location",
+              "Engine filler, dipstick, engine oil pan drain (not transmission); wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-OIL.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0132",
+              "PR0139",
+              "PR0140",
+              "PC0025"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0132: Black filler cap left of rectangular Earth Dreams Turbo engine cover; orange dipstick lower left, just behind intake tract."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black filler cap left of rectangular Earth Dreams Turbo engine cover; orange dipstick lower left, just behind intake tract.",
+              "Rendered underside with access cover arrows and screw head insets; slotted fastener rotation illustrated.",
+              "Rendered engine underside, drain bolt and sealing washer shown separate with labels."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Article explicitly 2017+ 1.5L CR-V; matches previously verified 2021 engine bay and owner manual underhood diagram. Upper engine orientation only; AWD lower layout not inferred.",
+              "Matching 2021 gasoline owner manual p580 text/figure descriptions and 3.7 qt/40 Nm specifications; mirror covers multiple years. Compare actual hardware.",
+              "Matching 2021 gasoline owner manual p580 text/figure descriptions and 3.7 qt/40 Nm specifications; mirror covers multiple years. Compare actual hardware."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black filler cap left of rectangular Earth Dreams Turbo engine cover; orange dipstick lower left, just behind intake tract.",
+              "Rendered underside with access cover arrows and screw head insets; slotted fastener rotation illustrated.",
+              "Rendered engine underside, drain bolt and sealing washer shown separate with labels."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Underhood cap/dipstick shown; exact installed engine drain context not photographically established."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0121",
+              "PS0126",
+              "PS0126",
+              "PS0128"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://theweekendmechanic.com/wp-content/uploads/2020/07/D43263B0-D763-492A-B613-5C68F8868F8E-1024x768.jpeg",
+              "https://www.hocrv.com/images/changing_the_engine_oil_and_oil_filter-388/1/honda_crv_changing_the_engine_oil_and_oil_filter_1170.jpg",
+              "https://www.hocrv.com/images/changing_the_engine_oil_and_oil_filter-388/1/honda_crv_changing_the_engine_oil_and_oil_filter_1171.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota 2021 HV factory replacement A402129 and OM p444 visual diagrams inspected; full 2021 Hybrid LE engine bay photo reopened",
+              "Conventional FKS illustrated guide images 011, 023 visually inspected; 009, 016, 037 direct requests throttled 429; no exact P710 comparison",
+              "Honda 2017+ 1.5L photo and 2021 owner-manual text checked; owner PDF screenshot 403; matching hocrv.com service-lid and drain illustrations visually inspected",
+              "Generic AutoZone catch-pan photo and annotated two-hole dipstick photo inspected; Honda packaged washer photo inspected",
+              "Honda and Toyota exact-configuration oil change video search; relevant Honda video thumbnail only, no frame verified"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0132",
+              "PR0139",
+              "PR0140"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Underhood cap/dipstick shown; exact installed engine drain context not photographically established."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0132",
+          "PR0139",
+          "PR0140"
+        ],
+        "candidate_reference_ids": [
+          "PC0025"
+        ],
+        "search_attempts": [
+          "Toyota 2021 HV factory replacement A402129 and OM p444 visual diagrams inspected; full 2021 Hybrid LE engine bay photo reopened",
+          "Conventional FKS illustrated guide images 011, 023 visually inspected; 009, 016, 037 direct requests throttled 429; no exact P710 comparison",
+          "Honda 2017+ 1.5L photo and 2021 owner-manual text checked; owner PDF screenshot 403; matching hocrv.com service-lid and drain illustrations visually inspected",
+          "Generic AutoZone catch-pan photo and annotated two-hole dipstick photo inspected; Honda packaged washer photo inspected",
+          "Honda and Toyota exact-configuration oil change video search; relevant Honda video thumbnail only, no frame verified"
+        ],
+        "remaining_gap": "Underhood cap/dipstick shown; exact installed engine drain context not photographically established.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-OIL-PHOTO-ACTION",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Generic draining technique shown; correct installed bolt/tool contact still unverified.",
+      "initial_batch_id": "PB017",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Generic draining technique shown; correct installed bolt/tool contact still unverified.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-OIL-PHOTO-ACTION",
+        "batch_id": "PB017",
+        "priority": "P1",
+        "operation_id": "H-OIL",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Engine oil replacement key action or measurement",
+              "Tool contact or reading shown with context"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-OIL.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0137",
+              "PC0025"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0137: Black catch pan beneath oil stream, mechanic in gloves and eye protection, drain area above."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black catch pan beneath oil stream, mechanic in gloves and eye protection, drain area above."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic capture-pan placement during drain; applies to either engine oil service."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black catch pan beneath oil stream, mechanic in gloves and eye protection, drain area above."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic draining technique shown; correct installed bolt/tool contact still unverified."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0125",
+              "PS0128"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.autozone.com/cdn/images/Blog/2024/03/oil-change-draining-oil-2-1-scaled.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota 2021 HV factory replacement A402129 and OM p444 visual diagrams inspected; full 2021 Hybrid LE engine bay photo reopened",
+              "Conventional FKS illustrated guide images 011, 023 visually inspected; 009, 016, 037 direct requests throttled 429; no exact P710 comparison",
+              "Honda 2017+ 1.5L photo and 2021 owner-manual text checked; owner PDF screenshot 403; matching hocrv.com service-lid and drain illustrations visually inspected",
+              "Generic AutoZone catch-pan photo and annotated two-hole dipstick photo inspected; Honda packaged washer photo inspected",
+              "Honda and Toyota exact-configuration oil change video search; relevant Honda video thumbnail only, no frame verified"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0137"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Generic draining technique shown; correct installed bolt/tool contact still unverified."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0137"
+        ],
+        "candidate_reference_ids": [
+          "PC0025"
+        ],
+        "search_attempts": [
+          "Toyota 2021 HV factory replacement A402129 and OM p444 visual diagrams inspected; full 2021 Hybrid LE engine bay photo reopened",
+          "Conventional FKS illustrated guide images 011, 023 visually inspected; 009, 016, 037 direct requests throttled 429; no exact P710 comparison",
+          "Honda 2017+ 1.5L photo and 2021 owner-manual text checked; owner PDF screenshot 403; matching hocrv.com service-lid and drain illustrations visually inspected",
+          "Generic AutoZone catch-pan photo and annotated two-hole dipstick photo inspected; Honda packaged washer photo inspected",
+          "Honda and Toyota exact-configuration oil change video search; relevant Honda video thumbnail only, no frame verified"
+        ],
+        "remaining_gap": "Generic draining technique shown; correct installed bolt/tool contact still unverified.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-OIL-FILTER-PHOTO-LOC",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Honda factory filter drawing shows lower location; exact real photo unavailable.",
+      "initial_batch_id": "PB018",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Manufacturer diagram only",
+      "remaining_gap": "Honda factory filter drawing shows lower location; exact real photo unavailable.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-OIL-FILTER-PHOTO-LOC",
+        "batch_id": "PB018",
+        "priority": "P1",
+        "operation_id": "H-OIL-FILTER",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Engine oil filter replacement location",
+              "Spin-on filter adjacent to engine lower access area; confirm exact part; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-OIL-FILTER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0142",
+              "PC0026"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Not applicable",
+            "evidence": [
+              "No accepted photograph; diagram/candidate is not a photograph."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Grayscale technical drawing shows oil filter below engine with label and neighboring casting."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Honda gasoline CR-V manual 2021 p581 matches illustrated 1.5 L configuration."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Grayscale technical drawing shows oil filter below engine with label and neighboring casting."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Honda factory filter drawing shows lower location; exact real photo unavailable."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0126",
+              "PS0128"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.hocrv.com/images/changing_the_engine_oil_and_oil_filter-388/1/honda_crv_changing_the_engine_oil_and_oil_filter_1172.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact Honda 1.5T oil filter and lower access search: factory manual, model-specific oil service videos; no verified still of installed wrench.",
+              "Toyota A25A-FXS search: conventional A25A-FKS photo excluded from exact fitment; exact SST part photo and generic cup engagement found.",
+              "GM 15-00-90-001 pp3,5 actual photographs inspected; DieselHub retained gasket image inspected, direct access challenged; independent Quadratec sealing face comparison."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0142"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "Honda factory filter drawing shows lower location; exact real photo unavailable."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0142"
+        ],
+        "candidate_reference_ids": [
+          "PC0026"
+        ],
+        "search_attempts": [
+          "Exact Honda 1.5T oil filter and lower access search: factory manual, model-specific oil service videos; no verified still of installed wrench.",
+          "Toyota A25A-FXS search: conventional A25A-FKS photo excluded from exact fitment; exact SST part photo and generic cup engagement found.",
+          "GM 15-00-90-001 pp3,5 actual photographs inspected; DieselHub retained gasket image inspected, direct access challenged; independent Quadratec sealing face comparison."
+        ],
+        "remaining_gap": "Honda factory filter drawing shows lower location; exact real photo unavailable.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-OIL-FILTER-PHOTO-ACCESS",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "1.5T factory under-cover diagram; actual installed access photo not verified.",
+      "initial_batch_id": "PB018",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Manufacturer diagram only",
+      "remaining_gap": "1.5T factory under-cover diagram; actual installed access photo not verified.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-OIL-FILTER-PHOTO-ACCESS",
+        "batch_id": "PB018",
+        "priority": "P1",
+        "operation_id": "H-OIL-FILTER",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Engine oil filter replacement access or controls",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-OIL-FILTER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0140",
+              "PC0026"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Not applicable",
+            "evidence": [
+              "No accepted photograph; diagram/candidate is not a photograph."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Rendered engine underside, drain bolt and sealing washer shown separate with labels."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Matching 2021 gasoline owner manual p580 text/figure descriptions and 3.7 qt/40 Nm specifications; mirror covers multiple years. Compare actual hardware."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Rendered engine underside, drain bolt and sealing washer shown separate with labels."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "1.5T factory under-cover diagram; actual installed access photo not verified."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0126",
+              "PS0128"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.hocrv.com/images/changing_the_engine_oil_and_oil_filter-388/1/honda_crv_changing_the_engine_oil_and_oil_filter_1171.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact Honda 1.5T oil filter and lower access search: factory manual, model-specific oil service videos; no verified still of installed wrench.",
+              "Toyota A25A-FXS search: conventional A25A-FKS photo excluded from exact fitment; exact SST part photo and generic cup engagement found.",
+              "GM 15-00-90-001 pp3,5 actual photographs inspected; DieselHub retained gasket image inspected, direct access challenged; independent Quadratec sealing face comparison."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0140"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "1.5T factory under-cover diagram; actual installed access photo not verified."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0140"
+        ],
+        "candidate_reference_ids": [
+          "PC0026"
+        ],
+        "search_attempts": [
+          "Exact Honda 1.5T oil filter and lower access search: factory manual, model-specific oil service videos; no verified still of installed wrench.",
+          "Toyota A25A-FXS search: conventional A25A-FKS photo excluded from exact fitment; exact SST part photo and generic cup engagement found.",
+          "GM 15-00-90-001 pp3,5 actual photographs inspected; DieselHub retained gasket image inspected, direct access challenged; independent Quadratec sealing face comparison."
+        ],
+        "remaining_gap": "1.5T factory under-cover diagram; actual installed access photo not verified.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "H-OIL-FILTER-PHOTO-ACTION",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Rotation reference and generic cup engagement are visible, but not actual installed tool contact with vehicle clearance.",
+      "initial_batch_id": "PB018",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Rotation reference and generic cup engagement are visible, but not actual installed tool contact with vehicle clearance.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-OIL-FILTER-PHOTO-ACTION",
+        "batch_id": "PB018",
+        "priority": "P1",
+        "operation_id": "H-OIL-FILTER",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Engine oil filter replacement key action or measurement",
+              "Tool contact or reading shown with context"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-OIL-FILTER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0145",
+              "PR0146",
+              "PC0026"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0145: Black cup fully seated over blue filter on bench, square-drive recess visible.",
+              "PR0146: Two photographs of installed blue spin-on filter with reference mark and arrows at starting and finishing angles."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black cup fully seated over blue filter on bench, square-drive recess visible.",
+              "Two photographs of installed blue spin-on filter with reference mark and arrows at starting and finishing angles."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "General spin-on cup wrench engagement; not part fitment proof.",
+              "Spin-on seal-contact rotation technique common to both vehicles; exact tightening specification from each vehicle record."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black cup fully seated over blue filter on bench, square-drive recess visible.",
+              "Two photographs of installed blue spin-on filter with reference mark and arrows at starting and finishing angles."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Rotation reference and generic cup engagement are visible, but not actual installed tool contact with vehicle clearance."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0131",
+              "PS0132",
+              "PS0128"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://a.allegroimg.com/original/11756f/204c2444409bbb29dc8f2cb29cff/KLUCZ-NASADKA-DO-FILTRA-OLEJU-HONDA-CIVIC-ACCORD-CR-V-65mm-14-KAT-Kod-producenta-klucz-filtra",
+              "Printed p5 (PDF index 4), top two photos"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact Honda 1.5T oil filter and lower access search: factory manual, model-specific oil service videos; no verified still of installed wrench.",
+              "Toyota A25A-FXS search: conventional A25A-FKS photo excluded from exact fitment; exact SST part photo and generic cup engagement found.",
+              "GM 15-00-90-001 pp3,5 actual photographs inspected; DieselHub retained gasket image inspected, direct access challenged; independent Quadratec sealing face comparison."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0145",
+              "PR0146"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Rotation reference and generic cup engagement are visible, but not actual installed tool contact with vehicle clearance."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0145",
+          "PR0146"
+        ],
+        "candidate_reference_ids": [
+          "PC0026"
+        ],
+        "search_attempts": [
+          "Exact Honda 1.5T oil filter and lower access search: factory manual, model-specific oil service videos; no verified still of installed wrench.",
+          "Toyota A25A-FXS search: conventional A25A-FKS photo excluded from exact fitment; exact SST part photo and generic cup engagement found.",
+          "GM 15-00-90-001 pp3,5 actual photographs inspected; DieselHub retained gasket image inspected, direct access challenged; independent Quadratec sealing face comparison."
+        ],
+        "remaining_gap": "Rotation reference and generic cup engagement are visible, but not actual installed tool contact with vehicle clearance.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    },
+    {
+      "requirement_id": "T-OIL-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "FKS pan photo is orientation only; no exact hybrid engine drain versus P710 plug comparison. Confirm factory and actual pan before loosening.",
+      "initial_batch_id": "PB017",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "FKS pan photo is orientation only; no exact hybrid engine drain versus P710 plug comparison. Confirm factory and actual pan before loosening.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-OIL-PHOTO-DETAIL1",
+        "batch_id": "PB017",
+        "priority": "P1",
+        "operation_id": "T-OIL",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Oil pan drain plug vs P710 transaxle plug",
+              "Engine filler, dipstick, engine oil pan drain (not transmission)"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-OIL.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0134"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0134: Stamped black pan, silver plug and adjacent spin-on filter visible through access opening."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Stamped black pan, silver plug and adjacent spin-on filter visible through access opening."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Conventional FKS engine, not FXS; photo useful to recognize stamped pan and filter only, not plug coordinates."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Stamped black pan, silver plug and adjacent spin-on filter visible through access opening."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed views reviewed for clarity and scope; dimensions not independently tested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "FKS pan photo is orientation only; no exact hybrid engine drain versus P710 plug comparison. Confirm factory and actual pan before loosening."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0123"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Engine-Oil-Change-Guide/2018-2022-Toyota-Camry-Oil-Change-Filter-Replacement-Guide-011.JPG"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota 2021 HV factory replacement A402129 and OM p444 visual diagrams inspected; full 2021 Hybrid LE engine bay photo reopened",
+              "Conventional FKS illustrated guide images 011, 023 visually inspected; 009, 016, 037 direct requests throttled 429; no exact P710 comparison",
+              "Honda 2017+ 1.5L photo and 2021 owner-manual text checked; owner PDF screenshot 403; matching hocrv.com service-lid and drain illustrations visually inspected",
+              "Generic AutoZone catch-pan photo and annotated two-hole dipstick photo inspected; Honda packaged washer photo inspected",
+              "Honda and Toyota exact-configuration oil change video search; relevant Honda video thumbnail only, no frame verified"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0134"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "FKS pan photo is orientation only; no exact hybrid engine drain versus P710 plug comparison. Confirm factory and actual pan before loosening."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0134"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Toyota 2021 HV factory replacement A402129 and OM p444 visual diagrams inspected; full 2021 Hybrid LE engine bay photo reopened",
+          "Conventional FKS illustrated guide images 011, 023 visually inspected; 009, 016, 037 direct requests throttled 429; no exact P710 comparison",
+          "Honda 2017+ 1.5L photo and 2021 owner-manual text checked; owner PDF screenshot 403; matching hocrv.com service-lid and drain illustrations visually inspected",
+          "Generic AutoZone catch-pan photo and annotated two-hole dipstick photo inspected; Honda packaged washer photo inspected",
+          "Honda and Toyota exact-configuration oil change video search; relevant Honda video thumbnail only, no frame verified"
+        ],
+        "remaining_gap": "FKS pan photo is orientation only; no exact hybrid engine drain versus P710 plug comparison. Confirm factory and actual pan before loosening.",
+        "research_terminal": true,
+        "terminal_reason": "Batch search and evidence review complete; remaining visual limitations explicitly retained."
+      }
+    }
+  ],
+  "search_attempts": [
+    "Japanese technician gallery: four direct photographs opened and visually checked; identified installed filter and engine filler, confirmed filter identity against US catalog and target factory procedure. No actual engine drain bolt shown.",
+    "Existing exact US dipstick illustration paired with generic oil film photo and compatible fill point photo.",
+    "Honda ASE video and Toyota video candidates retained; frames not inspected. Search thumbnail not sufficient to identify specific bolt/tool contact.",
+    "Conventional Camry access-panel socket photo not mislabeled as drain plug. AI-looking oil-change article not accepted."
+  ],
+  "verification": {
+    "all_items_addressed": true,
+    "actual_visuals_reviewed": true,
+    "original_research_preserved": true,
+    "no_adequate_requirements_reopened": true,
+    "residual_gaps_preserved": true
+  }
+}

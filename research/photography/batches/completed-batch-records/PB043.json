@@ -1,0 +1,122 @@
+{
+  "batch_id": "PB043",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-MAT-PHOTO-LOC",
+    "T-MAT-PHOTO-ACCESS",
+    "T-MAT-PHOTO-OK",
+    "T-MAT-PHOTO-WARN",
+    "T-MAT-PHOTO-BAD",
+    "T-MAT-PHOTO-DETAIL1",
+    "T-ACCEL-PEDAL-PHOTO-LOC",
+    "T-ACCEL-PEDAL-PHOTO-ACTION",
+    "T-PARK-MECH-PHOTO-LOC",
+    "T-PARK-MECH-PHOTO-ACTION",
+    "T-HEADREST-PHOTO-LOC",
+    "T-HEADREST-PHOTO-ACTION",
+    "T-WARNINGS-PHOTO-LOC",
+    "T-WARNINGS-PHOTO-ACTION",
+    "T-SEAT-BELT-PHOTO-LOC",
+    "T-SEAT-BELT-PHOTO-ACTION",
+    "T-SEAT-PHOTO-LOC",
+    "T-SEAT-PHOTO-ACTION",
+    "T-DOORS-PHOTO-LOC",
+    "T-DOORS-PHOTO-ACTION"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0362",
+    "PR0363",
+    "PR0364",
+    "PR0365",
+    "PR0366"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-MAT-PHOTO-LOC",
+      "gap": "Paper obscures mat anchors; rear seat controls and pedal sweep not shown."
+    },
+    {
+      "requirement_id": "T-MAT-PHOTO-ACCESS",
+      "gap": "Paper obscures mat anchors; rear seat controls and pedal sweep not shown."
+    },
+    {
+      "requirement_id": "T-MAT-PHOTO-OK",
+      "gap": "Retainer locking close-up not independently inspected."
+    },
+    {
+      "requirement_id": "T-MAT-PHOTO-WARN",
+      "gap": "No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary."
+    },
+    {
+      "requirement_id": "T-MAT-PHOTO-BAD",
+      "gap": "No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary."
+    },
+    {
+      "requirement_id": "T-MAT-PHOTO-DETAIL1",
+      "gap": "Retainer locking close-up not independently inspected."
+    },
+    {
+      "requirement_id": "T-ACCEL-PEDAL-PHOTO-LOC",
+      "gap": "Paper obscures mat anchors; rear seat controls and pedal sweep not shown."
+    },
+    {
+      "requirement_id": "T-ACCEL-PEDAL-PHOTO-ACTION",
+      "gap": "No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary."
+    },
+    {
+      "requirement_id": "T-PARK-MECH-PHOTO-LOC",
+      "gap": "Not a holding function test; trim controls may differ."
+    },
+    {
+      "requirement_id": "T-PARK-MECH-PHOTO-ACTION",
+      "gap": "No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary."
+    },
+    {
+      "requirement_id": "T-HEADREST-PHOTO-LOC",
+      "gap": "Front restraints, individual adjustment buttons and all anchors not visible."
+    },
+    {
+      "requirement_id": "T-HEADREST-PHOTO-ACTION",
+      "gap": "No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary."
+    },
+    {
+      "requirement_id": "T-WARNINGS-PHOTO-ACTION",
+      "gap": "No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary."
+    },
+    {
+      "requirement_id": "T-SEAT-BELT-PHOTO-LOC",
+      "gap": "Front restraints, individual adjustment buttons and all anchors not visible."
+    },
+    {
+      "requirement_id": "T-SEAT-BELT-PHOTO-ACTION",
+      "gap": "Not complete buckle or retractor function inspection; donor not Toyota."
+    },
+    {
+      "requirement_id": "T-SEAT-PHOTO-LOC",
+      "gap": "Front restraints, individual adjustment buttons and all anchors not visible."
+    },
+    {
+      "requirement_id": "T-SEAT-PHOTO-ACTION",
+      "gap": "No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary."
+    },
+    {
+      "requirement_id": "T-DOORS-PHOTO-LOC",
+      "gap": "No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary."
+    },
+    {
+      "requirement_id": "T-DOORS-PHOTO-ACTION",
+      "gap": "No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

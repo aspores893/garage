@@ -1,0 +1,101 @@
+Release build
+$ next build
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 93ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.2s
+  Running TypeScript ...
+  Finished TypeScript in 5.5s ...
+  Collecting page data using 5 workers ...
+  Generating static pages using 5 workers (0/3) ...
+✓ Generating static pages using 5 workers (3/3) in 406ms
+  Finalizing page optimization ...
+
+Static verification
+$ eslint src scripts tests (exit 0)
+$ tsc --noEmit (exit 0)
+
+Unit tests
+✔ US Honda A/B interpretation, canonical order, and invalid input (4.700685ms)
+✔ Honda conditions are independent and 36-month reset calculation is calendar-based (0.528777ms)
+✔ Toyota printed schedule baseline and independent conditions (0.736941ms)
+✔ Unknown and deferred Toyota work remain visible; coolant recurrence follows documented replacement (22.469938ms)
+✔ Future-dated records do not satisfy an earlier plan and physical dependencies stay in workshop order (2.329882ms)
+✔ preparation aggregates consumables and subtracts compatible recorded stock (0.655118ms)
+✔ JPEG auto-orients, outputs three WebPs, and strips input metadata (162.35195ms)
+✔ Letter PDF has multiple pages for long text and remains syntactically readable (2688.244098ms)
+✔ owner diagrams, incompatible sets, physical tire continuity and support/torque invariants (2.512456ms)
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
+
+Final report renderer tests
+✔ JPEG auto-orients, outputs three WebPs, and strips input metadata (147.717177ms)
+✔ Letter PDF has multiple pages for long text and remains syntactically readable (2617.311938ms)
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+
+Production browser suite
+[1/7] tests/garage.spec.ts:12:5 › local access without sign-in, readiness, and typed input validation
+[2/7] tests/garage.spec.ts:18:5 › Honda B167, persistence, photo conversion, PDF revision and vehicle isolation
+[3/7] tests/garage.spec.ts:77:5 › API integration rejects an out-of-range result and makes repeated completion idempotent
+[4/7] tests/garage.spec.ts:99:5 › captures live mobile, tablet and desktop widths with both themes and checks accessibility
+[5/7] tests/garage.spec.ts:123:5 › historical positions, replacement grouping and stock consumption are isolated and repeatable
+[6/7] tests/garage.spec.ts:163:5 › mobile recording advances one position at a time and preserves an uninspected corner
+[7/7] tests/rotation.spec.ts:4:5 › rotates a configured CR-V set, resumes a wheel, and protects the completed tire identities
+7 passed (18.4s)
+
+Report and wheel flow after the PDF edit
+[1/2] tests/garage.spec.ts:18:5 › Honda B167, persistence, photo conversion, PDF revision and vehicle isolation
+[2/2] tests/rotation.spec.ts:4:5 › rotates a configured CR-V set, resumes a wheel, and protects the completed tire identities
+2 passed (13.2s)
+
+Final dashboard, error handling, immutable report revision and responsive capture
+[1/3] tests/garage.spec.ts:12:5 › local access without sign-in, readiness, and typed input validation
+[2/3] tests/garage.spec.ts:80:5 › API integration rejects an out-of-range result and makes repeated completion idempotent
+[3/3] tests/garage.spec.ts:128:5 › captures live mobile, tablet and desktop widths with both themes and checks accessibility
+3 passed (5.4s)
+
+Rendered states
+Prior release: 36   First content edit: 29   Final release: 36
+Final named benchmarks completed: 11
+
+Restored Checkpoint 01 records and uploaded photos
+garage_migrations rows: 3 (content fingerprint matches)
+vehicles rows: 2 (content fingerprint matches)
+service_sessions rows: 6 (content fingerprint matches)
+session_audit rows: 0 (content fingerprint matches)
+media rows: 3 (content fingerprint matches)
+reports rows: 1 (content fingerprint matches)
+entries rows: 4 (content fingerprint matches)
+stock_movements rows: 1 (content fingerprint matches)
+garage_setup_revisions rows: 2 (content fingerprint matches)
+photo file variants checked over HTTP: 9 (byte-identical)
+report file variants checked over HTTP: 1 (byte-identical)
+CR-V rotation records read by the application: 1
+
+Restored Checkpoint 01 rotation and report
+garage_migrations rows: 3 (content fingerprint matches)
+vehicles rows: 2 (content fingerprint matches)
+service_sessions rows: 1 (content fingerprint matches)
+session_audit rows: 0 (content fingerprint matches)
+media rows: 0 (content fingerprint matches)
+reports rows: 1 (content fingerprint matches)
+entries rows: 0 (content fingerprint matches)
+stock_movements rows: 0 (content fingerprint matches)
+garage_setup_revisions rows: 2 (content fingerprint matches)
+photo file variants checked over HTTP: 0 (byte-identical)
+report file variants checked over HTTP: 1 (byte-identical)
+CR-V rotation records read by the application: 1
+
+Migration SHA-256 verified against Checkpoint 01
+001_initial.sql  40fa47d38cb4d10f2b7020579d3e3656b4967f8f40d49fe8016eba1ac1b5883c
+002_stock.sql  75cc5f7e8017a46f2927078d17fc13a5876e5fd5d35e132dc8ce7b9be3c4c900
+003_setup.sql  b488ece55ab3baad7cdb38c8da1c5502159d0e5f943f2163697a0ea0a6e74f22
+
+Sample report
+US Letter   612 × 792 pt   1 page
+9 acceptable, 1 monitor, 1 action required, 13 not inspected, 0 not applicable.
+

@@ -1,0 +1,325 @@
+{
+  "title": "Tie rod ends and steering linkage",
+  "group": 3,
+  "location": "Left/right outer tie-rod ball joint at steering knuckle; rod and locknut toward inner rack boot. GTY742420 shows LH/RH tie rod assemblies; GTY766450 shows cotter pin and knuckle connection.",
+  "tools": "Light, mirror",
+  "steps": [
+    "Trace thin tie rod from each rack boot to front knuckle; identify outer ball joint, dust boot, locknut and attaching nut. Do not confuse CV shaft or suspension ball joint.",
+    "Engine/hybrid OFF and secure, use appropriate verified support per T-LIFT if underside needed. Set wheel positions safely before reaching; no powered steering while person near joints or underneath.",
+    "Inspect rods, joint boots/dust seals, attachment and locknuts for damage, grease escape and looseness; Toyota requires no end play and linkage free of looseness/damage. No arbitrary retightening or alignment adjustment.",
+    "A qualified technician checks joint movement/play with safe access and appropriate method; visible condition alone cannot demonstrate zero end play. Record each side and formal result; torn boot or suspected play referred.",
+    "Do not drive for loose/separating stud or impaired steering. Refer unobserved required checks, play, damage or locknut looseness; record status rather than passing incomplete inspection."
+  ],
+  "acceptable": "Straight intact linkage, dry boots",
+  "developing": "Boot split, corrosion, abnormal wear pattern",
+  "stop": "Loose joint, bent rod or steering instability; tow",
+  "measurement": "Tie rod end joint must have no play; no damage; no arbitrary numeric tolerance.",
+  "unresolved": "Safe access to hidden steering components and qualified movement/looseness assessment where required.",
+  "kind": "inspection",
+  "suitability": "Owner visual preview where accessible; qualified technician for required hidden or movement/looseness inspection.",
+  "consumables": "None for routine inspection; repair parts outside scope.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "T-TIE-ROD-P01",
+  "operation_id": "T-TIE-ROD",
+  "component_id": "T-TIE-ROD-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OFFLINE-24607",
+    "T-OFFLINE-35646",
+    "T-OFFLINE-27154",
+    "T-OM"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: T-OFFLINE-24607. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B07_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+  "schedule": {
+    "fixed_milestones_miles": [
+      15000,
+      30000,
+      45000,
+      60000,
+      75000,
+      90000,
+      105000,
+      120000
+    ],
+    "conditional_branches": [
+      "dirt_dust"
+    ],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "15k/18mo multiples, plus 5k/6mo dusty-road branch for linkage/boots."
+  },
+  "purpose": "Tie rod ends and steering linkage to maintain intended function and document condition or completed service.",
+  "preparation": "Locate tie rod ends and steering linkage from the linked vehicle-specific diagram; cool/OFF and safely secure before inspection.",
+  "final_checks": [
+    "Each side and required formal check resolved or pending."
+  ],
+  "common_mistakes": [
+    "Do not confuse intentionally angled geometry with a bent rod",
+    "Treating unobserved areas as satisfactory",
+    "Performing removal or tightening not required for inspection"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-TIE-ROD-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Check steering links for damage and looseness; tie rod ends must have no play. Do not pry or twist on an unsupported vehicle.",
+    "Record both sides or all accessible areas and any inaccessible component. If leakage, loose linkage or damage is found, arrange diagnosis before continued use as appropriate.",
+    "For stationary steering wheel free-play check see T-STEERING-WHEEL: factory maximum 30 mm, owner p561 less than 30 mm. No disassembly or repair in routine inspection."
+  ],
+  "guided_steps": [
+    {
+      "action": "Trace thin tie rod from each rack boot to front knuckle; identify outer ball joint, dust boot, locknut and attaching nut. Do not confuse CV shaft or suspension ball joint.",
+      "phase": "inspection",
+      "tool": "Light; diagram",
+      "id": "T-TIE-ROD-P01-STEP-01",
+      "component_id": "T-TIE-ROD-C01",
+      "location": "Left/right outer tie-rod ball joint at steering knuckle; rod and locknut toward inner rack boot. GTY742420 shows LH/RH tie rod assemblies; GTY766450 shows cotter pin and knuckle connection.",
+      "source_ids": [
+        "T-OFFLINE-27154"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-TIE-ROD-PHOTO-LOC"
+      ],
+      "completion_check": "Both steering tie rod ends and locknuts identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27154",
+          "section": "Components figures 2–4, GTY764043/GTY742420/GTY774416",
+          "finding": "Rack on front frame, gear heat insulator and harness, left/right tie rods, distinct boots, clamps and clips."
+        }
+      ]
+    },
+    {
+      "action": "Engine/hybrid OFF and secure, use appropriate verified support per T-LIFT if underside needed. Set wheel positions safely before reaching; no powered steering while person near joints or underneath.",
+      "phase": "safety_gate",
+      "prerequisites": [
+        "T-LIFT"
+      ],
+      "id": "T-TIE-ROD-P01-STEP-02",
+      "component_id": "T-TIE-ROD-C01",
+      "location": "Left/right outer tie-rod ball joint at steering knuckle; rod and locknut toward inner rack boot. GTY742420 shows LH/RH tie rod assemblies; GTY766450 shows cotter pin and knuckle connection.",
+      "source_ids": [
+        "T-OFFLINE-24607",
+        "T-OFFLINE-27154"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Verified support",
+      "completion_check": "Safe access or professional path established.",
+      "precaution": "Engine/hybrid OFF and secure, use appropriate verified support per T-LIFT if underside needed. Set wheel positions safely before reaching; no powered steering while person near joints or underneath.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: inspect steering linkage and gear housing",
+          "finding": "Wheel free play, linkage looseness/damage, no tie rod end play, dust seals and boots intact, boot clamps secure, gear housing undamaged."
+        },
+        {
+          "source_id": "T-OFFLINE-27154",
+          "section": "Components figures 2–4, GTY764043/GTY742420/GTY774416",
+          "finding": "Rack on front frame, gear heat insulator and harness, left/right tie rods, distinct boots, clamps and clips."
+        }
+      ]
+    },
+    {
+      "action": "Inspect rods, joint boots/dust seals, attachment and locknuts for damage, grease escape and looseness; Toyota requires no end play and linkage free of looseness/damage. No arbitrary retightening or alignment adjustment.",
+      "phase": "inspection",
+      "tool": "Light; mirror",
+      "record_fields": [
+        "component_position",
+        "condition",
+        "observed_area"
+      ],
+      "id": "T-TIE-ROD-P01-STEP-03",
+      "component_id": "T-TIE-ROD-C01",
+      "location": "Left/right outer tie-rod ball joint at steering knuckle; rod and locknut toward inner rack boot. GTY742420 shows LH/RH tie rod assemblies; GTY766450 shows cotter pin and knuckle connection.",
+      "source_ids": [
+        "T-OFFLINE-24607",
+        "T-OFFLINE-27154"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-TIE-ROD-PHOTO-ACCESS",
+        "T-TIE-ROD-PHOTO-BAD",
+        "T-TIE-ROD-PHOTO-WARN"
+      ],
+      "completion_check": "Visual and accessible hardware condition recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: inspect steering linkage and gear housing",
+          "finding": "Wheel free play, linkage looseness/damage, no tie rod end play, dust seals and boots intact, boot clamps secure, gear housing undamaged."
+        },
+        {
+          "source_id": "T-OFFLINE-27154",
+          "section": "Components figures 2–4, GTY764043/GTY742420/GTY774416",
+          "finding": "Rack on front frame, gear heat insulator and harness, left/right tie rods, distinct boots, clamps and clips."
+        }
+      ]
+    },
+    {
+      "action": "A qualified technician checks joint movement/play with safe access and appropriate method; visible condition alone cannot demonstrate zero end play. Record each side and formal result; torn boot or suspected play referred.",
+      "phase": "measurement",
+      "record_fields": [
+        "unobserved_reason",
+        "disposition"
+      ],
+      "id": "T-TIE-ROD-P01-STEP-04",
+      "component_id": "T-TIE-ROD-C01",
+      "location": "Left/right outer tie-rod ball joint at steering knuckle; rod and locknut toward inner rack boot. GTY742420 shows LH/RH tie rod assemblies; GTY766450 shows cotter pin and knuckle connection.",
+      "source_ids": [
+        "T-OFFLINE-24607",
+        "T-OFFLINE-27154"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Qualified inspection equipment",
+      "completion_check": "Actual movement/play assessment recorded or pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: inspect steering linkage and gear housing",
+          "finding": "Wheel free play, linkage looseness/damage, no tie rod end play, dust seals and boots intact, boot clamps secure, gear housing undamaged."
+        },
+        {
+          "source_id": "T-OFFLINE-27154",
+          "section": "Components figures 2–4, GTY764043/GTY742420/GTY774416",
+          "finding": "Rack on front frame, gear heat insulator and harness, left/right tie rods, distinct boots, clamps and clips."
+        }
+      ]
+    },
+    {
+      "action": "Do not drive for loose/separating stud or impaired steering. Refer unobserved required checks, play, damage or locknut looseness; record status rather than passing incomplete inspection.",
+      "phase": "verification",
+      "id": "T-TIE-ROD-P01-STEP-05",
+      "component_id": "T-TIE-ROD-C01",
+      "location": "Left/right outer tie-rod ball joint at steering knuckle; rod and locknut toward inner rack boot. GTY742420 shows LH/RH tie rod assemblies; GTY766450 shows cotter pin and knuckle connection.",
+      "source_ids": [
+        "T-OFFLINE-24607",
+        "T-OFFLINE-27154"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "Each side and required formal check resolved or pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: inspect steering linkage and gear housing",
+          "finding": "Wheel free play, linkage looseness/damage, no tie rod end play, dust seals and boots intact, boot clamps secure, gear housing undamaged."
+        },
+        {
+          "source_id": "T-OFFLINE-27154",
+          "section": "Components figures 2–4, GTY764043/GTY742420/GTY774416",
+          "finding": "Rack on front frame, gear heat insulator and harness, left/right tie rods, distinct boots, clamps and clips."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Flashlight; inspection mirror; verified safe access",
+      "Factory diagram to identify components"
+    ],
+    "optional": [
+      "camera"
+    ],
+    "formal_measurement_only": [
+      "Qualified lift and safe linkage movement/looseness checks; no repair/retorque as part of inspection."
+    ],
+    "verify_on_vehicle": [
+      "Actual access and component configuration."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "component_position",
+    "observed_area",
+    "condition",
+    "unobserved_reason",
+    "disposition"
+  ],
+  "service_paths": {
+    "owner": "Accessible visual condition only.",
+    "professional": "Original factory technique, including any formal play measurement, retained in prior_source_reviewed_steps."
+  },
+  "condition_assessment": {
+    "normal": "Straight rod, seated boot and secure nut",
+    "acceptable_wear": "Surface oxidation",
+    "developing_or_attention": "Cracked boot or grease trace",
+    "prompt_professional": "Suspected free play, torn boot or bent rod",
+    "do_not_drive": "Loose stud, separated joint or impaired steering",
+    "misleading_appearances": "Do not confuse intentionally angled geometry with a bent rod",
+    "inspection_limitations": "Visual check alone cannot prove required joint movement/mount security; no guessed torque, boot removal or steering repair. Record hidden checks pending."
+  },
+  "formal_path_reference": {
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24607",
+      "T-OFFLINE-35646"
+    ],
+    "instructions": [
+      "Check steering links for damage and looseness; tie rod ends must have no play. Do not pry or twist on an unsupported vehicle.",
+      "Record both sides or all accessible areas and any inaccessible component. If leakage, loose linkage or damage is found, arrange diagnosis before continued use as appropriate.",
+      "For stationary steering wheel free-play check see T-STEERING-WHEEL: factory maximum 30 mm, owner p561 less than 30 mm. No disassembly or repair in routine inspection."
+    ],
+    "required_if": "manufacturer requires formal measurement or accessible visual inspection cannot establish specified criterion"
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "T-TIE-ROD-PHOTO-ACCESS",
+    "T-TIE-ROD-PHOTO-BAD",
+    "T-TIE-ROD-PHOTO-DETAIL1",
+    "T-TIE-ROD-PHOTO-LOC",
+    "T-TIE-ROD-PHOTO-OK",
+    "T-TIE-ROD-PHOTO-WARN"
+  ],
+  "completion_pass_status": "B07 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "component_position",
+      "observed_area",
+      "condition",
+      "unobserved_reason",
+      "disposition"
+    ],
+    "required_outcome": "All required observed and movement/looseness checks recorded; unobserved components cannot pass.",
+    "final_checks": [
+      "Each side and required formal check resolved or pending."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

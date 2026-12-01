@@ -1,0 +1,187 @@
+{
+  "title": "Adjustable head restraint function",
+  "group": 6,
+  "location": "Front/rear adjustable head restraints if equipped",
+  "tools": "Vehicle controls; no hand tools needed for basic check",
+  "steps": [
+    "Park, identify adjustable vs integrated restraints per actual seating position. Pull adjustable restraint upward; lower while pressing release. Release button and push down gently to confirm positive lock. Integrated types not adjusted/removed; inspect secure condition.",
+    "For occupant set center nearest top of ears; restore all applicable restraints in correct positions. Never use seating position with missing/damaged restraint or failed lock; refer."
+  ],
+  "acceptable": "Smooth adjustment, positive locking",
+  "developing": "Loose or stiff movement",
+  "stop": "Restraint missing or fails to lock for occupied seat",
+  "measurement": "Qualitative",
+  "unresolved": "Actual adjustable vs integrated type at each seat; do not force fixed restraint.",
+  "kind": "inspection",
+  "suitability": "owner visual/function check",
+  "consumables": "None",
+  "access": "Hard level surface; follow specific power state and access in steps; no unsupported underbody access.",
+  "id": "T-HEADREST-P01",
+  "operation_id": "T-HEADREST",
+  "component_id": "T-HEADREST-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "T-OM",
+    "T-OFFLINE-24603"
+  ],
+  "vehicle_specific_evidence": "Relevant manufacturer owner guidance and offline factory article identified in source register.",
+  "verification": "systematic_batch_B15_completed_with_external_dependencies",
+  "execution_readiness": "owner_visual_or_function_check",
+  "schedule": "Toyota general owner maintenance p430/433–435; no standalone fixed mileage interval.",
+  "purpose": "Adjustable head restraint function",
+  "preparation": "Vehicle stationary; inspect each adjustable head restraint.",
+  "final_checks": [
+    "Each applicable restraint identified; adjustable movement/lock checked and safe height restored; integrated condition checked."
+  ],
+  "common_mistakes": [
+    "Pulling beyond stops or leaving unlatched."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-HEADREST-I01",
+  "scope_class": "manufacturer_general_owner_care",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Park, identify adjustable vs integrated restraints per actual seating position. Pull adjustable restraint upward; lower while pressing release. Release button and push down gently to confirm positive lock. Integrated types not adjusted/removed; inspect secure condition.",
+      "phase": "action",
+      "id": "T-HEADREST-P01-STEP-01",
+      "component_id": "T-HEADREST-C01",
+      "location": "Front/rear adjustable head restraints if equipped",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "B15 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Park level, P, parking brake, hybrid OFF unless specific controls require power; no moving test.",
+      "record_fields": [],
+      "legacy_step_id": "T-HEADREST-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp181–182 illustrated",
+          "finding": "Adjustable up by pulling, down with release button, push down after adjust to check lock; integrated nonadjustable/nonremovable; center near top of ears."
+        },
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Seats GTY750422",
+          "finding": "Seat controls, recliners, latches, headrest locking; power slide, recline, lifter, cushion front vertical, driver lumbar as equipped."
+        }
+      ]
+    },
+    {
+      "action": "For occupant set center nearest top of ears; restore all applicable restraints in correct positions. Never use seating position with missing/damaged restraint or failed lock; refer.",
+      "phase": "action",
+      "id": "T-HEADREST-P01-STEP-01-02",
+      "component_id": "T-HEADREST-C01",
+      "location": "Front/rear adjustable head restraints if equipped",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B15 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Verify actual final outcome; record abnormality and any unresolved access.",
+      "prerequisites": [],
+      "precaution": "Park level, P, parking brake, hybrid OFF unless specific controls require power; no moving test.",
+      "record_fields": [],
+      "legacy_step_id": "T-HEADREST-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp181–182 illustrated",
+          "finding": "Adjustable up by pulling, down with release button, push down after adjust to check lock; integrated nonadjustable/nonremovable; center near top of ears."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Vehicle controls; no hand tools needed for basic check"
+    ],
+    "optional": [
+      "Flashlight for obscured area"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [
+      "Actual adjustable vs integrated type at each seat; do not force fixed restraint."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "T-HEADREST-PHOTO-ACTION",
+    "T-HEADREST-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Retained in adjusted position and locks after button released.",
+    "developing_or_attention": "Loose trim or stiff adjustment.",
+    "stop_or_professional": "No lock or missing restraint: do not use seating position.",
+    "misleading_appearances": "Movement while release button held is intended.",
+    "inspection_limitations": "Actual adjustable vs integrated type at each seat; do not force fixed restraint. No crash-performance test.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "seat_position",
+      "lock",
+      "height"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "With vehicle stationary, raise/lower restraint using release button where fitted; ensure locks engage and restraint is correctly adjusted for occupant. Do not drive without fitted restraint.",
+      "phase": "action",
+      "id": "T-HEADREST-P01-STEP-01",
+      "component_id": "T-HEADREST-C01",
+      "location": "Front/rear adjustable head restraints if equipped",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "seat_position",
+    "lock",
+    "height"
+  ],
+  "completion_pass_status": "B15 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "seat_position",
+      "lock",
+      "height"
+    ],
+    "required_outcome": "Perform actual applicable operation and all required observations/checks; record omissions, abnormalities and legitimate nonapplicability rather than claiming satisfactory.",
+    "final_checks": [
+      "Each applicable restraint identified; adjustable movement/lock checked and safe height restored; integrated condition checked."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

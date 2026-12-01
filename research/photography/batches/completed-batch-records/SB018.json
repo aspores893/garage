@@ -1,0 +1,1552 @@
+{
+  "id": "SB018",
+  "subject": "Transmission and differential service points",
+  "applicability": "Exact/compatible assembly and port identities",
+  "requirement_ids": [
+    "T-TRANS-FLUID-PHOTO-DRAIN",
+    "T-TRANS-FLUID-PHOTO-FILL",
+    "H-DIFF-FLUID-PHOTO-DRAIN",
+    "H-DIFF-FLUID-PHOTO-FILL",
+    "H-TRANS-FLUID-PHOTO-DRAIN",
+    "H-TRANS-FLUID-PHOTO-FILL",
+    "H-TRANS-FLUID-PHOTO-CHECK-PORT",
+    "H-DIFF-FLUID-PHOTO-LEVEL",
+    "H-CVT-LEVEL-PHOTO-CHECK",
+    "H-CVT-LEVEL-PHOTO-FILL",
+    "H-DIFF-LEVEL-PHOTO-FILL"
+  ],
+  "status": "Verified — targeted pass complete",
+  "items": [
+    {
+      "requirement_id": "T-TRANS-FLUID-PHOTO-DRAIN",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified.",
+      "initial_batch_id": "PB036",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Manufacturer diagram only",
+      "remaining_gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-TRANS-FLUID-PHOTO-DRAIN",
+        "batch_id": "PB036",
+        "priority": "P1",
+        "operation_id": "T-TRANS-FLUID",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Correct drain point and adjacent lookalike plugs",
+              "Underbody close-up with landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-TRANS-FLUID.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0304",
+              "PC0064",
+              "PC0065"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Not applicable",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Rendered lower P710 case view with blue drain and arrow; case ribs and mounting features visible."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "2018–2024 US Camry HV P710 factory service information."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Rendered lower P710 case view with blue drain and arrow; case ribs and mounting features visible."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0288",
+              "PS0291",
+              "PS0292"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/images/C377439.png",
+              "https://www.youtube.com/watch?v=-hDb3Jpl1SM",
+              "https://minkara.carview.co.jp/userid/1999656/car/3871973/8729737/note.aspx"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota P710 exact 2018–2024 factory procedure diagrams visually inspected for distinct fill, drain, and 0–10 mm lower-lip reference.",
+              "2021 Honda AWD CVT product update PDF printed pages 6, 53 and 54 visually checked: drain, top filler, separate check hole and two washer types; not used as routine service capacity authority.",
+              "Removed transaxle assembly photos inspected and limited to context; generic AUTODOC fluid transfer and Honda magnetic plug/washer examples accepted for universal actions only.",
+              "2024 Camry P710 and 2020 CR-V AWD 1.5T video candidates located with source-reported chapter locators; no actual footage verified.",
+              "Excluded nonhybrid UB80E Camry and 2016 CR-V CVT diagram from exact scope."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0304"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0304"
+        ],
+        "candidate_reference_ids": [
+          "PC0064",
+          "PC0065"
+        ],
+        "search_attempts": [
+          "Toyota P710 exact 2018–2024 factory procedure diagrams visually inspected for distinct fill, drain, and 0–10 mm lower-lip reference.",
+          "2021 Honda AWD CVT product update PDF printed pages 6, 53 and 54 visually checked: drain, top filler, separate check hole and two washer types; not used as routine service capacity authority.",
+          "Removed transaxle assembly photos inspected and limited to context; generic AUTODOC fluid transfer and Honda magnetic plug/washer examples accepted for universal actions only.",
+          "2024 Camry P710 and 2020 CR-V AWD 1.5T video candidates located with source-reported chapter locators; no actual footage verified.",
+          "Excluded nonhybrid UB80E Camry and 2016 CR-V CVT diagram from exact scope."
+        ],
+        "remaining_gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "T-TRANS-FLUID-PHOTO-FILL",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Relevant photo or drawing available; complete installed location, access or port distinction not verified.",
+      "initial_batch_id": "PB036",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Relevant photo or drawing available; complete installed location, access or port distinction not verified.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-TRANS-FLUID-PHOTO-FILL",
+        "batch_id": "PB036",
+        "priority": "P1",
+        "operation_id": "T-TRANS-FLUID",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "P710 filler opening and 0–10 mm lower-lip reference",
+              "Exact US P710 case at level orientation; show fill nozzle and physical lower-lip reference"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-TRANS-FLUID.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0303",
+              "PR0305",
+              "PR0306",
+              "PC0064",
+              "PC0065"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0306: Photo shows silver housing face, axle opening, input shaft and external casting ribs, consistent with rendered P710 bell housing face."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Rendered P710 bell housing face with blue plug beside axle opening; arrow identifies filler.",
+              "Rendered filler location and cross-sectional inset depicting nozzle and 0–10 mm below lower lip.",
+              "Photo shows silver housing face, axle opening, input shaft and external casting ribs, consistent with rendered P710 bell housing face."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "2018–2024 US Camry HV P710 factory service information.",
+              "2018–2024 US Camry HV P710 factory service information.",
+              "Seller describes 2018–22 hybrid but incorrectly names engine A25A-FXE rather than FXS; donor P710 label and exact US variant not confirmed."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Rendered P710 bell housing face with blue plug beside axle opening; arrow identifies filler.",
+              "Rendered filler location and cross-sectional inset depicting nozzle and 0–10 mm below lower lip.",
+              "Photo shows silver housing face, axle opening, input shaft and external casting ribs, consistent with rendered P710 bell housing face."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Relevant photo or drawing available; complete installed location, access or port distinction not verified."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0288",
+              "PS0289",
+              "PS0291",
+              "PS0292"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/images/C377438.png",
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/images/C377440C01.png",
+              "https://torontojdmauto.com/cdn/shop/files/20230923_130042.jpg?crop=center&height=1200&v=1695870985&width=1200",
+              "https://www.youtube.com/watch?v=-hDb3Jpl1SM",
+              "https://minkara.carview.co.jp/userid/1999656/car/3871973/8729737/note.aspx"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota P710 exact 2018–2024 factory procedure diagrams visually inspected for distinct fill, drain, and 0–10 mm lower-lip reference.",
+              "2021 Honda AWD CVT product update PDF printed pages 6, 53 and 54 visually checked: drain, top filler, separate check hole and two washer types; not used as routine service capacity authority.",
+              "Removed transaxle assembly photos inspected and limited to context; generic AUTODOC fluid transfer and Honda magnetic plug/washer examples accepted for universal actions only.",
+              "2024 Camry P710 and 2020 CR-V AWD 1.5T video candidates located with source-reported chapter locators; no actual footage verified.",
+              "Excluded nonhybrid UB80E Camry and 2016 CR-V CVT diagram from exact scope."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0303",
+              "PR0305",
+              "PR0306"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Relevant photo or drawing available; complete installed location, access or port distinction not verified."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0303",
+          "PR0305",
+          "PR0306"
+        ],
+        "candidate_reference_ids": [
+          "PC0064",
+          "PC0065"
+        ],
+        "search_attempts": [
+          "Toyota P710 exact 2018–2024 factory procedure diagrams visually inspected for distinct fill, drain, and 0–10 mm lower-lip reference.",
+          "2021 Honda AWD CVT product update PDF printed pages 6, 53 and 54 visually checked: drain, top filler, separate check hole and two washer types; not used as routine service capacity authority.",
+          "Removed transaxle assembly photos inspected and limited to context; generic AUTODOC fluid transfer and Honda magnetic plug/washer examples accepted for universal actions only.",
+          "2024 Camry P710 and 2020 CR-V AWD 1.5T video candidates located with source-reported chapter locators; no actual footage verified.",
+          "Excluded nonhybrid UB80E Camry and 2016 CR-V CVT diagram from exact scope."
+        ],
+        "remaining_gap": "Relevant photo or drawing available; complete installed location, access or port distinction not verified.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "H-DIFF-FLUID-PHOTO-DRAIN",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Exact OEM parts drawing verified; installed drain/tool contact and washer positioning photo still needed.",
+      "initial_batch_id": "PB037",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Manufacturer diagram only",
+      "remaining_gap": "Exact OEM parts drawing verified; installed drain/tool contact and washer positioning photo still needed.",
+      "added_reference_ids": [
+        "PR0431"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-DIFF-FLUID-PHOTO-DRAIN",
+        "batch_id": "PB037",
+        "priority": "P1",
+        "operation_id": "H-DIFF-FLUID",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Correct drain point and adjacent lookalike plugs",
+              "Underbody close-up with landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-DIFF-FLUID.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0315",
+              "PC0067",
+              "PC0068"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Not applicable",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exploded parts diagram shows drain item 24, filler item 25 and associated washers."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "2021 US AWD catalog specifies drain 90081-PWT-000, filler 90081-PX4-003, washers 94109-20000 and 90471-PX4-000."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exploded parts diagram shows drain item 24, filler item 25 and associated washers."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact OEM parts drawing verified; installed drain/tool contact and washer positioning photo still needed."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0236",
+              "PS0302",
+              "PS0306"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/83bfeb9282e097c44cc8f64a23dde04e.png",
+              "https://www.youtube.com/watch?v=FfEc8zI2Wz0",
+              "https://www.youtube.com/watch?v=PktUxLb7XPg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "2020–21 Honda AWD rear differential pump replacement bulletin pages 2 and 5 inspected; exact level and location drawings, not routine replacement instruction.",
+              "2018–24 AWD drain bolt damage service bulletin page 1 real photo inspected; OEM drain/fill part numbers and washer numbers cross-checked against 2021 AWD catalog.",
+              "Removed compatible carrier photo inspected; plug identities not inferred.",
+              "NAPA actual tool, transfer and finger-at-filler photos inspected; precise level not visible.",
+              "Two fifth-generation rear differential videos found; frames not verified."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0315"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "Exact OEM parts drawing verified; installed drain/tool contact and washer positioning photo still needed."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0315"
+        ],
+        "candidate_reference_ids": [
+          "PC0067",
+          "PC0068"
+        ],
+        "search_attempts": [
+          "2020–21 Honda AWD rear differential pump replacement bulletin pages 2 and 5 inspected; exact level and location drawings, not routine replacement instruction.",
+          "2018–24 AWD drain bolt damage service bulletin page 1 real photo inspected; OEM drain/fill part numbers and washer numbers cross-checked against 2021 AWD catalog.",
+          "Removed compatible carrier photo inspected; plug identities not inferred.",
+          "NAPA actual tool, transfer and finger-at-filler photos inspected; precise level not visible.",
+          "Two fifth-generation rear differential videos found; frames not verified."
+        ],
+        "remaining_gap": "Exact OEM parts drawing verified; installed drain/tool contact and washer positioning photo still needed.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "H-DIFF-FLUID-PHOTO-FILL",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Reference available; exact installed landmark and service-port identification remain incomplete.",
+      "initial_batch_id": "PB037",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Reference available; exact installed landmark and service-port identification remain incomplete.",
+      "added_reference_ids": [
+        "PR0431"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-DIFF-FLUID-PHOTO-FILL",
+        "batch_id": "PB037",
+        "priority": "P1",
+        "operation_id": "H-DIFF-FLUID",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Rear AWD differential filler plug and new sealing washer",
+              "Exact rear housing with axle shafts and filler/drain landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-DIFF-FLUID.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0313",
+              "PR0315",
+              "PC0067",
+              "PC0068"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory cross-section shows fluid at the filler lower edge, filler plug and washer.",
+              "Exploded parts diagram shows drain item 24, filler item 25 and associated washers."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact 2020–21 AWD applicability from bulletin.",
+              "2021 US AWD catalog specifies drain 90081-PWT-000, filler 90081-PX4-003, washers 94109-20000 and 90471-PX4-000."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory cross-section shows fluid at the filler lower edge, filler plug and washer.",
+              "Exploded parts diagram shows drain item 24, filler item 25 and associated washers."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Reference available; exact installed landmark and service-port identification remain incomplete."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0236",
+              "PS0300",
+              "PS0302",
+              "PS0306"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "Printed page 2, fluid level and filler drawing",
+              "https://www.hondapartsnow.com/resources/encry/diagram/hpn/2021/medium/83bfeb9282e097c44cc8f64a23dde04e.png",
+              "https://www.youtube.com/watch?v=FfEc8zI2Wz0",
+              "https://www.youtube.com/watch?v=PktUxLb7XPg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "2020–21 Honda AWD rear differential pump replacement bulletin pages 2 and 5 inspected; exact level and location drawings, not routine replacement instruction.",
+              "2018–24 AWD drain bolt damage service bulletin page 1 real photo inspected; OEM drain/fill part numbers and washer numbers cross-checked against 2021 AWD catalog.",
+              "Removed compatible carrier photo inspected; plug identities not inferred.",
+              "NAPA actual tool, transfer and finger-at-filler photos inspected; precise level not visible.",
+              "Two fifth-generation rear differential videos found; frames not verified."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0313",
+              "PR0315"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Reference available; exact installed landmark and service-port identification remain incomplete."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0313",
+          "PR0315"
+        ],
+        "candidate_reference_ids": [
+          "PC0067",
+          "PC0068"
+        ],
+        "search_attempts": [
+          "2020–21 Honda AWD rear differential pump replacement bulletin pages 2 and 5 inspected; exact level and location drawings, not routine replacement instruction.",
+          "2018–24 AWD drain bolt damage service bulletin page 1 real photo inspected; OEM drain/fill part numbers and washer numbers cross-checked against 2021 AWD catalog.",
+          "Removed compatible carrier photo inspected; plug identities not inferred.",
+          "NAPA actual tool, transfer and finger-at-filler photos inspected; precise level not visible.",
+          "Two fifth-generation rear differential videos found; frames not verified."
+        ],
+        "remaining_gap": "Reference available; exact installed landmark and service-port identification remain incomplete.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "H-TRANS-FLUID-PHOTO-DRAIN",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified.",
+      "initial_batch_id": "PB036",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Manufacturer diagram only",
+      "remaining_gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-TRANS-FLUID-PHOTO-DRAIN",
+        "batch_id": "PB036",
+        "priority": "P1",
+        "operation_id": "H-TRANS-FLUID",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Correct drain point and adjacent lookalike plugs",
+              "Underbody close-up with landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-TRANS-FLUID.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0308",
+              "PC0066"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Not applicable",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Line drawing of magnetic drain plug, separate washer, case and pan; drain location arrow."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact 2021 CR-V AWD factory bulletin; depicts case ports and correct gradual-drip observation."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Line drawing of magnetic drain plug, separate washer, case and pan; drain location arrow."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0293",
+              "PS0298"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "PDF printed page 6",
+              "https://www.youtube.com/watch?v=bKegh5sDfX4"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota P710 exact 2018–2024 factory procedure diagrams visually inspected for distinct fill, drain, and 0–10 mm lower-lip reference.",
+              "2021 Honda AWD CVT product update PDF printed pages 6, 53 and 54 visually checked: drain, top filler, separate check hole and two washer types; not used as routine service capacity authority.",
+              "Removed transaxle assembly photos inspected and limited to context; generic AUTODOC fluid transfer and Honda magnetic plug/washer examples accepted for universal actions only.",
+              "2024 Camry P710 and 2020 CR-V AWD 1.5T video candidates located with source-reported chapter locators; no actual footage verified.",
+              "Excluded nonhybrid UB80E Camry and 2016 CR-V CVT diagram from exact scope."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0308"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0308"
+        ],
+        "candidate_reference_ids": [
+          "PC0066"
+        ],
+        "search_attempts": [
+          "Toyota P710 exact 2018–2024 factory procedure diagrams visually inspected for distinct fill, drain, and 0–10 mm lower-lip reference.",
+          "2021 Honda AWD CVT product update PDF printed pages 6, 53 and 54 visually checked: drain, top filler, separate check hole and two washer types; not used as routine service capacity authority.",
+          "Removed transaxle assembly photos inspected and limited to context; generic AUTODOC fluid transfer and Honda magnetic plug/washer examples accepted for universal actions only.",
+          "2024 Camry P710 and 2020 CR-V AWD 1.5T video candidates located with source-reported chapter locators; no actual footage verified.",
+          "Excluded nonhybrid UB80E Camry and 2016 CR-V CVT diagram from exact scope."
+        ],
+        "remaining_gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "H-TRANS-FLUID-PHOTO-FILL",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified.",
+      "initial_batch_id": "PB036",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Manufacturer diagram only",
+      "remaining_gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-TRANS-FLUID-PHOTO-FILL",
+        "batch_id": "PB036",
+        "priority": "P1",
+        "operation_id": "H-TRANS-FLUID",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Correct fill and level-check point",
+              "Close-up with landmarks and reference marks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-TRANS-FLUID.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0309",
+              "PR0310",
+              "PC0066"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Not applicable",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory rendering of complete CVT assembly and removed top filler cap; identifies trim-dependent location and lever orientation.",
+              "Factory diagram shows check hole above drain, separate and integrated washer variants, gradual drip and cross-sectional fluid surface."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact 2021 CR-V AWD factory bulletin; depicts case ports and correct gradual-drip observation.",
+              "Exact 2021 CR-V AWD factory bulletin; depicts case ports and correct gradual-drip observation."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory rendering of complete CVT assembly and removed top filler cap; identifies trim-dependent location and lever orientation.",
+              "Factory diagram shows check hole above drain, separate and integrated washer variants, gradual drip and cross-sectional fluid surface."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0294",
+              "PS0295",
+              "PS0298"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "PDF printed page 53",
+              "PDF printed page 54",
+              "https://www.youtube.com/watch?v=bKegh5sDfX4"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota P710 exact 2018–2024 factory procedure diagrams visually inspected for distinct fill, drain, and 0–10 mm lower-lip reference.",
+              "2021 Honda AWD CVT product update PDF printed pages 6, 53 and 54 visually checked: drain, top filler, separate check hole and two washer types; not used as routine service capacity authority.",
+              "Removed transaxle assembly photos inspected and limited to context; generic AUTODOC fluid transfer and Honda magnetic plug/washer examples accepted for universal actions only.",
+              "2024 Camry P710 and 2020 CR-V AWD 1.5T video candidates located with source-reported chapter locators; no actual footage verified.",
+              "Excluded nonhybrid UB80E Camry and 2016 CR-V CVT diagram from exact scope."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0309",
+              "PR0310"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0309",
+          "PR0310"
+        ],
+        "candidate_reference_ids": [
+          "PC0066"
+        ],
+        "search_attempts": [
+          "Toyota P710 exact 2018–2024 factory procedure diagrams visually inspected for distinct fill, drain, and 0–10 mm lower-lip reference.",
+          "2021 Honda AWD CVT product update PDF printed pages 6, 53 and 54 visually checked: drain, top filler, separate check hole and two washer types; not used as routine service capacity authority.",
+          "Removed transaxle assembly photos inspected and limited to context; generic AUTODOC fluid transfer and Honda magnetic plug/washer examples accepted for universal actions only.",
+          "2024 Camry P710 and 2020 CR-V AWD 1.5T video candidates located with source-reported chapter locators; no actual footage verified.",
+          "Excluded nonhybrid UB80E Camry and 2016 CR-V CVT diagram from exact scope."
+        ],
+        "remaining_gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "H-TRANS-FLUID-PHOTO-CHECK-PORT",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Relevant photo or drawing available; complete installed location, access or port distinction not verified.",
+      "initial_batch_id": "PB036",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Relevant photo or drawing available; complete installed location, access or port distinction not verified.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-TRANS-FLUID-PHOTO-CHECK-PORT",
+        "batch_id": "PB036",
+        "priority": "P1",
+        "operation_id": "H-TRANS-FLUID",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "AWD CVT check bolt distinct from magnetic drain and separate upper filler",
+              "Exact 2021 US gasoline AWD CVT case; identify check and drain from verified diagram; upper filler in additional view if needed"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-TRANS-FLUID.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0308",
+              "PR0309",
+              "PR0310",
+              "PR0311",
+              "PC0066"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0311: Removed gearbox with torque converter, axle opening and attached AWD transfer assembly."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Line drawing of magnetic drain plug, separate washer, case and pan; drain location arrow.",
+              "Factory rendering of complete CVT assembly and removed top filler cap; identifies trim-dependent location and lever orientation.",
+              "Factory diagram shows check hole above drain, separate and integrated washer variants, gradual drip and cross-sectional fluid surface.",
+              "Removed gearbox with torque converter, axle opening and attached AWD transfer assembly."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact 2021 CR-V AWD factory bulletin; depicts case ports and correct gradual-drip observation.",
+              "Exact 2021 CR-V AWD factory bulletin; depicts case ports and correct gradual-drip observation.",
+              "Exact 2021 CR-V AWD factory bulletin; depicts case ports and correct gradual-drip observation.",
+              "Seller specifies 2020–23 1.5L AWD; exact model code and case revision unverified."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Line drawing of magnetic drain plug, separate washer, case and pan; drain location arrow.",
+              "Factory rendering of complete CVT assembly and removed top filler cap; identifies trim-dependent location and lever orientation.",
+              "Factory diagram shows check hole above drain, separate and integrated washer variants, gradual drip and cross-sectional fluid surface.",
+              "Removed gearbox with torque converter, axle opening and attached AWD transfer assembly."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Relevant photo or drawing available; complete installed location, access or port distinction not verified."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0293",
+              "PS0294",
+              "PS0295",
+              "PS0296",
+              "PS0298"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "PDF printed page 6",
+              "PDF printed page 53",
+              "PDF printed page 54",
+              "https://dmvjdmdepot.com/cdn/shop/files/dmv-jdm-depot-114902_2048x.jpg?v=1724305543",
+              "https://www.youtube.com/watch?v=bKegh5sDfX4"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota P710 exact 2018–2024 factory procedure diagrams visually inspected for distinct fill, drain, and 0–10 mm lower-lip reference.",
+              "2021 Honda AWD CVT product update PDF printed pages 6, 53 and 54 visually checked: drain, top filler, separate check hole and two washer types; not used as routine service capacity authority.",
+              "Removed transaxle assembly photos inspected and limited to context; generic AUTODOC fluid transfer and Honda magnetic plug/washer examples accepted for universal actions only.",
+              "2024 Camry P710 and 2020 CR-V AWD 1.5T video candidates located with source-reported chapter locators; no actual footage verified.",
+              "Excluded nonhybrid UB80E Camry and 2016 CR-V CVT diagram from exact scope."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0308",
+              "PR0309",
+              "PR0310",
+              "PR0311"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Relevant photo or drawing available; complete installed location, access or port distinction not verified."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0308",
+          "PR0309",
+          "PR0310",
+          "PR0311"
+        ],
+        "candidate_reference_ids": [
+          "PC0066"
+        ],
+        "search_attempts": [
+          "Toyota P710 exact 2018–2024 factory procedure diagrams visually inspected for distinct fill, drain, and 0–10 mm lower-lip reference.",
+          "2021 Honda AWD CVT product update PDF printed pages 6, 53 and 54 visually checked: drain, top filler, separate check hole and two washer types; not used as routine service capacity authority.",
+          "Removed transaxle assembly photos inspected and limited to context; generic AUTODOC fluid transfer and Honda magnetic plug/washer examples accepted for universal actions only.",
+          "2024 Camry P710 and 2020 CR-V AWD 1.5T video candidates located with source-reported chapter locators; no actual footage verified.",
+          "Excluded nonhybrid UB80E Camry and 2016 CR-V CVT diagram from exact scope."
+        ],
+        "remaining_gap": "Relevant photo or drawing available; complete installed location, access or port distinction not verified.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "H-DIFF-FLUID-PHOTO-LEVEL",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified.",
+      "initial_batch_id": "PB037",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified.",
+      "added_reference_ids": [
+        "PR0431"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-DIFF-FLUID-PHOTO-LEVEL",
+        "batch_id": "PB037",
+        "priority": "P1",
+        "operation_id": "H-DIFF-FLUID",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Rear differential filler bottom edge and fluid level",
+              "side of level differential"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-DIFF-FLUID.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0313",
+              "PR0320",
+              "PC0067",
+              "PC0068"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0320: Actual technician finger at filler opening and wet oil line down case."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory cross-section shows fluid at the filler lower edge, filler plug and washer.",
+              "Actual technician finger at filler opening and wet oil line down case."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact 2020–21 AWD applicability from bulletin.",
+              "Universal filler opening inspection concept; Honda-specific lower lip criterion confirmed separately by factory drawing."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory cross-section shows fluid at the filler lower edge, filler plug and washer.",
+              "Actual technician finger at filler opening and wet oil line down case."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0236",
+              "PS0300",
+              "PS0305",
+              "PS0306"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "Printed page 2, fluid level and filler drawing",
+              "https://napaknowhowblo.wpengine.com/wp-content/uploads/2019/02/8W5A3638a.jpg",
+              "https://www.youtube.com/watch?v=FfEc8zI2Wz0",
+              "https://www.youtube.com/watch?v=PktUxLb7XPg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "2020–21 Honda AWD rear differential pump replacement bulletin pages 2 and 5 inspected; exact level and location drawings, not routine replacement instruction.",
+              "2018–24 AWD drain bolt damage service bulletin page 1 real photo inspected; OEM drain/fill part numbers and washer numbers cross-checked against 2021 AWD catalog.",
+              "Removed compatible carrier photo inspected; plug identities not inferred.",
+              "NAPA actual tool, transfer and finger-at-filler photos inspected; precise level not visible.",
+              "Two fifth-generation rear differential videos found; frames not verified."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0313",
+              "PR0320"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0313",
+          "PR0320"
+        ],
+        "candidate_reference_ids": [
+          "PC0067",
+          "PC0068"
+        ],
+        "search_attempts": [
+          "2020–21 Honda AWD rear differential pump replacement bulletin pages 2 and 5 inspected; exact level and location drawings, not routine replacement instruction.",
+          "2018–24 AWD drain bolt damage service bulletin page 1 real photo inspected; OEM drain/fill part numbers and washer numbers cross-checked against 2021 AWD catalog.",
+          "Removed compatible carrier photo inspected; plug identities not inferred.",
+          "NAPA actual tool, transfer and finger-at-filler photos inspected; precise level not visible.",
+          "Two fifth-generation rear differential videos found; frames not verified."
+        ],
+        "remaining_gap": "Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "H-CVT-LEVEL-PHOTO-CHECK",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified.",
+      "initial_batch_id": "PB036",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Manufacturer diagram only",
+      "remaining_gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-CVT-LEVEL-PHOTO-CHECK",
+        "batch_id": "PB036",
+        "priority": "P1",
+        "operation_id": "H-CVT-LEVEL",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Exact CVT check bolt, sealing washer and gradual drip at correct fluid level",
+              "exact CVT case, GHH423260"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-CVT-LEVEL.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0310",
+              "PC0066"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Not applicable",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory diagram shows check hole above drain, separate and integrated washer variants, gradual drip and cross-sectional fluid surface."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact 2021 CR-V AWD factory bulletin; depicts case ports and correct gradual-drip observation."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory diagram shows check hole above drain, separate and integrated washer variants, gradual drip and cross-sectional fluid surface."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0295",
+              "PS0298"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "PDF printed page 54",
+              "https://www.youtube.com/watch?v=bKegh5sDfX4"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota P710 exact 2018–2024 factory procedure diagrams visually inspected for distinct fill, drain, and 0–10 mm lower-lip reference.",
+              "2021 Honda AWD CVT product update PDF printed pages 6, 53 and 54 visually checked: drain, top filler, separate check hole and two washer types; not used as routine service capacity authority.",
+              "Removed transaxle assembly photos inspected and limited to context; generic AUTODOC fluid transfer and Honda magnetic plug/washer examples accepted for universal actions only.",
+              "2024 Camry P710 and 2020 CR-V AWD 1.5T video candidates located with source-reported chapter locators; no actual footage verified.",
+              "Excluded nonhybrid UB80E Camry and 2016 CR-V CVT diagram from exact scope."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0310"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0310"
+        ],
+        "candidate_reference_ids": [
+          "PC0066"
+        ],
+        "search_attempts": [
+          "Toyota P710 exact 2018–2024 factory procedure diagrams visually inspected for distinct fill, drain, and 0–10 mm lower-lip reference.",
+          "2021 Honda AWD CVT product update PDF printed pages 6, 53 and 54 visually checked: drain, top filler, separate check hole and two washer types; not used as routine service capacity authority.",
+          "Removed transaxle assembly photos inspected and limited to context; generic AUTODOC fluid transfer and Honda magnetic plug/washer examples accepted for universal actions only.",
+          "2024 Camry P710 and 2020 CR-V AWD 1.5T video candidates located with source-reported chapter locators; no actual footage verified.",
+          "Excluded nonhybrid UB80E Camry and 2016 CR-V CVT diagram from exact scope."
+        ],
+        "remaining_gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "H-CVT-LEVEL-PHOTO-FILL",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified.",
+      "initial_batch_id": "PB036",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Manufacturer diagram only",
+      "remaining_gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-CVT-LEVEL-PHOTO-FILL",
+        "batch_id": "PB036",
+        "priority": "P1",
+        "operation_id": "H-CVT-LEVEL",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "CVT filler cap and orientation",
+              "GHH423258/259, verify actual selector"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-CVT-LEVEL.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0309",
+              "PC0066"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Not applicable",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory rendering of complete CVT assembly and removed top filler cap; identifies trim-dependent location and lever orientation."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact 2021 CR-V AWD factory bulletin; depicts case ports and correct gradual-drip observation."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory rendering of complete CVT assembly and removed top filler cap; identifies trim-dependent location and lever orientation."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0294",
+              "PS0298"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "PDF printed page 53",
+              "https://www.youtube.com/watch?v=bKegh5sDfX4"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota P710 exact 2018–2024 factory procedure diagrams visually inspected for distinct fill, drain, and 0–10 mm lower-lip reference.",
+              "2021 Honda AWD CVT product update PDF printed pages 6, 53 and 54 visually checked: drain, top filler, separate check hole and two washer types; not used as routine service capacity authority.",
+              "Removed transaxle assembly photos inspected and limited to context; generic AUTODOC fluid transfer and Honda magnetic plug/washer examples accepted for universal actions only.",
+              "2024 Camry P710 and 2020 CR-V AWD 1.5T video candidates located with source-reported chapter locators; no actual footage verified.",
+              "Excluded nonhybrid UB80E Camry and 2016 CR-V CVT diagram from exact scope."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0309"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0309"
+        ],
+        "candidate_reference_ids": [
+          "PC0066"
+        ],
+        "search_attempts": [
+          "Toyota P710 exact 2018–2024 factory procedure diagrams visually inspected for distinct fill, drain, and 0–10 mm lower-lip reference.",
+          "2021 Honda AWD CVT product update PDF printed pages 6, 53 and 54 visually checked: drain, top filler, separate check hole and two washer types; not used as routine service capacity authority.",
+          "Removed transaxle assembly photos inspected and limited to context; generic AUTODOC fluid transfer and Honda magnetic plug/washer examples accepted for universal actions only.",
+          "2024 Camry P710 and 2020 CR-V AWD 1.5T video candidates located with source-reported chapter locators; no actual footage verified.",
+          "Excluded nonhybrid UB80E Camry and 2016 CR-V CVT diagram from exact scope."
+        ],
+        "remaining_gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "H-DIFF-LEVEL-PHOTO-FILL",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified.",
+      "initial_batch_id": "PB037",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified.",
+      "added_reference_ids": [
+        "PR0431"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-DIFF-LEVEL-PHOTO-FILL",
+        "batch_id": "PB037",
+        "priority": "P1",
+        "operation_id": "H-DIFF-LEVEL",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Rear differential filler plug and fluid at hole lip",
+              "rear differential GHH423760"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-DIFF-LEVEL.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0313",
+              "PR0320",
+              "PC0067",
+              "PC0068"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0320: Actual technician finger at filler opening and wet oil line down case."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory cross-section shows fluid at the filler lower edge, filler plug and washer.",
+              "Actual technician finger at filler opening and wet oil line down case."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact 2020–21 AWD applicability from bulletin.",
+              "Universal filler opening inspection concept; Honda-specific lower lip criterion confirmed separately by factory drawing."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory cross-section shows fluid at the filler lower edge, filler plug and washer.",
+              "Actual technician finger at filler opening and wet oil line down case."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0236",
+              "PS0300",
+              "PS0305",
+              "PS0306"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "Printed page 2, fluid level and filler drawing",
+              "https://napaknowhowblo.wpengine.com/wp-content/uploads/2019/02/8W5A3638a.jpg",
+              "https://www.youtube.com/watch?v=FfEc8zI2Wz0",
+              "https://www.youtube.com/watch?v=PktUxLb7XPg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "2020–21 Honda AWD rear differential pump replacement bulletin pages 2 and 5 inspected; exact level and location drawings, not routine replacement instruction.",
+              "2018–24 AWD drain bolt damage service bulletin page 1 real photo inspected; OEM drain/fill part numbers and washer numbers cross-checked against 2021 AWD catalog.",
+              "Removed compatible carrier photo inspected; plug identities not inferred.",
+              "NAPA actual tool, transfer and finger-at-filler photos inspected; precise level not visible.",
+              "Two fifth-generation rear differential videos found; frames not verified."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0313",
+              "PR0320"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0313",
+          "PR0320"
+        ],
+        "candidate_reference_ids": [
+          "PC0067",
+          "PC0068"
+        ],
+        "search_attempts": [
+          "2020–21 Honda AWD rear differential pump replacement bulletin pages 2 and 5 inspected; exact level and location drawings, not routine replacement instruction.",
+          "2018–24 AWD drain bolt damage service bulletin page 1 real photo inspected; OEM drain/fill part numbers and washer numbers cross-checked against 2021 AWD catalog.",
+          "Removed compatible carrier photo inspected; plug identities not inferred.",
+          "NAPA actual tool, transfer and finger-at-filler photos inspected; precise level not visible.",
+          "Two fifth-generation rear differential videos found; frames not verified."
+        ],
+        "remaining_gap": "Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    }
+  ],
+  "search_attempts": [
+    "Searched P710-specific Japanese service article and fifth-generation CR-V CVT and rear differential service imagery. Actual installed ports and lower-lip fluid views unavailable.",
+    "Inspected removed differential image and cross-checked 41200-5TG-010 catalog fitment; seller listing ambiguous and no individual port verified.",
+    "Existing manufacturer port diagrams and universal fluid-transfer reference retained. No new full coverage classification."
+  ],
+  "verification": {
+    "all_items_addressed": true,
+    "actual_visuals_reviewed": true,
+    "original_research_preserved": true,
+    "no_adequate_requirements_reopened": true,
+    "residual_gaps_preserved": true
+  }
+}

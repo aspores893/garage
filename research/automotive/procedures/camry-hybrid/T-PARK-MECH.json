@@ -1,0 +1,240 @@
+{
+  "title": "Hybrid transmission Park holding function",
+  "group": 6,
+  "location": "Shift lever P and vehicle parking mechanism",
+  "tools": "Vehicle controls; no hand tools needed for basic check",
+  "steps": [
+    "During ordinary level-ground parking with service brake firmly held, observe smooth selector and lock-release button operation, P engagement/display and warnings. Apply parking brake normally.",
+    "Factory formal check calls for holding in P with all brakes released on a slight grade. That is a qualified controlled test; do not deliberately release brakes on slope for DIY. Ordinary P display/parking behavior alone does not prove the formal holding test.",
+    "Unexpected movement or failed P selection: hold service brake, apply parking brake, secure against roll, obtain qualified help. Record actual check or professional result, not inferred pass."
+  ],
+  "acceptable": "P engages and normal secure parking observed",
+  "developing": "Unexpected movement or inconsistent indicator",
+  "stop": "Cannot secure vehicle in P",
+  "measurement": "Qualitative; controlled hold test professional",
+  "unresolved": "Formal P-mechanism holding test on slight grade with all brakes released requires qualified safe control; owner functional observation cannot substitute.",
+  "kind": "inspection",
+  "suitability": "owner visual/function check",
+  "consumables": "None",
+  "access": "Hard level surface; follow specific power state and access in steps; no unsupported underbody access.",
+  "id": "T-PARK-MECH-P01",
+  "operation_id": "T-PARK-MECH",
+  "component_id": "T-PARK-MECH-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "T-OM",
+    "T-OFFLINE-24603"
+  ],
+  "vehicle_specific_evidence": "Relevant manufacturer owner guidance and offline factory article identified in source register.",
+  "verification": "systematic_batch_B15_completed_with_external_dependencies",
+  "execution_readiness": "owner_observation_professional_hold_test",
+  "schedule": "Toyota general owner maintenance p430/433–435; no standalone fixed mileage interval.",
+  "purpose": "Hybrid transmission Park holding function",
+  "preparation": "Vehicle secured on level surface with foot brake and parking brake available.",
+  "final_checks": [
+    "Smooth selector/button and actual observed behavior recorded; formal holding result or qualified referral separately."
+  ],
+  "common_mistakes": [
+    "Testing on a slope by allowing vehicle to roll",
+    "using Park alone for support."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-PARK-MECH-I01",
+  "scope_class": "manufacturer_general_owner_care",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "During ordinary level-ground parking with service brake firmly held, observe smooth selector and lock-release button operation, P engagement/display and warnings. Apply parking brake normally.",
+      "phase": "action",
+      "id": "T-PARK-MECH-P01-STEP-01",
+      "component_id": "T-PARK-MECH-C01",
+      "location": "Shift lever P and vehicle parking mechanism",
+      "source_ids": [
+        "T-OFFLINE-24603",
+        "T-OM"
+      ],
+      "source_granularity": "B15 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Keep brakes applied during owner observation; no deliberate roll-away test. Qualified controlled grade test separately.",
+      "record_fields": [],
+      "legacy_step_id": "T-PARK-MECH-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Hybrid transaxle Park mechanism",
+          "finding": "Check selector and lock-release button smooth; slight-grade holding with P and brakes released, qualified controlled method required."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp430,433–436",
+          "finding": "Ongoing general maintenance: accelerator, P mechanism, headrests, indicators/buzzers, seatbelts, seats, doors/trunk and hood; report abnormality to qualified service."
+        }
+      ]
+    },
+    {
+      "action": "Factory formal check calls for holding in P with all brakes released on a slight grade. That is a qualified controlled test; do not deliberately release brakes on slope for DIY. Ordinary P display/parking behavior alone does not prove the formal holding test.",
+      "phase": "action",
+      "id": "T-PARK-MECH-P01-STEP-01-02",
+      "component_id": "T-PARK-MECH-C01",
+      "location": "Shift lever P and vehicle parking mechanism",
+      "source_ids": [
+        "T-OFFLINE-24603",
+        "T-OM"
+      ],
+      "source_granularity": "B15 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Keep brakes applied during owner observation; no deliberate roll-away test. Qualified controlled grade test separately.",
+      "record_fields": [],
+      "legacy_step_id": "T-PARK-MECH-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Hybrid transaxle Park mechanism",
+          "finding": "Check selector and lock-release button smooth; slight-grade holding with P and brakes released, qualified controlled method required."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp430,433–436",
+          "finding": "Ongoing general maintenance: accelerator, P mechanism, headrests, indicators/buzzers, seatbelts, seats, doors/trunk and hood; report abnormality to qualified service."
+        }
+      ]
+    },
+    {
+      "action": "Unexpected movement or failed P selection: hold service brake, apply parking brake, secure against roll, obtain qualified help. Record actual check or professional result, not inferred pass.",
+      "phase": "decision",
+      "id": "T-PARK-MECH-P01-STEP-02",
+      "component_id": "T-PARK-MECH-C01",
+      "location": "Shift lever P and vehicle parking mechanism",
+      "source_ids": [
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "B15 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Verify actual final outcome; record abnormality and any unresolved access.",
+      "prerequisites": [],
+      "precaution": "Keep brakes applied during owner observation; no deliberate roll-away test. Qualified controlled grade test separately.",
+      "record_fields": [],
+      "legacy_step_id": "T-PARK-MECH-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Hybrid transaxle Park mechanism",
+          "finding": "Check selector and lock-release button smooth; slight-grade holding with P and brakes released, qualified controlled method required."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Vehicle controls; no hand tools needed for basic check"
+    ],
+    "optional": [
+      "Flashlight for obscured area"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "T-PARK-MECH-PHOTO-ACTION",
+    "T-PARK-MECH-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "P selected during normal parking with no unintended motion.",
+    "developing_or_attention": "Inconsistent selector indication or difficulty selecting P.",
+    "stop_or_professional": "Unexpected roll or failure to engage P: hold service brake and obtain help.",
+    "misleading_appearances": "P display alone does not prove pawl holding strength.",
+    "inspection_limitations": "Formal P-mechanism holding test on slight grade with all brakes released requires qualified safe control; owner functional observation cannot substitute. No deliberate roll-away test or parking on slope for inspection.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "selector_position",
+      "warning",
+      "unexpected_motion"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Owner p434 calls for secure stop in P on a slope. Do not deliberately test roll-away on driveway or defeat parking brake. Observe normal P engagement during parking; with service brake held, verify P indication and no warning.",
+      "phase": "action",
+      "id": "T-PARK-MECH-P01-STEP-01",
+      "component_id": "T-PARK-MECH-C01",
+      "location": "Shift lever P and vehicle parking mechanism",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "If vehicle unexpectedly rolls or P fails to engage, keep foot brake applied, apply parking brake and seek service. Controlled holding test is technician task, not proof from display alone.",
+      "phase": "action",
+      "id": "T-PARK-MECH-P01-STEP-02",
+      "component_id": "T-PARK-MECH-C01",
+      "location": "Shift lever P and vehicle parking mechanism",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "selector_position",
+    "warning",
+    "unexpected_motion"
+  ],
+  "completion_pass_status": "B15 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "selector_position",
+      "warning",
+      "unexpected_motion"
+    ],
+    "required_outcome": "Perform actual applicable operation and all required observations/checks; record omissions, abnormalities and legitimate nonapplicability rather than claiming satisfactory.",
+    "final_checks": [
+      "Smooth selector/button and actual observed behavior recorded; formal holding result or qualified referral separately."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

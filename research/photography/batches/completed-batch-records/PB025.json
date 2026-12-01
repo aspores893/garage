@@ -1,0 +1,111 @@
+{
+  "batch_id": "PB025",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "H-SUSPENSION-PHOTO-LOC",
+    "H-SUSPENSION-PHOTO-ACCESS",
+    "H-SUSPENSION-PHOTO-OK",
+    "H-SUSPENSION-PHOTO-WARN",
+    "H-SUSPENSION-PHOTO-BAD",
+    "H-SUSPENSION-PHOTO-DETAIL1",
+    "H-SUSPENSION-ARM-PHOTO-LOC",
+    "H-SUSPENSION-ARM-PHOTO-ACCESS",
+    "H-SUSPENSION-ARM-PHOTO-OK",
+    "H-SUSPENSION-ARM-PHOTO-WARN",
+    "H-SUSPENSION-ARM-PHOTO-BAD",
+    "H-SUSPENSION-ARM-PHOTO-DETAIL1",
+    "H-SUSPENSION-LINK-PHOTO-LOC",
+    "H-SUSPENSION-LINK-PHOTO-ACCESS",
+    "H-SUSPENSION-LINK-PHOTO-OK",
+    "H-SUSPENSION-LINK-PHOTO-WARN",
+    "H-SUSPENSION-LINK-PHOTO-BAD",
+    "H-SUSPENSION-LINK-PHOTO-DETAIL1"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0189",
+    "PR0200",
+    "PR0201",
+    "PR0202",
+    "PR0203",
+    "PR0204",
+    "PR0205",
+    "PR0206",
+    "PR0207",
+    "PR0208",
+    "PR0209",
+    "PR0210"
+  ],
+  "issues": [
+    {
+      "requirement_id": "H-SUSPENSION-PHOTO-LOC",
+      "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-PHOTO-ACCESS",
+      "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-PHOTO-OK",
+      "gap": "Condition examples are genuine but incomplete across component types; see limitations and comparison group."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-PHOTO-WARN",
+      "gap": "Condition examples are genuine but incomplete across component types; see limitations and comparison group."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-PHOTO-BAD",
+      "gap": "Condition examples are genuine but incomplete across component types; see limitations and comparison group."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-PHOTO-DETAIL1",
+      "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-ARM-PHOTO-LOC",
+      "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-ARM-PHOTO-ACCESS",
+      "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-ARM-PHOTO-OK",
+      "gap": "Condition examples are genuine but incomplete across component types; see limitations and comparison group."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-ARM-PHOTO-DETAIL1",
+      "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-LINK-PHOTO-LOC",
+      "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-LINK-PHOTO-ACCESS",
+      "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-LINK-PHOTO-OK",
+      "gap": "Condition examples are genuine but incomplete across component types; see limitations and comparison group."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-LINK-PHOTO-BAD",
+      "gap": "Condition examples are genuine but incomplete across component types; see limitations and comparison group."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-LINK-PHOTO-DETAIL1",
+      "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

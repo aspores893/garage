@@ -1,0 +1,99 @@
+{
+  "batch_id": "PB028",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-FUEL-CAP-PHOTO-LOC",
+    "T-FUEL-CAP-PHOTO-ACCESS",
+    "T-FUEL-CAP-PHOTO-OK",
+    "T-FUEL-CAP-PHOTO-WARN",
+    "T-FUEL-CAP-PHOTO-BAD",
+    "T-FUEL-CAP-PHOTO-DETAIL1",
+    "T-TANK-BAND-PHOTO-LOC",
+    "T-TANK-BAND-PHOTO-ACCESS",
+    "T-TANK-BAND-PHOTO-OK",
+    "T-TANK-BAND-PHOTO-WARN",
+    "T-TANK-BAND-PHOTO-BAD",
+    "T-TANK-BAND-PHOTO-DETAIL1",
+    "T-VAPOR-HOSE-PHOTO-LOC",
+    "T-VAPOR-HOSE-PHOTO-ACCESS",
+    "T-VAPOR-HOSE-PHOTO-OK",
+    "T-VAPOR-HOSE-PHOTO-WARN",
+    "T-VAPOR-HOSE-PHOTO-BAD",
+    "T-VAPOR-HOSE-PHOTO-DETAIL1"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0236",
+    "PR0237",
+    "PR0238",
+    "PR0239",
+    "PR0240",
+    "PR0241",
+    "PR0242",
+    "PR0243",
+    "PR0244",
+    "PR0245",
+    "PR0246",
+    "PR0247"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-FUEL-CAP-PHOTO-LOC",
+      "gap": "Generic condition or same-generation orientation does not establish exact 2021 US Hybrid LE installed location, complete access or routing."
+    },
+    {
+      "requirement_id": "T-FUEL-CAP-PHOTO-ACCESS",
+      "gap": "Generic condition or same-generation orientation does not establish exact 2021 US Hybrid LE installed location, complete access or routing."
+    },
+    {
+      "requirement_id": "T-FUEL-CAP-PHOTO-BAD",
+      "gap": "Actual leaking/aged seal shown but no clearly severe missing/torn seal verified; exact underside circumference not established."
+    },
+    {
+      "requirement_id": "T-FUEL-CAP-PHOTO-DETAIL1",
+      "gap": "Actual leaking/aged seal shown but no clearly severe missing/torn seal verified; exact underside circumference not established."
+    },
+    {
+      "requirement_id": "T-TANK-BAND-PHOTO-LOC",
+      "gap": "Exact installed photos not obtained; model-specific catalog text and factory figure IDs available, but no visually verified exact installed photograph."
+    },
+    {
+      "requirement_id": "T-TANK-BAND-PHOTO-ACCESS",
+      "gap": "Exact installed photos not obtained; model-specific catalog text and factory figure IDs available, but no visually verified exact installed photograph."
+    },
+    {
+      "requirement_id": "T-TANK-BAND-PHOTO-DETAIL1",
+      "gap": "Generic condition or same-generation orientation does not establish exact 2021 US Hybrid LE installed location, complete access or routing."
+    },
+    {
+      "requirement_id": "T-VAPOR-HOSE-PHOTO-LOC",
+      "gap": "Exact installed photos not obtained; model-specific catalog text and factory figure IDs available, but no visually verified exact installed photograph."
+    },
+    {
+      "requirement_id": "T-VAPOR-HOSE-PHOTO-ACCESS",
+      "gap": "Exact installed photos not obtained; model-specific catalog text and factory figure IDs available, but no visually verified exact installed photograph."
+    },
+    {
+      "requirement_id": "T-VAPOR-HOSE-PHOTO-OK",
+      "gap": "Cracked vent assembly or severe split documented, but distinct intact and early-stage deterioration photographs not verified."
+    },
+    {
+      "requirement_id": "T-VAPOR-HOSE-PHOTO-WARN",
+      "gap": "Cracked vent assembly or severe split documented, but distinct intact and early-stage deterioration photographs not verified."
+    },
+    {
+      "requirement_id": "T-VAPOR-HOSE-PHOTO-DETAIL1",
+      "gap": "Generic condition or same-generation orientation does not establish exact 2021 US Hybrid LE installed location, complete access or routing."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

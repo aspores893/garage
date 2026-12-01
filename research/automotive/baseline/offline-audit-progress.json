@@ -1,0 +1,354 @@
+{
+  "reviewed_operations": {
+    "H-LIFT": [
+      "H-OFFLINE-17608",
+      "H-OFFLINE-17609",
+      "H-OFFLINE-17610",
+      "H-OFFLINE-17607"
+    ],
+    "H-OIL-FILTER": [
+      "H-OFFLINE-18086",
+      "H-OFFLINE-18087"
+    ],
+    "H-OIL": [
+      "H-OFFLINE-18176"
+    ],
+    "H-PADS": [
+      "H-OFFLINE-17537",
+      "H-OFFLINE-17543"
+    ],
+    "H-ROTORS": [
+      "H-OFFLINE-17533",
+      "H-OFFLINE-17539"
+    ],
+    "H-BRAKE-FLUID": [
+      "H-OFFLINE-17496",
+      "H-OFFLINE-17498",
+      "H-OFFLINE-19217"
+    ],
+    "H-BRAKE-HOSE": [
+      "H-OFFLINE-17498"
+    ],
+    "H-BRAKE-LINE": [
+      "H-OFFLINE-17498"
+    ],
+    "H-CALIPER": [
+      "H-OFFLINE-17498"
+    ],
+    "H-TRANS-FLUID": [
+      "H-OFFLINE-20249",
+      "H-OFFLINE-20250",
+      "H-OFFLINE-20245",
+      "H-OFFLINE-18071"
+    ],
+    "H-DIFF-FLUID": [
+      "H-OFFLINE-20205",
+      "H-OFFLINE-20206"
+    ],
+    "H-ENGINE-COOLANT": [
+      "H-OFFLINE-20323"
+    ],
+    "H-VALVE-CLEARANCE": [
+      "H-OFFLINE-20490"
+    ],
+    "H-VALVE-ADJUST": [
+      "H-OFFLINE-20490"
+    ],
+    "H-IDLE": [
+      "H-OFFLINE-20520"
+    ],
+    "T-PADS": [
+      "T-OFFLINE-24606",
+      "T-OFFLINE-39844",
+      "T-OFFLINE-39842"
+    ],
+    "T-ROTORS": [
+      "T-OFFLINE-24606",
+      "T-OFFLINE-39844",
+      "T-OFFLINE-39842"
+    ],
+    "T-BRAKE-MEASURE": [
+      "T-OFFLINE-24606",
+      "T-OFFLINE-39844",
+      "T-OFFLINE-39842"
+    ],
+    "T-BRAKE-HOSE": [
+      "T-OFFLINE-24606"
+    ],
+    "T-BRAKE-LINE": [
+      "T-OFFLINE-24606"
+    ],
+    "T-BALL-JOINT": [
+      "T-OFFLINE-24607"
+    ],
+    "T-CV-BOOT": [
+      "T-OFFLINE-24607"
+    ],
+    "T-RACK": [
+      "T-OFFLINE-24607"
+    ],
+    "T-RACK-BOOT": [
+      "T-OFFLINE-24607"
+    ],
+    "T-TIE-ROD": [
+      "T-OFFLINE-24607"
+    ],
+    "T-TRANS-LEAK": [
+      "T-OFFLINE-24607"
+    ],
+    "T-EXHAUST": [
+      "T-OFFLINE-24605"
+    ],
+    "T-FUEL-LINES": [
+      "T-OFFLINE-24605"
+    ],
+    "T-VAPOR-HOSE": [
+      "T-OFFLINE-24605"
+    ],
+    "T-TANK-BAND": [
+      "T-OFFLINE-24605"
+    ],
+    "T-AIR-FILTER": [
+      "T-OFFLINE-24621",
+      "T-OFFLINE-24622"
+    ],
+    "T-AIR-FILTER-INSPECT": [
+      "T-OFFLINE-24621",
+      "T-OFFLINE-24622"
+    ],
+    "T-ENGINE-COOLANT": [
+      "T-OFFLINE-26992"
+    ],
+    "T-INVERTER-COOLANT": [
+      "T-OFFLINE-36323"
+    ],
+    "T-TRANS-FLUID": [
+      "T-OFFLINE-23569",
+      "T-OFFLINE-23570",
+      "T-OFFLINE-23571",
+      "T-OFFLINE-23572",
+      "T-OFFLINE-24639"
+    ],
+    "T-OIL": [
+      "T-OFFLINE-24633",
+      "T-OFFLINE-24635"
+    ],
+    "T-OIL-FILTER": [
+      "T-OFFLINE-24633",
+      "T-OFFLINE-24635"
+    ],
+    "H-BELT": [
+      "H-OFFLINE-20339"
+    ],
+    "H-BALL-JOINT": [
+      "H-OFFLINE-18159"
+    ],
+    "H-FUEL-LINES": [
+      "H-OFFLINE-20364"
+    ],
+    "H-AIR-FILTER": [
+      "H-OFFLINE-20538",
+      "H-OFFLINE-20539",
+      "H-OFFLINE-20540"
+    ],
+    "T-ADDITIVE": [
+      "T-GUIDE"
+    ],
+    "T-MAT": [
+      "T-OFFLINE-24603"
+    ],
+    "T-CABIN-FILTER": [
+      "T-OFFLINE-24691",
+      "T-OFFLINE-24692"
+    ],
+    "T-HV-INTAKE": [
+      "T-OFFLINE-24624",
+      "T-OFFLINE-24625",
+      "T-OFFLINE-24626"
+    ],
+    "T-HV-CLEAN": [
+      "T-OFFLINE-24624",
+      "T-OFFLINE-24625",
+      "T-OFFLINE-24626"
+    ],
+    "T-FUEL-CAP": [
+      "T-OFFLINE-24605",
+      "T-OFFLINE-27570"
+    ],
+    "T-PLUGS": [
+      "T-OFFLINE-24611",
+      "T-OFFLINE-24613",
+      "T-OFFLINE-27071",
+      "T-OFFLINE-30935",
+      "T-OFFLINE-37530"
+    ],
+    "H-PLUGS": [
+      "H-OFFLINE-17432",
+      "H-OFFLINE-17427"
+    ],
+    "T-COOL-LEVEL": [],
+    "T-INV-LEVEL": [],
+    "T-OIL-LEVEL": [
+      "T-OFFLINE-24604"
+    ],
+    "H-OIL-LEVEL": [
+      "H-OFFLINE-18182"
+    ],
+    "H-COOL-LEVEL": [
+      "H-OFFLINE-20328"
+    ],
+    "T-COOL-HOSE": [
+      "T-OFFLINE-24604",
+      "T-OFFLINE-24605"
+    ],
+    "H-COOL-HOSE": [
+      "H-OFFLINE-19863",
+      "H-OFFLINE-20328"
+    ],
+    "T-RADIATOR": [
+      "T-OFFLINE-24604",
+      "T-OFFLINE-24605",
+      "T-OFFLINE-28499"
+    ],
+    "H-RADIATOR": [
+      "H-OFFLINE-19863"
+    ],
+    "T-BRAKE-LEVEL": [],
+    "H-BRAKE-LEVEL": [
+      "H-OM"
+    ],
+    "T-ROTATE": [
+      "T-OFFLINE-24600",
+      "T-OFFLINE-24602",
+      "T-OFFLINE-37644"
+    ],
+    "H-ROTATE": [
+      "H-OFFLINE-18231"
+    ],
+    "T-TPMS": [
+      "T-OM"
+    ],
+    "H-TPMS": [
+      "H-OM"
+    ],
+    "T-PRESSURE": [
+      "T-OM"
+    ],
+    "H-PRESSURE": [
+      "H-OM"
+    ],
+    "T-TREAD": [
+      "T-OM"
+    ],
+    "H-TREAD": [
+      "H-OM"
+    ],
+    "T-RESET": [
+      "T-OM"
+    ],
+    "H-RESET": [
+      "H-OFFLINE-17439",
+      "H-OFFLINE-17443"
+    ],
+    "T-LIFT": [
+      "T-OFFLINE-37644"
+    ],
+    "H-CV-BOOT": [
+      "H-OFFLINE-18205"
+    ],
+    "H-RACK": [
+      "H-OFFLINE-18549"
+    ],
+    "H-RACK-BOOT": [
+      "H-OFFLINE-18549"
+    ],
+    "H-TIE-ROD": [
+      "H-OFFLINE-18549"
+    ],
+    "H-SUSPENSION": [
+      "H-OFFLINE-18162",
+      "H-OFFLINE-18159",
+      "H-OFFLINE-18165"
+    ],
+    "H-SUSPENSION-ARM": [
+      "H-OFFLINE-18162",
+      "H-OFFLINE-18159",
+      "H-OFFLINE-18165"
+    ],
+    "H-SUSPENSION-LINK": [
+      "H-OFFLINE-18162",
+      "H-OFFLINE-18159",
+      "H-OFFLINE-18165"
+    ],
+    "H-SUSPENSION-SPRING": [
+      "H-OFFLINE-18162",
+      "H-OFFLINE-18159",
+      "H-OFFLINE-18165"
+    ],
+    "H-SUSPENSION-STRUT": [
+      "H-OFFLINE-18162",
+      "H-OFFLINE-18159",
+      "H-OFFLINE-18165"
+    ],
+    "H-CABIN-FILTER": [
+      "H-OFFLINE-17155"
+    ],
+    "T-FASTENERS": [
+      "T-OFFLINE-24608",
+      "T-OFFLINE-26973",
+      "T-OFFLINE-27423",
+      "T-OFFLINE-27424",
+      "T-OFFLINE-24364",
+      "T-OFFLINE-36381"
+    ],
+    "T-CALIPER": [
+      "T-OFFLINE-27170",
+      "T-OFFLINE-27362"
+    ],
+    "T-PARK-BRAKE": [
+      "T-OFFLINE-24603",
+      "T-OFFLINE-24587"
+    ],
+    "H-PARK-BRAKE": [
+      "H-OFFLINE-18233",
+      "H-OFFLINE-17651"
+    ],
+    "H-TRANS-LEAK": [
+      "H-OFFLINE-20250",
+      "H-OFFLINE-20205",
+      "H-OFFLINE-20288"
+    ],
+    "H-EXHAUST": [
+      "H-OFFLINE-18172",
+      "H-OFFLINE-19127"
+    ],
+    "T-WASHER": [
+      "T-OM"
+    ],
+    "H-WASHER": [
+      "H-OM"
+    ],
+    "T-WIPERS": [
+      "T-OFFLINE-24602",
+      "T-OFFLINE-24695",
+      "T-OFFLINE-24697"
+    ],
+    "H-WIPERS": [
+      "H-OM"
+    ],
+    "T-BATTERY": [
+      "T-OM"
+    ],
+    "H-BATTERY": [
+      "H-OM"
+    ],
+    "T-LAMPS": [
+      "T-OFFLINE-24603"
+    ],
+    "H-LAMPS": [
+      "H-OM"
+    ]
+  },
+  "remaining_operations": [],
+  "status": "INCOMPLETE \u2014 not final release"
+}

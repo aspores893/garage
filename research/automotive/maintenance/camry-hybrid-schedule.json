@@ -1,0 +1,1463 @@
+{
+  "vehicle_id": "camry-hybrid",
+  "status": "All 24 printed milestones and pp38–59 verified; manufacturer PDF now available locally",
+  "basis": "fixed odometer milestones OR elapsed months since first use; do not roll base schedule from last service",
+  "milestones": [
+    {
+      "miles": 5000,
+      "months": 6,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-TRANS-LEAK",
+        "T-RESET"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS",
+          "T-AIR-FILTER-INSPECT",
+          "T-BALL-JOINT",
+          "T-CV-BOOT",
+          "T-TIE-ROD",
+          "T-RACK-BOOT",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "heavy_load": [
+          "T-FASTENERS",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "short_trips_under_5mi_below_32F": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "extensive_idling_or_low_speed": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "previous_oil_not_0W16": []
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 40,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-41.png",
+      "explicitly_printed_previous_oil_note": false
+    },
+    {
+      "miles": 10000,
+      "months": 12,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-OIL",
+        "T-OIL-FILTER",
+        "T-CABIN-FILTER",
+        "T-TRANS-LEAK",
+        "T-RESET"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS",
+          "T-AIR-FILTER-INSPECT",
+          "T-BALL-JOINT",
+          "T-CV-BOOT",
+          "T-TIE-ROD",
+          "T-RACK-BOOT"
+        ],
+        "heavy_load": [
+          "T-FASTENERS"
+        ],
+        "short_trips_under_5mi_below_32F": [],
+        "extensive_idling_or_low_speed": [],
+        "previous_oil_not_0W16": []
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 40,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-41.png",
+      "explicitly_printed_previous_oil_note": false
+    },
+    {
+      "miles": 15000,
+      "months": 18,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-BALL-JOINT",
+        "T-CV-BOOT",
+        "T-BRAKE-HOSE",
+        "T-BRAKE-LINE",
+        "T-EXHAUST",
+        "T-RADIATOR",
+        "T-RACK",
+        "T-RACK-BOOT",
+        "T-TIE-ROD",
+        "T-TRANS-LEAK",
+        "T-RESET",
+        "T-COOL-HOSE"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS",
+          "T-AIR-FILTER-INSPECT",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "heavy_load": [
+          "T-FASTENERS",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "short_trips_under_5mi_below_32F": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "extensive_idling_or_low_speed": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "previous_oil_not_0W16": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ]
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 41,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-42.png",
+      "explicitly_printed_previous_oil_note": true
+    },
+    {
+      "miles": 20000,
+      "months": 24,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-OIL",
+        "T-OIL-FILTER",
+        "T-CABIN-FILTER",
+        "T-HV-CLEAN",
+        "T-TRANS-LEAK",
+        "T-RESET"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS",
+          "T-AIR-FILTER-INSPECT",
+          "T-BALL-JOINT",
+          "T-CV-BOOT",
+          "T-TIE-ROD",
+          "T-RACK-BOOT"
+        ],
+        "heavy_load": [
+          "T-FASTENERS"
+        ],
+        "short_trips_under_5mi_below_32F": [],
+        "extensive_idling_or_low_speed": [],
+        "previous_oil_not_0W16": []
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 42,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-43.png",
+      "explicitly_printed_previous_oil_note": false
+    },
+    {
+      "miles": 25000,
+      "months": 30,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-TRANS-LEAK",
+        "T-RESET"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS",
+          "T-AIR-FILTER-INSPECT",
+          "T-BALL-JOINT",
+          "T-CV-BOOT",
+          "T-TIE-ROD",
+          "T-RACK-BOOT",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "heavy_load": [
+          "T-FASTENERS",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "short_trips_under_5mi_below_32F": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "extensive_idling_or_low_speed": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "previous_oil_not_0W16": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ]
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 42,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-43.png",
+      "explicitly_printed_previous_oil_note": true
+    },
+    {
+      "miles": 30000,
+      "months": 36,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-OIL",
+        "T-OIL-FILTER",
+        "T-CABIN-FILTER",
+        "T-BALL-JOINT",
+        "T-CV-BOOT",
+        "T-BRAKE-HOSE",
+        "T-BRAKE-LINE",
+        "T-EXHAUST",
+        "T-RADIATOR",
+        "T-RACK",
+        "T-RACK-BOOT",
+        "T-TIE-ROD",
+        "T-AIR-FILTER",
+        "T-TRANS-LEAK",
+        "T-FUEL-LINES",
+        "T-TANK-BAND",
+        "T-VAPOR-HOSE",
+        "T-FUEL-CAP",
+        "T-BRAKE-MEASURE",
+        "T-RESET",
+        "T-COOL-HOSE"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS"
+        ],
+        "heavy_load": [
+          "T-FASTENERS"
+        ],
+        "short_trips_under_5mi_below_32F": [],
+        "extensive_idling_or_low_speed": [],
+        "previous_oil_not_0W16": []
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 43,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-44.png",
+      "explicitly_printed_previous_oil_note": false
+    },
+    {
+      "miles": 35000,
+      "months": 42,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-TRANS-LEAK",
+        "T-RESET"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS",
+          "T-AIR-FILTER-INSPECT",
+          "T-BALL-JOINT",
+          "T-CV-BOOT",
+          "T-TIE-ROD",
+          "T-RACK-BOOT",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "heavy_load": [
+          "T-FASTENERS",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "short_trips_under_5mi_below_32F": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "extensive_idling_or_low_speed": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "previous_oil_not_0W16": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ]
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 44,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-45.png",
+      "explicitly_printed_previous_oil_note": true
+    },
+    {
+      "miles": 40000,
+      "months": 48,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-OIL",
+        "T-OIL-FILTER",
+        "T-CABIN-FILTER",
+        "T-HV-CLEAN",
+        "T-TRANS-LEAK",
+        "T-RESET"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS",
+          "T-AIR-FILTER-INSPECT",
+          "T-BALL-JOINT",
+          "T-CV-BOOT",
+          "T-TIE-ROD",
+          "T-RACK-BOOT"
+        ],
+        "heavy_load": [
+          "T-FASTENERS"
+        ],
+        "short_trips_under_5mi_below_32F": [],
+        "extensive_idling_or_low_speed": [],
+        "previous_oil_not_0W16": []
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 44,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-45.png",
+      "explicitly_printed_previous_oil_note": false
+    },
+    {
+      "miles": 45000,
+      "months": 54,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-BALL-JOINT",
+        "T-CV-BOOT",
+        "T-BRAKE-HOSE",
+        "T-BRAKE-LINE",
+        "T-EXHAUST",
+        "T-RADIATOR",
+        "T-RACK",
+        "T-RACK-BOOT",
+        "T-TIE-ROD",
+        "T-TRANS-LEAK",
+        "T-RESET",
+        "T-COOL-HOSE"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS",
+          "T-AIR-FILTER-INSPECT",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "heavy_load": [
+          "T-FASTENERS",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "short_trips_under_5mi_below_32F": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "extensive_idling_or_low_speed": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "previous_oil_not_0W16": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ]
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 45,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-46.png",
+      "explicitly_printed_previous_oil_note": true
+    },
+    {
+      "miles": 50000,
+      "months": 60,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-OIL",
+        "T-OIL-FILTER",
+        "T-CABIN-FILTER",
+        "T-TRANS-LEAK",
+        "T-RESET"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS",
+          "T-AIR-FILTER-INSPECT",
+          "T-BALL-JOINT",
+          "T-CV-BOOT",
+          "T-TIE-ROD",
+          "T-RACK-BOOT"
+        ],
+        "heavy_load": [
+          "T-FASTENERS"
+        ],
+        "short_trips_under_5mi_below_32F": [],
+        "extensive_idling_or_low_speed": [],
+        "previous_oil_not_0W16": []
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 46,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-47.png",
+      "explicitly_printed_previous_oil_note": false
+    },
+    {
+      "miles": 55000,
+      "months": 66,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-TRANS-LEAK",
+        "T-RESET"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS",
+          "T-AIR-FILTER-INSPECT",
+          "T-BALL-JOINT",
+          "T-CV-BOOT",
+          "T-TIE-ROD",
+          "T-RACK-BOOT",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "heavy_load": [
+          "T-FASTENERS",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "short_trips_under_5mi_below_32F": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "extensive_idling_or_low_speed": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "previous_oil_not_0W16": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ]
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 46,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-47.png",
+      "explicitly_printed_previous_oil_note": true
+    },
+    {
+      "miles": 60000,
+      "months": 72,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-OIL",
+        "T-OIL-FILTER",
+        "T-CABIN-FILTER",
+        "T-HV-CLEAN",
+        "T-BALL-JOINT",
+        "T-CV-BOOT",
+        "T-BRAKE-HOSE",
+        "T-BRAKE-LINE",
+        "T-EXHAUST",
+        "T-RADIATOR",
+        "T-RACK",
+        "T-RACK-BOOT",
+        "T-TIE-ROD",
+        "T-AIR-FILTER",
+        "T-TRANS-LEAK",
+        "T-FUEL-LINES",
+        "T-TANK-BAND",
+        "T-VAPOR-HOSE",
+        "T-FUEL-CAP",
+        "T-BRAKE-MEASURE",
+        "T-RESET",
+        "T-COOL-HOSE"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS"
+        ],
+        "heavy_load": [
+          "T-FASTENERS",
+          "T-TRANS-FLUID"
+        ],
+        "short_trips_under_5mi_below_32F": [],
+        "extensive_idling_or_low_speed": [],
+        "previous_oil_not_0W16": []
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 47,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-48.png",
+      "explicitly_printed_previous_oil_note": false
+    },
+    {
+      "miles": 65000,
+      "months": 78,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-TRANS-LEAK",
+        "T-RESET"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS",
+          "T-AIR-FILTER-INSPECT",
+          "T-BALL-JOINT",
+          "T-CV-BOOT",
+          "T-TIE-ROD",
+          "T-RACK-BOOT",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "heavy_load": [
+          "T-FASTENERS",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "short_trips_under_5mi_below_32F": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "extensive_idling_or_low_speed": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "previous_oil_not_0W16": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ]
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 48,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-49.png",
+      "explicitly_printed_previous_oil_note": true
+    },
+    {
+      "miles": 70000,
+      "months": 84,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-OIL",
+        "T-OIL-FILTER",
+        "T-CABIN-FILTER",
+        "T-TRANS-LEAK",
+        "T-RESET"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS",
+          "T-AIR-FILTER-INSPECT",
+          "T-BALL-JOINT",
+          "T-CV-BOOT",
+          "T-TIE-ROD",
+          "T-RACK-BOOT"
+        ],
+        "heavy_load": [
+          "T-FASTENERS"
+        ],
+        "short_trips_under_5mi_below_32F": [],
+        "extensive_idling_or_low_speed": [],
+        "previous_oil_not_0W16": []
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 48,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-49.png",
+      "explicitly_printed_previous_oil_note": false
+    },
+    {
+      "miles": 75000,
+      "months": 90,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-BALL-JOINT",
+        "T-CV-BOOT",
+        "T-BRAKE-HOSE",
+        "T-BRAKE-LINE",
+        "T-EXHAUST",
+        "T-RADIATOR",
+        "T-RACK",
+        "T-RACK-BOOT",
+        "T-TIE-ROD",
+        "T-TRANS-LEAK",
+        "T-RESET",
+        "T-COOL-HOSE"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS",
+          "T-AIR-FILTER-INSPECT",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "heavy_load": [
+          "T-FASTENERS",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "short_trips_under_5mi_below_32F": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "extensive_idling_or_low_speed": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "previous_oil_not_0W16": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ]
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 49,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-50.png",
+      "explicitly_printed_previous_oil_note": true
+    },
+    {
+      "miles": 80000,
+      "months": 96,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-OIL",
+        "T-OIL-FILTER",
+        "T-CABIN-FILTER",
+        "T-HV-CLEAN",
+        "T-TRANS-LEAK",
+        "T-RESET"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS",
+          "T-AIR-FILTER-INSPECT",
+          "T-BALL-JOINT",
+          "T-CV-BOOT",
+          "T-TIE-ROD",
+          "T-RACK-BOOT"
+        ],
+        "heavy_load": [
+          "T-FASTENERS"
+        ],
+        "short_trips_under_5mi_below_32F": [],
+        "extensive_idling_or_low_speed": [],
+        "previous_oil_not_0W16": []
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 50,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-51.png",
+      "explicitly_printed_previous_oil_note": false
+    },
+    {
+      "miles": 85000,
+      "months": 102,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-TRANS-LEAK",
+        "T-RESET"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS",
+          "T-AIR-FILTER-INSPECT",
+          "T-BALL-JOINT",
+          "T-CV-BOOT",
+          "T-TIE-ROD",
+          "T-RACK-BOOT",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "heavy_load": [
+          "T-FASTENERS",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "short_trips_under_5mi_below_32F": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "extensive_idling_or_low_speed": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "previous_oil_not_0W16": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ]
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 50,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-51.png",
+      "explicitly_printed_previous_oil_note": true
+    },
+    {
+      "miles": 90000,
+      "months": 108,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-OIL",
+        "T-OIL-FILTER",
+        "T-CABIN-FILTER",
+        "T-BALL-JOINT",
+        "T-CV-BOOT",
+        "T-BRAKE-HOSE",
+        "T-BRAKE-LINE",
+        "T-EXHAUST",
+        "T-RADIATOR",
+        "T-RACK",
+        "T-RACK-BOOT",
+        "T-TIE-ROD",
+        "T-AIR-FILTER",
+        "T-TRANS-LEAK",
+        "T-FUEL-LINES",
+        "T-TANK-BAND",
+        "T-VAPOR-HOSE",
+        "T-FUEL-CAP",
+        "T-BRAKE-MEASURE",
+        "T-RESET",
+        "T-COOL-HOSE"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS"
+        ],
+        "heavy_load": [
+          "T-FASTENERS"
+        ],
+        "short_trips_under_5mi_below_32F": [],
+        "extensive_idling_or_low_speed": [],
+        "previous_oil_not_0W16": []
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 51,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-52.png",
+      "explicitly_printed_previous_oil_note": false
+    },
+    {
+      "miles": 95000,
+      "months": 114,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-TRANS-LEAK",
+        "T-RESET"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS",
+          "T-AIR-FILTER-INSPECT",
+          "T-BALL-JOINT",
+          "T-CV-BOOT",
+          "T-TIE-ROD",
+          "T-RACK-BOOT",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "heavy_load": [
+          "T-FASTENERS",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "short_trips_under_5mi_below_32F": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "extensive_idling_or_low_speed": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "previous_oil_not_0W16": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ]
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 52,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-53.png",
+      "explicitly_printed_previous_oil_note": true
+    },
+    {
+      "miles": 100000,
+      "months": 120,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-OIL",
+        "T-OIL-FILTER",
+        "T-CABIN-FILTER",
+        "T-HV-CLEAN",
+        "T-ENGINE-COOLANT",
+        "T-TRANS-LEAK",
+        "T-RESET"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS",
+          "T-AIR-FILTER-INSPECT",
+          "T-BALL-JOINT",
+          "T-CV-BOOT",
+          "T-TIE-ROD",
+          "T-RACK-BOOT"
+        ],
+        "heavy_load": [
+          "T-FASTENERS"
+        ],
+        "short_trips_under_5mi_below_32F": [],
+        "extensive_idling_or_low_speed": [],
+        "previous_oil_not_0W16": []
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 52,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-53.png",
+      "explicitly_printed_previous_oil_note": false,
+      "coolant_clarification": "Combined coolant line clarified by p53 footnote: engine first 100k/120mo, inverter first 150k/180mo. Do not replace inverter at 100k solely because of combined wording."
+    },
+    {
+      "miles": 105000,
+      "months": 126,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-BALL-JOINT",
+        "T-CV-BOOT",
+        "T-BRAKE-HOSE",
+        "T-BRAKE-LINE",
+        "T-EXHAUST",
+        "T-RADIATOR",
+        "T-RACK",
+        "T-RACK-BOOT",
+        "T-TIE-ROD",
+        "T-TRANS-LEAK",
+        "T-RESET",
+        "T-COOL-HOSE"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS",
+          "T-AIR-FILTER-INSPECT",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "heavy_load": [
+          "T-FASTENERS",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "short_trips_under_5mi_below_32F": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "extensive_idling_or_low_speed": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "previous_oil_not_0W16": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ]
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 53,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-54.png",
+      "explicitly_printed_previous_oil_note": true
+    },
+    {
+      "miles": 110000,
+      "months": 132,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-OIL",
+        "T-OIL-FILTER",
+        "T-CABIN-FILTER",
+        "T-TRANS-LEAK",
+        "T-RESET"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS",
+          "T-AIR-FILTER-INSPECT",
+          "T-BALL-JOINT",
+          "T-CV-BOOT",
+          "T-TIE-ROD",
+          "T-RACK-BOOT"
+        ],
+        "heavy_load": [
+          "T-FASTENERS"
+        ],
+        "short_trips_under_5mi_below_32F": [],
+        "extensive_idling_or_low_speed": [],
+        "previous_oil_not_0W16": []
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 54,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-55.png",
+      "explicitly_printed_previous_oil_note": false
+    },
+    {
+      "miles": 115000,
+      "months": 138,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-TRANS-LEAK",
+        "T-RESET"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS",
+          "T-AIR-FILTER-INSPECT",
+          "T-BALL-JOINT",
+          "T-CV-BOOT",
+          "T-TIE-ROD",
+          "T-RACK-BOOT",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "heavy_load": [
+          "T-FASTENERS",
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "short_trips_under_5mi_below_32F": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "extensive_idling_or_low_speed": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "previous_oil_not_0W16": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ]
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 54,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-55.png",
+      "explicitly_printed_previous_oil_note": true
+    },
+    {
+      "miles": 120000,
+      "months": 144,
+      "trigger": "whichever first, fixed from service start",
+      "normal_operation_ids": [
+        "T-MAT",
+        "T-OIL-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-BRAKE-LEVEL",
+        "T-WASHER",
+        "T-HV-INTAKE",
+        "T-WIPERS",
+        "T-ROTATE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-OIL",
+        "T-OIL-FILTER",
+        "T-CABIN-FILTER",
+        "T-HV-CLEAN",
+        "T-BALL-JOINT",
+        "T-CV-BOOT",
+        "T-BRAKE-HOSE",
+        "T-BRAKE-LINE",
+        "T-EXHAUST",
+        "T-RADIATOR",
+        "T-RACK",
+        "T-RACK-BOOT",
+        "T-TIE-ROD",
+        "T-AIR-FILTER",
+        "T-TRANS-LEAK",
+        "T-FUEL-LINES",
+        "T-TANK-BAND",
+        "T-VAPOR-HOSE",
+        "T-FUEL-CAP",
+        "T-BRAKE-MEASURE",
+        "T-PLUGS",
+        "T-RESET",
+        "T-COOL-HOSE"
+      ],
+      "conditional_operations": {
+        "regional_HI_PR": [
+          "T-ADDITIVE"
+        ],
+        "dirt_dust": [
+          "T-FASTENERS"
+        ],
+        "heavy_load": [
+          "T-FASTENERS",
+          "T-TRANS-FLUID"
+        ],
+        "short_trips_under_5mi_below_32F": [],
+        "extensive_idling_or_low_speed": [],
+        "previous_oil_not_0W16": []
+      },
+      "source_id": "T-GUIDE",
+      "printed_page": 55,
+      "verification": "manufacturer printed page visually verified; operation IDs expand grouped inspections",
+      "source_page_url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-56.png",
+      "explicitly_printed_previous_oil_note": false
+    }
+  ],
+  "explicit_long_term": [
+    {
+      "operation_id": "T-ENGINE-COOLANT",
+      "first_miles": 100000,
+      "first_months": 120,
+      "subsequent_miles": 50000,
+      "subsequent_months": 60,
+      "source_id": "T-GUIDE",
+      "verification": "verified printed p53 footnote: first interval as stated, then every 50,000 miles/60 months; wording does not expressly define anchor after late service",
+      "printed_page": 53
+    },
+    {
+      "operation_id": "T-INVERTER-COOLANT",
+      "first_miles": 150000,
+      "first_months": 180,
+      "subsequent_miles": 50000,
+      "subsequent_months": 60,
+      "source_id": "T-GUIDE",
+      "verification": "verified printed p53 footnote: first interval as stated, then every 50,000 miles/60 months; wording does not expressly define anchor after late service",
+      "printed_page": 53
+    }
+  ],
+  "post_120k": {
+    "policy": "Continue ordinary recurring patterns as planning projection, not printed future milestone. Coolant recurrence is explicitly documented. Plug replacement at 120k is printed; repeat not explicitly stated in reviewed pages. Retain fixed schedule and late-service evidence separately."
+  },
+  "notes": [
+    "Normal fixed milestones are every 5,000 miles or six months, whichever comes first.",
+    "Oil/filter at 10,000 miles/12 months with 0W-16; under listed primary special use or when substitute 0W-20 used, oil/filter at 5,000 miles/6 months. First 5k page omits prior-oil note, but p58 explains alternate-oil rule generally.",
+    "Every 5k inspect HV intake and clean when dirty; every 20k clean regardless.",
+    "Fluid line includes sealed-component leak inspection; no arbitrary topping up of sealed transaxle. Brake fluid level/condition and both coolant level/condition/freezing point. Power steering fluid does not apply to EPS.",
+    "Oil reminder reset after maintenance at every 5k, not only oil change.",
+    "Special-use requirements apply when primarily operated in the indicated condition. Towing branch does not imply this Camry is rated to tow.",
+    "Visual brake inspection at each milestone; thickness and runout at 30k multiples. Caliper observations are supporting decomposition; not separately printed. Drum/intercooler language applies only if equipped.",
+    "p58 identifies seat mounting and front/rear suspension member retaining bolts; no generalized tightening of every chassis fastener.",
+    "Regional additive only HI/PR, not Indiana.",
+    "Engine coolant first 100k/120 months, inverter first 150k/180 months, each every 50k/60 months thereafter; use specified coolant.",
+    "No normal-use brake-fluid replacement interval printed."
+  ],
+  "global_overrides": [
+    {
+      "operation_ids": [
+        "T-OIL",
+        "T-OIL-FILTER"
+      ],
+      "trigger": "substitute 0W-20 used at previous change",
+      "interval_miles": 5000,
+      "interval_months": 6,
+      "source_id": "T-GUIDE",
+      "printed_page": 58,
+      "note": "Use 0W-16 at replacement; general explanation applies even where 5k page lacks explicit note."
+    }
+  ],
+  "ongoing_owner_maintenance": {
+    "source_ids": [
+      "T-GUIDE",
+      "T-OM"
+    ],
+    "source_pages": "guide p39; owner pp430,433–435",
+    "cadence": "ongoing general maintenance; owner p430 daily basis; do not add fixed mileage intervals",
+    "operation_ids": [
+      "T-BRAKE-LEVEL",
+      "T-COOL-LEVEL",
+      "T-INV-LEVEL",
+      "T-OIL-LEVEL",
+      "T-EXHAUST",
+      "T-RADIATOR",
+      "T-WASHER",
+      "T-BATTERY",
+      "T-ACCEL-PEDAL",
+      "T-PARK-MECH",
+      "T-BRAKE-PEDAL",
+      "T-BRAKE-FUNCTION",
+      "T-HEADREST",
+      "T-WARNINGS",
+      "T-LAMPS",
+      "T-PARK-BRAKE",
+      "T-SEAT-BELT",
+      "T-SEAT",
+      "T-STEERING-WHEEL",
+      "T-DOORS",
+      "T-HOOD",
+      "T-LEAK-GROUND",
+      "T-PRESSURE",
+      "T-TREAD",
+      "T-ROTATE",
+      "T-WHEEL-NUT",
+      "T-WIPERS"
+    ],
+    "note": "T-ROTATE retains published 5k/6m schedule; owner ongoing check verifies rotation history, not daily rotation.",
+    "operation_specific_cadence": {
+      "T-PRESSURE": "Every 2 weeks or at least monthly incl spare, cold (T-OM p471–472); routine daily check p461.",
+      "T-TREAD": "Ongoing tread/condition inspection; any tire >6 years old checked by qualified technician; snow tire winter-effectiveness threshold 4 mm (T-OM pp455,461–462).",
+      "T-WHEEL-NUT": "Ongoing loose/missing check; aluminum wheel tightness follow-up after 1000 miles after rotation/repair/change (T-OM p473).",
+      "T-TPMS": "Initialize after rotation/changed specified benchmark pressure and applicable ID registration (T-OM p457)."
+    }
+  },
+  "co_satisfaction_rules": [
+    {
+      "operation_ids": [
+        "T-HV-INTAKE",
+        "T-HV-CLEAN"
+      ],
+      "trigger": "Every published 20,000-mi / 24-mo cleaning milestone",
+      "rule": "Actual cleaning includes visual inspection and may satisfy both when both outcomes recorded; do not create duplicate access or treat visual-only inspection as cleaning. The printed footnote calls for visual checks every 5k and cleaning every 20k.",
+      "source_id": "T-GUIDE",
+      "section": "p41 footnote 5 and recurring log footnotes; p58 explanation"
+    }
+  ]
+}

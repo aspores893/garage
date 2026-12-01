@@ -1,0 +1,643 @@
+{
+  "id": "SB011",
+  "subject": "Lifting and support",
+  "applicability": "Exact/verified compatible safety-critical lifting points",
+  "requirement_ids": [
+    "T-LIFT-PHOTO-FRONT-CENTER",
+    "T-LIFT-PHOTO-REAR-CENTER",
+    "T-LIFT-PHOTO-SIDE-STANDS",
+    "T-LIFT-PHOTO-DETAIL1",
+    "H-LIFT-PHOTO-DETAIL1"
+  ],
+  "status": "Verified — targeted pass complete",
+  "items": [
+    {
+      "requirement_id": "T-LIFT-PHOTO-FRONT-CENTER",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Manufacturer diagram, not actual underbody photo.",
+      "initial_batch_id": "PB008",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Manufacturer diagram only",
+      "remaining_gap": "Factory diagram and AXVH70 gallery caption; actual front view unavailable. E-Four under-cover photo excluded as not verified compatible.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-LIFT-PHOTO-FRONT-CENTER",
+        "batch_id": "PB008",
+        "priority": "P1",
+        "operation_id": "T-LIFT",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Front central floor jack point",
+              "underside from front with bumper context"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-LIFT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0069",
+              "PR0071",
+              "PC0016"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Underside view with front and rear central jack circles; side stand squares and blue rocker reinforcements; separate striped plate-lift positions.",
+              "Floor jack shown approaching central front pad and projecting rear bracket with close views of saddles."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Toyota repair document explicitly identifies 2018–2024 Camry HV, D224685C03 matches mechanical baseline.",
+              "2021 Camry Hybrid owner manual p442."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Underside view with front and rear central jack circles; side stand squares and blue rocker reinforcements; separate striped plate-lift positions.",
+              "Floor jack shown approaching central front pad and projecting rear bracket with close views of saddles."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points.",
+              "Manufacturer diagram, not actual underbody photo."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0063",
+              "PS0064"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/images/D224685C03.png",
+              "https://www.carmanualsonline.info/img/14/42473/w960_42473-441.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "Camry HV factory floor jack and stand positions — https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/xhtml/RM1000000015150.html?hashId=RM1000000015150",
+              "Camry front and rear jack contact — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/45",
+              "2018–2024 Camry and Camry Hybrid Center Jack Points — https://www.youtube.com/watch?v=j8tzZTviVnU — Relevant title, no frames inspected; use factory figure as controlling reference.",
+              "PR0069",
+              "PR0071"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0069",
+              "PR0071"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "PR0069",
+              "PR0071",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0069",
+          "PR0071"
+        ],
+        "candidate_reference_ids": [
+          "PC0016"
+        ],
+        "search_attempts": [
+          "Camry HV factory floor jack and stand positions — https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/xhtml/RM1000000015150.html?hashId=RM1000000015150",
+          "Camry front and rear jack contact — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/45",
+          "2018–2024 Camry and Camry Hybrid Center Jack Points — https://www.youtube.com/watch?v=j8tzZTviVnU — Relevant title, no frames inspected; use factory figure as controlling reference."
+        ],
+        "remaining_gap": "Manufacturer diagram, not actual underbody photo.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "T-LIFT-PHOTO-REAR-CENTER",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Manufacturer diagram, not actual underbody photo.",
+      "initial_batch_id": "PB008",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Manufacturer diagram only",
+      "remaining_gap": "Factory diagram and AXVH70 gallery caption; actual rear view unavailable.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-LIFT-PHOTO-REAR-CENTER",
+        "batch_id": "PB008",
+        "priority": "P1",
+        "operation_id": "T-LIFT",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Rear central floor jack bracket",
+              "underside from rear with bumper context"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-LIFT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0069",
+              "PR0071",
+              "PC0016"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Underside view with front and rear central jack circles; side stand squares and blue rocker reinforcements; separate striped plate-lift positions.",
+              "Floor jack shown approaching central front pad and projecting rear bracket with close views of saddles."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Toyota repair document explicitly identifies 2018–2024 Camry HV, D224685C03 matches mechanical baseline.",
+              "2021 Camry Hybrid owner manual p442."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Underside view with front and rear central jack circles; side stand squares and blue rocker reinforcements; separate striped plate-lift positions.",
+              "Floor jack shown approaching central front pad and projecting rear bracket with close views of saddles."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points.",
+              "Manufacturer diagram, not actual underbody photo."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0063",
+              "PS0064"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/images/D224685C03.png",
+              "https://www.carmanualsonline.info/img/14/42473/w960_42473-441.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "Camry HV factory floor jack and stand positions — https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/xhtml/RM1000000015150.html?hashId=RM1000000015150",
+              "Camry front and rear jack contact — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/45",
+              "2018–2024 Camry and Camry Hybrid Center Jack Points — https://www.youtube.com/watch?v=j8tzZTviVnU — Relevant title, no frames inspected; use factory figure as controlling reference.",
+              "PR0069",
+              "PR0071"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0069",
+              "PR0071"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "PR0069",
+              "PR0071",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0069",
+          "PR0071"
+        ],
+        "candidate_reference_ids": [
+          "PC0016"
+        ],
+        "search_attempts": [
+          "Camry HV factory floor jack and stand positions — https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/xhtml/RM1000000015150.html?hashId=RM1000000015150",
+          "Camry front and rear jack contact — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/45",
+          "2018–2024 Camry and Camry Hybrid Center Jack Points — https://www.youtube.com/watch?v=j8tzZTviVnU — Relevant title, no frames inspected; use factory figure as controlling reference."
+        ],
+        "remaining_gap": "Manufacturer diagram, not actual underbody photo.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "T-LIFT-PHOTO-SIDE-STANDS",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "No real stand or chock placement photo; use rated attachment and factory positions on level ground.",
+      "initial_batch_id": "PB008",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Same-platform rear quarter photograph provides orientation; stand saddle, rubber attachment and actual reinforced contact obscured.",
+      "added_reference_ids": [
+        "PR0412"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-LIFT-PHOTO-SIDE-STANDS",
+        "batch_id": "PB008",
+        "priority": "P1",
+        "operation_id": "T-LIFT",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Reinforced side stand contact and rubber saddle",
+              "side rocker close-up with wheel context"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-LIFT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0069",
+              "PR0070"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Underside view with front and rear central jack circles; side stand squares and blue rocker reinforcements; separate striped plate-lift positions.",
+              "Side view of four stands and close inset showing rubber contact attachment."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Toyota repair document explicitly identifies 2018–2024 Camry HV, D224685C03 matches mechanical baseline.",
+              "Same Camry HV repair document, rubber attachment figure."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Underside view with front and rear central jack circles; side stand squares and blue rocker reinforcements; separate striped plate-lift positions.",
+              "Side view of four stands and close inset showing rubber contact attachment."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points.",
+              "No real stand or chock placement photo; use rated attachment and factory positions on level ground."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0063"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/images/D224685C03.png",
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/images/D103831C06.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "Camry HV factory floor jack and stand positions — https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/xhtml/RM1000000015150.html?hashId=RM1000000015150",
+              "Camry rubber stand attachment — https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/xhtml/RM1000000015150.html?hashId=RM1000000015150",
+              "PR0069",
+              "PR0070"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0069",
+              "PR0070"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "PR0069",
+              "PR0070",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0069",
+          "PR0070"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Camry HV factory floor jack and stand positions — https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/xhtml/RM1000000015150.html?hashId=RM1000000015150",
+          "Camry rubber stand attachment — https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/xhtml/RM1000000015150.html?hashId=RM1000000015150"
+        ],
+        "remaining_gap": "No real stand or chock placement photo; use rated attachment and factory positions on level ground.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "T-LIFT-PHOTO-DETAIL1",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points.",
+      "initial_batch_id": "PB008",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Same-platform side stand orientation photograph plus factory diagram; front and rear candidate images inaccessible and actual contact unverified.",
+      "added_reference_ids": [
+        "PR0412"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-LIFT-PHOTO-DETAIL1",
+        "batch_id": "PB008",
+        "priority": "P1",
+        "operation_id": "T-LIFT",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Front central floor jack point and rear central bracket",
+              "Central front floor-jack pad behind front bumper; central projecting rear support bracket ahead of rear bumper. Four stand contact points at reinforced rocker/pinch welds behind front wheels and ahead of rear wheels, identified by exact factory diagram D224685C03. Other striped points for plate lift are not stand points."
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-LIFT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0069"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Underside view with front and rear central jack circles; side stand squares and blue rocker reinforcements; separate striped plate-lift positions."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Toyota repair document explicitly identifies 2018–2024 Camry HV, D224685C03 matches mechanical baseline."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Underside view with front and rear central jack circles; side stand squares and blue rocker reinforcements; separate striped plate-lift positions."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0063"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/images/D224685C03.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Camry HV factory floor jack and stand positions — https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/xhtml/RM1000000015150.html?hashId=RM1000000015150"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0069"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "PR0069",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0069"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Camry HV factory floor jack and stand positions — https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/xhtml/RM1000000015150.html?hashId=RM1000000015150"
+        ],
+        "remaining_gap": "Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "H-LIFT-PHOTO-DETAIL1",
+      "initial_coverage": "Unverified candidate only",
+      "initial_gap": "Relevant generation video, frames not inspected. Factory GHH428400 and GHH428399 remain controlling; do not infer central jacking point from differential.",
+      "initial_batch_id": "PB008",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Unverified candidate only",
+      "remaining_gap": "AWD-specific video and 03:49 stand chapter candidate; frames not inspected. Factory figures remain controlling.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-LIFT-PHOTO-DETAIL1",
+        "batch_id": "PB008",
+        "priority": "P1",
+        "operation_id": "H-LIFT",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "mechanical_research_consulted": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PC0017",
+              "PC0018"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "vehicle_applicability_verified": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "condition_or_action_verified": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "image_quality_assessed": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "instructional_suitability_assessed": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "source_provenance_recorded": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "2017–2022 CR-V 90k mile service jack points — https://www.youtube.com/watch?v=y3UcSAnR9CA — Relevant generation video, frames not inspected. Factory GHH428400 and GHH428399 remain controlling; do not infer central jacking point from differential.",
+              "Honda CR-V B1 Maintenance Procedure 2017–2020 1.5L — https://www.youtube.com/watch?v=iXhirLUlphQ — Source chapter labels front/rear points; no timestamp visually verified. 2021 compatibility not confirmed."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Unverified candidate only",
+        "accepted_reference_ids": [],
+        "candidate_reference_ids": [
+          "PC0017",
+          "PC0018"
+        ],
+        "search_attempts": [
+          "2017–2022 CR-V 90k mile service jack points — https://www.youtube.com/watch?v=y3UcSAnR9CA — Relevant generation video, frames not inspected. Factory GHH428400 and GHH428399 remain controlling; do not infer central jacking point from differential.",
+          "Honda CR-V B1 Maintenance Procedure 2017–2020 1.5L — https://www.youtube.com/watch?v=iXhirLUlphQ — Source chapter labels front/rear points; no timestamp visually verified. 2021 compatibility not confirmed."
+        ],
+        "remaining_gap": "Relevant generation video, frames not inspected. Factory GHH428400 and GHH428399 remain controlling; do not infer central jacking point from differential.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    }
+  ],
+  "search_attempts": [
+    "Targeted Japanese image search yielded same-platform side orientation photograph; exact stand saddle hidden.",
+    "E-Four front jack contact photo examined but not accepted as FWD safety evidence without compatibility proof.",
+    "Honda chapter locator found, uninspected. Retain manual and require actual vehicle confirmation of all safety-critical locations before use."
+  ],
+  "verification": {
+    "all_items_addressed": true,
+    "actual_visuals_reviewed": true,
+    "original_research_preserved": true,
+    "no_adequate_requirements_reopened": true,
+    "residual_gaps_preserved": true
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "scope": "Only manufacturer routine maintenance, explicit exceptions and required supporting procedures; no component repair encyclopedia.",
+  "toyota": {
+    "source_id": "T-GUIDE",
+    "printed_pages": "38–59",
+    "normal_and_conditional_milestones": "maintenance/camry-hybrid-schedule.json",
+    "published_operation_ids": [
+      "T-ADDITIVE",
+      "T-AIR-FILTER",
+      "T-AIR-FILTER-INSPECT",
+      "T-BALL-JOINT",
+      "T-BRAKE-HOSE",
+      "T-BRAKE-LEVEL",
+      "T-BRAKE-LINE",
+      "T-BRAKE-MEASURE",
+      "T-CABIN-FILTER",
+      "T-CALIPER",
+      "T-COOL-HOSE",
+      "T-COOL-LEVEL",
+      "T-CV-BOOT",
+      "T-ENGINE-COOLANT",
+      "T-EXHAUST",
+      "T-FASTENERS",
+      "T-FUEL-CAP",
+      "T-FUEL-LINES",
+      "T-HV-CLEAN",
+      "T-HV-INTAKE",
+      "T-INV-LEVEL",
+      "T-INVERTER-COOLANT",
+      "T-MAT",
+      "T-OIL",
+      "T-OIL-FILTER",
+      "T-OIL-LEVEL",
+      "T-PADS",
+      "T-PLUGS",
+      "T-RACK",
+      "T-RACK-BOOT",
+      "T-RADIATOR",
+      "T-RESET",
+      "T-ROTATE",
+      "T-ROTORS",
+      "T-TANK-BAND",
+      "T-TIE-ROD",
+      "T-TRANS-FLUID",
+      "T-TRANS-LEAK",
+      "T-VAPOR-HOSE",
+      "T-WASHER",
+      "T-WIPERS"
+    ],
+    "ongoing_owner_care": {
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM"
+      ],
+      "source_pages": "guide p39; owner pp430,433–435",
+      "cadence": "ongoing general maintenance; owner p430 daily basis; do not add fixed mileage intervals",
+      "operation_ids": [
+        "T-BRAKE-LEVEL",
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "T-OIL-LEVEL",
+        "T-EXHAUST",
+        "T-RADIATOR",
+        "T-WASHER",
+        "T-BATTERY",
+        "T-ACCEL-PEDAL",
+        "T-PARK-MECH",
+        "T-BRAKE-PEDAL",
+        "T-BRAKE-FUNCTION",
+        "T-HEADREST",
+        "T-WARNINGS",
+        "T-LAMPS",
+        "T-PARK-BRAKE",
+        "T-SEAT-BELT",
+        "T-SEAT",
+        "T-STEERING-WHEEL",
+        "T-DOORS",
+        "T-HOOD",
+        "T-LEAK-GROUND",
+        "T-PRESSURE",
+        "T-TREAD",
+        "T-ROTATE",
+        "T-WHEEL-NUT",
+        "T-WIPERS"
+      ],
+      "note": "T-ROTATE retains published 5k/6m schedule; owner ongoing check verifies rotation history, not daily rotation."
+    },
+    "excluded_not_equipped": [
+      "Drum brakes",
+      "Hydraulic power steering fluid",
+      "AWD transfer case/rear differential",
+      "Turbocharger intercooler"
+    ],
+    "notes": [
+      "No normal-use hybrid transaxle fluid replacement interval printed. Severe-load replacement only at printed milestone(s).",
+      "No fixed brake-fluid replacement interval."
+    ]
+  },
+  "honda": {
+    "source_id": "H-MM",
+    "market": "US gasoline AWD",
+    "code_map": {
+      "A": [
+        "H-OIL"
+      ],
+      "B": [
+        "H-OIL",
+        "H-OIL-FILTER",
+        "H-PADS",
+        "H-ROTORS",
+        "H-CALIPER",
+        "H-TIE-ROD",
+        "H-RACK",
+        "H-RACK-BOOT",
+        "H-SUSPENSION",
+        "H-SUSPENSION-STRUT",
+        "H-SUSPENSION-SPRING",
+        "H-SUSPENSION-ARM",
+        "H-SUSPENSION-LINK",
+        "H-BALL-JOINT",
+        "H-CV-BOOT",
+        "H-BRAKE-HOSE",
+        "H-BRAKE-LINE",
+        "H-COOL-LEVEL",
+        "H-BRAKE-LEVEL",
+        "H-WASHER",
+        "H-TRANS-LEAK",
+        "H-EXHAUST",
+        "H-FUEL-LINES",
+        "H-CVT-LEVEL",
+        "H-DIFF-LEVEL"
+      ],
+      "1": [
+        "H-ROTATE"
+      ],
+      "2": [
+        "H-AIR-FILTER",
+        "H-CABIN-FILTER",
+        "H-BELT"
+      ],
+      "3": [
+        "H-TRANS-FLUID"
+      ],
+      "4": [
+        "H-PLUGS",
+        "H-VALVE-CLEARANCE"
+      ],
+      "5": [
+        "H-ENGINE-COOLANT"
+      ],
+      "6": [
+        "H-DIFF-FLUID"
+      ],
+      "7": [
+        "H-BRAKE-FLUID"
+      ]
+    },
+    "exceptions": [
+      {
+        "operation_ids": [
+          "H-OIL"
+        ],
+        "months": 12,
+        "trigger": "no Minder message within 12 months after reset"
+      },
+      {
+        "operation_ids": [
+          "H-AIR-FILTER"
+        ],
+        "miles": 15000,
+        "trigger": "dusty conditions"
+      },
+      {
+        "operation_ids": [
+          "H-CABIN-FILTER"
+        ],
+        "miles": 15000,
+        "trigger": "primarily urban areas with high industrial/diesel soot"
+      },
+      {
+        "operation_ids": [
+          "H-TRANS-FLUID"
+        ],
+        "miles": 25000,
+        "trigger": "regular very-low-speed mountainous driving or trailer towing"
+      },
+      {
+        "operation_ids": [
+          "H-BRAKE-FLUID"
+        ],
+        "months": 36,
+        "trigger": "no item 7 message within 36 months after item 7 reset"
+      },
+      {
+        "operation_ids": [
+          "H-IDLE"
+        ],
+        "miles": 160000,
+        "trigger": "every 160000 mi; fixed mileage planning, verify baseline if missed"
+      },
+      {
+        "operation_ids": [
+          "H-VALVE-ADJUST"
+        ],
+        "trigger": "noisy valves during A/B/1/2/3"
+      }
+    ],
+    "excluded": [
+      "Canada 0/9",
+      "Hybrid transaxle service",
+      "FWD-only fluid quantities",
+      "Unrelated repair/diagnostic procedures"
+    ],
+    "supporting_for_B": [
+      "H-PARK-BRAKE"
+    ],
+    "ongoing_oil_owner_check": {
+      "operation_id": "H-OIL-LEVEL",
+      "cadence": "every refuel per H-OM p578; also mandatory final check for H-OIL and H-OIL-FILTER",
+      "source_ids": [
+        "H-OM",
+        "H-OFFLINE-18176",
+        "H-OFFLINE-17445"
+      ]
+    },
+    "ongoing_periodic_owner_checks": {
+      "H-WIPERS": "At least every six months (H-OM p566).",
+      "H-BATTERY": "Check terminal corrosion monthly (H-OM p605).",
+      "H-LAMPS": "Check exterior-light operation monthly (H-OM p566)."
+    }
+  },
+  "supporting_operations": [
+    "T-TPMS",
+    "T-LIFT",
+    "H-COOL-HOSE",
+    "H-PRESSURE",
+    "H-RADIATOR",
+    "H-RESET",
+    "H-TPMS",
+    "H-TREAD",
+    "H-LIFT",
+    "H-PARK-BRAKE"
+  ]
+}

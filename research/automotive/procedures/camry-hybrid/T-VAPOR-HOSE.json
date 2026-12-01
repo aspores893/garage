@@ -1,0 +1,315 @@
+{
+  "title": "Fuel tank vapor vent hoses",
+  "group": 3,
+  "location": "Fuel tank vapor hose routes to EVAP components, bends, retaining clips and connectors (GTY745175/GTY1001588).",
+  "tools": "Light; inspection mirror; exact component diagrams; Approved access/support per T-LIFT",
+  "steps": [
+    "Park securely, engine/hybrid fully OFF, allow hot components to cool. Use approved support or shop lift if access beneath vehicle is necessary. No ignition sources. Identify Fuel tank vapor hose routes to EVAP components, bends, retaining clips and connectors (GTY745175/GTY1001588). Do not remove tank or protector to force owner access.",
+    "Trace visible vapor hoses and connectors; inspect bends for cracking, deterioration, rubbing, kinks, looseness or wetness; molded bends not necessarily damage. Do not tug or loosen fuel hardware.",
+    "Record inaccessible surfaces separately; refer suspected damage or leak. Suspected fuel leakage: do not start or drive, arrange tow."
+  ],
+  "acceptable": "Intact, dry, secured routing.",
+  "developing": "Cracks or damaged clips",
+  "stop": "Fuel leakage/strong odor or detached line; evaluate before use",
+  "measurement": "Qualitative cracks, rubbing, leakage and connection integrity; no routine pressure test.",
+  "unresolved": "Qualified safe access for hidden/underside checks; no jack-only work.",
+  "kind": "inspection",
+  "suitability": "Owner accessible check; qualified access, measurement or correction where necessary.",
+  "consumables": "No routine replacement parts for inspection; repair only after diagnosis.",
+  "access": "Park securely, engine/hybrid fully OFF, allow hot components to cool. Use approved support or shop lift if access beneath vehicle is necessary.",
+  "id": "T-VAPOR-HOSE-P01",
+  "operation_id": "T-VAPOR-HOSE",
+  "component_id": "T-VAPOR-HOSE-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OFFLINE-24605",
+    "T-OFFLINE-27643",
+    "T-OFFLINE-46487"
+  ],
+  "vehicle_specific_evidence": "Exact US hybrid parts diagrams and relevant inspection guidance reviewed: T-OFFLINE-27643, T-OFFLINE-46487",
+  "verification": "systematic_batch_B09_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+  "schedule": {
+    "fixed_milestones_miles": [
+      30000,
+      60000,
+      90000,
+      120000
+    ],
+    "conditional_branches": [],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "Toyota 30k/36mo fuel system component inspection."
+  },
+  "purpose": "Fuel tank vapor vent hoses to maintain intended function and document condition or completed service.",
+  "preparation": "Vehicle OFF, cool, exact EVAP routing; avoid ignition sources.",
+  "final_checks": [
+    "Required inspection completed or qualified follow-up pending."
+  ],
+  "common_mistakes": [
+    "Pulling hose off to inspect",
+    "confusing vapor hose with brake or fuel supply line."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-VAPOR-HOSE-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Park securely, engine/hybrid fully OFF, allow hot components to cool. Use approved support or shop lift if access beneath vehicle is necessary. No ignition sources. Identify Fuel tank vapor hose routes to EVAP components, bends, retaining clips and connectors (GTY745175/GTY1001588). Do not remove tank or protector to force owner access.",
+      "phase": "preparation",
+      "id": "T-VAPOR-HOSE-P01-STEP-01",
+      "component_id": "T-VAPOR-HOSE-C01",
+      "location": "Fuel tank vapor hose routes to EVAP components, bends, retaining clips and connectors (GTY745175/GTY1001588).",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24605",
+        "T-OFFLINE-27643",
+        "T-OFFLINE-46487"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Light; approved support; exact diagram",
+      "completion_check": "Correct component and safe accessible areas identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-VAPOR-HOSE-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55,58",
+          "finding": "Exhaust 15k/18mo, fuel lines/connections/cap gasket/tank bands/vapor hoses 30k/36mo; special-condition specified seat and suspension-member mounting bolts; sealed transmission components leakage inspection per log footnote."
+        },
+        {
+          "source_id": "T-OFFLINE-24605",
+          "section": "Body inspection, exhaust and fuel system",
+          "finding": "Cold visual inspection for exhaust damage, severe corrosion and leakage; fuel lines and hoses cracks, leaks, loose connections, deformation; tank band looseness and deformation."
+        },
+        {
+          "source_id": "T-OFFLINE-27643",
+          "section": "GTY745175",
+          "finding": "Tank, protectors and bands #7/#8, retainers."
+        },
+        {
+          "source_id": "T-OFFLINE-46487",
+          "section": "GTY1001588",
+          "finding": "EVAP component routing and connections."
+        }
+      ]
+    },
+    {
+      "action": "Trace visible vapor hoses and connectors; inspect bends for cracking, deterioration, rubbing, kinks, looseness or wetness; molded bends not necessarily damage. Do not tug or loosen fuel hardware.",
+      "phase": "inspection",
+      "id": "T-VAPOR-HOSE-P01-STEP-01-02",
+      "component_id": "T-VAPOR-HOSE-C01",
+      "location": "Fuel tank vapor hose routes to EVAP components, bends, retaining clips and connectors (GTY745175/GTY1001588).",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24605",
+        "T-OFFLINE-27643",
+        "T-OFFLINE-46487"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Light; mirror",
+      "completion_check": "Observed sections and condition recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-VAPOR-HOSE-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55,58",
+          "finding": "Exhaust 15k/18mo, fuel lines/connections/cap gasket/tank bands/vapor hoses 30k/36mo; special-condition specified seat and suspension-member mounting bolts; sealed transmission components leakage inspection per log footnote."
+        },
+        {
+          "source_id": "T-OFFLINE-24605",
+          "section": "Body inspection, exhaust and fuel system",
+          "finding": "Cold visual inspection for exhaust damage, severe corrosion and leakage; fuel lines and hoses cracks, leaks, loose connections, deformation; tank band looseness and deformation."
+        },
+        {
+          "source_id": "T-OFFLINE-27643",
+          "section": "GTY745175",
+          "finding": "Tank, protectors and bands #7/#8, retainers."
+        },
+        {
+          "source_id": "T-OFFLINE-46487",
+          "section": "GTY1001588",
+          "finding": "EVAP component routing and connections."
+        }
+      ]
+    },
+    {
+      "action": "Record inaccessible surfaces separately; refer suspected damage or leak. Suspected fuel leakage: do not start or drive, arrange tow.",
+      "phase": "verification",
+      "id": "T-VAPOR-HOSE-P01-STEP-02",
+      "component_id": "T-VAPOR-HOSE-C01",
+      "location": "Fuel tank vapor hose routes to EVAP components, bends, retaining clips and connectors (GTY745175/GTY1001588).",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24605",
+        "T-OFFLINE-27643",
+        "T-OFFLINE-46487"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "Required inspection completed or qualified follow-up pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-VAPOR-HOSE-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55,58",
+          "finding": "Exhaust 15k/18mo, fuel lines/connections/cap gasket/tank bands/vapor hoses 30k/36mo; special-condition specified seat and suspension-member mounting bolts; sealed transmission components leakage inspection per log footnote."
+        },
+        {
+          "source_id": "T-OFFLINE-24605",
+          "section": "Body inspection, exhaust and fuel system",
+          "finding": "Cold visual inspection for exhaust damage, severe corrosion and leakage; fuel lines and hoses cracks, leaks, loose connections, deformation; tank band looseness and deformation."
+        },
+        {
+          "source_id": "T-OFFLINE-27643",
+          "section": "GTY745175",
+          "finding": "Tank, protectors and bands #7/#8, retainers."
+        },
+        {
+          "source_id": "T-OFFLINE-46487",
+          "section": "GTY1001588",
+          "finding": "EVAP component routing and connections."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Light; inspection mirror; exact component diagrams",
+      "Approved access/support per T-LIFT"
+    ],
+    "optional": [
+      "Camera"
+    ],
+    "formal_measurement_only": [
+      "Qualified safe access for hidden/underside checks; no jack-only work."
+    ],
+    "verify_on_vehicle": [
+      "Actual component layout/access, exact hardware/variant if applicable."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "T-VAPOR-HOSE-PHOTO-ACCESS",
+    "T-VAPOR-HOSE-PHOTO-BAD",
+    "T-VAPOR-HOSE-PHOTO-DETAIL1",
+    "T-VAPOR-HOSE-PHOTO-LOC",
+    "T-VAPOR-HOSE-PHOTO-OK",
+    "T-VAPOR-HOSE-PHOTO-WARN"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Accessible hose continuous, seated ends, clips intact.",
+    "developing_or_attention": "Fine cracks at bends, hardening, rubbing or loose clip.",
+    "stop_or_professional": "Split hose, detached connector or fuel odor: evaluation; no driving with suspected fuel leakage.",
+    "misleading_appearances": "Factory molded bends are not kinks.",
+    "inspection_limitations": "Qualified safe access for hidden/underside checks; no jack-only work.",
+    "status": "B09 exact routine criteria reviewed; qualitative educational cues not numeric factory limits.",
+    "record_fields": [
+      "route_section",
+      "hose",
+      "connector",
+      "clip",
+      "coverage"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "With engine OFF, trace accessible vapor hoses, quick connectors and routing clips at tank/filler and canister and purge valve. Check brittle or split hoses, detached connections, chafing or kinked routing. No smoke, sparks or disconnection.",
+      "phase": "action",
+      "id": "T-VAPOR-HOSE-P01-STEP-01",
+      "component_id": "T-VAPOR-HOSE-C01",
+      "location": "Rear fuel tank/filler/charcoal canister and exposed vapor routing toward underhood purge valve, GTY1001588.",
+      "source_ids": [
+        "T-GUIDE",
+        "GEN",
+        "T-OFFLINE-24605",
+        "T-OFFLINE-27643",
+        "T-OFFLINE-46487"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Record actual areas observed, findings and inaccessible sections. If damage or leakage is suspected, arrange professional evaluation before continuing as appropriate.",
+      "phase": "action",
+      "id": "T-VAPOR-HOSE-P01-STEP-02",
+      "component_id": "T-VAPOR-HOSE-C01",
+      "location": "Rear fuel tank/filler/charcoal canister and exposed vapor routing toward underhood purge valve, GTY1001588.",
+      "source_ids": [
+        "T-GUIDE",
+        "GEN",
+        "T-OFFLINE-24605",
+        "T-OFFLINE-27643",
+        "T-OFFLINE-46487"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "route_section",
+    "hose",
+    "connector",
+    "clip",
+    "coverage"
+  ],
+  "completion_pass_status": "B09 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "route_section",
+      "hose",
+      "connector",
+      "clip",
+      "coverage"
+    ],
+    "required_outcome": "All required actual checks recorded; missing access or required formal check remains pending.",
+    "final_checks": [
+      "Required inspection completed or qualified follow-up pending."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

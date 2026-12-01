@@ -1,0 +1,90 @@
+{
+  "batch_id": "PB035",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-INVERTER-COOLANT-PHOTO-LOC",
+    "T-INVERTER-COOLANT-PHOTO-ACCESS",
+    "T-INVERTER-COOLANT-PHOTO-ACTION",
+    "T-INVERTER-COOLANT-PHOTO-DRAIN",
+    "T-INVERTER-COOLANT-PHOTO-FILL",
+    "T-INVERTER-COOLANT-PHOTO-DETAIL1",
+    "T-INVERTER-COOLANT-PHOTO-DETAIL2",
+    "T-INVERTER-COOLANT-PHOTO-DETAIL3",
+    "H-BRAKE-FLUID-PHOTO-LOC",
+    "H-BRAKE-FLUID-PHOTO-ACCESS",
+    "H-BRAKE-FLUID-PHOTO-ACTION",
+    "H-BRAKE-FLUID-PHOTO-DETAIL1",
+    "H-BRAKE-FLUID-PHOTO-DETAIL2",
+    "H-BRAKE-FLUID-PHOTO-DETAIL3"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0296",
+    "PR0297",
+    "PR0298",
+    "PR0299",
+    "PR0300",
+    "PR0301",
+    "PR0302"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-INVERTER-COOLANT-PHOTO-LOC",
+      "gap": "Partial context available; complete installed component, access or action photographic coverage remains unverified."
+    },
+    {
+      "requirement_id": "T-INVERTER-COOLANT-PHOTO-ACCESS",
+      "gap": "Exact inverter drain drawing and 9 mm hose; two-drain photograph not accessible."
+    },
+    {
+      "requirement_id": "T-INVERTER-COOLANT-PHOTO-ACTION",
+      "gap": "DIY candidate located; actual refill and purge observation unverified."
+    },
+    {
+      "requirement_id": "T-INVERTER-COOLANT-PHOTO-DRAIN",
+      "gap": "Exact inverter drain drawing and 9 mm hose; two-drain photograph not accessible."
+    },
+    {
+      "requirement_id": "T-INVERTER-COOLANT-PHOTO-FILL",
+      "gap": "Partial context available; complete installed component, access or action photographic coverage remains unverified."
+    },
+    {
+      "requirement_id": "T-INVERTER-COOLANT-PHOTO-DETAIL1",
+      "gap": "Exact inverter drain drawing and 9 mm hose; two-drain photograph not accessible."
+    },
+    {
+      "requirement_id": "T-INVERTER-COOLANT-PHOTO-DETAIL2",
+      "gap": "Partial context available; complete installed component, access or action photographic coverage remains unverified."
+    },
+    {
+      "requirement_id": "T-INVERTER-COOLANT-PHOTO-DETAIL3",
+      "gap": "DIY candidate located; actual refill and purge observation unverified."
+    },
+    {
+      "requirement_id": "H-BRAKE-FLUID-PHOTO-LOC",
+      "gap": "Partial context available; complete installed component, access or action photographic coverage remains unverified."
+    },
+    {
+      "requirement_id": "H-BRAKE-FLUID-PHOTO-ACCESS",
+      "gap": "Partial context available; complete installed component, access or action photographic coverage remains unverified."
+    },
+    {
+      "requirement_id": "H-BRAKE-FLUID-PHOTO-DETAIL1",
+      "gap": "Universal bleeder attachment photographed, but front/rear installed caliper distinction remains unresolved."
+    },
+    {
+      "requirement_id": "H-BRAKE-FLUID-PHOTO-DETAIL3",
+      "gap": "Honda bleeding order source GHH422983 identified in service text; diagram not visually retrieved. Follow vehicle-specific mechanical record, not generic farthest-first order."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

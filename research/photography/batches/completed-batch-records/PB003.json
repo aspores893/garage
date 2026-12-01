@@ -1,0 +1,96 @@
+{
+  "batch_id": "PB003",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-PRESSURE-PHOTO-LOC",
+    "T-PRESSURE-PHOTO-ACCESS",
+    "T-PRESSURE-PHOTO-ACTION",
+    "T-PRESSURE-PHOTO-DETAIL1",
+    "H-PRESSURE-PHOTO-LOC",
+    "H-PRESSURE-PHOTO-ACCESS",
+    "H-PRESSURE-PHOTO-ACTION",
+    "H-PRESSURE-PHOTO-DETAIL1",
+    "T-TPMS-PHOTO-LOC",
+    "T-TPMS-PHOTO-ACCESS",
+    "T-TPMS-PHOTO-ACTION",
+    "T-TPMS-PHOTO-DETAIL1",
+    "T-TPMS-PHOTO-DETAIL2",
+    "H-TPMS-PHOTO-LOC",
+    "H-TPMS-PHOTO-ACCESS",
+    "H-TPMS-PHOTO-ACTION",
+    "H-TPMS-PHOTO-COLOR-MENU",
+    "H-TPMS-PHOTO-DISPLAY-MENU",
+    "H-TPMS-PHOTO-DETAIL1",
+    "H-TPMS-PHOTO-DETAIL2"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0012",
+    "PR0026",
+    "PR0027",
+    "PR0028",
+    "PR0029",
+    "PR0030",
+    "PR0041",
+    "PR0042"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-PRESSURE-PHOTO-DETAIL1",
+      "gap": "SE trim example, not LE; do not copy tire size or PSI. Actual owner placard needed to confirm targets."
+    },
+    {
+      "requirement_id": "H-PRESSURE-PHOTO-DETAIL1",
+      "gap": "Gauge portion is generic; still need actual door placard photo. Gauge in bar; use correct units and verified cold targets; cold status not visually established."
+    },
+    {
+      "requirement_id": "T-TPMS-PHOTO-LOC",
+      "gap": "2019 donor, not exact year; TPWS submenu not open and left control partly cropped. Supplement only, no fitment claim."
+    },
+    {
+      "requirement_id": "T-TPMS-PHOTO-ACCESS",
+      "gap": "2019 donor, not exact year; TPWS submenu not open and left control partly cropped. Supplement only, no fitment claim."
+    },
+    {
+      "requirement_id": "T-TPMS-PHOTO-ACTION",
+      "gap": "Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed."
+    },
+    {
+      "requirement_id": "T-TPMS-PHOTO-DETAIL1",
+      "gap": "Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed."
+    },
+    {
+      "requirement_id": "T-TPMS-PHOTO-DETAIL2",
+      "gap": "Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed."
+    },
+    {
+      "requirement_id": "H-TPMS-PHOTO-LOC",
+      "gap": "Manufacturer screen illustrations; no actual initiation confirmation shown; return to menu is not proof that drive-cycle calibration has finished."
+    },
+    {
+      "requirement_id": "H-TPMS-PHOTO-ACCESS",
+      "gap": "2019 Canadian example; matches menu shown in US 2021 guide, but exact market/configuration and full initiation sequence not established; supplement only."
+    },
+    {
+      "requirement_id": "H-TPMS-PHOTO-ACTION",
+      "gap": "Manufacturer screen illustrations; no actual initiation confirmation shown; return to menu is not proof that drive-cycle calibration has finished."
+    },
+    {
+      "requirement_id": "H-TPMS-PHOTO-COLOR-MENU",
+      "gap": "Manufacturer screen illustrations, not photographs; no actual Calibration Started screen depicted, trim must be confirmed."
+    },
+    {
+      "requirement_id": "H-TPMS-PHOTO-DISPLAY-MENU",
+      "gap": "2019 Canadian example; matches menu shown in US 2021 guide, but exact market/configuration and full initiation sequence not established; supplement only."
+    },
+    {
+      "requirement_id": "H-TPMS-PHOTO-DETAIL1",
+      "gap": "2019 Canadian example; matches menu shown in US 2021 guide, but exact market/configuration and full initiation sequence not established; supplement only."
+    },
+    {
+      "requirement_id": "H-TPMS-PHOTO-DETAIL2",
+      "gap": "Manufacturer screen illustrations; no actual initiation confirmation shown; return to menu is not proof that drive-cycle calibration has finished."
+    }
+  ]
+}

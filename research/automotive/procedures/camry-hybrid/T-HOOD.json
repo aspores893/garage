@@ -1,0 +1,217 @@
+{
+  "title": "Hood primary and secondary latch function",
+  "group": 6,
+  "location": "Front center hood latch and release lever",
+  "tools": "Vehicle controls; no hand tools needed for basic check",
+  "steps": [
+    "Hybrid OFF, P. Pull interior hood release; hood pops slightly but must remain retained by auxiliary catch. If it opens freely, do not drive until fixed.",
+    "Pull auxiliary catch lever upward and lift hood. Insert factory support rod into designated slot; ensure fully seated and stable before reaching under. Never work under unsupported hood.",
+    "Clear tools and people, support hood, return rod to its clip before closing. Close fully and gently check front edge securely latched. Do not induce 3 mph hood warning; do not drive with failed latch."
+  ],
+  "acceptable": "Primary and secondary latches operate and hold",
+  "developing": "Sticking, corrosion or difficult closing",
+  "stop": "Either latch fails to retain hood",
+  "measurement": "Qualitative",
+  "unresolved": "No outstanding research dependency for the described scope. Abnormal findings require appropriate follow-up.",
+  "kind": "inspection",
+  "suitability": "owner visual/function check",
+  "consumables": "None",
+  "access": "Hard level surface; follow specific power state and access in steps; no unsupported underbody access.",
+  "id": "T-HOOD-P01",
+  "operation_id": "T-HOOD",
+  "component_id": "T-HOOD-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "T-OM",
+    "T-OFFLINE-24602"
+  ],
+  "vehicle_specific_evidence": "Relevant manufacturer owner guidance and offline factory article identified in source register.",
+  "verification": "systematic_batch_B15_completed",
+  "execution_readiness": "owner_visual_or_function_check",
+  "schedule": "Toyota general owner maintenance p430/433–435; no standalone fixed mileage interval.",
+  "purpose": "Hood primary and secondary latch function",
+  "preparation": "Vehicle OFF, secure hood support if open, inspect both latch functions.",
+  "final_checks": [
+    "Primary release, secondary catch, support rod and secure fully closed latch checked."
+  ],
+  "common_mistakes": [
+    "Driving with secondary latch only",
+    "dropping hood from unsupported position."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-HOOD-I01",
+  "scope_class": "manufacturer_general_owner_care",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Hybrid OFF, P. Pull interior hood release; hood pops slightly but must remain retained by auxiliary catch. If it opens freely, do not drive until fixed.",
+      "phase": "action",
+      "id": "T-HOOD-P01-STEP-01",
+      "component_id": "T-HOOD-C01",
+      "location": "Front center hood latch and release lever",
+      "source_ids": [
+        "T-OFFLINE-24602",
+        "T-OM"
+      ],
+      "source_granularity": "B15 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Support rod fully seated, no unsupported hood, rod clipped before closing.",
+      "record_fields": [],
+      "legacy_step_id": "T-HOOD-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24602",
+          "section": "Doors and engine hood",
+          "finding": "Smooth movement and secure latches; secondary hood latch catches on primary release."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp440–441 illustrated",
+          "finding": "Interior release, auxiliary lever up, insert support rod in slot; verify secure support; return rod to clip before closing; hood fully latched, no moving warning test."
+        }
+      ]
+    },
+    {
+      "action": "Pull auxiliary catch lever upward and lift hood. Insert factory support rod into designated slot; ensure fully seated and stable before reaching under. Never work under unsupported hood.",
+      "phase": "action",
+      "id": "T-HOOD-P01-STEP-01-02",
+      "component_id": "T-HOOD-C01",
+      "location": "Front center hood latch and release lever",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B15 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Support rod fully seated, no unsupported hood, rod clipped before closing.",
+      "record_fields": [],
+      "legacy_step_id": "T-HOOD-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp440–441 illustrated",
+          "finding": "Interior release, auxiliary lever up, insert support rod in slot; verify secure support; return rod to clip before closing; hood fully latched, no moving warning test."
+        }
+      ]
+    },
+    {
+      "action": "Clear tools and people, support hood, return rod to its clip before closing. Close fully and gently check front edge securely latched. Do not induce 3 mph hood warning; do not drive with failed latch.",
+      "phase": "action",
+      "id": "T-HOOD-P01-STEP-01-03",
+      "component_id": "T-HOOD-C01",
+      "location": "Front center hood latch and release lever",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B15 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Verify actual final outcome; record abnormality and any unresolved access.",
+      "prerequisites": [],
+      "precaution": "Support rod fully seated, no unsupported hood, rod clipped before closing.",
+      "record_fields": [],
+      "legacy_step_id": "T-HOOD-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp440–441 illustrated",
+          "finding": "Interior release, auxiliary lever up, insert support rod in slot; verify secure support; return rod to clip before closing; hood fully latched, no moving warning test."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Vehicle controls; no hand tools needed for basic check"
+    ],
+    "optional": [
+      "Flashlight for obscured area"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "T-HOOD-PHOTO-ACTION",
+    "T-HOOD-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Primary release works, secondary latch catches, hood locks fully closed.",
+    "developing_or_attention": "Sticky release, misalignment, stiff hinges.",
+    "stop_or_professional": "Unsecured hood: no driving.",
+    "misleading_appearances": "Hood popping up slightly after release is normal.",
+    "inspection_limitations": "No outstanding research dependency for the described scope. Abnormal findings require appropriate follow-up. No latch strength test; never reach under unsupported hood.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "primary_latch",
+      "secondary_latch",
+      "support",
+      "final_latch"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Park level, power OFF. Operate primary release; confirm secondary latch retains hood before secondary release. Open only with safe support, then close per owner guidance and verify securely latched. Never drive with hood unsecured.",
+      "phase": "action",
+      "id": "T-HOOD-P01-STEP-01",
+      "component_id": "T-HOOD-C01",
+      "location": "Front center hood latch and release lever",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24602"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "primary_latch",
+    "secondary_latch",
+    "support",
+    "final_latch"
+  ],
+  "completion_pass_status": "B15 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "primary_latch",
+      "secondary_latch",
+      "support",
+      "final_latch"
+    ],
+    "required_outcome": "Perform actual applicable operation and all required observations/checks; record omissions, abnormalities and legitimate nonapplicability rather than claiming satisfactory.",
+    "final_checks": [
+      "Primary release, secondary catch, support rod and secure fully closed latch checked."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

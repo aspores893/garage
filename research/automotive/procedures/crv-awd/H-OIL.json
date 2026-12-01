@@ -1,0 +1,677 @@
+{
+  "title": "Engine oil replacement",
+  "group": 2,
+  "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. Owner underhood diagram p575 and GHH429277.",
+  "tools": "drain pan larger than refill amount; correct six-point socket; torque wrench covering 40 N·m; new washer; oil-safe funnel; gloves/eye protection; approved support. Formal: shop lift if support unavailable",
+  "steps": [
+    "Confirm the actual scheduled items and recorded oil history. Select API-certified 0W-20. Obtain new drain washer and filter when required; confirm filler cap opens and parts match before draining. Owner explicitly directs dealer replacement (p580); select qualified service or independently competent setup; no blanket owner authorization.",
+    "Warm on level ground outdoors, then shut down fully. Factory specifies P or N, no load 3000 rpm until cooling fan comes on; do not work in idle-stop mode. Allow safe handling temperature.",
+    "Use approved support per H-LIFT. Remove undercover lid, Phillips screws and slotted fasteners turned 90 degrees counterclockwise per owner p580; verify actual fasteners. No jack-only work.",
+    "Identify the engine oil pan drain positively before loosening. Match GHH429277 and owner p580. Stop if uncertain.",
+    "Position pan clear of splash path; remove filler cap. Loosen engine drain bolt with correctly fitting six-point socket and finish carefully from outside oil stream.",
+    "Drain oil; clean plug and inspect threads/seat. Remove old washer, fit a new correct washer, hand-start plug. Stop for damaged threads or incorrect drain.",
+    "Tighten drain bolt once to 40 N·m (30 lbf·ft) using calibrated torque wrench. Do not overtighten.",
+    "Perform H-OIL-FILTER before refill when scheduled. Code A does not itself require filter replacement; if electing extra filter record actual work.",
+    "Refill through engine oil filler with approved oil. Reference 3.5 L with filter / 3.2 L without; 4.0 L overhaul only. Start slightly below relevant drain/refill amount, check level and install cap; never fill by overhaul capacity.",
+    "Run engine >3 minutes per service article; low oil-pressure lamp must go off within 5 seconds per owner, otherwise shut OFF and investigate. Check drain and filter from safe access. Stop immediately for warning/leak.",
+    "Return to level ground and follow H-OIL-LEVEL warm-off method; wait more than 3 minutes (factory), ~3 minutes ordinary owner check. Top up incrementally only if needed.",
+    "Restore service lid and hardware after leak check; safely lower if access required, clear tools, verify cap and dipstick seated. Collect and recycle used oil/filter; clean spills.",
+    "Record actual service and indicated A/B; reset completed indicated item via gauge; if oil replaced outside Minder request factory 18176 calls for HDS individual-item reset. Do not erase unperformed services."
+  ],
+  "acceptable": "Correct level, dry drain and filter",
+  "developing": "Seepage or unexpected drained amount",
+  "stop": "Wrong drain identified, cross-threading, stripped threads, oil warning or major leak",
+  "measurement": "3.5 L with filter / 3.2 L without; 4.0 L overhaul only; 40 N·m new washer; final warm-off level governs.",
+  "unresolved": "Verified safe support, access and running leak-check capability; Honda owner directs authorized dealer.; Actual VIN-compatible drain washer and filter and matching tools; actual drain hex",
+  "kind": "replacement",
+  "suitability": "Qualified service recommended by owner manual; routine service reference for competent technician",
+  "consumables": "API-certified 0W-20; new VIN-compatible drain washer; new compatible filter for required filter service.",
+  "access": "Verify underside access and safe support before draining",
+  "id": "H-OIL-P01",
+  "operation_id": "H-OIL",
+  "component_id": "H-OIL-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "H-OIL",
+    "GEN",
+    "H-OFFLINE-18176",
+    "H-SPEC",
+    "H-TOOL-CATALOG-1",
+    "H-OM",
+    "H-OFFLINE-18182",
+    "H-OFFLINE-18086",
+    "H-OFFLINE-18087",
+    "H-OFFLINE-17436"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-18176. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B06_completed_with_external_dependencies",
+  "execution_readiness": "conditional_on_verified_support_and_engine_run_check",
+  "schedule": {
+    "codes": [
+      "A",
+      "B"
+    ],
+    "has_exception": true,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "A oil only; B oil and filter; oil annually if no Minder message >12 months after reset. Do not treat annual oil as automatic B/filter."
+  },
+  "purpose": "Engine oil replacement to maintain intended function and document condition or completed service.",
+  "preparation": "Correct oil/washer/filter, capacity to catch entire drain, exact drain identity, safe level support, confirmed factory leak-test path.",
+  "final_checks": [
+    "Actual running leak check passed, no warning, engine OFF; defer if unsafe.",
+    "Cover/caps installed, tools cleared, vehicle grounded, waste retained for recycling.",
+    "Actual work recorded; reset eligibility respected."
+  ],
+  "common_mistakes": [
+    "Wrong drain plug",
+    "Reusing crushed washer",
+    "Overfilling using dry-fill amount",
+    "Starting before refill",
+    "Leaving filter double-gasketed",
+    "Resetting incomplete service"
+  ],
+  "specification_ids": [
+    "H-OIL-SPEC-1",
+    "H-OIL-SPEC-2",
+    "H-OIL-SPEC-3",
+    "H-OIL-SPEC-4",
+    "H-OIL-SPEC-5"
+  ],
+  "inspection_criteria_id": "H-OIL-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Confirm code A/B and whether filter is being replaced. Warm in P/N in ventilated space at approximately 3000 rpm until fan operates, then stop engine. Wait until safe to handle hot parts.",
+    "Use verified lift points and remove undercover lid. Identify engine oil pan drain by GHH429277, not transmission drain. Remove bolt and drain into pan; install new washer and torque bolt to 40 N·m.",
+    "If B or elected filter service, complete H-OIL-FILTER. Refill 0W-20 per owner manual, reference 3.2 L without filter or 3.5 L with filter. Do not fill overhaul capacity.",
+    "Run more than 3 minutes; shut off and check level and leaks, top up cautiously; install undercover lid. Reset only completed code(s) via applicable gauge or HDS."
+  ],
+  "guided_steps": [
+    {
+      "action": "Confirm the actual scheduled items and recorded oil history. Select API-certified 0W-20. Obtain new drain washer and filter when required; confirm filler cap opens and parts match before draining. Owner explicitly directs dealer replacement (p580); select qualified service or independently competent setup; no blanket owner authorization.",
+      "phase": "preparation",
+      "tool": "Oil and parts labels; manual; service record",
+      "id": "H-OIL-P01-STEP-01",
+      "component_id": "H-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. Owner underhood diagram p575 and GHH429277.",
+      "source_ids": [
+        "H-MM",
+        "H-OM",
+        "H-OFFLINE-18176"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [
+        "H-OIL-SPEC-1"
+      ],
+      "photo_requirement_ids": [
+        "H-OIL-PHOTO-DETAIL2",
+        "H-OIL-PHOTO-DETAIL3"
+      ],
+      "completion_check": "Applicable grade, schedule, parts and service path confirmed.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-MM",
+          "section": "US maintenance main items A/B, footnote 1",
+          "finding": "A oil only; B oil and filter plus inspections including fluid levels/condition; if no message more than 12 months after reset replace oil annually; not independent annual B/filter requirement."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,577–581 (PDF pp577,579–583)",
+          "finding": "Orange dipstick, API-certified 0W-20, check each refueling, level ground ~3 minutes; addition wait 3 min; dealer recommendation despite supplied oil/filter steps; quarter-turn slotted and Phillips cover fasteners; new washer 40 N·m, with filter 3.5 L, low oil pressure lamp extinguish within 5 s; stop if not."
+        },
+        {
+          "source_id": "H-OFFLINE-18176",
+          "section": "1.5L oil replacement GHH429277–278",
+          "finding": "Warm 3000 rpm until fan, OFF; lift, lid, new washer 40 N·m, 3.2 L without /3.5 L with /4.0 L overhaul; >3 min engine run, level and leak check; on-cycle gauge reset, off-cycle HDS."
+        }
+      ]
+    },
+    {
+      "action": "Warm on level ground outdoors, then shut down fully. Factory specifies P or N, no load 3000 rpm until cooling fan comes on; do not work in idle-stop mode. Allow safe handling temperature.",
+      "phase": "safety_gate",
+      "source_ids": [
+        "H-OM",
+        "H-OFFLINE-18176",
+        "H-OFFLINE-18182"
+      ],
+      "id": "H-OIL-P01-STEP-02",
+      "component_id": "H-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. Owner underhood diagram p575 and GHH429277.",
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Engine fully OFF, hot surfaces managed.",
+      "prerequisites": [],
+      "precaution": "Warm on level ground outdoors, then shut down fully. Factory specifies P or N, no load 3000 rpm until cooling fan comes on; do not work in idle-stop mode. Allow safe handling temperature.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,577–581 (PDF pp577,579–583)",
+          "finding": "Orange dipstick, API-certified 0W-20, check each refueling, level ground ~3 minutes; addition wait 3 min; dealer recommendation despite supplied oil/filter steps; quarter-turn slotted and Phillips cover fasteners; new washer 40 N·m, with filter 3.5 L, low oil pressure lamp extinguish within 5 s; stop if not."
+        },
+        {
+          "source_id": "H-OFFLINE-18176",
+          "section": "1.5L oil replacement GHH429277–278",
+          "finding": "Warm 3000 rpm until fan, OFF; lift, lid, new washer 40 N·m, 3.2 L without /3.5 L with /4.0 L overhaul; >3 min engine run, level and leak check; on-cycle gauge reset, off-cycle HDS."
+        },
+        {
+          "source_id": "H-OFFLINE-18182",
+          "section": "1.5L engine oil level, GHH429289",
+          "finding": "P/N no load 3000 rpm until fan, engine OFF >3 min; dipstick between marks, low check leakage/add to upper mark."
+        }
+      ]
+    },
+    {
+      "action": "Use approved support per H-LIFT. Remove undercover lid, Phillips screws and slotted fasteners turned 90 degrees counterclockwise per owner p580; verify actual fasteners. No jack-only work.",
+      "phase": "preparation",
+      "tool": "Approved lift/support; matching cover tools",
+      "prerequisites": [
+        "H-LIFT"
+      ],
+      "id": "H-OIL-P01-STEP-03",
+      "component_id": "H-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. Owner underhood diagram p575 and GHH429277.",
+      "source_ids": [
+        "H-OFFLINE-18176",
+        "H-OM"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-OIL-PHOTO-DETAIL1"
+      ],
+      "completion_check": "Correct service lid removed, hardware retained.",
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18176",
+          "section": "1.5L oil replacement GHH429277–278",
+          "finding": "Warm 3000 rpm until fan, OFF; lift, lid, new washer 40 N·m, 3.2 L without /3.5 L with /4.0 L overhaul; >3 min engine run, level and leak check; on-cycle gauge reset, off-cycle HDS."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,577–581 (PDF pp577,579–583)",
+          "finding": "Orange dipstick, API-certified 0W-20, check each refueling, level ground ~3 minutes; addition wait 3 min; dealer recommendation despite supplied oil/filter steps; quarter-turn slotted and Phillips cover fasteners; new washer 40 N·m, with filter 3.5 L, low oil pressure lamp extinguish within 5 s; stop if not."
+        }
+      ]
+    },
+    {
+      "action": "Identify the engine oil pan drain positively before loosening. Match GHH429277 and owner p580. Stop if uncertain.",
+      "phase": "inspection",
+      "tool": "Light; factory/owner diagram",
+      "id": "H-OIL-P01-STEP-04",
+      "component_id": "H-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. Owner underhood diagram p575 and GHH429277.",
+      "source_ids": [
+        "H-OFFLINE-18176",
+        "H-OM"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-OIL-PHOTO-DETAIL2"
+      ],
+      "completion_check": "Engine drain positively identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18176",
+          "section": "1.5L oil replacement GHH429277–278",
+          "finding": "Warm 3000 rpm until fan, OFF; lift, lid, new washer 40 N·m, 3.2 L without /3.5 L with /4.0 L overhaul; >3 min engine run, level and leak check; on-cycle gauge reset, off-cycle HDS."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,577–581 (PDF pp577,579–583)",
+          "finding": "Orange dipstick, API-certified 0W-20, check each refueling, level ground ~3 minutes; addition wait 3 min; dealer recommendation despite supplied oil/filter steps; quarter-turn slotted and Phillips cover fasteners; new washer 40 N·m, with filter 3.5 L, low oil pressure lamp extinguish within 5 s; stop if not."
+        }
+      ]
+    },
+    {
+      "action": "Position pan clear of splash path; remove filler cap. Loosen engine drain bolt with correctly fitting six-point socket and finish carefully from outside oil stream.",
+      "phase": "action",
+      "tool": "Drain pan; matched socket; gloves",
+      "id": "H-OIL-P01-STEP-05",
+      "component_id": "H-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. Owner underhood diagram p575 and GHH429277.",
+      "source_ids": [
+        "H-OFFLINE-18176",
+        "H-OM"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-OIL-PHOTO-DETAIL2"
+      ],
+      "completion_check": "Engine oil drains into pan; no hot-oil exposure.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18176",
+          "section": "1.5L oil replacement GHH429277–278",
+          "finding": "Warm 3000 rpm until fan, OFF; lift, lid, new washer 40 N·m, 3.2 L without /3.5 L with /4.0 L overhaul; >3 min engine run, level and leak check; on-cycle gauge reset, off-cycle HDS."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,577–581 (PDF pp577,579–583)",
+          "finding": "Orange dipstick, API-certified 0W-20, check each refueling, level ground ~3 minutes; addition wait 3 min; dealer recommendation despite supplied oil/filter steps; quarter-turn slotted and Phillips cover fasteners; new washer 40 N·m, with filter 3.5 L, low oil pressure lamp extinguish within 5 s; stop if not."
+        }
+      ]
+    },
+    {
+      "action": "Drain oil; clean plug and inspect threads/seat. Remove old washer, fit a new correct washer, hand-start plug. Stop for damaged threads or incorrect drain.",
+      "phase": "action",
+      "tool": "New washer; lint-free cloth",
+      "id": "H-OIL-P01-STEP-06",
+      "component_id": "H-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. Owner underhood diagram p575 and GHH429277.",
+      "source_ids": [
+        "H-OFFLINE-18176",
+        "H-OM"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-OIL-PHOTO-DETAIL2"
+      ],
+      "completion_check": "One correct new washer; bolt hand-started without binding.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18176",
+          "section": "1.5L oil replacement GHH429277–278",
+          "finding": "Warm 3000 rpm until fan, OFF; lift, lid, new washer 40 N·m, 3.2 L without /3.5 L with /4.0 L overhaul; >3 min engine run, level and leak check; on-cycle gauge reset, off-cycle HDS."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,577–581 (PDF pp577,579–583)",
+          "finding": "Orange dipstick, API-certified 0W-20, check each refueling, level ground ~3 minutes; addition wait 3 min; dealer recommendation despite supplied oil/filter steps; quarter-turn slotted and Phillips cover fasteners; new washer 40 N·m, with filter 3.5 L, low oil pressure lamp extinguish within 5 s; stop if not."
+        }
+      ]
+    },
+    {
+      "action": "Tighten drain bolt once to 40 N·m (30 lbf·ft) using calibrated torque wrench. Do not overtighten.",
+      "phase": "measurement",
+      "tool": "Torque wrench; socket",
+      "specification_ids": [
+        "H-OIL-SPEC-4"
+      ],
+      "source_ids": [
+        "H-OFFLINE-18176",
+        "H-OM"
+      ],
+      "id": "H-OIL-P01-STEP-07",
+      "component_id": "H-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. Owner underhood diagram p575 and GHH429277.",
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "photo_requirement_ids": [],
+      "completion_check": "40 N·m achieved without thread damage.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18176",
+          "section": "1.5L oil replacement GHH429277–278",
+          "finding": "Warm 3000 rpm until fan, OFF; lift, lid, new washer 40 N·m, 3.2 L without /3.5 L with /4.0 L overhaul; >3 min engine run, level and leak check; on-cycle gauge reset, off-cycle HDS."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,577–581 (PDF pp577,579–583)",
+          "finding": "Orange dipstick, API-certified 0W-20, check each refueling, level ground ~3 minutes; addition wait 3 min; dealer recommendation despite supplied oil/filter steps; quarter-turn slotted and Phillips cover fasteners; new washer 40 N·m, with filter 3.5 L, low oil pressure lamp extinguish within 5 s; stop if not."
+        }
+      ]
+    },
+    {
+      "action": "Perform H-OIL-FILTER before refill when scheduled. Code A does not itself require filter replacement; if electing extra filter record actual work.",
+      "phase": "action",
+      "prerequisites": [
+        "H-OIL-FILTER"
+      ],
+      "id": "H-OIL-P01-STEP-08",
+      "component_id": "H-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. Owner underhood diagram p575 and GHH429277.",
+      "source_ids": [
+        "H-MM",
+        "H-OFFLINE-18086",
+        "H-OFFLINE-18087"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [
+        "H-OIL-FILTER-SPEC-1"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Filter wrench; new filter",
+      "completion_check": "Required filter replaced and tightening recorded.",
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-MM",
+          "section": "US maintenance main items A/B, footnote 1",
+          "finding": "A oil only; B oil and filter plus inspections including fluid levels/condition; if no message more than 12 months after reset replace oil annually; not independent annual B/filter requirement."
+        },
+        {
+          "source_id": "H-OFFLINE-18086",
+          "section": "Oil filter removal GHH429329",
+          "finding": "Lift and remove undercover lid; oil filter on pan, use filter wrench; feed pipe removal is separate repair, not routine."
+        },
+        {
+          "source_id": "H-OFFLINE-18087",
+          "section": "Oil filter installation GHH429334–336",
+          "finding": "Remove old gasket, inspect new threads/seal, oil lightly, built-in bypass, hand start, 12 N·m or 3/4 clockwise after seal seats; >3 min leak check; USA reset if requested."
+        }
+      ]
+    },
+    {
+      "action": "Refill through engine oil filler with approved oil. Reference 3.5 L with filter / 3.2 L without; 4.0 L overhaul only. Start slightly below relevant drain/refill amount, check level and install cap; never fill by overhaul capacity.",
+      "phase": "action",
+      "tool": "Funnel; graduated jug; dipstick",
+      "specification_ids": [
+        "H-OIL-SPEC-2",
+        "H-OIL-SPEC-3",
+        "H-OIL-SPEC-5"
+      ],
+      "record_fields": [
+        "oil_grade",
+        "quantity_added_l"
+      ],
+      "id": "H-OIL-P01-STEP-09",
+      "component_id": "H-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. Owner underhood diagram p575 and GHH429277.",
+      "source_ids": [
+        "H-OFFLINE-18176",
+        "H-OM"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "photo_requirement_ids": [
+        "H-OIL-PHOTO-DETAIL3"
+      ],
+      "completion_check": "Correct oil added; cap fitted; no gross overfill.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18176",
+          "section": "1.5L oil replacement GHH429277–278",
+          "finding": "Warm 3000 rpm until fan, OFF; lift, lid, new washer 40 N·m, 3.2 L without /3.5 L with /4.0 L overhaul; >3 min engine run, level and leak check; on-cycle gauge reset, off-cycle HDS."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,577–581 (PDF pp577,579–583)",
+          "finding": "Orange dipstick, API-certified 0W-20, check each refueling, level ground ~3 minutes; addition wait 3 min; dealer recommendation despite supplied oil/filter steps; quarter-turn slotted and Phillips cover fasteners; new washer 40 N·m, with filter 3.5 L, low oil pressure lamp extinguish within 5 s; stop if not."
+        }
+      ]
+    },
+    {
+      "action": "Run engine >3 minutes per service article; low oil-pressure lamp must go off within 5 seconds per owner, otherwise shut OFF and investigate. Check drain and filter from safe access. Stop immediately for warning/leak.",
+      "phase": "verification",
+      "source_ids": [
+        "H-OFFLINE-18176",
+        "H-OM"
+      ],
+      "id": "H-OIL-P01-STEP-10",
+      "component_id": "H-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. Owner underhood diagram p575 and GHH429277.",
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Qualified lift/access; indicator and light",
+      "completion_check": "Actual running leak check passed, no warning, engine OFF; defer if unsafe.",
+      "prerequisites": [],
+      "precaution": "No body beneath vehicle while engine running or hybrid READY.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18176",
+          "section": "1.5L oil replacement GHH429277–278",
+          "finding": "Warm 3000 rpm until fan, OFF; lift, lid, new washer 40 N·m, 3.2 L without /3.5 L with /4.0 L overhaul; >3 min engine run, level and leak check; on-cycle gauge reset, off-cycle HDS."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,577–581 (PDF pp577,579–583)",
+          "finding": "Orange dipstick, API-certified 0W-20, check each refueling, level ground ~3 minutes; addition wait 3 min; dealer recommendation despite supplied oil/filter steps; quarter-turn slotted and Phillips cover fasteners; new washer 40 N·m, with filter 3.5 L, low oil pressure lamp extinguish within 5 s; stop if not."
+        }
+      ]
+    },
+    {
+      "action": "Return to level ground and follow H-OIL-LEVEL warm-off method; wait more than 3 minutes (factory), ~3 minutes ordinary owner check. Top up incrementally only if needed.",
+      "phase": "measurement",
+      "prerequisites": [
+        "H-OIL-LEVEL"
+      ],
+      "id": "H-OIL-P01-STEP-11",
+      "component_id": "H-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. Owner underhood diagram p575 and GHH429277.",
+      "source_ids": [
+        "H-OFFLINE-18182",
+        "H-OM"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Dipstick; rag; funnel",
+      "completion_check": "Final reproducible level between marks, not above full.",
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18182",
+          "section": "1.5L engine oil level, GHH429289",
+          "finding": "P/N no load 3000 rpm until fan, engine OFF >3 min; dipstick between marks, low check leakage/add to upper mark."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,577–581 (PDF pp577,579–583)",
+          "finding": "Orange dipstick, API-certified 0W-20, check each refueling, level ground ~3 minutes; addition wait 3 min; dealer recommendation despite supplied oil/filter steps; quarter-turn slotted and Phillips cover fasteners; new washer 40 N·m, with filter 3.5 L, low oil pressure lamp extinguish within 5 s; stop if not."
+        }
+      ]
+    },
+    {
+      "action": "Restore service lid and hardware after leak check; safely lower if access required, clear tools, verify cap and dipstick seated. Collect and recycle used oil/filter; clean spills.",
+      "phase": "verification",
+      "record_fields": [
+        "quantity_added_l",
+        "filter_part",
+        "drain_torque_nm",
+        "leak_check",
+        "level_check"
+      ],
+      "id": "H-OIL-P01-STEP-12",
+      "component_id": "H-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. Owner underhood diagram p575 and GHH429277.",
+      "source_ids": [
+        "H-OFFLINE-18176",
+        "H-OM"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Cover tools; used-oil container",
+      "completion_check": "Cover/caps installed, tools cleared, vehicle grounded, waste retained for recycling.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18176",
+          "section": "1.5L oil replacement GHH429277–278",
+          "finding": "Warm 3000 rpm until fan, OFF; lift, lid, new washer 40 N·m, 3.2 L without /3.5 L with /4.0 L overhaul; >3 min engine run, level and leak check; on-cycle gauge reset, off-cycle HDS."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,577–581 (PDF pp577,579–583)",
+          "finding": "Orange dipstick, API-certified 0W-20, check each refueling, level ground ~3 minutes; addition wait 3 min; dealer recommendation despite supplied oil/filter steps; quarter-turn slotted and Phillips cover fasteners; new washer 40 N·m, with filter 3.5 L, low oil pressure lamp extinguish within 5 s; stop if not."
+        }
+      ]
+    },
+    {
+      "action": "Record actual service and indicated A/B; reset completed indicated item via gauge; if oil replaced outside Minder request factory 18176 calls for HDS individual-item reset. Do not erase unperformed services.",
+      "phase": "recordkeeping",
+      "prerequisites": [
+        "H-RESET"
+      ],
+      "id": "H-OIL-P01-STEP-13",
+      "component_id": "H-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. Owner underhood diagram p575 and GHH429277.",
+      "source_ids": [
+        "H-MM",
+        "H-OFFLINE-18176",
+        "H-OM"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service log; correct reset method",
+      "completion_check": "Actual work recorded; reset eligibility respected.",
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-MM",
+          "section": "US maintenance main items A/B, footnote 1",
+          "finding": "A oil only; B oil and filter plus inspections including fluid levels/condition; if no message more than 12 months after reset replace oil annually; not independent annual B/filter requirement."
+        },
+        {
+          "source_id": "H-OFFLINE-18176",
+          "section": "1.5L oil replacement GHH429277–278",
+          "finding": "Warm 3000 rpm until fan, OFF; lift, lid, new washer 40 N·m, 3.2 L without /3.5 L with /4.0 L overhaul; >3 min engine run, level and leak check; on-cycle gauge reset, off-cycle HDS."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp575,577–581 (PDF pp577,579–583)",
+          "finding": "Orange dipstick, API-certified 0W-20, check each refueling, level ground ~3 minutes; addition wait 3 min; dealer recommendation despite supplied oil/filter steps; quarter-turn slotted and Phillips cover fasteners; new washer 40 N·m, with filter 3.5 L, low oil pressure lamp extinguish within 5 s; stop if not."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Approved support; matching cover fasteners tool",
+      "Drain pan, gloves/eye protection, matching six-point drain socket",
+      "Calibrated torque wrench covering 40 N·m",
+      "Correct new washer; approved oil; funnel; rag",
+      "Filter wrench when required"
+    ],
+    "optional": [
+      "graduated jug",
+      "absorbent pads"
+    ],
+    "formal_measurement_only": [
+      "Qualified lift/work setup; Honda dealer service recommendation; HDS if off-cycle reset"
+    ],
+    "verify_on_vehicle": [
+      "Actual drain plug hex, washer and filter fitment; cover drive, support and leak-check access."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions.",
+    "part_catalog_candidates": [
+      {
+        "part": "94109-14000",
+        "description": "14 mm nominal drain washer",
+        "source_id": "H-TOOL-CATALOG-1",
+        "status": "2020–22 dealer catalog listing; confirm VIN fitment; not wrench size"
+      }
+    ]
+  },
+  "observation_fields": [
+    "oil_grade",
+    "quantity_added_l",
+    "filter_replaced",
+    "washer_replaced",
+    "drain_torque_nm",
+    "final_level",
+    "leak_status",
+    "reset_status",
+    "drained_l",
+    "added_l",
+    "plug_torque",
+    "washer",
+    "dipstick",
+    "leak"
+  ],
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY",
+    "SHARED-WASTE"
+  ],
+  "active_photo_requirement_ids": [
+    "H-OIL-PHOTO-ACTION",
+    "H-OIL-PHOTO-DETAIL1",
+    "H-OIL-PHOTO-DETAIL2",
+    "H-OIL-PHOTO-DETAIL3",
+    "H-OIL-PHOTO-DETAIL4",
+    "H-OIL-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Correct grade and measured level, drain/filter dry, cap installed, no warning.",
+    "developing_or_attention": "Unexpected drained amount, light seepage or damaged washer seat: investigate before release.",
+    "stop_or_professional": "Wrong drain, stripped plug, major leak or oil-pressure warning: stop engine, no driving.",
+    "misleading_appearances": "Dark oil not proof of failure; reference refill not guaranteed actual quantity.",
+    "inspection_limitations": "Warm-off level per exact vehicle; no dry-capacity fill.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "oil_grade",
+      "drained_l",
+      "added_l",
+      "plug_torque",
+      "washer",
+      "dipstick",
+      "leak"
+    ]
+  },
+  "completion_pass_status": "B06 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "oil_grade",
+      "drained_l",
+      "added_l",
+      "plug_torque",
+      "washer",
+      "dipstick",
+      "leak",
+      "quantity_added_l",
+      "filter_replaced",
+      "washer_replaced",
+      "drain_torque_nm",
+      "final_level",
+      "leak_status",
+      "reset_status"
+    ],
+    "required_outcome": "Actual required steps and measured final checks recorded; required leak/level test cannot be assumed.",
+    "final_checks": [
+      "Actual running leak check passed, no warning, engine OFF; defer if unsafe.",
+      "Cover/caps installed, tools cleared, vehicle grounded, waste retained for recycling.",
+      "Actual work recorded; reset eligibility respected."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "H-OIL-P01-STEP-02",
+      "H-OIL-P01-STEP-07",
+      "H-OIL-P01-STEP-09",
+      "H-OIL-P01-STEP-10",
+      "H-OIL-P01-STEP-13"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

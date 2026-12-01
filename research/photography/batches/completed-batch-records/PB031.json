@@ -1,0 +1,80 @@
+{
+  "batch_id": "PB031",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-COOL-LEVEL-PHOTO-LOC",
+    "T-COOL-LEVEL-PHOTO-ACCESS",
+    "T-COOL-LEVEL-PHOTO-OK",
+    "T-COOL-LEVEL-PHOTO-WARN",
+    "T-COOL-LEVEL-PHOTO-BAD",
+    "T-COOL-LEVEL-PHOTO-ACTION",
+    "T-COOL-LEVEL-PHOTO-FREEZE",
+    "T-COOL-LEVEL-PHOTO-REFRACT",
+    "T-COOL-LEVEL-PHOTO-RESERVOIR-MARK",
+    "H-COOL-LEVEL-PHOTO-LOC",
+    "H-COOL-LEVEL-PHOTO-ACCESS",
+    "H-COOL-LEVEL-PHOTO-OK",
+    "H-COOL-LEVEL-PHOTO-WARN",
+    "H-COOL-LEVEL-PHOTO-BAD",
+    "H-COOL-LEVEL-PHOTO-ACTION"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0262",
+    "PR0263",
+    "PR0264",
+    "PR0265",
+    "PR0266",
+    "PR0267",
+    "PR0268",
+    "PR0269"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-COOL-LEVEL-PHOTO-LOC",
+      "gap": "Exact overview and manual available, but the smaller engine tank is not unambiguously isolated from inverter and washer in photograph."
+    },
+    {
+      "requirement_id": "T-COOL-LEVEL-PHOTO-ACCESS",
+      "gap": "Exact overview and manual available, but the smaller engine tank is not unambiguously isolated from inverter and washer in photograph."
+    },
+    {
+      "requirement_id": "T-COOL-LEVEL-PHOTO-OK",
+      "gap": "No suitable verified real photograph of this condition found; targeted alternatives searched."
+    },
+    {
+      "requirement_id": "T-COOL-LEVEL-PHOTO-BAD",
+      "gap": "No suitable verified real photograph of this condition found; targeted alternatives searched."
+    },
+    {
+      "requirement_id": "T-COOL-LEVEL-PHOTO-FREEZE",
+      "gap": "Sample-placement and digital instrument display examples; no verified actual optical ethylene glycol reading from cold representative sample."
+    },
+    {
+      "requirement_id": "T-COOL-LEVEL-PHOTO-REFRACT",
+      "gap": "Sample-placement and digital instrument display examples; no verified actual optical ethylene glycol reading from cold representative sample."
+    },
+    {
+      "requirement_id": "T-COOL-LEVEL-PHOTO-RESERVOIR-MARK",
+      "gap": "Exact F/L diagram inspected; no legible actual installed tank mark photo."
+    },
+    {
+      "requirement_id": "H-COOL-LEVEL-PHOTO-OK",
+      "gap": "Candidate video only; no verified frame of normal midrange or empty tank."
+    },
+    {
+      "requirement_id": "H-COOL-LEVEL-PHOTO-BAD",
+      "gap": "Candidate video only; no verified frame of normal midrange or empty tank."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "title": "Accelerator pedal function",
+  "group": 6,
+  "location": "Driver footwell, accelerator pedal and mat",
+  "tools": "Vehicle controls; no hand tools needed for basic check",
+  "steps": [
+    "Secure on level ground in P with power fully OFF; remove anything loose in driver footwell and check mat anchors.",
+    "Press and release accelerator through its full travel with hybrid stopped in P. Feel for uneven resistance, scraping, catching or delayed return. Check unobstructed return without help.",
+    "If pedal binds or does not return freely, do not power the vehicle on for a test; remove a loose mat if responsible, otherwise obtain service."
+  ],
+  "acceptable": "Smooth return and unobstructed travel",
+  "developing": "Uneven effort or sticky movement",
+  "stop": "Pedal hangs, catches or fails to return",
+  "measurement": "Qualitative; no numerical force limit",
+  "unresolved": "No outstanding research dependency for the described scope. Abnormal findings require appropriate follow-up.",
+  "kind": "inspection",
+  "suitability": "owner visual/function check",
+  "consumables": "None",
+  "access": "Hard level surface; follow specific power state and access in steps; no unsupported underbody access.",
+  "id": "T-ACCEL-PEDAL-P01",
+  "operation_id": "T-ACCEL-PEDAL",
+  "component_id": "T-ACCEL-PEDAL-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "T-OM",
+    "T-OFFLINE-24603"
+  ],
+  "vehicle_specific_evidence": "Relevant manufacturer owner guidance and offline factory article identified in source register.",
+  "verification": "systematic_batch_B15_completed",
+  "execution_readiness": "owner_visual_or_function_check",
+  "schedule": "Toyota general owner maintenance p430/433–435; no standalone fixed mileage interval.",
+  "purpose": "Accelerator pedal function",
+  "preparation": "Vehicle OFF, mat clear and secure.",
+  "final_checks": [
+    "Pedal moves and returns freely without obstruction."
+  ],
+  "common_mistakes": [
+    "Testing accelerator with hybrid READY",
+    "ignoring mat interference."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-ACCEL-PEDAL-I01",
+  "scope_class": "manufacturer_general_owner_care",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Secure on level ground in P with power fully OFF; remove anything loose in driver footwell and check mat anchors.",
+      "phase": "action",
+      "id": "T-ACCEL-PEDAL-P01-STEP-01",
+      "component_id": "T-ACCEL-PEDAL-C01",
+      "location": "Driver footwell, accelerator pedal and mat",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B15 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "P and fully stopped hybrid for pedal test; never start/READY to investigate binding.",
+      "record_fields": [],
+      "legacy_step_id": "T-ACCEL-PEDAL-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp24–25 illustrated",
+          "finding": "Correct model/year driver mat, hooks through eyelets, turn upper knobs and align marks; all clips, no stacking/reversed mat; P, hybrid stopped, full pedal depression."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp430,433–436",
+          "finding": "Ongoing general maintenance: accelerator, P mechanism, headrests, indicators/buzzers, seatbelts, seats, doors/trunk and hood; report abnormality to qualified service."
+        }
+      ]
+    },
+    {
+      "action": "Press and release accelerator through its full travel with hybrid stopped in P. Feel for uneven resistance, scraping, catching or delayed return. Check unobstructed return without help.",
+      "phase": "action",
+      "id": "T-ACCEL-PEDAL-P01-STEP-01-02",
+      "component_id": "T-ACCEL-PEDAL-C01",
+      "location": "Driver footwell, accelerator pedal and mat",
+      "source_ids": [
+        "T-OFFLINE-24603",
+        "T-OM"
+      ],
+      "source_granularity": "B15 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "P and fully stopped hybrid for pedal test; never start/READY to investigate binding.",
+      "record_fields": [],
+      "legacy_step_id": "T-ACCEL-PEDAL-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Accelerator pedal / floor mats",
+          "finding": "Pedal smooth, no uneven resistance/sticking; correct mat installed."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp24–25 illustrated",
+          "finding": "Correct model/year driver mat, hooks through eyelets, turn upper knobs and align marks; all clips, no stacking/reversed mat; P, hybrid stopped, full pedal depression."
+        }
+      ]
+    },
+    {
+      "action": "If pedal binds or does not return freely, do not power the vehicle on for a test; remove a loose mat if responsible, otherwise obtain service.",
+      "phase": "decision",
+      "id": "T-ACCEL-PEDAL-P01-STEP-02",
+      "component_id": "T-ACCEL-PEDAL-C01",
+      "location": "Driver footwell, accelerator pedal and mat",
+      "source_ids": [
+        "T-OFFLINE-24603",
+        "T-OM"
+      ],
+      "source_granularity": "B15 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Verify actual final outcome; record abnormality and any unresolved access.",
+      "prerequisites": [],
+      "precaution": "P and fully stopped hybrid for pedal test; never start/READY to investigate binding.",
+      "record_fields": [],
+      "legacy_step_id": "T-ACCEL-PEDAL-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Accelerator pedal / floor mats",
+          "finding": "Pedal smooth, no uneven resistance/sticking; correct mat installed."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp24–25 illustrated",
+          "finding": "Correct model/year driver mat, hooks through eyelets, turn upper knobs and align marks; all clips, no stacking/reversed mat; P, hybrid stopped, full pedal depression."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Vehicle controls; no hand tools needed for basic check"
+    ],
+    "optional": [
+      "Flashlight for obscured area"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "T-ACCEL-PEDAL-PHOTO-ACTION",
+    "T-ACCEL-PEDAL-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Smooth travel and immediate return; pedal clear of mat.",
+    "developing_or_attention": "Scraping, inconsistent force or mat edge close to pedal.",
+    "stop_or_professional": "Pedal catches or fails to return: no driving.",
+    "misleading_appearances": "A firm return spring is not binding by itself.",
+    "inspection_limitations": "No outstanding research dependency for the described scope. Abnormal findings require appropriate follow-up. Stationary OFF test does not prove electronic sensor function.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "pedal_return",
+      "interference",
+      "observed"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Park on level ground, power OFF, verify mat anchored and clear. Press and release accelerator gently by hand/foot; observe smooth movement, no binding or uneven resistance. Do not run hybrid system for this check.",
+      "phase": "action",
+      "id": "T-ACCEL-PEDAL-P01-STEP-01",
+      "component_id": "T-ACCEL-PEDAL-C01",
+      "location": "Driver footwell, accelerator pedal and mat",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "If obstruction or pedal sticking, do not drive until corrected.",
+      "phase": "action",
+      "id": "T-ACCEL-PEDAL-P01-STEP-02",
+      "component_id": "T-ACCEL-PEDAL-C01",
+      "location": "Driver footwell, accelerator pedal and mat",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "pedal_return",
+    "interference",
+    "observed"
+  ],
+  "completion_pass_status": "B15 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "pedal_return",
+      "interference",
+      "observed"
+    ],
+    "required_outcome": "Perform actual applicable operation and all required observations/checks; record omissions, abnormalities and legitimate nonapplicability rather than claiming satisfactory.",
+    "final_checks": [
+      "Pedal moves and returns freely without obstruction."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

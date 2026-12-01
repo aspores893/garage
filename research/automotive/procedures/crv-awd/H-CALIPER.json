@@ -1,0 +1,368 @@
+{
+  "title": "Caliper and visible brake hardware",
+  "group": 1,
+  "location": "At each wheel hub, caliper straddles rotor; rear calipers have EPB actuators. Inspect outer housing, visible slide boots, dust boot if accessible, hose union/bleed screw and pad support hardware.",
+  "tools": "Light, mirror",
+  "steps": [
+    "Identify caliper housing bridging disc, slide-pin boots, bracket-to-knuckle mounting bolts, hose connection and bleeder. Rear assemblies include electric parking brake actuator.",
+    "Secure cool vehicle OFF on level surface; use verified wheel access. Do not actuate brake pedal or parking brake during exposed inspection. Avoid dust and compressed air.",
+    "Observe housing, boots, bracket and connection: wet hydraulic fluid, cracks, torn/displaced rubber, missing hardware or clips, uneven pad wear. Surface casting rust alone does not establish internal seizure.",
+    "Hydraulic leakage, loose caliper or compromised braking: stop, tow or arrange safe professional evaluation. Torn boots, damaged clips or asymmetric pad wear need timely evaluation; an intact exterior does not prove piston/slide function.",
+    "Code B additionally calls for mounting bolt tightness. Qualified technician matches exact bracket and body fasteners to diagrams; front body 50 N·m, bracket 137 N·m; rear body 23 N·m, bracket 108 N·m. Rear bracket bolts carry replacement marking if removed. Do not loosen/remove bolts merely to inspect or apply torque to unknown hardware; use appropriate tools and actual fastener identification. Record mounting-bolt check independently. Restore any wheel access and verify brake function before release."
+  ],
+  "acceptable": "Dry housing, intact visible boots and secure hardware; no unusual drag or uneven pad wear.",
+  "developing": "Damaged boots, corrosion around guides or unequal inner/outer pad wear.",
+  "stop": "Brake fluid leakage, loose caliper, obvious mechanical damage or loss of braking: stop driving until evaluated.",
+  "measurement": "Honda bracket mount torque front 137 N·m, rear 108 N·m; body/slide fasteners front 50 N·m, rear 23 N·m. Exact fastener identity and shop tightness check; do not disassemble merely to check.",
+  "unresolved": "Actual assembly/fitment and safe access on vehicle; qualified technician for required inaccessible readings and formal brake measurement or mounting-bolt tightness check.",
+  "kind": "inspection",
+  "suitability": "beginner visual",
+  "consumables": "None for routine check. Rear mounting bolts are replacement-marked if removed by qualified technician; no planned removal.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "H-CALIPER-P01",
+  "operation_id": "H-CALIPER",
+  "component_id": "H-CALIPER-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OFFLINE-17498",
+    "H-OFFLINE-17537",
+    "H-OFFLINE-17543",
+    "H-OFFLINE-17445",
+    "H-OFFLINE-19968",
+    "H-OFFLINE-19969",
+    "H-OFFLINE-17509",
+    "H-OFFLINE-17594"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-17498. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B04_completed_with_external_dependencies",
+  "execution_readiness": "owner_external_visual; technician_if_abnormal",
+  "schedule": {
+    "codes": [
+      "B"
+    ],
+    "has_exception": false,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "Honda B: Pad/disc thickness, damage and cracks; caliper damage, leaks and tightness of mounting bolts."
+  },
+  "purpose": "Caliper and visible brake hardware to maintain intended function and document condition or completed service.",
+  "preparation": "Cool vehicle, safe grounded or verified support, light/mirror; do not operate exposed brakes. Avoid brake dust; no compressed air.",
+  "final_checks": [
+    "Each corner and visible boot/hardware condition recorded; unresolved leak/looseness referred; any removed wheels restored and torqued.",
+    "Required caliper mounting-bolt tightness check recorded separately for B."
+  ],
+  "common_mistakes": [
+    "Rust on outer casting is not necessarily internal corrosion",
+    "Treating unobserved areas as satisfactory",
+    "Performing removal or tightening not required for inspection"
+  ],
+  "specification_ids": [
+    "H-CALIPER-SPEC-1",
+    "H-CALIPER-SPEC-2",
+    "H-CALIPER-SPEC-3",
+    "H-CALIPER-SPEC-4"
+  ],
+  "inspection_criteria_id": "H-CALIPER-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "With wheel removed using H-LIFT, illuminate caliper outer body and inboard face with mirror. Check for wet brake fluid around hose joint, bleeder and piston dust boot; do not loosen anything.",
+    "Check slide-pin rubber boots for tears, detachment or obvious deformation; check caliper bracket for damage, visible loose hardware and pads for unequal wear. Inspect rear EPB connector and actuator housing externally.",
+    "Do not retract pistons, apply EPB maintenance mode, or dismantle a caliper during routine B inspection. Abnormal drag, hot wheel, fluid leak or uneven pad wear requires qualified evaluation."
+  ],
+  "guided_steps": [
+    {
+      "action": "Identify caliper housing bridging disc, slide-pin boots, bracket-to-knuckle mounting bolts, hose connection and bleeder. Rear assemblies include electric parking brake actuator.",
+      "phase": "inspection",
+      "tool": "Light; mirror",
+      "id": "H-CALIPER-P01-STEP-01",
+      "component_id": "H-CALIPER-C01",
+      "location": "At each wheel hub, caliper straddles rotor; rear calipers have EPB actuators. Inspect outer housing, visible slide boots, dust boot if accessible, hose union/bleed screw and pad support hardware.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-19968",
+        "H-OFFLINE-19969",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-CALIPER-PHOTO-LOC"
+      ],
+      "completion_check": "Housing and visible hardware identified per corner.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "Maintenance Main Items (KA), B",
+          "finding": "Pad/disc thickness, damage and cracks; caliper damage, leaks and tightness of mounting bolts."
+        },
+        {
+          "source_id": "H-OFFLINE-19968",
+          "section": "GHH423084 and GHH423085",
+          "finding": "Front body/slide bolt 50 N·m; bracket-to-knuckle 137 N·m."
+        },
+        {
+          "source_id": "H-OFFLINE-19969",
+          "section": "GHH423086 and GHH423087",
+          "finding": "Rear body/slide bolt 23 N·m; bracket mount 108 N·m, replace symbol on mounting bolts if removed."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Secure cool vehicle OFF on level surface; use verified wheel access. Do not actuate brake pedal or parking brake during exposed inspection. Avoid dust and compressed air.",
+      "phase": "safety_gate",
+      "prerequisites": [
+        "H-LIFT"
+      ],
+      "id": "H-CALIPER-P01-STEP-02",
+      "component_id": "H-CALIPER-C01",
+      "location": "At each wheel hub, caliper straddles rotor; rear calipers have EPB actuators. Inspect outer housing, visible slide boots, dust boot if accessible, hose union/bleed screw and pad support hardware.",
+      "source_ids": [
+        "H-OFFLINE-17509",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Approved support; light",
+      "completion_check": "Safe access or shop selected.",
+      "precaution": "Secure cool vehicle OFF on level surface; use verified wheel access. Do not actuate brake pedal or parking brake during exposed inspection. Avoid dust and compressed air.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17509",
+          "section": "Handling the Brake Parts",
+          "finding": "Avoid dust/compressed air; clean friction surfaces, prevent contamination; hang caliper if removed, never by hose; check hose after reassembly."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Observe housing, boots, bracket and connection: wet hydraulic fluid, cracks, torn/displaced rubber, missing hardware or clips, uneven pad wear. Surface casting rust alone does not establish internal seizure.",
+      "phase": "inspection",
+      "tool": "Flashlight; mirror",
+      "record_fields": [
+        "component_position",
+        "condition",
+        "observed_area"
+      ],
+      "id": "H-CALIPER-P01-STEP-03",
+      "component_id": "H-CALIPER-C01",
+      "location": "At each wheel hub, caliper straddles rotor; rear calipers have EPB actuators. Inspect outer housing, visible slide boots, dust boot if accessible, hose union/bleed screw and pad support hardware.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-17509",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-CALIPER-PHOTO-WARN",
+        "H-CALIPER-PHOTO-BAD",
+        "H-CALIPER-PHOTO-ACCESS"
+      ],
+      "completion_check": "Condition/coverage of each corner recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "Maintenance Main Items (KA), B",
+          "finding": "Pad/disc thickness, damage and cracks; caliper damage, leaks and tightness of mounting bolts."
+        },
+        {
+          "source_id": "H-OFFLINE-17509",
+          "section": "Handling the Brake Parts",
+          "finding": "Avoid dust/compressed air; clean friction surfaces, prevent contamination; hang caliper if removed, never by hose; check hose after reassembly."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Hydraulic leakage, loose caliper or compromised braking: stop, tow or arrange safe professional evaluation. Torn boots, damaged clips or asymmetric pad wear need timely evaluation; an intact exterior does not prove piston/slide function.",
+      "phase": "decision",
+      "record_fields": [
+        "unobserved_reason",
+        "disposition"
+      ],
+      "id": "H-CALIPER-P01-STEP-04",
+      "component_id": "H-CALIPER-C01",
+      "location": "At each wheel hub, caliper straddles rotor; rear calipers have EPB actuators. Inspect outer housing, visible slide boots, dust boot if accessible, hose union/bleed screw and pad support hardware.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Abnormal severity and unobserved areas recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "Maintenance Main Items (KA), B",
+          "finding": "Pad/disc thickness, damage and cracks; caliper damage, leaks and tightness of mounting bolts."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Code B additionally calls for mounting bolt tightness. Qualified technician matches exact bracket and body fasteners to diagrams; front body 50 N·m, bracket 137 N·m; rear body 23 N·m, bracket 108 N·m. Rear bracket bolts carry replacement marking if removed. Do not loosen/remove bolts merely to inspect or apply torque to unknown hardware; use appropriate tools and actual fastener identification. Record mounting-bolt check independently. Restore any wheel access and verify brake function before release.",
+      "phase": "verification",
+      "id": "H-CALIPER-P01-STEP-05",
+      "component_id": "H-CALIPER-C01",
+      "location": "At each wheel hub, caliper straddles rotor; rear calipers have EPB actuators. Inspect outer housing, visible slide boots, dust boot if accessible, hose union/bleed screw and pad support hardware.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-19968",
+        "H-OFFLINE-19969",
+        "H-OFFLINE-17594",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [
+        "H-CALIPER-SPEC-1",
+        "H-CALIPER-SPEC-2",
+        "H-CALIPER-SPEC-3",
+        "H-CALIPER-SPEC-4"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Qualified torque wrench/appropriate socket if required",
+      "completion_check": "Required hardware check recorded, no loose/leaking component or missing check.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "Maintenance Main Items (KA), B",
+          "finding": "Pad/disc thickness, damage and cracks; caliper damage, leaks and tightness of mounting bolts."
+        },
+        {
+          "source_id": "H-OFFLINE-19968",
+          "section": "GHH423084 and GHH423085",
+          "finding": "Front body/slide bolt 50 N·m; bracket-to-knuckle 137 N·m."
+        },
+        {
+          "source_id": "H-OFFLINE-19969",
+          "section": "GHH423086 and GHH423087",
+          "finding": "Rear body/slide bolt 23 N·m; bracket mount 108 N·m, replace symbol on mounting bolts if removed."
+        },
+        {
+          "source_id": "H-OFFLINE-17594",
+          "section": "Symbols",
+          "finding": "Replace marking; torque N·m (kgf·m, lbf·ft)."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "flashlight",
+      "inspection mirror"
+    ],
+    "optional": [
+      "camera"
+    ],
+    "formal_measurement_only": [
+      "Qualified technician and calibrated torque wrench(s) covering 23–137 N·m as applicable, exact fastener diagram and matching socket. Do not remove fasteners for routine inspection."
+    ],
+    "verify_on_vehicle": [
+      "Actual brake assembly and visibility; correct access and measuring tool range; shop for unverified access."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "component_position",
+    "observed_area",
+    "condition",
+    "unobserved_reason",
+    "disposition"
+  ],
+  "service_paths": {
+    "owner": "Accessible visual condition only.",
+    "professional": "Required mounting-bolt tightness check and any defects; no caliper rebuild."
+  },
+  "condition_assessment": {
+    "normal": "Dry housing, seated hardware",
+    "acceptable_wear": "Surface rust on casting",
+    "developing_or_attention": "Boot deterioration or uneven pad wear",
+    "prompt_professional": "Suspected sticking, damaged boots or clips",
+    "do_not_drive": "Hydraulic leakage, loose caliper or impaired braking; tow",
+    "misleading_appearances": "Rust on outer casting is not necessarily internal corrosion",
+    "inspection_limitations": "Actual assembly/fitment and safe access on vehicle; qualified technician for required inaccessible readings and formal brake measurement or mounting-bolt tightness check."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "H-CALIPER-PHOTO-ACCESS",
+    "H-CALIPER-PHOTO-BAD",
+    "H-CALIPER-PHOTO-BOOT",
+    "H-CALIPER-PHOTO-EPB",
+    "H-CALIPER-PHOTO-INNER",
+    "H-CALIPER-PHOTO-LOC",
+    "H-CALIPER-PHOTO-OK",
+    "H-CALIPER-PHOTO-WARN"
+  ],
+  "completion_pass_status": "B04 criterion-level evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "component_position",
+      "observed_area",
+      "condition",
+      "unobserved_reason",
+      "disposition"
+    ],
+    "required_outcome": "Actual manufacturer-required checks completed through suitable owner or professional path; inaccessible/required unmeasured checks remain pending.",
+    "final_checks": [
+      "Each corner and visible boot/hardware condition recorded; unresolved leak/looseness referred; any removed wheels restored and torqued.",
+      "Required caliper mounting-bolt tightness check recorded separately for B."
+    ],
+    "if_unobserved": "Record not inspected/not measured; required manufacturer check stays pending.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility.",
+    "factory_B_gate": "US factory KA 17445 details the required check. Basic accessible visual preview does not satisfy hidden or required formal measurements/fastener checks."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "H-CALIPER-P01-STEP-05"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "id": "SB002",
+  "subject": "Rotation action",
+  "applicability": "Universal technique with exact specifications separate",
+  "requirement_ids": [
+    "T-ROTATE-PHOTO-ACTION",
+    "H-ROTATE-PHOTO-ACTION"
+  ],
+  "status": "Verified — targeted pass complete",
+  "items": [
+    {
+      "requirement_id": "T-ROTATE-PHOTO-ACTION",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Torque setting and tool calibration not visible; no OEM wheel seat identification.",
+      "initial_batch_id": "PB009",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by appropriate general educational photographs",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0377",
+        "PR0378",
+        "PR0379",
+        "PR0380",
+        "PR0381"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-ROTATE-PHOTO-ACTION",
+        "batch_id": "PB009",
+        "priority": "P1",
+        "operation_id": "T-ROTATE",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Tire rotation key action or measurement",
+              "Tool contact or reading shown with context"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-ROTATE.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0075",
+              "PR0077"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0075: Socket on one of five fasteners, white star arrows numbered 1–5.",
+              "PR0077: Socket extended into mounted alloy wheel fastener, tire on ground."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Socket on one of five fasteners, white star arrows numbered 1–5.",
+              "Socket extended into mounted alloy wheel fastener, tire on ground."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Owner-approved universal passenger-vehicle component or technique example; not an exact fitment or location claim."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Socket on one of five fasteners, white star arrows numbered 1–5.",
+              "Socket extended into mounted alloy wheel fastener, tire on ground."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic sequence only; wrench type and OEM seat geometry not confirmed.",
+              "Torque setting and tool calibration not visible; no OEM wheel seat identification."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0048",
+              "PS0073"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://s2-autoesporte.glbimg.com/bWYNHDXqAoB5jqzo0FpwlPPBFK4%3D/0x0%3A940x628/1000x0/smart/filters%3Astrip_icc%28%29/i.s3.glbimg.com/v1/AUTH_cf9d035bf26b4646b105bd958f32089d/internal_photos/bs/2020/3/4/grvTtPSPaTnrEYA3iUTQ/2020-04-17-troca-pneu-sequencia-parafuso.jpg",
+              "https://la-cle-dynamometrique.fr/cdn/shop/articles/2_4b53b58d-fecd-4bfa-bf6f-eb7beb5c9ba9.webp?v=1772838692&width=1500"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "Five lug fasteners star pattern — https://autoesporte.globo.com/servicos/noticia/2020/04/por-que-alguns-carros-tem-tres-quatro-ou-cinco-parafusos-na-roda.ghtml",
+              "Socket wrench contacting mounted wheel — https://la-cle-dynamometrique.fr/blogs/guide-et-conseils/changer-ses-pneus-soi-meme-le-couple-de-serrage-des-boulons-de-roue",
+              "PR0075",
+              "PR0077"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0075",
+              "PR0077"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "PR0075",
+              "PR0077",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0075",
+          "PR0077"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Five lug fasteners star pattern — https://autoesporte.globo.com/servicos/noticia/2020/04/por-que-alguns-carros-tem-tres-quatro-ou-cinco-parafusos-na-roda.ghtml",
+          "Socket wrench contacting mounted wheel — https://la-cle-dynamometrique.fr/blogs/guide-et-conseils/changer-ses-pneus-soi-meme-le-couple-de-serrage-des-boulons-de-roue"
+        ],
+        "remaining_gap": "Torque setting and tool calibration not visible; no OEM wheel seat identification.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "H-ROTATE-PHOTO-ACTION",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Torque setting and tool calibration not visible; no OEM wheel seat identification.",
+      "initial_batch_id": "PB009",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by appropriate general educational photographs",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0377",
+        "PR0378",
+        "PR0379",
+        "PR0380",
+        "PR0381"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-ROTATE-PHOTO-ACTION",
+        "batch_id": "PB009",
+        "priority": "P1",
+        "operation_id": "H-ROTATE",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Tire rotation key action or measurement",
+              "Tool contact or reading shown with context"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-ROTATE.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0075",
+              "PR0077"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0075: Socket on one of five fasteners, white star arrows numbered 1–5.",
+              "PR0077: Socket extended into mounted alloy wheel fastener, tire on ground."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Socket on one of five fasteners, white star arrows numbered 1–5.",
+              "Socket extended into mounted alloy wheel fastener, tire on ground."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Owner-approved universal passenger-vehicle component or technique example; not an exact fitment or location claim."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Socket on one of five fasteners, white star arrows numbered 1–5.",
+              "Socket extended into mounted alloy wheel fastener, tire on ground."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Generic sequence only; wrench type and OEM seat geometry not confirmed.",
+              "Torque setting and tool calibration not visible; no OEM wheel seat identification."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0048",
+              "PS0073"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://s2-autoesporte.glbimg.com/bWYNHDXqAoB5jqzo0FpwlPPBFK4%3D/0x0%3A940x628/1000x0/smart/filters%3Astrip_icc%28%29/i.s3.glbimg.com/v1/AUTH_cf9d035bf26b4646b105bd958f32089d/internal_photos/bs/2020/3/4/grvTtPSPaTnrEYA3iUTQ/2020-04-17-troca-pneu-sequencia-parafuso.jpg",
+              "https://la-cle-dynamometrique.fr/cdn/shop/articles/2_4b53b58d-fecd-4bfa-bf6f-eb7beb5c9ba9.webp?v=1772838692&width=1500"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "Five lug fasteners star pattern — https://autoesporte.globo.com/servicos/noticia/2020/04/por-que-alguns-carros-tem-tres-quatro-ou-cinco-parafusos-na-roda.ghtml",
+              "Socket wrench contacting mounted wheel — https://la-cle-dynamometrique.fr/blogs/guide-et-conseils/changer-ses-pneus-soi-meme-le-couple-de-serrage-des-boulons-de-roue",
+              "PR0075",
+              "PR0077"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0075",
+              "PR0077"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "PR0075",
+              "PR0077",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0075",
+          "PR0077"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Five lug fasteners star pattern — https://autoesporte.globo.com/servicos/noticia/2020/04/por-que-alguns-carros-tem-tres-quatro-ou-cinco-parafusos-na-roda.ghtml",
+          "Socket wrench contacting mounted wheel — https://la-cle-dynamometrique.fr/blogs/guide-et-conseils/changer-ses-pneus-soi-meme-le-couple-de-serrage-des-boulons-de-roue"
+        ],
+        "remaining_gap": "Torque setting and tool calibration not visible; no OEM wheel seat identification.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    }
+  ],
+  "search_attempts": [
+    "Tire Rack actual lug socket and torque wrench contact photo inspected; manufacturer TEKTON actual scale close-up inspected.",
+    "Bridgestone actual gauge at valve inspected. ATEQ labeled tire and Auto Eder gauge placement inspected in SB001. Existing PR0075 shows five-lug star sequence.",
+    "Combined educational sequence covers per-wheel pressure, three readings and final torque technique. Exact torque specifications and source remain separate in mechanical research, actual tool calibration and owner measurements require physical confirmation."
+  ],
+  "verification": {
+    "all_items_addressed": true,
+    "actual_visuals_reviewed": true,
+    "original_research_preserved": true,
+    "no_adequate_requirements_reopened": true,
+    "residual_gaps_preserved": true
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "batch_id": "PB018",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-OIL-FILTER-PHOTO-LOC",
+    "T-OIL-FILTER-PHOTO-ACCESS",
+    "T-OIL-FILTER-PHOTO-ACTION",
+    "T-OIL-FILTER-PHOTO-DETAIL1",
+    "T-OIL-FILTER-PHOTO-DETAIL2",
+    "H-OIL-FILTER-PHOTO-LOC",
+    "H-OIL-FILTER-PHOTO-ACCESS",
+    "H-OIL-FILTER-PHOTO-ACTION",
+    "H-OIL-FILTER-PHOTO-DETAIL1",
+    "H-OIL-FILTER-PHOTO-DETAIL2"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0133",
+    "PR0134",
+    "PR0138",
+    "PR0140",
+    "PR0142",
+    "PR0143",
+    "PR0144",
+    "PR0145",
+    "PR0146",
+    "PR0147",
+    "PR0148",
+    "PR0149"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-OIL-FILTER-PHOTO-LOC",
+      "gap": "Conventional A25A-FKS pan view is supplementary; A25A-FXS installed filter landmark photo not verified."
+    },
+    {
+      "requirement_id": "T-OIL-FILTER-PHOTO-ACCESS",
+      "gap": "Exact under-cover diagram identifies screws; actual hybrid access photo unavailable."
+    },
+    {
+      "requirement_id": "T-OIL-FILTER-PHOTO-ACTION",
+      "gap": "Rotation reference and generic cup engagement are visible, but not actual installed tool contact with vehicle clearance."
+    },
+    {
+      "requirement_id": "T-OIL-FILTER-PHOTO-DETAIL1",
+      "gap": "Cup wrench engagement is visible on a bench and Toyota SST number is verified; installed tool contact with exact filter is missing."
+    },
+    {
+      "requirement_id": "H-OIL-FILTER-PHOTO-LOC",
+      "gap": "Honda factory filter drawing shows lower location; exact real photo unavailable."
+    },
+    {
+      "requirement_id": "H-OIL-FILTER-PHOTO-ACCESS",
+      "gap": "1.5T factory under-cover diagram; actual installed access photo not verified."
+    },
+    {
+      "requirement_id": "H-OIL-FILTER-PHOTO-ACTION",
+      "gap": "Rotation reference and generic cup engagement are visible, but not actual installed tool contact with vehicle clearance."
+    },
+    {
+      "requirement_id": "H-OIL-FILTER-PHOTO-DETAIL1",
+      "gap": "Cup wrench engagement is visible on a bench and Toyota SST number is verified; installed tool contact with exact filter is missing."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

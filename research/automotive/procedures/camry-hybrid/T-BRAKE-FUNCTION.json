@@ -1,0 +1,269 @@
+{
+  "title": "Service brake operation",
+  "group": 1,
+  "location": "Driver brake pedal and vehicle response",
+  "tools": "Vehicle controls; no hand tools needed for basic check",
+  "steps": [
+    "While stationary on level ground in P with parking brake applied, verify brake warning indicators, pedal response and booster operation before moving. If unsafe symptoms present, do not attempt a road test.",
+    "Only if safe to drive, make a gentle low-speed stop in a clear controlled area during ordinary driving. Observe effective slowing, straight tracking, no unusual pull, vibration, scraping, spongy pedal or excessive pedal travel. No emergency stopping-distance or hard-braking experiment.",
+    "If braking degraded or warning appears, stop safely and arrange professional evaluation/tow. Normal gentle stop is not a formal performance test or proof of hidden components. Record result."
+  ],
+  "acceptable": "Normal stopping without pull or abnormal pedal",
+  "developing": "New noise, pull or vibration",
+  "stop": "Reduced stopping, sinking pedal or warning",
+  "measurement": "Qualitative observation only, no stopping-distance specification or quantitative road test.",
+  "unresolved": "No independent research gap; actual safe driving conditions and observed response checked during service.",
+  "kind": "inspection",
+  "suitability": "owner visual/function check",
+  "consumables": "No routine replacement parts for inspection; damaged/leaking component professionally evaluated.",
+  "access": "Hard level surface; follow specific power state and access in steps; no unsupported underbody access.",
+  "id": "T-BRAKE-FUNCTION-P01",
+  "operation_id": "T-BRAKE-FUNCTION",
+  "component_id": "T-BRAKE-FUNCTION-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "T-OM",
+    "T-OFFLINE-24603",
+    "GEN"
+  ],
+  "vehicle_specific_evidence": "Relevant manufacturer owner guidance and offline factory article identified in source register.",
+  "verification": "systematic_batch_B05_completed",
+  "execution_readiness": "owner_observation",
+  "schedule": "Toyota ongoing general owner brake function checks, not standalone fixed interval.",
+  "purpose": "Service brake operation",
+  "preparation": "Before driving check warnings and pedal; use safe controlled low-speed space only.",
+  "final_checks": [
+    "Safe stationary and normal gentle-stop behavior; no warning, pull or abnormal pedal; if unsafe before test, do not drive."
+  ],
+  "common_mistakes": [
+    "Performing hard brake test on road",
+    "ignoring warning or pull."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-BRAKE-FUNCTION-I01",
+  "scope_class": "manufacturer_general_owner_care",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "While stationary on level ground in P with parking brake applied, verify brake warning indicators, pedal response and booster operation before moving. If unsafe symptoms present, do not attempt a road test.",
+      "phase": "safety_gate",
+      "id": "T-BRAKE-FUNCTION-P01-STEP-01",
+      "component_id": "T-BRAKE-FUNCTION-C01",
+      "location": "Driver brake pedal and vehicle response",
+      "source_ids": [
+        "T-OFFLINE-24603",
+        "T-OM",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "No brake warning or abnormal pedal; safe to proceed.",
+      "prerequisites": [],
+      "precaution": "While stationary on level ground in P with parking brake applied, verify brake warning indicators, pedal response and booster operation before moving. If unsafe symptoms present, do not attempt a road test.",
+      "record_fields": [],
+      "legacy_step_id": "T-BRAKE-FUNCTION-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Inside vehicle: Brake Pedal, Brakes, Parking Brake",
+          "finding": "Owner checks pedal smoothness, reserve/free play, READY booster and warning indicator; no pull during braking; EPB alone holds on slight grade."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp433–435, 449, 561",
+          "finding": "General maintenance and fluid/pedal checks; reservoir MIN/MAX, DOT3 owner addition; DOT3 or DOT4 specification p561; level can vary with accumulator and pad wear."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    },
+    {
+      "action": "Only if safe to drive, make a gentle low-speed stop in a clear controlled area during ordinary driving. Observe effective slowing, straight tracking, no unusual pull, vibration, scraping, spongy pedal or excessive pedal travel. No emergency stopping-distance or hard-braking experiment.",
+      "phase": "inspection",
+      "id": "T-BRAKE-FUNCTION-P01-STEP-01-02",
+      "component_id": "T-BRAKE-FUNCTION-C01",
+      "location": "Driver brake pedal and vehicle response",
+      "source_ids": [
+        "T-OFFLINE-24603",
+        "T-OM",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Ordinary stop response observed safely.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-BRAKE-FUNCTION-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Inside vehicle: Brake Pedal, Brakes, Parking Brake",
+          "finding": "Owner checks pedal smoothness, reserve/free play, READY booster and warning indicator; no pull during braking; EPB alone holds on slight grade."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp433–435, 449, 561",
+          "finding": "General maintenance and fluid/pedal checks; reservoir MIN/MAX, DOT3 owner addition; DOT3 or DOT4 specification p561; level can vary with accumulator and pad wear."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    },
+    {
+      "action": "If braking degraded or warning appears, stop safely and arrange professional evaluation/tow. Normal gentle stop is not a formal performance test or proof of hidden components. Record result.",
+      "phase": "verification",
+      "id": "T-BRAKE-FUNCTION-P01-STEP-02",
+      "component_id": "T-BRAKE-FUNCTION-C01",
+      "location": "Driver brake pedal and vehicle response",
+      "source_ids": [
+        "T-OFFLINE-24603",
+        "T-OM",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Observed outcome recorded; unsafe case referred.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-BRAKE-FUNCTION-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Inside vehicle: Brake Pedal, Brakes, Parking Brake",
+          "finding": "Owner checks pedal smoothness, reserve/free play, READY booster and warning indicator; no pull during braking; EPB alone holds on slight grade."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp433–435, 449, 561",
+          "finding": "General maintenance and fluid/pedal checks; reservoir MIN/MAX, DOT3 owner addition; DOT3 or DOT4 specification p561; level can vary with accumulator and pad wear."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [],
+    "optional": [
+      "Flashlight for obscured area"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "T-BRAKE-FUNCTION-PHOTO-ACTION",
+    "T-BRAKE-FUNCTION-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Predictable response, no pull, scrape or warning.",
+    "developing_or_attention": "New noise, minor vibration or changing feel: prompt inspection.",
+    "stop_or_professional": "Reduced stopping, pedal sinks or warning: stop safely, no driving until evaluated.",
+    "misleading_appearances": "Regenerative braking transition can change feel; not a reason to dismiss persistent symptoms.",
+    "inspection_limitations": "Ordinary low-speed observation does not certify braking force, stopping distance or hidden condition.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "warning",
+      "pedal_feel",
+      "noise",
+      "pull",
+      "vibration"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Before moving verify normal pedal and no warnings. During ordinary safe low-speed driving in a controlled clear area, note smooth effective stop, no pull, sponginess or unusual vibration/noise. Do not conduct hard braking tests on public road.",
+      "phase": "action",
+      "id": "T-BRAKE-FUNCTION-P01-STEP-01",
+      "component_id": "T-BRAKE-FUNCTION-C01",
+      "location": "Driver brake pedal and vehicle response",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Any degraded stopping or brake warning: stop safely and arrange evaluation.",
+      "phase": "action",
+      "id": "T-BRAKE-FUNCTION-P01-STEP-02",
+      "component_id": "T-BRAKE-FUNCTION-C01",
+      "location": "Driver brake pedal and vehicle response",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "warning",
+    "pedal_feel",
+    "noise",
+    "pull",
+    "vibration"
+  ],
+  "completion_pass_status": "B05 criterion-level evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "warning",
+      "pedal_feel",
+      "noise",
+      "pull",
+      "vibration"
+    ],
+    "required_outcome": "Actual applicable checks and final results recorded; unobserved/unmeasured required checks not passed.",
+    "final_checks": [
+      "Safe stationary and normal gentle-stop behavior; no warning, pull or abnormal pedal; if unsafe before test, do not drive."
+    ],
+    "if_unobserved": "Record unobserved or pending required professional check, not satisfactory.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

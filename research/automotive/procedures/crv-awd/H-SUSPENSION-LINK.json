@@ -1,0 +1,338 @@
+{
+  "title": "Stabilizer links and bushings",
+  "group": 3,
+  "location": "Front and rear stabilizer bars, body/subframe bushings and short stabilizer links to suspension.",
+  "tools": "Light, mirror",
+  "steps": [
+    "Identify transverse bars and link endpoints at both axles, compare AWD rear index; locate link ball-joint boots and bar bushings.",
+    "Engine/hybrid fully OFF and secured. Use verified support per H-LIFT for underside/wheel-off access; do not move steering or rotate drivetrain under power while anyone near components. No spring compression or suspension disassembly for routine B.",
+    "Check link rod/boots, mounts and bushings for damage, grease, looseness, separation or rubbing; do not pry or dismantle. B requires fastener tightness; qualified technician checks relevant hardware with assembly-specific method, not blanket torque.",
+    "Loose/damaged link or shifted bar requires shop; detached part contacting tire/steering or unstable handling do not drive. Record each location, unobserved area, and any professional follow-up.",
+    "Refer hidden or unconfirmed required checks; restore wheel/support and link result to H-SUSPENSION. Do not pass an unobserved component."
+  ],
+  "acceptable": "Intact springs, mounts and rubber; secure geometry",
+  "developing": "Cracked rubber, persistent wet shock, cupping, noise",
+  "stop": "Broken spring near tire, bent arm, detached link or unsafe instability; stop/evaluate",
+  "measurement": "Qualitative condition and required fastener-tightness check; no universal torque or in-place numerical limit.",
+  "unresolved": "Safe access to all required mounts/fasteners/bushings and qualified tightness verification; formal diagnosis if abnormal.",
+  "kind": "inspection",
+  "suitability": "Accessible owner visual preview only; qualified service for required hidden, movement or fastener checks.",
+  "consumables": "None for routine inspection; repairs and replacement outside scope.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "H-SUSPENSION-LINK-P01",
+  "operation_id": "H-SUSPENSION-LINK",
+  "component_id": "H-SUSPENSION-LINK-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OFFLINE-18162",
+    "H-OFFLINE-18159",
+    "H-OFFLINE-18165",
+    "H-OFFLINE-17445"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-18162, H-OFFLINE-18159, H-OFFLINE-18165. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B08_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_professional_for_play",
+  "schedule": {
+    "codes": [
+      "B"
+    ],
+    "has_exception": false,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "Honda US code B suspension/drive shaft inspection; no fixed mileage."
+  },
+  "purpose": "Stabilizer links and bushings to maintain intended function and document condition or completed service.",
+  "preparation": "Locate stabilizer links and bushings from the linked vehicle-specific diagram; cool/OFF and safely secure before inspection.",
+  "final_checks": [
+    "All applicable checks resolved or pending."
+  ],
+  "common_mistakes": [
+    "Bar can be curved by design",
+    "Treating unobserved areas as satisfactory",
+    "Performing removal or tightening not required for inspection"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "H-SUSPENSION-LINK-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Use appropriate safe wheel access, compare left and right at axle. Identify Front and rear stabilizer bars and links.",
+    "Inspect link ball-joint boots, link rods, bar bushings, bracket mounts and obvious looseness; do not lever against unapproved surfaces.",
+    "Record location and photo of defects. No invented numeric service limit for visual condition; unstable/loose/broken load-bearing component: stop driving. Do not dismantle spring assemblies for scheduled visual inspection."
+  ],
+  "guided_steps": [
+    {
+      "action": "Identify transverse bars and link endpoints at both axles, compare AWD rear index; locate link ball-joint boots and bar bushings.",
+      "phase": "inspection",
+      "tool": "Light; exact AWD diagrams",
+      "id": "H-SUSPENSION-LINK-P01-STEP-01",
+      "component_id": "H-SUSPENSION-LINK-C01",
+      "location": "Front and rear stabilizer bars, body/subframe bushings and short stabilizer links to suspension.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-18162",
+        "H-OFFLINE-18159"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-SUSPENSION-LINK-PHOTO-LOC"
+      ],
+      "completion_check": "Correct components and all applicable positions identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Suspension bolts tightness and ball joint boot deterioration/damage; driveshaft boots cracks and bands tightness."
+        },
+        {
+          "source_id": "H-OFFLINE-18162",
+          "section": "Front GHH431587, AWD rear GHH431589",
+          "finding": "Front damper/spring, lower arm, ball joint, bar/link, hub; AWD rear upper/lower A/lower B/trailing arms, separate spring/damper, bar/link. Exclude 2WD diagram."
+        },
+        {
+          "source_id": "H-OFFLINE-18159",
+          "section": "Front lower arm ball joint inspection GHH431582/583",
+          "finding": "Strong shaking warning, suitable front jacking bracket support, lift and remove front wheel, inspect all suspension bolts/nuts/bushings, hold outside lower arm up/down for noise/wobble, boot weakness/cracks/damage/grease; abnormal joint or boot replace joint."
+        }
+      ]
+    },
+    {
+      "action": "Engine/hybrid fully OFF and secured. Use verified support per H-LIFT for underside/wheel-off access; do not move steering or rotate drivetrain under power while anyone near components. No spring compression or suspension disassembly for routine B.",
+      "phase": "safety_gate",
+      "prerequisites": [
+        "H-LIFT"
+      ],
+      "id": "H-SUSPENSION-LINK-P01-STEP-02",
+      "component_id": "H-SUSPENSION-LINK-C01",
+      "location": "Front and rear stabilizer bars, body/subframe bushings and short stabilizer links to suspension.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-18162",
+        "H-OFFLINE-18159"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Verified support",
+      "completion_check": "Safe viewing/qualified access established.",
+      "precaution": "Engine/hybrid fully OFF and secured. Use verified support per H-LIFT for underside/wheel-off access; do not move steering or rotate drivetrain under power while anyone near components. No spring compression or suspension disassembly for routine B.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Suspension bolts tightness and ball joint boot deterioration/damage; driveshaft boots cracks and bands tightness."
+        },
+        {
+          "source_id": "H-OFFLINE-18162",
+          "section": "Front GHH431587, AWD rear GHH431589",
+          "finding": "Front damper/spring, lower arm, ball joint, bar/link, hub; AWD rear upper/lower A/lower B/trailing arms, separate spring/damper, bar/link. Exclude 2WD diagram."
+        },
+        {
+          "source_id": "H-OFFLINE-18159",
+          "section": "Front lower arm ball joint inspection GHH431582/583",
+          "finding": "Strong shaking warning, suitable front jacking bracket support, lift and remove front wheel, inspect all suspension bolts/nuts/bushings, hold outside lower arm up/down for noise/wobble, boot weakness/cracks/damage/grease; abnormal joint or boot replace joint."
+        }
+      ]
+    },
+    {
+      "action": "Check link rod/boots, mounts and bushings for damage, grease, looseness, separation or rubbing; do not pry or dismantle. B requires fastener tightness; qualified technician checks relevant hardware with assembly-specific method, not blanket torque.",
+      "phase": "inspection",
+      "tool": "Light; mirror; qualified hardware check",
+      "record_fields": [
+        "component_position",
+        "condition",
+        "observed_area"
+      ],
+      "id": "H-SUSPENSION-LINK-P01-STEP-03",
+      "component_id": "H-SUSPENSION-LINK-C01",
+      "location": "Front and rear stabilizer bars, body/subframe bushings and short stabilizer links to suspension.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-18162",
+        "H-OFFLINE-18159"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-SUSPENSION-LINK-PHOTO-ACCESS",
+        "H-SUSPENSION-LINK-PHOTO-BAD",
+        "H-SUSPENSION-LINK-PHOTO-WARN"
+      ],
+      "completion_check": "Observed condition and actual tightness checks recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Suspension bolts tightness and ball joint boot deterioration/damage; driveshaft boots cracks and bands tightness."
+        },
+        {
+          "source_id": "H-OFFLINE-18162",
+          "section": "Front GHH431587, AWD rear GHH431589",
+          "finding": "Front damper/spring, lower arm, ball joint, bar/link, hub; AWD rear upper/lower A/lower B/trailing arms, separate spring/damper, bar/link. Exclude 2WD diagram."
+        },
+        {
+          "source_id": "H-OFFLINE-18159",
+          "section": "Front lower arm ball joint inspection GHH431582/583",
+          "finding": "Strong shaking warning, suitable front jacking bracket support, lift and remove front wheel, inspect all suspension bolts/nuts/bushings, hold outside lower arm up/down for noise/wobble, boot weakness/cracks/damage/grease; abnormal joint or boot replace joint."
+        }
+      ]
+    },
+    {
+      "action": "Loose/damaged link or shifted bar requires shop; detached part contacting tire/steering or unstable handling do not drive. Record each location, unobserved area, and any professional follow-up.",
+      "phase": "recordkeeping",
+      "record_fields": [
+        "unobserved_reason",
+        "disposition"
+      ],
+      "id": "H-SUSPENSION-LINK-P01-STEP-04",
+      "component_id": "H-SUSPENSION-LINK-C01",
+      "location": "Front and rear stabilizer bars, body/subframe bushings and short stabilizer links to suspension.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-18162",
+        "H-OFFLINE-18159"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "Actual observations and abnormality recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Suspension bolts tightness and ball joint boot deterioration/damage; driveshaft boots cracks and bands tightness."
+        },
+        {
+          "source_id": "H-OFFLINE-18162",
+          "section": "Front GHH431587, AWD rear GHH431589",
+          "finding": "Front damper/spring, lower arm, ball joint, bar/link, hub; AWD rear upper/lower A/lower B/trailing arms, separate spring/damper, bar/link. Exclude 2WD diagram."
+        },
+        {
+          "source_id": "H-OFFLINE-18159",
+          "section": "Front lower arm ball joint inspection GHH431582/583",
+          "finding": "Strong shaking warning, suitable front jacking bracket support, lift and remove front wheel, inspect all suspension bolts/nuts/bushings, hold outside lower arm up/down for noise/wobble, boot weakness/cracks/damage/grease; abnormal joint or boot replace joint."
+        }
+      ]
+    },
+    {
+      "action": "Refer hidden or unconfirmed required checks; restore wheel/support and link result to H-SUSPENSION. Do not pass an unobserved component.",
+      "phase": "verification",
+      "id": "H-SUSPENSION-LINK-P01-STEP-05",
+      "component_id": "H-SUSPENSION-LINK-C01",
+      "location": "Front and rear stabilizer bars, body/subframe bushings and short stabilizer links to suspension.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-18162",
+        "H-OFFLINE-18159"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "All applicable checks resolved or pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Suspension bolts tightness and ball joint boot deterioration/damage; driveshaft boots cracks and bands tightness."
+        },
+        {
+          "source_id": "H-OFFLINE-18162",
+          "section": "Front GHH431587, AWD rear GHH431589",
+          "finding": "Front damper/spring, lower arm, ball joint, bar/link, hub; AWD rear upper/lower A/lower B/trailing arms, separate spring/damper, bar/link. Exclude 2WD diagram."
+        },
+        {
+          "source_id": "H-OFFLINE-18159",
+          "section": "Front lower arm ball joint inspection GHH431582/583",
+          "finding": "Strong shaking warning, suitable front jacking bracket support, lift and remove front wheel, inspect all suspension bolts/nuts/bushings, hold outside lower arm up/down for noise/wobble, boot weakness/cracks/damage/grease; abnormal joint or boot replace joint."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Light; inspection mirror",
+      "Approved access/support; factory diagrams"
+    ],
+    "optional": [
+      "camera"
+    ],
+    "formal_measurement_only": [
+      "Safe access to all required mounts/fasteners/bushings and qualified tightness verification; formal diagnosis if abnormal."
+    ],
+    "verify_on_vehicle": [
+      "Actual component/access and approved support equipment."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "component_position",
+    "observed_area",
+    "condition",
+    "unobserved_reason",
+    "disposition"
+  ],
+  "service_paths": {
+    "owner": "Accessible visual condition only.",
+    "professional": "Original factory technique, including any formal play measurement, retained in prior_source_reviewed_steps."
+  },
+  "condition_assessment": {
+    "normal": "Intact boots and secure mounts",
+    "acceptable_wear": "Ordinary dust",
+    "developing_or_attention": "Torn boot, cracked rubber, noise",
+    "prompt_professional": "Loose link, shifted bar or worn bushing; shop",
+    "do_not_drive": "Detached component fouling tire/steering or unstable handling",
+    "misleading_appearances": "Bar can be curved by design",
+    "inspection_limitations": "Safe access to all required mounts/fasteners/bushings and qualified tightness verification; formal diagnosis if abnormal.",
+    "status": "B08 qualitative educational cues distinguished from explicit factory inspection and limits."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "H-SUSPENSION-LINK-PHOTO-ACCESS",
+    "H-SUSPENSION-LINK-PHOTO-BAD",
+    "H-SUSPENSION-LINK-PHOTO-DETAIL1",
+    "H-SUSPENSION-LINK-PHOTO-LOC",
+    "H-SUSPENSION-LINK-PHOTO-OK",
+    "H-SUSPENSION-LINK-PHOTO-WARN"
+  ],
+  "completion_pass_status": "B08 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "component_position",
+      "observed_area",
+      "condition",
+      "unobserved_reason",
+      "disposition"
+    ],
+    "required_outcome": "All required positions, formal movement and hardware checks as applicable recorded; incomplete access not satisfactory.",
+    "final_checks": [
+      "All applicable checks resolved or pending."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

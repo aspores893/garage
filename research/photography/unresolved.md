@@ -1,0 +1,416 @@
+# Resolved research gaps (pending queue separate)
+
+- T-AIR-FILTER-PHOTO-LOC: Partially covered — Airbox partly cropped, clamps/guides and seating not shown; find closer exact view before marking full location/access coverage.
+- T-AIR-FILTER-PHOTO-ACCESS: Partially covered — A25A-FKS gasoline engine, not A25A-FXS. Generic clip technique only; do not use to identify exact location or all clips.
+- T-BALL-JOINT-PHOTO-LOC: Partially covered — Compatible OEM close-up and factory location reference available; exact installed wheel-well access remains unverified.
+- T-BALL-JOINT-PHOTO-ACCESS: Partially covered — Compatible OEM close-up and factory location reference available; exact installed wheel-well access remains unverified.
+- T-BRAKE-HOSE-PHOTO-LOC: Partially covered — Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.
+- T-BRAKE-HOSE-PHOTO-ACCESS: Partially covered — Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.
+- T-BRAKE-LEVEL-PHOTO-LOC: Partially covered — Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations.
+- T-BRAKE-LEVEL-PHOTO-ACCESS: Partially covered — Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations.
+- T-BRAKE-LEVEL-PHOTO-OK: Partially covered — Educational images show reservoir marks and possible level appearance, but no unambiguous verified fluid boundary establishing requested condition; color alone cannot diagnose fluid condition.
+- T-BRAKE-LEVEL-PHOTO-WARN: Partially covered — Educational images show reservoir marks and possible level appearance, but no unambiguous verified fluid boundary establishing requested condition; color alone cannot diagnose fluid condition.
+- T-BRAKE-LEVEL-PHOTO-BAD: Unverified candidate only — Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations.
+- T-BRAKE-LEVEL-PHOTO-ACTION: Manufacturer diagram only — Factory diagrams establish controlled adjustment references, but no visually verified exact reservoir photo showing all marks and correct power state.
+- T-BRAKE-LINE-PHOTO-LOC: Partially covered — Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.
+- T-BRAKE-LINE-PHOTO-ACCESS: Partially covered — Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.
+- T-BRAKE-MEASURE-PHOTO-LOC: Partially covered — Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient.
+- T-BRAKE-MEASURE-PHOTO-ACCESS: Partially covered — Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient.
+- T-CALIPER-PHOTO-LOC: Partially covered — Installed stock front and rear hardware including rear EPB actuator and access not fully demonstrated.
+- T-CALIPER-PHOTO-ACCESS: Partially covered — Installed stock front and rear hardware including rear EPB actuator and access not fully demonstrated.
+- T-CALIPER-PHOTO-INNER: Partially covered — Installed inboard pad friction lining and safe model-specific access still not visually demonstrated.
+- T-COOL-HOSE-PHOTO-LOC: Partially covered — Some context available, but exact routing/access not fully visible.
+- T-COOL-HOSE-PHOTO-ACCESS: Partially covered — Some context available, but exact routing/access not fully visible.
+- T-COOL-LEVEL-PHOTO-OK: Blocked by unavailable reference material — No suitable verified real photograph of this condition found; targeted alternatives searched.
+- T-COOL-LEVEL-PHOTO-BAD: Blocked by unavailable reference material — No suitable verified real photograph of this condition found; targeted alternatives searched.
+- T-CV-BOOT-PHOTO-LOC: Partially covered — Generic both-end distinction and hybrid factory figures available; exact installed hybrid axle layout/access still missing.
+- T-CV-BOOT-PHOTO-ACCESS: Partially covered — Generic both-end distinction and hybrid factory figures available; exact installed hybrid axle layout/access still missing.
+- T-CV-BOOT-PHOTO-BAD: Partially covered — Actual grease contamination and clamp leakage visible; no reliable through-tear photograph paired with clearly visible sling, nor loose band independently confirmed.
+- T-ENGINE-COOLANT-PHOTO-LOC: Partially covered — Photo or drawing gives partial context; required exact installed location or complete action not verified.
+- T-ENGINE-COOLANT-PHOTO-ACCESS: Partially covered — Photo or drawing gives partial context; required exact installed location or complete action not verified.
+- T-ENGINE-COOLANT-PHOTO-ACTION: Unverified candidate only — DIY footage or article located but no action/access frame inspected.
+- T-ENGINE-COOLANT-PHOTO-DRAIN: Manufacturer diagram only — Exact service diagram establishes engine drain and 8.3 mm hose; adjacent two-cock DIY photo candidate not inspected.
+- T-ENGINE-COOLANT-PHOTO-FILL: Partially covered — Close-up of separate tanks plus factory fill and mark figures available; no legible complete cold reference-mark pair or verified engine radiator filler image.
+- T-EXHAUST-PHOTO-LOC: Partially covered — Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible.
+- T-EXHAUST-PHOTO-ACCESS: Partially covered — Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible.
+- T-EXHAUST-PHOTO-BAD: Partially covered — Severe corrosion and suspect crack/soot shown, but confirmed installed open failure not independently photographed.
+- T-FASTENERS-PHOTO-LOC: Partially covered — Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members.
+- T-FASTENERS-PHOTO-ACCESS: Partially covered — Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members.
+- T-FUEL-CAP-PHOTO-LOC: Partially covered — Generic condition or same-generation orientation does not establish exact 2021 US Hybrid LE installed location, complete access or routing.
+- T-FUEL-CAP-PHOTO-ACCESS: Partially covered — Generic condition or same-generation orientation does not establish exact 2021 US Hybrid LE installed location, complete access or routing.
+- T-FUEL-CAP-PHOTO-BAD: Partially covered — Actual leaking/aged seal shown but no clearly severe missing/torn seal verified; exact underside circumference not established.
+- T-FUEL-LINES-PHOTO-LOC: Partially covered — Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible.
+- T-FUEL-LINES-PHOTO-ACCESS: Partially covered — Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible.
+- T-FUEL-LINES-PHOTO-OK: Partially covered — New filler tube and unrelated manufacturer feed-line photos are useful but normal complete installed feed connections not established.
+- T-HV-CLEAN-PHOTO-LOC: Manufacturer diagram only — Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it.
+- T-HV-CLEAN-PHOTO-ACCESS: Partially covered — Removed intake filter photo and OEM cover/clip diagrams; actual installed grille and cover removal photo not inspected.
+- T-HV-CLEAN-PHOTO-BAD: Partially covered — Different filter shape; generic clogging condition only, does not prove permanent restriction after cleaning.
+- T-HV-CLEAN-PHOTO-ACTION: Manufacturer diagram only — Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it.
+- T-INV-LEVEL-PHOTO-OK: Unverified candidate only — Video lead only; no verified normal or empty inverter tank frame.
+- T-INV-LEVEL-PHOTO-BAD: Unverified candidate only — Video lead only; no verified normal or empty inverter tank frame.
+- T-INVERTER-COOLANT-PHOTO-LOC: Partially covered — Partial context available; complete installed component, access or action photographic coverage remains unverified.
+- T-INVERTER-COOLANT-PHOTO-ACCESS: Manufacturer diagram only — Exact inverter drain drawing and 9 mm hose; two-drain photograph not accessible.
+- T-INVERTER-COOLANT-PHOTO-ACTION: Unverified candidate only — DIY candidate located; actual refill and purge observation unverified.
+- T-INVERTER-COOLANT-PHOTO-DRAIN: Manufacturer diagram only — Exact inverter drain drawing and 9 mm hose; two-drain photograph not accessible.
+- T-INVERTER-COOLANT-PHOTO-FILL: Partially covered — Close-up of separate tanks plus factory fill and mark figures available; no legible complete cold reference-mark pair or verified engine radiator filler image.
+- T-MAT-PHOTO-LOC: Partially covered — Paper obscures mat anchors; rear seat controls and pedal sweep not shown.
+- T-MAT-PHOTO-ACCESS: Partially covered — Paper obscures mat anchors; rear seat controls and pedal sweep not shown.
+- T-MAT-PHOTO-OK: Unverified candidate only — Retainer locking close-up not independently inspected.
+- T-MAT-PHOTO-WARN: Blocked by unavailable reference material — No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary.
+- T-MAT-PHOTO-BAD: Blocked by unavailable reference material — No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary.
+- T-OIL-PHOTO-LOC: Partially covered — Compatible engine-side fill and installed filter landmarks now available; installed engine drain versus P710 still unresolved.
+- T-OIL-PHOTO-ACTION: Partially covered — Generic draining technique shown; correct installed bolt/tool contact still unverified.
+- T-OIL-FILTER-PHOTO-ACCESS: Partially covered — Compatible installed filter visible after access; US service lid and fasteners not shown.
+- T-OIL-FILTER-PHOTO-ACTION: Partially covered — Compatible installed filter photo and generic tool engagement available; installed wrench contact/clearance missing.
+- T-OIL-LEVEL-PHOTO-LOC: Partially covered — Underhood dipstick and cap available, technician pan seam photo supplemental; exact installed lower pan/filter context still incomplete.
+- T-OIL-LEVEL-PHOTO-ACCESS: Partially covered — Underhood dipstick and cap available, technician pan seam photo supplemental; exact installed lower pan/filter context still incomplete.
+- T-OIL-LEVEL-PHOTO-OK: Partially covered — Marks and oil film illustrated; unambiguous measured acceptable level and complete correct reading sequence not independently demonstrated; do not infer oil quality from color.
+- T-OIL-LEVEL-PHOTO-BAD: Partially covered — Manufacturer photos verify active oil droplets; neither major flow nor no-readable-oil/pressure-warning condition visually verified. Never use photograph alone to infer severity.
+- T-PADS-PHOTO-LOC: Partially covered — Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient.
+- T-PADS-PHOTO-ACCESS: Partially covered — Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient.
+- T-PADS-PHOTO-INNER: Partially covered — Installed inboard pad friction lining and safe model-specific access still not visually demonstrated.
+- T-PARK-BRAKE-PHOTO-LOC: Partially covered — Console switch photo plus removed caliper motor identification; installed rear actuator landmarks not verified.
+- T-PLUGS-PHOTO-LOC: Partially covered — Installed exact-engine context or complete technique not confirmed.
+- T-PLUGS-PHOTO-ACCESS: Partially covered — Installed exact-engine context or complete technique not confirmed.
+- T-PLUGS-PHOTO-ACTION: Partially covered — Installed exact-engine context or complete technique not confirmed.
+- T-RACK-PHOTO-LOC: Partially covered — Removed rack photos and partial manufacturer diagrams support identification; exact wide installed subframe and safe access views remain missing. VIN-dependent assembly not established.
+- T-RACK-PHOTO-ACCESS: Partially covered — Removed rack photos and partial manufacturer diagrams support identification; exact wide installed subframe and safe access views remain missing. VIN-dependent assembly not established.
+- T-RACK-PHOTO-OK: Partially covered — Visible housing and seated fastener examples; no actual installed intact subframe mounts confirmed. Static images cannot prove secure mounting.
+- T-RACK-PHOTO-WARN: Partially covered — Actual unseated housing bolt shows visible gap; gradual corrosion or loose subframe mount photo not verified.
+- T-RACK-BOOT-PHOTO-LOC: Partially covered — Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle.
+- T-RACK-BOOT-PHOTO-ACCESS: Partially covered — Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle.
+- T-RADIATOR-PHOTO-LOC: Partially covered — Illustrative reference found, but exact installed layout, access or route not verified.
+- T-RADIATOR-PHOTO-ACCESS: Partially covered — Illustrative reference found, but exact installed layout, access or route not verified.
+- T-RESET-PHOTO-LOC: Partially covered — Only a subset of the reset sequence shown; actual menu variant and confirmation not established.
+- T-RESET-PHOTO-ACCESS: Partially covered — Only a subset of the reset sequence shown; actual menu variant and confirmation not established.
+- T-RESET-PHOTO-ACTION: Partially covered — Only a subset of the reset sequence shown; actual menu variant and confirmation not established.
+- T-ROTORS-PHOTO-LOC: Partially covered — Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient.
+- T-ROTORS-PHOTO-ACCESS: Partially covered — Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient.
+- T-TANK-BAND-PHOTO-LOC: Unverified candidate only — Exact installed photos not obtained; model-specific catalog text and factory figure IDs available, but no visually verified exact installed photograph.
+- T-TANK-BAND-PHOTO-ACCESS: Unverified candidate only — Exact installed photos not obtained; model-specific catalog text and factory figure IDs available, but no visually verified exact installed photograph.
+- T-TIE-ROD-PHOTO-LOC: Partially covered — OEM outer joint photograph verified; installed tie rod, locknut and inner linkage routing still lack matching photographs.
+- T-TIE-ROD-PHOTO-ACCESS: Partially covered — OEM outer joint photograph verified; installed tie rod, locknut and inner linkage routing still lack matching photographs.
+- T-TPMS-PHOTO-ACTION: Manufacturer diagram only — Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed.
+- T-TRANS-FLUID-PHOTO-LOC: Partially covered — Relevant photo or drawing available; complete installed location, access or port distinction not verified.
+- T-TRANS-FLUID-PHOTO-ACCESS: Unverified candidate only — Same-generation service video candidate located; corresponding frames not verified.
+- T-TRANS-FLUID-PHOTO-DRAIN: Manufacturer diagram only — Exact service diagram visually inspected; corresponding real installed photograph not verified.
+- T-TRANS-FLUID-PHOTO-FILL: Partially covered — Relevant photo or drawing available; complete installed location, access or port distinction not verified.
+- T-TRANS-LEAK-PHOTO-LOC: Partially covered — Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete.
+- T-TRANS-LEAK-PHOTO-ACCESS: Partially covered — Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete.
+- T-VAPOR-HOSE-PHOTO-LOC: Unverified candidate only — Exact installed photos not obtained; model-specific catalog text and factory figure IDs available, but no visually verified exact installed photograph.
+- T-VAPOR-HOSE-PHOTO-ACCESS: Unverified candidate only — Exact installed photos not obtained; model-specific catalog text and factory figure IDs available, but no visually verified exact installed photograph.
+- T-VAPOR-HOSE-PHOTO-OK: Partially covered — Cracked vent assembly or severe split documented, but distinct intact and early-stage deterioration photographs not verified.
+- T-VAPOR-HOSE-PHOTO-WARN: Partially covered — Cracked vent assembly or severe split documented, but distinct intact and early-stage deterioration photographs not verified.
+- T-WASHER-PHOTO-LOC: Partially covered — Reference available but complete instructional context not confirmed.
+- T-WASHER-PHOTO-ACCESS: Partially covered — Reference available but complete instructional context not confirmed.
+- T-WASHER-PHOTO-OK: Partially covered — Broad spray example visible; durable primary source showing full windshield coverage and no leaks still preferred.
+- T-WASHER-PHOTO-BAD: Blocked by unavailable reference material — No still photograph establishes loss of spray under actuation and impaired visibility; owner observation or verified video needed. Avoid staged unsafe driving.
+- T-WIPERS-PHOTO-LOC: Partially covered — Reference available; full required view or fitted holder detail not established.
+- T-WIPERS-PHOTO-ACCESS: Partially covered — Reference available; full required view or fitted holder detail not established.
+- T-WIPERS-PHOTO-OK: Partially covered — Intact rubber shown, actual clear wet-glass wipe and flexibility must be checked.
+- T-BATTERY-PHOTO-ACCESS: Partially covered — Required view, function or fitted equipment detail not fully demonstrated.
+- T-BATTERY-PHOTO-OK: Partially covered — Installed battery pictured; tester pass and secure terminals not demonstrated.
+- T-BATTERY-PHOTO-BAD: Unverified candidate only — No independently inspected case-damage image; stop on actual swelling, leak or crack.
+- T-LAMPS-PHOTO-LOC: Partially covered — Required view, function or fitted equipment detail not fully demonstrated.
+- T-LAMPS-PHOTO-ACCESS: Partially covered — Required view, function or fitted equipment detail not fully demonstrated.
+- T-LIFT-PHOTO-LOC: Manufacturer diagram only — Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points. AXVH70 DIY gallery and/or relevant video candidate located; images not inspected. Factory diagram remains controlling.
+- T-LIFT-PHOTO-ACCESS: Manufacturer diagram only — Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points. AXVH70 DIY gallery and/or relevant video candidate located; images not inspected. Factory diagram remains controlling.
+- T-LIFT-PHOTO-ACTION: Manufacturer diagram only — Manufacturer diagram, not actual underbody photo. AXVH70 DIY gallery and/or relevant video candidate located; images not inspected. Factory diagram remains controlling.
+- T-LIFT-PHOTO-FRONT: Manufacturer diagram only — Manufacturer diagram, not actual underbody photo. AXVH70 DIY gallery and/or relevant video candidate located; images not inspected. Factory diagram remains controlling.
+- T-LIFT-PHOTO-REAR: Manufacturer diagram only — Manufacturer diagram, not actual underbody photo. AXVH70 DIY gallery and/or relevant video candidate located; images not inspected. Factory diagram remains controlling.
+- T-LIFT-PHOTO-STAND: Manufacturer diagram only — No real stand or chock placement photo; use rated attachment and factory positions on level ground. AXVH70 DIY gallery and/or relevant video candidate located; images not inspected. Factory diagram remains controlling.
+- H-AIR-FILTER-PHOTO-ACCESS: Partially covered — No all-four-fasteners view or complete perimeter view. Confirm exact engine against mechanical record.
+- H-BALL-JOINT-PHOTO-LOC: Partially covered — Compatible OEM close-up and factory location reference available; exact installed wheel-well access remains unverified.
+- H-BALL-JOINT-PHOTO-ACCESS: Partially covered — Compatible OEM close-up and factory location reference available; exact installed wheel-well access remains unverified.
+- H-BELT-PHOTO-LOC: Unverified candidate only — Relevant DIY videos located; no inspected installed frame showing belt or access.
+- H-BELT-PHOTO-ACCESS: Unverified candidate only — Relevant DIY videos located; no inspected installed frame showing belt or access.
+- H-BRAKE-FLUID-PHOTO-LOC: Partially covered — Partial context available; complete installed component, access or action photographic coverage remains unverified.
+- H-BRAKE-FLUID-PHOTO-ACCESS: Partially covered — Partial context available; complete installed component, access or action photographic coverage remains unverified.
+- H-BRAKE-HOSE-PHOTO-LOC: Partially covered — Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.
+- H-BRAKE-HOSE-PHOTO-ACCESS: Partially covered — Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.
+- H-BRAKE-LEVEL-PHOTO-ACCESS: Partially covered — Wide view identifies access from above; close-up of actual cap and unobstructed reading still missing.
+- H-BRAKE-LEVEL-PHOTO-OK: Partially covered — Educational images show reservoir marks and possible level appearance, but no unambiguous verified fluid boundary establishing requested condition; color alone cannot diagnose fluid condition.
+- H-BRAKE-LEVEL-PHOTO-WARN: Partially covered — Educational images show reservoir marks and possible level appearance, but no unambiguous verified fluid boundary establishing requested condition; color alone cannot diagnose fluid condition.
+- H-BRAKE-LEVEL-PHOTO-BAD: Unverified candidate only — Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations.
+- H-BRAKE-LEVEL-PHOTO-ACTION: Partially covered — Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations.
+- H-BRAKE-LINE-PHOTO-LOC: Partially covered — Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.
+- H-BRAKE-LINE-PHOTO-ACCESS: Partially covered — Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.
+- H-CALIPER-PHOTO-LOC: Partially covered — Installed stock front and rear hardware including rear EPB actuator and access not fully demonstrated.
+- H-CALIPER-PHOTO-ACCESS: Partially covered — Installed stock front and rear hardware including rear EPB actuator and access not fully demonstrated.
+- H-CALIPER-PHOTO-INNER: Partially covered — Removed inboard pad orientation available; installed inboard lining not clearly shown.
+- H-COOL-HOSE-PHOTO-LOC: Partially covered — Some context available, but exact routing/access not fully visible.
+- H-COOL-HOSE-PHOTO-ACCESS: Partially covered — Some context available, but exact routing/access not fully visible.
+- H-COOL-LEVEL-PHOTO-OK: Unverified candidate only — Candidate video only; no verified frame of normal midrange or empty tank.
+- H-COOL-LEVEL-PHOTO-BAD: Unverified candidate only — Candidate video only; no verified frame of normal midrange or empty tank.
+- H-CV-BOOT-PHOTO-LOC: Partially covered — Compatible removed front axle and supplemental rear axle photographs available; mounted front/rear access and all four actual shafts not shown.
+- H-CV-BOOT-PHOTO-ACCESS: Partially covered — Compatible removed front axle and supplemental rear axle photographs available; mounted front/rear access and all four actual shafts not shown.
+- H-DIFF-FLUID-PHOTO-LOC: Partially covered — Reference available; exact installed landmark and service-port identification remain incomplete.
+- H-DIFF-FLUID-PHOTO-ACCESS: Unverified candidate only — Same-generation DIY video frames not inspected; factory removal diagram not routine access view.
+- H-DIFF-FLUID-PHOTO-DRAIN: Manufacturer diagram only — Exact OEM parts drawing verified; installed drain/tool contact and washer positioning photo still needed.
+- H-DIFF-FLUID-PHOTO-FILL: Partially covered — Reference available; exact installed landmark and service-port identification remain incomplete.
+- H-ENGINE-COOLANT-PHOTO-LOC: Partially covered — Photo or drawing gives partial context; required exact installed location or complete action not verified.
+- H-ENGINE-COOLANT-PHOTO-ACCESS: Unverified candidate only — DIY footage or article located but no action/access frame inspected.
+- H-ENGINE-COOLANT-PHOTO-ACTION: Unverified candidate only — DIY footage or article located but no action/access frame inspected.
+- H-ENGINE-COOLANT-PHOTO-DRAIN: Partially covered — Removed plug photo; installed location and adjacent lookalikes unresolved.
+- H-ENGINE-COOLANT-PHOTO-FILL: Partially covered — Compatible installed expansion tank photographed; MIN/MAX markings illegible.
+- H-EXHAUST-PHOTO-LOC: Partially covered — Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible.
+- H-EXHAUST-PHOTO-ACCESS: Partially covered — Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible.
+- H-FUEL-LINES-PHOTO-LOC: Partially covered — Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible.
+- H-FUEL-LINES-PHOTO-ACCESS: Partially covered — Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible.
+- H-FUEL-LINES-PHOTO-OK: Partially covered — New filler tube and unrelated manufacturer feed-line photos are useful but normal complete installed feed connections not established.
+- H-IDLE-PHOTO-LOC: Partially covered — Supplemental reference exists but not a verified exact-engine instructional view.
+- H-IDLE-PHOTO-ACCESS: Partially covered — Supplemental reference exists but not a verified exact-engine instructional view.
+- H-OIL-PHOTO-LOC: Partially covered — Underhood cap/dipstick shown; exact installed engine drain context not photographically established.
+- H-OIL-PHOTO-ACTION: Partially covered — Generic draining technique shown; correct installed bolt/tool contact still unverified.
+- H-OIL-FILTER-PHOTO-LOC: Manufacturer diagram only — Honda factory filter drawing shows lower location; exact real photo unavailable.
+- H-OIL-FILTER-PHOTO-ACCESS: Manufacturer diagram only — 1.5T factory under-cover diagram; actual installed access photo not verified.
+- H-OIL-FILTER-PHOTO-ACTION: Partially covered — Rotation reference and generic cup engagement are visible, but not actual installed tool contact with vehicle clearance.
+- H-OIL-LEVEL-PHOTO-LOC: Partially covered — Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access.
+- H-OIL-LEVEL-PHOTO-ACCESS: Partially covered — Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access.
+- H-OIL-LEVEL-PHOTO-OK: Partially covered — Marks and oil film illustrated; unambiguous measured acceptable level and complete correct reading sequence not independently demonstrated; do not infer oil quality from color.
+- H-OIL-LEVEL-PHOTO-BAD: Partially covered — Manufacturer photos verify active oil droplets; neither major flow nor no-readable-oil/pressure-warning condition visually verified. Never use photograph alone to infer severity.
+- H-PADS-PHOTO-LOC: Partially covered — Stock front/rear access and actual inboard face not fully shown; modified front example cannot establish stock rear assembly.
+- H-PADS-PHOTO-ACCESS: Partially covered — Stock front/rear access and actual inboard face not fully shown; modified front example cannot establish stock rear assembly.
+- H-PADS-PHOTO-INNER: Partially covered — Removed inboard pad orientation available; installed inboard lining not clearly shown.
+- H-PARK-BRAKE-PHOTO-LOC: Partially covered — Console switch photo plus removed caliper motor identification; installed rear actuator landmarks not verified.
+- H-PLUGS-PHOTO-LOC: Partially covered — Installed exact-engine context or complete technique not confirmed.
+- H-PLUGS-PHOTO-ACCESS: Partially covered — Installed exact-engine context or complete technique not confirmed.
+- H-PLUGS-PHOTO-ACTION: Partially covered — Installed exact-engine context or complete technique not confirmed.
+- H-RACK-PHOTO-LOC: Partially covered — Removed rack photos and partial manufacturer diagrams support identification; exact wide installed subframe and safe access views remain missing. VIN-dependent assembly not established.
+- H-RACK-PHOTO-ACCESS: Partially covered — Removed rack photos and partial manufacturer diagrams support identification; exact wide installed subframe and safe access views remain missing. VIN-dependent assembly not established.
+- H-RACK-PHOTO-OK: Partially covered — Visible housing and seated fastener examples; no actual installed intact subframe mounts confirmed. Static images cannot prove secure mounting.
+- H-RACK-PHOTO-WARN: Partially covered — Actual unseated housing bolt shows visible gap; gradual corrosion or loose subframe mount photo not verified.
+- H-RACK-BOOT-PHOTO-LOC: Partially covered — One rack end visible on removed same-generation assembly; no verified installed access.
+- H-RACK-BOOT-PHOTO-ACCESS: Partially covered — One rack end visible on removed same-generation assembly; no verified installed access.
+- H-RADIATOR-PHOTO-LOC: Partially covered — Illustrative reference found, but exact installed layout, access or route not verified.
+- H-RADIATOR-PHOTO-ACCESS: Partially covered — Illustrative reference found, but exact installed layout, access or route not verified.
+- H-RESET-PHOTO-ACCESS: Partially covered — Only a subset of the reset sequence shown; actual menu variant and confirmation not established.
+- H-RESET-PHOTO-ACTION: Unverified candidate only — No inspected reset button action.
+- H-ROTORS-PHOTO-LOC: Partially covered — Stock front/rear access and actual inboard face not fully shown; modified front example cannot establish stock rear assembly.
+- H-ROTORS-PHOTO-ACCESS: Partially covered — Stock front/rear access and actual inboard face not fully shown; modified front example cannot establish stock rear assembly.
+- H-SUSPENSION-PHOTO-LOC: Partially covered — Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed.
+- H-SUSPENSION-PHOTO-ACCESS: Partially covered — Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed.
+- H-SUSPENSION-PHOTO-OK: Partially covered — Condition examples are genuine but incomplete across component types; see limitations and comparison group.
+- H-SUSPENSION-PHOTO-WARN: Partially covered — Condition examples are genuine but incomplete across component types; see limitations and comparison group.
+- H-SUSPENSION-PHOTO-BAD: Partially covered — Condition examples are genuine but incomplete across component types; see limitations and comparison group.
+- H-SUSPENSION-ARM-PHOTO-LOC: Partially covered — Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed.
+- H-SUSPENSION-ARM-PHOTO-ACCESS: Partially covered — Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed.
+- H-SUSPENSION-ARM-PHOTO-OK: Partially covered — Condition examples are genuine but incomplete across component types; see limitations and comparison group.
+- H-SUSPENSION-LINK-PHOTO-LOC: Partially covered — Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed.
+- H-SUSPENSION-LINK-PHOTO-ACCESS: Partially covered — Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed.
+- H-SUSPENSION-LINK-PHOTO-OK: Partially covered — Condition examples are genuine but incomplete across component types; see limitations and comparison group.
+- H-SUSPENSION-LINK-PHOTO-BAD: Partially covered — Condition examples are genuine but incomplete across component types; see limitations and comparison group.
+- H-SUSPENSION-SPRING-PHOTO-LOC: Partially covered — OEM diagrams and generation-specific photographs support identification but full installed access, seats and mounts at all corners remain incomplete.
+- H-SUSPENSION-SPRING-PHOTO-ACCESS: Partially covered — OEM diagrams and generation-specific photographs support identification but full installed access, seats and mounts at all corners remain incomplete.
+- H-SUSPENSION-SPRING-PHOTO-OK: Partially covered — New spring coating is visible but complete installed spring seat and rubber insulator condition not demonstrated.
+- H-SUSPENSION-STRUT-PHOTO-LOC: Partially covered — OEM diagrams and generation-specific photographs support identification but full installed access, seats and mounts at all corners remain incomplete.
+- H-SUSPENSION-STRUT-PHOTO-ACCESS: Partially covered — OEM diagrams and generation-specific photographs support identification but full installed access, seats and mounts at all corners remain incomplete.
+- H-SUSPENSION-STRUT-PHOTO-WARN: Partially covered — Leakage and minor non-leak oil film documented; intermediate actual deterioration or loss of damping cannot be quantified from static photos.
+- H-TIE-ROD-PHOTO-LOC: Partially covered — Factory drawings establish geometry; exact installed tie rod and inner linkage photograph still missing.
+- H-TIE-ROD-PHOTO-ACCESS: Partially covered — Factory drawings establish geometry; exact installed tie rod and inner linkage photograph still missing.
+- H-TPMS-PHOTO-ACTION: Manufacturer diagram only — Manufacturer screen illustrations; no actual initiation confirmation shown; return to menu is not proof that drive-cycle calibration has finished.
+- H-TRANS-FLUID-PHOTO-LOC: Partially covered — Relevant photo or drawing available; complete installed location, access or port distinction not verified.
+- H-TRANS-FLUID-PHOTO-ACCESS: Unverified candidate only — Same-generation service video candidate located; corresponding frames not verified.
+- H-TRANS-FLUID-PHOTO-ACTION: Unverified candidate only — Same-generation service video candidate located; corresponding frames not verified.
+- H-TRANS-FLUID-PHOTO-DRAIN: Manufacturer diagram only — Exact service diagram visually inspected; corresponding real installed photograph not verified.
+- H-TRANS-FLUID-PHOTO-FILL: Manufacturer diagram only — Exact service diagram visually inspected; corresponding real installed photograph not verified.
+- H-TRANS-LEAK-PHOTO-LOC: Partially covered — Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete.
+- H-TRANS-LEAK-PHOTO-ACCESS: Partially covered — Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete.
+- H-VALVE-ADJUST-PHOTO-ACTION: Partially covered — Feeler blade technique shown; acceptable versus out-of-spec actual measured drag/clearance and before/after log cannot be proven from these images.
+- H-VALVE-CLEARANCE-PHOTO-LOC: Partially covered — Supplemental reference exists but not a verified exact-engine instructional view.
+- H-VALVE-CLEARANCE-PHOTO-ACCESS: Partially covered — Supplemental reference exists but not a verified exact-engine instructional view.
+- H-VALVE-CLEARANCE-PHOTO-OK: Partially covered — Feeler blade technique shown; acceptable versus out-of-spec actual measured drag/clearance and before/after log cannot be proven from these images.
+- H-VALVE-CLEARANCE-PHOTO-WARN: Partially covered — Feeler blade technique shown; acceptable versus out-of-spec actual measured drag/clearance and before/after log cannot be proven from these images.
+- H-WASHER-PHOTO-LOC: Unverified candidate only — Generation-correct video and exact owner manual located; installed cap photo not independently verified.
+- H-WASHER-PHOTO-ACCESS: Partially covered — Reference available but complete instructional context not confirmed.
+- H-WASHER-PHOTO-OK: Partially covered — Broad spray example visible; durable primary source showing full windshield coverage and no leaks still preferred.
+- H-WASHER-PHOTO-BAD: Blocked by unavailable reference material — No still photograph establishes loss of spray under actuation and impaired visibility; owner observation or verified video needed. Avoid staged unsafe driving.
+- H-WIPERS-PHOTO-ACCESS: Partially covered — Reference available; full required view or fitted holder detail not established.
+- H-WIPERS-PHOTO-OK: Partially covered — Intact rubber shown, actual clear wet-glass wipe and flexibility must be checked.
+- H-BATTERY-PHOTO-ACCESS: Partially covered — Required view, function or fitted equipment detail not fully demonstrated.
+- H-BATTERY-PHOTO-OK: Partially covered — Installed battery pictured; tester pass and secure terminals not demonstrated.
+- H-BATTERY-PHOTO-BAD: Unverified candidate only — No independently inspected case-damage image; stop on actual swelling, leak or crack.
+- H-LAMPS-PHOTO-LOC: Partially covered — Required view, function or fitted equipment detail not fully demonstrated.
+- H-LAMPS-PHOTO-ACCESS: Partially covered — Required view, function or fitted equipment detail not fully demonstrated.
+- H-LIFT-PHOTO-LOC: Manufacturer diagram only — Professional lift illustration; not an actual stand saddle or central jack photo. Bulletin lists AWD EX/EX-L/SE/Touring; owner trim unknown. Target-generation AWD video and/or photo candidates located; actual approved saddle contact not inspected. Factory diagram remains controlling.
+- H-LIFT-PHOTO-ACCESS: Manufacturer diagram only — Professional lift illustration; not an actual stand saddle or central jack photo. Bulletin lists AWD EX/EX-L/SE/Touring; owner trim unknown. Target-generation AWD video and/or photo candidates located; actual approved saddle contact not inspected. Factory diagram remains controlling.
+- H-LIFT-PHOTO-ACTION: Partially covered — Generic chock placement only; not an approved jack stand attachment or proof ground is level. Target-generation AWD video and/or photo candidates located; actual approved saddle contact not inspected. Factory diagram remains controlling.
+- H-LIFT-PHOTO-FRONT: Unverified candidate only — Relevant generation video, frames not inspected. Factory GHH428400 and GHH428399 remain controlling; do not infer central jacking point from differential. Target-generation AWD video and/or photo candidates located; actual approved saddle contact not inspected. Factory diagram remains controlling.
+- H-LIFT-PHOTO-REAR: Unverified candidate only — Relevant generation video, frames not inspected. Factory GHH428400 and GHH428399 remain controlling; do not infer central jacking point from differential. Target-generation AWD video and/or photo candidates located; actual approved saddle contact not inspected. Factory diagram remains controlling.
+- H-LIFT-PHOTO-STAND: Manufacturer diagram only — Professional lift illustration; not an actual stand saddle or central jack photo. Bulletin lists AWD EX/EX-L/SE/Touring; owner trim unknown. Target-generation AWD video and/or photo candidates located; actual approved saddle contact not inspected. Factory diagram remains controlling.
+- H-TRANS-FLUID-PHOTO-CHECK-PORT: Partially covered — Relevant photo or drawing available; complete installed location, access or port distinction not verified.
+- H-TRANS-FLUID-PHOTO-HDS-BLEED: Blocked by unavailable reference material — Exact 2021 Honda factory bulletin p54 confirms auxiliary pump function test; actual HDS interface screenshot unavailable. Bulletin describes replacement, not a routine-drain authority.
+- H-DIFF-FLUID-PHOTO-LEVEL: Partially covered — Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified.
+- H-ENGINE-COOLANT-PHOTO-BLOCK-DRAIN: Blocked by unavailable reference material — Exact Honda 1.5L block drain GHH426654 or cooler valve/purge point photograph unavailable; do not infer from similar bolts or generic cooling systems.
+- H-BELT-PHOTO-POINTER: Partially covered — Civic drawing and exact CR-V procedure text corroborate pointer concept; exact installed pointer/route photo absent.
+- H-TPMS-PHOTO-COLOR-MENU: Manufacturer diagram only — Manufacturer screen illustrations, not photographs; no actual Calibration Started screen depicted, trim must be confirmed.
+- H-TPMS-PHOTO-DISPLAY-MENU: Partially covered — 2019 Canadian example; matches menu shown in US 2021 guide, but exact market/configuration and full initiation sequence not established; supplement only.
+- T-FASTENERS-PHOTO-SEAT: Partially covered — Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members.
+- T-FASTENERS-PHOTO-MEMBERS: Partially covered — Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members.
+- T-COOL-LEVEL-PHOTO-FREEZE: Partially covered — Sample-placement and digital instrument display examples; no verified actual optical ethylene glycol reading from cold representative sample.
+- T-INV-LEVEL-PHOTO-FREEZE: Partially covered — Real eyepiece scale and sample placement available but no verified calibrated inverter coolant sample.
+- T-LIFT-PHOTO-FRONT-CENTER: Manufacturer diagram only — Factory diagram and AXVH70 gallery caption; actual front view unavailable. E-Four under-cover photo excluded as not verified compatible.
+- T-LIFT-PHOTO-REAR-CENTER: Manufacturer diagram only — Factory diagram and AXVH70 gallery caption; actual rear view unavailable.
+- T-LIFT-PHOTO-SIDE-STANDS: Partially covered — Same-platform rear quarter photograph provides orientation; stand saddle, rubber attachment and actual reinforced contact obscured.
+- T-HV-CLEAN-PHOTO-CLIP: Manufacturer diagram only — Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it.
+- T-HV-CLEAN-PHOTO-CLAWS: Manufacturer diagram only — No real photograph of tabs or actual cover. Owner procedure only; no access to HV components.
+- T-HV-CLEAN-PHOTO-REINSTALL: Manufacturer diagram only — Factory diagram only. No real photo of installed filter.
+- T-HV-CLEAN-PHOTO-KEEP-OUT: Manufacturer diagram only — Manufacturer warning diagram, not a photograph. Do not touch or access service plug; do not request owner photos with cover removed.
+- T-ROTORS-PHOTO-PIT: Partially covered — Rust and documented pitting/spotting photos available; cannot independently verify that rust clears, quantify pitting depth, or show both faces of the same exact rotor.
+- H-CALIPER-PHOTO-BOOT: Partially covered — Generic intact slider bellows and removed rear assembly shown; installed front/rear piston dust boots not confirmed.
+- H-CALIPER-PHOTO-EPB: Partially covered — Rear motor visible on removed part; installed connector/loom routing and donor fitment unresolved.
+- T-FASTENERS-PHOTO-SEAT-F: Partially covered — Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members.
+- T-FASTENERS-PHOTO-SEAT-R: Partially covered — Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members.
+- T-FASTENERS-PHOTO-FRONT-MEMBER: Manufacturer diagram only — XV70 assembly diagram not exact C/E map; exact installed photo unavailable, use GTY760674 with professional confirmation.
+- T-FASTENERS-PHOTO-REAR-MEMBER: Partially covered — Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members.
+- H-VALVE-CLEARANCE-PHOTO-TDC: Partially covered — Supplemental reference exists but not a verified exact-engine instructional view.
+- H-VALVE-CLEARANCE-PHOTO-COVER: Partially covered — Supplemental reference exists but not a verified exact-engine instructional view.
+- H-VALVE-CLEARANCE-PHOTO-SEAL: Unverified candidate only — Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found.
+- H-VALVE-CLEARANCE-PHOTO-PIPE: Unverified candidate only — Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found.
+- H-VALVE-ADJUST-PHOTO-TDC: Partially covered — Supplemental reference exists but not a verified exact-engine instructional view.
+- H-VALVE-ADJUST-PHOTO-COVER: Partially covered — Supplemental reference exists but not a verified exact-engine instructional view.
+- H-VALVE-ADJUST-PHOTO-SEAL: Unverified candidate only — Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found.
+- H-VALVE-ADJUST-PHOTO-PIPE: Unverified candidate only — Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found.
+- T-COOL-LEVEL-PHOTO-REFRACT: Partially covered — Sample-placement and digital instrument display examples; no verified actual optical ethylene glycol reading from cold representative sample.
+- T-COOL-LEVEL-PHOTO-RESERVOIR-MARK: Partially covered — Close-up of separate tanks plus factory fill and mark figures available; no legible complete cold reference-mark pair or verified engine radiator filler image.
+- T-INV-LEVEL-PHOTO-REFRACT: Partially covered — Real eyepiece scale and sample placement available but no verified calibrated inverter coolant sample.
+- T-INV-LEVEL-PHOTO-RESERVOIR-MARK: Partially covered — Close-up of separate tanks plus factory fill and mark figures available; no legible complete cold reference-mark pair or verified engine radiator filler image.
+- H-CVT-LEVEL-PHOTO-LOC: Partially covered — Relevant photo or drawing available; complete installed location, access or port distinction not verified.
+- H-CVT-LEVEL-PHOTO-ACTION: Manufacturer diagram only — Exact service diagram visually inspected; corresponding real installed photograph not verified.
+- H-CVT-LEVEL-PHOTO-CHECK: Manufacturer diagram only — Exact service diagram visually inspected; corresponding real installed photograph not verified.
+- H-CVT-LEVEL-PHOTO-FILL: Manufacturer diagram only — Exact service diagram visually inspected; corresponding real installed photograph not verified.
+- H-DIFF-LEVEL-PHOTO-LOC: Partially covered — Reference available; exact installed landmark and service-port identification remain incomplete.
+- H-DIFF-LEVEL-PHOTO-ACTION: Partially covered — Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified.
+- H-DIFF-LEVEL-PHOTO-FILL: Partially covered — Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified.
+- T-ACCEL-PEDAL-PHOTO-LOC: Partially covered — Paper obscures mat anchors; rear seat controls and pedal sweep not shown.
+- T-ACCEL-PEDAL-PHOTO-ACTION: Blocked by unavailable reference material — No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary.
+- T-PARK-MECH-PHOTO-LOC: Partially covered — Not a holding function test; trim controls may differ.
+- T-PARK-MECH-PHOTO-ACTION: Blocked by unavailable reference material — No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary.
+- T-BRAKE-PEDAL-PHOTO-LOC: Partially covered — Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations.
+- T-BRAKE-PEDAL-PHOTO-ACTION: Manufacturer diagram only — Earlier factory diagrams inspected; actual ruler and 300 N measurement setup unavailable; later 41 mm datum not automatically applicable.
+- T-BRAKE-FUNCTION-PHOTO-LOC: Partially covered — Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations.
+- T-BRAKE-FUNCTION-PHOTO-ACTION: Blocked by unavailable reference material — A still photograph cannot demonstrate actual braking response; no inspected video sequence showing safe applicable test. Qualitative observation in mechanical record remains controlling.
+- T-HEADREST-PHOTO-LOC: Partially covered — Front restraints, individual adjustment buttons and all anchors not visible.
+- T-HEADREST-PHOTO-ACTION: Blocked by unavailable reference material — No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary.
+- T-WARNINGS-PHOTO-ACTION: Blocked by unavailable reference material — No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary.
+- T-SEAT-BELT-PHOTO-LOC: Partially covered — Front restraints, individual adjustment buttons and all anchors not visible.
+- T-SEAT-BELT-PHOTO-ACTION: Partially covered — Not complete buckle or retractor function inspection; donor not Toyota.
+- T-SEAT-PHOTO-LOC: Partially covered — Front restraints, individual adjustment buttons and all anchors not visible.
+- T-SEAT-PHOTO-ACTION: Blocked by unavailable reference material — No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary.
+- T-STEERING-WHEEL-PHOTO-LOC: Partially covered — Exact cabin photo identifies rim; front-wheel straight-ahead position not visible in same photograph.
+- T-STEERING-WHEEL-PHOTO-ACTION: Partially covered — Generic ruler placement visible; two-direction movement and initial wheel response not visually demonstrated. Follow target Toyota instructions.
+- T-DOORS-PHOTO-LOC: Blocked by unavailable reference material — No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary.
+- T-DOORS-PHOTO-ACTION: Blocked by unavailable reference material — No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary.
+- T-HOOD-PHOTO-LOC: Partially covered — Close-up of latch and cabin release available; wide front-center landmark and exact hybrid donor absent.
+- T-HOOD-PHOTO-ACTION: Partially covered — Secondary release action shown; primary and secondary retention checks not shown.
+- T-LEAK-GROUND-PHOTO-LOC: Partially covered — Front ground observation pictured; midbody/rear mapping not shown.
+- T-WHEEL-NUT-PHOTO-LOC: Partially covered — Generic steel wheel example; not Toyota nut style or actual torque tool verification. Pair with grounded wrench photo; use verified vehicle torque.
+- T-OIL-PHOTO-DETAIL1: Partially covered — FKS pan photo is orientation only; no exact hybrid engine drain versus P710 plug comparison. Confirm factory and actual pan before loosening.
+- T-OIL-PHOTO-DETAIL2: Manufacturer diagram only — Exact factory diagram shows four-screw panel; exact installed photo unavailable; nonhybrid guide photo requests returned 429.
+- T-OIL-PHOTO-DETAIL3: Partially covered — Accepted material is supplementary; exact vehicle action or location not established.
+- H-OIL-PHOTO-DETAIL1: Partially covered — Genuine TLA lid part photo and catalog fitment plus supplemental installed seller orientation and exact manual figure; owner production variant and actual installed fastener removal view still unverified.
+- H-OIL-PHOTO-DETAIL2: Partially covered — Illustration identifies drain and washer; new washer photo supports identification, but actual correct installed plug not verified.
+- T-OIL-FILTER-PHOTO-DETAIL1: Partially covered — Exact genuine SST packaging photo, bench cup placement and compatible installed filter photo available; actual tool engagement in target filter clearance still unverified.
+- H-OIL-FILTER-PHOTO-DETAIL1: Partially covered — Generic cup placement and factory installed filter drawing available; video candidate uninspected, actual Honda installed wrench contact still missing.
+- T-TRANS-FLUID-PHOTO-DETAIL1: Partially covered — Relevant photo or drawing available; complete installed location, access or port distinction not verified.
+- T-TRANS-FLUID-PHOTO-DETAIL2: Unverified candidate only — Same-generation service video candidate located; corresponding frames not verified.
+- T-TRANS-FLUID-PHOTO-DETAIL3: Manufacturer diagram only — Exact service diagram visually inspected; corresponding real installed photograph not verified.
+- H-DIFF-FLUID-PHOTO-DETAIL1: Partially covered — Reference available; exact installed landmark and service-port identification remain incomplete.
+- H-DIFF-FLUID-PHOTO-DETAIL3: Manufacturer diagram only — Exact OEM parts drawing verified; installed drain/tool contact and washer positioning photo still needed.
+- T-ENGINE-COOLANT-PHOTO-DETAIL1: Manufacturer diagram only — Exact service diagram establishes engine drain and 8.3 mm hose; adjacent two-cock DIY photo candidate not inspected.
+- T-ENGINE-COOLANT-PHOTO-DETAIL2: Partially covered — Photo or drawing gives partial context; required exact installed location or complete action not verified.
+- T-ENGINE-COOLANT-PHOTO-DETAIL3: Partially covered — Photo or drawing gives partial context; required exact installed location or complete action not verified.
+- T-INVERTER-COOLANT-PHOTO-DETAIL1: Manufacturer diagram only — Exact inverter drain drawing and 9 mm hose; two-drain photograph not accessible.
+- T-INVERTER-COOLANT-PHOTO-DETAIL2: Partially covered — Partial context available; complete installed component, access or action photographic coverage remains unverified.
+- T-INVERTER-COOLANT-PHOTO-DETAIL3: Unverified candidate only — DIY candidate located; actual refill and purge observation unverified.
+- H-ENGINE-COOLANT-PHOTO-DETAIL1: Partially covered — Photo or drawing gives partial context; required exact installed location or complete action not verified.
+- H-ENGINE-COOLANT-PHOTO-DETAIL2: Partially covered — Photo or drawing gives partial context; required exact installed location or complete action not verified.
+- H-ENGINE-COOLANT-PHOTO-DETAIL3: Blocked by unavailable reference material — Exact Honda 1.5L block drain GHH426654 or cooler valve/purge point photograph unavailable; do not infer from similar bolts or generic cooling systems.
+- H-BRAKE-FLUID-PHOTO-DETAIL1: Partially covered — Universal bleeder attachment photographed, but front/rear installed caliper distinction remains unresolved.
+- H-BRAKE-FLUID-PHOTO-DETAIL3: Blocked by unavailable reference material — Honda bleeding order source GHH422983 identified in service text; diagram not visually retrieved. Follow vehicle-specific mechanical record, not generic farthest-first order.
+- T-CV-BOOT-PHOTO-DETAIL1: Partially covered — Generic both-end distinction and hybrid factory figures available; exact installed hybrid axle layout/access still missing.
+- T-CV-BOOT-PHOTO-DETAIL2: Partially covered — Actual grease contamination and clamp leakage visible; no reliable through-tear photograph paired with clearly visible sling, nor loose band independently confirmed.
+- H-CV-BOOT-PHOTO-DETAIL1: Partially covered — Compatible removed front axle and supplemental rear axle photographs available; mounted front/rear access and all four actual shafts not shown.
+- H-CV-BOOT-PHOTO-DETAIL2: Partially covered — Actual grease contamination and clamp leakage visible; no reliable through-tear photograph paired with clearly visible sling, nor loose band independently confirmed.
+- H-CV-BOOT-PHOTO-DETAIL3: Partially covered — Actual grease contamination and clamp leakage visible; no reliable through-tear photograph paired with clearly visible sling, nor loose band independently confirmed.
+- T-BALL-JOINT-PHOTO-DETAIL2: Unverified candidate only — Factory half-loaded lever method documented in mechanical record and matching chassis article; actual lever illustration/photo not visually inspected. Unrelated dial indicator technique intentionally excluded.
+- H-BALL-JOINT-PHOTO-DETAIL2: Unverified candidate only — Factory movement check location in offline article 18159; no exact demonstration inspected; unrelated MOOG method rejected. Qualified inspection remains required.
+- H-BELT-PHOTO-DETAIL1: Partially covered — Civic drawing and exact CR-V procedure text corroborate pointer concept; exact installed pointer/route photo absent.
+- T-HV-INTAKE-PHOTO-DETAIL1: Manufacturer diagram only — Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it.
+- T-HV-INTAKE-PHOTO-DETAIL2: Partially covered — Different hybrid model and removed cover; generic illustration of dust buildup, not Camry access instructions.
+- T-HV-CLEAN-PHOTO-DETAIL1: Partially covered — Actual removed filter supplemental; installed grille under right rear seat still lacks verified photo.
+- T-HV-CLEAN-PHOTO-DETAIL2: Manufacturer diagram only — Factory diagram only. No real photo of installed filter.
+- T-HV-CLEAN-PHOTO-DETAIL3: Partially covered — Other Toyota hybrid, different media and geometry; do not use color as sole criterion. No Camry-specific fitment.
+- T-ROTATE-PHOTO-DETAIL1: Manufacturer diagram only — Diagram only, exactly the specified rotation pattern; no photo needed to demonstrate arrows.
+- T-ROTATE-PHOTO-DETAIL2: Partially covered — Torque setting and tool calibration not visible; no OEM wheel seat identification.
+- H-ROTATE-PHOTO-DETAIL1: Manufacturer diagram only — Source page does not establish exact manual edition; corroborated by baseline and 2021 gas manual printed p603, https://www.manualslib.com/manual/3105665/Honda-Cr-V-2021.html?page=605. Diagram only.
+- H-ROTATE-PHOTO-DETAIL2: Manufacturer diagram only — Source page does not establish exact manual edition; corroborated by baseline and 2021 gas manual printed p603, https://www.manualslib.com/manual/3105665/Honda-Cr-V-2021.html?page=605. Diagram only.
+- T-LIFT-PHOTO-DETAIL1: Partially covered — Same-platform side stand orientation photograph plus factory diagram; front and rear candidate images inaccessible and actual contact unverified.
+- T-LIFT-PHOTO-DETAIL2: Manufacturer diagram only — Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points.
+- T-LIFT-PHOTO-DETAIL3: Partially covered — Generic chock placement only; not an approved jack stand attachment or proof ground is level.
+- H-LIFT-PHOTO-DETAIL1: Unverified candidate only — AWD-specific video and 03:49 stand chapter candidate; frames not inspected. Factory figures remain controlling.
+- H-LIFT-PHOTO-DETAIL2: Manufacturer diagram only — Professional lift illustration; not an actual stand saddle or central jack photo. Bulletin lists AWD EX/EX-L/SE/Touring; owner trim unknown.
+- T-TPMS-PHOTO-DETAIL1: Manufacturer diagram only — Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed.
+- T-TPMS-PHOTO-DETAIL2: Manufacturer diagram only — Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed.
+- H-TPMS-PHOTO-DETAIL1: Partially covered — 2019 Canadian example; matches menu shown in US 2021 guide, but exact market/configuration and full initiation sequence not established; supplement only.
+- H-TPMS-PHOTO-DETAIL2: Manufacturer diagram only — Manufacturer screen illustrations; no actual initiation confirmation shown; return to menu is not proof that drive-cycle calibration has finished.
+- T-RESET-PHOTO-DETAIL1: Partially covered — Only a subset of the reset sequence shown; actual menu variant and confirmation not established.
+- T-RESET-PHOTO-DETAIL2: Unverified candidate only — No verified reset confirmation photograph.
+- H-RESET-PHOTO-DETAIL1: Unverified candidate only — No inspected exact individual item and All Due Items screen sequence.
+- H-RESET-PHOTO-DETAIL2: Partially covered — Only a subset of the reset sequence shown; actual menu variant and confirmation not established.
+- H-PLUGS-PHOTO-DETAIL1: Partially covered — Installed exact-engine context or complete technique not confirmed.
+- H-PLUGS-PHOTO-DETAIL3: Partially covered — Installed exact-engine context or complete technique not confirmed.
+- T-PLUGS-PHOTO-DETAIL1: Partially covered — Installed exact-engine context or complete technique not confirmed.
+- T-PLUGS-PHOTO-DETAIL3: Partially covered — Exact part catalog rendering available; authentic real plug close-up still needed.
+- H-IDLE-PHOTO-DETAIL1: Partially covered — Supplemental reference exists but not a verified exact-engine instructional view.
+- H-IDLE-PHOTO-DETAIL2: Blocked by unavailable reference material — No photograph simultaneously establishes gear P/N and all required load-off conditions; capture actual vehicle when performing scan.
+- H-CABIN-FILTER-PHOTO-DETAIL2: Partially covered — Cover UP marking is not filter AIR FLOW marking; do not confuse.
+- T-CABIN-FILTER-PHOTO-DETAIL2: Partially covered — Factory diagram; aftermarket AIR FLOW arrow is not the same as UP.
+- H-AIR-FILTER-PHOTO-DETAIL1: Partially covered — Hands obscure socket contact and remaining screw positions; paired with screw close-up. Guide specifies 8 mm; confirm retainer fit.
+- H-AIR-FILTER-PHOTO-DETAIL2: Partially covered — No all-four-fasteners view or complete perimeter view. Confirm exact engine against mechanical record.
+- T-AIR-FILTER-PHOTO-DETAIL1: Partially covered — A25A-FKS gasoline engine, not A25A-FXS. Generic clip technique only; do not use to identify exact location or all clips.
+- T-AIR-FILTER-PHOTO-DETAIL2: Unverified candidate only — Image shows airbox beside conventional underhood 12V battery; hybrid fitment not established. Do not use as exact hybrid procedure.
+- T-AIR-FILTER-INSPECT-PHOTO-DETAIL1: Partially covered — Generic clean/dust, collapsed and moisture-damaged examples plus removed seal photograph; actual oil-contaminated media and clean-side debris still not shown.
+- T-AIR-FILTER-INSPECT-PHOTO-DETAIL2: Unverified candidate only — Text supports compressed-air cleaning for applicable OEM element; actual direction illustration not inspected. Do not generalize to aftermarket or Honda elements.
+- T-PRESSURE-PHOTO-DETAIL1: Requires actual vehicle photography — SE trim example, not LE; do not copy tire size or PSI. Actual owner placard needed to confirm targets.
+- H-PRESSURE-PHOTO-DETAIL1: Requires actual vehicle photography — Gauge portion is generic; still need actual door placard photo. Gauge in bar; use correct units and verified cold targets; cold status not visually established.
+- T-MAT-PHOTO-DETAIL1: Unverified candidate only — Retainer locking close-up not independently inspected.
+- T-FUEL-CAP-PHOTO-DETAIL1: Partially covered — Actual leaking/aged seal shown but no clearly severe missing/torn seal verified; exact underside circumference not established.
+- T-TANK-BAND-PHOTO-DETAIL1: Partially covered — Generic condition or same-generation orientation does not establish exact 2021 US Hybrid LE installed location, complete access or routing.
+- T-VAPOR-HOSE-PHOTO-DETAIL1: Partially covered — Generic condition or same-generation orientation does not establish exact 2021 US Hybrid LE installed location, complete access or routing.
+- T-FUEL-LINES-PHOTO-DETAIL1: Partially covered — Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible.
+- H-FUEL-LINES-PHOTO-DETAIL1: Partially covered — Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible.
+- T-EXHAUST-PHOTO-DETAIL1: Partially covered — Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible.
+- H-EXHAUST-PHOTO-DETAIL1: Partially covered — Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible.
+- T-BRAKE-HOSE-PHOTO-DETAIL1: Partially covered — Hose/fitting identity photographs and target-layout references available; actual front/rear wheel routing and all corners not photographed.
+- H-BRAKE-HOSE-PHOTO-DETAIL1: Partially covered — Hose/fitting identity photographs and target-layout references available; actual front/rear wheel routing and all corners not photographed.
+- T-BRAKE-LINE-PHOTO-DETAIL1: Partially covered — Real union and clip close-ups improve recognition; entire exact-vehicle rigid pipe routing not verified.
+- H-BRAKE-LINE-PHOTO-DETAIL1: Partially covered — Real union and clip close-ups improve recognition; entire exact-vehicle rigid pipe routing not verified.
+- T-RACK-PHOTO-DETAIL1: Partially covered — Removed rack photos and partial manufacturer diagrams support identification; exact wide installed subframe and safe access views remain missing. VIN-dependent assembly not established.
+- H-RACK-PHOTO-DETAIL1: Partially covered — Removed rack photos and partial manufacturer diagrams support identification; exact wide installed subframe and safe access views remain missing. VIN-dependent assembly not established.
+- T-TIE-ROD-PHOTO-DETAIL1: Partially covered — OEM outer joint photograph verified; installed tie rod, locknut and inner linkage routing still lack matching photographs.
+- H-TIE-ROD-PHOTO-DETAIL1: Partially covered — Factory drawings establish geometry; exact installed tie rod and inner linkage photograph still missing.
+- H-SUSPENSION-ARM-PHOTO-DETAIL1: Partially covered — Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed.
+- H-SUSPENSION-LINK-PHOTO-DETAIL1: Partially covered — Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed.
+- H-SUSPENSION-SPRING-PHOTO-DETAIL1: Partially covered — OEM diagrams and generation-specific photographs support identification but full installed access, seats and mounts at all corners remain incomplete.
+- H-SUSPENSION-STRUT-PHOTO-DETAIL1: Partially covered — OEM diagrams and generation-specific photographs support identification but full installed access, seats and mounts at all corners remain incomplete.
+- H-SUSPENSION-PHOTO-DETAIL1: Partially covered — Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed.
+- T-TRANS-LEAK-PHOTO-DETAIL1: Partially covered — Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete.
+- H-TRANS-LEAK-PHOTO-DETAIL1: Partially covered — Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete.
+- T-RADIATOR-PHOTO-DETAIL1: Partially covered — Illustrative reference found, but exact installed layout, access or route not verified.
+- H-RADIATOR-PHOTO-DETAIL1: Partially covered — Illustrative reference found, but exact installed layout, access or route not verified.
+- T-COOL-HOSE-PHOTO-DETAIL1: Partially covered — Some context available, but exact routing/access not fully visible.
+- H-COOL-HOSE-PHOTO-DETAIL1: Partially covered — Some context available, but exact routing/access not fully visible.
+- T-BRAKE-LEVEL-PHOTO-DETAIL1: Manufacturer diagram only — Factory level/support-line diagrams inspected; close installed photo showing all three marks missing.
+- H-BRAKE-LEVEL-PHOTO-DETAIL1: Partially covered — Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations.
+- T-WASHER-PHOTO-DETAIL1: Partially covered — Reference available but complete instructional context not confirmed.
+- H-WASHER-PHOTO-DETAIL1: Partially covered — Reference available but complete instructional context not confirmed.
+- T-WIPERS-PHOTO-DETAIL1: Partially covered — Reference available; full required view or fitted holder detail not established.
+- H-WIPERS-PHOTO-DETAIL1: Partially covered — Reference available; full required view or fitted holder detail not established.
+- T-BATTERY-PHOTO-DETAIL1: Partially covered — Required view, function or fitted equipment detail not fully demonstrated.
+- H-BATTERY-PHOTO-DETAIL1: Partially covered — Required view, function or fitted equipment detail not fully demonstrated.
+- T-LAMPS-PHOTO-DETAIL1: Partially covered — Required view, function or fitted equipment detail not fully demonstrated.
+- H-LAMPS-PHOTO-DETAIL1: Partially covered — Required view, function or fitted equipment detail not fully demonstrated.
+- T-PARK-BRAKE-PHOTO-DETAIL1: Partially covered — Switch indicator strip visible but illumination and separate cluster confirmation not established.
+- H-PARK-BRAKE-PHOTO-DETAIL1: Partially covered — Switch and removed rear motor images available; actual installed actuator and operating state not verified.
+- T-CALIPER-PHOTO-DETAIL1: Partially covered — Removed compatible assembly and universal boot/junction photographs available; stock installed EPB housing, pad abutments and junction context remain unverified.

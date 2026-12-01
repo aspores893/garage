@@ -1,0 +1,343 @@
+{
+  "title": "Exhaust pipes and mountings",
+  "group": 3,
+  "location": "From exhaust manifold/catalyst through front/center pipes to rear muffler(s), joints, shields and rubber mounts; match actual AWD GHH427504 layout.",
+  "tools": "Light; inspection mirror; exact component diagrams; Approved access/support per H-LIFT",
+  "steps": [
+    "Identify exhaust path, catalyst, pipe joints, shields, rubber hangers and muffler(s) on actual vehicle.",
+    "Park securely, engine/hybrid fully OFF, allow hot components to cool. Use approved support or shop lift if access beneath vehicle is necessary. Keep away from hot exhaust and moving components.",
+    "Inspect accessible pipe/muffler seams, joints, shields and rubber mounts for holes, cracks, severe corrosion, soot, impact, sag or looseness. Honda B includes mounting tightness; qualified check as necessary, no blanket torque.",
+    "If leakage is suspected, arrange qualified leak evaluation; do not infer gas-tightness visually.",
+    "Record coverage and faults; do not drive with fumes in cabin, dragging pipe or unsafe contact. Refer leak, loose components or hidden required checks."
+  ],
+  "acceptable": "Secure, no holes, ordinary surface rust possible",
+  "developing": "Flaking rust, loose shield, sagging hanger",
+  "stop": "Fumes in cabin, hanging pipe, severe leak or contact with fuel/brakes; stop",
+  "measurement": "Qualitative damage, leaks and mounting security; no universal corrosion thickness or torque for routine check.",
+  "unresolved": "Qualified safe access for hidden/underside checks; no jack-only work. If leak/tightness or concealed catalyst/shield cannot be confirmed, qualified inspection. Never run in enclosed garage.",
+  "kind": "inspection",
+  "suitability": "Owner accessible check; qualified access, measurement or correction where necessary.",
+  "consumables": "No routine replacement parts for inspection; repair only after diagnosis.",
+  "access": "Park securely, engine/hybrid fully OFF, allow hot components to cool. Use approved support or shop lift if access beneath vehicle is necessary.",
+  "id": "H-EXHAUST-P01",
+  "operation_id": "H-EXHAUST",
+  "component_id": "H-EXHAUST-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OFFLINE-18172",
+    "H-OFFLINE-19127",
+    "H-OFFLINE-17445"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-18172, H-OFFLINE-19127. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B09_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+  "schedule": {
+    "codes": [
+      "B"
+    ],
+    "has_exception": false,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "Honda US code B; no fixed mileage."
+  },
+  "purpose": "Exhaust pipes and mountings to maintain intended function and document condition or completed service.",
+  "preparation": "Locate exhaust pipes and mountings from the linked vehicle-specific diagram; cool/OFF and safely secure before inspection.",
+  "final_checks": [
+    "Required checks resolved or pending, no unobserved pass."
+  ],
+  "common_mistakes": [
+    "Condensation at tailpipe can be normal",
+    "Treating unobserved areas as satisfactory",
+    "Performing removal or tightening not required for inspection"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "H-EXHAUST-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Engine OFF, exhaust cold; use safe lift or shop. Identify AWD exhaust pipe, catalyst, muffler/tailpipe, flanges, rubber hangers and heat shields from AWD figure GHH427504. Inspect accessible length for cracks, holes, severe corrosion, impact, loose/missing hangers, flange soot and loose shields.",
+    "Do not touch hot exhaust; listen from a safe ventilated location for unusual leakage/noise during normal operation, no engine running in closed garage. Cabin exhaust odor, damaged or hanging exhaust: stop and seek service. Do not remove or retighten hot flanges during visual inspection."
+  ],
+  "guided_steps": [
+    {
+      "action": "Identify exhaust path, catalyst, pipe joints, shields, rubber hangers and muffler(s) on actual vehicle.",
+      "phase": "inspection",
+      "tool": "Light; diagram",
+      "id": "H-EXHAUST-P01-STEP-01",
+      "component_id": "H-EXHAUST-C01",
+      "location": "From exhaust manifold/catalyst through front/center pipes to rear muffler(s), joints, shields and rubber mounts; match actual AWD GHH427504 layout.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-18172",
+        "H-OFFLINE-19127"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-EXHAUST-PHOTO-LOC"
+      ],
+      "completion_check": "Applicable route identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Exhaust catalytic converter, shields, pipes and muffler damage/leaks/tightness; fuel lines and connections cracks, deterioration, loose connections; fluid levels and condition."
+        },
+        {
+          "source_id": "H-OFFLINE-18172",
+          "section": "AWD GHH427504, GHH427505/506",
+          "finding": "Exhaust A/B, mufflers, mounting rubber, heat shield hardware; identify actual AWD assembly."
+        },
+        {
+          "source_id": "H-OFFLINE-19127",
+          "section": "GHH427501",
+          "finding": "Turbo/exhaust routing in vehicle; LHD index."
+        }
+      ]
+    },
+    {
+      "action": "Park securely, engine/hybrid fully OFF, allow hot components to cool. Use approved support or shop lift if access beneath vehicle is necessary. Keep away from hot exhaust and moving components.",
+      "phase": "safety_gate",
+      "prerequisites": [
+        "H-LIFT"
+      ],
+      "id": "H-EXHAUST-P01-STEP-02",
+      "component_id": "H-EXHAUST-C01",
+      "location": "From exhaust manifold/catalyst through front/center pipes to rear muffler(s), joints, shields and rubber mounts; match actual AWD GHH427504 layout.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-18172",
+        "H-OFFLINE-19127"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Approved support",
+      "completion_check": "Cold and securely supported for underside inspection.",
+      "precaution": "Park securely, engine/hybrid fully OFF, allow hot components to cool. Use approved support or shop lift if access beneath vehicle is necessary. Keep away from hot exhaust and moving components.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Exhaust catalytic converter, shields, pipes and muffler damage/leaks/tightness; fuel lines and connections cracks, deterioration, loose connections; fluid levels and condition."
+        },
+        {
+          "source_id": "H-OFFLINE-18172",
+          "section": "AWD GHH427504, GHH427505/506",
+          "finding": "Exhaust A/B, mufflers, mounting rubber, heat shield hardware; identify actual AWD assembly."
+        },
+        {
+          "source_id": "H-OFFLINE-19127",
+          "section": "GHH427501",
+          "finding": "Turbo/exhaust routing in vehicle; LHD index."
+        }
+      ]
+    },
+    {
+      "action": "Inspect accessible pipe/muffler seams, joints, shields and rubber mounts for holes, cracks, severe corrosion, soot, impact, sag or looseness. Honda B includes mounting tightness; qualified check as necessary, no blanket torque.",
+      "phase": "inspection",
+      "tool": "Light; mirror",
+      "record_fields": [
+        "component_position",
+        "condition",
+        "observed_area"
+      ],
+      "id": "H-EXHAUST-P01-STEP-03",
+      "component_id": "H-EXHAUST-C01",
+      "location": "From exhaust manifold/catalyst through front/center pipes to rear muffler(s), joints, shields and rubber mounts; match actual AWD GHH427504 layout.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-18172",
+        "H-OFFLINE-19127"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-EXHAUST-PHOTO-ACCESS",
+        "T-EXHAUST-PHOTO-BAD",
+        "T-EXHAUST-PHOTO-WARN"
+      ],
+      "completion_check": "Actual observed areas and mounting security recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Exhaust catalytic converter, shields, pipes and muffler damage/leaks/tightness; fuel lines and connections cracks, deterioration, loose connections; fluid levels and condition."
+        },
+        {
+          "source_id": "H-OFFLINE-18172",
+          "section": "AWD GHH427504, GHH427505/506",
+          "finding": "Exhaust A/B, mufflers, mounting rubber, heat shield hardware; identify actual AWD assembly."
+        },
+        {
+          "source_id": "H-OFFLINE-19127",
+          "section": "GHH427501",
+          "finding": "Turbo/exhaust routing in vehicle; LHD index."
+        }
+      ]
+    },
+    {
+      "action": "If leakage is suspected, arrange qualified leak evaluation; do not infer gas-tightness visually.",
+      "phase": "inspection",
+      "record_fields": [
+        "unobserved_reason",
+        "disposition"
+      ],
+      "id": "H-EXHAUST-P01-STEP-04",
+      "component_id": "H-EXHAUST-C01",
+      "location": "From exhaust manifold/catalyst through front/center pipes to rear muffler(s), joints, shields and rubber mounts; match actual AWD GHH427504 layout.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-18172",
+        "H-OFFLINE-19127"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Qualified leak check as necessary",
+      "completion_check": "Leak check result or pending professional check recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Exhaust catalytic converter, shields, pipes and muffler damage/leaks/tightness; fuel lines and connections cracks, deterioration, loose connections; fluid levels and condition."
+        },
+        {
+          "source_id": "H-OFFLINE-18172",
+          "section": "AWD GHH427504, GHH427505/506",
+          "finding": "Exhaust A/B, mufflers, mounting rubber, heat shield hardware; identify actual AWD assembly."
+        },
+        {
+          "source_id": "H-OFFLINE-19127",
+          "section": "GHH427501",
+          "finding": "Turbo/exhaust routing in vehicle; LHD index."
+        }
+      ]
+    },
+    {
+      "action": "Record coverage and faults; do not drive with fumes in cabin, dragging pipe or unsafe contact. Refer leak, loose components or hidden required checks.",
+      "phase": "verification",
+      "id": "H-EXHAUST-P01-STEP-05",
+      "component_id": "H-EXHAUST-C01",
+      "location": "From exhaust manifold/catalyst through front/center pipes to rear muffler(s), joints, shields and rubber mounts; match actual AWD GHH427504 layout.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-18172",
+        "H-OFFLINE-19127"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "Required checks resolved or pending, no unobserved pass.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Exhaust catalytic converter, shields, pipes and muffler damage/leaks/tightness; fuel lines and connections cracks, deterioration, loose connections; fluid levels and condition."
+        },
+        {
+          "source_id": "H-OFFLINE-18172",
+          "section": "AWD GHH427504, GHH427505/506",
+          "finding": "Exhaust A/B, mufflers, mounting rubber, heat shield hardware; identify actual AWD assembly."
+        },
+        {
+          "source_id": "H-OFFLINE-19127",
+          "section": "GHH427501",
+          "finding": "Turbo/exhaust routing in vehicle; LHD index."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Light; inspection mirror; exact component diagrams",
+      "Approved access/support per H-LIFT"
+    ],
+    "optional": [
+      "camera"
+    ],
+    "formal_measurement_only": [
+      "Qualified safe access for hidden/underside checks; no jack-only work. If leak/tightness or concealed catalyst/shield cannot be confirmed, qualified inspection. Never run in enclosed garage."
+    ],
+    "verify_on_vehicle": [
+      "Actual component layout/access, exact hardware/variant if applicable."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "component_position",
+    "observed_area",
+    "condition",
+    "unobserved_reason",
+    "disposition"
+  ],
+  "service_paths": {
+    "owner": "Accessible visual condition only.",
+    "professional": "Original factory technique, including any formal play measurement, retained in prior_source_reviewed_steps."
+  },
+  "condition_assessment": {
+    "normal": "Secure pipe, intact hangers",
+    "acceptable_wear": "Light surface rust",
+    "developing_or_attention": "Flaking corrosion, rattle or sagging rubber",
+    "prompt_professional": "Hole, loose shield or suspected leak",
+    "do_not_drive": "Fumes in cabin, dragging pipe or exhaust contacting fuel/brake components; stop",
+    "misleading_appearances": "Condensation at tailpipe can be normal",
+    "inspection_limitations": "Qualified safe access for hidden/underside checks; no jack-only work. If leak/tightness or concealed catalyst/shield cannot be confirmed, qualified inspection. Never run in enclosed garage.",
+    "status": "B09 exact routine criteria reviewed; qualitative educational cues not numeric factory limits."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "H-EXHAUST-PHOTO-ACCESS",
+    "H-EXHAUST-PHOTO-DETAIL1",
+    "H-EXHAUST-PHOTO-LOC",
+    "H-EXHAUST-PHOTO-OK",
+    "T-EXHAUST-PHOTO-BAD",
+    "T-EXHAUST-PHOTO-WARN"
+  ],
+  "completion_pass_status": "B09 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "component_position",
+      "observed_area",
+      "condition",
+      "unobserved_reason",
+      "disposition"
+    ],
+    "required_outcome": "All required actual checks recorded; missing access or required formal check remains pending.",
+    "final_checks": [
+      "Required checks resolved or pending, no unobserved pass."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility.",
+    "factory_B_gate": "US factory KA 17445 details the required check. Basic accessible visual preview does not satisfy hidden or required formal measurements/fastener checks."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "H-EXHAUST-P01-STEP-05"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

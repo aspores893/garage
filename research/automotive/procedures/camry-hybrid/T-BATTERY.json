@@ -1,0 +1,313 @@
+{
+  "title": "12 V battery condition",
+  "group": 6,
+  "location": "Right side of trunk behind 12 V battery cover, pp451–452; terminals and hold-down; not traction battery.",
+  "tools": "Safety glasses; Flashlight. Formal: Battery tester compatible with actual chemistry/rating and temperature",
+  "steps": [
+    "Switch power OFF and keep key away. Open trunk and remove right-side 12 V battery access cover; leave orange high-voltage equipment untouched.",
+    "Wear protective safety glasses, inspect terminals and hold-down for corrosion, looseness, cracks/swelling, electrolyte leakage, vent disconnection. If actual case has visible cell level marks, compare externally between upper/lower lines (24604); do not open sealed battery. Do not bridge terminals, loosen clamps or lean over.",
+    "Read the installed label and record battery chemistry, rating and age if known; replace access cover after observation.",
+    "If testing is needed, use a tester explicitly compatible with installed battery chemistry and rating, following its connection and temperature instructions. A resting voltage alone cannot certify capacity.",
+    "Charging is not routine inspection. If required, Toyota specifies open ventilated area, ≤5 A and ground cable disconnected if installed; charger OFF connecting/disconnecting. Refer qualified handling rather than disconnecting unnecessarily."
+  ],
+  "acceptable": "Secure clean terminals, tester pass",
+  "developing": "Corrosion, weak test or repeated low voltage",
+  "stop": "Swollen or leaking case, hot terminal, HV warning or uncertain polarity; stop. No HV battery work.",
+  "measurement": "Visual condition; visible cell marks only if actual case permits. Optional compatible battery tester, record chemistry/rating/temperature; no resting-voltage-only pass.",
+  "unresolved": "Actual battery chemistry, rating, vent path, cell marking/access and tester suitability.",
+  "kind": "owner_care",
+  "suitability": "beginner visual",
+  "consumables": "None for inspection",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "T-BATTERY-P01",
+  "operation_id": "T-BATTERY",
+  "component_id": "T-BATTERY-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OM",
+    "T-OFFLINE-24604"
+  ],
+  "vehicle_specific_evidence": "T-OM, pp451–453: manufacturer text/illustration reviewed; educational handling and safety guidance identified separately.",
+  "verification": "systematic_batch_B14_completed_with_external_dependencies",
+  "execution_readiness": "owner_visual_professional_if_damage",
+  "schedule": "Toyota ongoing general owner maintenance battery connections, not separate fixed log or mandatory replacement.",
+  "purpose": "12 V battery condition to maintain intended function and document condition or completed service.",
+  "preparation": "Vehicle OFF; confirm 12 V location, label, chemistry and accessible terminals; eye protection.",
+  "final_checks": [
+    "Battery connections/case/hold-down/vent checked, visible cell marks where applicable; access cover restored; test method/rating recorded if performed."
+  ],
+  "common_mistakes": [
+    "Shorting terminals with metal tool",
+    "treating resting voltage as definitive capacity",
+    "touching HV equipment."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-BATTERY-I01",
+  "scope_class": "manufacturer_general_owner_care",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Switch power OFF and keep key away. Open trunk and remove right-side 12 V battery access cover; leave orange high-voltage equipment untouched.",
+      "phase": "action",
+      "id": "T-BATTERY-P01-STEP-01",
+      "component_id": "T-BATTERY-C01",
+      "location": "Right side of trunk behind 12 V battery cover, pp451–452; terminals and hold-down; not traction battery.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Fully OFF/key away, safety glasses, no sparks/flames/bridging, never open sealed battery or touch orange HV equipment.",
+      "record_fields": [],
+      "legacy_step_id": "T-BATTERY-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp451–453,544–546",
+          "finding": "Right trunk cover, no corrosion/loose connections/cracks/clamps; sparks and acid precautions; qualified charging ≤5 A with ground disconnected if installed; dealer guidance for disconnection/venting."
+        }
+      ]
+    },
+    {
+      "action": "Wear protective safety glasses, inspect terminals and hold-down for corrosion, looseness, cracks/swelling, electrolyte leakage, vent disconnection. If actual case has visible cell level marks, compare externally between upper/lower lines (24604); do not open sealed battery. Do not bridge terminals, loosen clamps or lean over.",
+      "phase": "action",
+      "id": "T-BATTERY-P01-STEP-01-02",
+      "component_id": "T-BATTERY-C01",
+      "location": "Right side of trunk behind 12 V battery cover, pp451–452; terminals and hold-down; not traction battery.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24604"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Fully OFF/key away, safety glasses, no sparks/flames/bridging, never open sealed battery or touch orange HV equipment.",
+      "record_fields": [],
+      "legacy_step_id": "T-BATTERY-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp451–453,544–546",
+          "finding": "Right trunk cover, no corrosion/loose connections/cracks/clamps; sparks and acid precautions; qualified charging ≤5 A with ground disconnected if installed; dealer guidance for disconnection/venting."
+        },
+        {
+          "source_id": "T-OFFLINE-24604",
+          "section": "Windshield washer fluid / auxiliary battery electrolyte",
+          "finding": "Sufficient washer fluid, visible battery cell levels between marks where applicable."
+        }
+      ]
+    },
+    {
+      "action": "Read the installed label and record battery chemistry, rating and age if known; replace access cover after observation.",
+      "phase": "action",
+      "id": "T-BATTERY-P01-STEP-01-03",
+      "component_id": "T-BATTERY-C01",
+      "location": "Right side of trunk behind 12 V battery cover, pp451–452; terminals and hold-down; not traction battery.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Fully OFF/key away, safety glasses, no sparks/flames/bridging, never open sealed battery or touch orange HV equipment.",
+      "record_fields": [],
+      "legacy_step_id": "T-BATTERY-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp451–453,544–546",
+          "finding": "Right trunk cover, no corrosion/loose connections/cracks/clamps; sparks and acid precautions; qualified charging ≤5 A with ground disconnected if installed; dealer guidance for disconnection/venting."
+        }
+      ]
+    },
+    {
+      "action": "If testing is needed, use a tester explicitly compatible with installed battery chemistry and rating, following its connection and temperature instructions. A resting voltage alone cannot certify capacity.",
+      "phase": "decision",
+      "id": "T-BATTERY-P01-STEP-02",
+      "component_id": "T-BATTERY-C01",
+      "location": "Right side of trunk behind 12 V battery cover, pp451–452; terminals and hold-down; not traction battery.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Fully OFF/key away, safety glasses, no sparks/flames/bridging, never open sealed battery or touch orange HV equipment.",
+      "record_fields": [],
+      "legacy_step_id": "T-BATTERY-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp451–453,544–546",
+          "finding": "Right trunk cover, no corrosion/loose connections/cracks/clamps; sparks and acid precautions; qualified charging ≤5 A with ground disconnected if installed; dealer guidance for disconnection/venting."
+        }
+      ]
+    },
+    {
+      "action": "Charging is not routine inspection. If required, Toyota specifies open ventilated area, ≤5 A and ground cable disconnected if installed; charger OFF connecting/disconnecting. Refer qualified handling rather than disconnecting unnecessarily.",
+      "phase": "action",
+      "id": "T-BATTERY-P01-STEP-02-02",
+      "component_id": "T-BATTERY-C01",
+      "location": "Right side of trunk behind 12 V battery cover, pp451–452; terminals and hold-down; not traction battery.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Verify actual final outcome; record abnormality and any unresolved access.",
+      "prerequisites": [],
+      "precaution": "Fully OFF/key away, safety glasses, no sparks/flames/bridging, never open sealed battery or touch orange HV equipment.",
+      "record_fields": [],
+      "legacy_step_id": "T-BATTERY-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp451–453,544–546",
+          "finding": "Right trunk cover, no corrosion/loose connections/cracks/clamps; sparks and acid precautions; qualified charging ≤5 A with ground disconnected if installed; dealer guidance for disconnection/venting."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Safety glasses",
+      "Flashlight"
+    ],
+    "optional": [
+      "Insulated terminal cover"
+    ],
+    "formal_measurement_only": [
+      "Battery tester compatible with actual chemistry/rating and temperature"
+    ],
+    "verify_on_vehicle": [
+      "Actual battery chemistry, rating, vent path, cell marking/access and tester suitability."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "T-BATTERY-PHOTO-ACCESS",
+    "T-BATTERY-PHOTO-BAD",
+    "T-BATTERY-PHOTO-DETAIL1",
+    "T-BATTERY-PHOTO-LOC",
+    "T-BATTERY-PHOTO-OK",
+    "T-BATTERY-PHOTO-WARN"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Case intact, dry; clamps seated, hold-down secure.",
+    "developing_or_attention": "White/green crust on terminals, cracked terminal cover, aged or weak test result; service soon.",
+    "stop_or_professional": "Leaking, swollen or cracked battery, hot terminals or loose battery: stop, seek safe qualified handling.",
+    "misleading_appearances": "Clean case or acceptable resting voltage does not prove capacity.",
+    "inspection_limitations": "Actual battery chemistry, rating, vent path, cell marking/access and tester suitability. Do not pry clamps or use resistance/voltage threshold alone. Label, chemistry, rating and temperature needed for tester.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "chemistry",
+      "label_rating",
+      "temperature",
+      "terminal_condition",
+      "case_condition",
+      "hold_down",
+      "test_result"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Power OFF, remove right trunk 12V battery access cover. Inspect terminals for corrosion, loose connection, cracks or loose hold-down. Do not touch orange HV components or short terminals. Use eye protection; inspect battery label and vent/hold-down fit; record corrosion, cracks, swelling/leak.",
+      "phase": "action",
+      "id": "T-BATTERY-P01-STEP-01",
+      "component_id": "T-BATTERY-C01",
+      "location": "12 V auxiliary battery at right side of trunk, behind access cover, pp451–452.",
+      "source_ids": [
+        "T-GUIDE",
+        "GEN",
+        "T-OM"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Testing is conditional owner/technician task with actual type/rated capacity/temperature; resting voltage alone does not prove health. Toyota requires slow charge ≤5 A and ventilated open area, disconnect ground at battery if charging in vehicle; do not charge or disconnect merely to inspect.",
+      "phase": "action",
+      "id": "T-BATTERY-P01-STEP-02",
+      "component_id": "T-BATTERY-C01",
+      "location": "12 V auxiliary battery at right side of trunk, behind access cover, pp451–452.",
+      "source_ids": [
+        "T-GUIDE",
+        "GEN",
+        "T-OM"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "chemistry",
+    "label_rating",
+    "temperature",
+    "terminal_condition",
+    "case_condition",
+    "hold_down",
+    "test_result"
+  ],
+  "completion_pass_status": "B14 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "chemistry",
+      "label_rating",
+      "temperature",
+      "terminal_condition",
+      "case_condition",
+      "hold_down",
+      "test_result"
+    ],
+    "required_outcome": "Perform actual applicable operation and all required observations/checks; record omissions, abnormalities and legitimate nonapplicability rather than claiming satisfactory.",
+    "final_checks": [
+      "Battery connections/case/hold-down/vent checked, visible cell marks where applicable; access cover restored; test method/rating recorded if performed."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

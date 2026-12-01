@@ -1,0 +1,6419 @@
+[
+  {
+    "id": "T-ADDITIVE",
+    "vehicle_id": "camry-hybrid",
+    "title": "Regional EFI tank additive",
+    "group": 6,
+    "kind": "service",
+    "schedule": {
+      "fixed_milestones_miles": [],
+      "conditional_branches": [
+        "regional_HI_PR"
+      ],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Hawaii and Puerto Rico only at each published 5k/6mo milestone; not applicable to normal Indiana operation."
+    },
+    "component_ids": [
+      "T-ADDITIVE-C01"
+    ],
+    "procedure_ids": [
+      "T-ADDITIVE-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-ADDITIVE-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-ADDITIVE-PHOTO-LOC",
+      "T-ADDITIVE-PHOTO-ACCESS",
+      "T-ADDITIVE-PHOTO-OK",
+      "T-ADDITIVE-PHOTO-WARN",
+      "T-ADDITIVE-PHOTO-BAD",
+      "T-ADDITIVE-PHOTO-ACTION"
+    ],
+    "verification": "systematic_batch_B16_completed_with_external_dependencies",
+    "execution_readiness": "regional_condition_only",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN"
+    ],
+    "scope_class": "manufacturer_conditional_region_not_applicable_to_current_Indiana_use",
+    "active_photo_requirement_ids": []
+  },
+  {
+    "id": "T-AIR-FILTER",
+    "vehicle_id": "camry-hybrid",
+    "title": "Engine air filter",
+    "group": 2,
+    "kind": "replacement",
+    "schedule": {
+      "fixed_milestones_miles": [
+        30000,
+        60000,
+        90000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Toyota 30k/36mo, 60k/72mo, 90k/108mo, 120k/144mo fixed milestones, guide pp43,47,51,55; confirm by mileage/time whichever first."
+    },
+    "component_ids": [
+      "T-AIR-FILTER-C01"
+    ],
+    "procedure_ids": [
+      "T-AIR-FILTER-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-AIR-FILTER-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-AIR-FILTER-PHOTO-LOC",
+      "T-AIR-FILTER-PHOTO-ACCESS",
+      "T-AIR-FILTER-PHOTO-OK",
+      "T-AIR-FILTER-PHOTO-WARN",
+      "T-AIR-FILTER-PHOTO-BAD",
+      "T-AIR-FILTER-PHOTO-DETAIL1",
+      "T-AIR-FILTER-PHOTO-DETAIL2"
+    ],
+    "verification": "routine_scope_source_reviewed",
+    "execution_readiness": "conditional_on_actual_filter_fitment",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24621",
+      "T-OFFLINE-24622",
+      "T-B01-AIR-CATALOG"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-AIR-FILTER-PHOTO-ACCESS",
+      "T-AIR-FILTER-PHOTO-BAD",
+      "T-AIR-FILTER-PHOTO-DETAIL1",
+      "T-AIR-FILTER-PHOTO-DETAIL2",
+      "T-AIR-FILTER-PHOTO-LOC",
+      "T-AIR-FILTER-PHOTO-OK",
+      "T-AIR-FILTER-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-BALL-JOINT",
+    "vehicle_id": "camry-hybrid",
+    "title": "Ball joint and dust cover inspection",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        15000,
+        30000,
+        45000,
+        60000,
+        75000,
+        90000,
+        105000,
+        120000
+      ],
+      "conditional_branches": [
+        "dirt_dust"
+      ],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Toyota 15k/18mo multiples plus 5k/6mo dusty-road branch; qualified inspection per guide."
+    },
+    "component_ids": [
+      "T-BALL-JOINT-C01"
+    ],
+    "procedure_ids": [
+      "T-BALL-JOINT-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-BALL-JOINT-I01"
+    ],
+    "specification_ids": [
+      "T-BALL-JOINT-SPEC-1",
+      "T-BALL-JOINT-SPEC-2",
+      "T-BALL-JOINT-SPEC-3"
+    ],
+    "photo_requirement_ids": [
+      "T-BALL-JOINT-PHOTO-LOC",
+      "T-BALL-JOINT-PHOTO-ACCESS",
+      "T-BALL-JOINT-PHOTO-OK",
+      "T-BALL-JOINT-PHOTO-WARN",
+      "T-BALL-JOINT-PHOTO-BAD",
+      "T-BALL-JOINT-PHOTO-DETAIL1",
+      "T-BALL-JOINT-PHOTO-DETAIL2"
+    ],
+    "verification": "systematic_batch_B08_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_professional_for_loaded_test",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24607",
+      "T-OFFLINE-27133",
+      "T-OFFLINE-27132"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-BALL-JOINT-PHOTO-ACCESS",
+      "T-BALL-JOINT-PHOTO-BAD",
+      "T-BALL-JOINT-PHOTO-DETAIL1",
+      "T-BALL-JOINT-PHOTO-DETAIL2",
+      "T-BALL-JOINT-PHOTO-LOC",
+      "T-BALL-JOINT-PHOTO-OK",
+      "T-BALL-JOINT-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-BRAKE-HOSE",
+    "vehicle_id": "camry-hybrid",
+    "title": "Flexible brake hoses",
+    "group": 1,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        15000,
+        30000,
+        45000,
+        60000,
+        75000,
+        90000,
+        105000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "15,000 miles/18 months through 120,000/144 months, whichever first; qualified inspection of brake lines and hoses; linked decomposition."
+    },
+    "component_ids": [
+      "T-BRAKE-HOSE-C01"
+    ],
+    "procedure_ids": [
+      "T-BRAKE-HOSE-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-BRAKE-HOSE-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-BRAKE-HOSE-PHOTO-LOC",
+      "T-BRAKE-HOSE-PHOTO-ACCESS",
+      "T-BRAKE-HOSE-PHOTO-OK",
+      "T-BRAKE-HOSE-PHOTO-WARN",
+      "T-BRAKE-HOSE-PHOTO-BAD",
+      "T-BRAKE-HOSE-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B05_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24606"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-BRAKE-HOSE-PHOTO-ACCESS",
+      "T-BRAKE-HOSE-PHOTO-BAD",
+      "T-BRAKE-HOSE-PHOTO-DETAIL1",
+      "T-BRAKE-HOSE-PHOTO-LOC",
+      "T-BRAKE-HOSE-PHOTO-OK",
+      "T-BRAKE-HOSE-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-BRAKE-LEVEL",
+    "vehicle_id": "camry-hybrid",
+    "title": "Brake fluid level and condition",
+    "group": 2,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        5000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000,
+        55000,
+        60000,
+        65000,
+        70000,
+        75000,
+        80000,
+        85000,
+        90000,
+        95000,
+        100000,
+        105000,
+        110000,
+        115000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Fluid level and condition at every 5,000-mile/6-month milestone, whichever first; no fixed Toyota brake fluid replacement interval. Separate observation from factory accumulator-state level adjustment."
+    },
+    "component_ids": [
+      "T-BRAKE-LEVEL-C01"
+    ],
+    "procedure_ids": [
+      "T-BRAKE-LEVEL-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-BRAKE-LEVEL-I01"
+    ],
+    "specification_ids": [
+      "T-BRAKE-LEVEL-SPEC-1"
+    ],
+    "photo_requirement_ids": [
+      "T-BRAKE-LEVEL-PHOTO-LOC",
+      "T-BRAKE-LEVEL-PHOTO-ACCESS",
+      "T-BRAKE-LEVEL-PHOTO-OK",
+      "T-BRAKE-LEVEL-PHOTO-WARN",
+      "T-BRAKE-LEVEL-PHOTO-BAD",
+      "T-BRAKE-LEVEL-PHOTO-ACTION",
+      "T-BRAKE-LEVEL-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B05_completed_with_external_dependencies",
+    "execution_readiness": "owner_visual",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OM",
+      "T-OFFLINE-24604",
+      "T-OFFLINE-26936"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-BRAKE-LEVEL-PHOTO-ACCESS",
+      "T-BRAKE-LEVEL-PHOTO-ACTION",
+      "T-BRAKE-LEVEL-PHOTO-BAD",
+      "T-BRAKE-LEVEL-PHOTO-DETAIL1",
+      "T-BRAKE-LEVEL-PHOTO-LOC",
+      "T-BRAKE-LEVEL-PHOTO-OK",
+      "T-BRAKE-LEVEL-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-BRAKE-LINE",
+    "vehicle_id": "camry-hybrid",
+    "title": "Rigid brake lines and ABS/VSA plumbing",
+    "group": 1,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        15000,
+        30000,
+        45000,
+        60000,
+        75000,
+        90000,
+        105000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "15,000 miles/18 months through 120,000/144 months, whichever first; qualified inspection of brake lines and hoses; linked decomposition."
+    },
+    "component_ids": [
+      "T-BRAKE-LINE-C01"
+    ],
+    "procedure_ids": [
+      "T-BRAKE-LINE-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-BRAKE-LINE-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-BRAKE-LINE-PHOTO-LOC",
+      "T-BRAKE-LINE-PHOTO-ACCESS",
+      "T-BRAKE-LINE-PHOTO-OK",
+      "T-BRAKE-LINE-PHOTO-WARN",
+      "T-BRAKE-LINE-PHOTO-BAD",
+      "T-BRAKE-LINE-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B05_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24606"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-BRAKE-LINE-PHOTO-ACCESS",
+      "T-BRAKE-LINE-PHOTO-BAD",
+      "T-BRAKE-LINE-PHOTO-DETAIL1",
+      "T-BRAKE-LINE-PHOTO-LOC",
+      "T-BRAKE-LINE-PHOTO-OK",
+      "T-BRAKE-LINE-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-BRAKE-MEASURE",
+    "vehicle_id": "camry-hybrid",
+    "title": "Measured brake lining and disc inspection",
+    "group": 1,
+    "kind": "measurement",
+    "schedule": {
+      "fixed_milestones_miles": [
+        30000,
+        60000,
+        90000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Formal thickness and runout at 30/60/90/120k or 36/72/108/144 months, whichever first; guide directs qualified technician."
+    },
+    "component_ids": [
+      "T-BRAKE-MEASURE-C01"
+    ],
+    "procedure_ids": [
+      "T-BRAKE-MEASURE-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-BRAKE-MEASURE-I01"
+    ],
+    "specification_ids": [
+      "T-BRAKE-MEASURE-SPEC-1",
+      "T-BRAKE-MEASURE-SPEC-2",
+      "T-BRAKE-MEASURE-SPEC-3"
+    ],
+    "photo_requirement_ids": [
+      "T-BRAKE-MEASURE-PHOTO-LOC",
+      "T-BRAKE-MEASURE-PHOTO-ACCESS",
+      "T-BRAKE-MEASURE-PHOTO-OK",
+      "T-BRAKE-MEASURE-PHOTO-WARN",
+      "T-BRAKE-MEASURE-PHOTO-BAD",
+      "T-BRAKE-MEASURE-PHOTO-ACTION",
+      "T-BRAKE-MEASURE-PHOTO-INNER",
+      "T-BRAKE-MEASURE-PHOTO-RUNOUT-GAUGE",
+      "T-BRAKE-MEASURE-PHOTO-OUTER",
+      "T-BRAKE-MEASURE-PHOTO-DISC-MIC",
+      "T-BRAKE-MEASURE-PHOTO-RUNOUT",
+      "T-BRAKE-MEASURE-PHOTO-TAPER",
+      "T-BRAKE-MEASURE-PHOTO-PIT"
+    ],
+    "verification": "systematic_batch_B04_completed_with_external_dependencies",
+    "execution_readiness": "owner_noninvasive_visual_or_accessible_measurement; qualified_technician_for_hidden_pad_and_runout",
+    "source_ids": [
+      "T-GUIDE",
+      "T-BRAKE-R",
+      "GEN",
+      "T-HV-BRAKE",
+      "T-OFFLINE-24606",
+      "T-OFFLINE-39844",
+      "T-OFFLINE-39842",
+      "T-OFFLINE-27170",
+      "T-OFFLINE-27362",
+      "T-OFFLINE-27164",
+      "T-OFFLINE-27359"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-BRAKE-MEASURE-PHOTO-ACCESS",
+      "T-BRAKE-MEASURE-PHOTO-ACTION",
+      "T-BRAKE-MEASURE-PHOTO-BAD",
+      "T-BRAKE-MEASURE-PHOTO-LOC",
+      "T-BRAKE-MEASURE-PHOTO-OK",
+      "T-BRAKE-MEASURE-PHOTO-RUNOUT-GAUGE",
+      "T-BRAKE-MEASURE-PHOTO-WARN",
+      "T-PADS-PHOTO-INNER",
+      "T-PADS-PHOTO-OUTER",
+      "T-PADS-PHOTO-TAPER",
+      "T-ROTORS-PHOTO-DISC-MIC",
+      "T-ROTORS-PHOTO-PIT",
+      "T-ROTORS-PHOTO-RUNOUT"
+    ]
+  },
+  {
+    "id": "T-CABIN-FILTER",
+    "vehicle_id": "camry-hybrid",
+    "title": "Cabin dust/pollen filter",
+    "group": 2,
+    "kind": "replacement",
+    "schedule": {
+      "fixed_milestones_miles": [
+        10000,
+        20000,
+        30000,
+        40000,
+        50000,
+        60000,
+        70000,
+        80000,
+        90000,
+        100000,
+        110000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Toyota every 10,000 mi/12 months published to 120,000 mi; guide p56 and owner pp475–476 allow earlier replacement in dust/heavy traffic."
+    },
+    "component_ids": [
+      "T-CABIN-FILTER-C01"
+    ],
+    "procedure_ids": [
+      "T-CABIN-FILTER-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-CABIN-FILTER-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-CABIN-FILTER-PHOTO-LOC",
+      "T-CABIN-FILTER-PHOTO-ACCESS",
+      "T-CABIN-FILTER-PHOTO-OK",
+      "T-CABIN-FILTER-PHOTO-WARN",
+      "T-CABIN-FILTER-PHOTO-BAD",
+      "T-CABIN-FILTER-PHOTO-ACTION",
+      "T-CABIN-FILTER-PHOTO-DETAIL1",
+      "T-CABIN-FILTER-PHOTO-DETAIL2"
+    ],
+    "verification": "routine_scope_source_reviewed",
+    "execution_readiness": "owner_conditional_fitment",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OM",
+      "T-OFFLINE-24691",
+      "T-OFFLINE-24692",
+      "T-B01-CABIN-CATALOG"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-CABIN-FILTER-PHOTO-ACCESS",
+      "T-CABIN-FILTER-PHOTO-ACTION",
+      "T-CABIN-FILTER-PHOTO-BAD",
+      "T-CABIN-FILTER-PHOTO-DETAIL1",
+      "T-CABIN-FILTER-PHOTO-DETAIL2",
+      "T-CABIN-FILTER-PHOTO-LOC",
+      "T-CABIN-FILTER-PHOTO-OK",
+      "T-CABIN-FILTER-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-CALIPER",
+    "vehicle_id": "camry-hybrid",
+    "title": "Caliper and visible brake hardware",
+    "group": 1,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        5000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000,
+        55000,
+        60000,
+        65000,
+        70000,
+        75000,
+        80000,
+        85000,
+        90000,
+        95000,
+        100000,
+        105000,
+        110000,
+        115000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Decomposition of visual pad/disc check at 20 listed visual milestones and measured brake inspection at 30/60/90/120k; not an independent separately printed caliper or pad/rotor interval. Guide directs qualified technician; owner preview is supplemental."
+    },
+    "component_ids": [
+      "T-CALIPER-C01"
+    ],
+    "procedure_ids": [
+      "T-CALIPER-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-CALIPER-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-CALIPER-PHOTO-LOC",
+      "T-CALIPER-PHOTO-ACCESS",
+      "T-CALIPER-PHOTO-OK",
+      "T-CALIPER-PHOTO-WARN",
+      "T-CALIPER-PHOTO-BAD",
+      "T-CALIPER-PHOTO-INNER",
+      "T-CALIPER-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B04_completed_with_external_dependencies",
+    "execution_readiness": "external_visual_only",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-HV-BRAKE",
+      "T-OFFLINE-27170",
+      "T-OFFLINE-27362",
+      "T-OFFLINE-27164",
+      "T-OFFLINE-27359"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "scope_note": "Decomposition or linked owner-care check; not a separate printed schedule line.",
+    "active_photo_requirement_ids": [
+      "T-CALIPER-PHOTO-ACCESS",
+      "T-CALIPER-PHOTO-BAD",
+      "T-CALIPER-PHOTO-DETAIL1",
+      "T-CALIPER-PHOTO-INNER",
+      "T-CALIPER-PHOTO-LOC",
+      "T-CALIPER-PHOTO-OK",
+      "T-CALIPER-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-COOL-HOSE",
+    "vehicle_id": "camry-hybrid",
+    "title": "Cooling system hose inspection",
+    "group": 2,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        15000,
+        30000,
+        45000,
+        60000,
+        75000,
+        90000,
+        105000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Toyota radiator/condenser 15k/18mo; hose/connection inspection supports this and coolant checks, not an independently printed hose line."
+    },
+    "component_ids": [
+      "T-COOL-HOSE-C01"
+    ],
+    "procedure_ids": [
+      "T-COOL-HOSE-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-COOL-HOSE-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-COOL-HOSE-PHOTO-LOC",
+      "T-COOL-HOSE-PHOTO-ACCESS",
+      "T-COOL-HOSE-PHOTO-OK",
+      "T-COOL-HOSE-PHOTO-WARN",
+      "T-COOL-HOSE-PHOTO-BAD",
+      "T-COOL-HOSE-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B10_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24604",
+      "T-OFFLINE-24605",
+      "T-OM",
+      "T-OFFLINE-28499",
+      "T-OFFLINE-26992",
+      "T-OFFLINE-36323"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "scope_note": "Decomposition or linked owner-care check; not a separate printed schedule line.",
+    "active_photo_requirement_ids": [
+      "T-COOL-HOSE-PHOTO-ACCESS",
+      "T-COOL-HOSE-PHOTO-BAD",
+      "T-COOL-HOSE-PHOTO-DETAIL1",
+      "T-COOL-HOSE-PHOTO-LOC",
+      "T-COOL-HOSE-PHOTO-OK",
+      "T-COOL-HOSE-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-COOL-LEVEL",
+    "vehicle_id": "camry-hybrid",
+    "title": "Engine coolant level",
+    "group": 2,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        5000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000,
+        55000,
+        60000,
+        65000,
+        70000,
+        75000,
+        80000,
+        85000,
+        90000,
+        95000,
+        100000,
+        105000,
+        110000,
+        115000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Toyota log 5k/6mo footnote: level, condition and freezing point, both circuits; not just visible level."
+    },
+    "component_ids": [
+      "T-COOL-LEVEL-C01"
+    ],
+    "procedure_ids": [
+      "T-COOL-LEVEL-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-COOL-LEVEL-I01"
+    ],
+    "specification_ids": [
+      "T-COOL-LEVEL-SPEC-1",
+      "T-COOL-LEVEL-SPEC-2"
+    ],
+    "photo_requirement_ids": [
+      "T-COOL-LEVEL-PHOTO-LOC",
+      "T-COOL-LEVEL-PHOTO-ACCESS",
+      "T-COOL-LEVEL-PHOTO-OK",
+      "T-COOL-LEVEL-PHOTO-WARN",
+      "T-COOL-LEVEL-PHOTO-BAD",
+      "T-COOL-LEVEL-PHOTO-ACTION",
+      "T-COOL-LEVEL-PHOTO-FREEZE",
+      "T-COOL-LEVEL-PHOTO-REFRACT",
+      "T-COOL-LEVEL-PHOTO-RESERVOIR-MARK"
+    ],
+    "verification": "systematic_batch_B10_completed_with_external_dependencies",
+    "execution_readiness": "owner_cold_level_only_professional_test",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OM",
+      "T-OFFLINE-24604",
+      "T-OFFLINE-26992",
+      "GEN-REFRACT"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-COOL-LEVEL-PHOTO-ACCESS",
+      "T-COOL-LEVEL-PHOTO-ACTION",
+      "T-COOL-LEVEL-PHOTO-BAD",
+      "T-COOL-LEVEL-PHOTO-FREEZE",
+      "T-COOL-LEVEL-PHOTO-LOC",
+      "T-COOL-LEVEL-PHOTO-OK",
+      "T-COOL-LEVEL-PHOTO-REFRACT",
+      "T-COOL-LEVEL-PHOTO-RESERVOIR-MARK",
+      "T-COOL-LEVEL-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-CV-BOOT",
+    "vehicle_id": "camry-hybrid",
+    "title": "Driveshaft CV boots",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        15000,
+        30000,
+        45000,
+        60000,
+        75000,
+        90000,
+        105000,
+        120000
+      ],
+      "conditional_branches": [
+        "dirt_dust"
+      ],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Toyota 15k/18mo multiples plus 5k/6mo dusty-road branch; qualified inspection per guide."
+    },
+    "component_ids": [
+      "T-CV-BOOT-C01"
+    ],
+    "procedure_ids": [
+      "T-CV-BOOT-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-CV-BOOT-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-CV-BOOT-PHOTO-LOC",
+      "T-CV-BOOT-PHOTO-ACCESS",
+      "T-CV-BOOT-PHOTO-OK",
+      "T-CV-BOOT-PHOTO-WARN",
+      "T-CV-BOOT-PHOTO-BAD",
+      "T-CV-BOOT-PHOTO-INNER",
+      "T-CV-BOOT-PHOTO-DETAIL1",
+      "T-CV-BOOT-PHOTO-DETAIL2",
+      "T-CV-BOOT-PHOTO-DETAIL3"
+    ],
+    "verification": "systematic_batch_B08_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24607",
+      "T-OFFLINE-32866"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-CV-BOOT-PHOTO-ACCESS",
+      "T-CV-BOOT-PHOTO-BAD",
+      "T-CV-BOOT-PHOTO-DETAIL1",
+      "T-CV-BOOT-PHOTO-DETAIL2",
+      "T-CV-BOOT-PHOTO-DETAIL3",
+      "T-CV-BOOT-PHOTO-INNER",
+      "T-CV-BOOT-PHOTO-LOC",
+      "T-CV-BOOT-PHOTO-OK",
+      "T-CV-BOOT-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-ENGINE-COOLANT",
+    "vehicle_id": "camry-hybrid",
+    "title": "Engine coolant replacement",
+    "group": 4,
+    "kind": "replacement",
+    "schedule": {
+      "fixed_milestones_miles": [
+        100000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": true,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Initial 100k miles/120 months, then every 50k/60 months, whichever first, correct coolant chemistry."
+    },
+    "component_ids": [
+      "T-ENGINE-COOLANT-C01"
+    ],
+    "procedure_ids": [
+      "T-ENGINE-COOLANT-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-ENGINE-COOLANT-I01"
+    ],
+    "specification_ids": [
+      "T-ENGINE-COOLANT-SPEC-1",
+      "T-ENGINE-COOLANT-SPEC-2",
+      "T-ENGINE-COOLANT-SPEC-3"
+    ],
+    "photo_requirement_ids": [
+      "T-ENGINE-COOLANT-PHOTO-LOC",
+      "T-ENGINE-COOLANT-PHOTO-ACCESS",
+      "T-ENGINE-COOLANT-PHOTO-OK",
+      "T-ENGINE-COOLANT-PHOTO-WARN",
+      "T-ENGINE-COOLANT-PHOTO-BAD",
+      "T-ENGINE-COOLANT-PHOTO-ACTION",
+      "T-ENGINE-COOLANT-PHOTO-DRAIN",
+      "T-ENGINE-COOLANT-PHOTO-FILL",
+      "T-ENGINE-COOLANT-PHOTO-DETAIL1",
+      "T-ENGINE-COOLANT-PHOTO-DETAIL2",
+      "T-ENGINE-COOLANT-PHOTO-DETAIL3"
+    ],
+    "verification": "systematic_batch_B11_completed_with_external_dependencies",
+    "execution_readiness": "professional_recommended_Techstream_fill_mode",
+    "source_ids": [
+      "T-GUIDE",
+      "T-COOL",
+      "GEN",
+      "T-OFFLINE-24617",
+      "T-OFFLINE-24618",
+      "T-OFFLINE-24619",
+      "T-OFFLINE-26987",
+      "T-OFFLINE-26992",
+      "T-OM"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-ENGINE-COOLANT-PHOTO-ACCESS",
+      "T-ENGINE-COOLANT-PHOTO-ACTION",
+      "T-ENGINE-COOLANT-PHOTO-DETAIL1",
+      "T-ENGINE-COOLANT-PHOTO-DETAIL2",
+      "T-ENGINE-COOLANT-PHOTO-DETAIL3",
+      "T-ENGINE-COOLANT-PHOTO-DRAIN",
+      "T-ENGINE-COOLANT-PHOTO-FILL",
+      "T-ENGINE-COOLANT-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "T-EXHAUST",
+    "vehicle_id": "camry-hybrid",
+    "title": "Exhaust pipes and mountings",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        15000,
+        30000,
+        45000,
+        60000,
+        75000,
+        90000,
+        105000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Toyota 15k/18mo milestones; guide p58 includes both visual and running-engine listening check."
+    },
+    "component_ids": [
+      "T-EXHAUST-C01"
+    ],
+    "procedure_ids": [
+      "T-EXHAUST-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-EXHAUST-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-EXHAUST-PHOTO-LOC",
+      "T-EXHAUST-PHOTO-ACCESS",
+      "T-EXHAUST-PHOTO-OK",
+      "T-EXHAUST-PHOTO-WARN",
+      "T-EXHAUST-PHOTO-BAD",
+      "T-EXHAUST-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B09_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24605",
+      "T-OFFLINE-31755"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-EXHAUST-PHOTO-ACCESS",
+      "T-EXHAUST-PHOTO-BAD",
+      "T-EXHAUST-PHOTO-DETAIL1",
+      "T-EXHAUST-PHOTO-LOC",
+      "T-EXHAUST-PHOTO-OK",
+      "T-EXHAUST-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-FASTENERS",
+    "vehicle_id": "camry-hybrid",
+    "title": "Chassis and body fastener tightening",
+    "group": 3,
+    "kind": "adjustment",
+    "schedule": {
+      "fixed_milestones_miles": [],
+      "conditional_branches": [
+        "dirt_dust",
+        "heavy_load"
+      ],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Toyota additional special operating conditions dirt/dust and towing/top carrier/heavy load, exact log branches; no independent normal interval. Guide p58 limits required retightening to seats and front/rear suspension-member retaining hardware."
+    },
+    "component_ids": [
+      "T-FASTENERS-C01"
+    ],
+    "procedure_ids": [
+      "T-FASTENERS-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-FASTENERS-I01"
+    ],
+    "specification_ids": [
+      "T-FASTENERS-SPEC-1",
+      "T-FASTENERS-SPEC-2",
+      "T-FASTENERS-SPEC-3",
+      "T-FASTENERS-SPEC-4"
+    ],
+    "photo_requirement_ids": [
+      "T-FASTENERS-PHOTO-LOC",
+      "T-FASTENERS-PHOTO-ACCESS",
+      "T-FASTENERS-PHOTO-ACTION",
+      "T-FASTENERS-PHOTO-SEAT",
+      "T-FASTENERS-PHOTO-MEMBERS",
+      "T-FASTENERS-PHOTO-SEAT-F",
+      "T-FASTENERS-PHOTO-SEAT-R",
+      "T-FASTENERS-PHOTO-FRONT-MEMBER",
+      "T-FASTENERS-PHOTO-REAR-MEMBER"
+    ],
+    "verification": "systematic_batch_B09_completed_with_external_dependencies",
+    "execution_readiness": "seat_retorque_conditional_on_exact_diagram; structural_member_retorque_professional",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24608",
+      "T-OFFLINE-26973",
+      "T-OFFLINE-27423",
+      "T-OFFLINE-27424",
+      "T-OFFLINE-24364",
+      "T-OFFLINE-36381",
+      "T-OFFLINE-26972"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-FASTENERS-PHOTO-ACCESS",
+      "T-FASTENERS-PHOTO-ACTION",
+      "T-FASTENERS-PHOTO-FRONT-MEMBER",
+      "T-FASTENERS-PHOTO-LOC",
+      "T-FASTENERS-PHOTO-MEMBERS",
+      "T-FASTENERS-PHOTO-REAR-MEMBER",
+      "T-FASTENERS-PHOTO-SEAT",
+      "T-FASTENERS-PHOTO-SEAT-F",
+      "T-FASTENERS-PHOTO-SEAT-R"
+    ]
+  },
+  {
+    "id": "T-FUEL-CAP",
+    "vehicle_id": "camry-hybrid",
+    "title": "Fuel tank cap gasket",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        30000,
+        60000,
+        90000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Toyota 30k/36mo cap gasket inspection."
+    },
+    "component_ids": [
+      "T-FUEL-CAP-C01"
+    ],
+    "procedure_ids": [
+      "T-FUEL-CAP-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-FUEL-CAP-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-FUEL-CAP-PHOTO-LOC",
+      "T-FUEL-CAP-PHOTO-ACCESS",
+      "T-FUEL-CAP-PHOTO-OK",
+      "T-FUEL-CAP-PHOTO-WARN",
+      "T-FUEL-CAP-PHOTO-BAD",
+      "T-FUEL-CAP-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B09_completed_with_external_dependencies",
+    "execution_readiness": "owner_visual",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24605",
+      "T-OFFLINE-27570",
+      "T-OM"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-FUEL-CAP-PHOTO-ACCESS",
+      "T-FUEL-CAP-PHOTO-BAD",
+      "T-FUEL-CAP-PHOTO-DETAIL1",
+      "T-FUEL-CAP-PHOTO-LOC",
+      "T-FUEL-CAP-PHOTO-OK",
+      "T-FUEL-CAP-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-FUEL-LINES",
+    "vehicle_id": "camry-hybrid",
+    "title": "Fuel lines and connections",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        30000,
+        60000,
+        90000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Toyota 30k/36mo fuel lines and connections."
+    },
+    "component_ids": [
+      "T-FUEL-LINES-C01"
+    ],
+    "procedure_ids": [
+      "T-FUEL-LINES-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-FUEL-LINES-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-FUEL-LINES-PHOTO-LOC",
+      "T-FUEL-LINES-PHOTO-ACCESS",
+      "T-FUEL-LINES-PHOTO-OK",
+      "T-FUEL-LINES-PHOTO-WARN",
+      "T-FUEL-LINES-PHOTO-BAD",
+      "T-FUEL-LINES-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B09_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24605",
+      "T-OFFLINE-27643",
+      "T-OFFLINE-32853"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-FUEL-LINES-PHOTO-ACCESS",
+      "T-FUEL-LINES-PHOTO-BAD",
+      "T-FUEL-LINES-PHOTO-DETAIL1",
+      "T-FUEL-LINES-PHOTO-LOC",
+      "T-FUEL-LINES-PHOTO-OK",
+      "T-FUEL-LINES-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-HV-CLEAN",
+    "vehicle_id": "camry-hybrid",
+    "title": "Hybrid battery intake filter cleaning",
+    "group": 2,
+    "kind": "cleaning",
+    "schedule": {
+      "fixed_milestones_miles": [
+        20000,
+        40000,
+        60000,
+        80000,
+        100000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Toyota 20k/24mo, 40k/48mo, 60k/72mo, 80k/96mo, 100k/120mo, 120k/144mo; guide pp42,44,47,50,52,55 and footnotes; clean as needed earlier."
+    },
+    "component_ids": [
+      "T-HV-CLEAN-C01"
+    ],
+    "procedure_ids": [
+      "T-HV-CLEAN-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-HV-CLEAN-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-HV-CLEAN-PHOTO-LOC",
+      "T-HV-CLEAN-PHOTO-ACCESS",
+      "T-HV-CLEAN-PHOTO-OK",
+      "T-HV-CLEAN-PHOTO-WARN",
+      "T-HV-CLEAN-PHOTO-BAD",
+      "T-HV-CLEAN-PHOTO-ACTION",
+      "T-HV-CLEAN-PHOTO-CLIP",
+      "T-HV-CLEAN-PHOTO-CLAWS",
+      "T-HV-CLEAN-PHOTO-REINSTALL",
+      "T-HV-CLEAN-PHOTO-KEEP-OUT",
+      "T-HV-CLEAN-PHOTO-DETAIL1",
+      "T-HV-CLEAN-PHOTO-DETAIL2",
+      "T-HV-CLEAN-PHOTO-DETAIL3"
+    ],
+    "verification": "routine_scope_source_reviewed",
+    "execution_readiness": "owner_vacuum_and_cover_only",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OM",
+      "T-OFFLINE-24624",
+      "T-OFFLINE-24625",
+      "T-OFFLINE-24626",
+      "T-B01-HV-CATALOG"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-HV-CLEAN-PHOTO-ACCESS",
+      "T-HV-CLEAN-PHOTO-ACTION",
+      "T-HV-CLEAN-PHOTO-BAD",
+      "T-HV-CLEAN-PHOTO-CLAWS",
+      "T-HV-CLEAN-PHOTO-CLIP",
+      "T-HV-CLEAN-PHOTO-DETAIL1",
+      "T-HV-CLEAN-PHOTO-DETAIL2",
+      "T-HV-CLEAN-PHOTO-DETAIL3",
+      "T-HV-CLEAN-PHOTO-KEEP-OUT",
+      "T-HV-CLEAN-PHOTO-LOC",
+      "T-HV-CLEAN-PHOTO-OK",
+      "T-HV-CLEAN-PHOTO-REINSTALL",
+      "T-HV-CLEAN-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-HV-INTAKE",
+    "vehicle_id": "camry-hybrid",
+    "title": "Hybrid battery cooling intake inspection",
+    "group": 2,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        5000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000,
+        55000,
+        60000,
+        65000,
+        70000,
+        75000,
+        80000,
+        85000,
+        90000,
+        95000,
+        100000,
+        105000,
+        110000,
+        115000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Toyota guide footnote (e.g. p41): visual inspection every 5k miles and clean when required; scheduled cleaning every 20k. Cleaning includes inspection, no duplicate work."
+    },
+    "component_ids": [
+      "T-HV-INTAKE-C01"
+    ],
+    "procedure_ids": [
+      "T-HV-INTAKE-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-HV-INTAKE-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-HV-INTAKE-PHOTO-LOC",
+      "T-HV-INTAKE-PHOTO-ACCESS",
+      "T-HV-INTAKE-PHOTO-OK",
+      "T-HV-INTAKE-PHOTO-WARN",
+      "T-HV-INTAKE-PHOTO-BAD",
+      "T-HV-INTAKE-PHOTO-DETAIL1",
+      "T-HV-INTAKE-PHOTO-DETAIL2"
+    ],
+    "verification": "routine_scope_source_reviewed",
+    "execution_readiness": "owner_vacuum_and_cover_only",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OM",
+      "T-OFFLINE-24624",
+      "T-OFFLINE-24625",
+      "T-OFFLINE-24626",
+      "T-B01-HV-CATALOG"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-HV-CLEAN-PHOTO-ACCESS",
+      "T-HV-CLEAN-PHOTO-BAD",
+      "T-HV-CLEAN-PHOTO-LOC",
+      "T-HV-CLEAN-PHOTO-OK",
+      "T-HV-CLEAN-PHOTO-WARN",
+      "T-HV-INTAKE-PHOTO-DETAIL1",
+      "T-HV-INTAKE-PHOTO-DETAIL2"
+    ]
+  },
+  {
+    "id": "T-INV-LEVEL",
+    "vehicle_id": "camry-hybrid",
+    "title": "Inverter coolant level",
+    "group": 2,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        5000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000,
+        55000,
+        60000,
+        65000,
+        70000,
+        75000,
+        80000,
+        85000,
+        90000,
+        95000,
+        100000,
+        105000,
+        110000,
+        115000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Toyota log 5k/6mo footnote: level, condition and freezing point, both circuits; not just visible level."
+    },
+    "component_ids": [
+      "T-INV-LEVEL-C01"
+    ],
+    "procedure_ids": [
+      "T-INV-LEVEL-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-INV-LEVEL-I01"
+    ],
+    "specification_ids": [
+      "T-INV-LEVEL-SPEC-1",
+      "T-INV-LEVEL-SPEC-2"
+    ],
+    "photo_requirement_ids": [
+      "T-INV-LEVEL-PHOTO-LOC",
+      "T-INV-LEVEL-PHOTO-ACCESS",
+      "T-INV-LEVEL-PHOTO-OK",
+      "T-INV-LEVEL-PHOTO-WARN",
+      "T-INV-LEVEL-PHOTO-BAD",
+      "T-INV-LEVEL-PHOTO-ACTION",
+      "T-INV-LEVEL-PHOTO-FREEZE",
+      "T-INV-LEVEL-PHOTO-REFRACT",
+      "T-INV-LEVEL-PHOTO-RESERVOIR-MARK"
+    ],
+    "verification": "systematic_batch_B10_completed_with_external_dependencies",
+    "execution_readiness": "owner_cold_level_only_professional_test",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OM",
+      "T-OFFLINE-24604",
+      "T-OFFLINE-36323",
+      "GEN-REFRACT"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-INV-LEVEL-PHOTO-ACCESS",
+      "T-INV-LEVEL-PHOTO-ACTION",
+      "T-INV-LEVEL-PHOTO-BAD",
+      "T-INV-LEVEL-PHOTO-FREEZE",
+      "T-INV-LEVEL-PHOTO-LOC",
+      "T-INV-LEVEL-PHOTO-OK",
+      "T-INV-LEVEL-PHOTO-REFRACT",
+      "T-INV-LEVEL-PHOTO-RESERVOIR-MARK",
+      "T-INV-LEVEL-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-INVERTER-COOLANT",
+    "vehicle_id": "camry-hybrid",
+    "title": "Inverter coolant replacement",
+    "group": 4,
+    "kind": "replacement",
+    "schedule": {
+      "fixed_milestones_miles": [],
+      "conditional_branches": [],
+      "explicit_long_term": true,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Initial 150k miles/180 months, then every 50k/60 months, whichever first."
+    },
+    "component_ids": [
+      "T-INVERTER-COOLANT-C01"
+    ],
+    "procedure_ids": [
+      "T-INVERTER-COOLANT-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-INVERTER-COOLANT-I01"
+    ],
+    "specification_ids": [
+      "T-INVERTER-COOLANT-SPEC-1",
+      "T-INVERTER-COOLANT-SPEC-2",
+      "T-INVERTER-COOLANT-SPEC-3"
+    ],
+    "photo_requirement_ids": [
+      "T-INVERTER-COOLANT-PHOTO-LOC",
+      "T-INVERTER-COOLANT-PHOTO-ACCESS",
+      "T-INVERTER-COOLANT-PHOTO-OK",
+      "T-INVERTER-COOLANT-PHOTO-WARN",
+      "T-INVERTER-COOLANT-PHOTO-BAD",
+      "T-INVERTER-COOLANT-PHOTO-ACTION",
+      "T-INVERTER-COOLANT-PHOTO-DRAIN",
+      "T-INVERTER-COOLANT-PHOTO-FILL",
+      "T-INVERTER-COOLANT-PHOTO-DETAIL1",
+      "T-INVERTER-COOLANT-PHOTO-DETAIL2",
+      "T-INVERTER-COOLANT-PHOTO-DETAIL3"
+    ],
+    "verification": "systematic_batch_B11_completed_with_external_dependencies",
+    "execution_readiness": "advanced_professional_recommended",
+    "source_ids": [
+      "T-GUIDE",
+      "T-INV",
+      "GEN",
+      "T-OFFLINE-24614",
+      "T-OFFLINE-24615",
+      "T-OFFLINE-24616",
+      "T-OFFLINE-36323",
+      "T-OM"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-INVERTER-COOLANT-PHOTO-ACCESS",
+      "T-INVERTER-COOLANT-PHOTO-ACTION",
+      "T-INVERTER-COOLANT-PHOTO-DETAIL1",
+      "T-INVERTER-COOLANT-PHOTO-DETAIL2",
+      "T-INVERTER-COOLANT-PHOTO-DETAIL3",
+      "T-INVERTER-COOLANT-PHOTO-DRAIN",
+      "T-INVERTER-COOLANT-PHOTO-FILL",
+      "T-INVERTER-COOLANT-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "T-MAT",
+    "vehicle_id": "camry-hybrid",
+    "title": "Driver floor mat anchorage",
+    "group": 6,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        5000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000,
+        55000,
+        60000,
+        65000,
+        70000,
+        75000,
+        80000,
+        85000,
+        90000,
+        95000,
+        100000,
+        105000,
+        110000,
+        115000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Fixed 5k/6mo driver mat installation check plus before-driving and after floor cleaning per T-OM."
+    },
+    "component_ids": [
+      "T-MAT-C01"
+    ],
+    "procedure_ids": [
+      "T-MAT-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-MAT-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-MAT-PHOTO-LOC",
+      "T-MAT-PHOTO-ACCESS",
+      "T-MAT-PHOTO-OK",
+      "T-MAT-PHOTO-WARN",
+      "T-MAT-PHOTO-BAD",
+      "T-MAT-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B15_completed_with_external_dependencies",
+    "execution_readiness": "owner_visual",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24603",
+      "T-OM"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-MAT-PHOTO-ACCESS",
+      "T-MAT-PHOTO-BAD",
+      "T-MAT-PHOTO-DETAIL1",
+      "T-MAT-PHOTO-LOC",
+      "T-MAT-PHOTO-OK",
+      "T-MAT-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-OIL",
+    "vehicle_id": "camry-hybrid",
+    "title": "Engine oil replacement",
+    "group": 2,
+    "kind": "replacement",
+    "schedule": {
+      "fixed_milestones_miles": [
+        10000,
+        20000,
+        30000,
+        40000,
+        50000,
+        60000,
+        70000,
+        80000,
+        90000,
+        100000,
+        110000,
+        120000
+      ],
+      "conditional_branches": [
+        "dirt_dust",
+        "extensive_idling_or_low_speed",
+        "heavy_load",
+        "previous_oil_not_0W16",
+        "short_trips_under_5mi_below_32F"
+      ],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Oil AND filter at 10k/12mo multiples; 5k/6mo additional replacement per guide primary listed severe conditions or prior oil not 0W-16. Temporary 0W-20 if unavailable; replace with 0W-16 next change. Reset every completed 5k maintenance per guide, not only oil changes."
+    },
+    "component_ids": [
+      "T-OIL-C01"
+    ],
+    "procedure_ids": [
+      "T-OIL-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-OIL-I01"
+    ],
+    "specification_ids": [
+      "T-OIL-SPEC-1",
+      "T-OIL-SPEC-2",
+      "T-OIL-SPEC-3",
+      "T-OIL-SPEC-4",
+      "T-OIL-SPEC-5"
+    ],
+    "photo_requirement_ids": [
+      "T-OIL-PHOTO-LOC",
+      "T-OIL-PHOTO-ACCESS",
+      "T-OIL-PHOTO-OK",
+      "T-OIL-PHOTO-WARN",
+      "T-OIL-PHOTO-BAD",
+      "T-OIL-PHOTO-ACTION",
+      "T-OIL-PHOTO-DRAIN",
+      "T-OIL-PHOTO-FILL",
+      "T-OIL-PHOTO-DETAIL1",
+      "T-OIL-PHOTO-DETAIL2",
+      "T-OIL-PHOTO-DETAIL3",
+      "T-OIL-PHOTO-DETAIL4"
+    ],
+    "verification": "systematic_batch_B06_completed_with_external_dependencies",
+    "execution_readiness": "conditional_on_verified_support_and_engine_run_check",
+    "source_ids": [
+      "T-GUIDE",
+      "T-OIL",
+      "GEN",
+      "T-OFFLINE-24633",
+      "T-OFFLINE-24635",
+      "T-OM",
+      "T-OFFLINE-26989"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-OIL-PHOTO-ACTION",
+      "T-OIL-PHOTO-DETAIL1",
+      "T-OIL-PHOTO-DETAIL2",
+      "T-OIL-PHOTO-DETAIL3",
+      "T-OIL-PHOTO-DETAIL4",
+      "T-OIL-PHOTO-FILL",
+      "T-OIL-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "T-OIL-FILTER",
+    "vehicle_id": "camry-hybrid",
+    "title": "Engine oil filter replacement",
+    "group": 2,
+    "kind": "replacement",
+    "schedule": {
+      "fixed_milestones_miles": [
+        10000,
+        20000,
+        30000,
+        40000,
+        50000,
+        60000,
+        70000,
+        80000,
+        90000,
+        100000,
+        110000,
+        120000
+      ],
+      "conditional_branches": [
+        "dirt_dust",
+        "extensive_idling_or_low_speed",
+        "heavy_load",
+        "previous_oil_not_0W16",
+        "short_trips_under_5mi_below_32F"
+      ],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Oil AND filter at 10k/12mo multiples; 5k/6mo additional replacement per guide primary listed severe conditions or prior oil not 0W-16. Temporary 0W-20 if unavailable; replace with 0W-16 next change. Reset every completed 5k maintenance per guide, not only oil changes."
+    },
+    "component_ids": [
+      "T-OIL-FILTER-C01"
+    ],
+    "procedure_ids": [
+      "T-OIL-FILTER-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-OIL-FILTER-I01"
+    ],
+    "specification_ids": [
+      "T-OIL-FILTER-SPEC-1"
+    ],
+    "photo_requirement_ids": [
+      "T-OIL-FILTER-PHOTO-LOC",
+      "T-OIL-FILTER-PHOTO-ACCESS",
+      "T-OIL-FILTER-PHOTO-OK",
+      "T-OIL-FILTER-PHOTO-WARN",
+      "T-OIL-FILTER-PHOTO-BAD",
+      "T-OIL-FILTER-PHOTO-ACTION",
+      "T-OIL-FILTER-PHOTO-DETAIL1",
+      "T-OIL-FILTER-PHOTO-DETAIL2"
+    ],
+    "verification": "systematic_batch_B06_completed_with_external_dependencies",
+    "execution_readiness": "conditional_on_verified_support_and_engine_run_check",
+    "source_ids": [
+      "T-GUIDE",
+      "T-OIL",
+      "GEN",
+      "T-OFFLINE-24633",
+      "T-OFFLINE-24635",
+      "T-OM",
+      "T-OFFLINE-26989"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-OIL-FILTER-PHOTO-ACCESS",
+      "T-OIL-FILTER-PHOTO-ACTION",
+      "T-OIL-FILTER-PHOTO-DETAIL1",
+      "T-OIL-FILTER-PHOTO-DETAIL2",
+      "T-OIL-FILTER-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "T-OIL-LEVEL",
+    "vehicle_id": "camry-hybrid",
+    "title": "Engine oil level and visible leakage",
+    "group": 2,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        5000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000,
+        55000,
+        60000,
+        65000,
+        70000,
+        75000,
+        80000,
+        85000,
+        90000,
+        95000,
+        100000,
+        105000,
+        110000,
+        115000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Inspect/adjust all fluids at each 5k/6mo milestone and ongoing owner checks."
+    },
+    "component_ids": [
+      "T-OIL-LEVEL-C01"
+    ],
+    "procedure_ids": [
+      "T-OIL-LEVEL-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-OIL-LEVEL-I01"
+    ],
+    "specification_ids": [
+      "T-OIL-LEVEL-SPEC-1"
+    ],
+    "photo_requirement_ids": [
+      "T-OIL-LEVEL-PHOTO-LOC",
+      "T-OIL-LEVEL-PHOTO-ACCESS",
+      "T-OIL-LEVEL-PHOTO-OK",
+      "T-OIL-LEVEL-PHOTO-WARN",
+      "T-OIL-LEVEL-PHOTO-BAD",
+      "T-OIL-LEVEL-PHOTO-ACTION",
+      "T-OIL-LEVEL-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B06_completed",
+    "execution_readiness": "owner",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OM",
+      "T-OFFLINE-24604",
+      "T-OFFLINE-24633",
+      "T-OFFLINE-26989",
+      "T-OFFLINE-24635"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "scope_note": "Decomposition or linked owner-care check; not a separate printed schedule line.",
+    "active_photo_requirement_ids": [
+      "T-OIL-LEVEL-PHOTO-ACCESS",
+      "T-OIL-LEVEL-PHOTO-BAD",
+      "T-OIL-LEVEL-PHOTO-DETAIL1",
+      "T-OIL-LEVEL-PHOTO-LOC",
+      "T-OIL-LEVEL-PHOTO-OK",
+      "T-OIL-LEVEL-PHOTO-WARN",
+      "T-OIL-PHOTO-DETAIL4"
+    ]
+  },
+  {
+    "id": "T-PADS",
+    "vehicle_id": "camry-hybrid",
+    "title": "Disc brake pad lining inspection",
+    "group": 1,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        5000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000,
+        55000,
+        60000,
+        65000,
+        70000,
+        75000,
+        80000,
+        85000,
+        90000,
+        95000,
+        100000,
+        105000,
+        110000,
+        115000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Decomposition of visual pad/disc check at 20 listed visual milestones and measured brake inspection at 30/60/90/120k; not an independent separately printed caliper or pad/rotor interval. Guide directs qualified technician; owner preview is supplemental."
+    },
+    "component_ids": [
+      "T-PADS-C01"
+    ],
+    "procedure_ids": [
+      "T-PADS-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-PADS-I01"
+    ],
+    "specification_ids": [
+      "T-PADS-SPEC-1",
+      "T-PADS-SPEC-2",
+      "T-PADS-SPEC-3",
+      "T-PADS-SPEC-4"
+    ],
+    "photo_requirement_ids": [
+      "T-PADS-PHOTO-LOC",
+      "T-PADS-PHOTO-ACCESS",
+      "T-PADS-PHOTO-OK",
+      "T-PADS-PHOTO-WARN",
+      "T-PADS-PHOTO-BAD",
+      "T-PADS-PHOTO-ACTION",
+      "T-PADS-PHOTO-INNER",
+      "T-PADS-PHOTO-OUTER",
+      "T-PADS-PHOTO-DISC-MIC",
+      "T-PADS-PHOTO-RUNOUT",
+      "T-PADS-PHOTO-TAPER",
+      "T-PADS-PHOTO-PIT"
+    ],
+    "verification": "systematic_batch_B04_completed_with_external_dependencies",
+    "execution_readiness": "owner_noninvasive_visual_or_accessible_measurement; qualified_technician_for_hidden_pad_and_runout",
+    "source_ids": [
+      "T-GUIDE",
+      "T-BRAKE-R",
+      "GEN",
+      "T-HV-BRAKE",
+      "T-OFFLINE-24606",
+      "T-OFFLINE-39844",
+      "T-OFFLINE-39842",
+      "T-OFFLINE-27170",
+      "T-OFFLINE-27362",
+      "T-OFFLINE-27164",
+      "T-OFFLINE-27359"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-PADS-PHOTO-ACCESS",
+      "T-PADS-PHOTO-ACTION",
+      "T-PADS-PHOTO-BAD",
+      "T-PADS-PHOTO-INNER",
+      "T-PADS-PHOTO-LOC",
+      "T-PADS-PHOTO-OK",
+      "T-PADS-PHOTO-OUTER",
+      "T-PADS-PHOTO-TAPER",
+      "T-PADS-PHOTO-WARN",
+      "T-ROTORS-PHOTO-DISC-MIC",
+      "T-ROTORS-PHOTO-PIT",
+      "T-ROTORS-PHOTO-RUNOUT"
+    ]
+  },
+  {
+    "id": "T-PARK-BRAKE",
+    "vehicle_id": "camry-hybrid",
+    "title": "Parking brake functional check",
+    "group": 1,
+    "kind": "inspection",
+    "schedule": "Toyota general ongoing owner maintenance, T-OM p434 and 24603 include parking brake operation and slight-grade holding; no standalone fixed log interval.",
+    "component_ids": [
+      "T-PARK-BRAKE-C01"
+    ],
+    "procedure_ids": [
+      "T-PARK-BRAKE-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-PARK-BRAKE-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-PARK-BRAKE-PHOTO-LOC",
+      "T-PARK-BRAKE-PHOTO-ACCESS",
+      "T-PARK-BRAKE-PHOTO-OK",
+      "T-PARK-BRAKE-PHOTO-WARN",
+      "T-PARK-BRAKE-PHOTO-BAD",
+      "T-PARK-BRAKE-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B05_completed_with_external_dependencies",
+    "execution_readiness": "owner_switch_check_professional_lift_test",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24603",
+      "T-OFFLINE-24587",
+      "T-OM"
+    ],
+    "scope_class": "manufacturer_ongoing_owner_check",
+    "active_photo_requirement_ids": [
+      "T-PARK-BRAKE-PHOTO-ACCESS",
+      "T-PARK-BRAKE-PHOTO-DETAIL1",
+      "T-PARK-BRAKE-PHOTO-LOC"
+    ],
+    "scope_note": "T-OM p434 and T-OFFLINE-24603 explicitly include EPB function/holding, not standalone fixed milestone."
+  },
+  {
+    "id": "T-PLUGS",
+    "vehicle_id": "camry-hybrid",
+    "title": "Spark plug replacement",
+    "group": 5,
+    "kind": "replacement",
+    "schedule": {
+      "fixed_milestones_miles": [
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "120,000 miles/144 months; fixed log."
+    },
+    "component_ids": [
+      "T-PLUGS-C01"
+    ],
+    "procedure_ids": [
+      "T-PLUGS-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-PLUGS-I01"
+    ],
+    "specification_ids": [
+      "T-PLUGS-SPEC-1",
+      "T-PLUGS-SPEC-2",
+      "T-PLUGS-SPEC-3",
+      "T-PLUGS-SPEC-4"
+    ],
+    "photo_requirement_ids": [
+      "T-PLUGS-PHOTO-LOC",
+      "T-PLUGS-PHOTO-ACCESS",
+      "T-PLUGS-PHOTO-OK",
+      "T-PLUGS-PHOTO-WARN",
+      "T-PLUGS-PHOTO-BAD",
+      "T-PLUGS-PHOTO-ACTION",
+      "T-PLUGS-PHOTO-DETAIL1",
+      "T-PLUGS-PHOTO-DETAIL2",
+      "T-PLUGS-PHOTO-DETAIL3"
+    ],
+    "verification": "systematic_batch_B13_completed_with_external_dependencies",
+    "execution_readiness": "intermediate_with_diagnostic_gate",
+    "source_ids": [
+      "T-GUIDE",
+      "T-PLUG",
+      "GEN",
+      "T-IGN",
+      "T-OFFLINE-24611",
+      "T-OFFLINE-24613",
+      "T-OFFLINE-27071",
+      "T-OFFLINE-30935",
+      "T-OFFLINE-37530",
+      "T-OFFLINE-27069",
+      "T-PLUG-HEX",
+      "T-OFFLINE-37529"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-PLUGS-PHOTO-ACCESS",
+      "T-PLUGS-PHOTO-ACTION",
+      "T-PLUGS-PHOTO-BAD",
+      "T-PLUGS-PHOTO-DETAIL1",
+      "T-PLUGS-PHOTO-DETAIL2",
+      "T-PLUGS-PHOTO-DETAIL3",
+      "T-PLUGS-PHOTO-LOC",
+      "T-PLUGS-PHOTO-OK",
+      "T-PLUGS-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-PRESSURE",
+    "vehicle_id": "camry-hybrid",
+    "title": "Cold tire inflation",
+    "group": 1,
+    "kind": "inspection",
+    "schedule": "supporting owner care, not scheduled as a standalone operation",
+    "component_ids": [
+      "T-PRESSURE-C01"
+    ],
+    "procedure_ids": [
+      "T-PRESSURE-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-PRESSURE-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-PRESSURE-PHOTO-LOC",
+      "T-PRESSURE-PHOTO-ACCESS",
+      "T-PRESSURE-PHOTO-OK",
+      "T-PRESSURE-PHOTO-WARN",
+      "T-PRESSURE-PHOTO-BAD",
+      "T-PRESSURE-PHOTO-ACTION",
+      "T-PRESSURE-PHOTO-DETAIL1"
+    ],
+    "verification": "routine_scope_source_reviewed",
+    "execution_readiness": "owner",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OM"
+    ],
+    "scope_class": "manufacturer_general_owner_care",
+    "active_photo_requirement_ids": [
+      "T-PRESSURE-PHOTO-ACCESS",
+      "T-PRESSURE-PHOTO-ACTION",
+      "T-PRESSURE-PHOTO-DETAIL1",
+      "T-PRESSURE-PHOTO-LOC"
+    ],
+    "schedule_verification_note": "Ongoing check every two weeks or at least monthly, including spare; daily general check (pp461,471). Check cold; distinguish TPWS benchmark change/rotation trigger from ordinary check."
+  },
+  {
+    "id": "T-RACK",
+    "vehicle_id": "camry-hybrid",
+    "title": "Steering gearbox/rack housing",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        15000,
+        30000,
+        45000,
+        60000,
+        75000,
+        90000,
+        105000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "15k/18mo multiples; dusty-road additional linkage/boots do not independently schedule gear housing."
+    },
+    "component_ids": [
+      "T-RACK-C01"
+    ],
+    "procedure_ids": [
+      "T-RACK-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-RACK-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-RACK-PHOTO-LOC",
+      "T-RACK-PHOTO-ACCESS",
+      "T-RACK-PHOTO-OK",
+      "T-RACK-PHOTO-WARN",
+      "T-RACK-PHOTO-BAD",
+      "T-RACK-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B07_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24607",
+      "T-OFFLINE-35646",
+      "T-OFFLINE-27154",
+      "T-OM"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-RACK-PHOTO-ACCESS",
+      "T-RACK-PHOTO-BAD",
+      "T-RACK-PHOTO-DETAIL1",
+      "T-RACK-PHOTO-LOC",
+      "T-RACK-PHOTO-OK",
+      "T-RACK-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-RACK-BOOT",
+    "vehicle_id": "camry-hybrid",
+    "title": "Steering rack bellows",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        15000,
+        30000,
+        45000,
+        60000,
+        75000,
+        90000,
+        105000,
+        120000
+      ],
+      "conditional_branches": [
+        "dirt_dust"
+      ],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "15k/18mo multiples, plus 5k/6mo dusty-road branch for linkage/boots."
+    },
+    "component_ids": [
+      "T-RACK-BOOT-C01"
+    ],
+    "procedure_ids": [
+      "T-RACK-BOOT-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-RACK-BOOT-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-RACK-BOOT-PHOTO-LOC",
+      "T-RACK-BOOT-PHOTO-ACCESS",
+      "T-RACK-BOOT-PHOTO-OK",
+      "T-RACK-BOOT-PHOTO-WARN",
+      "T-RACK-BOOT-PHOTO-BAD",
+      "T-RACK-BOOT-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B07_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24607",
+      "T-OFFLINE-35646",
+      "T-OFFLINE-27154",
+      "T-OM"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-RACK-BOOT-PHOTO-ACCESS",
+      "T-RACK-BOOT-PHOTO-BAD",
+      "T-RACK-BOOT-PHOTO-DETAIL1",
+      "T-RACK-BOOT-PHOTO-LOC",
+      "T-RACK-BOOT-PHOTO-OK",
+      "T-RACK-BOOT-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-RADIATOR",
+    "vehicle_id": "camry-hybrid",
+    "title": "Radiator/condenser and accessible heat exchangers",
+    "group": 2,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        15000,
+        30000,
+        45000,
+        60000,
+        75000,
+        90000,
+        105000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Toyota radiator/condenser 15k/18mo; hose/connection inspection supports this and coolant checks, not an independently printed hose line."
+    },
+    "component_ids": [
+      "T-RADIATOR-C01"
+    ],
+    "procedure_ids": [
+      "T-RADIATOR-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-RADIATOR-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-RADIATOR-PHOTO-LOC",
+      "T-RADIATOR-PHOTO-ACCESS",
+      "T-RADIATOR-PHOTO-OK",
+      "T-RADIATOR-PHOTO-WARN",
+      "T-RADIATOR-PHOTO-BAD",
+      "T-RADIATOR-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B10_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24604",
+      "T-OFFLINE-24605",
+      "T-OFFLINE-28499",
+      "T-OM",
+      "T-OFFLINE-26992",
+      "T-OFFLINE-36323"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-RADIATOR-PHOTO-ACCESS",
+      "T-RADIATOR-PHOTO-BAD",
+      "T-RADIATOR-PHOTO-DETAIL1",
+      "T-RADIATOR-PHOTO-LOC",
+      "T-RADIATOR-PHOTO-OK",
+      "T-RADIATOR-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-RESET",
+    "vehicle_id": "camry-hybrid",
+    "title": "Maintenance reminder reset",
+    "group": 6,
+    "kind": "reset",
+    "schedule": {
+      "fixed_milestones_miles": [
+        5000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000,
+        55000,
+        60000,
+        65000,
+        70000,
+        75000,
+        80000,
+        85000,
+        90000,
+        95000,
+        100000,
+        105000,
+        110000,
+        115000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Reset after required maintenance at every published 5,000-mile/6-month milestone, guide footnote 2; not proof of oil change."
+    },
+    "component_ids": [
+      "T-RESET-C01"
+    ],
+    "procedure_ids": [
+      "T-RESET-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-RESET-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-RESET-PHOTO-LOC",
+      "T-RESET-PHOTO-ACCESS",
+      "T-RESET-PHOTO-ACTION",
+      "T-RESET-PHOTO-DETAIL1",
+      "T-RESET-PHOTO-DETAIL2"
+    ],
+    "verification": "systematic_batch_B16_completed_with_external_dependencies",
+    "execution_readiness": "owner",
+    "source_ids": [
+      "T-GUIDE",
+      "BASE",
+      "GEN",
+      "T-OM"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-RESET-PHOTO-ACCESS",
+      "T-RESET-PHOTO-ACTION",
+      "T-RESET-PHOTO-DETAIL1",
+      "T-RESET-PHOTO-DETAIL2",
+      "T-RESET-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "T-ROTATE",
+    "vehicle_id": "camry-hybrid",
+    "title": "Tire rotation",
+    "group": 1,
+    "kind": "service",
+    "schedule": {
+      "fixed_milestones_miles": [
+        5000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000,
+        55000,
+        60000,
+        65000,
+        70000,
+        75000,
+        80000,
+        85000,
+        90000,
+        95000,
+        100000,
+        105000,
+        110000,
+        115000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Every listed 5,000 miles/6 months through 120,000 miles/144 months, whichever first; 24 Rotate tires entries in printed pp40–55 (PDF pp42–57)."
+    },
+    "component_ids": [
+      "T-ROTATE-C01"
+    ],
+    "procedure_ids": [
+      "T-ROTATE-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-ROTATE-I01"
+    ],
+    "specification_ids": [
+      "T-ROTATE-SPEC-1"
+    ],
+    "photo_requirement_ids": [
+      "T-ROTATE-PHOTO-LOC",
+      "T-ROTATE-PHOTO-ACCESS",
+      "T-ROTATE-PHOTO-OK",
+      "T-ROTATE-PHOTO-WARN",
+      "T-ROTATE-PHOTO-BAD",
+      "T-ROTATE-PHOTO-ACTION",
+      "T-ROTATE-PHOTO-DETAIL1",
+      "T-ROTATE-PHOTO-DETAIL2"
+    ],
+    "verification": "systematic_batch_B03_completed_with_external_dependencies",
+    "execution_readiness": "conditional_equipment",
+    "source_ids": [
+      "T-GUIDE",
+      "BASE",
+      "GEN",
+      "T-OM",
+      "T-OFFLINE-24600",
+      "T-OFFLINE-24602",
+      "T-OFFLINE-37644"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-ROTATE-PHOTO-ACTION",
+      "T-ROTATE-PHOTO-DETAIL1",
+      "T-ROTATE-PHOTO-DETAIL2"
+    ]
+  },
+  {
+    "id": "T-ROTORS",
+    "vehicle_id": "camry-hybrid",
+    "title": "Disc brake rotor condition",
+    "group": 1,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        5000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000,
+        55000,
+        60000,
+        65000,
+        70000,
+        75000,
+        80000,
+        85000,
+        90000,
+        95000,
+        100000,
+        105000,
+        110000,
+        115000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Decomposition of visual pad/disc check at 20 listed visual milestones and measured brake inspection at 30/60/90/120k; not an independent separately printed caliper or pad/rotor interval. Guide directs qualified technician; owner preview is supplemental."
+    },
+    "component_ids": [
+      "T-ROTORS-C01"
+    ],
+    "procedure_ids": [
+      "T-ROTORS-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-ROTORS-I01"
+    ],
+    "specification_ids": [
+      "T-ROTORS-SPEC-1",
+      "T-ROTORS-SPEC-2",
+      "T-ROTORS-SPEC-3",
+      "T-ROTORS-SPEC-4",
+      "T-ROTORS-SPEC-5"
+    ],
+    "photo_requirement_ids": [
+      "T-ROTORS-PHOTO-LOC",
+      "T-ROTORS-PHOTO-ACCESS",
+      "T-ROTORS-PHOTO-OK",
+      "T-ROTORS-PHOTO-WARN",
+      "T-ROTORS-PHOTO-BAD",
+      "T-ROTORS-PHOTO-ACTION",
+      "T-ROTORS-PHOTO-INNER",
+      "T-ROTORS-PHOTO-OUTER",
+      "T-ROTORS-PHOTO-DISC-MIC",
+      "T-ROTORS-PHOTO-RUNOUT",
+      "T-ROTORS-PHOTO-TAPER",
+      "T-ROTORS-PHOTO-PIT"
+    ],
+    "verification": "systematic_batch_B04_completed_with_external_dependencies",
+    "execution_readiness": "owner_noninvasive_visual_or_accessible_measurement; qualified_technician_for_hidden_pad_and_runout",
+    "source_ids": [
+      "T-GUIDE",
+      "T-BRAKE-R",
+      "GEN",
+      "T-HV-BRAKE",
+      "T-OFFLINE-24606",
+      "T-OFFLINE-39844",
+      "T-OFFLINE-39842",
+      "T-OFFLINE-27170",
+      "T-OFFLINE-27362",
+      "T-OFFLINE-27164",
+      "T-OFFLINE-27359"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-PADS-PHOTO-INNER",
+      "T-PADS-PHOTO-OUTER",
+      "T-PADS-PHOTO-TAPER",
+      "T-ROTORS-PHOTO-ACCESS",
+      "T-ROTORS-PHOTO-ACTION",
+      "T-ROTORS-PHOTO-BAD",
+      "T-ROTORS-PHOTO-DISC-MIC",
+      "T-ROTORS-PHOTO-LOC",
+      "T-ROTORS-PHOTO-OK",
+      "T-ROTORS-PHOTO-PIT",
+      "T-ROTORS-PHOTO-RUNOUT",
+      "T-ROTORS-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-TANK-BAND",
+    "vehicle_id": "camry-hybrid",
+    "title": "Fuel tank support bands",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        30000,
+        60000,
+        90000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Toyota 30k/36mo fuel system component inspection."
+    },
+    "component_ids": [
+      "T-TANK-BAND-C01"
+    ],
+    "procedure_ids": [
+      "T-TANK-BAND-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-TANK-BAND-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-TANK-BAND-PHOTO-LOC",
+      "T-TANK-BAND-PHOTO-ACCESS",
+      "T-TANK-BAND-PHOTO-OK",
+      "T-TANK-BAND-PHOTO-WARN",
+      "T-TANK-BAND-PHOTO-BAD",
+      "T-TANK-BAND-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B09_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24605",
+      "T-OFFLINE-27643"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-TANK-BAND-PHOTO-ACCESS",
+      "T-TANK-BAND-PHOTO-BAD",
+      "T-TANK-BAND-PHOTO-DETAIL1",
+      "T-TANK-BAND-PHOTO-LOC",
+      "T-TANK-BAND-PHOTO-OK",
+      "T-TANK-BAND-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-TIE-ROD",
+    "vehicle_id": "camry-hybrid",
+    "title": "Tie rod ends and steering linkage",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        15000,
+        30000,
+        45000,
+        60000,
+        75000,
+        90000,
+        105000,
+        120000
+      ],
+      "conditional_branches": [
+        "dirt_dust"
+      ],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "15k/18mo multiples, plus 5k/6mo dusty-road branch for linkage/boots."
+    },
+    "component_ids": [
+      "T-TIE-ROD-C01"
+    ],
+    "procedure_ids": [
+      "T-TIE-ROD-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-TIE-ROD-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-TIE-ROD-PHOTO-LOC",
+      "T-TIE-ROD-PHOTO-ACCESS",
+      "T-TIE-ROD-PHOTO-OK",
+      "T-TIE-ROD-PHOTO-WARN",
+      "T-TIE-ROD-PHOTO-BAD",
+      "T-TIE-ROD-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B07_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24607",
+      "T-OFFLINE-35646",
+      "T-OFFLINE-27154",
+      "T-OM"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-TIE-ROD-PHOTO-ACCESS",
+      "T-TIE-ROD-PHOTO-BAD",
+      "T-TIE-ROD-PHOTO-DETAIL1",
+      "T-TIE-ROD-PHOTO-LOC",
+      "T-TIE-ROD-PHOTO-OK",
+      "T-TIE-ROD-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-TPMS",
+    "vehicle_id": "camry-hybrid",
+    "title": "Tire pressure system initialization/calibration",
+    "group": 1,
+    "kind": "calibration",
+    "schedule": "supporting owner care, not scheduled as a standalone operation",
+    "component_ids": [
+      "T-TPMS-C01"
+    ],
+    "procedure_ids": [
+      "T-TPMS-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-TPMS-I01"
+    ],
+    "specification_ids": [
+      "T-TPMS-B02-SPEC-1",
+      "T-TPMS-B02-SPEC-2",
+      "T-TPMS-B02-SPEC-3",
+      "T-TPMS-B02-SPEC-4"
+    ],
+    "photo_requirement_ids": [
+      "T-TPMS-PHOTO-LOC",
+      "T-TPMS-PHOTO-ACCESS",
+      "T-TPMS-PHOTO-ACTION",
+      "T-TPMS-PHOTO-SET-PRESSURE",
+      "T-TPMS-PHOTO-DETAIL1",
+      "T-TPMS-PHOTO-DETAIL2"
+    ],
+    "verification": "routine_scope_source_reviewed",
+    "execution_readiness": "owner",
+    "source_ids": [
+      "T-GUIDE",
+      "BASE",
+      "GEN",
+      "T-OM"
+    ],
+    "scope_class": "necessary_prerequisite",
+    "active_photo_requirement_ids": [
+      "T-TPMS-PHOTO-ACCESS",
+      "T-TPMS-PHOTO-ACTION",
+      "T-TPMS-PHOTO-DETAIL1",
+      "T-TPMS-PHOTO-DETAIL2",
+      "T-TPMS-PHOTO-LOC"
+    ],
+    "schedule_verification_note": "Initialize after rotation, changed benchmark pressure (e.g. speed/load or size), or after transmitter registration on pressure-display vehicles; sensor registration itself separate. Never initialize with wrong pressure."
+  },
+  {
+    "id": "T-TRANS-FLUID",
+    "vehicle_id": "camry-hybrid",
+    "title": "Transmission fluid replacement",
+    "group": 4,
+    "kind": "replacement",
+    "schedule": {
+      "fixed_milestones_miles": [],
+      "conditional_branches": [
+        "heavy_load"
+      ],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Heavy-load branch 60k/72mo, 120k/144mo; no normal fixed replacement listed."
+    },
+    "component_ids": [
+      "T-TRANS-FLUID-C01"
+    ],
+    "procedure_ids": [
+      "T-TRANS-FLUID-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-TRANS-FLUID-I01"
+    ],
+    "specification_ids": [
+      "T-TRANS-FLUID-SPEC-1",
+      "T-TRANS-FLUID-SPEC-2",
+      "T-TRANS-FLUID-SPEC-3",
+      "T-TRANS-FLUID-SPEC-4",
+      "T-TRANS-FLUID-SPEC-5",
+      "T-TRANS-FLUID-SPEC-6",
+      "T-TRANS-FLUID-SPEC-7",
+      "T-TRANS-FLUID-SPEC-8",
+      "T-TRANS-FLUID-SPEC-9"
+    ],
+    "photo_requirement_ids": [
+      "T-TRANS-FLUID-PHOTO-LOC",
+      "T-TRANS-FLUID-PHOTO-ACCESS",
+      "T-TRANS-FLUID-PHOTO-OK",
+      "T-TRANS-FLUID-PHOTO-WARN",
+      "T-TRANS-FLUID-PHOTO-BAD",
+      "T-TRANS-FLUID-PHOTO-ACTION",
+      "T-TRANS-FLUID-PHOTO-DRAIN",
+      "T-TRANS-FLUID-PHOTO-FILL",
+      "T-TRANS-FLUID-PHOTO-DETAIL1",
+      "T-TRANS-FLUID-PHOTO-DETAIL2",
+      "T-TRANS-FLUID-PHOTO-DETAIL3"
+    ],
+    "verification": "systematic_batch_B12_completed_with_external_dependencies",
+    "execution_readiness": "professional_path_required_without_verified_repeated_level_lift_and_inspection_mode",
+    "source_ids": [
+      "T-GUIDE",
+      "T-AT",
+      "GEN",
+      "T-OFFLINE-23569",
+      "T-OFFLINE-23570",
+      "T-OFFLINE-23571",
+      "T-OFFLINE-23572",
+      "T-OFFLINE-24639",
+      "T-AT-I",
+      "T-OFFLINE-26984",
+      "T-OFFLINE-26991"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-TRANS-FLUID-PHOTO-ACCESS",
+      "T-TRANS-FLUID-PHOTO-ACTION",
+      "T-TRANS-FLUID-PHOTO-DETAIL1",
+      "T-TRANS-FLUID-PHOTO-DETAIL2",
+      "T-TRANS-FLUID-PHOTO-DETAIL3",
+      "T-TRANS-FLUID-PHOTO-DRAIN",
+      "T-TRANS-FLUID-PHOTO-FILL",
+      "T-TRANS-FLUID-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "T-TRANS-LEAK",
+    "vehicle_id": "camry-hybrid",
+    "title": "Transmission/transaxle external leak inspection",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        5000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000,
+        55000,
+        60000,
+        65000,
+        70000,
+        75000,
+        80000,
+        85000,
+        90000,
+        95000,
+        100000,
+        105000,
+        110000,
+        115000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Toyota 5k/6mo log sealed component leakage footnote; leakage only, no routine level check."
+    },
+    "component_ids": [
+      "T-TRANS-LEAK-C01"
+    ],
+    "procedure_ids": [
+      "T-TRANS-LEAK-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-TRANS-LEAK-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-TRANS-LEAK-PHOTO-LOC",
+      "T-TRANS-LEAK-PHOTO-ACCESS",
+      "T-TRANS-LEAK-PHOTO-OK",
+      "T-TRANS-LEAK-PHOTO-WARN",
+      "T-TRANS-LEAK-PHOTO-BAD",
+      "T-TRANS-LEAK-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B09_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "T-GUIDE",
+      "T-AT-I",
+      "GEN",
+      "T-OFFLINE-24607",
+      "T-OFFLINE-36476",
+      "T-OFFLINE-36481",
+      "T-OFFLINE-32866"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-TRANS-LEAK-PHOTO-ACCESS",
+      "T-TRANS-LEAK-PHOTO-BAD",
+      "T-TRANS-LEAK-PHOTO-DETAIL1",
+      "T-TRANS-LEAK-PHOTO-LOC",
+      "T-TRANS-LEAK-PHOTO-OK",
+      "T-TRANS-LEAK-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-TREAD",
+    "vehicle_id": "camry-hybrid",
+    "title": "Tire tread and casing inspection",
+    "group": 1,
+    "kind": "inspection",
+    "schedule": "supporting owner care, not scheduled as a standalone operation",
+    "component_ids": [
+      "T-TREAD-C01"
+    ],
+    "procedure_ids": [
+      "T-TREAD-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-TREAD-I01"
+    ],
+    "specification_ids": [
+      "T-TREAD-B02-SPEC-1"
+    ],
+    "photo_requirement_ids": [
+      "T-TREAD-PHOTO-LOC",
+      "T-TREAD-PHOTO-ACCESS",
+      "T-TREAD-PHOTO-OK",
+      "T-TREAD-PHOTO-WARN",
+      "T-TREAD-PHOTO-BAD",
+      "T-TREAD-PHOTO-ACTION",
+      "T-TREAD-PHOTO-EDGE",
+      "T-TREAD-PHOTO-CENTER",
+      "T-TREAD-PHOTO-BOTH",
+      "T-TREAD-PHOTO-CUP",
+      "T-TREAD-PHOTO-BULGE",
+      "T-TREAD-PHOTO-CORD",
+      "T-TREAD-PHOTO-BAR",
+      "T-TREAD-PHOTO-DETAIL1",
+      "T-TREAD-PHOTO-DETAIL2",
+      "T-TREAD-PHOTO-DETAIL3"
+    ],
+    "verification": "routine_scope_source_reviewed",
+    "execution_readiness": "owner_visual",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OM",
+      "B02-NHTSA-TIRE",
+      "B02-MICHELIN-TREAD",
+      "B02-MICHELIN-VISUAL"
+    ],
+    "scope_class": "manufacturer_general_owner_care",
+    "scope_note": "Decomposition or linked owner-care check; not a separate printed schedule line.",
+    "active_photo_requirement_ids": [
+      "T-TREAD-PHOTO-ACCESS",
+      "T-TREAD-PHOTO-ACTION",
+      "T-TREAD-PHOTO-BAR",
+      "T-TREAD-PHOTO-BOTH",
+      "T-TREAD-PHOTO-BULGE",
+      "T-TREAD-PHOTO-CENTER",
+      "T-TREAD-PHOTO-CORD",
+      "T-TREAD-PHOTO-CUP",
+      "T-TREAD-PHOTO-DETAIL1",
+      "T-TREAD-PHOTO-DETAIL2",
+      "T-TREAD-PHOTO-DETAIL3",
+      "T-TREAD-PHOTO-EDGE",
+      "T-TREAD-PHOTO-LOC",
+      "T-TREAD-PHOTO-OK"
+    ],
+    "schedule_verification_note": "Ongoing condition checks; rotate at maintenance schedule; check spare condition. Any tire over six years old must be checked by qualified technician even if unused (p461); winter tire effectiveness lost below 4 mm (p462)."
+  },
+  {
+    "id": "T-VAPOR-HOSE",
+    "vehicle_id": "camry-hybrid",
+    "title": "Fuel tank vapor vent hoses",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        30000,
+        60000,
+        90000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Toyota 30k/36mo fuel system component inspection."
+    },
+    "component_ids": [
+      "T-VAPOR-HOSE-C01"
+    ],
+    "procedure_ids": [
+      "T-VAPOR-HOSE-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-VAPOR-HOSE-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-VAPOR-HOSE-PHOTO-LOC",
+      "T-VAPOR-HOSE-PHOTO-ACCESS",
+      "T-VAPOR-HOSE-PHOTO-OK",
+      "T-VAPOR-HOSE-PHOTO-WARN",
+      "T-VAPOR-HOSE-PHOTO-BAD",
+      "T-VAPOR-HOSE-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B09_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24605",
+      "T-OFFLINE-27643",
+      "T-OFFLINE-46487"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-VAPOR-HOSE-PHOTO-ACCESS",
+      "T-VAPOR-HOSE-PHOTO-BAD",
+      "T-VAPOR-HOSE-PHOTO-DETAIL1",
+      "T-VAPOR-HOSE-PHOTO-LOC",
+      "T-VAPOR-HOSE-PHOTO-OK",
+      "T-VAPOR-HOSE-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-WASHER",
+    "vehicle_id": "camry-hybrid",
+    "title": "Washer fluid level and operation",
+    "group": 2,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        5000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000,
+        55000,
+        60000,
+        65000,
+        70000,
+        75000,
+        80000,
+        85000,
+        90000,
+        95000,
+        100000,
+        105000,
+        110000,
+        115000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "5k/6mo fluid level line plus general owner check; no arbitrary fluid replacement interval."
+    },
+    "component_ids": [
+      "T-WASHER-C01"
+    ],
+    "procedure_ids": [
+      "T-WASHER-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-WASHER-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-WASHER-PHOTO-LOC",
+      "T-WASHER-PHOTO-ACCESS",
+      "T-WASHER-PHOTO-OK",
+      "T-WASHER-PHOTO-WARN",
+      "T-WASHER-PHOTO-BAD",
+      "T-WASHER-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B14_completed_with_external_dependencies",
+    "execution_readiness": "owner",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OM",
+      "T-OFFLINE-24604",
+      "T-OFFLINE-24603"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "scope_note": "Decomposition or linked owner-care check; not a separate printed schedule line.",
+    "active_photo_requirement_ids": [
+      "T-WASHER-PHOTO-ACCESS",
+      "T-WASHER-PHOTO-BAD",
+      "T-WASHER-PHOTO-DETAIL1",
+      "T-WASHER-PHOTO-LOC",
+      "T-WASHER-PHOTO-OK",
+      "T-WASHER-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-WIPERS",
+    "vehicle_id": "camry-hybrid",
+    "title": "Wiper blade inspection",
+    "group": 6,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [
+        5000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000,
+        55000,
+        60000,
+        65000,
+        70000,
+        75000,
+        80000,
+        85000,
+        90000,
+        95000,
+        100000,
+        105000,
+        110000,
+        115000,
+        120000
+      ],
+      "conditional_branches": [],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Every published 5k/6mo wiper inspection; general check when poor wipe; replace only as needed."
+    },
+    "component_ids": [
+      "T-WIPERS-C01"
+    ],
+    "procedure_ids": [
+      "T-WIPERS-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-WIPERS-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-WIPERS-PHOTO-LOC",
+      "T-WIPERS-PHOTO-ACCESS",
+      "T-WIPERS-PHOTO-OK",
+      "T-WIPERS-PHOTO-WARN",
+      "T-WIPERS-PHOTO-BAD",
+      "T-WIPERS-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B14_completed_with_external_dependencies",
+    "execution_readiness": "owner",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24602",
+      "T-OFFLINE-24695",
+      "T-OFFLINE-24697",
+      "T-OM",
+      "T-OFFLINE-24603"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-WIPERS-PHOTO-ACCESS",
+      "T-WIPERS-PHOTO-BAD",
+      "T-WIPERS-PHOTO-DETAIL1",
+      "T-WIPERS-PHOTO-LOC",
+      "T-WIPERS-PHOTO-OK",
+      "T-WIPERS-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-BATTERY",
+    "vehicle_id": "camry-hybrid",
+    "title": "12 V battery condition",
+    "group": 6,
+    "kind": "owner_care",
+    "schedule": "Toyota ongoing general owner maintenance battery connections, not separate fixed log or mandatory replacement.",
+    "component_ids": [
+      "T-BATTERY-C01"
+    ],
+    "procedure_ids": [
+      "T-BATTERY-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-BATTERY-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-BATTERY-PHOTO-LOC",
+      "T-BATTERY-PHOTO-ACCESS",
+      "T-BATTERY-PHOTO-OK",
+      "T-BATTERY-PHOTO-WARN",
+      "T-BATTERY-PHOTO-BAD",
+      "T-BATTERY-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B14_completed_with_external_dependencies",
+    "execution_readiness": "owner_visual_professional_if_damage",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OM",
+      "T-OFFLINE-24604"
+    ],
+    "scope_class": "manufacturer_general_owner_care",
+    "active_photo_requirement_ids": [
+      "T-BATTERY-PHOTO-ACCESS",
+      "T-BATTERY-PHOTO-BAD",
+      "T-BATTERY-PHOTO-DETAIL1",
+      "T-BATTERY-PHOTO-LOC",
+      "T-BATTERY-PHOTO-OK",
+      "T-BATTERY-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "T-LAMPS",
+    "vehicle_id": "camry-hybrid",
+    "title": "Exterior lighting function",
+    "group": 6,
+    "kind": "owner_care",
+    "schedule": "Toyota general owner light operation (T-OM p434); no separate fixed log interval.",
+    "component_ids": [
+      "T-LAMPS-C01"
+    ],
+    "procedure_ids": [
+      "T-LAMPS-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-LAMPS-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-LAMPS-PHOTO-LOC",
+      "T-LAMPS-PHOTO-ACCESS",
+      "T-LAMPS-PHOTO-OK",
+      "T-LAMPS-PHOTO-WARN",
+      "T-LAMPS-PHOTO-BAD",
+      "T-LAMPS-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B14_completed_with_external_dependencies",
+    "execution_readiness": "owner_function_check",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24603",
+      "T-OM"
+    ],
+    "scope_class": "manufacturer_general_owner_care",
+    "active_photo_requirement_ids": [
+      "T-LAMPS-PHOTO-ACCESS",
+      "T-LAMPS-PHOTO-DETAIL1",
+      "T-LAMPS-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "T-LIFT",
+    "vehicle_id": "camry-hybrid",
+    "title": "Vehicle lifting and support",
+    "group": 1,
+    "kind": "support",
+    "schedule": "supporting owner care, not scheduled as a standalone operation",
+    "component_ids": [
+      "T-LIFT-C01"
+    ],
+    "procedure_ids": [
+      "T-LIFT-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-LIFT-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-LIFT-PHOTO-LOC",
+      "T-LIFT-PHOTO-ACCESS",
+      "T-LIFT-PHOTO-ACTION",
+      "T-LIFT-PHOTO-FRONT",
+      "T-LIFT-PHOTO-REAR",
+      "T-LIFT-PHOTO-STAND",
+      "T-LIFT-PHOTO-FRONT-CENTER",
+      "T-LIFT-PHOTO-REAR-CENTER",
+      "T-LIFT-PHOTO-SIDE-STANDS",
+      "T-LIFT-PHOTO-DETAIL1",
+      "T-LIFT-PHOTO-DETAIL2",
+      "T-LIFT-PHOTO-DETAIL3"
+    ],
+    "verification": "systematic_batch_B03_completed_with_external_dependencies",
+    "execution_readiness": "conditional_equipment_professional_if_unknown",
+    "source_ids": [
+      "T-GUIDE",
+      "T-LIFT",
+      "GEN",
+      "T-OM",
+      "T-OFFLINE-37644"
+    ],
+    "scope_class": "necessary_prerequisite",
+    "active_photo_requirement_ids": [
+      "T-LIFT-PHOTO-ACCESS",
+      "T-LIFT-PHOTO-ACTION",
+      "T-LIFT-PHOTO-DETAIL1",
+      "T-LIFT-PHOTO-DETAIL2",
+      "T-LIFT-PHOTO-DETAIL3",
+      "T-LIFT-PHOTO-FRONT",
+      "T-LIFT-PHOTO-FRONT-CENTER",
+      "T-LIFT-PHOTO-LOC",
+      "T-LIFT-PHOTO-REAR",
+      "T-LIFT-PHOTO-REAR-CENTER",
+      "T-LIFT-PHOTO-SIDE-STANDS",
+      "T-LIFT-PHOTO-STAND"
+    ]
+  },
+  {
+    "id": "H-AIR-FILTER",
+    "vehicle_id": "crv-awd",
+    "title": "Engine air filter",
+    "group": 2,
+    "kind": "inspect_or_replace",
+    "schedule": {
+      "codes": [
+        "2"
+      ],
+      "has_exception": true,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Honda US code 2; 15,000 mi if dusty (H-MM US table footnote 2)."
+    },
+    "component_ids": [
+      "H-AIR-FILTER-C01"
+    ],
+    "procedure_ids": [
+      "H-AIR-FILTER-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-AIR-FILTER-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-AIR-FILTER-PHOTO-LOC",
+      "H-AIR-FILTER-PHOTO-ACCESS",
+      "H-AIR-FILTER-PHOTO-OK",
+      "H-AIR-FILTER-PHOTO-WARN",
+      "H-AIR-FILTER-PHOTO-BAD",
+      "H-AIR-FILTER-PHOTO-DETAIL1",
+      "H-AIR-FILTER-PHOTO-DETAIL2"
+    ],
+    "verification": "routine_scope_source_reviewed",
+    "execution_readiness": "conditional_on_exact_access_and_source",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-20538",
+      "H-OFFLINE-20539",
+      "H-OFFLINE-20540",
+      "H-B01-AIR-CATALOG",
+      "H-B01-AIR-ACCESS"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-AIR-FILTER-PHOTO-ACCESS",
+      "H-AIR-FILTER-PHOTO-BAD",
+      "H-AIR-FILTER-PHOTO-DETAIL1",
+      "H-AIR-FILTER-PHOTO-DETAIL2",
+      "H-AIR-FILTER-PHOTO-LOC",
+      "H-AIR-FILTER-PHOTO-OK",
+      "H-AIR-FILTER-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-BALL-JOINT",
+    "vehicle_id": "crv-awd",
+    "title": "Ball joint and dust cover inspection",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Honda US code B suspension/drive shaft inspection; no fixed mileage."
+    },
+    "component_ids": [
+      "H-BALL-JOINT-C01"
+    ],
+    "procedure_ids": [
+      "H-BALL-JOINT-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-BALL-JOINT-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-BALL-JOINT-PHOTO-LOC",
+      "H-BALL-JOINT-PHOTO-ACCESS",
+      "H-BALL-JOINT-PHOTO-OK",
+      "H-BALL-JOINT-PHOTO-WARN",
+      "H-BALL-JOINT-PHOTO-BAD",
+      "H-BALL-JOINT-PHOTO-DETAIL1",
+      "H-BALL-JOINT-PHOTO-DETAIL2"
+    ],
+    "verification": "systematic_batch_B08_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_professional_for_play_test",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-18159",
+      "H-OFFLINE-17445",
+      "H-OFFLINE-18162"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-BALL-JOINT-PHOTO-ACCESS",
+      "H-BALL-JOINT-PHOTO-DETAIL1",
+      "H-BALL-JOINT-PHOTO-DETAIL2",
+      "H-BALL-JOINT-PHOTO-LOC",
+      "H-BALL-JOINT-PHOTO-OK",
+      "T-BALL-JOINT-PHOTO-BAD",
+      "T-BALL-JOINT-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-BELT",
+    "vehicle_id": "crv-awd",
+    "title": "Drive belt inspection",
+    "group": 2,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "2"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Honda US code 2 inspect drive belt; replacement only if damaged/cracked or pointer outside specified range."
+    },
+    "component_ids": [
+      "H-BELT-C01"
+    ],
+    "procedure_ids": [
+      "H-BELT-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-BELT-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-BELT-PHOTO-LOC",
+      "H-BELT-PHOTO-ACCESS",
+      "H-BELT-PHOTO-OK",
+      "H-BELT-PHOTO-WARN",
+      "H-BELT-PHOTO-BAD",
+      "H-BELT-PHOTO-POINTER",
+      "H-BELT-PHOTO-DETAIL1",
+      "H-BELT-PHOTO-DETAIL2"
+    ],
+    "verification": "systematic_batch_B10_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-ENGINE",
+      "H-OFFLINE-20339"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-BELT-PHOTO-ACCESS",
+      "H-BELT-PHOTO-BAD",
+      "H-BELT-PHOTO-DETAIL1",
+      "H-BELT-PHOTO-DETAIL2",
+      "H-BELT-PHOTO-LOC",
+      "H-BELT-PHOTO-OK",
+      "H-BELT-PHOTO-POINTER",
+      "H-BELT-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-BRAKE-FLUID",
+    "vehicle_id": "crv-awd",
+    "title": "Brake fluid replacement",
+    "group": 4,
+    "kind": "replacement",
+    "schedule": {
+      "codes": [
+        "7"
+      ],
+      "has_exception": true,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "US code 7 or 3-year fallback if no indicator >36 months after item 7 reset; off-cycle reset HDS."
+    },
+    "component_ids": [
+      "H-BRAKE-FLUID-C01"
+    ],
+    "procedure_ids": [
+      "H-BRAKE-FLUID-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-BRAKE-FLUID-I01"
+    ],
+    "specification_ids": [
+      "H-BRAKE-FLUID-SPEC-1",
+      "H-BRAKE-FLUID-SPEC-2"
+    ],
+    "photo_requirement_ids": [
+      "H-BRAKE-FLUID-PHOTO-LOC",
+      "H-BRAKE-FLUID-PHOTO-ACCESS",
+      "H-BRAKE-FLUID-PHOTO-OK",
+      "H-BRAKE-FLUID-PHOTO-WARN",
+      "H-BRAKE-FLUID-PHOTO-BAD",
+      "H-BRAKE-FLUID-PHOTO-ACTION",
+      "H-BRAKE-FLUID-PHOTO-DETAIL1",
+      "H-BRAKE-FLUID-PHOTO-DETAIL2",
+      "H-BRAKE-FLUID-PHOTO-DETAIL3"
+    ],
+    "verification": "systematic_batch_B11_completed_with_external_dependencies",
+    "execution_readiness": "professional_or_supervised_qualified_setup",
+    "source_ids": [
+      "H-MM",
+      "H-SPEC",
+      "GEN",
+      "H-OFFLINE-17496",
+      "H-OFFLINE-17498",
+      "H-OFFLINE-19217",
+      "H-OM"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-BRAKE-FLUID-PHOTO-ACCESS",
+      "H-BRAKE-FLUID-PHOTO-ACTION",
+      "H-BRAKE-FLUID-PHOTO-DETAIL1",
+      "H-BRAKE-FLUID-PHOTO-DETAIL2",
+      "H-BRAKE-FLUID-PHOTO-DETAIL3",
+      "H-BRAKE-FLUID-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "H-BRAKE-HOSE",
+    "vehicle_id": "crv-awd",
+    "title": "Flexible brake hoses",
+    "group": 1,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Honda B includes hoses, hard lines, VSA lines, master cylinder and modulator."
+    },
+    "component_ids": [
+      "H-BRAKE-HOSE-C01"
+    ],
+    "procedure_ids": [
+      "H-BRAKE-HOSE-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-BRAKE-HOSE-I01"
+    ],
+    "specification_ids": [
+      "H-BRAKE-HOSE-SPEC-1",
+      "H-BRAKE-HOSE-SPEC-2"
+    ],
+    "photo_requirement_ids": [
+      "H-BRAKE-HOSE-PHOTO-LOC",
+      "H-BRAKE-HOSE-PHOTO-ACCESS",
+      "H-BRAKE-HOSE-PHOTO-OK",
+      "H-BRAKE-HOSE-PHOTO-WARN",
+      "H-BRAKE-HOSE-PHOTO-BAD",
+      "H-BRAKE-HOSE-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B05_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-17498",
+      "H-OFFLINE-17445"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-BRAKE-HOSE-PHOTO-ACCESS",
+      "H-BRAKE-HOSE-PHOTO-DETAIL1",
+      "H-BRAKE-HOSE-PHOTO-LOC",
+      "H-BRAKE-HOSE-PHOTO-OK",
+      "T-BRAKE-HOSE-PHOTO-BAD",
+      "T-BRAKE-HOSE-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-BRAKE-LEVEL",
+    "vehicle_id": "crv-awd",
+    "title": "Brake fluid level and condition",
+    "group": 2,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Honda B fluid level and condition; replacement under subcode 7/36-month exception remains separate."
+    },
+    "component_ids": [
+      "H-BRAKE-LEVEL-C01"
+    ],
+    "procedure_ids": [
+      "H-BRAKE-LEVEL-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-BRAKE-LEVEL-I01"
+    ],
+    "specification_ids": [
+      "H-BRAKE-LEVEL-SPEC-1"
+    ],
+    "photo_requirement_ids": [
+      "H-BRAKE-LEVEL-PHOTO-LOC",
+      "H-BRAKE-LEVEL-PHOTO-ACCESS",
+      "H-BRAKE-LEVEL-PHOTO-OK",
+      "H-BRAKE-LEVEL-PHOTO-WARN",
+      "H-BRAKE-LEVEL-PHOTO-BAD",
+      "H-BRAKE-LEVEL-PHOTO-ACTION",
+      "H-BRAKE-LEVEL-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B05_completed_with_external_dependencies",
+    "execution_readiness": "owner_visual",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OM",
+      "H-OFFLINE-17445"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-BRAKE-LEVEL-PHOTO-ACCESS",
+      "H-BRAKE-LEVEL-PHOTO-ACTION",
+      "H-BRAKE-LEVEL-PHOTO-BAD",
+      "H-BRAKE-LEVEL-PHOTO-DETAIL1",
+      "H-BRAKE-LEVEL-PHOTO-LOC",
+      "H-BRAKE-LEVEL-PHOTO-OK",
+      "H-BRAKE-LEVEL-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-BRAKE-LINE",
+    "vehicle_id": "crv-awd",
+    "title": "Rigid brake lines and ABS/VSA plumbing",
+    "group": 1,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Honda B includes hoses, hard lines, VSA lines, master cylinder and modulator."
+    },
+    "component_ids": [
+      "H-BRAKE-LINE-C01"
+    ],
+    "procedure_ids": [
+      "H-BRAKE-LINE-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-BRAKE-LINE-I01"
+    ],
+    "specification_ids": [
+      "H-BRAKE-LINE-SPEC-1",
+      "H-BRAKE-LINE-SPEC-2",
+      "H-BRAKE-LINE-SPEC-3"
+    ],
+    "photo_requirement_ids": [
+      "H-BRAKE-LINE-PHOTO-LOC",
+      "H-BRAKE-LINE-PHOTO-ACCESS",
+      "H-BRAKE-LINE-PHOTO-OK",
+      "H-BRAKE-LINE-PHOTO-WARN",
+      "H-BRAKE-LINE-PHOTO-BAD",
+      "H-BRAKE-LINE-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B05_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-17498",
+      "H-OFFLINE-17445"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-BRAKE-LINE-PHOTO-ACCESS",
+      "H-BRAKE-LINE-PHOTO-DETAIL1",
+      "H-BRAKE-LINE-PHOTO-LOC",
+      "H-BRAKE-LINE-PHOTO-OK",
+      "T-BRAKE-LINE-PHOTO-BAD",
+      "T-BRAKE-LINE-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-CABIN-FILTER",
+    "vehicle_id": "crv-awd",
+    "title": "Cabin dust/pollen filter",
+    "group": 2,
+    "kind": "replacement",
+    "schedule": {
+      "codes": [
+        "2"
+      ],
+      "has_exception": true,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Honda US code 2; 15,000 mi if primarily high industrial/diesel soot urban use (H-MM footnote 3). H-OM p609 recommends earlier replacement in high dust; reduced airflow/fogging prompts dealer replacement."
+    },
+    "component_ids": [
+      "H-CABIN-FILTER-C01"
+    ],
+    "procedure_ids": [
+      "H-CABIN-FILTER-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-CABIN-FILTER-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-CABIN-FILTER-PHOTO-LOC",
+      "H-CABIN-FILTER-PHOTO-ACCESS",
+      "H-CABIN-FILTER-PHOTO-OK",
+      "H-CABIN-FILTER-PHOTO-WARN",
+      "H-CABIN-FILTER-PHOTO-BAD",
+      "H-CABIN-FILTER-PHOTO-ACTION",
+      "H-CABIN-FILTER-PHOTO-DETAIL1",
+      "H-CABIN-FILTER-PHOTO-DETAIL2"
+    ],
+    "verification": "routine_scope_source_reviewed",
+    "execution_readiness": "conditional_access",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-17155",
+      "H-OFFLINE-17113",
+      "H-FILTER-ACCESS",
+      "H-B01-CABIN-CATALOG",
+      "H-OM"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-CABIN-FILTER-PHOTO-ACCESS",
+      "H-CABIN-FILTER-PHOTO-ACTION",
+      "H-CABIN-FILTER-PHOTO-BAD",
+      "H-CABIN-FILTER-PHOTO-DETAIL1",
+      "H-CABIN-FILTER-PHOTO-DETAIL2",
+      "H-CABIN-FILTER-PHOTO-LOC",
+      "H-CABIN-FILTER-PHOTO-OK",
+      "H-CABIN-FILTER-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-CALIPER",
+    "vehicle_id": "crv-awd",
+    "title": "Caliper and visible brake hardware",
+    "group": 1,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Honda B: Pad/disc thickness, damage and cracks; caliper damage, leaks and tightness of mounting bolts."
+    },
+    "component_ids": [
+      "H-CALIPER-C01"
+    ],
+    "procedure_ids": [
+      "H-CALIPER-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-CALIPER-I01"
+    ],
+    "specification_ids": [
+      "H-CALIPER-SPEC-1",
+      "H-CALIPER-SPEC-2",
+      "H-CALIPER-SPEC-3",
+      "H-CALIPER-SPEC-4"
+    ],
+    "photo_requirement_ids": [
+      "H-CALIPER-PHOTO-LOC",
+      "H-CALIPER-PHOTO-ACCESS",
+      "H-CALIPER-PHOTO-OK",
+      "H-CALIPER-PHOTO-WARN",
+      "H-CALIPER-PHOTO-BAD",
+      "H-CALIPER-PHOTO-INNER",
+      "H-CALIPER-PHOTO-BOOT",
+      "H-CALIPER-PHOTO-EPB"
+    ],
+    "verification": "systematic_batch_B04_completed_with_external_dependencies",
+    "execution_readiness": "owner_external_visual; technician_if_abnormal",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-17498",
+      "H-OFFLINE-17537",
+      "H-OFFLINE-17543",
+      "H-OFFLINE-17445",
+      "H-OFFLINE-19968",
+      "H-OFFLINE-19969",
+      "H-OFFLINE-17509",
+      "H-OFFLINE-17594"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-CALIPER-PHOTO-ACCESS",
+      "H-CALIPER-PHOTO-BAD",
+      "H-CALIPER-PHOTO-BOOT",
+      "H-CALIPER-PHOTO-EPB",
+      "H-CALIPER-PHOTO-INNER",
+      "H-CALIPER-PHOTO-LOC",
+      "H-CALIPER-PHOTO-OK",
+      "H-CALIPER-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-COOL-HOSE",
+    "vehicle_id": "crv-awd",
+    "title": "Cooling system hose inspection",
+    "group": 2,
+    "kind": "inspection",
+    "schedule": "supporting owner care, not scheduled as a standalone operation",
+    "component_ids": [
+      "H-COOL-HOSE-C01"
+    ],
+    "procedure_ids": [
+      "H-COOL-HOSE-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-COOL-HOSE-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-COOL-HOSE-PHOTO-LOC",
+      "H-COOL-HOSE-PHOTO-ACCESS",
+      "H-COOL-HOSE-PHOTO-OK",
+      "H-COOL-HOSE-PHOTO-WARN",
+      "H-COOL-HOSE-PHOTO-BAD",
+      "H-COOL-HOSE-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B10_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-19863",
+      "H-OFFLINE-20328",
+      "H-OFFLINE-17445",
+      "H-OM"
+    ],
+    "scope_class": "supporting_owner_care_or_prerequisite",
+    "active_photo_requirement_ids": [
+      "H-COOL-HOSE-PHOTO-ACCESS",
+      "H-COOL-HOSE-PHOTO-DETAIL1",
+      "H-COOL-HOSE-PHOTO-LOC",
+      "H-COOL-HOSE-PHOTO-OK",
+      "T-COOL-HOSE-PHOTO-BAD",
+      "T-COOL-HOSE-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-COOL-LEVEL",
+    "vehicle_id": "crv-awd",
+    "title": "Engine coolant level",
+    "group": 2,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "US code B engine coolant level/condition; owner manual also recommends level every refuel."
+    },
+    "component_ids": [
+      "H-COOL-LEVEL-C01"
+    ],
+    "procedure_ids": [
+      "H-COOL-LEVEL-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-COOL-LEVEL-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-COOL-LEVEL-PHOTO-LOC",
+      "H-COOL-LEVEL-PHOTO-ACCESS",
+      "H-COOL-LEVEL-PHOTO-OK",
+      "H-COOL-LEVEL-PHOTO-WARN",
+      "H-COOL-LEVEL-PHOTO-BAD",
+      "H-COOL-LEVEL-PHOTO-ACTION"
+    ],
+    "verification": "systematic_batch_B10_completed_with_external_dependencies",
+    "execution_readiness": "owner_cold_level_only",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-20328",
+      "H-OFFLINE-17445",
+      "H-OM",
+      "H-OFFLINE-19863"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-COOL-LEVEL-PHOTO-ACCESS",
+      "H-COOL-LEVEL-PHOTO-ACTION",
+      "H-COOL-LEVEL-PHOTO-BAD",
+      "H-COOL-LEVEL-PHOTO-LOC",
+      "H-COOL-LEVEL-PHOTO-OK",
+      "H-COOL-LEVEL-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-CV-BOOT",
+    "vehicle_id": "crv-awd",
+    "title": "Driveshaft CV boots",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Honda US code B suspension/drive shaft inspection; no fixed mileage."
+    },
+    "component_ids": [
+      "H-CV-BOOT-C01"
+    ],
+    "procedure_ids": [
+      "H-CV-BOOT-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-CV-BOOT-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-CV-BOOT-PHOTO-LOC",
+      "H-CV-BOOT-PHOTO-ACCESS",
+      "H-CV-BOOT-PHOTO-OK",
+      "H-CV-BOOT-PHOTO-WARN",
+      "H-CV-BOOT-PHOTO-BAD",
+      "H-CV-BOOT-PHOTO-INNER",
+      "H-CV-BOOT-PHOTO-DETAIL1",
+      "H-CV-BOOT-PHOTO-DETAIL2",
+      "H-CV-BOOT-PHOTO-DETAIL3"
+    ],
+    "verification": "systematic_batch_B08_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_professional_play_test",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-18205",
+      "H-OFFLINE-17445",
+      "H-OFFLINE-18633"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-CV-BOOT-PHOTO-ACCESS",
+      "H-CV-BOOT-PHOTO-DETAIL1",
+      "H-CV-BOOT-PHOTO-DETAIL2",
+      "H-CV-BOOT-PHOTO-DETAIL3",
+      "H-CV-BOOT-PHOTO-INNER",
+      "H-CV-BOOT-PHOTO-LOC",
+      "H-CV-BOOT-PHOTO-OK",
+      "T-CV-BOOT-PHOTO-BAD",
+      "T-CV-BOOT-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-DIFF-FLUID",
+    "vehicle_id": "crv-awd",
+    "title": "AWD rear differential fluid replacement",
+    "group": 4,
+    "kind": "replacement",
+    "schedule": {
+      "codes": [
+        "6"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "US code 6 AWD; no fixed normal interval in owner MM."
+    },
+    "component_ids": [
+      "H-DIFF-FLUID-C01"
+    ],
+    "procedure_ids": [
+      "H-DIFF-FLUID-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-DIFF-FLUID-I01"
+    ],
+    "specification_ids": [
+      "H-DIFF-FLUID-SPEC-1",
+      "H-DIFF-FLUID-SPEC-2",
+      "H-DIFF-FLUID-SPEC-3",
+      "H-DIFF-FLUID-SPEC-4",
+      "H-DIFF-FLUID-SPEC-5",
+      "H-DIFF-FLUID-SPEC-6",
+      "H-DIFF-FLUID-SPEC-7"
+    ],
+    "photo_requirement_ids": [
+      "H-DIFF-FLUID-PHOTO-LOC",
+      "H-DIFF-FLUID-PHOTO-ACCESS",
+      "H-DIFF-FLUID-PHOTO-OK",
+      "H-DIFF-FLUID-PHOTO-WARN",
+      "H-DIFF-FLUID-PHOTO-BAD",
+      "H-DIFF-FLUID-PHOTO-ACTION",
+      "H-DIFF-FLUID-PHOTO-DRAIN",
+      "H-DIFF-FLUID-PHOTO-FILL",
+      "H-DIFF-FLUID-PHOTO-MAGNET",
+      "H-DIFF-FLUID-PHOTO-LEVEL",
+      "H-DIFF-FLUID-PHOTO-DETAIL1",
+      "H-DIFF-FLUID-PHOTO-DETAIL2",
+      "H-DIFF-FLUID-PHOTO-DETAIL3"
+    ],
+    "verification": "systematic_batch_B12_completed_with_external_dependencies",
+    "execution_readiness": "professional_recommended_for_required_post_service_check",
+    "source_ids": [
+      "H-MM",
+      "H-SPEC",
+      "GEN",
+      "H-OM-TEXT",
+      "H-DRIVE",
+      "H-DIFF-TSB",
+      "H-OFFLINE-20205",
+      "H-OFFLINE-20206",
+      "H-OM"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-DIFF-FLUID-PHOTO-ACCESS",
+      "H-DIFF-FLUID-PHOTO-ACTION",
+      "H-DIFF-FLUID-PHOTO-DETAIL1",
+      "H-DIFF-FLUID-PHOTO-DETAIL3",
+      "H-DIFF-FLUID-PHOTO-DRAIN",
+      "H-DIFF-FLUID-PHOTO-FILL",
+      "H-DIFF-FLUID-PHOTO-LEVEL",
+      "H-DIFF-FLUID-PHOTO-LOC",
+      "H-DIFF-FLUID-PHOTO-MAGNET"
+    ]
+  },
+  {
+    "id": "H-ENGINE-COOLANT",
+    "vehicle_id": "crv-awd",
+    "title": "Engine coolant replacement",
+    "group": 4,
+    "kind": "replacement",
+    "schedule": {
+      "codes": [
+        "5"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "US Maintenance Minder 5; off-cycle HDS individual item reset if service not indicated."
+    },
+    "component_ids": [
+      "H-ENGINE-COOLANT-C01"
+    ],
+    "procedure_ids": [
+      "H-ENGINE-COOLANT-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-ENGINE-COOLANT-I01"
+    ],
+    "specification_ids": [
+      "H-ENGINE-COOLANT-SPEC-1",
+      "H-ENGINE-COOLANT-SPEC-2",
+      "H-ENGINE-COOLANT-SPEC-3",
+      "H-ENGINE-COOLANT-SPEC-4",
+      "H-ENGINE-COOLANT-SPEC-5"
+    ],
+    "photo_requirement_ids": [
+      "H-ENGINE-COOLANT-PHOTO-LOC",
+      "H-ENGINE-COOLANT-PHOTO-ACCESS",
+      "H-ENGINE-COOLANT-PHOTO-OK",
+      "H-ENGINE-COOLANT-PHOTO-WARN",
+      "H-ENGINE-COOLANT-PHOTO-BAD",
+      "H-ENGINE-COOLANT-PHOTO-ACTION",
+      "H-ENGINE-COOLANT-PHOTO-DRAIN",
+      "H-ENGINE-COOLANT-PHOTO-FILL",
+      "H-ENGINE-COOLANT-PHOTO-BLOCK-DRAIN",
+      "H-ENGINE-COOLANT-PHOTO-DETAIL1",
+      "H-ENGINE-COOLANT-PHOTO-DETAIL2",
+      "H-ENGINE-COOLANT-PHOTO-DETAIL3"
+    ],
+    "verification": "systematic_batch_B11_completed_with_external_dependencies",
+    "execution_readiness": "advanced_professional_recommended",
+    "source_ids": [
+      "H-MM",
+      "H-OM",
+      "GEN",
+      "H-OM-TEXT",
+      "H-ENGINE",
+      "H-OFFLINE-20323",
+      "BASE"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-ENGINE-COOLANT-PHOTO-ACCESS",
+      "H-ENGINE-COOLANT-PHOTO-ACTION",
+      "H-ENGINE-COOLANT-PHOTO-BLOCK-DRAIN",
+      "H-ENGINE-COOLANT-PHOTO-DETAIL1",
+      "H-ENGINE-COOLANT-PHOTO-DETAIL2",
+      "H-ENGINE-COOLANT-PHOTO-DETAIL3",
+      "H-ENGINE-COOLANT-PHOTO-DRAIN",
+      "H-ENGINE-COOLANT-PHOTO-FILL",
+      "H-ENGINE-COOLANT-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "H-EXHAUST",
+    "vehicle_id": "crv-awd",
+    "title": "Exhaust pipes and mountings",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Honda US code B; no fixed mileage."
+    },
+    "component_ids": [
+      "H-EXHAUST-C01"
+    ],
+    "procedure_ids": [
+      "H-EXHAUST-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-EXHAUST-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-EXHAUST-PHOTO-LOC",
+      "H-EXHAUST-PHOTO-ACCESS",
+      "H-EXHAUST-PHOTO-OK",
+      "H-EXHAUST-PHOTO-WARN",
+      "H-EXHAUST-PHOTO-BAD",
+      "H-EXHAUST-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B09_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-18172",
+      "H-OFFLINE-19127",
+      "H-OFFLINE-17445"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-EXHAUST-PHOTO-ACCESS",
+      "H-EXHAUST-PHOTO-DETAIL1",
+      "H-EXHAUST-PHOTO-LOC",
+      "H-EXHAUST-PHOTO-OK",
+      "T-EXHAUST-PHOTO-BAD",
+      "T-EXHAUST-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-FUEL-LINES",
+    "vehicle_id": "crv-awd",
+    "title": "Fuel lines and connections",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Honda US B fuel lines/connections."
+    },
+    "component_ids": [
+      "H-FUEL-LINES-C01"
+    ],
+    "procedure_ids": [
+      "H-FUEL-LINES-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-FUEL-LINES-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-FUEL-LINES-PHOTO-LOC",
+      "H-FUEL-LINES-PHOTO-ACCESS",
+      "H-FUEL-LINES-PHOTO-OK",
+      "H-FUEL-LINES-PHOTO-WARN",
+      "H-FUEL-LINES-PHOTO-BAD",
+      "H-FUEL-LINES-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B09_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-20364",
+      "H-OFFLINE-17445"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-FUEL-LINES-PHOTO-ACCESS",
+      "H-FUEL-LINES-PHOTO-DETAIL1",
+      "H-FUEL-LINES-PHOTO-LOC",
+      "H-FUEL-LINES-PHOTO-OK",
+      "T-FUEL-LINES-PHOTO-BAD",
+      "T-FUEL-LINES-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-IDLE",
+    "vehicle_id": "crv-awd",
+    "title": "Idle speed inspection",
+    "group": 5,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [],
+      "has_exception": true,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Every 160,000 miles, outside normal display."
+    },
+    "component_ids": [
+      "H-IDLE-C01"
+    ],
+    "procedure_ids": [
+      "H-IDLE-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-IDLE-I01"
+    ],
+    "specification_ids": [
+      "H-IDLE-SPEC-1",
+      "H-IDLE-SPEC-2"
+    ],
+    "photo_requirement_ids": [
+      "H-IDLE-PHOTO-LOC",
+      "H-IDLE-PHOTO-ACCESS",
+      "H-IDLE-PHOTO-OK",
+      "H-IDLE-PHOTO-WARN",
+      "H-IDLE-PHOTO-BAD",
+      "H-IDLE-PHOTO-DETAIL1",
+      "H-IDLE-PHOTO-DETAIL2"
+    ],
+    "verification": "systematic_batch_B13_completed_with_external_dependencies",
+    "execution_readiness": "professional_recommended_HDS",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-20513",
+      "H-OFFLINE-20520"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-IDLE-PHOTO-ACCESS",
+      "H-IDLE-PHOTO-DETAIL1",
+      "H-IDLE-PHOTO-DETAIL2",
+      "H-IDLE-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "H-OIL",
+    "vehicle_id": "crv-awd",
+    "title": "Engine oil replacement",
+    "group": 2,
+    "kind": "replacement",
+    "schedule": {
+      "codes": [
+        "A",
+        "B"
+      ],
+      "has_exception": true,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "A oil only; B oil and filter; oil annually if no Minder message >12 months after reset. Do not treat annual oil as automatic B/filter."
+    },
+    "component_ids": [
+      "H-OIL-C01"
+    ],
+    "procedure_ids": [
+      "H-OIL-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-OIL-I01"
+    ],
+    "specification_ids": [
+      "H-OIL-SPEC-1",
+      "H-OIL-SPEC-2",
+      "H-OIL-SPEC-3",
+      "H-OIL-SPEC-4",
+      "H-OIL-SPEC-5"
+    ],
+    "photo_requirement_ids": [
+      "H-OIL-PHOTO-LOC",
+      "H-OIL-PHOTO-ACCESS",
+      "H-OIL-PHOTO-OK",
+      "H-OIL-PHOTO-WARN",
+      "H-OIL-PHOTO-BAD",
+      "H-OIL-PHOTO-ACTION",
+      "H-OIL-PHOTO-DRAIN",
+      "H-OIL-PHOTO-FILL",
+      "H-OIL-PHOTO-DETAIL1",
+      "H-OIL-PHOTO-DETAIL2",
+      "H-OIL-PHOTO-DETAIL3",
+      "H-OIL-PHOTO-DETAIL4"
+    ],
+    "verification": "systematic_batch_B06_completed_with_external_dependencies",
+    "execution_readiness": "conditional_on_exact_access_and_source",
+    "source_ids": [
+      "H-MM",
+      "H-OIL",
+      "GEN",
+      "H-OFFLINE-18176",
+      "H-SPEC",
+      "H-TOOL-CATALOG-1",
+      "H-OM",
+      "H-OFFLINE-18182",
+      "H-OFFLINE-18086",
+      "H-OFFLINE-18087",
+      "H-OFFLINE-17436"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-OIL-PHOTO-ACTION",
+      "H-OIL-PHOTO-DETAIL1",
+      "H-OIL-PHOTO-DETAIL2",
+      "H-OIL-PHOTO-DETAIL3",
+      "H-OIL-PHOTO-DETAIL4",
+      "H-OIL-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "H-OIL-FILTER",
+    "vehicle_id": "crv-awd",
+    "title": "Engine oil filter replacement",
+    "group": 2,
+    "kind": "replacement",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "B requires filter with oil; A and annual oil exception alone do not mandate filter."
+    },
+    "component_ids": [
+      "H-OIL-FILTER-C01"
+    ],
+    "procedure_ids": [
+      "H-OIL-FILTER-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-OIL-FILTER-I01"
+    ],
+    "specification_ids": [
+      "H-OIL-FILTER-SPEC-1"
+    ],
+    "photo_requirement_ids": [
+      "H-OIL-FILTER-PHOTO-LOC",
+      "H-OIL-FILTER-PHOTO-ACCESS",
+      "H-OIL-FILTER-PHOTO-OK",
+      "H-OIL-FILTER-PHOTO-WARN",
+      "H-OIL-FILTER-PHOTO-BAD",
+      "H-OIL-FILTER-PHOTO-ACTION",
+      "H-OIL-FILTER-PHOTO-DETAIL1",
+      "H-OIL-FILTER-PHOTO-DETAIL2"
+    ],
+    "verification": "systematic_batch_B06_completed_with_external_dependencies",
+    "execution_readiness": "conditional_on_exact_access_and_source",
+    "source_ids": [
+      "H-MM",
+      "H-OIL",
+      "GEN",
+      "H-OFFLINE-18086",
+      "H-OFFLINE-18087",
+      "H-TOOL-CATALOG-1",
+      "H-OM",
+      "H-OFFLINE-18176",
+      "H-OFFLINE-18182",
+      "H-OFFLINE-17436"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-OIL-FILTER-PHOTO-ACCESS",
+      "H-OIL-FILTER-PHOTO-ACTION",
+      "H-OIL-FILTER-PHOTO-DETAIL1",
+      "H-OIL-FILTER-PHOTO-DETAIL2",
+      "H-OIL-FILTER-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "H-OIL-LEVEL",
+    "vehicle_id": "crv-awd",
+    "title": "Engine oil level and visible leakage",
+    "group": 2,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [],
+      "has_exception": false,
+      "source_id": "H-OM",
+      "status": "Owner check and oil-service completion prerequisite; not an independent B item",
+      "systematic_verification_note": "Honda owner p578 check each refuel; required final oil level in A/B service; US factory 17445 separately enumerates coolant, CVT, rear differential, brake and washer fluids under B, not oil."
+    },
+    "component_ids": [
+      "H-OIL-LEVEL-C01"
+    ],
+    "procedure_ids": [
+      "H-OIL-LEVEL-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-OIL-LEVEL-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-OIL-LEVEL-PHOTO-LOC",
+      "H-OIL-LEVEL-PHOTO-ACCESS",
+      "H-OIL-LEVEL-PHOTO-OK",
+      "H-OIL-LEVEL-PHOTO-WARN",
+      "H-OIL-LEVEL-PHOTO-BAD",
+      "H-OIL-LEVEL-PHOTO-ACTION",
+      "H-OIL-LEVEL-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B06_completed",
+    "execution_readiness": "owner",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-18182",
+      "H-OM",
+      "H-OFFLINE-18176",
+      "H-OFFLINE-18086",
+      "H-OFFLINE-18087",
+      "H-OFFLINE-17436",
+      "H-OFFLINE-17445"
+    ],
+    "scope_class": "manufacturer_ongoing_owner_check",
+    "active_photo_requirement_ids": [
+      "H-OIL-LEVEL-PHOTO-ACCESS",
+      "H-OIL-LEVEL-PHOTO-ACTION",
+      "H-OIL-LEVEL-PHOTO-BAD",
+      "H-OIL-LEVEL-PHOTO-DETAIL1",
+      "H-OIL-LEVEL-PHOTO-LOC",
+      "H-OIL-LEVEL-PHOTO-OK",
+      "H-OIL-LEVEL-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-PADS",
+    "vehicle_id": "crv-awd",
+    "title": "Disc brake pad lining inspection",
+    "group": 1,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Honda B: Pad/disc thickness, damage and cracks; caliper damage, leaks and tightness of mounting bolts."
+    },
+    "component_ids": [
+      "H-PADS-C01"
+    ],
+    "procedure_ids": [
+      "H-PADS-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-PADS-I01"
+    ],
+    "specification_ids": [
+      "H-PADS-SPEC-1",
+      "H-PADS-SPEC-2",
+      "H-PADS-SPEC-3",
+      "H-PADS-SPEC-4"
+    ],
+    "photo_requirement_ids": [
+      "H-PADS-PHOTO-LOC",
+      "H-PADS-PHOTO-ACCESS",
+      "H-PADS-PHOTO-OK",
+      "H-PADS-PHOTO-WARN",
+      "H-PADS-PHOTO-BAD",
+      "H-PADS-PHOTO-ACTION",
+      "H-PADS-PHOTO-INNER",
+      "H-PADS-PHOTO-OUTER",
+      "H-PADS-PHOTO-DISC-MIC",
+      "H-PADS-PHOTO-RUNOUT",
+      "H-PADS-PHOTO-TAPER"
+    ],
+    "verification": "systematic_batch_B04_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-17537",
+      "H-OFFLINE-17543",
+      "H-OFFLINE-17445",
+      "H-OFFLINE-17509"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-PADS-PHOTO-ACCESS",
+      "H-PADS-PHOTO-ACTION",
+      "H-PADS-PHOTO-BAD",
+      "H-PADS-PHOTO-INNER",
+      "H-PADS-PHOTO-LOC",
+      "H-PADS-PHOTO-OK",
+      "H-PADS-PHOTO-OUTER",
+      "H-PADS-PHOTO-TAPER",
+      "H-PADS-PHOTO-WARN",
+      "H-ROTORS-PHOTO-DISC-MIC",
+      "H-ROTORS-PHOTO-RUNOUT"
+    ]
+  },
+  {
+    "id": "H-PARK-BRAKE",
+    "vehicle_id": "crv-awd",
+    "title": "Parking brake functional check",
+    "group": 1,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [],
+      "supporting_for_codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-OFFLINE-17445",
+      "status": "Supporting functional check; US B table and exact factory KA main item do not separately prescribe manual parking brake adjustment.",
+      "systematic_verification_note": "Honda EPB supporting functional check; B does not separately require manual parking-brake adjustment."
+    },
+    "component_ids": [
+      "H-PARK-BRAKE-C01"
+    ],
+    "procedure_ids": [
+      "H-PARK-BRAKE-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-PARK-BRAKE-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-PARK-BRAKE-PHOTO-LOC",
+      "H-PARK-BRAKE-PHOTO-ACCESS",
+      "H-PARK-BRAKE-PHOTO-OK",
+      "H-PARK-BRAKE-PHOTO-WARN",
+      "H-PARK-BRAKE-PHOTO-BAD",
+      "H-PARK-BRAKE-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B05_completed_with_external_dependencies",
+    "execution_readiness": "owner_switch_check_professional_holding_test",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-18233",
+      "H-OFFLINE-17651",
+      "H-OFFLINE-17445",
+      "H-OM"
+    ],
+    "scope_class": "supporting_owner_check",
+    "scope_note": "Supporting front/rear brake check, not separately printed in US Minder B table; no mechanical EPB adjustment interval.",
+    "active_photo_requirement_ids": [
+      "H-PARK-BRAKE-PHOTO-ACCESS",
+      "H-PARK-BRAKE-PHOTO-DETAIL1",
+      "H-PARK-BRAKE-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "H-PLUGS",
+    "vehicle_id": "crv-awd",
+    "title": "Spark plug replacement",
+    "group": 5,
+    "kind": "replacement",
+    "schedule": {
+      "codes": [
+        "4"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "US code 4 plug replacement and valve inspection; neither alone completes code 4."
+    },
+    "component_ids": [
+      "H-PLUGS-C01"
+    ],
+    "procedure_ids": [
+      "H-PLUGS-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-PLUGS-I01"
+    ],
+    "specification_ids": [
+      "H-PLUGS-SPEC-1",
+      "H-PLUGS-SPEC-2",
+      "H-PLUGS-SPEC-3"
+    ],
+    "photo_requirement_ids": [
+      "H-PLUGS-PHOTO-LOC",
+      "H-PLUGS-PHOTO-ACCESS",
+      "H-PLUGS-PHOTO-OK",
+      "H-PLUGS-PHOTO-WARN",
+      "H-PLUGS-PHOTO-BAD",
+      "H-PLUGS-PHOTO-ACTION",
+      "H-PLUGS-PHOTO-DETAIL1",
+      "H-PLUGS-PHOTO-DETAIL2",
+      "H-PLUGS-PHOTO-DETAIL3"
+    ],
+    "verification": "systematic_batch_B13_completed_with_external_dependencies",
+    "execution_readiness": "intermediate",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OM-TEXT",
+      "H-GENSPEC",
+      "H-OFFLINE-17432",
+      "H-OFFLINE-17427",
+      "H-PLUG-HEX",
+      "H-OM"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-PLUGS-PHOTO-ACCESS",
+      "H-PLUGS-PHOTO-ACTION",
+      "H-PLUGS-PHOTO-BAD",
+      "H-PLUGS-PHOTO-DETAIL1",
+      "H-PLUGS-PHOTO-DETAIL2",
+      "H-PLUGS-PHOTO-DETAIL3",
+      "H-PLUGS-PHOTO-LOC",
+      "H-PLUGS-PHOTO-OK",
+      "H-PLUGS-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-PRESSURE",
+    "vehicle_id": "crv-awd",
+    "title": "Cold tire inflation",
+    "group": 1,
+    "kind": "inspection",
+    "schedule": "supporting owner care, not scheduled as a standalone operation",
+    "component_ids": [
+      "H-PRESSURE-C01"
+    ],
+    "procedure_ids": [
+      "H-PRESSURE-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-PRESSURE-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-PRESSURE-PHOTO-LOC",
+      "H-PRESSURE-PHOTO-ACCESS",
+      "H-PRESSURE-PHOTO-OK",
+      "H-PRESSURE-PHOTO-WARN",
+      "H-PRESSURE-PHOTO-BAD",
+      "H-PRESSURE-PHOTO-ACTION",
+      "H-PRESSURE-PHOTO-DETAIL1"
+    ],
+    "verification": "routine_scope_source_reviewed",
+    "execution_readiness": "owner",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OM"
+    ],
+    "scope_class": "supporting_owner_care_or_prerequisite",
+    "active_photo_requirement_ids": [
+      "H-PRESSURE-PHOTO-ACCESS",
+      "H-PRESSURE-PHOTO-ACTION",
+      "H-PRESSURE-PHOTO-DETAIL1",
+      "H-PRESSURE-PHOTO-LOC"
+    ],
+    "schedule_verification_note": "Before driving each day visually; gauge monthly and before long trips incl spare (p596); TPMS calibration required after adjusting one or more road tires."
+  },
+  {
+    "id": "H-RACK",
+    "vehicle_id": "crv-awd",
+    "title": "Steering gearbox/rack housing",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "US Honda code B steering inspection; no fixed mileage."
+    },
+    "component_ids": [
+      "H-RACK-C01"
+    ],
+    "procedure_ids": [
+      "H-RACK-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-RACK-I01"
+    ],
+    "specification_ids": [
+      "H-RACK-SPEC-1"
+    ],
+    "photo_requirement_ids": [
+      "H-RACK-PHOTO-LOC",
+      "H-RACK-PHOTO-ACCESS",
+      "H-RACK-PHOTO-OK",
+      "H-RACK-PHOTO-WARN",
+      "H-RACK-PHOTO-BAD",
+      "H-RACK-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B07_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_professional_for_play",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-18549",
+      "H-OFFLINE-17445",
+      "H-OFFLINE-18541"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-RACK-PHOTO-ACCESS",
+      "H-RACK-PHOTO-BAD",
+      "H-RACK-PHOTO-DETAIL1",
+      "H-RACK-PHOTO-LOC",
+      "H-RACK-PHOTO-OK",
+      "H-RACK-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-RACK-BOOT",
+    "vehicle_id": "crv-awd",
+    "title": "Steering rack bellows",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "US Honda code B steering inspection; no fixed mileage."
+    },
+    "component_ids": [
+      "H-RACK-BOOT-C01"
+    ],
+    "procedure_ids": [
+      "H-RACK-BOOT-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-RACK-BOOT-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-RACK-BOOT-PHOTO-LOC",
+      "H-RACK-BOOT-PHOTO-ACCESS",
+      "H-RACK-BOOT-PHOTO-OK",
+      "H-RACK-BOOT-PHOTO-WARN",
+      "H-RACK-BOOT-PHOTO-BAD",
+      "H-RACK-BOOT-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B07_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_professional_for_play",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-18549",
+      "H-OFFLINE-17445",
+      "H-OFFLINE-18541"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-RACK-BOOT-PHOTO-ACCESS",
+      "H-RACK-BOOT-PHOTO-DETAIL1",
+      "H-RACK-BOOT-PHOTO-LOC",
+      "H-RACK-BOOT-PHOTO-OK",
+      "T-RACK-BOOT-PHOTO-BAD",
+      "T-RACK-BOOT-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-RADIATOR",
+    "vehicle_id": "crv-awd",
+    "title": "Radiator/condenser and accessible heat exchangers",
+    "group": 2,
+    "kind": "inspection",
+    "schedule": "supporting owner care, not scheduled as a standalone operation",
+    "component_ids": [
+      "H-RADIATOR-C01"
+    ],
+    "procedure_ids": [
+      "H-RADIATOR-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-RADIATOR-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-RADIATOR-PHOTO-LOC",
+      "H-RADIATOR-PHOTO-ACCESS",
+      "H-RADIATOR-PHOTO-OK",
+      "H-RADIATOR-PHOTO-WARN",
+      "H-RADIATOR-PHOTO-BAD",
+      "H-RADIATOR-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B10_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-19863",
+      "H-OFFLINE-17445",
+      "H-OM",
+      "H-OFFLINE-20328"
+    ],
+    "scope_class": "supporting_owner_care_or_prerequisite",
+    "active_photo_requirement_ids": [
+      "H-RADIATOR-PHOTO-ACCESS",
+      "H-RADIATOR-PHOTO-BAD",
+      "H-RADIATOR-PHOTO-DETAIL1",
+      "H-RADIATOR-PHOTO-LOC",
+      "H-RADIATOR-PHOTO-OK",
+      "H-RADIATOR-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-RESET",
+    "vehicle_id": "crv-awd",
+    "title": "Maintenance reminder reset",
+    "group": 6,
+    "kind": "reset",
+    "schedule": "Reset only actual completed indicated item(s) after work. Separate off-cycle HDS path where specified. No standalone interval.",
+    "component_ids": [
+      "H-RESET-C01"
+    ],
+    "procedure_ids": [
+      "H-RESET-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-RESET-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-RESET-PHOTO-LOC",
+      "H-RESET-PHOTO-ACCESS",
+      "H-RESET-PHOTO-ACTION",
+      "H-RESET-PHOTO-DETAIL1",
+      "H-RESET-PHOTO-DETAIL2"
+    ],
+    "verification": "systematic_batch_B16_completed_with_external_dependencies",
+    "execution_readiness": "owner",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-17439",
+      "H-OFFLINE-17443",
+      "H-OFFLINE-18176",
+      "H-OFFLINE-20249",
+      "H-OFFLINE-20206",
+      "H-OFFLINE-20323",
+      "H-OM",
+      "H-OFFLINE-17440",
+      "H-OFFLINE-17444"
+    ],
+    "scope_class": "supporting_owner_care_or_prerequisite",
+    "active_photo_requirement_ids": [
+      "H-RESET-PHOTO-ACCESS",
+      "H-RESET-PHOTO-ACTION",
+      "H-RESET-PHOTO-DETAIL1",
+      "H-RESET-PHOTO-DETAIL2",
+      "H-RESET-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "H-ROTATE",
+    "vehicle_id": "crv-awd",
+    "title": "Tire rotation",
+    "group": 1,
+    "kind": "service",
+    "schedule": {
+      "codes": [
+        "1"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Maintenance Minder subcode 1, not fixed mileage; no separate time exception for rotation."
+    },
+    "component_ids": [
+      "H-ROTATE-C01"
+    ],
+    "procedure_ids": [
+      "H-ROTATE-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-ROTATE-I01"
+    ],
+    "specification_ids": [
+      "H-ROTATE-SPEC-1"
+    ],
+    "photo_requirement_ids": [
+      "H-ROTATE-PHOTO-LOC",
+      "H-ROTATE-PHOTO-ACCESS",
+      "H-ROTATE-PHOTO-OK",
+      "H-ROTATE-PHOTO-WARN",
+      "H-ROTATE-PHOTO-BAD",
+      "H-ROTATE-PHOTO-ACTION",
+      "H-ROTATE-PHOTO-DETAIL1",
+      "H-ROTATE-PHOTO-DETAIL2"
+    ],
+    "verification": "systematic_batch_B03_completed_with_external_dependencies",
+    "execution_readiness": "conditional_equipment",
+    "source_ids": [
+      "H-MM",
+      "BASE",
+      "GEN",
+      "H-OFFLINE-18231",
+      "H-OM",
+      "H-OFFLINE-17610",
+      "H-OFFLINE-17608",
+      "H-OFFLINE-17609"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-ROTATE-PHOTO-ACTION",
+      "H-ROTATE-PHOTO-DETAIL1",
+      "H-ROTATE-PHOTO-DETAIL2"
+    ]
+  },
+  {
+    "id": "H-ROTORS",
+    "vehicle_id": "crv-awd",
+    "title": "Disc brake rotor condition",
+    "group": 1,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Honda B: Pad/disc thickness, damage and cracks; caliper damage, leaks and tightness of mounting bolts."
+    },
+    "component_ids": [
+      "H-ROTORS-C01"
+    ],
+    "procedure_ids": [
+      "H-ROTORS-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-ROTORS-I01"
+    ],
+    "specification_ids": [
+      "H-ROTORS-SPEC-1",
+      "H-ROTORS-SPEC-2",
+      "H-ROTORS-SPEC-3",
+      "H-ROTORS-SPEC-4",
+      "H-ROTORS-SPEC-5",
+      "H-ROTORS-SPEC-6",
+      "H-ROTORS-SPEC-7",
+      "H-ROTORS-SPEC-8",
+      "H-ROTORS-SPEC-9",
+      "H-ROTORS-SPEC-10"
+    ],
+    "photo_requirement_ids": [
+      "H-ROTORS-PHOTO-LOC",
+      "H-ROTORS-PHOTO-ACCESS",
+      "H-ROTORS-PHOTO-OK",
+      "H-ROTORS-PHOTO-WARN",
+      "H-ROTORS-PHOTO-BAD",
+      "H-ROTORS-PHOTO-ACTION",
+      "H-ROTORS-PHOTO-INNER",
+      "H-ROTORS-PHOTO-OUTER",
+      "H-ROTORS-PHOTO-DISC-MIC",
+      "H-ROTORS-PHOTO-RUNOUT",
+      "H-ROTORS-PHOTO-TAPER"
+    ],
+    "verification": "systematic_batch_B04_completed_with_external_dependencies",
+    "execution_readiness": "professional_for_pad_removal_and_runout",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-17533",
+      "H-OFFLINE-17539",
+      "H-OFFLINE-17445",
+      "H-OFFLINE-17509"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-PADS-PHOTO-INNER",
+      "H-PADS-PHOTO-OUTER",
+      "H-PADS-PHOTO-TAPER",
+      "H-ROTORS-PHOTO-ACCESS",
+      "H-ROTORS-PHOTO-ACTION",
+      "H-ROTORS-PHOTO-BAD",
+      "H-ROTORS-PHOTO-DISC-MIC",
+      "H-ROTORS-PHOTO-LOC",
+      "H-ROTORS-PHOTO-OK",
+      "H-ROTORS-PHOTO-RUNOUT",
+      "H-ROTORS-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-SUSPENSION",
+    "vehicle_id": "crv-awd",
+    "title": "Suspension components",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Honda US code B suspension/drive shaft inspection; no fixed mileage."
+    },
+    "component_ids": [
+      "H-SUSPENSION-C01"
+    ],
+    "procedure_ids": [
+      "H-SUSPENSION-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-SUSPENSION-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-SUSPENSION-PHOTO-LOC",
+      "H-SUSPENSION-PHOTO-ACCESS",
+      "H-SUSPENSION-PHOTO-OK",
+      "H-SUSPENSION-PHOTO-WARN",
+      "H-SUSPENSION-PHOTO-BAD",
+      "H-SUSPENSION-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B08_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_professional_for_play",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-18162",
+      "H-OFFLINE-18159",
+      "H-OFFLINE-18165",
+      "H-OFFLINE-17445"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-SUSPENSION-PHOTO-ACCESS",
+      "H-SUSPENSION-PHOTO-BAD",
+      "H-SUSPENSION-PHOTO-DETAIL1",
+      "H-SUSPENSION-PHOTO-LOC",
+      "H-SUSPENSION-PHOTO-OK",
+      "H-SUSPENSION-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-SUSPENSION-ARM",
+    "vehicle_id": "crv-awd",
+    "title": "Control arms and bushings",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Honda US code B suspension/drive shaft inspection; no fixed mileage."
+    },
+    "component_ids": [
+      "H-SUSPENSION-ARM-C01"
+    ],
+    "procedure_ids": [
+      "H-SUSPENSION-ARM-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-SUSPENSION-ARM-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-SUSPENSION-ARM-PHOTO-LOC",
+      "H-SUSPENSION-ARM-PHOTO-ACCESS",
+      "H-SUSPENSION-ARM-PHOTO-OK",
+      "H-SUSPENSION-ARM-PHOTO-WARN",
+      "H-SUSPENSION-ARM-PHOTO-BAD",
+      "H-SUSPENSION-ARM-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B08_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_professional_for_play",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-18162",
+      "H-OFFLINE-18159",
+      "H-OFFLINE-18165",
+      "H-OFFLINE-17445"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-SUSPENSION-ARM-PHOTO-ACCESS",
+      "H-SUSPENSION-ARM-PHOTO-BAD",
+      "H-SUSPENSION-ARM-PHOTO-DETAIL1",
+      "H-SUSPENSION-ARM-PHOTO-LOC",
+      "H-SUSPENSION-ARM-PHOTO-OK",
+      "H-SUSPENSION-ARM-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-SUSPENSION-LINK",
+    "vehicle_id": "crv-awd",
+    "title": "Stabilizer links and bushings",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Honda US code B suspension/drive shaft inspection; no fixed mileage."
+    },
+    "component_ids": [
+      "H-SUSPENSION-LINK-C01"
+    ],
+    "procedure_ids": [
+      "H-SUSPENSION-LINK-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-SUSPENSION-LINK-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-SUSPENSION-LINK-PHOTO-LOC",
+      "H-SUSPENSION-LINK-PHOTO-ACCESS",
+      "H-SUSPENSION-LINK-PHOTO-OK",
+      "H-SUSPENSION-LINK-PHOTO-WARN",
+      "H-SUSPENSION-LINK-PHOTO-BAD",
+      "H-SUSPENSION-LINK-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B08_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_professional_for_play",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-18162",
+      "H-OFFLINE-18159",
+      "H-OFFLINE-18165",
+      "H-OFFLINE-17445"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-SUSPENSION-LINK-PHOTO-ACCESS",
+      "H-SUSPENSION-LINK-PHOTO-BAD",
+      "H-SUSPENSION-LINK-PHOTO-DETAIL1",
+      "H-SUSPENSION-LINK-PHOTO-LOC",
+      "H-SUSPENSION-LINK-PHOTO-OK",
+      "H-SUSPENSION-LINK-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-SUSPENSION-SPRING",
+    "vehicle_id": "crv-awd",
+    "title": "Coil springs and seats",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Honda US code B suspension/drive shaft inspection; no fixed mileage."
+    },
+    "component_ids": [
+      "H-SUSPENSION-SPRING-C01"
+    ],
+    "procedure_ids": [
+      "H-SUSPENSION-SPRING-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-SUSPENSION-SPRING-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-SUSPENSION-SPRING-PHOTO-LOC",
+      "H-SUSPENSION-SPRING-PHOTO-ACCESS",
+      "H-SUSPENSION-SPRING-PHOTO-OK",
+      "H-SUSPENSION-SPRING-PHOTO-WARN",
+      "H-SUSPENSION-SPRING-PHOTO-BAD",
+      "H-SUSPENSION-SPRING-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B08_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_professional_for_play",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-18162",
+      "H-OFFLINE-18159",
+      "H-OFFLINE-18165",
+      "H-OFFLINE-17445"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-SUSPENSION-SPRING-PHOTO-ACCESS",
+      "H-SUSPENSION-SPRING-PHOTO-BAD",
+      "H-SUSPENSION-SPRING-PHOTO-DETAIL1",
+      "H-SUSPENSION-SPRING-PHOTO-LOC",
+      "H-SUSPENSION-SPRING-PHOTO-OK",
+      "H-SUSPENSION-SPRING-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-SUSPENSION-STRUT",
+    "vehicle_id": "crv-awd",
+    "title": "Struts and shock absorbers",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Honda US code B suspension/drive shaft inspection; no fixed mileage."
+    },
+    "component_ids": [
+      "H-SUSPENSION-STRUT-C01"
+    ],
+    "procedure_ids": [
+      "H-SUSPENSION-STRUT-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-SUSPENSION-STRUT-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-SUSPENSION-STRUT-PHOTO-LOC",
+      "H-SUSPENSION-STRUT-PHOTO-ACCESS",
+      "H-SUSPENSION-STRUT-PHOTO-OK",
+      "H-SUSPENSION-STRUT-PHOTO-WARN",
+      "H-SUSPENSION-STRUT-PHOTO-BAD",
+      "H-SUSPENSION-STRUT-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B08_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_professional_for_play",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-18162",
+      "H-OFFLINE-18159",
+      "H-OFFLINE-18165",
+      "H-OFFLINE-17445",
+      "H-OFFLINE-18151"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-SUSPENSION-STRUT-PHOTO-ACCESS",
+      "H-SUSPENSION-STRUT-PHOTO-BAD",
+      "H-SUSPENSION-STRUT-PHOTO-DETAIL1",
+      "H-SUSPENSION-STRUT-PHOTO-LOC",
+      "H-SUSPENSION-STRUT-PHOTO-OK",
+      "H-SUSPENSION-STRUT-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-TIE-ROD",
+    "vehicle_id": "crv-awd",
+    "title": "Tie rod ends and steering linkage",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "US Honda code B steering inspection; no fixed mileage."
+    },
+    "component_ids": [
+      "H-TIE-ROD-C01"
+    ],
+    "procedure_ids": [
+      "H-TIE-ROD-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-TIE-ROD-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-TIE-ROD-PHOTO-LOC",
+      "H-TIE-ROD-PHOTO-ACCESS",
+      "H-TIE-ROD-PHOTO-OK",
+      "H-TIE-ROD-PHOTO-WARN",
+      "H-TIE-ROD-PHOTO-BAD",
+      "H-TIE-ROD-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B07_completed_with_external_dependencies",
+    "execution_readiness": "visual_only_professional_for_play",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-18549",
+      "H-OFFLINE-17445",
+      "H-OFFLINE-18541"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-TIE-ROD-PHOTO-ACCESS",
+      "H-TIE-ROD-PHOTO-BAD",
+      "H-TIE-ROD-PHOTO-DETAIL1",
+      "H-TIE-ROD-PHOTO-LOC",
+      "H-TIE-ROD-PHOTO-OK",
+      "H-TIE-ROD-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-TPMS",
+    "vehicle_id": "crv-awd",
+    "title": "Tire pressure system initialization/calibration",
+    "group": 1,
+    "kind": "calibration",
+    "schedule": "supporting owner care, not scheduled as a standalone operation",
+    "component_ids": [
+      "H-TPMS-C01"
+    ],
+    "procedure_ids": [
+      "H-TPMS-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-TPMS-I01"
+    ],
+    "specification_ids": [
+      "H-TPMS-SPEC-1",
+      "H-TPMS-SPEC-2"
+    ],
+    "photo_requirement_ids": [
+      "H-TPMS-PHOTO-LOC",
+      "H-TPMS-PHOTO-ACCESS",
+      "H-TPMS-PHOTO-ACTION",
+      "H-TPMS-PHOTO-COLOR-MENU",
+      "H-TPMS-PHOTO-DISPLAY-MENU",
+      "H-TPMS-PHOTO-DETAIL1",
+      "H-TPMS-PHOTO-DETAIL2"
+    ],
+    "verification": "routine_scope_source_reviewed",
+    "execution_readiness": "owner",
+    "source_ids": [
+      "H-MM",
+      "BASE",
+      "GEN",
+      "H-OM-TEXT",
+      "H-OM"
+    ],
+    "scope_class": "supporting_owner_care_or_prerequisite",
+    "active_photo_requirement_ids": [
+      "H-TPMS-PHOTO-ACCESS",
+      "H-TPMS-PHOTO-ACTION",
+      "H-TPMS-PHOTO-COLOR-MENU",
+      "H-TPMS-PHOTO-DETAIL1",
+      "H-TPMS-PHOTO-DETAIL2",
+      "H-TPMS-PHOTO-DISPLAY-MENU",
+      "H-TPMS-PHOTO-LOC"
+    ],
+    "schedule_verification_note": "Initiate every time one or more road-tire pressures adjusted, tires rotated or one or more replaced. Do not calibrate with compact spare installed; remove chains."
+  },
+  {
+    "id": "H-TRANS-FLUID",
+    "vehicle_id": "crv-awd",
+    "title": "Transmission fluid replacement",
+    "group": 4,
+    "kind": "replacement",
+    "schedule": {
+      "codes": [
+        "3"
+      ],
+      "has_exception": true,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "US code 3; 25k miles when regularly low-speed mountainous or towing, per footnote 4; dealer only."
+    },
+    "component_ids": [
+      "H-TRANS-FLUID-C01"
+    ],
+    "procedure_ids": [
+      "H-TRANS-FLUID-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-TRANS-FLUID-I01"
+    ],
+    "specification_ids": [
+      "H-TRANS-FLUID-SPEC-1",
+      "H-TRANS-FLUID-SPEC-2",
+      "H-TRANS-FLUID-SPEC-3",
+      "H-TRANS-FLUID-SPEC-4",
+      "H-TRANS-FLUID-SPEC-5",
+      "H-TRANS-FLUID-SPEC-6",
+      "H-TRANS-FLUID-SPEC-7"
+    ],
+    "photo_requirement_ids": [
+      "H-TRANS-FLUID-PHOTO-LOC",
+      "H-TRANS-FLUID-PHOTO-ACCESS",
+      "H-TRANS-FLUID-PHOTO-OK",
+      "H-TRANS-FLUID-PHOTO-WARN",
+      "H-TRANS-FLUID-PHOTO-BAD",
+      "H-TRANS-FLUID-PHOTO-ACTION",
+      "H-TRANS-FLUID-PHOTO-DRAIN",
+      "H-TRANS-FLUID-PHOTO-FILL",
+      "H-TRANS-FLUID-PHOTO-CHECK-PORT",
+      "H-TRANS-FLUID-PHOTO-DRIP",
+      "H-TRANS-FLUID-PHOTO-CAP-ORIENT",
+      "H-TRANS-FLUID-PHOTO-HDS-BLEED",
+      "H-TRANS-FLUID-PHOTO-DETAIL1",
+      "H-TRANS-FLUID-PHOTO-DETAIL2",
+      "H-TRANS-FLUID-PHOTO-DETAIL3"
+    ],
+    "verification": "systematic_batch_B12_completed_with_external_dependencies",
+    "execution_readiness": "professional_only_per_Honda_owner_manual_p584",
+    "source_ids": [
+      "H-MM",
+      "H-SPEC",
+      "GEN",
+      "H-OM-TEXT",
+      "H-DRIVE",
+      "H-CVT-TSB",
+      "H-OFFLINE-20249",
+      "H-OFFLINE-20250",
+      "H-OFFLINE-20245",
+      "H-OFFLINE-18071",
+      "H-OM"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-CVT-LEVEL-PHOTO-CHECK",
+      "H-CVT-LEVEL-PHOTO-FILL",
+      "H-TRANS-FLUID-PHOTO-ACCESS",
+      "H-TRANS-FLUID-PHOTO-ACTION",
+      "H-TRANS-FLUID-PHOTO-CHECK-PORT",
+      "H-TRANS-FLUID-PHOTO-DETAIL1",
+      "H-TRANS-FLUID-PHOTO-DRAIN",
+      "H-TRANS-FLUID-PHOTO-FILL",
+      "H-TRANS-FLUID-PHOTO-HDS-BLEED",
+      "H-TRANS-FLUID-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "H-TRANS-LEAK",
+    "vehicle_id": "crv-awd",
+    "title": "Transmission/transaxle external leak inspection",
+    "group": 3,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "Honda B fluid level/condition support; leakage inspection does not satisfy H-CVT-LEVEL/H-DIFF-LEVEL."
+    },
+    "component_ids": [
+      "H-TRANS-LEAK-C01"
+    ],
+    "procedure_ids": [
+      "H-TRANS-LEAK-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-TRANS-LEAK-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-TRANS-LEAK-PHOTO-LOC",
+      "H-TRANS-LEAK-PHOTO-ACCESS",
+      "H-TRANS-LEAK-PHOTO-OK",
+      "H-TRANS-LEAK-PHOTO-WARN",
+      "H-TRANS-LEAK-PHOTO-BAD",
+      "H-TRANS-LEAK-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B09_completed_with_external_dependencies",
+    "execution_readiness": "visual_owner_professional_fluid_checks",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-20250",
+      "H-OFFLINE-20205",
+      "H-OFFLINE-20288",
+      "H-OFFLINE-17445"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-TRANS-LEAK-PHOTO-ACCESS",
+      "H-TRANS-LEAK-PHOTO-BAD",
+      "H-TRANS-LEAK-PHOTO-DETAIL1",
+      "H-TRANS-LEAK-PHOTO-LOC",
+      "H-TRANS-LEAK-PHOTO-OK",
+      "H-TRANS-LEAK-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-TREAD",
+    "vehicle_id": "crv-awd",
+    "title": "Tire tread and casing inspection",
+    "group": 1,
+    "kind": "inspection",
+    "schedule": "supporting owner care, not scheduled as a standalone operation",
+    "component_ids": [
+      "H-TREAD-C01"
+    ],
+    "procedure_ids": [
+      "H-TREAD-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-TREAD-I01"
+    ],
+    "specification_ids": [
+      "H-TREAD-B02-SPEC-1"
+    ],
+    "photo_requirement_ids": [
+      "H-TREAD-PHOTO-LOC",
+      "H-TREAD-PHOTO-ACCESS",
+      "H-TREAD-PHOTO-OK",
+      "H-TREAD-PHOTO-WARN",
+      "H-TREAD-PHOTO-BAD",
+      "H-TREAD-PHOTO-ACTION",
+      "H-TREAD-PHOTO-EDGE",
+      "H-TREAD-PHOTO-CENTER",
+      "H-TREAD-PHOTO-BOTH",
+      "H-TREAD-PHOTO-CUP",
+      "H-TREAD-PHOTO-BULGE",
+      "H-TREAD-PHOTO-CORD",
+      "H-TREAD-PHOTO-BAR",
+      "H-TREAD-PHOTO-DETAIL1",
+      "H-TREAD-PHOTO-DETAIL2",
+      "H-TREAD-PHOTO-DETAIL3"
+    ],
+    "verification": "routine_scope_source_reviewed",
+    "execution_readiness": "owner_visual",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OM",
+      "B02-NHTSA-TIRE",
+      "B02-MICHELIN-TREAD",
+      "B02-MICHELIN-VISUAL"
+    ],
+    "scope_class": "supporting_owner_care_or_prerequisite",
+    "active_photo_requirement_ids": [
+      "H-TREAD-PHOTO-ACCESS",
+      "H-TREAD-PHOTO-ACTION",
+      "H-TREAD-PHOTO-DETAIL1",
+      "H-TREAD-PHOTO-DETAIL2",
+      "H-TREAD-PHOTO-DETAIL3",
+      "H-TREAD-PHOTO-LOC",
+      "H-TREAD-PHOTO-OK",
+      "T-TREAD-PHOTO-BAR",
+      "T-TREAD-PHOTO-BOTH",
+      "T-TREAD-PHOTO-BULGE",
+      "T-TREAD-PHOTO-CENTER",
+      "T-TREAD-PHOTO-CORD",
+      "T-TREAD-PHOTO-CUP",
+      "T-TREAD-PHOTO-EDGE"
+    ],
+    "schedule_verification_note": "Daily visual before driving; inspect tires and valve stems whenever checking inflation; gauge monthly/before trips. Annual professional inspection at age 5, all tires including spare retire at 10 years from manufacture (p601)."
+  },
+  {
+    "id": "H-VALVE-ADJUST",
+    "vehicle_id": "crv-awd",
+    "title": "Valve adjustment if noisy",
+    "group": 5,
+    "kind": "adjustment",
+    "schedule": {
+      "codes": [],
+      "has_exception": true,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "US exception adjust noisy valves during A/B/1/2/3; also if code-4 measured clearance outside range; noise is trigger, not a clearance measurement."
+    },
+    "component_ids": [
+      "H-VALVE-ADJUST-C01"
+    ],
+    "procedure_ids": [
+      "H-VALVE-ADJUST-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-VALVE-ADJUST-I01"
+    ],
+    "specification_ids": [
+      "H-VALVE-ADJUST-SPEC-1",
+      "H-VALVE-ADJUST-SPEC-2",
+      "H-VALVE-ADJUST-SPEC-4",
+      "H-VALVE-ADJUST-SPEC-5",
+      "H-VALVE-ADJUST-SPEC-6",
+      "H-VALVE-ADJUST-SPEC-7"
+    ],
+    "photo_requirement_ids": [
+      "H-VALVE-ADJUST-PHOTO-LOC",
+      "H-VALVE-ADJUST-PHOTO-ACCESS",
+      "H-VALVE-ADJUST-PHOTO-ACTION",
+      "H-VALVE-ADJUST-PHOTO-FEELER",
+      "H-VALVE-ADJUST-PHOTO-TDC",
+      "H-VALVE-ADJUST-PHOTO-COVER",
+      "H-VALVE-ADJUST-PHOTO-SEAL",
+      "H-VALVE-ADJUST-PHOTO-PIPE"
+    ],
+    "verification": "systematic_batch_B13_completed_with_external_dependencies",
+    "execution_readiness": "professional_only",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-20498",
+      "H-OFFLINE-20499",
+      "H-OFFLINE-20507",
+      "H-OFFLINE-17410",
+      "H-OFFLINE-17411",
+      "H-OFFLINE-20490",
+      "H-OFFLINE-17432"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-VALVE-ADJUST-PHOTO-ACTION",
+      "H-VALVE-ADJUST-PHOTO-COVER",
+      "H-VALVE-ADJUST-PHOTO-FEELER",
+      "H-VALVE-ADJUST-PHOTO-PIPE",
+      "H-VALVE-ADJUST-PHOTO-SEAL",
+      "H-VALVE-ADJUST-PHOTO-TDC",
+      "H-VALVE-CLEARANCE-PHOTO-ACCESS",
+      "H-VALVE-CLEARANCE-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "H-VALVE-CLEARANCE",
+    "vehicle_id": "crv-awd",
+    "title": "Valve clearance inspection",
+    "group": 5,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "4"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "US code 4 inspect all valves and adjust if necessary."
+    },
+    "component_ids": [
+      "H-VALVE-CLEARANCE-C01"
+    ],
+    "procedure_ids": [
+      "H-VALVE-CLEARANCE-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-VALVE-CLEARANCE-I01"
+    ],
+    "specification_ids": [
+      "H-VALVE-CLEARANCE-SPEC-1",
+      "H-VALVE-CLEARANCE-SPEC-2",
+      "H-VALVE-CLEARANCE-SPEC-3",
+      "H-VALVE-CLEARANCE-SPEC-4",
+      "H-VALVE-CLEARANCE-SPEC-5",
+      "H-VALVE-CLEARANCE-SPEC-6",
+      "H-VALVE-CLEARANCE-SPEC-7"
+    ],
+    "photo_requirement_ids": [
+      "H-VALVE-CLEARANCE-PHOTO-LOC",
+      "H-VALVE-CLEARANCE-PHOTO-ACCESS",
+      "H-VALVE-CLEARANCE-PHOTO-OK",
+      "H-VALVE-CLEARANCE-PHOTO-WARN",
+      "H-VALVE-CLEARANCE-PHOTO-BAD",
+      "H-VALVE-CLEARANCE-PHOTO-FEELER",
+      "H-VALVE-CLEARANCE-PHOTO-TDC",
+      "H-VALVE-CLEARANCE-PHOTO-COVER",
+      "H-VALVE-CLEARANCE-PHOTO-SEAL",
+      "H-VALVE-CLEARANCE-PHOTO-PIPE"
+    ],
+    "verification": "systematic_batch_B13_completed_with_external_dependencies",
+    "execution_readiness": "professional_only",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-20498",
+      "H-OFFLINE-20499",
+      "H-OFFLINE-20507",
+      "H-OFFLINE-17410",
+      "H-OFFLINE-17411",
+      "H-OFFLINE-20490",
+      "H-OFFLINE-17432"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-VALVE-CLEARANCE-PHOTO-ACCESS",
+      "H-VALVE-CLEARANCE-PHOTO-BAD",
+      "H-VALVE-CLEARANCE-PHOTO-COVER",
+      "H-VALVE-CLEARANCE-PHOTO-FEELER",
+      "H-VALVE-CLEARANCE-PHOTO-LOC",
+      "H-VALVE-CLEARANCE-PHOTO-OK",
+      "H-VALVE-CLEARANCE-PHOTO-PIPE",
+      "H-VALVE-CLEARANCE-PHOTO-SEAL",
+      "H-VALVE-CLEARANCE-PHOTO-TDC",
+      "H-VALVE-CLEARANCE-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-WASHER",
+    "vehicle_id": "crv-awd",
+    "title": "Washer fluid level and operation",
+    "group": 2,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "verified main table; decomposition where applicable",
+      "systematic_verification_note": "US code B includes washer fluid per KA 17445; also normal owner top-up."
+    },
+    "component_ids": [
+      "H-WASHER-C01"
+    ],
+    "procedure_ids": [
+      "H-WASHER-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-WASHER-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-WASHER-PHOTO-LOC",
+      "H-WASHER-PHOTO-ACCESS",
+      "H-WASHER-PHOTO-OK",
+      "H-WASHER-PHOTO-WARN",
+      "H-WASHER-PHOTO-BAD",
+      "H-WASHER-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B14_completed_with_external_dependencies",
+    "execution_readiness": "owner",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OM",
+      "H-OFFLINE-17445"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-WASHER-PHOTO-ACCESS",
+      "H-WASHER-PHOTO-BAD",
+      "H-WASHER-PHOTO-DETAIL1",
+      "H-WASHER-PHOTO-LOC",
+      "H-WASHER-PHOTO-OK",
+      "H-WASHER-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-WIPERS",
+    "vehicle_id": "crv-awd",
+    "title": "Wiper blade inspection",
+    "group": 6,
+    "kind": "inspection",
+    "schedule": "Owner periodic check at least every six months (H-OM p566), not an independent Minder code.",
+    "component_ids": [
+      "H-WIPERS-C01"
+    ],
+    "procedure_ids": [
+      "H-WIPERS-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-WIPERS-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-WIPERS-PHOTO-LOC",
+      "H-WIPERS-PHOTO-ACCESS",
+      "H-WIPERS-PHOTO-OK",
+      "H-WIPERS-PHOTO-WARN",
+      "H-WIPERS-PHOTO-BAD",
+      "H-WIPERS-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B14_completed_with_external_dependencies",
+    "execution_readiness": "owner",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OM"
+    ],
+    "scope_class": "manufacturer_general_owner_care",
+    "active_photo_requirement_ids": [
+      "H-WIPERS-PHOTO-ACCESS",
+      "H-WIPERS-PHOTO-BAD",
+      "H-WIPERS-PHOTO-DETAIL1",
+      "H-WIPERS-PHOTO-LOC",
+      "H-WIPERS-PHOTO-OK",
+      "H-WIPERS-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-BATTERY",
+    "vehicle_id": "crv-awd",
+    "title": "12 V battery condition",
+    "group": 6,
+    "kind": "owner_care",
+    "schedule": "Monthly corrosion check per H-OM p605; outside Minder code map.",
+    "component_ids": [
+      "H-BATTERY-C01"
+    ],
+    "procedure_ids": [
+      "H-BATTERY-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-BATTERY-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-BATTERY-PHOTO-LOC",
+      "H-BATTERY-PHOTO-ACCESS",
+      "H-BATTERY-PHOTO-OK",
+      "H-BATTERY-PHOTO-WARN",
+      "H-BATTERY-PHOTO-BAD",
+      "H-BATTERY-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B14_completed_with_external_dependencies",
+    "execution_readiness": "owner_visual_professional_if_damage",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OM"
+    ],
+    "scope_class": "manufacturer_general_owner_care",
+    "active_photo_requirement_ids": [
+      "H-BATTERY-PHOTO-ACCESS",
+      "H-BATTERY-PHOTO-BAD",
+      "H-BATTERY-PHOTO-DETAIL1",
+      "H-BATTERY-PHOTO-LOC",
+      "H-BATTERY-PHOTO-OK",
+      "H-BATTERY-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-LAMPS",
+    "vehicle_id": "crv-awd",
+    "title": "Exterior lighting function",
+    "group": 6,
+    "kind": "owner_care",
+    "schedule": "Monthly exterior-light operation (H-OM p566), not a Minder code.",
+    "component_ids": [
+      "H-LAMPS-C01"
+    ],
+    "procedure_ids": [
+      "H-LAMPS-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-LAMPS-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-LAMPS-PHOTO-LOC",
+      "H-LAMPS-PHOTO-ACCESS",
+      "H-LAMPS-PHOTO-OK",
+      "H-LAMPS-PHOTO-WARN",
+      "H-LAMPS-PHOTO-BAD",
+      "H-LAMPS-PHOTO-DETAIL1"
+    ],
+    "verification": "systematic_batch_B14_completed_with_external_dependencies",
+    "execution_readiness": "owner_function_check",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OM"
+    ],
+    "scope_class": "manufacturer_general_owner_care",
+    "active_photo_requirement_ids": [
+      "H-LAMPS-PHOTO-ACCESS",
+      "H-LAMPS-PHOTO-DETAIL1",
+      "H-LAMPS-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "H-LIFT",
+    "vehicle_id": "crv-awd",
+    "title": "Vehicle lifting and support",
+    "group": 1,
+    "kind": "support",
+    "schedule": "supporting owner care, not scheduled as a standalone operation",
+    "component_ids": [
+      "H-LIFT-C01"
+    ],
+    "procedure_ids": [
+      "H-LIFT-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-LIFT-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "H-LIFT-PHOTO-LOC",
+      "H-LIFT-PHOTO-ACCESS",
+      "H-LIFT-PHOTO-ACTION",
+      "H-LIFT-PHOTO-FRONT",
+      "H-LIFT-PHOTO-REAR",
+      "H-LIFT-PHOTO-STAND",
+      "H-LIFT-PHOTO-DETAIL1",
+      "H-LIFT-PHOTO-DETAIL2"
+    ],
+    "verification": "systematic_batch_B03_completed_with_external_dependencies",
+    "execution_readiness": "conditional_on_equipment_and_verified_physical_setup",
+    "source_ids": [
+      "H-MM",
+      "H-FSM",
+      "GEN",
+      "H-OFFLINE-17608",
+      "H-OFFLINE-17609",
+      "H-OFFLINE-17610",
+      "H-OFFLINE-17607"
+    ],
+    "scope_class": "supporting_owner_care_or_prerequisite",
+    "active_photo_requirement_ids": [
+      "H-LIFT-PHOTO-ACCESS",
+      "H-LIFT-PHOTO-ACTION",
+      "H-LIFT-PHOTO-DETAIL1",
+      "H-LIFT-PHOTO-DETAIL2",
+      "H-LIFT-PHOTO-FRONT",
+      "H-LIFT-PHOTO-LOC",
+      "H-LIFT-PHOTO-REAR",
+      "H-LIFT-PHOTO-STAND"
+    ]
+  },
+  {
+    "id": "T-AIR-FILTER-INSPECT",
+    "vehicle_id": "camry-hybrid",
+    "title": "Engine air filter inspection (dusty conditions)",
+    "group": 2,
+    "kind": "inspection",
+    "schedule": {
+      "fixed_milestones_miles": [],
+      "conditional_branches": [
+        "dirt_dust"
+      ],
+      "explicit_long_term": false,
+      "source_id": "T-GUIDE",
+      "status": "manufacturer log verified; grouped lines expanded where appropriate",
+      "systematic_verification_note": "Toyota printed dirt/dust branches at 5k/6mo except scheduled replacement milestones (guide pp40–55); p57 inspect damage/wear/oiliness."
+    },
+    "component_ids": [
+      "T-AIR-FILTER-C01"
+    ],
+    "procedure_ids": [
+      "T-AIR-FILTER-INSPECT-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-AIR-FILTER-INSPECT-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-AIR-FILTER-INSPECT-PHOTO-LOC",
+      "T-AIR-FILTER-INSPECT-PHOTO-ACCESS",
+      "T-AIR-FILTER-INSPECT-PHOTO-OK",
+      "T-AIR-FILTER-INSPECT-PHOTO-WARN",
+      "T-AIR-FILTER-INSPECT-PHOTO-BAD",
+      "T-AIR-FILTER-INSPECT-PHOTO-DETAIL1",
+      "T-AIR-FILTER-INSPECT-PHOTO-DETAIL2"
+    ],
+    "verification": "routine_scope_source_reviewed",
+    "execution_readiness": "conditional_on_actual_filter_fitment",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24621",
+      "T-OFFLINE-24622",
+      "T-B01-AIR-CATALOG"
+    ],
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "T-AIR-FILTER-INSPECT-PHOTO-DETAIL1",
+      "T-AIR-FILTER-INSPECT-PHOTO-DETAIL2",
+      "T-AIR-FILTER-PHOTO-ACCESS",
+      "T-AIR-FILTER-PHOTO-BAD",
+      "T-AIR-FILTER-PHOTO-LOC",
+      "T-AIR-FILTER-PHOTO-OK",
+      "T-AIR-FILTER-PHOTO-WARN"
+    ]
+  },
+  {
+    "id": "H-CVT-LEVEL",
+    "vehicle_id": "crv-awd",
+    "title": "CVT fluid level and condition",
+    "group": 4,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "individual fluid inspection within all fluid levels and condition of fluids",
+      "systematic_verification_note": "US B fluid level/condition; dealer only. No code 3 completion from level check."
+    },
+    "component_ids": [
+      "H-CVT-LEVEL-C01"
+    ],
+    "procedure_ids": [
+      "H-CVT-LEVEL-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-CVT-LEVEL-I01"
+    ],
+    "specification_ids": [
+      "H-CVT-LEVEL-SPEC-1"
+    ],
+    "photo_requirement_ids": [
+      "H-CVT-LEVEL-PHOTO-LOC",
+      "H-CVT-LEVEL-PHOTO-ACTION",
+      "H-CVT-LEVEL-PHOTO-CHECK",
+      "H-CVT-LEVEL-PHOTO-FILL"
+    ],
+    "source_ids": [
+      "H-MM",
+      "H-OM",
+      "H-OFFLINE-20250"
+    ],
+    "verification": "systematic_batch_B12_completed_with_external_dependencies",
+    "execution_readiness": "professional_only_per_owner_manual",
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-CVT-LEVEL-PHOTO-ACTION",
+      "H-CVT-LEVEL-PHOTO-CHECK",
+      "H-CVT-LEVEL-PHOTO-FILL",
+      "H-CVT-LEVEL-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "H-DIFF-LEVEL",
+    "vehicle_id": "crv-awd",
+    "title": "AWD differential fluid level and condition",
+    "group": 4,
+    "kind": "inspection",
+    "schedule": {
+      "codes": [
+        "B"
+      ],
+      "has_exception": false,
+      "source_id": "H-MM",
+      "status": "individual fluid inspection within all fluid levels and condition of fluids",
+      "systematic_verification_note": "US code B AWD differential level/condition; not replacement code 6."
+    },
+    "component_ids": [
+      "H-DIFF-LEVEL-C01"
+    ],
+    "procedure_ids": [
+      "H-DIFF-LEVEL-P01"
+    ],
+    "inspection_criteria_ids": [
+      "H-DIFF-LEVEL-I01"
+    ],
+    "specification_ids": [
+      "H-DIFF-LEVEL-SPEC-1"
+    ],
+    "photo_requirement_ids": [
+      "H-DIFF-LEVEL-PHOTO-LOC",
+      "H-DIFF-LEVEL-PHOTO-ACTION",
+      "H-DIFF-LEVEL-PHOTO-FILL"
+    ],
+    "source_ids": [
+      "H-MM",
+      "H-OFFLINE-20205",
+      "H-OFFLINE-20206"
+    ],
+    "verification": "systematic_batch_B12_completed_with_external_dependencies",
+    "execution_readiness": "professional_recommended_level_support",
+    "scope_class": "manufacturer_scheduled",
+    "active_photo_requirement_ids": [
+      "H-DIFF-LEVEL-PHOTO-ACTION",
+      "H-DIFF-LEVEL-PHOTO-FILL",
+      "H-DIFF-LEVEL-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "T-ACCEL-PEDAL",
+    "vehicle_id": "camry-hybrid",
+    "title": "Accelerator pedal function",
+    "group": 6,
+    "kind": "inspection",
+    "schedule": "Toyota general owner maintenance p430/433–435; no standalone fixed mileage interval.",
+    "component_ids": [
+      "T-ACCEL-PEDAL-C01"
+    ],
+    "procedure_ids": [
+      "T-ACCEL-PEDAL-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-ACCEL-PEDAL-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-ACCEL-PEDAL-PHOTO-LOC",
+      "T-ACCEL-PEDAL-PHOTO-ACTION"
+    ],
+    "source_ids": [
+      "T-GUIDE",
+      "T-OM",
+      "T-OFFLINE-24603"
+    ],
+    "verification": "systematic_batch_B15_completed",
+    "execution_readiness": "owner_visual_or_function_check",
+    "scope_class": "manufacturer_general_owner_care",
+    "active_photo_requirement_ids": [
+      "T-ACCEL-PEDAL-PHOTO-ACTION",
+      "T-ACCEL-PEDAL-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "T-PARK-MECH",
+    "vehicle_id": "camry-hybrid",
+    "title": "Hybrid transmission Park holding function",
+    "group": 6,
+    "kind": "inspection",
+    "schedule": "Toyota general owner maintenance p430/433–435; no standalone fixed mileage interval.",
+    "component_ids": [
+      "T-PARK-MECH-C01"
+    ],
+    "procedure_ids": [
+      "T-PARK-MECH-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-PARK-MECH-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-PARK-MECH-PHOTO-LOC",
+      "T-PARK-MECH-PHOTO-ACTION"
+    ],
+    "source_ids": [
+      "T-GUIDE",
+      "T-OM",
+      "T-OFFLINE-24603"
+    ],
+    "verification": "systematic_batch_B15_completed_with_external_dependencies",
+    "execution_readiness": "owner_observation_professional_hold_test",
+    "scope_class": "manufacturer_general_owner_care",
+    "active_photo_requirement_ids": [
+      "T-PARK-MECH-PHOTO-ACTION",
+      "T-PARK-MECH-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "T-BRAKE-PEDAL",
+    "vehicle_id": "camry-hybrid",
+    "title": "Brake pedal free play and reserve",
+    "group": 1,
+    "kind": "inspection",
+    "schedule": "Toyota general owner-care checks of brake pedal, not standalone fixed mileage replacement. Formal free play/reserve if needed.",
+    "component_ids": [
+      "T-BRAKE-PEDAL-C01"
+    ],
+    "procedure_ids": [
+      "T-BRAKE-PEDAL-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-BRAKE-PEDAL-I01"
+    ],
+    "specification_ids": [
+      "T-BRAKE-PEDAL-SPEC-1",
+      "T-BRAKE-PEDAL-SPEC-2",
+      "T-BRAKE-PEDAL-SPEC-3"
+    ],
+    "photo_requirement_ids": [
+      "T-BRAKE-PEDAL-PHOTO-LOC",
+      "T-BRAKE-PEDAL-PHOTO-ACTION"
+    ],
+    "source_ids": [
+      "T-GUIDE",
+      "T-OM",
+      "T-OFFLINE-24603",
+      "GEN",
+      "T-OFFLINE-26950",
+      "T-OFFLINE-26951"
+    ],
+    "verification": "systematic_batch_B05_completed_with_external_dependencies",
+    "execution_readiness": "owner_function_check_professional_measurement",
+    "scope_class": "manufacturer_general_owner_care",
+    "active_photo_requirement_ids": [
+      "T-BRAKE-PEDAL-PHOTO-ACTION",
+      "T-BRAKE-PEDAL-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "T-BRAKE-FUNCTION",
+    "vehicle_id": "camry-hybrid",
+    "title": "Service brake operation",
+    "group": 1,
+    "kind": "inspection",
+    "schedule": "Toyota ongoing general owner brake function checks, not standalone fixed interval.",
+    "component_ids": [
+      "T-BRAKE-FUNCTION-C01"
+    ],
+    "procedure_ids": [
+      "T-BRAKE-FUNCTION-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-BRAKE-FUNCTION-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-BRAKE-FUNCTION-PHOTO-LOC",
+      "T-BRAKE-FUNCTION-PHOTO-ACTION"
+    ],
+    "source_ids": [
+      "T-GUIDE",
+      "T-OM",
+      "T-OFFLINE-24603",
+      "GEN"
+    ],
+    "verification": "systematic_batch_B05_completed",
+    "execution_readiness": "owner_observation",
+    "scope_class": "manufacturer_general_owner_care",
+    "active_photo_requirement_ids": [
+      "T-BRAKE-FUNCTION-PHOTO-ACTION",
+      "T-BRAKE-FUNCTION-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "T-HEADREST",
+    "vehicle_id": "camry-hybrid",
+    "title": "Adjustable head restraint function",
+    "group": 6,
+    "kind": "inspection",
+    "schedule": "Toyota general owner maintenance p430/433–435; no standalone fixed mileage interval.",
+    "component_ids": [
+      "T-HEADREST-C01"
+    ],
+    "procedure_ids": [
+      "T-HEADREST-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-HEADREST-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-HEADREST-PHOTO-LOC",
+      "T-HEADREST-PHOTO-ACTION"
+    ],
+    "source_ids": [
+      "T-GUIDE",
+      "T-OM",
+      "T-OFFLINE-24603"
+    ],
+    "verification": "systematic_batch_B15_completed_with_external_dependencies",
+    "execution_readiness": "owner_visual_or_function_check",
+    "scope_class": "manufacturer_general_owner_care",
+    "active_photo_requirement_ids": [
+      "T-HEADREST-PHOTO-ACTION",
+      "T-HEADREST-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "T-WARNINGS",
+    "vehicle_id": "camry-hybrid",
+    "title": "Indicators and buzzer operation",
+    "group": 6,
+    "kind": "inspection",
+    "schedule": "Toyota general owner maintenance p430/433–435; no standalone fixed mileage interval.",
+    "component_ids": [
+      "T-WARNINGS-C01"
+    ],
+    "procedure_ids": [
+      "T-WARNINGS-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-WARNINGS-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-WARNINGS-PHOTO-LOC",
+      "T-WARNINGS-PHOTO-ACTION"
+    ],
+    "source_ids": [
+      "T-GUIDE",
+      "T-OM",
+      "T-OFFLINE-24603"
+    ],
+    "verification": "systematic_batch_B15_completed_with_external_dependencies",
+    "execution_readiness": "owner_observation",
+    "scope_class": "manufacturer_general_owner_care",
+    "active_photo_requirement_ids": [
+      "T-WARNINGS-PHOTO-ACTION",
+      "T-WARNINGS-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "T-SEAT-BELT",
+    "vehicle_id": "camry-hybrid",
+    "title": "Seat belt webbing, buckles and retractors",
+    "group": 6,
+    "kind": "inspection",
+    "schedule": "Toyota general owner maintenance p430/433–435; no standalone fixed mileage interval.",
+    "component_ids": [
+      "T-SEAT-BELT-C01"
+    ],
+    "procedure_ids": [
+      "T-SEAT-BELT-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-SEAT-BELT-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-SEAT-BELT-PHOTO-LOC",
+      "T-SEAT-BELT-PHOTO-ACTION"
+    ],
+    "source_ids": [
+      "T-GUIDE",
+      "T-OM",
+      "T-OFFLINE-24603"
+    ],
+    "verification": "systematic_batch_B15_completed",
+    "execution_readiness": "owner_visual_or_function_check",
+    "scope_class": "manufacturer_general_owner_care",
+    "active_photo_requirement_ids": [
+      "T-SEAT-BELT-PHOTO-ACTION",
+      "T-SEAT-BELT-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "T-SEAT",
+    "vehicle_id": "camry-hybrid",
+    "title": "Seat controls and locking",
+    "group": 6,
+    "kind": "inspection",
+    "schedule": "Toyota general owner maintenance p430/433–435; no standalone fixed mileage interval.",
+    "component_ids": [
+      "T-SEAT-C01"
+    ],
+    "procedure_ids": [
+      "T-SEAT-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-SEAT-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-SEAT-PHOTO-LOC",
+      "T-SEAT-PHOTO-ACTION"
+    ],
+    "source_ids": [
+      "T-GUIDE",
+      "T-OM",
+      "T-OFFLINE-24603"
+    ],
+    "verification": "systematic_batch_B15_completed_with_external_dependencies",
+    "execution_readiness": "owner_visual_or_function_check",
+    "scope_class": "manufacturer_general_owner_care",
+    "active_photo_requirement_ids": [
+      "T-SEAT-PHOTO-ACTION",
+      "T-SEAT-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "T-STEERING-WHEEL",
+    "vehicle_id": "camry-hybrid",
+    "title": "Steering wheel function and free play",
+    "group": 6,
+    "kind": "inspection",
+    "schedule": "Toyota ongoing owner check per p435; linked chassis steering inspection at applicable scheduled milestones; no independent fixed mileage service.",
+    "component_ids": [
+      "T-STEERING-WHEEL-C01"
+    ],
+    "procedure_ids": [
+      "T-STEERING-WHEEL-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-STEERING-WHEEL-I01"
+    ],
+    "specification_ids": [
+      "T-STEERING-WHEEL-SPEC-1"
+    ],
+    "photo_requirement_ids": [
+      "T-STEERING-WHEEL-PHOTO-LOC",
+      "T-STEERING-WHEEL-PHOTO-ACTION"
+    ],
+    "source_ids": [
+      "T-GUIDE",
+      "T-OM",
+      "T-OFFLINE-24603",
+      "T-OFFLINE-35646",
+      "T-OFFLINE-24607",
+      "T-OFFLINE-27154"
+    ],
+    "verification": "systematic_batch_B07_completed",
+    "execution_readiness": "owner_stationary_check_professional_if_uncertain",
+    "scope_class": "manufacturer_general_owner_care",
+    "active_photo_requirement_ids": [
+      "T-STEERING-WHEEL-PHOTO-ACTION",
+      "T-STEERING-WHEEL-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "T-DOORS",
+    "vehicle_id": "camry-hybrid",
+    "title": "Door and trunk latch function",
+    "group": 6,
+    "kind": "inspection",
+    "schedule": "Toyota general owner maintenance p430/433–435; no standalone fixed mileage interval.",
+    "component_ids": [
+      "T-DOORS-C01"
+    ],
+    "procedure_ids": [
+      "T-DOORS-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-DOORS-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-DOORS-PHOTO-LOC",
+      "T-DOORS-PHOTO-ACTION"
+    ],
+    "source_ids": [
+      "T-GUIDE",
+      "T-OM",
+      "T-OFFLINE-24602"
+    ],
+    "verification": "systematic_batch_B15_completed",
+    "execution_readiness": "owner_visual_or_function_check",
+    "scope_class": "manufacturer_general_owner_care",
+    "active_photo_requirement_ids": [
+      "T-DOORS-PHOTO-ACTION",
+      "T-DOORS-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "T-HOOD",
+    "vehicle_id": "camry-hybrid",
+    "title": "Hood primary and secondary latch function",
+    "group": 6,
+    "kind": "inspection",
+    "schedule": "Toyota general owner maintenance p430/433–435; no standalone fixed mileage interval.",
+    "component_ids": [
+      "T-HOOD-C01"
+    ],
+    "procedure_ids": [
+      "T-HOOD-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-HOOD-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-HOOD-PHOTO-LOC",
+      "T-HOOD-PHOTO-ACTION"
+    ],
+    "source_ids": [
+      "T-GUIDE",
+      "T-OM",
+      "T-OFFLINE-24602"
+    ],
+    "verification": "systematic_batch_B15_completed",
+    "execution_readiness": "owner_visual_or_function_check",
+    "scope_class": "manufacturer_general_owner_care",
+    "active_photo_requirement_ids": [
+      "T-HOOD-PHOTO-ACTION",
+      "T-HOOD-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "T-LEAK-GROUND",
+    "vehicle_id": "camry-hybrid",
+    "title": "General parked fluid-leak observation",
+    "group": 6,
+    "kind": "inspection",
+    "schedule": "Toyota ongoing general check for signs of leakage after parking; not standalone scheduled fixed interval.",
+    "component_ids": [
+      "T-LEAK-GROUND-C01"
+    ],
+    "procedure_ids": [
+      "T-LEAK-GROUND-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-LEAK-GROUND-I01"
+    ],
+    "specification_ids": [],
+    "photo_requirement_ids": [
+      "T-LEAK-GROUND-PHOTO-LOC",
+      "T-LEAK-GROUND-PHOTO-ACTION"
+    ],
+    "source_ids": [
+      "T-GUIDE",
+      "T-OM",
+      "T-OFFLINE-24602"
+    ],
+    "verification": "systematic_batch_B14_completed",
+    "execution_readiness": "owner_visual_or_function_check",
+    "scope_class": "manufacturer_general_owner_care",
+    "active_photo_requirement_ids": [
+      "T-LEAK-GROUND-PHOTO-ACTION",
+      "T-LEAK-GROUND-PHOTO-LOC"
+    ]
+  },
+  {
+    "id": "T-WHEEL-NUT",
+    "vehicle_id": "camry-hybrid",
+    "title": "Wheel nut presence and security",
+    "group": 1,
+    "kind": "inspection",
+    "schedule": "Toyota owner general maintenance, pp430 and 433–435; ongoing/daily observation separate from fixed log milestones (T-GUIDE p39).",
+    "component_ids": [
+      "T-WHEEL-NUT-C01"
+    ],
+    "procedure_ids": [
+      "T-WHEEL-NUT-P01"
+    ],
+    "inspection_criteria_ids": [
+      "T-WHEEL-NUT-I01"
+    ],
+    "specification_ids": [
+      "T-WHEEL-NUT-SPEC-1"
+    ],
+    "photo_requirement_ids": [
+      "T-WHEEL-NUT-PHOTO-LOC",
+      "T-WHEEL-NUT-PHOTO-ACTION"
+    ],
+    "source_ids": [
+      "T-GUIDE",
+      "T-OM",
+      "T-OFFLINE-24602",
+      "T-OFFLINE-24600"
+    ],
+    "verification": "routine_scope_source_reviewed",
+    "execution_readiness": "owner_visual_or_function_check",
+    "scope_class": "manufacturer_general_owner_care",
+    "active_photo_requirement_ids": [
+      "T-WHEEL-NUT-PHOTO-ACTION",
+      "T-WHEEL-NUT-PHOTO-LOC"
+    ],
+    "schedule_verification_note": "General owner check for missing/loose nuts; factory 24602 tighten if necessary. Aluminum wheels: after rotation/repair/change check nuts still tight after 1,000 mi (1,600 km) per owner p473. Not a fixed recurring torque interval."
+  }
+]

@@ -1,0 +1,358 @@
+{
+  "title": "Parking brake functional check",
+  "group": 1,
+  "location": "Electronic parking brake switch and rear brake actuators",
+  "tools": "Vehicle controls; no hand tools needed for basic check",
+  "steps": [
+    "On level ground P, hold service brake, ignition ON (not necessarily engine/READY). Pull EPB switch gently to apply and observe red parking brake indicator; keep service brake held and press switch to release, confirm red indicator off. Secure in P and reapply EPB before leaving.",
+    "Listen for normal brief motor whir from rear wheel area; slight pedal movement may be normal. Automatic reapply/reclamp can occur; never defeat safety features. If warning or failed hold/release, stop; do not drive with brake applied.",
+    "No routine manual adjustment: rear EPB self-adjusts on application. If holding, application or release questionable, qualified evaluation; no improvised slope test.",
+    "Maintenance mode is for rear brake service, not this external check. Do not retract pistons or operate mechanism with exposed brakes. Record as supporting check; no additional Maintenance Minder code."
+  ],
+  "acceptable": "Normal indication and function",
+  "developing": "Unusual noise or intermittent indication",
+  "stop": "Brake warning or inability to secure vehicle; do not rely on EPB",
+  "measurement": "Qualitative switch/indicator/holding observation; no manual adjustment or invented holding-force threshold. Honda self-adjusting EPB.",
+  "unresolved": "Actual safe access, installed component and required qualified holding or actuator evaluation.",
+  "kind": "inspection",
+  "suitability": "beginner functional",
+  "consumables": "No routine replacement parts for inspection; damaged/leaking component professionally evaluated.",
+  "access": "Grounded vehicle; foot brake and safe area",
+  "id": "H-PARK-BRAKE-P01",
+  "operation_id": "H-PARK-BRAKE",
+  "component_id": "H-PARK-BRAKE-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OFFLINE-18233",
+    "H-OFFLINE-17651",
+    "H-OFFLINE-17445",
+    "H-OM"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-18233, H-OFFLINE-17651. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B05_completed_with_external_dependencies",
+  "execution_readiness": "owner_switch_check_professional_holding_test",
+  "schedule": {
+    "codes": [],
+    "supporting_for_codes": [
+      "B"
+    ],
+    "has_exception": false,
+    "source_id": "H-OFFLINE-17445",
+    "status": "Supporting functional check; US B table and exact factory KA main item do not separately prescribe manual parking brake adjustment.",
+    "systematic_verification_note": "Honda EPB supporting functional check; B does not separately require manual parking-brake adjustment."
+  },
+  "purpose": "Parking brake functional check to maintain intended function and document condition or completed service.",
+  "preparation": "Level secure vehicle, ordinary control test only unless qualified holding-force setup available.",
+  "final_checks": [
+    "Apply and release verified, red indicator correct, normal parked state restored; any warning/failed holding referred."
+  ],
+  "common_mistakes": [
+    "Relying on parking brake as sole support",
+    "actuating while wheel assembly exposed."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "H-PARK-BRAKE-I01",
+  "scope_class": "supporting_owner_check",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "On level ground P, hold service brake, ignition ON (not necessarily engine/READY). Pull EPB switch gently to apply and observe red parking brake indicator; keep service brake held and press switch to release, confirm red indicator off. Secure in P and reapply EPB before leaving.",
+      "phase": "inspection",
+      "id": "H-PARK-BRAKE-P01-STEP-01",
+      "component_id": "H-PARK-BRAKE-C01",
+      "location": "Electronic parking brake switch and rear brake actuators",
+      "source_ids": [
+        "H-OM",
+        "H-OFFLINE-18233"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-PARK-BRAKE-PHOTO-DETAIL1"
+      ],
+      "tool": "Cabin controls",
+      "completion_check": "Apply/release and indicator function verified while secured.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-PARK-BRAKE-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "printed pp534–536 (PDF pp536–538)",
+          "finding": "EPB can apply with battery; ON to release, foot brake and press switch, red indicator off; normal whir and slight pedal movement; automatic functions vary."
+        },
+        {
+          "source_id": "H-OFFLINE-18233",
+          "section": "Description and operation",
+          "finding": "Self-adjusts on application; may automatically reclamp after cooling or movement, maintenance mode not routine external test."
+        }
+      ]
+    },
+    {
+      "action": "Listen for normal brief motor whir from rear wheel area; slight pedal movement may be normal. Automatic reapply/reclamp can occur; never defeat safety features. If warning or failed hold/release, stop; do not drive with brake applied.",
+      "phase": "decision",
+      "id": "H-PARK-BRAKE-P01-STEP-01-02",
+      "component_id": "H-PARK-BRAKE-C01",
+      "location": "Electronic parking brake switch and rear brake actuators",
+      "source_ids": [
+        "H-OM",
+        "H-OFFLINE-18233",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Normal or abnormal actuation recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-PARK-BRAKE-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "printed pp534–536 (PDF pp536–538)",
+          "finding": "EPB can apply with battery; ON to release, foot brake and press switch, red indicator off; normal whir and slight pedal movement; automatic functions vary."
+        },
+        {
+          "source_id": "H-OFFLINE-18233",
+          "section": "Description and operation",
+          "finding": "Self-adjusts on application; may automatically reclamp after cooling or movement, maintenance mode not routine external test."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    },
+    {
+      "action": "No routine manual adjustment: rear EPB self-adjusts on application. If holding, application or release questionable, qualified evaluation; no improvised slope test.",
+      "phase": "decision",
+      "id": "H-PARK-BRAKE-P01-STEP-02",
+      "component_id": "H-PARK-BRAKE-C01",
+      "location": "Electronic parking brake switch and rear brake actuators",
+      "source_ids": [
+        "H-OFFLINE-18233",
+        "H-OM",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Support check result or professional referral.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-PARK-BRAKE-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18233",
+          "section": "Description and operation",
+          "finding": "Self-adjusts on application; may automatically reclamp after cooling or movement, maintenance mode not routine external test."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp534–536 (PDF pp536–538)",
+          "finding": "EPB can apply with battery; ON to release, foot brake and press switch, red indicator off; normal whir and slight pedal movement; automatic functions vary."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    },
+    {
+      "action": "Maintenance mode is for rear brake service, not this external check. Do not retract pistons or operate mechanism with exposed brakes. Record as supporting check; no additional Maintenance Minder code.",
+      "phase": "verification",
+      "id": "H-PARK-BRAKE-P01-STEP-03",
+      "component_id": "H-PARK-BRAKE-C01",
+      "location": "Electronic parking brake switch and rear brake actuators",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-18233",
+        "H-OFFLINE-17651",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Vehicle parked, EPB normal or professional evaluation pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-PARK-BRAKE-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "US/KA main item B",
+          "finding": "Brake hoses/lines incl VSA, master cylinder and modulator, fluid level and condition; no separate EPB adjustment."
+        },
+        {
+          "source_id": "H-OFFLINE-18233",
+          "section": "Description and operation",
+          "finding": "Self-adjusts on application; may automatically reclamp after cooling or movement, maintenance mode not routine external test."
+        },
+        {
+          "source_id": "H-OFFLINE-17651",
+          "section": "GHH429914 and GHH429915",
+          "finding": "Rear actuators and cabin switch location."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Cabin controls"
+    ],
+    "optional": [
+      "Flashlight for obscured area"
+    ],
+    "formal_measurement_only": [
+      "Qualified shop holding/actuator evaluation if needed."
+    ],
+    "verify_on_vehicle": [
+      "Actual safe access, installed component and required qualified holding or actuator evaluation."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "H-PARK-BRAKE-PHOTO-ACCESS",
+    "H-PARK-BRAKE-PHOTO-DETAIL1",
+    "H-PARK-BRAKE-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Switch commands apply and release; expected indicator changes, no warning.",
+    "developing_or_attention": "Unusual actuator sound or inconsistent response: service promptly.",
+    "stop_or_professional": "Cannot secure or release, warning or suspected drag: no driving until evaluated.",
+    "misleading_appearances": "Normal motor sound is expected; indicator alone is not holding-force proof.",
+    "inspection_limitations": "Indicator response does not prove holding force; no unsafe roll-away experiment.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "apply",
+      "release",
+      "indicator",
+      "noise",
+      "formal_test_result"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "On level ground with service brake applied, pull up EPB switch to apply and push down with pedal held to release. Verify indicators and no faults; note abnormal sound. Do not test on steep slope or defeat automatic roll-away prevention.",
+      "phase": "action",
+      "id": "H-PARK-BRAKE-P01-STEP-01",
+      "component_id": "H-PARK-BRAKE-C01",
+      "location": "Electronic parking brake switch and rear brake actuators",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OFFLINE-18233",
+        "H-OFFLINE-17651"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Rear calipers contain electric actuators; factory EPB automatically adjusts when applied, no routine mechanical adjustment. If unable to hold, fails to release, warning or abnormal actuator operation, professional diagnosis.",
+      "phase": "action",
+      "id": "H-PARK-BRAKE-P01-STEP-02",
+      "component_id": "H-PARK-BRAKE-C01",
+      "location": "Electronic parking brake switch and rear brake actuators",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OFFLINE-18233",
+        "H-OFFLINE-17651"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Maintenance mode via HDS is for rear pad service, not required for external routine inspection; do not retract pistons or service rear calipers as part of ordinary B inspection.",
+      "phase": "action",
+      "id": "H-PARK-BRAKE-P01-STEP-03",
+      "component_id": "H-PARK-BRAKE-C01",
+      "location": "Electronic parking brake switch and rear brake actuators",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-OFFLINE-18233",
+        "H-OFFLINE-17651"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "apply",
+    "release",
+    "indicator",
+    "noise",
+    "formal_test_result"
+  ],
+  "completion_pass_status": "B05 criterion-level evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "apply",
+      "release",
+      "indicator",
+      "noise",
+      "formal_test_result"
+    ],
+    "required_outcome": "Actual applicable checks and final results recorded; unobserved/unmeasured required checks not passed.",
+    "final_checks": [
+      "Apply and release verified, red indicator correct, normal parked state restored; any warning/failed holding referred."
+    ],
+    "if_unobserved": "Record unobserved or pending required professional check, not satisfactory.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "H-PARK-BRAKE-P01-STEP-03"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

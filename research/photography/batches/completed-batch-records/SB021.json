@@ -1,0 +1,802 @@
+{
+  "id": "SB021",
+  "subject": "Honda valve clearance",
+  "applicability": "Exact/compatible engine contact, timing and sealant placement",
+  "requirement_ids": [
+    "H-VALVE-CLEARANCE-PHOTO-FEELER",
+    "H-VALVE-CLEARANCE-PHOTO-TDC",
+    "H-VALVE-CLEARANCE-PHOTO-SEAL",
+    "H-VALVE-ADJUST-PHOTO-FEELER",
+    "H-VALVE-ADJUST-PHOTO-TDC",
+    "H-VALVE-ADJUST-PHOTO-SEAL"
+  ],
+  "status": "Verified — targeted pass complete",
+  "items": [
+    {
+      "requirement_id": "H-VALVE-CLEARANCE-PHOTO-FEELER",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Supplemental reference exists but not a verified exact-engine instructional view.",
+      "initial_batch_id": "PB039",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by appropriate general educational photographs",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0438",
+        "PR0439"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-VALVE-CLEARANCE-PHOTO-FEELER",
+        "batch_id": "PB039",
+        "priority": "P1",
+        "operation_id": "H-VALVE-CLEARANCE",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Feeler gauge between valve stem and adjusting screw",
+              "exposed head, GHH426978"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-VALVE-CLEARANCE.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0335",
+              "PR0336",
+              "PC0072"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0335: Flat feeler blade inserted below rocker screw near valve spring.",
+              "PR0336: Hand holds flat blade next to rocker screw and locknut on exposed Honda valvetrain."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Flat feeler blade inserted below rocker screw near valve spring.",
+              "Hand holds flat blade next to rocker screw and locknut on exposed Honda valvetrain."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Universal screw-adjuster measurement principle; donor 1988 Civic.",
+              "Universal screw-type rocker gauge technique."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Flat feeler blade inserted below rocker screw near valve spring.",
+              "Hand holds flat blade next to rocker screw and locknut on exposed Honda valvetrain."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Supplemental reference exists but not a verified exact-engine instructional view."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0320",
+              "PS0321",
+              "PS0323"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.crodog.org/valves/check.jpg",
+              "https://www.ps-carservice.com/?attachment_id=6537",
+              "https://lemon-manuals.org.ua/Honda/2019/CR-V%20EX%2C%20Eng%20CD%20L15BY/Repair%20and%20Diagnosis%20%28Single%20Page%29/Engine%20Performance/Remove%2C%20Overhaul%20%26%20Install/Engine%20Control%20System%20%2F%20Engine%20Mechanical%20-%20Testing%20%26%20Troubleshooting%20%28Except%20Hybrid%29/Adjustment/Valve%20Clearance%20Adjustment%20%281.5%20L%20Engine%29/Adjustment/"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Screw-type rocker gauge photographs reviewed; engine-specific access remains unresolved.",
+              "2018 CR-V 1.5T teardown photos reviewed for cover and timing gears; removed assembly does not establish exact installed procedure.",
+              "Honda bulletin page 4 real cam lobe comparison inspected.",
+              "Factory GHH426978–982 and GHH426747–752 locator text cross-checked; illustrations not visually inspected.",
+              "Actual generic OBD port and ECT display photos reviewed; exact HDS idle setup not established."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0335",
+              "PR0336"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Supplemental reference exists but not a verified exact-engine instructional view."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0335",
+          "PR0336"
+        ],
+        "candidate_reference_ids": [
+          "PC0072"
+        ],
+        "search_attempts": [
+          "Screw-type rocker gauge photographs reviewed; engine-specific access remains unresolved.",
+          "2018 CR-V 1.5T teardown photos reviewed for cover and timing gears; removed assembly does not establish exact installed procedure.",
+          "Honda bulletin page 4 real cam lobe comparison inspected.",
+          "Factory GHH426978–982 and GHH426747–752 locator text cross-checked; illustrations not visually inspected.",
+          "Actual generic OBD port and ECT display photos reviewed; exact HDS idle setup not established."
+        ],
+        "remaining_gap": "Supplemental reference exists but not a verified exact-engine instructional view.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "H-VALVE-CLEARANCE-PHOTO-TDC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Supplemental reference exists but not a verified exact-engine instructional view.",
+      "initial_batch_id": "PB039",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Supplemental reference exists but not a verified exact-engine instructional view.",
+      "added_reference_ids": [
+        "PR0439"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-VALVE-CLEARANCE-PHOTO-TDC",
+        "batch_id": "PB039",
+        "priority": "P1",
+        "operation_id": "H-VALVE-CLEARANCE",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "VTC actuator marks for cylinders 1,3,4,2",
+              "timing end, GHH426980–982"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-VALVE-CLEARANCE.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0334",
+              "PC0072"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0334: Removed engine timing chain, two cam gears and crankshaft pulley visible."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Removed engine timing chain, two cam gears and crankshaft pulley visible."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Same generation 1.5T donor; no fitment claim beyond subject."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Removed engine timing chain, two cam gears and crankshaft pulley visible."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Supplemental reference exists but not a verified exact-engine instructional view."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0319",
+              "PS0323"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://s.yimg.com/ny/api/res/1.2/KJzZMVhATKylkEGLEofjXg--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTg1Mw--/https%3A/media.zenfs.com/en/axleaddict_184/052a6e33ee047cee64a2dcc68691cbf8",
+              "https://lemon-manuals.org.ua/Honda/2019/CR-V%20EX%2C%20Eng%20CD%20L15BY/Repair%20and%20Diagnosis%20%28Single%20Page%29/Engine%20Performance/Remove%2C%20Overhaul%20%26%20Install/Engine%20Control%20System%20%2F%20Engine%20Mechanical%20-%20Testing%20%26%20Troubleshooting%20%28Except%20Hybrid%29/Adjustment/Valve%20Clearance%20Adjustment%20%281.5%20L%20Engine%29/Adjustment/"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Screw-type rocker gauge photographs reviewed; engine-specific access remains unresolved.",
+              "2018 CR-V 1.5T teardown photos reviewed for cover and timing gears; removed assembly does not establish exact installed procedure.",
+              "Honda bulletin page 4 real cam lobe comparison inspected.",
+              "Factory GHH426978–982 and GHH426747–752 locator text cross-checked; illustrations not visually inspected.",
+              "Actual generic OBD port and ECT display photos reviewed; exact HDS idle setup not established."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0334"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Supplemental reference exists but not a verified exact-engine instructional view."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0334"
+        ],
+        "candidate_reference_ids": [
+          "PC0072"
+        ],
+        "search_attempts": [
+          "Screw-type rocker gauge photographs reviewed; engine-specific access remains unresolved.",
+          "2018 CR-V 1.5T teardown photos reviewed for cover and timing gears; removed assembly does not establish exact installed procedure.",
+          "Honda bulletin page 4 real cam lobe comparison inspected.",
+          "Factory GHH426978–982 and GHH426747–752 locator text cross-checked; illustrations not visually inspected.",
+          "Actual generic OBD port and ECT display photos reviewed; exact HDS idle setup not established."
+        ],
+        "remaining_gap": "Supplemental reference exists but not a verified exact-engine instructional view.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "H-VALVE-CLEARANCE-PHOTO-SEAL",
+      "initial_coverage": "Unverified candidate only",
+      "initial_gap": "Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found.",
+      "initial_batch_id": "PB039",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Unverified candidate only",
+      "remaining_gap": "Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-VALVE-CLEARANCE-PHOTO-SEAL",
+        "batch_id": "PB039",
+        "priority": "P1",
+        "operation_id": "H-VALVE-CLEARANCE",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Liquid-gasket placement at mating junctions",
+              "head cover and cam case, GHH426747"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-VALVE-CLEARANCE.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PC0073"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": []
+          },
+          "vehicle_applicability_verified": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": []
+          },
+          "condition_or_action_verified": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": []
+          },
+          "image_quality_assessed": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": []
+          },
+          "instructional_suitability_assessed": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": [
+              "Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0324"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://lemon-manuals.org.ua/Honda/2019/CR-V%20EX%2C%20Eng%20CD%20L15BY/Repair%20and%20Diagnosis%20%28Single%20Page%29/Engine%20Mechanical/Mechanical/Cylinder%20Head%20Assembly%20-%20Testing%20%26%20Troubleshooting%20%28Except%20Hybrid%29/Removal%20and%20Installation/Cylinder%20Head%20Cover%20Removal%20and%20Installation%20%281.5%20L%20Engine%29/Installation/"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Screw-type rocker gauge photographs reviewed; engine-specific access remains unresolved.",
+              "2018 CR-V 1.5T teardown photos reviewed for cover and timing gears; removed assembly does not establish exact installed procedure.",
+              "Honda bulletin page 4 real cam lobe comparison inspected.",
+              "Factory GHH426978–982 and GHH426747–752 locator text cross-checked; illustrations not visually inspected.",
+              "Actual generic OBD port and ECT display photos reviewed; exact HDS idle setup not established."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Not applicable",
+            "evidence": []
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Unverified candidate only",
+              "Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found."
+            ]
+          }
+        },
+        "status": "Unverified candidate only",
+        "coverage": "Unverified candidate only",
+        "accepted_reference_ids": [],
+        "candidate_reference_ids": [
+          "PC0073"
+        ],
+        "search_attempts": [
+          "Screw-type rocker gauge photographs reviewed; engine-specific access remains unresolved.",
+          "2018 CR-V 1.5T teardown photos reviewed for cover and timing gears; removed assembly does not establish exact installed procedure.",
+          "Honda bulletin page 4 real cam lobe comparison inspected.",
+          "Factory GHH426978–982 and GHH426747–752 locator text cross-checked; illustrations not visually inspected.",
+          "Actual generic OBD port and ECT display photos reviewed; exact HDS idle setup not established."
+        ],
+        "remaining_gap": "Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "H-VALVE-ADJUST-PHOTO-FEELER",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Supplemental reference exists but not a verified exact-engine instructional view.",
+      "initial_batch_id": "PB039",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by appropriate general educational photographs",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0438",
+        "PR0439"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-VALVE-ADJUST-PHOTO-FEELER",
+        "batch_id": "PB039",
+        "priority": "P1",
+        "operation_id": "H-VALVE-ADJUST",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Feeler gauge between valve stem and adjusting screw",
+              "exposed head, GHH426978"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-VALVE-ADJUST.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0335",
+              "PR0336",
+              "PC0072"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0335: Flat feeler blade inserted below rocker screw near valve spring.",
+              "PR0336: Hand holds flat blade next to rocker screw and locknut on exposed Honda valvetrain."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Flat feeler blade inserted below rocker screw near valve spring.",
+              "Hand holds flat blade next to rocker screw and locknut on exposed Honda valvetrain."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Universal screw-adjuster measurement principle; donor 1988 Civic.",
+              "Universal screw-type rocker gauge technique."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Flat feeler blade inserted below rocker screw near valve spring.",
+              "Hand holds flat blade next to rocker screw and locknut on exposed Honda valvetrain."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Supplemental reference exists but not a verified exact-engine instructional view."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0320",
+              "PS0321",
+              "PS0323"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.crodog.org/valves/check.jpg",
+              "https://www.ps-carservice.com/?attachment_id=6537",
+              "https://lemon-manuals.org.ua/Honda/2019/CR-V%20EX%2C%20Eng%20CD%20L15BY/Repair%20and%20Diagnosis%20%28Single%20Page%29/Engine%20Performance/Remove%2C%20Overhaul%20%26%20Install/Engine%20Control%20System%20%2F%20Engine%20Mechanical%20-%20Testing%20%26%20Troubleshooting%20%28Except%20Hybrid%29/Adjustment/Valve%20Clearance%20Adjustment%20%281.5%20L%20Engine%29/Adjustment/"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Screw-type rocker gauge photographs reviewed; engine-specific access remains unresolved.",
+              "2018 CR-V 1.5T teardown photos reviewed for cover and timing gears; removed assembly does not establish exact installed procedure.",
+              "Honda bulletin page 4 real cam lobe comparison inspected.",
+              "Factory GHH426978–982 and GHH426747–752 locator text cross-checked; illustrations not visually inspected.",
+              "Actual generic OBD port and ECT display photos reviewed; exact HDS idle setup not established."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0335",
+              "PR0336"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Supplemental reference exists but not a verified exact-engine instructional view."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0335",
+          "PR0336"
+        ],
+        "candidate_reference_ids": [
+          "PC0072"
+        ],
+        "search_attempts": [
+          "Screw-type rocker gauge photographs reviewed; engine-specific access remains unresolved.",
+          "2018 CR-V 1.5T teardown photos reviewed for cover and timing gears; removed assembly does not establish exact installed procedure.",
+          "Honda bulletin page 4 real cam lobe comparison inspected.",
+          "Factory GHH426978–982 and GHH426747–752 locator text cross-checked; illustrations not visually inspected.",
+          "Actual generic OBD port and ECT display photos reviewed; exact HDS idle setup not established."
+        ],
+        "remaining_gap": "Supplemental reference exists but not a verified exact-engine instructional view.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "H-VALVE-ADJUST-PHOTO-TDC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Supplemental reference exists but not a verified exact-engine instructional view.",
+      "initial_batch_id": "PB039",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Supplemental reference exists but not a verified exact-engine instructional view.",
+      "added_reference_ids": [
+        "PR0439"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-VALVE-ADJUST-PHOTO-TDC",
+        "batch_id": "PB039",
+        "priority": "P1",
+        "operation_id": "H-VALVE-ADJUST",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "VTC actuator marks for cylinders 1,3,4,2",
+              "timing end, GHH426980–982"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-VALVE-ADJUST.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0334",
+              "PC0072"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0334: Removed engine timing chain, two cam gears and crankshaft pulley visible."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Removed engine timing chain, two cam gears and crankshaft pulley visible."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Same generation 1.5T donor; no fitment claim beyond subject."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Removed engine timing chain, two cam gears and crankshaft pulley visible."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Supplemental reference exists but not a verified exact-engine instructional view."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0319",
+              "PS0323"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://s.yimg.com/ny/api/res/1.2/KJzZMVhATKylkEGLEofjXg--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTg1Mw--/https%3A/media.zenfs.com/en/axleaddict_184/052a6e33ee047cee64a2dcc68691cbf8",
+              "https://lemon-manuals.org.ua/Honda/2019/CR-V%20EX%2C%20Eng%20CD%20L15BY/Repair%20and%20Diagnosis%20%28Single%20Page%29/Engine%20Performance/Remove%2C%20Overhaul%20%26%20Install/Engine%20Control%20System%20%2F%20Engine%20Mechanical%20-%20Testing%20%26%20Troubleshooting%20%28Except%20Hybrid%29/Adjustment/Valve%20Clearance%20Adjustment%20%281.5%20L%20Engine%29/Adjustment/"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Screw-type rocker gauge photographs reviewed; engine-specific access remains unresolved.",
+              "2018 CR-V 1.5T teardown photos reviewed for cover and timing gears; removed assembly does not establish exact installed procedure.",
+              "Honda bulletin page 4 real cam lobe comparison inspected.",
+              "Factory GHH426978–982 and GHH426747–752 locator text cross-checked; illustrations not visually inspected.",
+              "Actual generic OBD port and ECT display photos reviewed; exact HDS idle setup not established."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0334"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Supplemental reference exists but not a verified exact-engine instructional view."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0334"
+        ],
+        "candidate_reference_ids": [
+          "PC0072"
+        ],
+        "search_attempts": [
+          "Screw-type rocker gauge photographs reviewed; engine-specific access remains unresolved.",
+          "2018 CR-V 1.5T teardown photos reviewed for cover and timing gears; removed assembly does not establish exact installed procedure.",
+          "Honda bulletin page 4 real cam lobe comparison inspected.",
+          "Factory GHH426978–982 and GHH426747–752 locator text cross-checked; illustrations not visually inspected.",
+          "Actual generic OBD port and ECT display photos reviewed; exact HDS idle setup not established."
+        ],
+        "remaining_gap": "Supplemental reference exists but not a verified exact-engine instructional view.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "H-VALVE-ADJUST-PHOTO-SEAL",
+      "initial_coverage": "Unverified candidate only",
+      "initial_gap": "Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found.",
+      "initial_batch_id": "PB039",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Unverified candidate only",
+      "remaining_gap": "Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-VALVE-ADJUST-PHOTO-SEAL",
+        "batch_id": "PB039",
+        "priority": "P1",
+        "operation_id": "H-VALVE-ADJUST",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Liquid-gasket placement at mating junctions",
+              "head cover and cam case, GHH426747"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-VALVE-ADJUST.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PC0073"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": []
+          },
+          "vehicle_applicability_verified": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": []
+          },
+          "condition_or_action_verified": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": []
+          },
+          "image_quality_assessed": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": []
+          },
+          "instructional_suitability_assessed": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": [
+              "Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0324"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://lemon-manuals.org.ua/Honda/2019/CR-V%20EX%2C%20Eng%20CD%20L15BY/Repair%20and%20Diagnosis%20%28Single%20Page%29/Engine%20Mechanical/Mechanical/Cylinder%20Head%20Assembly%20-%20Testing%20%26%20Troubleshooting%20%28Except%20Hybrid%29/Removal%20and%20Installation/Cylinder%20Head%20Cover%20Removal%20and%20Installation%20%281.5%20L%20Engine%29/Installation/"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Screw-type rocker gauge photographs reviewed; engine-specific access remains unresolved.",
+              "2018 CR-V 1.5T teardown photos reviewed for cover and timing gears; removed assembly does not establish exact installed procedure.",
+              "Honda bulletin page 4 real cam lobe comparison inspected.",
+              "Factory GHH426978–982 and GHH426747–752 locator text cross-checked; illustrations not visually inspected.",
+              "Actual generic OBD port and ECT display photos reviewed; exact HDS idle setup not established."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Not applicable",
+            "evidence": []
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Unverified candidate only",
+              "Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found."
+            ]
+          }
+        },
+        "status": "Unverified candidate only",
+        "coverage": "Unverified candidate only",
+        "accepted_reference_ids": [],
+        "candidate_reference_ids": [
+          "PC0073"
+        ],
+        "search_attempts": [
+          "Screw-type rocker gauge photographs reviewed; engine-specific access remains unresolved.",
+          "2018 CR-V 1.5T teardown photos reviewed for cover and timing gears; removed assembly does not establish exact installed procedure.",
+          "Honda bulletin page 4 real cam lobe comparison inspected.",
+          "Factory GHH426978–982 and GHH426747–752 locator text cross-checked; illustrations not visually inspected.",
+          "Actual generic OBD port and ECT display photos reviewed; exact HDS idle setup not established."
+        ],
+        "remaining_gap": "Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    }
+  ],
+  "search_attempts": [
+    "Inspected lower actual Honda valve clearance photograph on MOTOR printed page 44 and matched screw-to-stem interface to CR-V factory GHH426978 in both mechanical procedures. Generic technique now fully covered; no transfer of numerical settings.",
+    "Inspected related L15B7 cylinder head photo, not verified exact CR-V engine. Searched for exact timing mark and liquid gasket views; none visually verified. Other Honda V6 bulletin excluded as different engine and screenshot retrieval failed.",
+    "Retain qualified-service-only mechanical guidance, exact factory timing and sealant figures; no substitution of generic timing marks or sealant patterns."
+  ],
+  "verification": {
+    "all_items_addressed": true,
+    "actual_visuals_reviewed": true,
+    "original_research_preserved": true,
+    "no_adequate_requirements_reopened": true,
+    "residual_gaps_preserved": true
+  }
+}

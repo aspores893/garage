@@ -1,0 +1,24 @@
+{
+  "camry-hybrid": {
+    "year": 2021,
+    "market": "US",
+    "make": "Toyota",
+    "model": "Camry Hybrid",
+    "trim": "LE",
+    "engine": "A25A-FXS 2.5L",
+    "drive": "FWD",
+    "transmission": "hybrid transaxle P710 (confirm build)",
+    "approx_odometer_mi": 80000
+  },
+  "crv-awd": {
+    "year": 2021,
+    "market": "US",
+    "make": "Honda",
+    "model": "CR-V",
+    "trim": null,
+    "engine": "1.5L turbo gasoline",
+    "drive": "AWD",
+    "transmission": "CVT",
+    "approx_odometer_mi": 60000
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "batch_id": "PB042",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-BATTERY-PHOTO-LOC",
+    "T-BATTERY-PHOTO-ACCESS",
+    "T-BATTERY-PHOTO-OK",
+    "T-BATTERY-PHOTO-WARN",
+    "T-BATTERY-PHOTO-BAD",
+    "T-BATTERY-PHOTO-DETAIL1",
+    "H-BATTERY-PHOTO-LOC",
+    "H-BATTERY-PHOTO-ACCESS",
+    "H-BATTERY-PHOTO-OK",
+    "H-BATTERY-PHOTO-WARN",
+    "H-BATTERY-PHOTO-BAD",
+    "H-BATTERY-PHOTO-DETAIL1",
+    "T-LAMPS-PHOTO-LOC",
+    "T-LAMPS-PHOTO-ACCESS",
+    "T-LAMPS-PHOTO-DETAIL1",
+    "H-LAMPS-PHOTO-LOC",
+    "H-LAMPS-PHOTO-ACCESS",
+    "H-LAMPS-PHOTO-DETAIL1",
+    "T-LEAK-GROUND-PHOTO-LOC",
+    "T-LEAK-GROUND-PHOTO-ACTION"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0354",
+    "PR0355",
+    "PR0356",
+    "PR0357",
+    "PR0358",
+    "PR0359",
+    "PR0360",
+    "PR0361"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-BATTERY-PHOTO-ACCESS",
+      "gap": "Required view, function or fitted equipment detail not fully demonstrated."
+    },
+    {
+      "requirement_id": "T-BATTERY-PHOTO-OK",
+      "gap": "Installed battery pictured; tester pass and secure terminals not demonstrated."
+    },
+    {
+      "requirement_id": "T-BATTERY-PHOTO-BAD",
+      "gap": "No independently inspected case-damage image; stop on actual swelling, leak or crack."
+    },
+    {
+      "requirement_id": "T-BATTERY-PHOTO-DETAIL1",
+      "gap": "Required view, function or fitted equipment detail not fully demonstrated."
+    },
+    {
+      "requirement_id": "H-BATTERY-PHOTO-ACCESS",
+      "gap": "Required view, function or fitted equipment detail not fully demonstrated."
+    },
+    {
+      "requirement_id": "H-BATTERY-PHOTO-OK",
+      "gap": "Installed battery pictured; tester pass and secure terminals not demonstrated."
+    },
+    {
+      "requirement_id": "H-BATTERY-PHOTO-BAD",
+      "gap": "No independently inspected case-damage image; stop on actual swelling, leak or crack."
+    },
+    {
+      "requirement_id": "H-BATTERY-PHOTO-DETAIL1",
+      "gap": "Required view, function or fitted equipment detail not fully demonstrated."
+    },
+    {
+      "requirement_id": "T-LAMPS-PHOTO-LOC",
+      "gap": "Required view, function or fitted equipment detail not fully demonstrated."
+    },
+    {
+      "requirement_id": "T-LAMPS-PHOTO-ACCESS",
+      "gap": "Required view, function or fitted equipment detail not fully demonstrated."
+    },
+    {
+      "requirement_id": "T-LAMPS-PHOTO-DETAIL1",
+      "gap": "Required view, function or fitted equipment detail not fully demonstrated."
+    },
+    {
+      "requirement_id": "H-LAMPS-PHOTO-LOC",
+      "gap": "Required view, function or fitted equipment detail not fully demonstrated."
+    },
+    {
+      "requirement_id": "H-LAMPS-PHOTO-ACCESS",
+      "gap": "Required view, function or fitted equipment detail not fully demonstrated."
+    },
+    {
+      "requirement_id": "H-LAMPS-PHOTO-DETAIL1",
+      "gap": "Required view, function or fitted equipment detail not fully demonstrated."
+    },
+    {
+      "requirement_id": "T-LEAK-GROUND-PHOTO-LOC",
+      "gap": "Front ground observation pictured; midbody/rear mapping not shown."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

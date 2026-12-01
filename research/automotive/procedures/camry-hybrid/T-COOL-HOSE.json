@@ -1,0 +1,467 @@
+{
+  "title": "Cooling system hose inspection",
+  "group": 2,
+  "location": "Engine and separate inverter cooling reservoirs/hoses, pumps and heat exchangers; visible connections and clamps.",
+  "tools": "Light; clean cloth; exact diagrams; Inspection mirror; qualified access if necessary",
+  "steps": [
+    "Identify Engine and separate inverter cooling reservoirs/hoses, pumps and heat exchangers; visible connections and clamps. Match actual routing; distinguish other fluid/air lines.",
+    "Level ground; engine/hybrid fully OFF, allow cooling system and heat exchangers to become cold. Stay clear of fan blades and moving parts. Do not reach between fans or touch hot radiator/cap.",
+    "Inspect visible hoses, bends, clamps and joints for cracks, rot, kinks, swelling, rubbing, corrosion, looseness or wetness; check each applicable circuit.",
+    "Record all observed components and any obscured areas; refer persistent leak, damage, severe blockage or repeated coolant loss. Overheat/major leak: stop driving.",
+    "For necessary concealed checks/cleaning use qualified exact service method; restore any removed components and confirm actual check completed. No routine pressure test or disassembly merely because guide lists inspection."
+  ],
+  "acceptable": "Dry intact hose and connections",
+  "developing": "Hardening, rubbing, residue or cracking",
+  "stop": "Active leak, bulge, empty reservoir or overheat; stop",
+  "measurement": "Qualitative condition, no universal corrosion or blockage threshold. Separate pressure test or disassembly only when warranted.",
+  "unresolved": "Qualified concealed component inspection and any necessary disassembly, leak testing or cleaning; no forced reach near fans.",
+  "kind": "inspection",
+  "suitability": "Owner accessible cold visual/level check; qualified required inspection or service where indicated.",
+  "consumables": "None for visual inspection.",
+  "access": "Level ground; engine/hybrid fully OFF, allow cooling system and heat exchangers to become cold. Stay clear of fan blades and moving parts.",
+  "id": "T-COOL-HOSE-P01",
+  "operation_id": "T-COOL-HOSE",
+  "component_id": "T-COOL-HOSE-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OFFLINE-24604",
+    "T-OFFLINE-24605",
+    "T-OM",
+    "T-OFFLINE-28499",
+    "T-OFFLINE-26992",
+    "T-OFFLINE-36323"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: T-OFFLINE-24604, T-OFFLINE-24605. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B10_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+  "schedule": {
+    "fixed_milestones_miles": [
+      15000,
+      30000,
+      45000,
+      60000,
+      75000,
+      90000,
+      105000,
+      120000
+    ],
+    "conditional_branches": [],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "Toyota radiator/condenser 15k/18mo; hose/connection inspection supports this and coolant checks, not an independently printed hose line."
+  },
+  "purpose": "Cooling system hose inspection to maintain intended function and document condition or completed service.",
+  "preparation": "Locate cooling system hose inspection from the linked vehicle-specific diagram; cool/OFF and safely secure before inspection.",
+  "final_checks": [
+    "Actual inspection or pending follow-up recorded."
+  ],
+  "common_mistakes": [
+    "Dried spill after prior refill is not proof of active leak",
+    "Treating unobserved areas as satisfactory",
+    "Performing removal or tightening not required for inspection"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-COOL-HOSE-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Inspect cold accessible radiator/heater/inverter hoses and connections for cracks, cuts, kinks, rot, corrosion, wetness and dried residue; inspect clamps for secure placement without disturbing them.",
+    "If hose soft/swollen, cracked, rubbing through or leaking, professional replacement. Pressure tests belong to separate cooling circuit records; never squeeze hot hoses or access near active fans."
+  ],
+  "guided_steps": [
+    {
+      "action": "Identify Engine and separate inverter cooling reservoirs/hoses, pumps and heat exchangers; visible connections and clamps. Match actual routing; distinguish other fluid/air lines.",
+      "phase": "inspection",
+      "tool": "Light; diagrams",
+      "id": "T-COOL-HOSE-P01-STEP-01",
+      "component_id": "T-COOL-HOSE-C01",
+      "location": "Engine and separate inverter cooling reservoirs/hoses, pumps and heat exchangers; visible connections and clamps.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24604",
+        "T-OFFLINE-24605",
+        "T-OFFLINE-28499",
+        "T-OFFLINE-26992",
+        "T-OFFLINE-36323"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-COOL-HOSE-PHOTO-LOC"
+      ],
+      "completion_check": "Correct components identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55 footnote 1; pp57–58",
+          "finding": "At log milestones inspect engine/inverter coolant level, condition, freezing point; radiator/condenser/intercooler 15k/18mo; hoses/connections inspect for corrosion/leakage in applicable cooling work."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp438,447–448",
+          "finding": "Cold engine F/L and PCU FULL/LOW; fill to upper mark at/below lower, no hot cap; US SLLC 50% deionized water / -35°C; leaks, caps, drain cock, pumps; clear foreign objects, refer extremely dirty heat exchangers."
+        },
+        {
+          "source_id": "T-OFFLINE-24604",
+          "section": "Under hood",
+          "finding": "Check coolant levels and radiator/hoses for debris, cracks, damage, kinks, corrosion, rot, clogging and leaks."
+        },
+        {
+          "source_id": "T-OFFLINE-24605",
+          "section": "Engine general maintenance",
+          "finding": "Cold radiator/condenser blockage and hose/line installation, corrosion at joints; clean when necessary."
+        },
+        {
+          "source_id": "T-OFFLINE-28499",
+          "section": "Radiator clogging check",
+          "finding": "Qualified remove duct seal and inlet air cleaner, inspect behind condenser with electric light/mirror; restore assemblies. Separate cap test/cleaning procedure not universal owner maintenance."
+        },
+        {
+          "source_id": "T-OFFLINE-26992",
+          "section": "Engine coolant; GTY746996",
+          "finding": "Cold F/L, check leaks and add to F; cold radiator cap/filler rust, scale and oil; pressure test separate professional maintenance mode 103 kPa."
+        },
+        {
+          "source_id": "T-OFFLINE-36323",
+          "section": "Inverter coolant; GTY771604",
+          "finding": "Cold LOW/FULL, check leaks and add to FULL; rust/scale at cold cap opening; separate pressure test 122 kPa."
+        }
+      ]
+    },
+    {
+      "action": "Level ground; engine/hybrid fully OFF, allow cooling system and heat exchangers to become cold. Stay clear of fan blades and moving parts. Do not reach between fans or touch hot radiator/cap.",
+      "phase": "safety_gate",
+      "prerequisites": [
+        "T-LIFT"
+      ],
+      "id": "T-COOL-HOSE-P01-STEP-02",
+      "component_id": "T-COOL-HOSE-C01",
+      "location": "Engine and separate inverter cooling reservoirs/hoses, pumps and heat exchangers; visible connections and clamps.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24604",
+        "T-OFFLINE-24605",
+        "T-OFFLINE-28499",
+        "T-OFFLINE-26992",
+        "T-OFFLINE-36323"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "None",
+      "completion_check": "Safe cold access.",
+      "precaution": "Level ground; engine/hybrid fully OFF, allow cooling system and heat exchangers to become cold. Stay clear of fan blades and moving parts. Do not reach between fans or touch hot radiator/cap.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55 footnote 1; pp57–58",
+          "finding": "At log milestones inspect engine/inverter coolant level, condition, freezing point; radiator/condenser/intercooler 15k/18mo; hoses/connections inspect for corrosion/leakage in applicable cooling work."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp438,447–448",
+          "finding": "Cold engine F/L and PCU FULL/LOW; fill to upper mark at/below lower, no hot cap; US SLLC 50% deionized water / -35°C; leaks, caps, drain cock, pumps; clear foreign objects, refer extremely dirty heat exchangers."
+        },
+        {
+          "source_id": "T-OFFLINE-24604",
+          "section": "Under hood",
+          "finding": "Check coolant levels and radiator/hoses for debris, cracks, damage, kinks, corrosion, rot, clogging and leaks."
+        },
+        {
+          "source_id": "T-OFFLINE-24605",
+          "section": "Engine general maintenance",
+          "finding": "Cold radiator/condenser blockage and hose/line installation, corrosion at joints; clean when necessary."
+        },
+        {
+          "source_id": "T-OFFLINE-28499",
+          "section": "Radiator clogging check",
+          "finding": "Qualified remove duct seal and inlet air cleaner, inspect behind condenser with electric light/mirror; restore assemblies. Separate cap test/cleaning procedure not universal owner maintenance."
+        },
+        {
+          "source_id": "T-OFFLINE-26992",
+          "section": "Engine coolant; GTY746996",
+          "finding": "Cold F/L, check leaks and add to F; cold radiator cap/filler rust, scale and oil; pressure test separate professional maintenance mode 103 kPa."
+        },
+        {
+          "source_id": "T-OFFLINE-36323",
+          "section": "Inverter coolant; GTY771604",
+          "finding": "Cold LOW/FULL, check leaks and add to FULL; rust/scale at cold cap opening; separate pressure test 122 kPa."
+        }
+      ]
+    },
+    {
+      "action": "Inspect visible hoses, bends, clamps and joints for cracks, rot, kinks, swelling, rubbing, corrosion, looseness or wetness; check each applicable circuit.",
+      "phase": "inspection",
+      "tool": "Light; mirror",
+      "record_fields": [
+        "component_position",
+        "condition",
+        "observed_area"
+      ],
+      "id": "T-COOL-HOSE-P01-STEP-03",
+      "component_id": "T-COOL-HOSE-C01",
+      "location": "Engine and separate inverter cooling reservoirs/hoses, pumps and heat exchangers; visible connections and clamps.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24604",
+        "T-OFFLINE-24605",
+        "T-OFFLINE-28499",
+        "T-OFFLINE-26992",
+        "T-OFFLINE-36323"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-COOL-HOSE-PHOTO-ACCESS",
+        "T-COOL-HOSE-PHOTO-BAD",
+        "T-COOL-HOSE-PHOTO-WARN"
+      ],
+      "completion_check": "Observed condition and coverage recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55 footnote 1; pp57–58",
+          "finding": "At log milestones inspect engine/inverter coolant level, condition, freezing point; radiator/condenser/intercooler 15k/18mo; hoses/connections inspect for corrosion/leakage in applicable cooling work."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp438,447–448",
+          "finding": "Cold engine F/L and PCU FULL/LOW; fill to upper mark at/below lower, no hot cap; US SLLC 50% deionized water / -35°C; leaks, caps, drain cock, pumps; clear foreign objects, refer extremely dirty heat exchangers."
+        },
+        {
+          "source_id": "T-OFFLINE-24604",
+          "section": "Under hood",
+          "finding": "Check coolant levels and radiator/hoses for debris, cracks, damage, kinks, corrosion, rot, clogging and leaks."
+        },
+        {
+          "source_id": "T-OFFLINE-24605",
+          "section": "Engine general maintenance",
+          "finding": "Cold radiator/condenser blockage and hose/line installation, corrosion at joints; clean when necessary."
+        },
+        {
+          "source_id": "T-OFFLINE-28499",
+          "section": "Radiator clogging check",
+          "finding": "Qualified remove duct seal and inlet air cleaner, inspect behind condenser with electric light/mirror; restore assemblies. Separate cap test/cleaning procedure not universal owner maintenance."
+        },
+        {
+          "source_id": "T-OFFLINE-26992",
+          "section": "Engine coolant; GTY746996",
+          "finding": "Cold F/L, check leaks and add to F; cold radiator cap/filler rust, scale and oil; pressure test separate professional maintenance mode 103 kPa."
+        },
+        {
+          "source_id": "T-OFFLINE-36323",
+          "section": "Inverter coolant; GTY771604",
+          "finding": "Cold LOW/FULL, check leaks and add to FULL; rust/scale at cold cap opening; separate pressure test 122 kPa."
+        }
+      ]
+    },
+    {
+      "action": "Record all observed components and any obscured areas; refer persistent leak, damage, severe blockage or repeated coolant loss. Overheat/major leak: stop driving.",
+      "phase": "decision",
+      "record_fields": [
+        "unobserved_reason",
+        "disposition"
+      ],
+      "id": "T-COOL-HOSE-P01-STEP-04",
+      "component_id": "T-COOL-HOSE-C01",
+      "location": "Engine and separate inverter cooling reservoirs/hoses, pumps and heat exchangers; visible connections and clamps.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24604",
+        "T-OFFLINE-24605",
+        "T-OFFLINE-28499",
+        "T-OFFLINE-26992",
+        "T-OFFLINE-36323"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "Deficiencies and unobserved areas recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55 footnote 1; pp57–58",
+          "finding": "At log milestones inspect engine/inverter coolant level, condition, freezing point; radiator/condenser/intercooler 15k/18mo; hoses/connections inspect for corrosion/leakage in applicable cooling work."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp438,447–448",
+          "finding": "Cold engine F/L and PCU FULL/LOW; fill to upper mark at/below lower, no hot cap; US SLLC 50% deionized water / -35°C; leaks, caps, drain cock, pumps; clear foreign objects, refer extremely dirty heat exchangers."
+        },
+        {
+          "source_id": "T-OFFLINE-24604",
+          "section": "Under hood",
+          "finding": "Check coolant levels and radiator/hoses for debris, cracks, damage, kinks, corrosion, rot, clogging and leaks."
+        },
+        {
+          "source_id": "T-OFFLINE-24605",
+          "section": "Engine general maintenance",
+          "finding": "Cold radiator/condenser blockage and hose/line installation, corrosion at joints; clean when necessary."
+        },
+        {
+          "source_id": "T-OFFLINE-28499",
+          "section": "Radiator clogging check",
+          "finding": "Qualified remove duct seal and inlet air cleaner, inspect behind condenser with electric light/mirror; restore assemblies. Separate cap test/cleaning procedure not universal owner maintenance."
+        },
+        {
+          "source_id": "T-OFFLINE-26992",
+          "section": "Engine coolant; GTY746996",
+          "finding": "Cold F/L, check leaks and add to F; cold radiator cap/filler rust, scale and oil; pressure test separate professional maintenance mode 103 kPa."
+        },
+        {
+          "source_id": "T-OFFLINE-36323",
+          "section": "Inverter coolant; GTY771604",
+          "finding": "Cold LOW/FULL, check leaks and add to FULL; rust/scale at cold cap opening; separate pressure test 122 kPa."
+        }
+      ]
+    },
+    {
+      "action": "For necessary concealed checks/cleaning use qualified exact service method; restore any removed components and confirm actual check completed. No routine pressure test or disassembly merely because guide lists inspection.",
+      "phase": "verification",
+      "id": "T-COOL-HOSE-P01-STEP-05",
+      "component_id": "T-COOL-HOSE-C01",
+      "location": "Engine and separate inverter cooling reservoirs/hoses, pumps and heat exchangers; visible connections and clamps.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24604",
+        "T-OFFLINE-24605",
+        "T-OFFLINE-28499",
+        "T-OFFLINE-26992",
+        "T-OFFLINE-36323"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Qualified service record as needed",
+      "completion_check": "Actual inspection or pending follow-up recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55 footnote 1; pp57–58",
+          "finding": "At log milestones inspect engine/inverter coolant level, condition, freezing point; radiator/condenser/intercooler 15k/18mo; hoses/connections inspect for corrosion/leakage in applicable cooling work."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp438,447–448",
+          "finding": "Cold engine F/L and PCU FULL/LOW; fill to upper mark at/below lower, no hot cap; US SLLC 50% deionized water / -35°C; leaks, caps, drain cock, pumps; clear foreign objects, refer extremely dirty heat exchangers."
+        },
+        {
+          "source_id": "T-OFFLINE-24604",
+          "section": "Under hood",
+          "finding": "Check coolant levels and radiator/hoses for debris, cracks, damage, kinks, corrosion, rot, clogging and leaks."
+        },
+        {
+          "source_id": "T-OFFLINE-24605",
+          "section": "Engine general maintenance",
+          "finding": "Cold radiator/condenser blockage and hose/line installation, corrosion at joints; clean when necessary."
+        },
+        {
+          "source_id": "T-OFFLINE-28499",
+          "section": "Radiator clogging check",
+          "finding": "Qualified remove duct seal and inlet air cleaner, inspect behind condenser with electric light/mirror; restore assemblies. Separate cap test/cleaning procedure not universal owner maintenance."
+        },
+        {
+          "source_id": "T-OFFLINE-26992",
+          "section": "Engine coolant; GTY746996",
+          "finding": "Cold F/L, check leaks and add to F; cold radiator cap/filler rust, scale and oil; pressure test separate professional maintenance mode 103 kPa."
+        },
+        {
+          "source_id": "T-OFFLINE-36323",
+          "section": "Inverter coolant; GTY771604",
+          "finding": "Cold LOW/FULL, check leaks and add to FULL; rust/scale at cold cap opening; separate pressure test 122 kPa."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Light; clean cloth; exact diagrams",
+      "Inspection mirror; qualified access if necessary"
+    ],
+    "optional": [
+      "camera"
+    ],
+    "formal_measurement_only": [
+      "Qualified concealed component inspection and any necessary disassembly, leak testing or cleaning; no forced reach near fans."
+    ],
+    "verify_on_vehicle": [
+      "Actual component and safe access; compatible existing fluid where relevant."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "component_position",
+    "observed_area",
+    "condition",
+    "unobserved_reason",
+    "disposition"
+  ],
+  "service_paths": {
+    "owner": "Accessible visual condition only.",
+    "professional": "Original factory technique, including any formal play measurement, retained in prior_source_reviewed_steps."
+  },
+  "condition_assessment": {
+    "normal": "Dry hose, no swelling, seated clamps",
+    "acceptable_wear": "Light dust",
+    "developing_or_attention": "Hardening, rub mark or dried residue",
+    "prompt_professional": "Swelling, recurring coolant loss or split hose",
+    "do_not_drive": "Steam, overheating, empty reservoir or active major leak",
+    "misleading_appearances": "Dried spill after prior refill is not proof of active leak",
+    "inspection_limitations": "Qualified concealed component inspection and any necessary disassembly, leak testing or cleaning; no forced reach near fans.",
+    "status": "B10 exact routine factory and owner sources reviewed; qualitative educational cues distinguished from published criteria."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "T-COOL-HOSE-PHOTO-ACCESS",
+    "T-COOL-HOSE-PHOTO-BAD",
+    "T-COOL-HOSE-PHOTO-DETAIL1",
+    "T-COOL-HOSE-PHOTO-LOC",
+    "T-COOL-HOSE-PHOTO-OK",
+    "T-COOL-HOSE-PHOTO-WARN"
+  ],
+  "completion_pass_status": "B10 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "component_position",
+      "observed_area",
+      "condition",
+      "unobserved_reason",
+      "disposition"
+    ],
+    "required_outcome": "Actual applicable actions performed and required final checks verified; recorded component observations distinguish observed and unobserved.",
+    "final_checks": [
+      "Actual inspection or pending follow-up recorded."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

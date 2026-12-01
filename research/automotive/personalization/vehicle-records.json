@@ -1,0 +1,69 @@
+{
+  "manufacturer_profile": {
+    "camry-hybrid": {
+      "year": 2021,
+      "market": "US",
+      "make": "Toyota",
+      "model": "Camry Hybrid",
+      "trim": "LE",
+      "engine": "A25A-FXS 2.5L",
+      "drive": "FWD",
+      "transmission": "hybrid transaxle P710 (confirm build)",
+      "approx_odometer_mi": 80000
+    },
+    "crv-awd": {
+      "year": 2021,
+      "market": "US",
+      "make": "Honda",
+      "model": "CR-V",
+      "trim": null,
+      "engine": "1.5L turbo gasoline",
+      "drive": "AWD",
+      "transmission": "CVT",
+      "approx_odometer_mi": 60000
+    }
+  },
+  "owner_fields": {
+    "vin": null,
+    "build_date": null,
+    "first_use_date": null,
+    "trim_Honda": null,
+    "odometer_exact": null,
+    "tire_placard_photo": null,
+    "front_cold_psi": null,
+    "rear_cold_psi": null,
+    "tire_instances": [],
+    "wheel_instances": [],
+    "directional": null,
+    "asymmetric": null,
+    "installed_parts": [],
+    "battery_label": null,
+    "maintenance_history": [],
+    "operating_conditions": [],
+    "equipment": []
+  },
+  "field_rules": {
+    "tire_instances": "Stable ID, brand/model, size, DOT/date, direction arrow, outside marking, installation date, current corner, individual tread/pressure history. Rotation changes position, not ID. Replacement retires old ID; retain history.",
+    "wheel_instances": "Record size, offset, fastener seat, nut compatibility, modifications. Revalidate torque and rotation eligibility if changed.",
+    "equipment": "Reported low-profile 3-ton jack and driveway slope are context only; stands/chocks/pads/ratings and safe workspace require confirmation. Record verified lift setup separately.",
+    "parts": "VIN or exact compatible part number, installation date/mileage, specification and source. Replace component instance and preserve history.",
+    "consumables": "Preferences only within verified manufacturer compatibility. Store product, grade, specification and source, not color-based compatibility.",
+    "service_history": "Event ID, actual date/mileage, operation IDs, code or milestone reference, evidence, measurement units, parts, quantity, completion state, professional invoice, correction chain.",
+    "operating_conditions": "Persist observed dust, soot, cold short trips, heavy loading, idling, mountain low-speed use and towing only when confirmed; effective dates. Do not assume severe conditions."
+  },
+  "derive_from_saved": [
+    "rotation pattern if matching wheel sizes and direction known",
+    "cold target pressures from placard",
+    "applicable fluid and torque from verified component source",
+    "next fixed Toyota milestone or Honda documented fallback when baseline known"
+  ],
+  "check_each_session": [
+    "actual odometer and date",
+    "actual Honda Minder display",
+    "cold pressures and tire condition",
+    "safe surface and equipment condition",
+    "actual leaks and accessibility",
+    "completed vs deferred work",
+    "reset confirmation"
+  ]
+}

@@ -1,0 +1,633 @@
+{
+  "id": "SB016",
+  "subject": "Hybrid battery intake",
+  "applicability": "Exact/compatible grille and exclusion zone",
+  "requirement_ids": [
+    "T-HV-CLEAN-PHOTO-LOC",
+    "T-HV-CLEAN-PHOTO-ACCESS",
+    "T-HV-CLEAN-PHOTO-ACTION",
+    "T-HV-CLEAN-PHOTO-KEEP-OUT",
+    "T-HV-CLEAN-PHOTO-DETAIL1"
+  ],
+  "status": "Verified — targeted pass complete",
+  "items": [
+    {
+      "requirement_id": "T-HV-CLEAN-PHOTO-LOC",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it.",
+      "initial_batch_id": "PB007",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Manufacturer diagram only",
+      "remaining_gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-HV-CLEAN-PHOTO-LOC",
+        "batch_id": "PB007",
+        "priority": "P1",
+        "operation_id": "T-HV-CLEAN",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Hybrid battery intake filter cleaning location",
+              "Below right side of rear seat, intake grille in battery service-hole cover; owner p84 and pp477–481. Adjacent service plug is exclusion zone. Wide shot with fixed landmark."
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-HV-CLEAN.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0061",
+              "PC0015"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Rear-seat base grille with vacuum nozzle at exterior and Phillips clip release inset."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact 2021 Camry Hybrid US owner manual, printed pages 475–479."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Rear-seat base grille with vacuum nozzle at exterior and Phillips clip release inset."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0056"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.carmanualsonline.info/img/14/42473/w960_42473-476.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota hybrid intake location, vacuum and clip diagram — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/?srch=air+filter",
+              "2018–2024 Camry Hybrid battery filter replacement — https://www.youtube.com/watch?v=5pcvpp_lvjA — Relevant model generation title; frames not inspectable; no timestamp assigned."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0061"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "PR0061",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0061"
+        ],
+        "candidate_reference_ids": [
+          "PC0015"
+        ],
+        "search_attempts": [
+          "Toyota hybrid intake location, vacuum and clip diagram — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/?srch=air+filter",
+          "2018–2024 Camry Hybrid battery filter replacement — https://www.youtube.com/watch?v=5pcvpp_lvjA — Relevant model generation title; frames not inspectable; no timestamp assigned."
+        ],
+        "remaining_gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "T-HV-CLEAN-PHOTO-ACCESS",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "No real photograph of tabs or actual cover. Owner procedure only; no access to HV components.",
+      "initial_batch_id": "PB007",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Removed intake filter photo and OEM cover/clip diagrams; actual installed grille and cover removal photo not inspected.",
+      "added_reference_ids": [
+        "PR0428"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-HV-CLEAN-PHOTO-ACCESS",
+        "batch_id": "PB007",
+        "priority": "P1",
+        "operation_id": "T-HV-CLEAN",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Hybrid battery intake filter cleaning access or controls",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-HV-CLEAN.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0061",
+              "PR0062",
+              "PC0015"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Rear-seat base grille with vacuum nozzle at exterior and Phillips clip release inset.",
+              "Seven marked cover attachments; three filter claws and detached filter with vacuum nozzle."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact 2021 Camry Hybrid US owner manual, printed pages 475–479."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Rear-seat base grille with vacuum nozzle at exterior and Phillips clip release inset.",
+              "Seven marked cover attachments; three filter claws and detached filter with vacuum nozzle."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it.",
+              "No real photograph of tabs or actual cover. Owner procedure only; no access to HV components."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0056"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.carmanualsonline.info/img/14/42473/w960_42473-476.png",
+              "https://www.carmanualsonline.info/img/14/42473/w960_42473-477.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0061",
+              "PR0062",
+              "Toyota hybrid intake location, vacuum and clip diagram — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/?srch=air+filter",
+              "Toyota seven cover claws and filter release diagram — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/?srch=air+filter",
+              "2018–2024 Camry Hybrid battery filter replacement — https://www.youtube.com/watch?v=5pcvpp_lvjA — Relevant model generation title; frames not inspectable; no timestamp assigned."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0061",
+              "PR0062"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "PR0061",
+              "PR0062",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0061",
+          "PR0062"
+        ],
+        "candidate_reference_ids": [
+          "PC0015"
+        ],
+        "search_attempts": [
+          "Toyota hybrid intake location, vacuum and clip diagram — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/?srch=air+filter",
+          "Toyota seven cover claws and filter release diagram — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/?srch=air+filter",
+          "2018–2024 Camry Hybrid battery filter replacement — https://www.youtube.com/watch?v=5pcvpp_lvjA — Relevant model generation title; frames not inspectable; no timestamp assigned."
+        ],
+        "remaining_gap": "No real photograph of tabs or actual cover. Owner procedure only; no access to HV components.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "T-HV-CLEAN-PHOTO-ACTION",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it.",
+      "initial_batch_id": "PB007",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Manufacturer diagram only",
+      "remaining_gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-HV-CLEAN-PHOTO-ACTION",
+        "batch_id": "PB007",
+        "priority": "P1",
+        "operation_id": "T-HV-CLEAN",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Vacuum nozzle at installed right-rear-seat intake grille",
+              "Nozzle at grille, without pushing tool into vent."
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-HV-CLEAN.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0061"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Rear-seat base grille with vacuum nozzle at exterior and Phillips clip release inset."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact 2021 Camry Hybrid US owner manual, printed pages 475–479."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Rear-seat base grille with vacuum nozzle at exterior and Phillips clip release inset."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0056"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.carmanualsonline.info/img/14/42473/w960_42473-476.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota hybrid intake location, vacuum and clip diagram — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/?srch=air+filter"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0061"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "PR0061",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0061"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Toyota hybrid intake location, vacuum and clip diagram — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/?srch=air+filter"
+        ],
+        "remaining_gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "T-HV-CLEAN-PHOTO-KEEP-OUT",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Manufacturer warning diagram, not a photograph. Do not touch or access service plug; do not request owner photos with cover removed.",
+      "initial_batch_id": "PB007",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Manufacturer diagram only",
+      "remaining_gap": "Manufacturer warning diagram, not a photograph. Do not touch or access service plug; do not request owner photos with cover removed.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-HV-CLEAN-PHOTO-KEEP-OUT",
+        "batch_id": "PB007",
+        "priority": "P1",
+        "operation_id": "T-HV-CLEAN",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Hybrid service plug exclusion zone beside intake",
+              "wide rear-seat base diagram"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-HV-CLEAN.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0068"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Rear seat base with grille and adjacent service plug compartment enlarged in inset."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "2021 Camry Hybrid owner manual page 86 identifies the high-voltage exclusion zone."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Rear seat base with grille and adjacent service plug compartment enlarged in inset."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Manufacturer warning diagram, not a photograph. Do not touch or access service plug; do not request owner photos with cover removed."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0062"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.carmanualsonline.info/img/14/42473/w960_42473-85.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Service plug exclusion warning — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/9/"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0068"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "PR0068",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0068"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Service plug exclusion warning — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/9/"
+        ],
+        "remaining_gap": "Manufacturer warning diagram, not a photograph. Do not touch or access service plug; do not request owner photos with cover removed.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "T-HV-CLEAN-PHOTO-DETAIL1",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it.",
+      "initial_batch_id": "PB007",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Actual removed filter supplemental; installed grille under right rear seat still lacks verified photo.",
+      "added_reference_ids": [
+        "PR0428"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-HV-CLEAN-PHOTO-DETAIL1",
+        "batch_id": "PB007",
+        "priority": "P1",
+        "operation_id": "T-HV-CLEAN",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Vacuum at installed grille",
+              "Hybrid battery cooling intake grille at outer rear-seat base; owner manual pp477–480 diagrams."
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-HV-CLEAN.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0061"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Pending",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Rear-seat base grille with vacuum nozzle at exterior and Phillips clip release inset."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact 2021 Camry Hybrid US owner manual, printed pages 475–479."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Rear-seat base grille with vacuum nozzle at exterior and Phillips clip release inset."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0056"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.carmanualsonline.info/img/14/42473/w960_42473-476.png"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota hybrid intake location, vacuum and clip diagram — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/?srch=air+filter"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0061"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "PR0061",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0061"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Toyota hybrid intake location, vacuum and clip diagram — https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/?srch=air+filter"
+        ],
+        "remaining_gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    }
+  ],
+  "search_attempts": [
+    "Located Japanese XV70 DIY gallery, but page fetch failed; video frames uninspected. Inspected removed filter photograph.",
+    "Chinese same-generation forum post contains cover/filter diagrams, not real installed cover photos; explicitly reject its washing advice as inconsistent with manufacturer restrictions.",
+    "Keep-out retains existing factory warning illustration as safety authority; do not request photos of exposed service plug or HV work. Owner may photograph only externally visible intact grille."
+  ],
+  "verification": {
+    "all_items_addressed": true,
+    "actual_visuals_reviewed": true,
+    "original_research_preserved": true,
+    "no_adequate_requirements_reopened": true,
+    "residual_gaps_preserved": true
+  }
+}

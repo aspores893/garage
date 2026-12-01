@@ -1,0 +1,71 @@
+{
+  "batch_id": "PB045",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-RESET-PHOTO-LOC",
+    "T-RESET-PHOTO-ACCESS",
+    "T-RESET-PHOTO-ACTION",
+    "T-RESET-PHOTO-DETAIL1",
+    "T-RESET-PHOTO-DETAIL2",
+    "H-RESET-PHOTO-LOC",
+    "H-RESET-PHOTO-ACCESS",
+    "H-RESET-PHOTO-ACTION",
+    "H-RESET-PHOTO-DETAIL1",
+    "H-RESET-PHOTO-DETAIL2"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0370",
+    "PR0371",
+    "PR0372",
+    "PR0373"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-RESET-PHOTO-LOC",
+      "gap": "Only a subset of the reset sequence shown; actual menu variant and confirmation not established."
+    },
+    {
+      "requirement_id": "T-RESET-PHOTO-ACCESS",
+      "gap": "Only a subset of the reset sequence shown; actual menu variant and confirmation not established."
+    },
+    {
+      "requirement_id": "T-RESET-PHOTO-ACTION",
+      "gap": "Only a subset of the reset sequence shown; actual menu variant and confirmation not established."
+    },
+    {
+      "requirement_id": "T-RESET-PHOTO-DETAIL1",
+      "gap": "Only a subset of the reset sequence shown; actual menu variant and confirmation not established."
+    },
+    {
+      "requirement_id": "T-RESET-PHOTO-DETAIL2",
+      "gap": "No verified reset confirmation photograph."
+    },
+    {
+      "requirement_id": "H-RESET-PHOTO-ACCESS",
+      "gap": "Only a subset of the reset sequence shown; actual menu variant and confirmation not established."
+    },
+    {
+      "requirement_id": "H-RESET-PHOTO-ACTION",
+      "gap": "No inspected reset button action."
+    },
+    {
+      "requirement_id": "H-RESET-PHOTO-DETAIL1",
+      "gap": "No inspected exact individual item and All Due Items screen sequence."
+    },
+    {
+      "requirement_id": "H-RESET-PHOTO-DETAIL2",
+      "gap": "Only a subset of the reset sequence shown; actual menu variant and confirmation not established."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

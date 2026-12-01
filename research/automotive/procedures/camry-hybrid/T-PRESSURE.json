@@ -1,0 +1,314 @@
+{
+  "title": "Cold tire inflation",
+  "group": 1,
+  "location": "Tire and loading information label on driver doorjamb; valve stem at each wheel, spare in cargo area if equipped.",
+  "tools": "Reliable pressure gauge suitable for placard values incl spare; Inflator; Soapy water for valve leak check; Cloth",
+  "steps": [
+    "Open driver door and read tire/loading placard. Record actual tire size, front/rear cold targets, spare target if provided and applicable tire identity. Do not use max sidewall pressure as vehicle target.",
+    "Check vehicle has been parked at least three hours, or has been driven less than one mile after a cold rest. Park on stable ground, shift P. If tires warm, defer final cold setting.",
+    "Unscrew valve cap and seat accurate gauge squarely on stem. Reseat if hissing and read stable value. Record actual cold pressure in psi (or kPa) by wheel and tire identity.",
+    "Add air in small increments or release a little at a time with valve-center tool; remeasure until target reached. Inspect valve stem and tire for cuts/cracks or other defects. Apply soapy water to the valve after measurement/adjustment and watch for growing bubbles indicating leakage; wipe dry.",
+    "Reinstall each cap; repeat for all four tires and spare if present. Record any inaccessible spare, repeated pressure loss, and whether road-tire pressure was adjusted. Follow T-TPMS when benchmark pressure is changed or other initialization trigger applies; routine measurement alone does not require reset."
+  ],
+  "acceptable": "Matches verified placard targets",
+  "developing": "Repeated pressure loss or damaged cap",
+  "stop": "Rapid loss, bulge, exposed cords; do not drive on compromised tire",
+  "measurement": "Actual cold placard pressure by axle; no guessed PSI.",
+  "unresolved": "Actual door placard front/rear/spare targets and tire size/fitment; approved target for nonstandard tires.",
+  "kind": "inspection",
+  "suitability": "beginner visual",
+  "consumables": "No routine parts; suitable valve cap if missing. Placard and fitted tire configuration control.",
+  "access": "Grounded, vehicle safely parked; hidden surfaces or incompatible configuration require verified access/professional path. No unsupported lifting.",
+  "id": "T-PRESSURE-P01",
+  "operation_id": "T-PRESSURE",
+  "component_id": "T-PRESSURE-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OM"
+  ],
+  "vehicle_specific_evidence": "T-OM, pp464–465 and 562: manufacturer text/illustration reviewed; educational handling and safety guidance identified separately.",
+  "verification": "routine_scope_source_reviewed",
+  "execution_readiness": "owner",
+  "schedule": "supporting owner care, not scheduled as a standalone operation",
+  "purpose": "Cold tire inflation to maintain intended function and document condition or completed service.",
+  "preparation": "Check before driving; actual placard, not assumed trim or pressure. Inspect for damage before adding air.",
+  "final_checks": [
+    "Actual pressures and cap installation recorded, calibration pending if needed"
+  ],
+  "common_mistakes": [
+    "Bleeding a hot tire down to cold spec",
+    "Using sidewall maximum as target",
+    "Angled gauge leaking air",
+    "Ignoring recurring pressure loss"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-PRESSURE-I01",
+  "scope_class": "manufacturer_general_owner_care",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "With tires cold (parked at least 3 h or driven less than 1 mile), read pressure from driver-door placard, not sidewall maximum. Remove valve cap, seat gauge straight, record each tire including spare where fitted; add/release air to placard cold pressure. Refit caps.",
+    "Do not bleed hot tires to cold pressure; inspect valve for leakage; repeat when cold. Calibrate/init TPMS as prescribed after pressure changes. Persistent loss needs puncture/valve diagnosis."
+  ],
+  "guided_steps": [
+    {
+      "action": "Open driver door and read tire/loading placard. Record actual tire size, front/rear cold targets, spare target if provided and applicable tire identity. Do not use max sidewall pressure as vehicle target.",
+      "phase": "preparation",
+      "tool": "Flashlight",
+      "record_fields": [
+        "placard_front",
+        "placard_rear",
+        "spare_target"
+      ],
+      "id": "T-PRESSURE-P01-STEP-01",
+      "component_id": "T-PRESSURE-C01",
+      "location": "Tire and loading information label on driver doorjamb; valve stem at each wheel, spare in cargo area if equipped.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-PRESSURE-PHOTO-LOC",
+        "T-PRESSURE-PHOTO-DETAIL1"
+      ],
+      "completion_check": "Placard and correct targets recorded",
+      "prerequisites": [],
+      "precaution": "If nonstandard tire/size or load configuration, confirm approved pressure with manufacturer/tire professional before setting.",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp470–472"
+        }
+      ],
+      "conditional": null
+    },
+    {
+      "action": "Check vehicle has been parked at least three hours, or has been driven less than one mile after a cold rest. Park on stable ground, shift P. If tires warm, defer final cold setting.",
+      "phase": "safety_gate",
+      "record_fields": [
+        "cold_condition"
+      ],
+      "id": "T-PRESSURE-P01-STEP-02",
+      "component_id": "T-PRESSURE-C01",
+      "location": "Tire and loading information label on driver doorjamb; valve stem at each wheel, spare in cargo area if equipped.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Cold condition established",
+      "prerequisites": [
+        "Applicable preparation and safety gate satisfied"
+      ],
+      "precaution": "Do not bleed warm tires down to cold specification.",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp470–472"
+        }
+      ],
+      "conditional": null
+    },
+    {
+      "action": "Unscrew valve cap and seat accurate gauge squarely on stem. Reseat if hissing and read stable value. Record actual cold pressure in psi (or kPa) by wheel and tire identity.",
+      "phase": "measurement",
+      "tool": "Tire pressure gauge",
+      "record_fields": [
+        "corner",
+        "psi_before"
+      ],
+      "id": "T-PRESSURE-P01-STEP-03",
+      "component_id": "T-PRESSURE-C01",
+      "location": "Tire and loading information label on driver doorjamb; valve stem at each wheel, spare in cargo area if equipped.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-PRESSURE-PHOTO-ACTION",
+        "T-PRESSURE-PHOTO-ACCESS"
+      ],
+      "completion_check": "Each accessible reading recorded",
+      "prerequisites": [
+        "Applicable preparation and safety gate satisfied"
+      ],
+      "precaution": "If rapid leakage, damaged valve, bulge, exposed cord or visibly flat tire, do not drive; arrange safe evaluation.",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp470–472"
+        }
+      ],
+      "conditional": null
+    },
+    {
+      "action": "Add air in small increments or release a little at a time with valve-center tool; remeasure until target reached. Inspect valve stem and tire for cuts/cracks or other defects. Apply soapy water to the valve after measurement/adjustment and watch for growing bubbles indicating leakage; wipe dry.",
+      "phase": "action",
+      "tool": "Inflator; gauge; soapy water and cloth",
+      "completion_check": "Cold target verified; leaks/defects referred",
+      "id": "T-PRESSURE-P01-STEP-04",
+      "component_id": "T-PRESSURE-C01",
+      "location": "Tire and loading information label on driver doorjamb; valve stem at each wheel, spare in cargo area if equipped.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-PRESSURE-PHOTO-ACTION"
+      ],
+      "prerequisites": [
+        "Applicable preparation and safety gate satisfied"
+      ],
+      "precaution": "Do not exceed approved target or inflate a structurally damaged tire.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp470–472"
+        }
+      ],
+      "conditional": null
+    },
+    {
+      "action": "Reinstall each cap; repeat for all four tires and spare if present. Record any inaccessible spare, repeated pressure loss, and whether road-tire pressure was adjusted. Follow T-TPMS when benchmark pressure is changed or other initialization trigger applies; routine measurement alone does not require reset.",
+      "phase": "verification",
+      "record_fields": [
+        "corner",
+        "psi_after",
+        "cap_present"
+      ],
+      "id": "T-PRESSURE-P01-STEP-05",
+      "component_id": "T-PRESSURE-C01",
+      "location": "Tire and loading information label on driver doorjamb; valve stem at each wheel, spare in cargo area if equipped.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Gauge; caps; vehicle controls as applicable",
+      "completion_check": "Actual pressures and cap installation recorded, calibration pending if needed",
+      "prerequisites": [
+        "Applicable preparation and safety gate satisfied"
+      ],
+      "precaution": "Repeated loss requires tire/dealer evaluation.",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp470–472"
+        }
+      ],
+      "conditional": null
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Reliable pressure gauge suitable for placard values incl spare",
+      "Inflator",
+      "Soapy water for valve leak check",
+      "Cloth"
+    ],
+    "optional": [
+      "Replacement valve caps if missing"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [
+      "Actual door placard front/rear/spare targets and tire size/fitment; approved target for nonstandard tires."
+    ]
+  },
+  "observation_fields": [
+    "corner",
+    "tire_id",
+    "target_psi",
+    "before_psi",
+    "after_psi",
+    "cold_condition"
+  ],
+  "condition_assessment": {
+    "normal": "Cold actual matches approved placard target; no leak or damaged valve.",
+    "acceptable_wear": "Normal small temperature-related variation; recheck cold",
+    "developing_or_attention": "Recurrent loss or cracked/damaged stem, abnormal tire wear; inspect and refer.",
+    "prompt_professional": "Repeated loss or valve leak; tire shop",
+    "do_not_drive": "Rapid loss, bulge or exposed cord; do not drive",
+    "misleading_appearances": "Tire shape alone does not establish pressure",
+    "inspection_limitations": "Appearance and TPMS warning alone cannot establish actual psi; hot readings not cold target.",
+    "do_not_drive_or_professional": "Rapid loss, visibly flat tire, structural damage; stop and seek safe assistance."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "T-PRESSURE-PHOTO-ACCESS",
+    "T-PRESSURE-PHOTO-ACTION",
+    "T-PRESSURE-PHOTO-DETAIL1",
+    "T-PRESSURE-PHOTO-LOC"
+  ],
+  "measurement_plan": {
+    "instrument": "Accurate tire pressure gauge and inflator",
+    "setup": "Cold: parked at least three hours or driven no more than one mile per applicable owner guidance; actual door placard controls",
+    "placement_and_technique": "Remove cap, seat gauge squarely on valve until reading stabilizes; if hiss leaks, reseat. Add air incrementally, recheck, refit cap. Record before/after.",
+    "record_individually": "Tire ID, corner, placard target, actual cold psi, before/after, spare if fitted",
+    "interpretation": "Set cold placard pressure, not sidewall maximum. Recheck when cold if warm; repeated loss requires evaluation.",
+    "measurement_errors": "Bleeding warm tire to cold target, angled gauge, inaccurate gauge, confusing axle target",
+    "source_ids": [
+      "T-OM",
+      "T-OM"
+    ],
+    "owner_path": "Owner suitable.",
+    "verified_technique": "Gauge square to valve; measure each cold tire and spare, record target and before/after values; stable reading, avoid warm bleed-down.",
+    "applicable_specification_ids": [],
+    "limits": "Actual condition, target or configuration gates apply."
+  },
+  "completion_pass_status": {
+    "action_sequence": "operation-specific revised or prior expansion retained",
+    "tool_plan": "structured",
+    "condition_assessment": "expanded",
+    "measurement_plan": "structured",
+    "individual_step_metadata": "partially populated; absent fields must not be interpreted as verified",
+    "independent_verification": "Systematic B02 criterion-level review; see ledger"
+  },
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "corner",
+      "tire_id",
+      "target_psi",
+      "before_psi",
+      "after_psi",
+      "cold_condition"
+    ],
+    "required_outcome": "Actual pressures and cap installation recorded, calibration pending if needed",
+    "final_checks": [
+      "Actual pressures and cap installation recorded, calibration pending if needed"
+    ],
+    "if_unobserved": "Record as unobserved/unmeasured/pending, never satisfactory; seek safe access or qualified assistance.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "parts_plan": {
+    "routine": "No routine parts; suitable valve cap if missing. Placard and fitted tire configuration control.",
+    "fitment_gate": "Actual door placard front/rear/spare targets and tire size/fitment; approved target for nonstandard tires."
+  },
+  "numeric_specification_note": "Cold condition >=3h parked or <1 mile driven; actual placard pressure, no assumed psi. T-OM expressly prohibits reducing hot pressure after driving.",
+  "workflow_dependency_note": "Measure before moving tires; after rotation verify axle targets. T-TPMS per benchmark change/rotation/registration triggers.",
+  "schedule_verification_note": "Ongoing check every two weeks or at least monthly, including spare; daily general check (pp461,471). Check cold; distinguish TPWS benchmark change/rotation trigger from ordinary check.",
+  "safety_gate_note": "Grounded cold measurement only; flat/damaged tire or leak referred, no driving on structurally unsafe tire.",
+  "systematic_verification": {
+    "batch_id": "B02",
+    "status": "Verified with documented external confirmation",
+    "ledger": "coverage/verification-ledger.json",
+    "changes": "Preserved cold-pressure measurement; added manufacturer cadence, vehicle-specific adjustment/calibration trigger, soapy-water valve leak check and cap reinstatement."
+  },
+  "prior_source_reviewed_steps_status": "Historical baseline only; current guided_steps and steps control; any conflicting prior text superseded by B02."
+}

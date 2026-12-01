@@ -1,0 +1,382 @@
+{
+  "scope": "Routine maintenance only; recommendations are workflow design, not manufacturer intervals",
+  "prerequisites": [
+    {
+      "operation_ids": [
+        "T-ROTATE",
+        "T-BRAKE-MEASURE",
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-CV-BOOT",
+        "T-BALL-JOINT",
+        "T-FASTENERS"
+      ],
+      "requires": [
+        "T-LIFT"
+      ],
+      "condition": "if access or measurement requires lifting; verified shop lift for advanced work"
+    },
+    {
+      "operation_ids": [
+        "H-ROTATE",
+        "H-PADS",
+        "H-ROTORS",
+        "H-CALIPER",
+        "H-CV-BOOT",
+        "H-BALL-JOINT",
+        "H-CVT-LEVEL",
+        "H-DIFF-LEVEL",
+        "H-TRANS-FLUID",
+        "H-DIFF-FLUID"
+      ],
+      "requires": [
+        "H-LIFT"
+      ],
+      "condition": "verified support; level shop lift where required"
+    },
+    {
+      "operation_ids": [
+        "T-OIL",
+        "T-OIL-FILTER"
+      ],
+      "requires": [
+        "T-OIL-LEVEL"
+      ],
+      "condition": "final level check after correct warm-off wait"
+    },
+    {
+      "operation_ids": [
+        "H-OIL",
+        "H-OIL-FILTER"
+      ],
+      "requires": [
+        "H-OIL-LEVEL"
+      ],
+      "condition": "final level check"
+    },
+    {
+      "operation_ids": [
+        "T-ROTATE"
+      ],
+      "follow_with": [
+        "T-PRESSURE",
+        "T-TPMS"
+      ]
+    },
+    {
+      "operation_ids": [
+        "H-ROTATE"
+      ],
+      "follow_with": [
+        "H-PRESSURE",
+        "H-TPMS"
+      ]
+    },
+    {
+      "operation_ids": [
+        "H-VALVE-CLEARANCE",
+        "H-PLUGS"
+      ],
+      "shared_access": "ignition coils; complete both before code 4 reset; observe gasket cure timing"
+    },
+    {
+      "operation_ids": [
+        "H-TRANS-LEAK"
+      ],
+      "parallel_inspections": [
+        "H-CVT-LEVEL",
+        "H-DIFF-LEVEL"
+      ],
+      "condition": "leak inspection does not establish fluid levels"
+    },
+    {
+      "operation_ids": [
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL"
+      ],
+      "condition": "separate cold circuits; no cross-contamination, sample separately"
+    },
+    {
+      "operation_ids": [
+        "T-RESET",
+        "H-RESET"
+      ],
+      "condition": "after represented due operations completed; record deferred tasks"
+    },
+    {
+      "operation_ids": [
+        "T-AIR-FILTER",
+        "T-AIR-FILTER-INSPECT",
+        "H-AIR-FILTER"
+      ],
+      "condition": "Grounded OFF; confirm part/housing. No lift; combine underhood work before any warming."
+    },
+    {
+      "operation_ids": [
+        "T-CABIN-FILTER",
+        "H-CABIN-FILTER"
+      ],
+      "condition": "Grounded OFF HVAC; access respective glovebox cover/lowered bin; verify lid and blower operation after reassembly."
+    },
+    {
+      "operation_ids": [
+        "T-HV-INTAKE",
+        "T-HV-CLEAN"
+      ],
+      "condition": "Grounded READY OFF; scheduled clean includes visual inspection, do not duplicate access; owner vacuum only; warning or persistent clogs trigger cover-removal branch; damaged filter/persistent warning referred."
+    },
+    {
+      "operation_ids": [
+        "T-PRESSURE",
+        "H-PRESSURE",
+        "T-TREAD",
+        "H-TREAD"
+      ],
+      "condition": "Grounded cold checks before rotation; retain original tire IDs, measurements and unobserved areas."
+    },
+    {
+      "operation_ids": [
+        "H-PRESSURE"
+      ],
+      "follow_with": [
+        "H-TPMS"
+      ],
+      "condition": "If pressure of any regular road tire adjusted, initiate calibration after all four at cold targets."
+    },
+    {
+      "operation_ids": [
+        "T-PRESSURE"
+      ],
+      "follow_with": [
+        "T-TPMS"
+      ],
+      "condition": "If benchmark pressure changed (speed/load/size) or other applicable initialization trigger; a routine observation alone does not require reset."
+    },
+    {
+      "operation_ids": [
+        "T-WHEEL-NUT"
+      ],
+      "condition": "Visual ongoing check, torque verification when indicated; aluminum wheel follow-up 1,000 miles after rotation, repair or change; do not invent fixed torque interval."
+    },
+    {
+      "operation_ids": [
+        "T-LIFT"
+      ],
+      "condition": "Factory N and parking brake released only after a safe immobilization and hybrid power-state plan is verified; hard level floor, exact GTY747272 points and rubber attachments; professional lift otherwise."
+    },
+    {
+      "operation_ids": [
+        "H-LIFT"
+      ],
+      "condition": "Front lift parking brake set; rear lift P; ground wheels blocked; factory central brackets and side points; level side-to-side; all-wheel plan separate."
+    },
+    {
+      "operation_ids": [
+        "T-ROTATE",
+        "H-ROTATE"
+      ],
+      "condition": "Exact tire/seat compatibility and support plan before loosening; torque after grounding; record tire positions, pressures and learning pending separately."
+    },
+    {
+      "operation_ids": [
+        "T-PADS",
+        "T-ROTORS",
+        "T-CALIPER",
+        "T-BRAKE-MEASURE"
+      ],
+      "condition": "Toyota guide qualified technician for scheduled brake work; owner visual preview supplemental. Measured 30k milestones require actual pad/disc thickness and runout; ECB/EPB isolation for intrusive work, verify restoration."
+    },
+    {
+      "operation_ids": [
+        "H-PADS",
+        "H-ROTORS",
+        "H-CALIPER"
+      ],
+      "condition": "Honda B requires inner/outer pad and disc thickness, damage/cracks and caliper damage/leaks/mounting bolt tightness. Inaccessible/advanced checks must remain pending until shop completes. No bolt removal solely to inspect."
+    },
+    {
+      "operation_ids": [
+        "T-BRAKE-HOSE",
+        "T-BRAKE-LINE",
+        "H-BRAKE-HOSE",
+        "H-BRAKE-LINE"
+      ],
+      "condition": "Set steering before inspection, inspect complete length/circumference with light/mirror, clips and unions; no hydraulic opening solely for inspection; professional hidden access/unsafe defects."
+    },
+    {
+      "operation_ids": [
+        "T-BRAKE-LEVEL"
+      ],
+      "condition": "Ordinary OFF observation per owner; no blind MAX top-up. Factory level setting uses IG/Zero Down or IG/support-line method; qualified evaluation if low/uncertain."
+    },
+    {
+      "operation_ids": [
+        "T-BRAKE-PEDAL",
+        "T-BRAKE-FUNCTION",
+        "T-PARK-BRAKE",
+        "H-PARK-BRAKE"
+      ],
+      "condition": "Stationary grounded secure checks before any ordinary movement; no unsafe grade/road test, professional formal pedal/holding checks when required."
+    },
+    {
+      "operation_ids": [
+        "T-OIL",
+        "T-OIL-FILTER",
+        "T-OIL-LEVEL"
+      ],
+      "condition": "Toyota scheduled oil and filter together; new washer, 40 N·m, filter SST/method; exact oil certification by build date; qualified Techstream inspection mode leak check then warm hybrid OFF >5 min on level ground; no unsupported running access."
+    },
+    {
+      "operation_ids": [
+        "H-OIL",
+        "H-OIL-FILTER",
+        "H-OIL-LEVEL"
+      ],
+      "condition": "Honda owner directs authorized dealer; A oil only, B oil+filter, annual exception oil alone. New washer 40 N·m, filter bypass and 12 N·m or 3/4 turn. Engine run >3 min, warning off within 5s, leak then warm-off >3min level. Off-cycle HDS reset."
+    },
+    {
+      "operation_ids": [
+        "T-RACK",
+        "T-RACK-BOOT",
+        "T-TIE-ROD",
+        "T-STEERING-WHEEL"
+      ],
+      "condition": "Chassis steering check includes free play, no end play, intact boots/clamps and housing. READY cabin free-play check separate from engine-OFF underbody access; qualified technician for hidden/movement checks. Toyota max 30 mm, owner less than 30."
+    },
+    {
+      "operation_ids": [
+        "H-RACK",
+        "H-RACK-BOOT",
+        "H-TIE-ROD"
+      ],
+      "condition": "B linkage check includes column and gear mounts, steering joints, end locknuts and ball joints/boots from GHH431082. Supplementary Honda 0–10 mm rotational play, not Toyota 30; qualified safe state. No routine disassembly/retorque."
+    },
+    {
+      "operation_ids": [
+        "T-BALL-JOINT",
+        "H-BALL-JOINT"
+      ],
+      "condition": "Separate formal source-specific test from visual preview; Toyota 24607 partially loaded 0 mm/180–200 mm blocks and alternate 27133 >=294 N hand movement; Honda 18159 strong-shaking front wheel-off method. Qualified setup only."
+    },
+    {
+      "operation_ids": [
+        "T-CV-BOOT",
+        "H-CV-BOOT"
+      ],
+      "condition": "Record all FWD 4 or AWD 8 boots and bands; no powered rotation. Honda 18205 qualified front manual play check and shaft/joint condition; hidden areas remain pending."
+    },
+    {
+      "operation_ids": [
+        "H-SUSPENSION",
+        "H-SUSPENSION-ARM",
+        "H-SUSPENSION-LINK",
+        "H-SUSPENSION-SPRING",
+        "H-SUSPENSION-STRUT"
+      ],
+      "condition": "B designated hardware tightness and boot condition, exact front/AWD rear diagrams; no universal retorque or spring/damper disassembly; removed-unit diagnostic only if abnormal."
+    },
+    {
+      "operation_ids": [
+        "T-EXHAUST",
+        "H-EXHAUST"
+      ],
+      "condition": "Cold, supported visual check; Toyota guide requires separate grounded outdoor running-engine listening check with engine actually running; never READY underbody. Honda required mounting tightness and leak check."
+    },
+    {
+      "operation_ids": [
+        "T-FUEL-LINES",
+        "H-FUEL-LINES",
+        "T-FUEL-CAP",
+        "T-TANK-BAND",
+        "T-VAPOR-HOSE"
+      ],
+      "condition": "No ignition sources, no intrusive fuel service; record inaccessible required sections. Suspected fuel leakage means do not start/drive."
+    },
+    {
+      "operation_ids": [
+        "T-FASTENERS"
+      ],
+      "condition": "Special-condition scheduled seat/primary suspension member retaining fasteners only; exact build and diagram before torque, no loosening structural hardware."
+    },
+    {
+      "operation_ids": [
+        "T-TRANS-LEAK",
+        "H-TRANS-LEAK"
+      ],
+      "condition": "Leak inspection separate from fluid level/condition and replacement; Honda AWD front CVT/transfer and rear diff separate; no opening plugs."
+    },
+    {
+      "operation_ids": [
+        "T-COOL-LEVEL",
+        "T-INV-LEVEL",
+        "H-COOL-LEVEL"
+      ],
+      "condition": "Separate cold reservoir markings, correct premix, actual condition and leak observation; Toyota both freezing points required, no pass from level alone. Pressure testing separate qualified task."
+    },
+    {
+      "operation_ids": [
+        "T-COOL-HOSE",
+        "H-COOL-HOSE",
+        "T-RADIATOR",
+        "H-RADIATOR",
+        "H-BELT"
+      ],
+      "condition": "Cold OFF, do not reach fans/belt or force access. Toyota condenser/radiator formal clogging check may require qualified duct/air cleaner removal; Honda belt pointer A within B and cracks/damage replacement."
+    },
+    {
+      "operation_ids": [
+        "T-ENGINE-COOLANT",
+        "T-INVERTER-COOLANT",
+        "H-ENGINE-COOLANT"
+      ],
+      "condition": "Different circuits and drain/refill/bleed methods; qualified required Toyota pressure test, Honda fan cycles and leak check. No hot cap; actual configuration and cold final level; no reset before complete."
+    },
+    {
+      "operation_ids": [
+        "H-BRAKE-FLUID"
+      ],
+      "condition": "Normal LF/RF/RR/LR bleed, fresh Honda DOT3, never dry, no pressure feed plus pedal, 8.5 N·m bleed screws, final firm pedal/leak/warning checks; special rear work separate."
+    },
+    {
+      "operation_ids": [
+        "T-TRANS-FLUID"
+      ],
+      "condition": "Three complete drain/refill cycles, two 30 s inspection-mode circulation intervals, ±1° level lift, new final washers, 0–10 mm direct level and mandatory post-driving recheck."
+    },
+    {
+      "operation_ids": [
+        "H-TRANS-FLUID",
+        "H-CVT-LEVEL"
+      ],
+      "condition": "Dealer only; HCF-2, actual selector, immediate gradual-drip check after sequence; temporary closure/refill/recheck loop; idle-stop pump bleed if fitted; no nominal fill-only completion."
+    },
+    {
+      "operation_ids": [
+        "H-DIFF-FLUID",
+        "H-DIFF-LEVEL"
+      ],
+      "condition": "AWD rear differential DPSF-II, level at opening bottom, 47 N·m final plugs with new washers; code B dirty/burnt replacement and leak repair if low; code 6 qualified dynamic check."
+    },
+    {
+      "operation_ids": [
+        "T-PLUGS"
+      ],
+      "condition": "Fully OFF/cool hybrid, verify both production date learning triggers; qualified Techstream when applicable."
+    },
+    {
+      "operation_ids": [
+        "H-PLUGS",
+        "H-VALVE-CLEARANCE",
+        "H-VALVE-ADJUST"
+      ],
+      "condition": "Code 4 both plugs and all valve clearance; required right front wheel/undercover and timing access; cold HDS ECT1, qualified sealant cure before run; noise exception does not independently permit resetting another code."
+    },
+    {
+      "operation_ids": [
+        "H-IDLE"
+      ],
+      "condition": "160k formal grounded HDS test with no-load and high-load conditions; conditional PCM idle learn and recheck."
+    }
+  ]
+}

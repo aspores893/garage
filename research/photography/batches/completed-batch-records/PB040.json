@@ -1,0 +1,80 @@
+{
+  "batch_id": "PB040",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-WASHER-PHOTO-LOC",
+    "T-WASHER-PHOTO-ACCESS",
+    "T-WASHER-PHOTO-OK",
+    "T-WASHER-PHOTO-WARN",
+    "T-WASHER-PHOTO-BAD",
+    "T-WASHER-PHOTO-DETAIL1",
+    "H-WASHER-PHOTO-LOC",
+    "H-WASHER-PHOTO-ACCESS",
+    "H-WASHER-PHOTO-OK",
+    "H-WASHER-PHOTO-WARN",
+    "H-WASHER-PHOTO-BAD",
+    "H-WASHER-PHOTO-DETAIL1"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0338",
+    "PR0339",
+    "PR0340",
+    "PR0341",
+    "PR0342",
+    "PR0343",
+    "PR0344"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-WASHER-PHOTO-LOC",
+      "gap": "Reference available but complete instructional context not confirmed."
+    },
+    {
+      "requirement_id": "T-WASHER-PHOTO-ACCESS",
+      "gap": "Reference available but complete instructional context not confirmed."
+    },
+    {
+      "requirement_id": "T-WASHER-PHOTO-OK",
+      "gap": "Broad spray example visible; durable primary source showing full windshield coverage and no leaks still preferred."
+    },
+    {
+      "requirement_id": "T-WASHER-PHOTO-BAD",
+      "gap": "No still photograph establishes loss of spray under actuation and impaired visibility; owner observation or verified video needed. Avoid staged unsafe driving."
+    },
+    {
+      "requirement_id": "T-WASHER-PHOTO-DETAIL1",
+      "gap": "Reference available but complete instructional context not confirmed."
+    },
+    {
+      "requirement_id": "H-WASHER-PHOTO-LOC",
+      "gap": "Generation-correct video and exact owner manual located; installed cap photo not independently verified."
+    },
+    {
+      "requirement_id": "H-WASHER-PHOTO-ACCESS",
+      "gap": "Reference available but complete instructional context not confirmed."
+    },
+    {
+      "requirement_id": "H-WASHER-PHOTO-OK",
+      "gap": "Broad spray example visible; durable primary source showing full windshield coverage and no leaks still preferred."
+    },
+    {
+      "requirement_id": "H-WASHER-PHOTO-BAD",
+      "gap": "No still photograph establishes loss of spray under actuation and impaired visibility; owner observation or verified video needed. Avoid staged unsafe driving."
+    },
+    {
+      "requirement_id": "H-WASHER-PHOTO-DETAIL1",
+      "gap": "Reference available but complete instructional context not confirmed."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

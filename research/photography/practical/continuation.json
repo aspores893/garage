@@ -1,0 +1,18 @@
+{
+  "next_batch": null,
+  "pending": [],
+  "completed": [
+    "PF01",
+    "PF02",
+    "PF03",
+    "PF04",
+    "PF05",
+    "PF06",
+    "PF07",
+    "PF08",
+    "PF09",
+    "PF10"
+  ],
+  "accepted_reference_count": 454,
+  "candidate_count": 129
+}

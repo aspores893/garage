@@ -1,0 +1,305 @@
+{
+  "title": "Fuel lines and connections",
+  "group": 3,
+  "location": "Fuel tank to engine along underbody, accessible hard tubes, flexible hose sections and clamps/connections; US/Canada GHH427935/936 A/B clamp geometry.",
+  "tools": "Light; inspection mirror; exact component diagrams; Approved access/support per H-LIFT",
+  "steps": [
+    "Identify tank-to-engine tube/hose route, connectors and clips using exact diagram; distinguish brake lines and EVAP hoses.",
+    "Park securely, engine/hybrid fully OFF, allow hot components to cool. Use approved support or shop lift if access beneath vehicle is necessary. Eliminate ignition sources; no flame, smoking, sparks or close sniffing. If leak/strong fuel odor, do not start.",
+    "Inspect accessible lines, bends and joints for wetness, corrosion, cracks, rubbing, deformation and loose/deteriorated connections. Check proper hose clamp location/tightness and aligned marks/no clearance where diagram specifies; do not disturb quick connectors.",
+    "Refer hidden connections, damage or suspected leakage to technician; intrusive pressure/leak test and connection tightening only if required using exact service method. Do not run engine to investigate fuel leaks yourself.",
+    "Record observed route segments, connection condition and unavailable areas. Do not drive/start with suspected fuel leakage; arrange safe tow."
+  ],
+  "acceptable": "Dry secure lines",
+  "developing": "Coating wear, corrosion, loose clip",
+  "stop": "Fuel odor with leak, wet fuel or crushed line: do not start; tow",
+  "measurement": "Qualitative condition and correct connection/clamp security; no generic torque or pressure test.",
+  "unresolved": "Qualified safe access for hidden/underside checks; no jack-only work. Fuel odor/leak or questionable connection: qualified fuel system evaluation; no opening or pressure cycling during routine owner inspection.",
+  "kind": "inspection",
+  "suitability": "Owner accessible check; qualified access, measurement or correction where necessary.",
+  "consumables": "No routine replacement parts for inspection; repair only after diagnosis.",
+  "access": "Park securely, engine/hybrid fully OFF, allow hot components to cool. Use approved support or shop lift if access beneath vehicle is necessary.",
+  "id": "H-FUEL-LINES-P01",
+  "operation_id": "H-FUEL-LINES",
+  "component_id": "H-FUEL-LINES-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OFFLINE-20364",
+    "H-OFFLINE-17445"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-20364. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B09_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+  "schedule": {
+    "codes": [
+      "B"
+    ],
+    "has_exception": false,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "Honda US B fuel lines/connections."
+  },
+  "purpose": "Fuel lines and connections to maintain intended function and document condition or completed service.",
+  "preparation": "Locate fuel lines and connections from the linked vehicle-specific diagram; cool/OFF and safely secure before inspection.",
+  "final_checks": [
+    "Required inspection resolved or pending."
+  ],
+  "common_mistakes": [
+    "Water or road grime may mimic leak; do not smell close to fitting",
+    "Treating unobserved areas as satisfactory",
+    "Performing removal or tightening not required for inspection"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "H-FUEL-LINES-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "No sparks/flames/smoking; engine OFF and cool. Inspect accessible lines and hoses for damage, deterioration and leakage. Check clamps positioned and secure, hose marks aligned and hoses fully seated.",
+    "US routing diagrams GHH427935 and GHH427936 identify specific lines. Do not disturb direct-injection fuel fittings; suspected leak requires professional pressure/leak-detector procedure."
+  ],
+  "guided_steps": [
+    {
+      "action": "Identify tank-to-engine tube/hose route, connectors and clips using exact diagram; distinguish brake lines and EVAP hoses.",
+      "phase": "inspection",
+      "tool": "Light; diagram",
+      "id": "H-FUEL-LINES-P01-STEP-01",
+      "component_id": "H-FUEL-LINES-C01",
+      "location": "Fuel tank to engine along underbody, accessible hard tubes, flexible hose sections and clamps/connections; US/Canada GHH427935/936 A/B clamp geometry.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-20364"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-FUEL-LINES-PHOTO-LOC"
+      ],
+      "completion_check": "Applicable fuel routing identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Exhaust catalytic converter, shields, pipes and muffler damage/leaks/tightness; fuel lines and connections cracks, deterioration, loose connections; fluid levels and condition."
+        },
+        {
+          "source_id": "H-OFFLINE-20364",
+          "section": "US/Canada GHH427935/936, fuel line inspection",
+          "finding": "Correct hose clamp position/tightness; marks alignment and no hose-to-pipe clearance; flammable fuel; intrusive leak investigation separate from routine visual inspection."
+        }
+      ]
+    },
+    {
+      "action": "Park securely, engine/hybrid fully OFF, allow hot components to cool. Use approved support or shop lift if access beneath vehicle is necessary. Eliminate ignition sources; no flame, smoking, sparks or close sniffing. If leak/strong fuel odor, do not start.",
+      "phase": "safety_gate",
+      "prerequisites": [
+        "H-LIFT"
+      ],
+      "id": "H-FUEL-LINES-P01-STEP-02",
+      "component_id": "H-FUEL-LINES-C01",
+      "location": "Fuel tank to engine along underbody, accessible hard tubes, flexible hose sections and clamps/connections; US/Canada GHH427935/936 A/B clamp geometry.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-20364"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Approved support",
+      "completion_check": "Safe access, no fuel leak emergency.",
+      "precaution": "Park securely, engine/hybrid fully OFF, allow hot components to cool. Use approved support or shop lift if access beneath vehicle is necessary. Eliminate ignition sources; no flame, smoking, sparks or close sniffing. If leak/strong fuel odor, do not start.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Exhaust catalytic converter, shields, pipes and muffler damage/leaks/tightness; fuel lines and connections cracks, deterioration, loose connections; fluid levels and condition."
+        },
+        {
+          "source_id": "H-OFFLINE-20364",
+          "section": "US/Canada GHH427935/936, fuel line inspection",
+          "finding": "Correct hose clamp position/tightness; marks alignment and no hose-to-pipe clearance; flammable fuel; intrusive leak investigation separate from routine visual inspection."
+        }
+      ]
+    },
+    {
+      "action": "Inspect accessible lines, bends and joints for wetness, corrosion, cracks, rubbing, deformation and loose/deteriorated connections. Check proper hose clamp location/tightness and aligned marks/no clearance where diagram specifies; do not disturb quick connectors.",
+      "phase": "inspection",
+      "tool": "Light; mirror",
+      "record_fields": [
+        "component_position",
+        "condition",
+        "observed_area"
+      ],
+      "id": "H-FUEL-LINES-P01-STEP-03",
+      "component_id": "H-FUEL-LINES-C01",
+      "location": "Fuel tank to engine along underbody, accessible hard tubes, flexible hose sections and clamps/connections; US/Canada GHH427935/936 A/B clamp geometry.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-20364"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-FUEL-LINES-PHOTO-ACCESS",
+        "T-FUEL-LINES-PHOTO-BAD",
+        "T-FUEL-LINES-PHOTO-WARN"
+      ],
+      "completion_check": "Visible routing/connection condition recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Exhaust catalytic converter, shields, pipes and muffler damage/leaks/tightness; fuel lines and connections cracks, deterioration, loose connections; fluid levels and condition."
+        },
+        {
+          "source_id": "H-OFFLINE-20364",
+          "section": "US/Canada GHH427935/936, fuel line inspection",
+          "finding": "Correct hose clamp position/tightness; marks alignment and no hose-to-pipe clearance; flammable fuel; intrusive leak investigation separate from routine visual inspection."
+        }
+      ]
+    },
+    {
+      "action": "Refer hidden connections, damage or suspected leakage to technician; intrusive pressure/leak test and connection tightening only if required using exact service method. Do not run engine to investigate fuel leaks yourself.",
+      "phase": "decision",
+      "record_fields": [
+        "unobserved_reason",
+        "disposition"
+      ],
+      "id": "H-FUEL-LINES-P01-STEP-04",
+      "component_id": "H-FUEL-LINES-C01",
+      "location": "Fuel tank to engine along underbody, accessible hard tubes, flexible hose sections and clamps/connections; US/Canada GHH427935/936 A/B clamp geometry.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-20364"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Qualified fuel-system service",
+      "completion_check": "Deficiency and follow-up recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Exhaust catalytic converter, shields, pipes and muffler damage/leaks/tightness; fuel lines and connections cracks, deterioration, loose connections; fluid levels and condition."
+        },
+        {
+          "source_id": "H-OFFLINE-20364",
+          "section": "US/Canada GHH427935/936, fuel line inspection",
+          "finding": "Correct hose clamp position/tightness; marks alignment and no hose-to-pipe clearance; flammable fuel; intrusive leak investigation separate from routine visual inspection."
+        }
+      ]
+    },
+    {
+      "action": "Record observed route segments, connection condition and unavailable areas. Do not drive/start with suspected fuel leakage; arrange safe tow.",
+      "phase": "verification",
+      "id": "H-FUEL-LINES-P01-STEP-05",
+      "component_id": "H-FUEL-LINES-C01",
+      "location": "Fuel tank to engine along underbody, accessible hard tubes, flexible hose sections and clamps/connections; US/Canada GHH427935/936 A/B clamp geometry.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OFFLINE-20364"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "Required inspection resolved or pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Exhaust catalytic converter, shields, pipes and muffler damage/leaks/tightness; fuel lines and connections cracks, deterioration, loose connections; fluid levels and condition."
+        },
+        {
+          "source_id": "H-OFFLINE-20364",
+          "section": "US/Canada GHH427935/936, fuel line inspection",
+          "finding": "Correct hose clamp position/tightness; marks alignment and no hose-to-pipe clearance; flammable fuel; intrusive leak investigation separate from routine visual inspection."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Light; inspection mirror; exact component diagrams",
+      "Approved access/support per H-LIFT"
+    ],
+    "optional": [
+      "camera"
+    ],
+    "formal_measurement_only": [
+      "Qualified safe access for hidden/underside checks; no jack-only work. Fuel odor/leak or questionable connection: qualified fuel system evaluation; no opening or pressure cycling during routine owner inspection."
+    ],
+    "verify_on_vehicle": [
+      "Actual component layout/access, exact hardware/variant if applicable."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "component_position",
+    "observed_area",
+    "condition",
+    "unobserved_reason",
+    "disposition"
+  ],
+  "service_paths": {
+    "owner": "Accessible visual condition only.",
+    "professional": "Original factory technique, including any formal play measurement, retained in prior_source_reviewed_steps."
+  },
+  "condition_assessment": {
+    "normal": "Dry intact routing",
+    "acceptable_wear": "Surface dust",
+    "developing_or_attention": "Loose clip or coating loss",
+    "prompt_professional": "Suspected damaged routing; shop",
+    "do_not_drive": "Fuel leak or strong unexplained fuel odor; do not start, arrange tow",
+    "misleading_appearances": "Water or road grime may mimic leak; do not smell close to fitting",
+    "inspection_limitations": "Qualified safe access for hidden/underside checks; no jack-only work. Fuel odor/leak or questionable connection: qualified fuel system evaluation; no opening or pressure cycling during routine owner inspection.",
+    "status": "B09 exact routine criteria reviewed; qualitative educational cues not numeric factory limits."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "H-FUEL-LINES-PHOTO-ACCESS",
+    "H-FUEL-LINES-PHOTO-DETAIL1",
+    "H-FUEL-LINES-PHOTO-LOC",
+    "H-FUEL-LINES-PHOTO-OK",
+    "T-FUEL-LINES-PHOTO-BAD",
+    "T-FUEL-LINES-PHOTO-WARN"
+  ],
+  "completion_pass_status": "B09 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "component_position",
+      "observed_area",
+      "condition",
+      "unobserved_reason",
+      "disposition"
+    ],
+    "required_outcome": "All required actual checks recorded; missing access or required formal check remains pending.",
+    "final_checks": [
+      "Required inspection resolved or pending."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

@@ -1,0 +1,430 @@
+{
+  "title": "Engine oil filter replacement",
+  "group": 2,
+  "location": "Spin-on filter on lower engine oil housing, accessible through engine oil service lid; SST 09228-06502; confirm physical identity through service access.",
+  "tools": "Correct cup wrench, drain pan, torque wrench if required",
+  "steps": [
+    "Confirm filter part, gasket and SST 09228-06502 or verified equivalent. Use safe support and engine OFF, open oil service access, place drain pan under filter.",
+    "Loosen filter counterclockwise with fitted wrench; unscrew by hand, support filter and catch residual oil. Avoid damaging mounting surface.",
+    "Inspect seating face for old gasket; remove it if stuck, wipe clean without scratching.",
+    "Inspect new filter threads and gasket, lightly oil gasket with clean approved engine oil.",
+    "Hand-thread new filter until gasket first contacts seat; stop if binding or cross-thread.",
+    "Tighten by 17.5 N·m or 3/4 turn if torque wrench access insufficient. Use SST; choose torque if space permits, else 3/4 turn. Confirm compatible aftermarket instructions. Do not apply both methods.",
+    "Refill and complete T-OIL running leak and final level checks. Do not call filter complete solely because dry before starting. Restore lid and recycle old filter."
+  ],
+  "acceptable": "Dry joint, correct filter",
+  "developing": "Old gasket sticks, damaged seal or debris",
+  "stop": "Double gasket, stripped threads, leakage; stop engine immediately",
+  "measurement": "17.5 N·m or 3/4 turn if torque wrench access insufficient; after gasket contact, alternative methods, not cumulative.",
+  "unresolved": "Actual filter part and wrench fit, compatible replacement instructions.; Safe running leak-check and support capability per T-OIL.",
+  "kind": "replacement",
+  "suitability": "Intermediate conditional on oil-service safety and leak-check capability",
+  "consumables": "VIN-compatible spin-on filter with new gasket; clean approved engine oil.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "T-OIL-FILTER-P01",
+  "operation_id": "T-OIL-FILTER",
+  "component_id": "T-OIL-FILTER-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "T-OIL",
+    "GEN",
+    "T-OFFLINE-24633",
+    "T-OFFLINE-24635",
+    "T-OM",
+    "T-OFFLINE-26989"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: T-OFFLINE-24633, T-OFFLINE-24635. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B06_completed_with_external_dependencies",
+  "execution_readiness": "conditional_on_verified_support_and_engine_run_check",
+  "schedule": {
+    "fixed_milestones_miles": [
+      10000,
+      20000,
+      30000,
+      40000,
+      50000,
+      60000,
+      70000,
+      80000,
+      90000,
+      100000,
+      110000,
+      120000
+    ],
+    "conditional_branches": [
+      "dirt_dust",
+      "extensive_idling_or_low_speed",
+      "heavy_load",
+      "previous_oil_not_0W16",
+      "short_trips_under_5mi_below_32F"
+    ],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "Oil AND filter at 10k/12mo multiples; 5k/6mo additional replacement per guide primary listed severe conditions or prior oil not 0W-16. Temporary 0W-20 if unavailable; replace with 0W-16 next change. Reset every completed 5k maintenance per guide, not only oil changes."
+  },
+  "purpose": "Engine oil filter replacement to maintain intended function and document condition or completed service.",
+  "preparation": "Correct filter, cup/wrench fit, engine off, oil catch pan, verified access. Normally share the oil-drain session.",
+  "final_checks": [
+    "No running leak, final level correct and access restored."
+  ],
+  "common_mistakes": [
+    "Double gasket",
+    "Dry seal",
+    "Cross-threading",
+    "Overtightening after already applying torque",
+    "Removing filter feed pipe"
+  ],
+  "specification_ids": [
+    "T-OIL-FILTER-SPEC-1"
+  ],
+  "inspection_criteria_id": "T-OIL-FILTER-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Confirm build-date branch and 0W-16 grade from owner manual; vehicle OFF, safe level support. Remove four screws and center No.4 undercover. Remove filler cap, drain oil, clean plug, fit new gasket and torque 40 N·m.",
+    "If replacing filter, use SST 09228-06502 or confirmed equivalent; verify old gasket removed, clean mounting surface and oil new gasket. Hand-thread until contact, torque 17.5 N·m or 3/4 turn if torque wrench space insufficient.",
+    "Refill reference 4.5 L with filter or 4.2 L without; 5.4 L dry fill not a service amount. Fit cap. Factory leak test uses Techstream Hybrid Control inspection mode, engine running, then dipstick check; never work near active rotating parts.",
+    "Shut vehicle OFF; verify dipstick and leak-free condition; fit cover with four screws; reset maintenance reminder only after represented work complete."
+  ],
+  "guided_steps": [
+    {
+      "action": "Confirm filter part, gasket and SST 09228-06502 or verified equivalent. Use safe support and engine OFF, open oil service access, place drain pan under filter.",
+      "phase": "preparation",
+      "tool": "Matching filter wrench; drain pan; approved support",
+      "id": "T-OIL-FILTER-P01-STEP-01",
+      "component_id": "T-OIL-FILTER-C01",
+      "location": "Spin-on filter on lower engine oil housing, accessible through engine oil service lid; SST 09228-06502; confirm physical identity through service access.",
+      "source_ids": [
+        "T-OFFLINE-24633",
+        "T-OFFLINE-24635",
+        "T-OM"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-OIL-FILTER-PHOTO-ACCESS",
+        "T-OIL-FILTER-PHOTO-LOC"
+      ],
+      "completion_check": "Correct filter and access confirmed.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24633",
+          "section": "10/2020–08/2021 replacement; GTY753717",
+          "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+        },
+        {
+          "source_id": "T-OFFLINE-24635",
+          "section": "08/2021–08/2023 replacement; GTY753717",
+          "finding": "Same procedure, torques and volumes; 0W-16 ILSAC GF-6B for later production. Confirm build-date applicability."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp443–446,559",
+          "finding": "Engine compartment diagram, warm engine hybrid OFF on level ground >5 min, dipstick and cap; low-to-full 1.5 L; 0W-16 API SN/RC, temporary 0W-20 if unavailable then 0W-16 at next change; 4.5/4.2 L with/without filter; no overfill; recycle safely."
+        }
+      ]
+    },
+    {
+      "action": "Loosen filter counterclockwise with fitted wrench; unscrew by hand, support filter and catch residual oil. Avoid damaging mounting surface.",
+      "phase": "action",
+      "tool": "Filter wrench; drain pan",
+      "precaution": "Hot oil and filter can burn; keep face away from drain.",
+      "id": "T-OIL-FILTER-P01-STEP-02",
+      "component_id": "T-OIL-FILTER-C01",
+      "location": "Spin-on filter on lower engine oil housing, accessible through engine oil service lid; SST 09228-06502; confirm physical identity through service access.",
+      "source_ids": [
+        "T-OFFLINE-24633",
+        "T-OFFLINE-24635"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "completion_check": "Old filter removed without damaging housing.",
+      "prerequisites": [],
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24633",
+          "section": "10/2020–08/2021 replacement; GTY753717",
+          "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+        },
+        {
+          "source_id": "T-OFFLINE-24635",
+          "section": "08/2021–08/2023 replacement; GTY753717",
+          "finding": "Same procedure, torques and volumes; 0W-16 ILSAC GF-6B for later production. Confirm build-date applicability."
+        }
+      ]
+    },
+    {
+      "action": "Inspect seating face for old gasket; remove it if stuck, wipe clean without scratching.",
+      "phase": "inspection",
+      "tool": "Clean lint-free cloth",
+      "completion_check": "No old gasket or debris on sealing surface.",
+      "id": "T-OIL-FILTER-P01-STEP-03",
+      "component_id": "T-OIL-FILTER-C01",
+      "location": "Spin-on filter on lower engine oil housing, accessible through engine oil service lid; SST 09228-06502; confirm physical identity through service access.",
+      "source_ids": [
+        "T-OFFLINE-24633",
+        "T-OFFLINE-24635"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-OIL-FILTER-PHOTO-DETAIL1"
+      ],
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24633",
+          "section": "10/2020–08/2021 replacement; GTY753717",
+          "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+        },
+        {
+          "source_id": "T-OFFLINE-24635",
+          "section": "08/2021–08/2023 replacement; GTY753717",
+          "finding": "Same procedure, torques and volumes; 0W-16 ILSAC GF-6B for later production. Confirm build-date applicability."
+        }
+      ]
+    },
+    {
+      "action": "Inspect new filter threads and gasket, lightly oil gasket with clean approved engine oil.",
+      "phase": "preparation",
+      "tool": "New compatible filter; clean oil",
+      "id": "T-OIL-FILTER-P01-STEP-04",
+      "component_id": "T-OIL-FILTER-C01",
+      "location": "Spin-on filter on lower engine oil housing, accessible through engine oil service lid; SST 09228-06502; confirm physical identity through service access.",
+      "source_ids": [
+        "T-OFFLINE-24633",
+        "T-OFFLINE-24635"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-OIL-FILTER-PHOTO-DETAIL2"
+      ],
+      "completion_check": "Seal and threads sound, gasket lightly oiled.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24633",
+          "section": "10/2020–08/2021 replacement; GTY753717",
+          "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+        },
+        {
+          "source_id": "T-OFFLINE-24635",
+          "section": "08/2021–08/2023 replacement; GTY753717",
+          "finding": "Same procedure, torques and volumes; 0W-16 ILSAC GF-6B for later production. Confirm build-date applicability."
+        }
+      ]
+    },
+    {
+      "action": "Hand-thread new filter until gasket first contacts seat; stop if binding or cross-thread.",
+      "phase": "action",
+      "tool": "Hand",
+      "id": "T-OIL-FILTER-P01-STEP-05",
+      "component_id": "T-OIL-FILTER-C01",
+      "location": "Spin-on filter on lower engine oil housing, accessible through engine oil service lid; SST 09228-06502; confirm physical identity through service access.",
+      "source_ids": [
+        "T-OFFLINE-24633",
+        "T-OFFLINE-24635"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "completion_check": "Gasket first contact achieved without binding.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24633",
+          "section": "10/2020–08/2021 replacement; GTY753717",
+          "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+        },
+        {
+          "source_id": "T-OFFLINE-24635",
+          "section": "08/2021–08/2023 replacement; GTY753717",
+          "finding": "Same procedure, torques and volumes; 0W-16 ILSAC GF-6B for later production. Confirm build-date applicability."
+        }
+      ]
+    },
+    {
+      "action": "Tighten by 17.5 N·m or 3/4 turn if torque wrench access insufficient. Use SST; choose torque if space permits, else 3/4 turn. Confirm compatible aftermarket instructions. Do not apply both methods.",
+      "phase": "measurement",
+      "tool": "Filter wrench; suitable low-range torque wrench or marked rotation",
+      "specification_ids": [
+        "T-OIL-FILTER-SPEC-1"
+      ],
+      "source_ids": [
+        "T-OFFLINE-24633",
+        "T-OFFLINE-24635"
+      ],
+      "id": "T-OIL-FILTER-P01-STEP-06",
+      "component_id": "T-OIL-FILTER-C01",
+      "location": "Spin-on filter on lower engine oil housing, accessible through engine oil service lid; SST 09228-06502; confirm physical identity through service access.",
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "photo_requirement_ids": [
+        "T-OIL-FILTER-PHOTO-ACTION"
+      ],
+      "completion_check": "Selected method and torque/turn recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24633",
+          "section": "10/2020–08/2021 replacement; GTY753717",
+          "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+        },
+        {
+          "source_id": "T-OFFLINE-24635",
+          "section": "08/2021–08/2023 replacement; GTY753717",
+          "finding": "Same procedure, torques and volumes; 0W-16 ILSAC GF-6B for later production. Confirm build-date applicability."
+        }
+      ]
+    },
+    {
+      "action": "Refill and complete T-OIL running leak and final level checks. Do not call filter complete solely because dry before starting. Restore lid and recycle old filter.",
+      "phase": "verification",
+      "prerequisites": [
+        "T-OIL",
+        "T-OIL-LEVEL"
+      ],
+      "id": "T-OIL-FILTER-P01-STEP-07",
+      "component_id": "T-OIL-FILTER-C01",
+      "location": "Spin-on filter on lower engine oil housing, accessible through engine oil service lid; SST 09228-06502; confirm physical identity through service access.",
+      "source_ids": [
+        "T-OFFLINE-24633",
+        "T-OFFLINE-24635",
+        "T-OM"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Oil-service equipment",
+      "completion_check": "No running leak, final level correct and access restored.",
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24633",
+          "section": "10/2020–08/2021 replacement; GTY753717",
+          "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+        },
+        {
+          "source_id": "T-OFFLINE-24635",
+          "section": "08/2021–08/2023 replacement; GTY753717",
+          "finding": "Same procedure, torques and volumes; 0W-16 ILSAC GF-6B for later production. Confirm build-date applicability."
+        },
+        {
+          "source_id": "T-OFFLINE-24633",
+          "section": "10/2020–08/2021 replacement; GTY753717",
+          "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp443–446,559",
+          "finding": "Engine compartment diagram, warm engine hybrid OFF on level ground >5 min, dipstick and cap; low-to-full 1.5 L; 0W-16 API SN/RC, temporary 0W-20 if unavailable then 0W-16 at next change; 4.5/4.2 L with/without filter; no overfill; recycle safely."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Verified support and oil service access",
+      "Compatible spin-on filter",
+      "Matching filter wrench (SST 09228-06502 or verified equivalent)",
+      "Clean approved oil, drain pan, cloth"
+    ],
+    "optional": [
+      "Calibrated low-range torque wrench"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [
+      "VIN-compatible filter, actual gasket and matching wrench; aftermarket instructions if applicable."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "filter_part",
+    "old_gasket_removed",
+    "installation_method",
+    "torque_or_turn",
+    "leak_check",
+    "part",
+    "old_seal_removed",
+    "new_seal_oiled",
+    "tightening_method",
+    "leak"
+  ],
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY",
+    "SHARED-WASTE"
+  ],
+  "active_photo_requirement_ids": [
+    "T-OIL-FILTER-PHOTO-ACCESS",
+    "T-OIL-FILTER-PHOTO-ACTION",
+    "T-OIL-FILTER-PHOTO-DETAIL1",
+    "T-OIL-FILTER-PHOTO-DETAIL2",
+    "T-OIL-FILTER-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "One new gasket seated, threads hand-started and filter tightened by specified method, no leak.",
+    "developing_or_attention": "Old gasket stuck or seal surface debris: clean before installation.",
+    "stop_or_professional": "Double gasket, cross-thread or running leak: stop engine and correct.",
+    "misleading_appearances": "Dry before startup not proof of seal under pressure.",
+    "inspection_limitations": "Verify installed filter compatibility and tightening instruction; no cumulative angle plus torque.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "part",
+      "old_seal_removed",
+      "new_seal_oiled",
+      "tightening_method",
+      "leak"
+    ]
+  },
+  "completion_pass_status": "B06 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "part",
+      "old_seal_removed",
+      "new_seal_oiled",
+      "tightening_method",
+      "leak",
+      "filter_part",
+      "old_gasket_removed",
+      "installation_method",
+      "torque_or_turn",
+      "leak_check"
+    ],
+    "required_outcome": "Actual required steps and measured final checks recorded; required leak/level test cannot be assumed.",
+    "final_checks": [
+      "No running leak, final level correct and access restored."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "T-OIL-FILTER-P01-STEP-06",
+      "T-OIL-FILTER-P01-STEP-07"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

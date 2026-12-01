@@ -1,0 +1,1331 @@
+[
+  {
+    "id": "PF01",
+    "title": "Wheel removal, rotation, lifting and support",
+    "operation_ids": [
+      "T-ROTATE",
+      "T-LIFT",
+      "H-ROTATE",
+      "H-LIFT",
+      "T-WHEEL-NUT"
+    ],
+    "objective": "Exact jack/stand contacts; wheel seating and safe sequence; do not use generic lift location.",
+    "targets": [
+      {
+        "id": "T-LIFT-PHOTO-LOC",
+        "subject": "Vehicle lifting and support location",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points. AXVH70 DIY gallery and/or relevant video candidate located; images not inspected. Factory diagram remains controlling."
+      },
+      {
+        "id": "T-LIFT-PHOTO-ACCESS",
+        "subject": "Vehicle lifting and support access or controls",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points. AXVH70 DIY gallery and/or relevant video candidate located; images not inspected. Factory diagram remains controlling."
+      },
+      {
+        "id": "T-LIFT-PHOTO-ACTION",
+        "subject": "Vehicle lifting and support key action or measurement",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Manufacturer diagram, not actual underbody photo. AXVH70 DIY gallery and/or relevant video candidate located; images not inspected. Factory diagram remains controlling."
+      },
+      {
+        "id": "T-LIFT-PHOTO-FRONT",
+        "subject": "front center floor-jack point",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Manufacturer diagram, not actual underbody photo. AXVH70 DIY gallery and/or relevant video candidate located; images not inspected. Factory diagram remains controlling."
+      },
+      {
+        "id": "T-LIFT-PHOTO-REAR",
+        "subject": "rear center floor-jack point",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Manufacturer diagram, not actual underbody photo. AXVH70 DIY gallery and/or relevant video candidate located; images not inspected. Factory diagram remains controlling."
+      },
+      {
+        "id": "T-LIFT-PHOTO-STAND",
+        "subject": "approved side support point and correct rubber attachment",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "No real stand or chock placement photo; use rated attachment and factory positions on level ground. AXVH70 DIY gallery and/or relevant video candidate located; images not inspected. Factory diagram remains controlling."
+      },
+      {
+        "id": "H-LIFT-PHOTO-LOC",
+        "subject": "Vehicle lifting and support location",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Professional lift illustration; not an actual stand saddle or central jack photo. Bulletin lists AWD EX/EX-L/SE/Touring; owner trim unknown. Target-generation AWD video and/or photo candidates located; actual approved saddle contact not inspected. Factory diagram remains controlling."
+      },
+      {
+        "id": "H-LIFT-PHOTO-ACCESS",
+        "subject": "Vehicle lifting and support access or controls",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Professional lift illustration; not an actual stand saddle or central jack photo. Bulletin lists AWD EX/EX-L/SE/Touring; owner trim unknown. Target-generation AWD video and/or photo candidates located; actual approved saddle contact not inspected. Factory diagram remains controlling."
+      },
+      {
+        "id": "H-LIFT-PHOTO-ACTION",
+        "subject": "Vehicle lifting and support key action or measurement",
+        "baseline_coverage": "Partially covered",
+        "gap": "Generic chock placement only; not an approved jack stand attachment or proof ground is level. Target-generation AWD video and/or photo candidates located; actual approved saddle contact not inspected. Factory diagram remains controlling."
+      },
+      {
+        "id": "H-LIFT-PHOTO-FRONT",
+        "subject": "front center floor-jack point",
+        "baseline_coverage": "Unverified candidate only",
+        "gap": "Relevant generation video, frames not inspected. Factory GHH428400 and GHH428399 remain controlling; do not infer central jacking point from differential. Target-generation AWD video and/or photo candidates located; actual approved saddle contact not inspected. Factory diagram remains controlling."
+      },
+      {
+        "id": "H-LIFT-PHOTO-REAR",
+        "subject": "rear center floor-jack point",
+        "baseline_coverage": "Unverified candidate only",
+        "gap": "Relevant generation video, frames not inspected. Factory GHH428400 and GHH428399 remain controlling; do not infer central jacking point from differential. Target-generation AWD video and/or photo candidates located; actual approved saddle contact not inspected. Factory diagram remains controlling."
+      },
+      {
+        "id": "H-LIFT-PHOTO-STAND",
+        "subject": "approved side support point and correct rubber attachment",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Professional lift illustration; not an actual stand saddle or central jack photo. Bulletin lists AWD EX/EX-L/SE/Touring; owner trim unknown. Target-generation AWD video and/or photo candidates located; actual approved saddle contact not inspected. Factory diagram remains controlling."
+      },
+      {
+        "id": "T-LIFT-PHOTO-FRONT-CENTER",
+        "subject": "Front central floor jack point",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Factory diagram and AXVH70 gallery caption; actual front view unavailable. E-Four under-cover photo excluded as not verified compatible."
+      },
+      {
+        "id": "T-LIFT-PHOTO-REAR-CENTER",
+        "subject": "Rear central floor jack bracket",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Factory diagram and AXVH70 gallery caption; actual rear view unavailable."
+      },
+      {
+        "id": "T-LIFT-PHOTO-SIDE-STANDS",
+        "subject": "Reinforced side stand contact and rubber saddle",
+        "baseline_coverage": "Partially covered",
+        "gap": "Same-platform rear quarter photograph provides orientation; stand saddle, rubber attachment and actual reinforced contact obscured."
+      },
+      {
+        "id": "T-WHEEL-NUT-PHOTO-LOC",
+        "subject": "Wheel nut presence and security — installed location",
+        "baseline_coverage": "Partially covered",
+        "gap": "Generic steel wheel example; not Toyota nut style or actual torque tool verification. Pair with grounded wrench photo; use verified vehicle torque."
+      },
+      {
+        "id": "T-ROTATE-PHOTO-DETAIL2",
+        "subject": "OEM lug nut seats and torque wrench star pattern",
+        "baseline_coverage": "Partially covered",
+        "gap": "Torque setting and tool calibration not visible; no OEM wheel seat identification."
+      },
+      {
+        "id": "H-ROTATE-PHOTO-DETAIL1",
+        "subject": "Honda nondirectional rear-cross-forward diagram",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Source page does not establish exact manual edition; corroborated by baseline and 2021 gas manual printed p603, https://www.manualslib.com/manual/3105665/Honda-Cr-V-2021.html?page=605. Diagram only."
+      },
+      {
+        "id": "H-ROTATE-PHOTO-DETAIL2",
+        "subject": "Directional tire same-side rotation and outside marking",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Source page does not establish exact manual edition; corroborated by baseline and 2021 gas manual printed p603, https://www.manualslib.com/manual/3105665/Honda-Cr-V-2021.html?page=605. Diagram only."
+      },
+      {
+        "id": "T-LIFT-PHOTO-DETAIL1",
+        "subject": "Front central floor jack point and rear central bracket",
+        "baseline_coverage": "Partially covered",
+        "gap": "Same-platform side stand orientation photograph plus factory diagram; front and rear candidate images inaccessible and actual contact unverified."
+      },
+      {
+        "id": "T-LIFT-PHOTO-DETAIL2",
+        "subject": "Reinforced side stand points vs unapproved underbody",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points."
+      },
+      {
+        "id": "T-LIFT-PHOTO-DETAIL3",
+        "subject": "Correct rubber attachment and chock placement",
+        "baseline_coverage": "Partially covered",
+        "gap": "Generic chock placement only; not an approved jack stand attachment or proof ground is level."
+      },
+      {
+        "id": "H-LIFT-PHOTO-DETAIL1",
+        "subject": "Front/rear central jacking brackets GHH428400",
+        "baseline_coverage": "Unverified candidate only",
+        "gap": "AWD-specific video and 03:49 stand chapter candidate; frames not inspected. Factory figures remain controlling."
+      },
+      {
+        "id": "H-LIFT-PHOTO-DETAIL2",
+        "subject": "Side stand support points GHH428399",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Professional lift illustration; not an actual stand saddle or central jack photo. Bulletin lists AWD EX/EX-L/SE/Touring; owner trim unknown."
+      }
+    ],
+    "retained_adequate_ids": [
+      "T-ROTATE-PHOTO-ACTION",
+      "H-ROTATE-PHOTO-ACTION",
+      "T-WHEEL-NUT-PHOTO-ACTION"
+    ],
+    "status": "completed with documented residual gaps",
+    "completion_notes": "No new approved exact lifting photograph. The Camry source profile explicitly identifies AXVH75 E-Four, not the owner FWD car. Honda 2020 AWD text guide describes locations but contains no photographs and includes unsafe/non-authoritative shortcuts; not an instruction source. Preserve factory diagrams as controlling. Two chapter/procedure candidates added."
+  },
+  {
+    "id": "PF02",
+    "title": "Tire condition and measurement",
+    "operation_ids": [
+      "T-PRESSURE",
+      "T-TPMS",
+      "T-TREAD",
+      "H-PRESSURE",
+      "H-TPMS",
+      "H-TREAD"
+    ],
+    "objective": "Use existing tread, wear and gauge photos; actual placards and configuration only; no repeat searches for adequately covered tread patterns.",
+    "targets": [
+      {
+        "id": "T-TPMS-PHOTO-ACTION",
+        "subject": "Tire pressure system initialization/calibration key action or measurement",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed."
+      },
+      {
+        "id": "H-TPMS-PHOTO-ACTION",
+        "subject": "Tire pressure system initialization/calibration key action or measurement",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Manufacturer screen illustrations; no actual initiation confirmation shown; return to menu is not proof that drive-cycle calibration has finished."
+      },
+      {
+        "id": "H-TPMS-PHOTO-COLOR-MENU",
+        "subject": "Color Audio driver information TPMS calibration menu",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Manufacturer screen illustrations, not photographs; no actual Calibration Started screen depicted, trim must be confirmed."
+      },
+      {
+        "id": "H-TPMS-PHOTO-DISPLAY-MENU",
+        "subject": "Display Audio TPMS Calibration menu",
+        "baseline_coverage": "Partially covered",
+        "gap": "2019 Canadian example; matches menu shown in US 2021 guide, but exact market/configuration and full initiation sequence not established; supplement only."
+      },
+      {
+        "id": "T-TPMS-PHOTO-DETAIL1",
+        "subject": "4.2 and 7 inch TPWS menu branches",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed."
+      },
+      {
+        "id": "T-TPMS-PHOTO-DETAIL2",
+        "subject": "Initialization warning flashes and completion display",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed."
+      },
+      {
+        "id": "H-TPMS-PHOTO-DETAIL1",
+        "subject": "Color audio and Display Audio calibration screens",
+        "baseline_coverage": "Partially covered",
+        "gap": "2019 Canadian example; matches menu shown in US 2021 guide, but exact market/configuration and full initiation sequence not established; supplement only."
+      },
+      {
+        "id": "H-TPMS-PHOTO-DETAIL2",
+        "subject": "Indirect TPMS calibration confirmation",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Manufacturer screen illustrations; no actual initiation confirmation shown; return to menu is not proof that drive-cycle calibration has finished."
+      },
+      {
+        "id": "T-PRESSURE-PHOTO-DETAIL1",
+        "subject": "Driver-door placard and cold pressure gauge at valve",
+        "baseline_coverage": "Requires actual vehicle photography",
+        "gap": "SE trim example, not LE; do not copy tire size or PSI. Actual owner placard needed to confirm targets."
+      },
+      {
+        "id": "H-PRESSURE-PHOTO-DETAIL1",
+        "subject": "Driver-door placard and cold pressure gauge at valve",
+        "baseline_coverage": "Requires actual vehicle photography",
+        "gap": "Gauge portion is generic; still need actual door placard photo. Gauge in bar; use correct units and verified cold targets; cold status not visually established."
+      }
+    ],
+    "retained_adequate_ids": [
+      "T-PRESSURE-PHOTO-LOC",
+      "T-PRESSURE-PHOTO-ACCESS",
+      "T-PRESSURE-PHOTO-ACTION",
+      "T-TPMS-PHOTO-LOC",
+      "T-TPMS-PHOTO-ACCESS",
+      "T-TREAD-PHOTO-LOC",
+      "T-TREAD-PHOTO-ACCESS",
+      "T-TREAD-PHOTO-OK",
+      "T-TREAD-PHOTO-ACTION",
+      "T-TREAD-PHOTO-EDGE",
+      "T-TREAD-PHOTO-CENTER",
+      "T-TREAD-PHOTO-BOTH",
+      "T-TREAD-PHOTO-CUP",
+      "T-TREAD-PHOTO-BULGE",
+      "T-TREAD-PHOTO-CORD",
+      "T-TREAD-PHOTO-BAR",
+      "H-PRESSURE-PHOTO-LOC",
+      "H-PRESSURE-PHOTO-ACCESS",
+      "H-PRESSURE-PHOTO-ACTION",
+      "H-TPMS-PHOTO-LOC",
+      "H-TPMS-PHOTO-ACCESS",
+      "H-TREAD-PHOTO-LOC",
+      "H-TREAD-PHOTO-ACCESS",
+      "H-TREAD-PHOTO-OK",
+      "H-TREAD-PHOTO-ACTION",
+      "T-TREAD-PHOTO-DETAIL1",
+      "T-TREAD-PHOTO-DETAIL2",
+      "T-TREAD-PHOTO-DETAIL3",
+      "H-TREAD-PHOTO-DETAIL1",
+      "H-TREAD-PHOTO-DETAIL2",
+      "H-TREAD-PHOTO-DETAIL3"
+    ],
+    "status": "completed with documented residual gaps",
+    "completion_notes": "Existing generic tire photos collectively illustrate condition and measurement; no repeat wear searches. Owner placards remain mandatory for personalized pressure targets. One candidate chapter for Honda display confirmation."
+  },
+  {
+    "id": "PF03",
+    "title": "Brake inspection",
+    "operation_ids": [
+      "T-BRAKE-HOSE",
+      "T-BRAKE-MEASURE",
+      "T-CALIPER",
+      "T-PADS",
+      "T-ROTORS",
+      "H-BRAKE-HOSE",
+      "H-CALIPER",
+      "H-PADS",
+      "H-ROTORS"
+    ],
+    "objective": "Installed inner/outer pad and rotor access; hose condition; no disassembly or runout instruction for beginners.",
+    "targets": [
+      {
+        "id": "T-BRAKE-HOSE-PHOTO-LOC",
+        "subject": "Flexible brake hoses location",
+        "baseline_coverage": "Partially covered",
+        "gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+      },
+      {
+        "id": "T-BRAKE-HOSE-PHOTO-ACCESS",
+        "subject": "Flexible brake hoses access or controls",
+        "baseline_coverage": "Partially covered",
+        "gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+      },
+      {
+        "id": "T-BRAKE-MEASURE-PHOTO-LOC",
+        "subject": "Measured brake lining and disc inspection location",
+        "baseline_coverage": "Partially covered",
+        "gap": "Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient."
+      },
+      {
+        "id": "T-BRAKE-MEASURE-PHOTO-ACCESS",
+        "subject": "Measured brake lining and disc inspection access or controls",
+        "baseline_coverage": "Partially covered",
+        "gap": "Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient."
+      },
+      {
+        "id": "T-CALIPER-PHOTO-LOC",
+        "subject": "Caliper and visible brake hardware location",
+        "baseline_coverage": "Partially covered",
+        "gap": "Installed stock front and rear hardware including rear EPB actuator and access not fully demonstrated."
+      },
+      {
+        "id": "T-CALIPER-PHOTO-ACCESS",
+        "subject": "Caliper and visible brake hardware access or controls",
+        "baseline_coverage": "Partially covered",
+        "gap": "Installed stock front and rear hardware including rear EPB actuator and access not fully demonstrated."
+      },
+      {
+        "id": "T-CALIPER-PHOTO-INNER",
+        "subject": "Inner brake friction surface or pad",
+        "baseline_coverage": "Partially covered",
+        "gap": "Installed inboard pad friction lining and safe model-specific access still not visually demonstrated."
+      },
+      {
+        "id": "T-PADS-PHOTO-LOC",
+        "subject": "Disc brake pad lining inspection location",
+        "baseline_coverage": "Partially covered",
+        "gap": "Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient."
+      },
+      {
+        "id": "T-PADS-PHOTO-ACCESS",
+        "subject": "Disc brake pad lining inspection access or controls",
+        "baseline_coverage": "Partially covered",
+        "gap": "Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient."
+      },
+      {
+        "id": "T-PADS-PHOTO-INNER",
+        "subject": "Inner brake friction surface or pad",
+        "baseline_coverage": "Partially covered",
+        "gap": "Installed inboard pad friction lining and safe model-specific access still not visually demonstrated."
+      },
+      {
+        "id": "T-ROTORS-PHOTO-LOC",
+        "subject": "Disc brake rotor condition location",
+        "baseline_coverage": "Partially covered",
+        "gap": "Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient."
+      },
+      {
+        "id": "T-ROTORS-PHOTO-ACCESS",
+        "subject": "Disc brake rotor condition access or controls",
+        "baseline_coverage": "Partially covered",
+        "gap": "Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient."
+      },
+      {
+        "id": "H-BRAKE-HOSE-PHOTO-LOC",
+        "subject": "Flexible brake hoses location",
+        "baseline_coverage": "Partially covered",
+        "gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+      },
+      {
+        "id": "H-BRAKE-HOSE-PHOTO-ACCESS",
+        "subject": "Flexible brake hoses access or controls",
+        "baseline_coverage": "Partially covered",
+        "gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+      },
+      {
+        "id": "H-CALIPER-PHOTO-LOC",
+        "subject": "Caliper and visible brake hardware location",
+        "baseline_coverage": "Partially covered",
+        "gap": "Installed stock front and rear hardware including rear EPB actuator and access not fully demonstrated."
+      },
+      {
+        "id": "H-CALIPER-PHOTO-ACCESS",
+        "subject": "Caliper and visible brake hardware access or controls",
+        "baseline_coverage": "Partially covered",
+        "gap": "Installed stock front and rear hardware including rear EPB actuator and access not fully demonstrated."
+      },
+      {
+        "id": "H-CALIPER-PHOTO-INNER",
+        "subject": "Inner brake friction surface or pad",
+        "baseline_coverage": "Partially covered",
+        "gap": "Removed inboard pad orientation available; installed inboard lining not clearly shown."
+      },
+      {
+        "id": "H-PADS-PHOTO-LOC",
+        "subject": "Disc brake pad lining inspection location",
+        "baseline_coverage": "Partially covered",
+        "gap": "Stock front/rear access and actual inboard face not fully shown; modified front example cannot establish stock rear assembly."
+      },
+      {
+        "id": "H-PADS-PHOTO-ACCESS",
+        "subject": "Disc brake pad lining inspection access or controls",
+        "baseline_coverage": "Partially covered",
+        "gap": "Stock front/rear access and actual inboard face not fully shown; modified front example cannot establish stock rear assembly."
+      },
+      {
+        "id": "H-PADS-PHOTO-INNER",
+        "subject": "Inner brake friction surface or pad",
+        "baseline_coverage": "Partially covered",
+        "gap": "Removed inboard pad orientation available; installed inboard lining not clearly shown."
+      },
+      {
+        "id": "H-ROTORS-PHOTO-LOC",
+        "subject": "Disc brake rotor condition location",
+        "baseline_coverage": "Partially covered",
+        "gap": "Stock front/rear access and actual inboard face not fully shown; modified front example cannot establish stock rear assembly."
+      },
+      {
+        "id": "H-ROTORS-PHOTO-ACCESS",
+        "subject": "Disc brake rotor condition access or controls",
+        "baseline_coverage": "Partially covered",
+        "gap": "Stock front/rear access and actual inboard face not fully shown; modified front example cannot establish stock rear assembly."
+      },
+      {
+        "id": "T-BRAKE-HOSE-PHOTO-DETAIL1",
+        "subject": "Flexible hose full circumference, clamp and wheel-turn clearance",
+        "baseline_coverage": "Partially covered",
+        "gap": "Hose/fitting identity photographs and target-layout references available; actual front/rear wheel routing and all corners not photographed."
+      },
+      {
+        "id": "H-BRAKE-HOSE-PHOTO-DETAIL1",
+        "subject": "Flexible hose full circumference, clamp and wheel-turn clearance",
+        "baseline_coverage": "Partially covered",
+        "gap": "Hose/fitting identity photographs and target-layout references available; actual front/rear wheel routing and all corners not photographed."
+      },
+      {
+        "id": "T-CALIPER-PHOTO-DETAIL1",
+        "subject": "Caliper housing, visible slide boot and hose junction",
+        "baseline_coverage": "Partially covered",
+        "gap": "Removed compatible assembly and universal boot/junction photographs available; stock installed EPB housing, pad abutments and junction context remain unverified."
+      }
+    ],
+    "retained_adequate_ids": [
+      "T-BRAKE-HOSE-PHOTO-OK",
+      "T-BRAKE-HOSE-PHOTO-WARN",
+      "T-BRAKE-HOSE-PHOTO-BAD",
+      "T-BRAKE-MEASURE-PHOTO-OK",
+      "T-BRAKE-MEASURE-PHOTO-WARN",
+      "T-BRAKE-MEASURE-PHOTO-BAD",
+      "T-BRAKE-MEASURE-PHOTO-ACTION",
+      "T-CALIPER-PHOTO-OK",
+      "T-CALIPER-PHOTO-WARN",
+      "T-CALIPER-PHOTO-BAD",
+      "T-PADS-PHOTO-OK",
+      "T-PADS-PHOTO-WARN",
+      "T-PADS-PHOTO-BAD",
+      "T-PADS-PHOTO-ACTION",
+      "T-ROTORS-PHOTO-OK",
+      "T-ROTORS-PHOTO-WARN",
+      "T-ROTORS-PHOTO-BAD",
+      "T-ROTORS-PHOTO-ACTION",
+      "H-BRAKE-HOSE-PHOTO-OK",
+      "H-CALIPER-PHOTO-OK",
+      "H-CALIPER-PHOTO-WARN",
+      "H-CALIPER-PHOTO-BAD",
+      "H-PADS-PHOTO-OK",
+      "H-PADS-PHOTO-WARN",
+      "H-PADS-PHOTO-BAD",
+      "H-PADS-PHOTO-ACTION",
+      "H-ROTORS-PHOTO-OK",
+      "H-ROTORS-PHOTO-WARN",
+      "H-ROTORS-PHOTO-BAD",
+      "H-ROTORS-PHOTO-ACTION",
+      "T-BRAKE-MEASURE-PHOTO-RUNOUT-GAUGE",
+      "T-PADS-PHOTO-OUTER",
+      "T-PADS-PHOTO-TAPER",
+      "T-ROTORS-PHOTO-DISC-MIC",
+      "T-ROTORS-PHOTO-RUNOUT",
+      "H-PADS-PHOTO-OUTER",
+      "H-PADS-PHOTO-TAPER",
+      "H-ROTORS-PHOTO-DISC-MIC",
+      "H-ROTORS-PHOTO-RUNOUT"
+    ],
+    "status": "completed with documented residual gaps",
+    "completion_notes": "Existing useful universal tools and condition comparisons retained. Added a verified generic close-up illustrating tight gauge access; no numerical thickness inferred. CR-V front/rear technician videos recorded as frame candidates. No fabricated installed location or brake service approval."
+  },
+  {
+    "id": "PF04",
+    "title": "Oil and filter replacement",
+    "operation_ids": [
+      "T-OIL",
+      "T-OIL-FILTER",
+      "T-OIL-LEVEL",
+      "H-OIL",
+      "H-OIL-FILTER",
+      "H-OIL-LEVEL"
+    ],
+    "objective": "Correct installed drain vs transmission, access panel, washer and filter tool/contact, fill and leak check.",
+    "targets": [
+      {
+        "id": "T-OIL-PHOTO-LOC",
+        "subject": "Engine oil replacement location",
+        "baseline_coverage": "Partially covered",
+        "gap": "Compatible engine-side fill and installed filter landmarks now available; installed engine drain versus P710 still unresolved."
+      },
+      {
+        "id": "T-OIL-PHOTO-ACTION",
+        "subject": "Engine oil replacement key action or measurement",
+        "baseline_coverage": "Partially covered",
+        "gap": "Generic draining technique shown; correct installed bolt/tool contact still unverified."
+      },
+      {
+        "id": "T-OIL-FILTER-PHOTO-ACCESS",
+        "subject": "Engine oil filter replacement access or controls",
+        "baseline_coverage": "Partially covered",
+        "gap": "Compatible installed filter visible after access; US service lid and fasteners not shown."
+      },
+      {
+        "id": "T-OIL-FILTER-PHOTO-ACTION",
+        "subject": "Engine oil filter replacement key action or measurement",
+        "baseline_coverage": "Partially covered",
+        "gap": "Compatible installed filter photo and generic tool engagement available; installed wrench contact/clearance missing."
+      },
+      {
+        "id": "T-OIL-LEVEL-PHOTO-LOC",
+        "subject": "Engine oil level and visible leakage location",
+        "baseline_coverage": "Partially covered",
+        "gap": "Underhood dipstick and cap available, technician pan seam photo supplemental; exact installed lower pan/filter context still incomplete."
+      },
+      {
+        "id": "T-OIL-LEVEL-PHOTO-ACCESS",
+        "subject": "Engine oil level and visible leakage access or controls",
+        "baseline_coverage": "Partially covered",
+        "gap": "Underhood dipstick and cap available, technician pan seam photo supplemental; exact installed lower pan/filter context still incomplete."
+      },
+      {
+        "id": "T-OIL-LEVEL-PHOTO-OK",
+        "subject": "Engine oil level and visible leakage normal appearance",
+        "baseline_coverage": "Partially covered",
+        "gap": "Marks and oil film illustrated; unambiguous measured acceptable level and complete correct reading sequence not independently demonstrated; do not infer oil quality from color."
+      },
+      {
+        "id": "T-OIL-LEVEL-PHOTO-BAD",
+        "subject": "Engine oil level and visible leakage severe abnormality",
+        "baseline_coverage": "Partially covered",
+        "gap": "Manufacturer photos verify active oil droplets; neither major flow nor no-readable-oil/pressure-warning condition visually verified. Never use photograph alone to infer severity."
+      },
+      {
+        "id": "H-OIL-PHOTO-LOC",
+        "subject": "Engine oil replacement location",
+        "baseline_coverage": "Partially covered",
+        "gap": "Underhood cap/dipstick shown; exact installed engine drain context not photographically established."
+      },
+      {
+        "id": "H-OIL-PHOTO-ACTION",
+        "subject": "Engine oil replacement key action or measurement",
+        "baseline_coverage": "Partially covered",
+        "gap": "Generic draining technique shown; correct installed bolt/tool contact still unverified."
+      },
+      {
+        "id": "H-OIL-FILTER-PHOTO-LOC",
+        "subject": "Engine oil filter replacement location",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Honda factory filter drawing shows lower location; exact real photo unavailable."
+      },
+      {
+        "id": "H-OIL-FILTER-PHOTO-ACCESS",
+        "subject": "Engine oil filter replacement access or controls",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "1.5T factory under-cover diagram; actual installed access photo not verified."
+      },
+      {
+        "id": "H-OIL-FILTER-PHOTO-ACTION",
+        "subject": "Engine oil filter replacement key action or measurement",
+        "baseline_coverage": "Partially covered",
+        "gap": "Rotation reference and generic cup engagement are visible, but not actual installed tool contact with vehicle clearance."
+      },
+      {
+        "id": "H-OIL-LEVEL-PHOTO-LOC",
+        "subject": "Engine oil level and visible leakage location",
+        "baseline_coverage": "Partially covered",
+        "gap": "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access."
+      },
+      {
+        "id": "H-OIL-LEVEL-PHOTO-ACCESS",
+        "subject": "Engine oil level and visible leakage access or controls",
+        "baseline_coverage": "Partially covered",
+        "gap": "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access."
+      },
+      {
+        "id": "H-OIL-LEVEL-PHOTO-OK",
+        "subject": "Engine oil level and visible leakage normal appearance",
+        "baseline_coverage": "Partially covered",
+        "gap": "Marks and oil film illustrated; unambiguous measured acceptable level and complete correct reading sequence not independently demonstrated; do not infer oil quality from color."
+      },
+      {
+        "id": "H-OIL-LEVEL-PHOTO-BAD",
+        "subject": "Engine oil level and visible leakage severe abnormality",
+        "baseline_coverage": "Partially covered",
+        "gap": "Manufacturer photos verify active oil droplets; neither major flow nor no-readable-oil/pressure-warning condition visually verified. Never use photograph alone to infer severity."
+      },
+      {
+        "id": "T-OIL-PHOTO-DETAIL1",
+        "subject": "Oil pan drain plug vs P710 transaxle plug",
+        "baseline_coverage": "Partially covered",
+        "gap": "FKS pan photo is orientation only; no exact hybrid engine drain versus P710 plug comparison. Confirm factory and actual pan before loosening."
+      },
+      {
+        "id": "T-OIL-PHOTO-DETAIL2",
+        "subject": "Four-screw No.4 undercover and fasteners",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Exact factory diagram shows four-screw panel; exact installed photo unavailable; nonhybrid guide photo requests returned 429."
+      },
+      {
+        "id": "T-OIL-PHOTO-DETAIL3",
+        "subject": "Spin-on oil filter and gasket seating",
+        "baseline_coverage": "Partially covered",
+        "gap": "Accepted material is supplementary; exact vehicle action or location not established."
+      },
+      {
+        "id": "H-OIL-PHOTO-DETAIL1",
+        "subject": "Engine undercover service lid",
+        "baseline_coverage": "Partially covered",
+        "gap": "Genuine TLA lid part photo and catalog fitment plus supplemental installed seller orientation and exact manual figure; owner production variant and actual installed fastener removal view still unverified."
+      },
+      {
+        "id": "H-OIL-PHOTO-DETAIL2",
+        "subject": "Engine oil drain plug and new washer",
+        "baseline_coverage": "Partially covered",
+        "gap": "Illustration identifies drain and washer; new washer photo supports identification, but actual correct installed plug not verified."
+      },
+      {
+        "id": "T-OIL-FILTER-PHOTO-DETAIL1",
+        "subject": "Filter wrench SST 09228-06502 placement",
+        "baseline_coverage": "Partially covered",
+        "gap": "Exact genuine SST packaging photo, bench cup placement and compatible installed filter photo available; actual tool engagement in target filter clearance still unverified."
+      },
+      {
+        "id": "H-OIL-FILTER-PHOTO-DETAIL1",
+        "subject": "Correct filter wrench placement and installed filter",
+        "baseline_coverage": "Partially covered",
+        "gap": "Generic cup placement and factory installed filter drawing available; video candidate uninspected, actual Honda installed wrench contact still missing."
+      }
+    ],
+    "retained_adequate_ids": [
+      "T-OIL-PHOTO-FILL",
+      "T-OIL-FILTER-PHOTO-LOC",
+      "T-OIL-LEVEL-PHOTO-WARN",
+      "H-OIL-LEVEL-PHOTO-WARN",
+      "H-OIL-LEVEL-PHOTO-ACTION",
+      "T-OIL-PHOTO-DETAIL4",
+      "H-OIL-PHOTO-DETAIL3",
+      "H-OIL-PHOTO-DETAIL4",
+      "T-OIL-FILTER-PHOTO-DETAIL2",
+      "H-OIL-FILTER-PHOTO-DETAIL2",
+      "T-OIL-LEVEL-PHOTO-DETAIL1",
+      "H-OIL-LEVEL-PHOTO-DETAIL1"
+    ],
+    "status": "completed with documented residual gaps",
+    "completion_notes": "Visually inspected eight workshop frames from 2021 RW2 gallery, accepted seven targeted photos. Compatible AWD engine layout evidence comes from registration/type table. New photos strengthen CR-V oil workflow substantially; Camry exact drain remains unresolved."
+  },
+  {
+    "id": "PF05",
+    "title": "Engine and cabin filters",
+    "operation_ids": [
+      "T-AIR-FILTER",
+      "T-CABIN-FILTER",
+      "H-AIR-FILTER",
+      "H-CABIN-FILTER",
+      "T-AIR-FILTER-INSPECT"
+    ],
+    "objective": "Installed airbox fasteners, sealing rim, orientation; cabin filter seating/arrow only if lacking.",
+    "targets": [
+      {
+        "id": "T-AIR-FILTER-PHOTO-LOC",
+        "subject": "Engine air filter location",
+        "baseline_coverage": "Partially covered",
+        "gap": "Airbox partly cropped, clamps/guides and seating not shown; find closer exact view before marking full location/access coverage."
+      },
+      {
+        "id": "T-AIR-FILTER-PHOTO-ACCESS",
+        "subject": "Engine air filter access or controls",
+        "baseline_coverage": "Partially covered",
+        "gap": "A25A-FKS gasoline engine, not A25A-FXS. Generic clip technique only; do not use to identify exact location or all clips."
+      },
+      {
+        "id": "H-AIR-FILTER-PHOTO-ACCESS",
+        "subject": "Four captive engine air cleaner cover screws; 8 mm socket placement",
+        "baseline_coverage": "Partially covered",
+        "gap": "No all-four-fasteners view or complete perimeter view. Confirm exact engine against mechanical record."
+      },
+      {
+        "id": "H-CABIN-FILTER-PHOTO-DETAIL2",
+        "subject": "Filter lid and airflow arrow",
+        "baseline_coverage": "Partially covered",
+        "gap": "Cover UP marking is not filter AIR FLOW marking; do not confuse."
+      },
+      {
+        "id": "T-CABIN-FILTER-PHOTO-DETAIL2",
+        "subject": "Air filter UP marking and seating",
+        "baseline_coverage": "Partially covered",
+        "gap": "Factory diagram; aftermarket AIR FLOW arrow is not the same as UP."
+      },
+      {
+        "id": "H-AIR-FILTER-PHOTO-DETAIL1",
+        "subject": "Four captive engine air cleaner cover screws; 8 mm socket placement",
+        "baseline_coverage": "Partially covered",
+        "gap": "Hands obscure socket contact and remaining screw positions; paired with screw close-up. Guide specifies 8 mm; confirm retainer fit."
+      },
+      {
+        "id": "H-AIR-FILTER-PHOTO-DETAIL2",
+        "subject": "Element installed orientation and sealing rim",
+        "baseline_coverage": "Partially covered",
+        "gap": "No all-four-fasteners view or complete perimeter view. Confirm exact engine against mechanical record."
+      },
+      {
+        "id": "T-AIR-FILTER-PHOTO-DETAIL1",
+        "subject": "Air cleaner cap two clamps and guides",
+        "baseline_coverage": "Partially covered",
+        "gap": "A25A-FKS gasoline engine, not A25A-FXS. Generic clip technique only; do not use to identify exact location or all clips."
+      },
+      {
+        "id": "T-AIR-FILTER-PHOTO-DETAIL2",
+        "subject": "Element seating rim and orientation",
+        "baseline_coverage": "Unverified candidate only",
+        "gap": "Image shows airbox beside conventional underhood 12V battery; hybrid fitment not established. Do not use as exact hybrid procedure."
+      },
+      {
+        "id": "T-AIR-FILTER-INSPECT-PHOTO-DETAIL1",
+        "subject": "Dirty/oily/damaged filter vs intact clean element",
+        "baseline_coverage": "Partially covered",
+        "gap": "Generic clean/dust, collapsed and moisture-damaged examples plus removed seal photograph; actual oil-contaminated media and clean-side debris still not shown."
+      },
+      {
+        "id": "T-AIR-FILTER-INSPECT-PHOTO-DETAIL2",
+        "subject": "Factory air-blow direction if applicable to OEM filter",
+        "baseline_coverage": "Unverified candidate only",
+        "gap": "Text supports compressed-air cleaning for applicable OEM element; actual direction illustration not inspected. Do not generalize to aftermarket or Honda elements."
+      }
+    ],
+    "retained_adequate_ids": [
+      "T-AIR-FILTER-PHOTO-OK",
+      "T-AIR-FILTER-PHOTO-WARN",
+      "T-AIR-FILTER-PHOTO-BAD",
+      "T-CABIN-FILTER-PHOTO-LOC",
+      "T-CABIN-FILTER-PHOTO-ACCESS",
+      "T-CABIN-FILTER-PHOTO-OK",
+      "T-CABIN-FILTER-PHOTO-WARN",
+      "T-CABIN-FILTER-PHOTO-BAD",
+      "T-CABIN-FILTER-PHOTO-ACTION",
+      "H-AIR-FILTER-PHOTO-LOC",
+      "H-AIR-FILTER-PHOTO-OK",
+      "H-AIR-FILTER-PHOTO-WARN",
+      "H-AIR-FILTER-PHOTO-BAD",
+      "H-CABIN-FILTER-PHOTO-LOC",
+      "H-CABIN-FILTER-PHOTO-ACCESS",
+      "H-CABIN-FILTER-PHOTO-OK",
+      "H-CABIN-FILTER-PHOTO-WARN",
+      "H-CABIN-FILTER-PHOTO-BAD",
+      "H-CABIN-FILTER-PHOTO-ACTION",
+      "H-CABIN-FILTER-PHOTO-DETAIL1",
+      "T-CABIN-FILTER-PHOTO-DETAIL1"
+    ],
+    "status": "completed with documented residual gaps",
+    "completion_notes": "Five real iFixit photographs inspected and accepted for Honda engine airbox workflow. Camry stock airbox candidate has precise steps but images not returned. Cabin workflows already have useful sequences; no broad repeat search."
+  },
+  {
+    "id": "PF06",
+    "title": "Accessible steering and suspension visual inspections",
+    "operation_ids": [
+      "T-BALL-JOINT",
+      "T-CV-BOOT",
+      "T-RACK-BOOT",
+      "T-TIE-ROD",
+      "H-BALL-JOINT",
+      "H-CV-BOOT",
+      "H-RACK-BOOT",
+      "H-SUSPENSION-ARM",
+      "H-SUSPENSION-LINK",
+      "H-SUSPENSION-STRUT",
+      "H-TIE-ROD"
+    ],
+    "objective": "Accessible installed context and condition comparisons; no structural fasteners or play tests.",
+    "targets": [
+      {
+        "id": "T-BALL-JOINT-PHOTO-LOC",
+        "subject": "Both front lower control arm-to-knuckle ball joints and small rubber dust boots; distinguish steering tie-rod end. GTY745014 and GTY773451.",
+        "baseline_coverage": "Partially covered",
+        "gap": "Compatible OEM close-up and factory location reference available; exact installed wheel-well access remains unverified."
+      },
+      {
+        "id": "T-BALL-JOINT-PHOTO-ACCESS",
+        "subject": "Both front lower control arm-to-knuckle ball joints and small rubber dust boots; distinguish steering tie-rod end. GTY745014 and GTY773451.",
+        "baseline_coverage": "Partially covered",
+        "gap": "Compatible OEM close-up and factory location reference available; exact installed wheel-well access remains unverified."
+      },
+      {
+        "id": "T-CV-BOOT-PHOTO-LOC",
+        "subject": "Front LH/RH halfshafts from P710 hybrid transaxle to hubs; 4 boots total, no rear driven shafts. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+        "baseline_coverage": "Partially covered",
+        "gap": "Generic both-end distinction and hybrid factory figures available; exact installed hybrid axle layout/access still missing."
+      },
+      {
+        "id": "T-CV-BOOT-PHOTO-ACCESS",
+        "subject": "Front LH/RH halfshafts from P710 hybrid transaxle to hubs; 4 boots total, no rear driven shafts. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+        "baseline_coverage": "Partially covered",
+        "gap": "Generic both-end distinction and hybrid factory figures available; exact installed hybrid axle layout/access still missing."
+      },
+      {
+        "id": "T-CV-BOOT-PHOTO-BAD",
+        "subject": "Driveshaft CV boots severe abnormality",
+        "baseline_coverage": "Partially covered",
+        "gap": "Actual grease contamination and clamp leakage visible; no reliable through-tear photograph paired with clearly visible sling, nor loose band independently confirmed."
+      },
+      {
+        "id": "T-RACK-BOOT-PHOTO-LOC",
+        "subject": "Stationary accordion bellows on both ends of steering gearbox, inner tie rods passing through; not rotating CV boots. GTY774416: left/right boots, clamps and clips.",
+        "baseline_coverage": "Partially covered",
+        "gap": "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle."
+      },
+      {
+        "id": "T-RACK-BOOT-PHOTO-ACCESS",
+        "subject": "Stationary accordion bellows on both ends of steering gearbox, inner tie rods passing through; not rotating CV boots. GTY774416: left/right boots, clamps and clips.",
+        "baseline_coverage": "Partially covered",
+        "gap": "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle."
+      },
+      {
+        "id": "T-TIE-ROD-PHOTO-LOC",
+        "subject": "Left/right outer tie-rod ball joint at steering knuckle; rod and locknut toward inner rack boot. GTY742420 shows LH/RH tie rod assemblies; GTY766450 shows cotter pin and knuckle connection.",
+        "baseline_coverage": "Partially covered",
+        "gap": "OEM outer joint photograph verified; installed tie rod, locknut and inner linkage routing still lack matching photographs."
+      },
+      {
+        "id": "T-TIE-ROD-PHOTO-ACCESS",
+        "subject": "Left/right outer tie-rod ball joint at steering knuckle; rod and locknut toward inner rack boot. GTY742420 shows LH/RH tie rod assemblies; GTY766450 shows cotter pin and knuckle connection.",
+        "baseline_coverage": "Partially covered",
+        "gap": "OEM outer joint photograph verified; installed tie rod, locknut and inner linkage routing still lack matching photographs."
+      },
+      {
+        "id": "H-BALL-JOINT-PHOTO-LOC",
+        "subject": "Both front lower control arm-to-knuckle ball joints and small rubber dust boots; distinguish steering tie-rod end. GHH431582/583 and front index GHH431587.",
+        "baseline_coverage": "Partially covered",
+        "gap": "Compatible OEM close-up and factory location reference available; exact installed wheel-well access remains unverified."
+      },
+      {
+        "id": "H-BALL-JOINT-PHOTO-ACCESS",
+        "subject": "Both front lower control arm-to-knuckle ball joints and small rubber dust boots; distinguish steering tie-rod end. GHH431582/583 and front index GHH431587.",
+        "baseline_coverage": "Partially covered",
+        "gap": "Compatible OEM close-up and factory location reference available; exact installed wheel-well access remains unverified."
+      },
+      {
+        "id": "H-CV-BOOT-PHOTO-LOC",
+        "subject": "Front LH/RH halfshafts from CVT/front drive to hubs, AWD rear LH/RH halfshafts from rear differential to hubs; 8 boots total. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+        "baseline_coverage": "Partially covered",
+        "gap": "Compatible removed front axle and supplemental rear axle photographs available; mounted front/rear access and all four actual shafts not shown."
+      },
+      {
+        "id": "H-CV-BOOT-PHOTO-ACCESS",
+        "subject": "Front LH/RH halfshafts from CVT/front drive to hubs, AWD rear LH/RH halfshafts from rear differential to hubs; 8 boots total. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+        "baseline_coverage": "Partially covered",
+        "gap": "Compatible removed front axle and supplemental rear axle photographs available; mounted front/rear access and all four actual shafts not shown."
+      },
+      {
+        "id": "H-RACK-BOOT-PHOTO-LOC",
+        "subject": "Stationary accordion bellows on both ends of steering gearbox, inner tie rods passing through; not rotating CV boots. GHH431082.",
+        "baseline_coverage": "Partially covered",
+        "gap": "One rack end visible on removed same-generation assembly; no verified installed access."
+      },
+      {
+        "id": "H-RACK-BOOT-PHOTO-ACCESS",
+        "subject": "Stationary accordion bellows on both ends of steering gearbox, inner tie rods passing through; not rotating CV boots. GHH431082.",
+        "baseline_coverage": "Partially covered",
+        "gap": "One rack end visible on removed same-generation assembly; no verified installed access."
+      },
+      {
+        "id": "H-SUSPENSION-ARM-PHOTO-OK",
+        "subject": "Control arms and bushings normal appearance",
+        "baseline_coverage": "Partially covered",
+        "gap": "Condition examples are genuine but incomplete across component types; see limitations and comparison group."
+      },
+      {
+        "id": "H-SUSPENSION-LINK-PHOTO-LOC",
+        "subject": "Front and rear stabilizer bars, body/subframe bushings and short stabilizer links to suspension.",
+        "baseline_coverage": "Partially covered",
+        "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+      },
+      {
+        "id": "H-SUSPENSION-LINK-PHOTO-ACCESS",
+        "subject": "Front and rear stabilizer bars, body/subframe bushings and short stabilizer links to suspension.",
+        "baseline_coverage": "Partially covered",
+        "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+      },
+      {
+        "id": "H-SUSPENSION-LINK-PHOTO-OK",
+        "subject": "Stabilizer links and bushings normal appearance",
+        "baseline_coverage": "Partially covered",
+        "gap": "Condition examples are genuine but incomplete across component types; see limitations and comparison group."
+      },
+      {
+        "id": "H-SUSPENSION-LINK-PHOTO-BAD",
+        "subject": "Stabilizer links and bushings severe abnormality",
+        "baseline_coverage": "Partially covered",
+        "gap": "Condition examples are genuine but incomplete across component types; see limitations and comparison group."
+      },
+      {
+        "id": "H-SUSPENSION-STRUT-PHOTO-WARN",
+        "subject": "Struts and shock absorbers developing deterioration",
+        "baseline_coverage": "Partially covered",
+        "gap": "Leakage and minor non-leak oil film documented; intermediate actual deterioration or loss of damping cannot be quantified from static photos."
+      },
+      {
+        "id": "H-TIE-ROD-PHOTO-LOC",
+        "subject": "Left/right outer tie-rod ball joint at steering knuckle; rod and locknut toward inner rack boot. GHH431082 shows outer joint, locknut and boot.",
+        "baseline_coverage": "Partially covered",
+        "gap": "Factory drawings establish geometry; exact installed tie rod and inner linkage photograph still missing."
+      },
+      {
+        "id": "H-TIE-ROD-PHOTO-ACCESS",
+        "subject": "Left/right outer tie-rod ball joint at steering knuckle; rod and locknut toward inner rack boot. GHH431082 shows outer joint, locknut and boot.",
+        "baseline_coverage": "Partially covered",
+        "gap": "Factory drawings establish geometry; exact installed tie rod and inner linkage photograph still missing."
+      },
+      {
+        "id": "T-CV-BOOT-PHOTO-DETAIL1",
+        "subject": "Inner and outer front CV boots and clamps",
+        "baseline_coverage": "Partially covered",
+        "gap": "Generic both-end distinction and hybrid factory figures available; exact installed hybrid axle layout/access still missing."
+      },
+      {
+        "id": "H-CV-BOOT-PHOTO-DETAIL1",
+        "subject": "Front and rear AWD inner and outer CV boots",
+        "baseline_coverage": "Partially covered",
+        "gap": "Compatible removed front axle and supplemental rear axle photographs available; mounted front/rear access and all four actual shafts not shown."
+      },
+      {
+        "id": "H-CV-BOOT-PHOTO-DETAIL3",
+        "subject": "Split fold and loose boot clamp",
+        "baseline_coverage": "Partially covered",
+        "gap": "Actual grease contamination and clamp leakage visible; no reliable through-tear photograph paired with clearly visible sling, nor loose band independently confirmed."
+      },
+      {
+        "id": "T-TIE-ROD-PHOTO-DETAIL1",
+        "subject": "Outer tie rod and dust boot, inner link location",
+        "baseline_coverage": "Partially covered",
+        "gap": "OEM outer joint photograph verified; installed tie rod, locknut and inner linkage routing still lack matching photographs."
+      },
+      {
+        "id": "H-TIE-ROD-PHOTO-DETAIL1",
+        "subject": "Outer tie rod and dust boot, inner link location",
+        "baseline_coverage": "Partially covered",
+        "gap": "Factory drawings establish geometry; exact installed tie rod and inner linkage photograph still missing."
+      },
+      {
+        "id": "H-SUSPENSION-ARM-PHOTO-DETAIL1",
+        "subject": "Front lower and rear AWD control arms, bushing separation",
+        "baseline_coverage": "Partially covered",
+        "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+      },
+      {
+        "id": "H-SUSPENSION-LINK-PHOTO-DETAIL1",
+        "subject": "Stabilizer links, bar bushings and torn joint boots",
+        "baseline_coverage": "Partially covered",
+        "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+      },
+      {
+        "id": "H-SUSPENSION-STRUT-PHOTO-DETAIL1",
+        "subject": "Front strut and rear shock, oil leak versus mist",
+        "baseline_coverage": "Partially covered",
+        "gap": "OEM diagrams and generation-specific photographs support identification but full installed access, seats and mounts at all corners remain incomplete."
+      }
+    ],
+    "retained_adequate_ids": [
+      "T-BALL-JOINT-PHOTO-OK",
+      "T-BALL-JOINT-PHOTO-WARN",
+      "T-BALL-JOINT-PHOTO-BAD",
+      "T-CV-BOOT-PHOTO-OK",
+      "T-CV-BOOT-PHOTO-WARN",
+      "T-CV-BOOT-PHOTO-INNER",
+      "T-RACK-BOOT-PHOTO-OK",
+      "T-RACK-BOOT-PHOTO-WARN",
+      "T-RACK-BOOT-PHOTO-BAD",
+      "T-TIE-ROD-PHOTO-OK",
+      "T-TIE-ROD-PHOTO-WARN",
+      "T-TIE-ROD-PHOTO-BAD",
+      "H-BALL-JOINT-PHOTO-OK",
+      "H-CV-BOOT-PHOTO-OK",
+      "H-CV-BOOT-PHOTO-INNER",
+      "H-RACK-BOOT-PHOTO-OK",
+      "H-SUSPENSION-ARM-PHOTO-WARN",
+      "H-SUSPENSION-ARM-PHOTO-BAD",
+      "H-SUSPENSION-LINK-PHOTO-WARN",
+      "H-SUSPENSION-STRUT-PHOTO-OK",
+      "H-SUSPENSION-STRUT-PHOTO-BAD",
+      "H-TIE-ROD-PHOTO-OK",
+      "H-TIE-ROD-PHOTO-WARN",
+      "H-TIE-ROD-PHOTO-BAD",
+      "T-CV-BOOT-PHOTO-DETAIL3",
+      "T-BALL-JOINT-PHOTO-DETAIL1",
+      "H-BALL-JOINT-PHOTO-DETAIL1",
+      "T-RACK-BOOT-PHOTO-DETAIL1",
+      "H-RACK-BOOT-PHOTO-DETAIL1"
+    ],
+    "status": "completed with documented residual gaps",
+    "completion_notes": "Existing condition groups retained; two inspected RW2 images clarify front wheel-well orientation, one damper comparison clarifies misting vs leakage. Camry workshop inspection page timed out. No work on structural fasteners."
+  },
+  {
+    "id": "PF07",
+    "title": "Underhood levels, belt, hoses and leaks",
+    "operation_ids": [
+      "T-BRAKE-LEVEL",
+      "T-COOL-HOSE",
+      "T-COOL-LEVEL",
+      "T-INV-LEVEL",
+      "T-RADIATOR",
+      "T-TRANS-LEAK",
+      "H-BELT",
+      "H-BRAKE-LEVEL",
+      "H-COOL-HOSE",
+      "H-COOL-LEVEL",
+      "H-RADIATOR",
+      "H-TRANS-LEAK",
+      "T-LEAK-GROUND"
+    ],
+    "objective": "Legible level marks, belt ribs, hoses and leaks; no hot opening or pressure tests.",
+    "targets": [
+      {
+        "id": "T-COOL-HOSE-PHOTO-LOC",
+        "subject": "Engine and separate inverter cooling reservoirs/hoses, pumps and heat exchangers; visible connections and clamps.",
+        "baseline_coverage": "Partially covered",
+        "gap": "Some context available, but exact routing/access not fully visible."
+      },
+      {
+        "id": "T-COOL-HOSE-PHOTO-ACCESS",
+        "subject": "Engine and separate inverter cooling reservoirs/hoses, pumps and heat exchangers; visible connections and clamps.",
+        "baseline_coverage": "Partially covered",
+        "gap": "Some context available, but exact routing/access not fully visible."
+      },
+      {
+        "id": "T-TRANS-LEAK-PHOTO-LOC",
+        "subject": "Front P710 hybrid transaxle case seams, fill/drain plugs, axle seal areas, and cooler/hoses; separate coolant and ATF leakage identification.",
+        "baseline_coverage": "Partially covered",
+        "gap": "Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete."
+      },
+      {
+        "id": "T-TRANS-LEAK-PHOTO-ACCESS",
+        "subject": "Front P710 hybrid transaxle case seams, fill/drain plugs, axle seal areas, and cooler/hoses; separate coolant and ATF leakage identification.",
+        "baseline_coverage": "Partially covered",
+        "gap": "Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete."
+      },
+      {
+        "id": "H-BELT-PHOTO-LOC",
+        "subject": "1.5L engine accessory drive belt and automatic tensioner indicator; GHH426708, pointer A and marked standard range B.",
+        "baseline_coverage": "Unverified candidate only",
+        "gap": "Relevant DIY videos located; no inspected installed frame showing belt or access."
+      },
+      {
+        "id": "H-BELT-PHOTO-ACCESS",
+        "subject": "1.5L engine accessory drive belt and automatic tensioner indicator; GHH426708, pointer A and marked standard range B.",
+        "baseline_coverage": "Unverified candidate only",
+        "gap": "Relevant DIY videos located; no inspected installed frame showing belt or access."
+      },
+      {
+        "id": "H-TRANS-LEAK-PHOTO-LOC",
+        "subject": "Front CVT case/pan, joints, lines/hoses, AWD transfer housing at CVT, rear differential case/axle seals and plugs.",
+        "baseline_coverage": "Partially covered",
+        "gap": "Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete."
+      },
+      {
+        "id": "H-TRANS-LEAK-PHOTO-ACCESS",
+        "subject": "Front CVT case/pan, joints, lines/hoses, AWD transfer housing at CVT, rear differential case/axle seals and plugs.",
+        "baseline_coverage": "Partially covered",
+        "gap": "Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete."
+      },
+      {
+        "id": "H-BELT-PHOTO-POINTER",
+        "subject": "Accessory belt tensioner index marks",
+        "baseline_coverage": "Partially covered",
+        "gap": "Civic drawing and exact CR-V procedure text corroborate pointer concept; exact installed pointer/route photo absent."
+      },
+      {
+        "id": "T-COOL-LEVEL-PHOTO-RESERVOIR-MARK",
+        "subject": "Correct circuit reservoir level marks and cap",
+        "baseline_coverage": "Partially covered",
+        "gap": "Close-up of separate tanks plus factory fill and mark figures available; no legible complete cold reference-mark pair or verified engine radiator filler image."
+      },
+      {
+        "id": "T-INV-LEVEL-PHOTO-RESERVOIR-MARK",
+        "subject": "Correct circuit reservoir level marks and cap",
+        "baseline_coverage": "Partially covered",
+        "gap": "Close-up of separate tanks plus factory fill and mark figures available; no legible complete cold reference-mark pair or verified engine radiator filler image."
+      },
+      {
+        "id": "H-BELT-PHOTO-DETAIL1",
+        "subject": "Drive belt routing and tensioner indicator marks",
+        "baseline_coverage": "Partially covered",
+        "gap": "Civic drawing and exact CR-V procedure text corroborate pointer concept; exact installed pointer/route photo absent."
+      },
+      {
+        "id": "T-TRANS-LEAK-PHOTO-DETAIL1",
+        "subject": "P710 case, plugs, output seal and cooler hose",
+        "baseline_coverage": "Partially covered",
+        "gap": "Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete."
+      },
+      {
+        "id": "H-TRANS-LEAK-PHOTO-DETAIL1",
+        "subject": "CVT/transfer case and AWD rear differential external leak points",
+        "baseline_coverage": "Partially covered",
+        "gap": "Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete."
+      },
+      {
+        "id": "T-COOL-HOSE-PHOTO-DETAIL1",
+        "subject": "Engine/inverter hose routing, clamps and dried coolant",
+        "baseline_coverage": "Partially covered",
+        "gap": "Some context available, but exact routing/access not fully visible."
+      },
+      {
+        "id": "H-COOL-HOSE-PHOTO-DETAIL1",
+        "subject": "Radiator, turbo and heater coolant hoses and clamps",
+        "baseline_coverage": "Partially covered",
+        "gap": "Some context available, but exact routing/access not fully visible."
+      },
+      {
+        "id": "H-BRAKE-LEVEL-PHOTO-DETAIL1",
+        "subject": "Brake reservoir level marks and cap label",
+        "baseline_coverage": "Partially covered",
+        "gap": "Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations."
+      }
+    ],
+    "retained_adequate_ids": [
+      "T-COOL-HOSE-PHOTO-OK",
+      "T-COOL-HOSE-PHOTO-WARN",
+      "T-COOL-HOSE-PHOTO-BAD",
+      "T-COOL-LEVEL-PHOTO-LOC",
+      "T-COOL-LEVEL-PHOTO-ACCESS",
+      "T-COOL-LEVEL-PHOTO-WARN",
+      "T-COOL-LEVEL-PHOTO-ACTION",
+      "T-INV-LEVEL-PHOTO-LOC",
+      "T-INV-LEVEL-PHOTO-ACCESS",
+      "T-INV-LEVEL-PHOTO-WARN",
+      "T-INV-LEVEL-PHOTO-ACTION",
+      "T-RADIATOR-PHOTO-OK",
+      "T-RADIATOR-PHOTO-WARN",
+      "T-RADIATOR-PHOTO-BAD",
+      "T-TRANS-LEAK-PHOTO-OK",
+      "T-TRANS-LEAK-PHOTO-WARN",
+      "T-TRANS-LEAK-PHOTO-BAD",
+      "H-BELT-PHOTO-OK",
+      "H-BELT-PHOTO-WARN",
+      "H-BELT-PHOTO-BAD",
+      "H-BRAKE-LEVEL-PHOTO-LOC",
+      "H-COOL-HOSE-PHOTO-OK",
+      "H-COOL-LEVEL-PHOTO-LOC",
+      "H-COOL-LEVEL-PHOTO-ACCESS",
+      "H-COOL-LEVEL-PHOTO-WARN",
+      "H-COOL-LEVEL-PHOTO-ACTION",
+      "H-RADIATOR-PHOTO-OK",
+      "H-RADIATOR-PHOTO-WARN",
+      "H-RADIATOR-PHOTO-BAD",
+      "H-TRANS-LEAK-PHOTO-OK",
+      "H-TRANS-LEAK-PHOTO-WARN",
+      "H-TRANS-LEAK-PHOTO-BAD",
+      "T-LEAK-GROUND-PHOTO-ACTION",
+      "H-BELT-PHOTO-DETAIL2"
+    ],
+    "status": "completed with documented residual gaps",
+    "completion_notes": "Retained useful reservoir, condition and ground leak sequences; search yielded exact Honda parts listing but no useful installed belt photograph. Added one matching-generation video candidate for belt viewing. No artificial coverage promotion."
+  },
+  {
+    "id": "PF08",
+    "title": "Hybrid battery cooling intake",
+    "operation_ids": [
+      "T-HV-CLEAN",
+      "T-HV-INTAKE"
+    ],
+    "objective": "Installed grille, vacuum and cover clip/filter orientation only; high-voltage exclusion remains factory diagram.",
+    "targets": [
+      {
+        "id": "T-HV-CLEAN-PHOTO-LOC",
+        "subject": "Hybrid battery intake filter cleaning location",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it."
+      },
+      {
+        "id": "T-HV-CLEAN-PHOTO-ACCESS",
+        "subject": "Hybrid battery intake filter cleaning access or controls",
+        "baseline_coverage": "Partially covered",
+        "gap": "Removed intake filter photo and OEM cover/clip diagrams; actual installed grille and cover removal photo not inspected."
+      },
+      {
+        "id": "T-HV-CLEAN-PHOTO-BAD",
+        "subject": "Damaged or persistently clogged removed intake filter",
+        "baseline_coverage": "Partially covered",
+        "gap": "Different filter shape; generic clogging condition only, does not prove permanent restriction after cleaning."
+      },
+      {
+        "id": "T-HV-CLEAN-PHOTO-ACTION",
+        "subject": "Vacuum nozzle at installed right-rear-seat intake grille",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it."
+      },
+      {
+        "id": "T-HV-CLEAN-PHOTO-CLIP",
+        "subject": "Cooling intake Phillips retaining clip",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it."
+      },
+      {
+        "id": "T-HV-CLEAN-PHOTO-CLAWS",
+        "subject": "Cooling intake seven cover claws and filter tabs",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "No real photograph of tabs or actual cover. Owner procedure only; no access to HV components."
+      },
+      {
+        "id": "T-HV-CLEAN-PHOTO-REINSTALL",
+        "subject": "Cooling filter two then three claw engagement",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Factory diagram only. No real photo of installed filter."
+      },
+      {
+        "id": "T-HV-CLEAN-PHOTO-KEEP-OUT",
+        "subject": "Hybrid service plug exclusion zone beside intake",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Manufacturer warning diagram, not a photograph. Do not touch or access service plug; do not request owner photos with cover removed."
+      },
+      {
+        "id": "T-HV-INTAKE-PHOTO-DETAIL1",
+        "subject": "Traction battery intake grille rear seat area",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it."
+      },
+      {
+        "id": "T-HV-INTAKE-PHOTO-DETAIL2",
+        "subject": "Dust accumulation on intake grille",
+        "baseline_coverage": "Partially covered",
+        "gap": "Different hybrid model and removed cover; generic illustration of dust buildup, not Camry access instructions."
+      },
+      {
+        "id": "T-HV-CLEAN-PHOTO-DETAIL1",
+        "subject": "Vacuum at installed grille",
+        "baseline_coverage": "Partially covered",
+        "gap": "Actual removed filter supplemental; installed grille under right rear seat still lacks verified photo."
+      },
+      {
+        "id": "T-HV-CLEAN-PHOTO-DETAIL2",
+        "subject": "Filter cover clips and correct filter orientation",
+        "baseline_coverage": "Manufacturer diagram only",
+        "gap": "Factory diagram only. No real photo of installed filter."
+      },
+      {
+        "id": "T-HV-CLEAN-PHOTO-DETAIL3",
+        "subject": "Clean versus clogged mesh",
+        "baseline_coverage": "Partially covered",
+        "gap": "Other Toyota hybrid, different media and geometry; do not use color as sole criterion. No Camry-specific fitment."
+      }
+    ],
+    "retained_adequate_ids": [
+      "T-HV-CLEAN-PHOTO-OK",
+      "T-HV-CLEAN-PHOTO-WARN"
+    ],
+    "status": "completed with documented residual gaps",
+    "completion_notes": "Two detailed same-generation captioned galleries identified; original frames not available. Chinese forum gallery images are factory illustrations or inaccessible, and includes unsupported washing advice; not promoted. Existing OEM illustrations control, owner external grille photo is practical."
+  },
+  {
+    "id": "PF09",
+    "title": "Scheduled fluid replacement decision support",
+    "operation_ids": [
+      "T-ENGINE-COOLANT",
+      "T-INVERTER-COOLANT",
+      "T-TRANS-FLUID",
+      "H-BRAKE-FLUID",
+      "H-DIFF-FLUID",
+      "H-ENGINE-COOLANT",
+      "H-TRANS-FLUID"
+    ],
+    "objective": "Mechanical baseline gates professional/supervised service; no beginner drain/fill tutorial. Existing diagrams and references for explaining service only.",
+    "targets": [],
+    "retained_adequate_ids": [
+      "T-TRANS-FLUID-PHOTO-ACTION",
+      "H-BRAKE-FLUID-PHOTO-ACTION",
+      "H-DIFF-FLUID-PHOTO-ACTION",
+      "H-DIFF-FLUID-PHOTO-MAGNET",
+      "H-TRANS-FLUID-PHOTO-DETAIL1",
+      "H-BRAKE-FLUID-PHOTO-DETAIL2"
+    ],
+    "status": "completed",
+    "completion_notes": "Reviewed existing mechanical execution readiness for seven scheduled fluid replacement operations. All retained for schedule tracking and service explanation; none promoted to beginner DIY. No additional web research necessary under this scope."
+  },
+  {
+    "id": "PF10",
+    "title": "Other useful routine owner maintenance",
+    "operation_ids": [
+      "T-PLUGS",
+      "T-RESET",
+      "T-WASHER",
+      "T-WIPERS",
+      "T-BATTERY",
+      "H-PLUGS",
+      "H-RESET",
+      "H-WASHER",
+      "H-WIPERS",
+      "H-BATTERY"
+    ],
+    "objective": "Wiper, washer, accessible battery, reset; spark plug replacement intermediate not beginner-ready without prerequisites.",
+    "targets": [],
+    "retained_adequate_ids": [
+      "T-PLUGS-PHOTO-OK",
+      "T-PLUGS-PHOTO-WARN",
+      "T-PLUGS-PHOTO-BAD",
+      "T-WASHER-PHOTO-WARN",
+      "T-WIPERS-PHOTO-WARN",
+      "T-WIPERS-PHOTO-BAD",
+      "T-BATTERY-PHOTO-LOC",
+      "T-BATTERY-PHOTO-WARN",
+      "H-PLUGS-PHOTO-OK",
+      "H-PLUGS-PHOTO-WARN",
+      "H-PLUGS-PHOTO-BAD",
+      "H-RESET-PHOTO-LOC",
+      "H-WASHER-PHOTO-WARN",
+      "H-WIPERS-PHOTO-LOC",
+      "H-WIPERS-PHOTO-WARN",
+      "H-WIPERS-PHOTO-BAD",
+      "H-BATTERY-PHOTO-LOC",
+      "H-BATTERY-PHOTO-WARN",
+      "H-PLUGS-PHOTO-DETAIL2",
+      "T-PLUGS-PHOTO-DETAIL2"
+    ],
+    "status": "completed with documented residual gaps",
+    "completion_notes": "Existing washer, wiper, auxiliary battery and reset images selected as complete practical sequences or minor deficiencies. Spark plug replacement remains intermediate/advanced explanation. No new research for already adequate examples."
+  }
+]

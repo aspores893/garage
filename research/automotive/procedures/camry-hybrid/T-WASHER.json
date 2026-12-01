@@ -1,0 +1,264 @@
+{
+  "title": "Washer fluid level and operation",
+  "group": 2,
+  "location": "Front vehicle-right (left viewed from front), washer filler p443 #10/p450; identify windshield spray cap, not cooling reservoirs.",
+  "tools": "Freeze-rated washer fluid",
+  "steps": [
+    "Hybrid fully OFF and cool; keep key away. Identify windshield-spray filler using p443 #10; never fill hot or operating hybrid because alcohol-containing fluid can ignite.",
+    "If low or spray fails/low-fluid message, refill with appropriate freeze-rated washer fluid per label. Dilute only per label; no soap or antifreeze. Close cap, wipe spills.",
+    "From driver seat test on wet windshield, verify fluid reaches center of each blade sweep and clears glass. Stop if no spray; note leaks/weak jets and restore visibility before driving."
+  ],
+  "acceptable": "Spray reaches glass, no leaks",
+  "developing": "Weak or misdirected spray",
+  "stop": "Visibility cannot be maintained; repair before adverse conditions",
+  "measurement": "Adequate level and spray function.",
+  "unresolved": "Actual washer fluid freeze rating/dilution, cap and installed level indication.",
+  "kind": "inspection",
+  "suitability": "beginner visual",
+  "consumables": "Correct freeze-rated washer fluid if low; label determines dilution.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "T-WASHER-P01",
+  "operation_id": "T-WASHER",
+  "component_id": "T-WASHER-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OM",
+    "T-OFFLINE-24604",
+    "T-OFFLINE-24603"
+  ],
+  "vehicle_specific_evidence": "T-OM, pp443,450: manufacturer text/illustration reviewed; educational handling and safety guidance identified separately.",
+  "verification": "systematic_batch_B14_completed_with_external_dependencies",
+  "execution_readiness": "owner",
+  "schedule": {
+    "fixed_milestones_miles": [
+      5000,
+      10000,
+      15000,
+      20000,
+      25000,
+      30000,
+      35000,
+      40000,
+      45000,
+      50000,
+      55000,
+      60000,
+      65000,
+      70000,
+      75000,
+      80000,
+      85000,
+      90000,
+      95000,
+      100000,
+      105000,
+      110000,
+      115000,
+      120000
+    ],
+    "conditional_branches": [],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "5k/6mo fluid level line plus general owner check; no arbitrary fluid replacement interval."
+  },
+  "purpose": "Washer fluid level and operation to maintain intended function and document condition or completed service.",
+  "preparation": "Identify filler with windshield spray symbol; choose fluid rated for local freezing temperatures.",
+  "final_checks": [
+    "Cap closed; spray targets both front blade sweeps; visibility restored; abnormal spray/leak recorded."
+  ],
+  "common_mistakes": [
+    "Pouring coolant or water alone in cold weather",
+    "overflowing into nearby components."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-WASHER-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Hybrid fully OFF and cool; keep key away. Identify windshield-spray filler using p443 #10; never fill hot or operating hybrid because alcohol-containing fluid can ignite.",
+      "phase": "action",
+      "id": "T-WASHER-P01-STEP-01",
+      "component_id": "T-WASHER-C01",
+      "location": "Front vehicle-right (left viewed from front), washer filler p443 #10/p450; identify windshield spray cap, not cooling reservoirs.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24604"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "OFF and cool before refill; no spray on hot engine; no continuous dry pump operation.",
+      "record_fields": [],
+      "legacy_step_id": "T-WASHER-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp443 item 10,450",
+          "finding": "Washer reservoir at front vehicle-right (viewer left); refill if spray fails or low-fluid message; never hot/operating; label dilution; no soap/antifreeze."
+        },
+        {
+          "source_id": "T-OFFLINE-24604",
+          "section": "Windshield washer fluid / auxiliary battery electrolyte",
+          "finding": "Sufficient washer fluid, visible battery cell levels between marks where applicable."
+        }
+      ]
+    },
+    {
+      "action": "If low or spray fails/low-fluid message, refill with appropriate freeze-rated washer fluid per label. Dilute only per label; no soap or antifreeze. Close cap, wipe spills.",
+      "phase": "decision",
+      "id": "T-WASHER-P01-STEP-01-02",
+      "component_id": "T-WASHER-C01",
+      "location": "Front vehicle-right (left viewed from front), washer filler p443 #10/p450; identify windshield spray cap, not cooling reservoirs.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "OFF and cool before refill; no spray on hot engine; no continuous dry pump operation.",
+      "record_fields": [],
+      "legacy_step_id": "T-WASHER-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp443 item 10,450",
+          "finding": "Washer reservoir at front vehicle-right (viewer left); refill if spray fails or low-fluid message; never hot/operating; label dilution; no soap/antifreeze."
+        }
+      ]
+    },
+    {
+      "action": "From driver seat test on wet windshield, verify fluid reaches center of each blade sweep and clears glass. Stop if no spray; note leaks/weak jets and restore visibility before driving.",
+      "phase": "action",
+      "id": "T-WASHER-P01-STEP-01-03",
+      "component_id": "T-WASHER-C01",
+      "location": "Front vehicle-right (left viewed from front), washer filler p443 #10/p450; identify windshield spray cap, not cooling reservoirs.",
+      "source_ids": [
+        "T-OFFLINE-24603",
+        "T-OM"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Verify actual final outcome; record abnormality and any unresolved access.",
+      "prerequisites": [],
+      "precaution": "OFF and cool before refill; no spray on hot engine; no continuous dry pump operation.",
+      "record_fields": [],
+      "legacy_step_id": "T-WASHER-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Lights and windshield wiper/washer",
+          "finding": "Proper illumination, flashing, brightness/aim; washer hits center of each wiping range; replace streaking blades as necessary."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp443 item 10,450",
+          "finding": "Washer reservoir at front vehicle-right (viewer left); refill if spray fails or low-fluid message; never hot/operating; label dilution; no soap/antifreeze."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Freeze-rated washer fluid"
+    ],
+    "optional": [
+      "Clean funnel",
+      "Rag"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [
+      "Actual washer fluid freeze rating/dilution, cap and installed level indication."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "T-WASHER-PHOTO-ACCESS",
+    "T-WASHER-PHOTO-BAD",
+    "T-WASHER-PHOTO-DETAIL1",
+    "T-WASHER-PHOTO-LOC",
+    "T-WASHER-PHOTO-OK",
+    "T-WASHER-PHOTO-WARN"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Correct fluid, cap closed, spray wets intended glass.",
+    "developing_or_attention": "Weak/uneven jet, low fluid or cracked cap; investigate.",
+    "stop_or_professional": "Inability to clear windshield in conditions requiring washers: do not drive until visibility assured.",
+    "misleading_appearances": "Low fluid warning may not be fitted; no spray can be frozen fluid or blockage, not proof of pump failure.",
+    "inspection_limitations": "Actual washer fluid freeze rating/dilution, cap and installed level indication. No invented fluid capacity; record volume added.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "fluid_product",
+      "volume_added",
+      "front_spray",
+      "rear_spray_if_equipped"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Power OFF, engine cold; identify washer reservoir cap from owner p443/450. If washer weak or low-fluid message, refill with suitable washer fluid rated for ambient freezing conditions, following product dilution directions. No soapy water or coolant. Close cap, test sprays and wipers from seat; clean spills.",
+      "phase": "action",
+      "id": "T-WASHER-P01-STEP-01",
+      "component_id": "T-WASHER-C01",
+      "location": "Washer fluid reservoir, p443 item 10.",
+      "source_ids": [
+        "T-GUIDE",
+        "GEN",
+        "T-OM"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "fluid_product",
+    "volume_added",
+    "front_spray",
+    "rear_spray_if_equipped"
+  ],
+  "completion_pass_status": "B14 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "fluid_product",
+      "volume_added",
+      "front_spray",
+      "rear_spray_if_equipped"
+    ],
+    "required_outcome": "Perform actual applicable operation and all required observations/checks; record omissions, abnormalities and legitimate nonapplicability rather than claiming satisfactory.",
+    "final_checks": [
+      "Cap closed; spray targets both front blade sweeps; visibility restored; abnormal spray/leak recorded."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

@@ -1,0 +1,579 @@
+{
+  "title": "Chassis and body fastener tightening",
+  "group": 3,
+  "location": "Front seats: four seat-track mounting bolts per seat. Front suspension member C/E in GTY760674; rear member A bolts/B nuts in GTY742881. Actual build/seat/fastener match required.",
+  "tools": "T50 Torx socket; calibrated torque wrench suitable 37 N·m; Calibrated torque wrench suitable 135/158 N·m; correctly fitted sockets and qualified support; Factory build-specific diagrams; light",
+  "steps": [
+    "Confirm triggering conditions and exact scheduled fastener groups, actual build, seat variant and corresponding diagrams. Do not treat general 24608 body listing as blanket scheduled retightening.",
+    "Inspect seat-track mounting bolts and surrounding structure for corrosion, damage, looseness or shifted marks; no seat wiring disconnection or seat removal.",
+    "For matching manual/power seat, move seat fully rearward for front pair then fully forward for rear pair. Retighten each pair at 37 N·m using T50 and exact illustrated sequence; check seat slides/locks correctly. Stop and refer damage or misalignment.",
+    "Qualified shop identifies front C/E bolts in exact build-specific member article (26972 09/2018–10/2020 or 26973 10/2020 onward, GTY760674); 135 N·m only these matching retaining bolts. Do not apply to A/B/D or smaller bracket nuts, or loosen member.",
+    "Qualified shop identifies rear A bolts/B nuts in matching 27423/27424 GTY742881; 158 N·m only these. Separate brace C nut 18 N·m is not a primary member fastener. No member disassembly.",
+    "Record seat position/fastener ID, exact build branch and actual torque results. Refer damaged threads, loose member or insecure seat; do not drive with unsafe attachment. Do not claim completion from a visual preview."
+  ],
+  "acceptable": "All specified points secure",
+  "developing": "Rust or witness marks showing movement",
+  "stop": "Missing structural fastener, loose suspension mount; no driving until evaluated",
+  "measurement": "37 N·m T50 seat bolts; 135 N·m front C/E in both relevant build-date branches 26972/26973; 158 N·m rear A/B. Rear C brace nut 18 N·m is distinct identification context, not independent scheduled primary retaining hardware.",
+  "unresolved": "Qualified structural check and build-specific fastener mapping; confirm actual production date, seat variant and exact matching C/E, A/B, and seat fasteners before any torque check. Both relevant front-member articles 26972/26973 support 135 N·m only for C/E. Do not loosen or guess.",
+  "kind": "adjustment",
+  "suitability": "Qualified structural service; seat hardware only if exact diagram and suitable tools confirmed.",
+  "consumables": "None for scheduled retightening if undamaged; do not remove structural fasteners.",
+  "access": "Park securely, engine/hybrid fully OFF, allow hot components to cool. Use approved support or shop lift if access beneath vehicle is necessary.",
+  "id": "T-FASTENERS-P01",
+  "operation_id": "T-FASTENERS",
+  "component_id": "T-FASTENERS-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OFFLINE-24608",
+    "T-OFFLINE-26973",
+    "T-OFFLINE-27423",
+    "T-OFFLINE-27424",
+    "T-OFFLINE-24364",
+    "T-OFFLINE-36381",
+    "T-OFFLINE-26972"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: T-OFFLINE-24608, T-OFFLINE-26973, T-OFFLINE-27423, T-OFFLINE-27424, T-OFFLINE-24364, T-OFFLINE-36381. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B09_completed_with_external_dependencies",
+  "execution_readiness": "seat_retorque_conditional_on_exact_diagram; structural_member_retorque_professional",
+  "schedule": {
+    "fixed_milestones_miles": [],
+    "conditional_branches": [
+      "dirt_dust",
+      "heavy_load"
+    ],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "Toyota additional special operating conditions dirt/dust and towing/top carrier/heavy load, exact log branches; no independent normal interval. Guide p58 limits required retightening to seats and front/rear suspension-member retaining hardware."
+  },
+  "purpose": "Chassis and body fastener tightening to maintain intended function and document condition or completed service.",
+  "preparation": "Qualified shop, exact seat and suspension-member illustrations, confirmed hardware and torque wrench.",
+  "final_checks": [
+    "All specified retaining hardware confirmed or qualified pending."
+  ],
+  "common_mistakes": [
+    "Applying a single torque to all chassis bolts",
+    "tightening unrelated hardware",
+    "disturbing SRS connectors."
+  ],
+  "specification_ids": [
+    "T-FASTENERS-SPEC-1",
+    "T-FASTENERS-SPEC-2",
+    "T-FASTENERS-SPEC-3",
+    "T-FASTENERS-SPEC-4"
+  ],
+  "inspection_criteria_id": "T-FASTENERS-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Confirm triggering conditions and exact scheduled fastener groups, actual build, seat variant and corresponding diagrams. Do not treat general 24608 body listing as blanket scheduled retightening.",
+      "phase": "preparation",
+      "id": "T-FASTENERS-P01-STEP-01",
+      "component_id": "T-FASTENERS-C01",
+      "location": "Front seats: four seat-track mounting bolts per seat. Front suspension member C/E in GTY760674; rear member A bolts/B nuts in GTY742881. Actual build/seat/fastener match required.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24608",
+        "T-OFFLINE-26973",
+        "T-OFFLINE-27423",
+        "T-OFFLINE-27424",
+        "T-OFFLINE-24364",
+        "T-OFFLINE-36381",
+        "T-OFFLINE-26972"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Factory diagrams; vehicle build label",
+      "completion_check": "Scope and matching fasteners identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-FASTENERS-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55,58",
+          "finding": "Exhaust 15k/18mo, fuel lines/connections/cap gasket/tank bands/vapor hoses 30k/36mo; special-condition specified seat and suspension-member mounting bolts; sealed transmission components leakage inspection per log footnote."
+        },
+        {
+          "source_id": "T-OFFLINE-24608",
+          "section": "Body inspection",
+          "finding": "General fastener check if necessary; scheduled scope restricted by guide p58 to seats and suspension member retainers."
+        },
+        {
+          "source_id": "T-OFFLINE-26973",
+          "section": "GTY760674",
+          "finding": "C/E primary front retaining bolts 135 N·m; A/B/D and bracket nuts have distinct lower torques; October 2020 onward article."
+        },
+        {
+          "source_id": "T-OFFLINE-27423",
+          "section": "GTY742881",
+          "finding": "Rear member A bolts and B nuts 158 N·m; separate C brace nuts 18 N·m; applicable build branch."
+        },
+        {
+          "source_id": "T-OFFLINE-27424",
+          "section": "GTY742881",
+          "finding": "Rear member A bolts and B nuts 158 N·m; separate C brace nuts 18 N·m; applicable build branch."
+        },
+        {
+          "source_id": "T-OFFLINE-24364",
+          "section": "GTY745148/GTY743797",
+          "finding": "Manual seat: T50, 37 N·m, front pair seat rearward, rear pair seat forward, sequence shown."
+        },
+        {
+          "source_id": "T-OFFLINE-36381",
+          "section": "GTY747989/GTY576868",
+          "finding": "Power seat: T50, 37 N·m, front and rear pair sequences shown."
+        },
+        {
+          "source_id": "T-OFFLINE-26972",
+          "section": "GTY760674, front member installation C/E",
+          "finding": "Earlier 09/2018–10/2020 production article explicitly has C/E 135 N·m and identical figure; lower torque A/B/D/bracket nuts distinct."
+        }
+      ]
+    },
+    {
+      "action": "Inspect seat-track mounting bolts and surrounding structure for corrosion, damage, looseness or shifted marks; no seat wiring disconnection or seat removal.",
+      "phase": "inspection",
+      "id": "T-FASTENERS-P01-STEP-02",
+      "component_id": "T-FASTENERS-C01",
+      "location": "Front seats: four seat-track mounting bolts per seat. Front suspension member C/E in GTY760674; rear member A bolts/B nuts in GTY742881. Actual build/seat/fastener match required.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24364",
+        "T-OFFLINE-36381"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Light; T50 fit check",
+      "completion_check": "Both front seats and all accessible mounting bolts identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-FASTENERS-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55,58",
+          "finding": "Exhaust 15k/18mo, fuel lines/connections/cap gasket/tank bands/vapor hoses 30k/36mo; special-condition specified seat and suspension-member mounting bolts; sealed transmission components leakage inspection per log footnote."
+        },
+        {
+          "source_id": "T-OFFLINE-24364",
+          "section": "GTY745148/GTY743797",
+          "finding": "Manual seat: T50, 37 N·m, front pair seat rearward, rear pair seat forward, sequence shown."
+        },
+        {
+          "source_id": "T-OFFLINE-36381",
+          "section": "GTY747989/GTY576868",
+          "finding": "Power seat: T50, 37 N·m, front and rear pair sequences shown."
+        }
+      ]
+    },
+    {
+      "action": "For matching manual/power seat, move seat fully rearward for front pair then fully forward for rear pair. Retighten each pair at 37 N·m using T50 and exact illustrated sequence; check seat slides/locks correctly. Stop and refer damage or misalignment.",
+      "phase": "action",
+      "id": "T-FASTENERS-P01-STEP-02-02",
+      "component_id": "T-FASTENERS-C01",
+      "location": "Front seats: four seat-track mounting bolts per seat. Front suspension member C/E in GTY760674; rear member A bolts/B nuts in GTY742881. Actual build/seat/fastener match required.",
+      "source_ids": [
+        "T-OFFLINE-24364",
+        "T-OFFLINE-36381"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [
+        "T-FASTENERS-SPEC-1"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "T50; calibrated torque wrench",
+      "completion_check": "Actual each-seat torque and lock check recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-FASTENERS-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24364",
+          "section": "GTY745148/GTY743797",
+          "finding": "Manual seat: T50, 37 N·m, front pair seat rearward, rear pair seat forward, sequence shown."
+        },
+        {
+          "source_id": "T-OFFLINE-36381",
+          "section": "GTY747989/GTY576868",
+          "finding": "Power seat: T50, 37 N·m, front and rear pair sequences shown."
+        }
+      ]
+    },
+    {
+      "action": "Qualified shop identifies front C/E bolts in exact build-specific member article (26972 09/2018–10/2020 or 26973 10/2020 onward, GTY760674); 135 N·m only these matching retaining bolts. Do not apply to A/B/D or smaller bracket nuts, or loosen member.",
+      "phase": "action",
+      "id": "T-FASTENERS-P01-STEP-03",
+      "component_id": "T-FASTENERS-C01",
+      "location": "Front seats: four seat-track mounting bolts per seat. Front suspension member C/E in GTY760674; rear member A bolts/B nuts in GTY742881. Actual build/seat/fastener match required.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-26973",
+        "T-OFFLINE-26972"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [
+        "T-FASTENERS-SPEC-2"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Qualified lift; calibrated torque wrench",
+      "completion_check": "Correct front hardware/build and tightening recorded or pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-FASTENERS-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55,58",
+          "finding": "Exhaust 15k/18mo, fuel lines/connections/cap gasket/tank bands/vapor hoses 30k/36mo; special-condition specified seat and suspension-member mounting bolts; sealed transmission components leakage inspection per log footnote."
+        },
+        {
+          "source_id": "T-OFFLINE-26973",
+          "section": "GTY760674",
+          "finding": "C/E primary front retaining bolts 135 N·m; A/B/D and bracket nuts have distinct lower torques; October 2020 onward article."
+        },
+        {
+          "source_id": "T-OFFLINE-26972",
+          "section": "GTY760674, front member installation C/E",
+          "finding": "Earlier 09/2018–10/2020 production article explicitly has C/E 135 N·m and identical figure; lower torque A/B/D/bracket nuts distinct."
+        }
+      ]
+    },
+    {
+      "action": "Qualified shop identifies rear A bolts/B nuts in matching 27423/27424 GTY742881; 158 N·m only these. Separate brace C nut 18 N·m is not a primary member fastener. No member disassembly.",
+      "phase": "action",
+      "id": "T-FASTENERS-P01-STEP-04",
+      "component_id": "T-FASTENERS-C01",
+      "location": "Front seats: four seat-track mounting bolts per seat. Front suspension member C/E in GTY760674; rear member A bolts/B nuts in GTY742881. Actual build/seat/fastener match required.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-27423",
+        "T-OFFLINE-27424"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [
+        "T-FASTENERS-SPEC-3",
+        "T-FASTENERS-SPEC-4"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Qualified lift; calibrated torque wrench",
+      "completion_check": "Correct rear hardware and tightening recorded or pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-FASTENERS-P01-STEP-04",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55,58",
+          "finding": "Exhaust 15k/18mo, fuel lines/connections/cap gasket/tank bands/vapor hoses 30k/36mo; special-condition specified seat and suspension-member mounting bolts; sealed transmission components leakage inspection per log footnote."
+        },
+        {
+          "source_id": "T-OFFLINE-27423",
+          "section": "GTY742881",
+          "finding": "Rear member A bolts and B nuts 158 N·m; separate C brace nuts 18 N·m; applicable build branch."
+        },
+        {
+          "source_id": "T-OFFLINE-27424",
+          "section": "GTY742881",
+          "finding": "Rear member A bolts and B nuts 158 N·m; separate C brace nuts 18 N·m; applicable build branch."
+        }
+      ]
+    },
+    {
+      "action": "Record seat position/fastener ID, exact build branch and actual torque results. Refer damaged threads, loose member or insecure seat; do not drive with unsafe attachment. Do not claim completion from a visual preview.",
+      "phase": "verification",
+      "id": "T-FASTENERS-P01-STEP-05",
+      "component_id": "T-FASTENERS-C01",
+      "location": "Front seats: four seat-track mounting bolts per seat. Front suspension member C/E in GTY760674; rear member A bolts/B nuts in GTY742881. Actual build/seat/fastener match required.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24608",
+        "T-OFFLINE-26973",
+        "T-OFFLINE-27423",
+        "T-OFFLINE-27424",
+        "T-OFFLINE-24364",
+        "T-OFFLINE-36381",
+        "T-OFFLINE-26972"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "All specified retaining hardware confirmed or qualified pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-FASTENERS-P01-STEP-05",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55,58",
+          "finding": "Exhaust 15k/18mo, fuel lines/connections/cap gasket/tank bands/vapor hoses 30k/36mo; special-condition specified seat and suspension-member mounting bolts; sealed transmission components leakage inspection per log footnote."
+        },
+        {
+          "source_id": "T-OFFLINE-24608",
+          "section": "Body inspection",
+          "finding": "General fastener check if necessary; scheduled scope restricted by guide p58 to seats and suspension member retainers."
+        },
+        {
+          "source_id": "T-OFFLINE-26973",
+          "section": "GTY760674",
+          "finding": "C/E primary front retaining bolts 135 N·m; A/B/D and bracket nuts have distinct lower torques; October 2020 onward article."
+        },
+        {
+          "source_id": "T-OFFLINE-27423",
+          "section": "GTY742881",
+          "finding": "Rear member A bolts and B nuts 158 N·m; separate C brace nuts 18 N·m; applicable build branch."
+        },
+        {
+          "source_id": "T-OFFLINE-27424",
+          "section": "GTY742881",
+          "finding": "Rear member A bolts and B nuts 158 N·m; separate C brace nuts 18 N·m; applicable build branch."
+        },
+        {
+          "source_id": "T-OFFLINE-24364",
+          "section": "GTY745148/GTY743797",
+          "finding": "Manual seat: T50, 37 N·m, front pair seat rearward, rear pair seat forward, sequence shown."
+        },
+        {
+          "source_id": "T-OFFLINE-36381",
+          "section": "GTY747989/GTY576868",
+          "finding": "Power seat: T50, 37 N·m, front and rear pair sequences shown."
+        },
+        {
+          "source_id": "T-OFFLINE-26972",
+          "section": "GTY760674, front member installation C/E",
+          "finding": "Earlier 09/2018–10/2020 production article explicitly has C/E 135 N·m and identical figure; lower torque A/B/D/bracket nuts distinct."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "T50 Torx socket; calibrated torque wrench suitable 37 N·m",
+      "Calibrated torque wrench suitable 135/158 N·m; correctly fitted sockets and qualified support",
+      "Factory build-specific diagrams; light"
+    ],
+    "optional": [
+      "Light"
+    ],
+    "formal_measurement_only": [
+      "Qualified structural check and build-specific fastener mapping; confirm actual production date, seat variant and exact matching C/E, A/B, and seat fasteners before any torque check. Both relevant front-member articles 26972/26973 support 135 N·m only for C/E. Do not loosen or guess."
+    ],
+    "verify_on_vehicle": [
+      "Actual component layout/access, exact hardware/variant if applicable."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "T-FASTENERS-PHOTO-ACCESS",
+    "T-FASTENERS-PHOTO-ACTION",
+    "T-FASTENERS-PHOTO-FRONT-MEMBER",
+    "T-FASTENERS-PHOTO-LOC",
+    "T-FASTENERS-PHOTO-MEMBERS",
+    "T-FASTENERS-PHOTO-REAR-MEMBER",
+    "T-FASTENERS-PHOTO-SEAT",
+    "T-FASTENERS-PHOTO-SEAT-F",
+    "T-FASTENERS-PHOTO-SEAT-R"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Correct identified hardware seated, no movement, checked to specified torque.",
+    "developing_or_attention": "Rust scaling, damaged head or shifted witness marks: technician evaluation.",
+    "stop_or_professional": "Loose seat mounting or structural member, damaged threads: do not drive until evaluated.",
+    "misleading_appearances": "Torque click does not show bolt was never overtightened or that damaged threads are sound.",
+    "inspection_limitations": "Qualified structural check and build-specific fastener mapping; confirm actual production date, seat variant and exact matching C/E, A/B, and seat fasteners before any torque check. Both relevant front-member articles 26972/26973 support 135 N·m only for C/E. Do not loosen or guess.",
+    "status": "B09 exact routine criteria reviewed; qualitative educational cues not numeric factory limits.",
+    "record_fields": [
+      "seat",
+      "fastener_group",
+      "fastener_id",
+      "torque_nm",
+      "condition"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Guide p58 limits this special-use task to seat mounting and front/rear suspension member retaining hardware. No generalized tightening of chassis bolts.",
+      "phase": "action",
+      "id": "T-FASTENERS-P01-STEP-01",
+      "component_id": "T-FASTENERS-C01",
+      "location": "Seat mounting bolts and front/rear suspension member retaining bolts specifically named by guide p58.",
+      "source_ids": [
+        "T-GUIDE",
+        "GEN",
+        "T-OFFLINE-24608",
+        "T-OFFLINE-26973",
+        "T-OFFLINE-27423",
+        "T-OFFLINE-27424",
+        "T-OFFLINE-24364",
+        "T-OFFLINE-36381"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Seat tracks: on both front seats, move fully rearward to expose front rail bolts, then fully forward to expose rear rail bolts. T50, 37 N·m. Figures GTY745148/GTY747989 (front) and GTY743797/GTY576868 (rear) identify order: far rail then near rail in pictured front view, right then left in pictured rear view. Follow numbered 1→2 on each actual seat branch; never extrapolate left/right from the perspective. No seat removal or electrical/SRS disconnection. Confirm tracks lock and covers restored.",
+      "phase": "action",
+      "id": "T-FASTENERS-P01-STEP-02",
+      "component_id": "T-FASTENERS-C01",
+      "location": "Seat mounting bolts and front/rear suspension member retaining bolts specifically named by guide p58.",
+      "source_ids": [
+        "T-GUIDE",
+        "GEN",
+        "T-OFFLINE-24608",
+        "T-OFFLINE-26973",
+        "T-OFFLINE-27423",
+        "T-OFFLINE-27424",
+        "T-OFFLINE-24364",
+        "T-OFFLINE-36381"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Qualified shop: front member underside, GTY760674: two C bolts at forward member corners and two E bolts at rear member corners, 135 N·m. The small A/B/D bolts and adjacent bracket nuts are different fasteners, not the 135 N·m retaining bolts. Do not loosen structural members.",
+      "phase": "action",
+      "id": "T-FASTENERS-P01-STEP-03",
+      "component_id": "T-FASTENERS-C01",
+      "location": "Seat mounting bolts and front/rear suspension member retaining bolts specifically named by guide p58.",
+      "source_ids": [
+        "T-GUIDE",
+        "GEN",
+        "T-OFFLINE-24608",
+        "T-OFFLINE-26973",
+        "T-OFFLINE-27423",
+        "T-OFFLINE-27424",
+        "T-OFFLINE-24364",
+        "T-OFFLINE-36381"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Qualified shop: rear member GTY742881: two A bolts and two B nuts at member corners, 158 N·m. Four C brace nuts are 18 N·m, distinct from primary retainers; do not apply 158 N·m to C. Confirm intact hardware, threads, no corrosion or movement; technician determines corrective action if damaged.",
+      "phase": "action",
+      "id": "T-FASTENERS-P01-STEP-04",
+      "component_id": "T-FASTENERS-C01",
+      "location": "Seat mounting bolts and front/rear suspension member retaining bolts specifically named by guide p58.",
+      "source_ids": [
+        "T-GUIDE",
+        "GEN",
+        "T-OFFLINE-24608",
+        "T-OFFLINE-26973",
+        "T-OFFLINE-27423",
+        "T-OFFLINE-27424",
+        "T-OFFLINE-24364",
+        "T-OFFLINE-36381"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Use suitable calibrated torque wrench and exact fastener diagrams; no structural removal, alignment or suspension rebuild. Document each mounting group and torque/abnormality; verify normal seat operation and safe vehicle release.",
+      "phase": "action",
+      "id": "T-FASTENERS-P01-STEP-05",
+      "component_id": "T-FASTENERS-C01",
+      "location": "Seat mounting bolts and front/rear suspension member retaining bolts specifically named by guide p58.",
+      "source_ids": [
+        "T-GUIDE",
+        "GEN",
+        "T-OFFLINE-24608",
+        "T-OFFLINE-26973",
+        "T-OFFLINE-27423",
+        "T-OFFLINE-27424",
+        "T-OFFLINE-24364",
+        "T-OFFLINE-36381"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "seat",
+    "fastener_group",
+    "fastener_id",
+    "torque_nm",
+    "condition"
+  ],
+  "completion_pass_status": "B09 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "seat",
+      "fastener_group",
+      "fastener_id",
+      "torque_nm",
+      "condition"
+    ],
+    "required_outcome": "All required actual checks recorded; missing access or required formal check remains pending.",
+    "final_checks": [
+      "All specified retaining hardware confirmed or qualified pending."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "T-FASTENERS-P01-STEP-02",
+      "T-FASTENERS-P01-STEP-03",
+      "T-FASTENERS-P01-STEP-04"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "title": "Ball joint and dust cover inspection",
+  "group": 3,
+  "location": "Both front lower control arm-to-knuckle ball joints and small rubber dust boots; distinguish steering tie-rod end. GHH431582/583 and front index GHH431587.",
+  "tools": "Light, mirror; play test needs correct support",
+  "steps": [
+    "Identify both front lower ball joints where lower arm meets knuckle and small boot at stud; use exact diagram, not rear suspension arm or steering rod.",
+    "Engine/hybrid fully OFF and secured. Use verified support per H-LIFT for underside/wheel-off access; do not move steering or rotate drivetrain under power while anyone near components. Factory warns vehicle is strongly shaken and requires suitable support at front jacking bracket; front wheel removed.",
+    "Inspect each boot for damage/cracks, grease leakage, deterioration, shifted seating and joint attachment. Factory also requires all suspension bolts/nuts/bushings checked for looseness/deterioration/damage. Record hidden areas.",
+    "Qualified factory 18159 test: with front wheel removed and properly supported vehicle, hold outside lower arm, move up/down to check abnormal noise/wobble; inspect boot for weakness/cracks/grease leaks. No numeric tolerance in article. Record method and actual result.",
+    "Abnormal play or damaged boot requires qualified correction; 18159 directs joint replacement for abnormal joint or boot weakness/damage/cracks. Loose/separating joint or unsafe handling: do not drive. Restore wheel if removed per H-ROTATE; do not mark unobserved or formal checks passed."
+  ],
+  "acceptable": "Intact sealed boot, no abnormal movement established",
+  "developing": "Cracks or grease seepage",
+  "stop": "Separation, obvious looseness or steering instability; tow/evaluate",
+  "measurement": "No abnormal noise or wobble in Honda lower arm movement test; no numeric joint play limit published here.",
+  "unresolved": "Qualified safely supported loaded/strong movement test; actual jack/stands setup not approved for strong shaking or partly loaded test.",
+  "kind": "inspection",
+  "suitability": "Accessible owner visual preview only; qualified service for required hidden, movement or fastener checks.",
+  "consumables": "None for routine inspection; repairs and replacement outside scope.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "H-BALL-JOINT-P01",
+  "operation_id": "H-BALL-JOINT",
+  "component_id": "H-BALL-JOINT-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OFFLINE-18159",
+    "H-OFFLINE-17445",
+    "H-OFFLINE-18162"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-18159. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B08_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_professional_for_play_test",
+  "schedule": {
+    "codes": [
+      "B"
+    ],
+    "has_exception": false,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "Honda US code B suspension/drive shaft inspection; no fixed mileage."
+  },
+  "purpose": "Ball joint and dust cover inspection to maintain intended function and document condition or completed service.",
+  "preparation": "Locate ball joint and dust cover inspection from the linked vehicle-specific diagram; cool/OFF and safely secure before inspection.",
+  "final_checks": [
+    "Actual findings/required referral and wheel restoration recorded."
+  ],
+  "common_mistakes": [
+    "Molded seams are not necessarily cuts",
+    "Treating unobserved areas as satisfactory",
+    "Performing removal or tightening not required for inspection"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "H-BALL-JOINT-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "With secure support per OEM and qualified equipment (vehicle can shake strongly), remove front wheel. Inspect suspension fasteners and bushings for looseness/deterioration. Hold outer lower arm and move up/down to detect abnormal noise/wobble.",
+    "Inspect ball joint boot for weakness, cracks, damage or grease leakage; factory directs replacement for abnormal joint/boot. Restore wheel."
+  ],
+  "guided_steps": [
+    {
+      "action": "Identify both front lower ball joints where lower arm meets knuckle and small boot at stud; use exact diagram, not rear suspension arm or steering rod.",
+      "phase": "inspection",
+      "tool": "Light; diagram",
+      "id": "H-BALL-JOINT-P01-STEP-01",
+      "component_id": "H-BALL-JOINT-C01",
+      "location": "Both front lower control arm-to-knuckle ball joints and small rubber dust boots; distinguish steering tie-rod end. GHH431582/583 and front index GHH431587.",
+      "source_ids": [
+        "H-OFFLINE-18159",
+        "H-OFFLINE-18162"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-BALL-JOINT-PHOTO-LOC"
+      ],
+      "completion_check": "Left/right front joints identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18159",
+          "section": "Front lower arm ball joint inspection GHH431582/583",
+          "finding": "Strong shaking warning, suitable front jacking bracket support, lift and remove front wheel, inspect all suspension bolts/nuts/bushings, hold outside lower arm up/down for noise/wobble, boot weakness/cracks/damage/grease; abnormal joint or boot replace joint."
+        },
+        {
+          "source_id": "H-OFFLINE-18162",
+          "section": "Front GHH431587, AWD rear GHH431589",
+          "finding": "Front damper/spring, lower arm, ball joint, bar/link, hub; AWD rear upper/lower A/lower B/trailing arms, separate spring/damper, bar/link. Exclude 2WD diagram."
+        }
+      ]
+    },
+    {
+      "action": "Engine/hybrid fully OFF and secured. Use verified support per H-LIFT for underside/wheel-off access; do not move steering or rotate drivetrain under power while anyone near components. Factory warns vehicle is strongly shaken and requires suitable support at front jacking bracket; front wheel removed.",
+      "phase": "safety_gate",
+      "prerequisites": [
+        "H-LIFT"
+      ],
+      "id": "H-BALL-JOINT-P01-STEP-02",
+      "component_id": "H-BALL-JOINT-C01",
+      "location": "Both front lower control arm-to-knuckle ball joints and small rubber dust boots; distinguish steering tie-rod end. GHH431582/583 and front index GHH431587.",
+      "source_ids": [
+        "H-OFFLINE-18159",
+        "H-OFFLINE-18162"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Qualified support",
+      "completion_check": "Suitable qualified setup selected; no unsupported work.",
+      "precaution": "Engine/hybrid fully OFF and secured. Use verified support per H-LIFT for underside/wheel-off access; do not move steering or rotate drivetrain under power while anyone near components. Factory warns vehicle is strongly shaken and requires suitable support at front jacking bracket; front wheel removed.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18159",
+          "section": "Front lower arm ball joint inspection GHH431582/583",
+          "finding": "Strong shaking warning, suitable front jacking bracket support, lift and remove front wheel, inspect all suspension bolts/nuts/bushings, hold outside lower arm up/down for noise/wobble, boot weakness/cracks/damage/grease; abnormal joint or boot replace joint."
+        },
+        {
+          "source_id": "H-OFFLINE-18162",
+          "section": "Front GHH431587, AWD rear GHH431589",
+          "finding": "Front damper/spring, lower arm, ball joint, bar/link, hub; AWD rear upper/lower A/lower B/trailing arms, separate spring/damper, bar/link. Exclude 2WD diagram."
+        }
+      ]
+    },
+    {
+      "action": "Inspect each boot for damage/cracks, grease leakage, deterioration, shifted seating and joint attachment. Factory also requires all suspension bolts/nuts/bushings checked for looseness/deterioration/damage. Record hidden areas.",
+      "phase": "inspection",
+      "tool": "Light; mirror",
+      "record_fields": [
+        "component_position",
+        "condition",
+        "observed_area"
+      ],
+      "id": "H-BALL-JOINT-P01-STEP-03",
+      "component_id": "H-BALL-JOINT-C01",
+      "location": "Both front lower control arm-to-knuckle ball joints and small rubber dust boots; distinguish steering tie-rod end. GHH431582/583 and front index GHH431587.",
+      "source_ids": [
+        "H-OFFLINE-18159",
+        "H-OFFLINE-18162"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-BALL-JOINT-PHOTO-ACCESS",
+        "T-BALL-JOINT-PHOTO-BAD",
+        "T-BALL-JOINT-PHOTO-WARN"
+      ],
+      "completion_check": "Both covers and accessible hardware assessed or marked pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18159",
+          "section": "Front lower arm ball joint inspection GHH431582/583",
+          "finding": "Strong shaking warning, suitable front jacking bracket support, lift and remove front wheel, inspect all suspension bolts/nuts/bushings, hold outside lower arm up/down for noise/wobble, boot weakness/cracks/damage/grease; abnormal joint or boot replace joint."
+        },
+        {
+          "source_id": "H-OFFLINE-18162",
+          "section": "Front GHH431587, AWD rear GHH431589",
+          "finding": "Front damper/spring, lower arm, ball joint, bar/link, hub; AWD rear upper/lower A/lower B/trailing arms, separate spring/damper, bar/link. Exclude 2WD diagram."
+        }
+      ]
+    },
+    {
+      "action": "Qualified factory 18159 test: with front wheel removed and properly supported vehicle, hold outside lower arm, move up/down to check abnormal noise/wobble; inspect boot for weakness/cracks/grease leaks. No numeric tolerance in article. Record method and actual result.",
+      "phase": "measurement",
+      "record_fields": [
+        "unobserved_reason",
+        "disposition"
+      ],
+      "id": "H-BALL-JOINT-P01-STEP-04",
+      "component_id": "H-BALL-JOINT-C01",
+      "location": "Both front lower control arm-to-knuckle ball joints and small rubber dust boots; distinguish steering tie-rod end. GHH431582/583 and front index GHH431587.",
+      "source_ids": [
+        "H-OFFLINE-18159",
+        "H-OFFLINE-18162"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Qualified inspection equipment",
+      "completion_check": "Required joint movement result recorded or pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18159",
+          "section": "Front lower arm ball joint inspection GHH431582/583",
+          "finding": "Strong shaking warning, suitable front jacking bracket support, lift and remove front wheel, inspect all suspension bolts/nuts/bushings, hold outside lower arm up/down for noise/wobble, boot weakness/cracks/damage/grease; abnormal joint or boot replace joint."
+        },
+        {
+          "source_id": "H-OFFLINE-18162",
+          "section": "Front GHH431587, AWD rear GHH431589",
+          "finding": "Front damper/spring, lower arm, ball joint, bar/link, hub; AWD rear upper/lower A/lower B/trailing arms, separate spring/damper, bar/link. Exclude 2WD diagram."
+        }
+      ]
+    },
+    {
+      "action": "Abnormal play or damaged boot requires qualified correction; 18159 directs joint replacement for abnormal joint or boot weakness/damage/cracks. Loose/separating joint or unsafe handling: do not drive. Restore wheel if removed per H-ROTATE; do not mark unobserved or formal checks passed.",
+      "phase": "verification",
+      "id": "H-BALL-JOINT-P01-STEP-05",
+      "component_id": "H-BALL-JOINT-C01",
+      "location": "Both front lower control arm-to-knuckle ball joints and small rubber dust boots; distinguish steering tie-rod end. GHH431582/583 and front index GHH431587.",
+      "source_ids": [
+        "H-OFFLINE-18159",
+        "H-OFFLINE-18162"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record; wheel torque if removed",
+      "completion_check": "Actual findings/required referral and wheel restoration recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18159",
+          "section": "Front lower arm ball joint inspection GHH431582/583",
+          "finding": "Strong shaking warning, suitable front jacking bracket support, lift and remove front wheel, inspect all suspension bolts/nuts/bushings, hold outside lower arm up/down for noise/wobble, boot weakness/cracks/damage/grease; abnormal joint or boot replace joint."
+        },
+        {
+          "source_id": "H-OFFLINE-18162",
+          "section": "Front GHH431587, AWD rear GHH431589",
+          "finding": "Front damper/spring, lower arm, ball joint, bar/link, hub; AWD rear upper/lower A/lower B/trailing arms, separate spring/damper, bar/link. Exclude 2WD diagram."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Light; inspection mirror",
+      "Approved access/support; factory diagrams",
+      "Qualified support and wheel-off access"
+    ],
+    "optional": [
+      "camera"
+    ],
+    "formal_measurement_only": [
+      "Qualified safely supported loaded/strong movement test; actual jack/stands setup not approved for strong shaking or partly loaded test."
+    ],
+    "verify_on_vehicle": [
+      "Actual component/access and approved support equipment."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "component_position",
+    "observed_area",
+    "condition",
+    "unobserved_reason",
+    "disposition"
+  ],
+  "service_paths": {
+    "owner": "Accessible visual condition only.",
+    "professional": "Original factory technique, including any formal play measurement, retained in prior_source_reviewed_steps."
+  },
+  "condition_assessment": {
+    "normal": "Seated joint and intact boot",
+    "acceptable_wear": "Dry surface dust",
+    "developing_or_attention": "Cracks or grease trace",
+    "prompt_professional": "Torn boot or suspected play; formal test",
+    "do_not_drive": "Loose/separating joint or steering instability",
+    "misleading_appearances": "Molded seams are not necessarily cuts",
+    "inspection_limitations": "Qualified safely supported loaded/strong movement test; actual jack/stands setup not approved for strong shaking or partly loaded test.",
+    "status": "B08 qualitative educational cues distinguished from explicit factory inspection and limits."
+  },
+  "formal_path_reference": {
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-18159"
+    ],
+    "instructions": [
+      "With secure support per OEM and qualified equipment (vehicle can shake strongly), remove front wheel. Inspect suspension fasteners and bushings for looseness/deterioration. Hold outer lower arm and move up/down to detect abnormal noise/wobble.",
+      "Inspect ball joint boot for weakness, cracks, damage or grease leakage; factory directs replacement for abnormal joint/boot. Restore wheel."
+    ],
+    "required_if": "manufacturer requires formal measurement or accessible visual inspection cannot establish specified criterion"
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "H-BALL-JOINT-PHOTO-ACCESS",
+    "H-BALL-JOINT-PHOTO-DETAIL1",
+    "H-BALL-JOINT-PHOTO-DETAIL2",
+    "H-BALL-JOINT-PHOTO-LOC",
+    "H-BALL-JOINT-PHOTO-OK",
+    "T-BALL-JOINT-PHOTO-BAD",
+    "T-BALL-JOINT-PHOTO-WARN"
+  ],
+  "completion_pass_status": "B08 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "component_position",
+      "observed_area",
+      "condition",
+      "unobserved_reason",
+      "disposition"
+    ],
+    "required_outcome": "All required positions, formal movement and hardware checks as applicable recorded; incomplete access not satisfactory.",
+    "final_checks": [
+      "Actual findings/required referral and wheel restoration recorded."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

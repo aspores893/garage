@@ -1,0 +1,278 @@
+{
+  "title": "Drive belt inspection",
+  "group": 2,
+  "location": "1.5L engine accessory drive belt and automatic tensioner indicator; GHH426708, pointer A and marked standard range B.",
+  "tools": "Light; clean cloth; exact diagrams; Inspection mirror if safe",
+  "steps": [
+    "Engine OFF and cold; identify accessory belt and tensioner pointer A/range B exactly from GHH426708. Never reach near moving pulleys.",
+    "Inspect visible ribs, back and edges for cracks, damage, missing material, fraying or contamination. Check pointer A is within standard range B; record actual in/out and any unobserved length.",
+    "Factory requires replacement for cracks/damage or pointer outside range. Refer hidden inspection or replacement if necessary; no owner powered test. Code 2 also includes filters; reset only after all represented work."
+  ],
+  "acceptable": "Intact ribs and edges, no damage or contamination, pointer within marks.",
+  "developing": "Polished surface, abrasion, age-related deterioration, uncertain pointer position.",
+  "stop": "Missing ribs, severe fraying, damaged tensioner or belt off track; arrange evaluation before use.",
+  "measurement": "Pointer A within range B (engine OFF); cracks/damage require replacement; no generic deflection threshold.",
+  "unresolved": "Qualified access if pointer or required belt surface cannot be observed; replacement if cracks/damage or pointer outside range, no running engine check.",
+  "kind": "inspection",
+  "suitability": "Owner accessible cold visual/level check; qualified required inspection or service where indicated.",
+  "consumables": "None for visual inspection.",
+  "access": "Level ground; engine/hybrid fully OFF, allow cooling system and heat exchangers to become cold. Stay clear of fan blades and moving parts.",
+  "id": "H-BELT-P01",
+  "operation_id": "H-BELT",
+  "component_id": "H-BELT-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-ENGINE",
+    "H-OFFLINE-20339"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-20339. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B10_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+  "schedule": {
+    "codes": [
+      "2"
+    ],
+    "has_exception": false,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "Honda US code 2 inspect drive belt; replacement only if damaged/cracked or pointer outside specified range."
+  },
+  "purpose": "Drive belt inspection to maintain intended function and document condition or completed service.",
+  "preparation": "Engine OFF, cool; locate accessory belt and tensioner pointer from drawing.",
+  "final_checks": [
+    "Required belt check and any replacement/follow-up recorded."
+  ],
+  "common_mistakes": [
+    "Touching moving pulley",
+    "confusing molded ribs with splits",
+    "overlooking tensioner position."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "H-BELT-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Engine OFF and cold; identify accessory belt and tensioner pointer A/range B exactly from GHH426708. Never reach near moving pulleys.",
+      "phase": "preparation",
+      "id": "H-BELT-P01-STEP-01",
+      "component_id": "H-BELT-C01",
+      "location": "1.5L engine accessory drive belt and automatic tensioner indicator; GHH426708, pointer A and marked standard range B.",
+      "source_ids": [
+        "H-MM",
+        "H-OFFLINE-20339"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Light; diagram",
+      "completion_check": "Belt and actual indicator identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-BELT-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-MM",
+          "section": "US subcode 2",
+          "finding": "Replace air cleaner element, replace dust and pollen filter, inspect drive belt; code 2 includes all required tasks."
+        },
+        {
+          "source_id": "H-OFFLINE-20339",
+          "section": "GHH426708",
+          "finding": "Belt cracks/damage or tensioner pointer A outside standard range B requires replacement; reset only when indicated service done."
+        }
+      ]
+    },
+    {
+      "action": "Inspect visible ribs, back and edges for cracks, damage, missing material, fraying or contamination. Check pointer A is within standard range B; record actual in/out and any unobserved length.",
+      "phase": "inspection",
+      "id": "H-BELT-P01-STEP-01-02",
+      "component_id": "H-BELT-C01",
+      "location": "1.5L engine accessory drive belt and automatic tensioner indicator; GHH426708, pointer A and marked standard range B.",
+      "source_ids": [
+        "H-MM",
+        "H-OFFLINE-20339"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Light; mirror",
+      "completion_check": "Belt condition and pointer range recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-BELT-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-20339"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-MM",
+          "section": "US subcode 2",
+          "finding": "Replace air cleaner element, replace dust and pollen filter, inspect drive belt; code 2 includes all required tasks."
+        },
+        {
+          "source_id": "H-OFFLINE-20339",
+          "section": "GHH426708",
+          "finding": "Belt cracks/damage or tensioner pointer A outside standard range B requires replacement; reset only when indicated service done."
+        }
+      ]
+    },
+    {
+      "action": "Factory requires replacement for cracks/damage or pointer outside range. Refer hidden inspection or replacement if necessary; no owner powered test. Code 2 also includes filters; reset only after all represented work.",
+      "phase": "verification",
+      "id": "H-BELT-P01-STEP-02",
+      "component_id": "H-BELT-C01",
+      "location": "1.5L engine accessory drive belt and automatic tensioner indicator; GHH426708, pointer A and marked standard range B.",
+      "source_ids": [
+        "H-MM",
+        "H-OFFLINE-20339"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "Required belt check and any replacement/follow-up recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-BELT-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-MM",
+          "section": "US subcode 2",
+          "finding": "Replace air cleaner element, replace dust and pollen filter, inspect drive belt; code 2 includes all required tasks."
+        },
+        {
+          "source_id": "H-OFFLINE-20339",
+          "section": "GHH426708",
+          "finding": "Belt cracks/damage or tensioner pointer A outside standard range B requires replacement; reset only when indicated service done."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Light; clean cloth; exact diagrams",
+      "Inspection mirror if safe"
+    ],
+    "optional": [
+      "Camera"
+    ],
+    "formal_measurement_only": [
+      "Qualified access if pointer or required belt surface cannot be observed; replacement if cracks/damage or pointer outside range, no running engine check."
+    ],
+    "verify_on_vehicle": [
+      "Actual component and safe access; compatible existing fluid where relevant."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "H-BELT-PHOTO-ACCESS",
+    "H-BELT-PHOTO-BAD",
+    "H-BELT-PHOTO-DETAIL1",
+    "H-BELT-PHOTO-DETAIL2",
+    "H-BELT-PHOTO-LOC",
+    "H-BELT-PHOTO-OK",
+    "H-BELT-PHOTO-POINTER",
+    "H-BELT-PHOTO-WARN"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Continuous ribs and edges, no missing material, tensioner pointer within range B.",
+    "developing_or_attention": "Glazing, frayed edge, cracks or oil contamination: timely evaluation.",
+    "stop_or_professional": "Missing ribs, severe fraying or pointer outside range: arrange service before continued use; no fingers near belt.",
+    "misleading_appearances": "Molded rib grooves are intended; modern belt wear not always cracked.",
+    "inspection_limitations": "Qualified access if pointer or required belt surface cannot be observed; replacement if cracks/damage or pointer outside range, no running engine check.",
+    "status": "B10 exact routine factory and owner sources reviewed; qualitative educational cues distinguished from published criteria.",
+    "record_fields": [
+      "rib_condition",
+      "edge",
+      "contamination",
+      "pointer_in_range",
+      "coverage"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Engine stopped and cool; locate belt and tensioner, inspect visible belt for cracks/damage and tensioner pointer A within range B in GHH426708.",
+      "phase": "action",
+      "id": "H-BELT-P01-STEP-01",
+      "component_id": "H-BELT-C01",
+      "location": "Accessory drive belt and auto-tensioner at accessory end of engine; use light from safe upper access or verified lower access.",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-ENGINE",
+        "H-OFFLINE-20339"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "If damaged or pointer outside range, replace belt. Avoid moving pulleys, do not put fingers near tensioner pinch point. Do not reset code 2 until all indicated tasks done.",
+      "phase": "action",
+      "id": "H-BELT-P01-STEP-02",
+      "component_id": "H-BELT-C01",
+      "location": "Accessory drive belt and auto-tensioner at accessory end of engine; use light from safe upper access or verified lower access.",
+      "source_ids": [
+        "H-MM",
+        "GEN",
+        "H-ENGINE",
+        "H-OFFLINE-20339"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "rib_condition",
+    "edge",
+    "contamination",
+    "pointer_in_range",
+    "coverage"
+  ],
+  "completion_pass_status": "B10 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "rib_condition",
+      "edge",
+      "contamination",
+      "pointer_in_range",
+      "coverage"
+    ],
+    "required_outcome": "Actual applicable actions performed and required final checks verified; recorded component observations distinguish observed and unobserved.",
+    "final_checks": [
+      "Required belt check and any replacement/follow-up recorded."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

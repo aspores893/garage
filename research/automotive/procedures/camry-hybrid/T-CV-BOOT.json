@@ -1,0 +1,393 @@
+{
+  "title": "Driveshaft CV boots",
+  "group": 3,
+  "location": "Front LH/RH halfshafts from P710 hybrid transaxle to hubs; 4 boots total, no rear driven shafts. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+  "tools": "Light, mirror",
+  "steps": [
+    "Locate both front driven halfshafts from P710 transaxle to hubs; no rear driven halfshafts. Identify exact axle position and use approved access.",
+    "Identify each inboard and outboard bellows and both bands; distinguish nonrotating rack boot and nearby damper. Engine/hybrid fully OFF and secured. Use verified support per T-LIFT for underside/wheel-off access; do not move steering or rotate drivetrain under power while anyone near components.",
+    "Inspect entire accessible circumference and folds, both bands for looseness/displacement, cracks, grease leaks, damage, and kinks per Toyota 24607. Use mirror; no boot prying.",
+    "Look for grease escape/spray on adjacent surfaces, split fold roots, loose band, distorted boot or contact marks. Do not add arbitrary CV play test; refer abnormal noise/vibration to shop.",
+    "Record each boot by axle/side/inner/outer, intact/deteriorating/failed/unobserved, band security and leaks. Torn boot or grease escape: prompt professional evaluation; serious looseness/vibration or compromised drive/steering: do not drive.",
+    "Arrange qualified access for hidden required surfaces and formal joint evaluation if needed. No axle teardown or clamp retightening merely to inspect. Restore support/wheel as applicable; required unobserved checks stay pending."
+  ],
+  "acceptable": "Boots intact, dry, seated, clamps secure; check each visible fold. Minor dirt is not grease leakage.",
+  "developing": "Cracked folds, fresh grease film",
+  "stop": "Torn boot, grease sling, clicking or vibration; prompt repair; stop if severe vibration/looseness",
+  "measurement": "Qualitative boot damage/cracks, grease leakage, bands/clamps; Toyota also lists kinks, no numeric boot wear threshold.",
+  "unresolved": "Safe access to entire boot circumference including concealed inner surfaces.",
+  "kind": "inspection",
+  "suitability": "Accessible owner visual preview only; qualified service for required hidden, movement or fastener checks.",
+  "consumables": "None for routine inspection; repairs and replacement outside scope.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "T-CV-BOOT-P01",
+  "operation_id": "T-CV-BOOT",
+  "component_id": "T-CV-BOOT-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OFFLINE-24607",
+    "T-OFFLINE-32866"
+  ],
+  "vehicle_specific_evidence": "Exact US hybrid parts diagrams and relevant inspection guidance reviewed: T-OFFLINE-32866",
+  "verification": "systematic_batch_B08_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+  "schedule": {
+    "fixed_milestones_miles": [
+      15000,
+      30000,
+      45000,
+      60000,
+      75000,
+      90000,
+      105000,
+      120000
+    ],
+    "conditional_branches": [
+      "dirt_dust"
+    ],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "Toyota 15k/18mo multiples plus 5k/6mo dusty-road branch; qualified inspection per guide."
+  },
+  "purpose": "Driveshaft CV boots to maintain intended function and document condition or completed service.",
+  "preparation": "Vehicle off, secure; use safe wheel opening or approved lift. No energized axle rotation.",
+  "final_checks": [
+    "Required findings and unresolved access clearly recorded."
+  ],
+  "common_mistakes": [
+    "Checking only outer boots",
+    "Mistaking grease for ordinary dirt",
+    "Forcing folds apart",
+    "Calling hidden boot intact"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-CV-BOOT-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "With the vehicle OFF, locate both shafts. With approved support where needed, inspect all four boots and clamps using a light and mirror, especially folds, narrow ends and joint housings. Turn steering for access while grounded and switch OFF before inspection; do not operate drivetrain on stands. Look for split folds, missing clamps, grease spray and contact damage.",
+    "Record actual areas observed, findings and inaccessible sections. If damage or leakage is suspected, arrange professional evaluation before continuing as appropriate."
+  ],
+  "guided_steps": [
+    {
+      "action": "Locate both front driven halfshafts from P710 transaxle to hubs; no rear driven halfshafts. Identify exact axle position and use approved access.",
+      "phase": "inspection",
+      "tool": "Light; diagram",
+      "id": "T-CV-BOOT-P01-STEP-01",
+      "component_id": "T-CV-BOOT-C01",
+      "location": "Front LH/RH halfshafts from P710 hybrid transaxle to hubs; 4 boots total, no rear driven shafts. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24607",
+        "T-OFFLINE-32866"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-CV-BOOT-PHOTO-INNER",
+        "T-CV-BOOT-PHOTO-LOC"
+      ],
+      "completion_check": "All applicable shafts identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "pp40–55,56–57",
+          "finding": "Ball joints/dust covers and driveshaft boots at 15k/18mo multiples plus dusty-road additional checks; qualified technician, damage/looseness and boot clamps."
+        },
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: ball joints/dust covers; drive shaft boots",
+          "finding": "Front tires on 180–200 mm wooden blocks, lower until coil spring approximately half ordinary load, safety stands, straight wheels/chock all four; lever lower arm end, max vertical play 0 mm; inspect covers. CV boots loose clamps, cracks, grease leaks, kinks, damage."
+        },
+        {
+          "source_id": "T-OFFLINE-32866",
+          "section": "GTY869436, GTY774685, GTY766228",
+          "finding": "Front LH/RH shafts at hybrid transaxle, two boots and two bands per shaft boot; distinguish shaft damper and seals."
+        }
+      ]
+    },
+    {
+      "action": "Identify each inboard and outboard bellows and both bands; distinguish nonrotating rack boot and nearby damper. Engine/hybrid fully OFF and secured. Use verified support per T-LIFT for underside/wheel-off access; do not move steering or rotate drivetrain under power while anyone near components.",
+      "phase": "safety_gate",
+      "tool": "Light; mirror; approved support",
+      "id": "T-CV-BOOT-P01-STEP-02",
+      "component_id": "T-CV-BOOT-C01",
+      "location": "Front LH/RH halfshafts from P710 hybrid transaxle to hubs; 4 boots total, no rear driven shafts. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24607",
+        "T-OFFLINE-32866"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-CV-BOOT-PHOTO-INNER"
+      ],
+      "completion_check": "All applicable boots located and safe viewing state set.",
+      "prerequisites": [],
+      "precaution": "Identify each inboard and outboard bellows and both bands; distinguish nonrotating rack boot and nearby damper. Engine/hybrid fully OFF and secured. Use verified support per T-LIFT for underside/wheel-off access; do not move steering or rotate drivetrain under power while anyone near components.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "pp40–55,56–57",
+          "finding": "Ball joints/dust covers and driveshaft boots at 15k/18mo multiples plus dusty-road additional checks; qualified technician, damage/looseness and boot clamps."
+        },
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: ball joints/dust covers; drive shaft boots",
+          "finding": "Front tires on 180–200 mm wooden blocks, lower until coil spring approximately half ordinary load, safety stands, straight wheels/chock all four; lever lower arm end, max vertical play 0 mm; inspect covers. CV boots loose clamps, cracks, grease leaks, kinks, damage."
+        },
+        {
+          "source_id": "T-OFFLINE-32866",
+          "section": "GTY869436, GTY774685, GTY766228",
+          "finding": "Front LH/RH shafts at hybrid transaxle, two boots and two bands per shaft boot; distinguish shaft damper and seals."
+        }
+      ]
+    },
+    {
+      "action": "Inspect entire accessible circumference and folds, both bands for looseness/displacement, cracks, grease leaks, damage, and kinks per Toyota 24607. Use mirror; no boot prying.",
+      "phase": "inspection",
+      "tool": "Flashlight; mirror",
+      "id": "T-CV-BOOT-P01-STEP-03",
+      "component_id": "T-CV-BOOT-C01",
+      "location": "Front LH/RH halfshafts from P710 hybrid transaxle to hubs; 4 boots total, no rear driven shafts. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24607",
+        "T-OFFLINE-32866"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-CV-BOOT-PHOTO-ACCESS"
+      ],
+      "completion_check": "All accessible folds/bands and shaft/joint condition recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "pp40–55,56–57",
+          "finding": "Ball joints/dust covers and driveshaft boots at 15k/18mo multiples plus dusty-road additional checks; qualified technician, damage/looseness and boot clamps."
+        },
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: ball joints/dust covers; drive shaft boots",
+          "finding": "Front tires on 180–200 mm wooden blocks, lower until coil spring approximately half ordinary load, safety stands, straight wheels/chock all four; lever lower arm end, max vertical play 0 mm; inspect covers. CV boots loose clamps, cracks, grease leaks, kinks, damage."
+        },
+        {
+          "source_id": "T-OFFLINE-32866",
+          "section": "GTY869436, GTY774685, GTY766228",
+          "finding": "Front LH/RH shafts at hybrid transaxle, two boots and two bands per shaft boot; distinguish shaft damper and seals."
+        }
+      ]
+    },
+    {
+      "action": "Look for grease escape/spray on adjacent surfaces, split fold roots, loose band, distorted boot or contact marks. Do not add arbitrary CV play test; refer abnormal noise/vibration to shop.",
+      "phase": "inspection",
+      "tool": "Light; qualified manual check if applicable",
+      "id": "T-CV-BOOT-P01-STEP-04",
+      "component_id": "T-CV-BOOT-C01",
+      "location": "Front LH/RH halfshafts from P710 hybrid transaxle to hubs; 4 boots total, no rear driven shafts. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24607",
+        "T-OFFLINE-32866"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-CV-BOOT-PHOTO-BAD",
+        "T-CV-BOOT-PHOTO-DETAIL2",
+        "T-CV-BOOT-PHOTO-WARN"
+      ],
+      "completion_check": "Defects identified; no powered rotation.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "pp40–55,56–57",
+          "finding": "Ball joints/dust covers and driveshaft boots at 15k/18mo multiples plus dusty-road additional checks; qualified technician, damage/looseness and boot clamps."
+        },
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: ball joints/dust covers; drive shaft boots",
+          "finding": "Front tires on 180–200 mm wooden blocks, lower until coil spring approximately half ordinary load, safety stands, straight wheels/chock all four; lever lower arm end, max vertical play 0 mm; inspect covers. CV boots loose clamps, cracks, grease leaks, kinks, damage."
+        },
+        {
+          "source_id": "T-OFFLINE-32866",
+          "section": "GTY869436, GTY774685, GTY766228",
+          "finding": "Front LH/RH shafts at hybrid transaxle, two boots and two bands per shaft boot; distinguish shaft damper and seals."
+        }
+      ]
+    },
+    {
+      "action": "Record each boot by axle/side/inner/outer, intact/deteriorating/failed/unobserved, band security and leaks. Torn boot or grease escape: prompt professional evaluation; serious looseness/vibration or compromised drive/steering: do not drive.",
+      "phase": "recordkeeping",
+      "record_fields": [
+        "axle",
+        "side",
+        "inner_outer",
+        "fold_condition",
+        "clamp_condition",
+        "grease_sling",
+        "coverage"
+      ],
+      "id": "T-CV-BOOT-P01-STEP-05",
+      "component_id": "T-CV-BOOT-C01",
+      "location": "Front LH/RH halfshafts from P710 hybrid transaxle to hubs; 4 boots total, no rear driven shafts. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24607",
+        "T-OFFLINE-32866"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "All 4 boot positions recorded independently.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "pp40–55,56–57",
+          "finding": "Ball joints/dust covers and driveshaft boots at 15k/18mo multiples plus dusty-road additional checks; qualified technician, damage/looseness and boot clamps."
+        },
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: ball joints/dust covers; drive shaft boots",
+          "finding": "Front tires on 180–200 mm wooden blocks, lower until coil spring approximately half ordinary load, safety stands, straight wheels/chock all four; lever lower arm end, max vertical play 0 mm; inspect covers. CV boots loose clamps, cracks, grease leaks, kinks, damage."
+        },
+        {
+          "source_id": "T-OFFLINE-32866",
+          "section": "GTY869436, GTY774685, GTY766228",
+          "finding": "Front LH/RH shafts at hybrid transaxle, two boots and two bands per shaft boot; distinguish shaft damper and seals."
+        }
+      ]
+    },
+    {
+      "action": "Arrange qualified access for hidden required surfaces and formal joint evaluation if needed. No axle teardown or clamp retightening merely to inspect. Restore support/wheel as applicable; required unobserved checks stay pending.",
+      "phase": "verification",
+      "id": "T-CV-BOOT-P01-STEP-06",
+      "component_id": "T-CV-BOOT-C01",
+      "location": "Front LH/RH halfshafts from P710 hybrid transaxle to hubs; 4 boots total, no rear driven shafts. Inner and outer joint boots, large/small bands; not steering rack bellows.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24607",
+        "T-OFFLINE-32866"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "Required findings and unresolved access clearly recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "pp40–55,56–57",
+          "finding": "Ball joints/dust covers and driveshaft boots at 15k/18mo multiples plus dusty-road additional checks; qualified technician, damage/looseness and boot clamps."
+        },
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: ball joints/dust covers; drive shaft boots",
+          "finding": "Front tires on 180–200 mm wooden blocks, lower until coil spring approximately half ordinary load, safety stands, straight wheels/chock all four; lever lower arm end, max vertical play 0 mm; inspect covers. CV boots loose clamps, cracks, grease leaks, kinks, damage."
+        },
+        {
+          "source_id": "T-OFFLINE-32866",
+          "section": "GTY869436, GTY774685, GTY766228",
+          "finding": "Front LH/RH shafts at hybrid transaxle, two boots and two bands per shaft boot; distinguish shaft damper and seals."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Light; inspection mirror",
+      "Approved access/support; factory diagrams"
+    ],
+    "optional": [
+      "camera"
+    ],
+    "formal_measurement_only": [
+      "Safe access to entire boot circumference including concealed inner surfaces."
+    ],
+    "verify_on_vehicle": [
+      "Actual component/access and approved support equipment."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "axle",
+    "side",
+    "inner_outer",
+    "fold_condition",
+    "clamps",
+    "grease",
+    "coverage",
+    "disposition"
+  ],
+  "condition_assessment": {
+    "normal": "Dry flexible bellows; clamps seated",
+    "acceptable_wear": "Superficial dust and stable molding lines",
+    "developing_or_attention": "Fine cracks in fold roots, wet grease or band migration",
+    "prompt_professional": "Tear, lost clamp, grease sling or clicking; prompt shop assessment",
+    "do_not_drive": "Severe joint looseness, vibration or compromised driveability; do not drive",
+    "misleading_appearances": "Road dirt can be dry; grease sling is thick and radiates from rotating joint",
+    "inspection_limitations": "Safe access to entire boot circumference including concealed inner surfaces.",
+    "status": "B08 qualitative educational cues distinguished from explicit factory inspection and limits."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "T-CV-BOOT-PHOTO-ACCESS",
+    "T-CV-BOOT-PHOTO-BAD",
+    "T-CV-BOOT-PHOTO-DETAIL1",
+    "T-CV-BOOT-PHOTO-DETAIL2",
+    "T-CV-BOOT-PHOTO-DETAIL3",
+    "T-CV-BOOT-PHOTO-INNER",
+    "T-CV-BOOT-PHOTO-LOC",
+    "T-CV-BOOT-PHOTO-OK",
+    "T-CV-BOOT-PHOTO-WARN"
+  ],
+  "completion_pass_status": "B08 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "axle",
+      "side",
+      "inner_outer",
+      "fold_condition",
+      "clamps",
+      "grease",
+      "coverage",
+      "disposition"
+    ],
+    "required_outcome": "All required positions, formal movement and hardware checks as applicable recorded; incomplete access not satisfactory.",
+    "final_checks": [
+      "Required findings and unresolved access clearly recorded."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

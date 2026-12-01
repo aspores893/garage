@@ -1,0 +1,1918 @@
+[
+  {
+    "operation_id": "T-LIFT",
+    "visual_readiness": "Requires photographs of my actual vehicle",
+    "primary_stages": [
+      {
+        "stage": "Factory location diagram (not photograph)",
+        "reference_ids": [
+          "PR0069"
+        ]
+      },
+      {
+        "stage": "Wheel chocking",
+        "reference_ids": [
+          "PR0073"
+        ]
+      },
+      {
+        "stage": "Support adapter drawing; orientation photograph only",
+        "reference_ids": [
+          "PR0070",
+          "PR0412"
+        ]
+      }
+    ],
+    "execution_gate": "Use manufacturer-confirmed points, correctly rated equipment, hard level surface; no DIY lifting on sloped driveway, no access beneath unsupported vehicle. If uncertain obtain technician confirmation."
+  },
+  {
+    "operation_id": "T-ROTATE",
+    "visual_readiness": "Missing important instructional photographs",
+    "primary_stages": [
+      {
+        "stage": "Factory location diagram (not photograph)",
+        "reference_ids": [
+          "PR0069"
+        ]
+      },
+      {
+        "stage": "Wheel chocking",
+        "reference_ids": [
+          "PR0073"
+        ]
+      },
+      {
+        "stage": "Support adapter drawing; orientation photograph only",
+        "reference_ids": [
+          "PR0070",
+          "PR0412"
+        ]
+      },
+      {
+        "stage": "Lug socket and star-pattern order",
+        "reference_ids": [
+          "PR0075",
+          "PR0077",
+          "PR0377",
+          "PR0378"
+        ]
+      },
+      {
+        "stage": "Rotation pattern (diagram)",
+        "reference_ids": [
+          "PR0074"
+        ]
+      },
+      {
+        "stage": "Pressure and tread checks",
+        "reference_ids": [
+          "PR0379",
+          "PR0380",
+          "PR0381"
+        ]
+      }
+    ],
+    "execution_gate": "Do not enable guided lifting/rotation until setup verified; confirm actual tires directional/non-directional and specified rotation pattern."
+  },
+  {
+    "operation_id": "H-LIFT",
+    "visual_readiness": "Requires photographs of my actual vehicle",
+    "primary_stages": [
+      {
+        "stage": "Factory location diagram (not photograph)",
+        "reference_ids": [
+          "PR0072"
+        ]
+      },
+      {
+        "stage": "Wheel chocking",
+        "reference_ids": [
+          "PR0073"
+        ]
+      }
+    ],
+    "execution_gate": "Use manufacturer-confirmed points, correctly rated equipment, hard level surface; no DIY lifting on sloped driveway, no access beneath unsupported vehicle. If uncertain obtain technician confirmation."
+  },
+  {
+    "operation_id": "H-ROTATE",
+    "visual_readiness": "Missing important instructional photographs",
+    "primary_stages": [
+      {
+        "stage": "Factory location diagram (not photograph)",
+        "reference_ids": [
+          "PR0072"
+        ]
+      },
+      {
+        "stage": "Wheel chocking",
+        "reference_ids": [
+          "PR0073"
+        ]
+      },
+      {
+        "stage": "Lug socket and star-pattern order",
+        "reference_ids": [
+          "PR0075",
+          "PR0077",
+          "PR0377",
+          "PR0378"
+        ]
+      },
+      {
+        "stage": "Rotation pattern (diagram)",
+        "reference_ids": [
+          "PR0076"
+        ]
+      },
+      {
+        "stage": "Pressure and tread checks",
+        "reference_ids": [
+          "PR0379",
+          "PR0380",
+          "PR0381"
+        ]
+      }
+    ],
+    "execution_gate": "Do not enable guided lifting/rotation until setup verified; confirm actual tires directional/non-directional and specified rotation pattern."
+  },
+  {
+    "operation_id": "T-WHEEL-NUT",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Actual trim wheel and fastener location",
+        "reference_ids": [
+          "PR0043",
+          "PR0044"
+        ]
+      },
+      {
+        "stage": "Star pattern and torque tool",
+        "reference_ids": [
+          "PR0045",
+          "PR0046"
+        ]
+      }
+    ],
+    "execution_gate": "Grounded visual/torque check only under mechanical procedure."
+  },
+  {
+    "operation_id": "T-TREAD",
+    "visual_readiness": "Ready for application integration",
+    "primary_stages": [
+      {
+        "stage": "Tread and casing context",
+        "reference_ids": [
+          "PR0023",
+          "PR0024",
+          "PR0040"
+        ]
+      },
+      {
+        "stage": "Depth gauge and three positions",
+        "reference_ids": [
+          "PR0025",
+          "PR0374",
+          "PR0009"
+        ]
+      },
+      {
+        "stage": "Wear patterns and serious damage",
+        "reference_ids": [
+          "PR0008",
+          "PR0001",
+          "PR0002",
+          "PR0003",
+          "PR0004",
+          "PR0005",
+          "PR0006",
+          "PR0007"
+        ]
+      }
+    ],
+    "execution_gate": "Do not infer actual depth from comparison; enter real readings and stop for bulges/exposed cords."
+  },
+  {
+    "operation_id": "T-PRESSURE",
+    "visual_readiness": "Requires photographs of my actual vehicle",
+    "primary_stages": [
+      {
+        "stage": "Pressure gauge placement",
+        "reference_ids": [
+          "PR0012",
+          "PR0026",
+          "PR0379"
+        ]
+      },
+      {
+        "stage": "Placard example, not owner PSI",
+        "reference_ids": [
+          "PR0027"
+        ]
+      }
+    ],
+    "execution_gate": "Use actual label, not example pressure or tire sidewall maximum."
+  },
+  {
+    "operation_id": "T-TPMS",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Controls and factory menu branch",
+        "reference_ids": [
+          "PR0042",
+          "PR0041",
+          "PR0432",
+          "PR0434"
+        ]
+      }
+    ],
+    "execution_gate": "Do not treat initiation or return to menu as completion; use mechanical procedure and record actual system status."
+  },
+  {
+    "operation_id": "H-TREAD",
+    "visual_readiness": "Ready for application integration",
+    "primary_stages": [
+      {
+        "stage": "Tread and casing context",
+        "reference_ids": [
+          "PR0023",
+          "PR0024",
+          "PR0040"
+        ]
+      },
+      {
+        "stage": "Depth gauge and three positions",
+        "reference_ids": [
+          "PR0025",
+          "PR0374",
+          "PR0009"
+        ]
+      },
+      {
+        "stage": "Wear patterns and serious damage",
+        "reference_ids": [
+          "PR0008",
+          "PR0001",
+          "PR0002",
+          "PR0003",
+          "PR0004",
+          "PR0005",
+          "PR0006",
+          "PR0007"
+        ]
+      }
+    ],
+    "execution_gate": "Do not infer actual depth from comparison; enter real readings and stop for bulges/exposed cords."
+  },
+  {
+    "operation_id": "H-PRESSURE",
+    "visual_readiness": "Requires photographs of my actual vehicle",
+    "primary_stages": [
+      {
+        "stage": "Pressure gauge placement",
+        "reference_ids": [
+          "PR0012",
+          "PR0026",
+          "PR0379"
+        ]
+      },
+      {
+        "stage": "Placard example, not owner PSI",
+        "reference_ids": [
+          "PR0027"
+        ]
+      }
+    ],
+    "execution_gate": "Use actual label, not example pressure or tire sidewall maximum."
+  },
+  {
+    "operation_id": "H-TPMS",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Controls and factory menu branches",
+        "reference_ids": [
+          "PR0028",
+          "PR0029",
+          "PR0030",
+          "PR0435",
+          "PR0436"
+        ]
+      }
+    ],
+    "execution_gate": "Do not treat initiation or return to menu as completion; use mechanical procedure and record actual system status."
+  },
+  {
+    "operation_id": "T-PADS",
+    "visual_readiness": "Missing important instructional photographs",
+    "primary_stages": [
+      {
+        "stage": "Wheel-off assembly orientation",
+        "reference_ids": [
+          "PR0080"
+        ]
+      },
+      {
+        "stage": "Outboard vs removed inner pad orientation",
+        "reference_ids": [
+          "PR0086",
+          "PR0085"
+        ]
+      },
+      {
+        "stage": "Color gauge friction lining",
+        "reference_ids": [
+          "PR0013",
+          "PR0078",
+          "PR0383",
+          "PR0440"
+        ]
+      },
+      {
+        "stage": "New, thin and tapered pads",
+        "reference_ids": [
+          "PR0015",
+          "PR0016",
+          "PR0017",
+          "PR0018"
+        ]
+      }
+    ],
+    "execution_gate": "Only accessible visual/measurement; record not inspected if hidden; never certify all pads from outer alone. No caliper disassembly or EPB operation."
+  },
+  {
+    "operation_id": "T-ROTORS",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Rotor context",
+        "reference_ids": [
+          "PR0080"
+        ]
+      },
+      {
+        "stage": "Surface comparisons",
+        "reference_ids": [
+          "PR0090",
+          "PR0091",
+          "PR0092",
+          "PR0093",
+          "PR0020",
+          "PR0094"
+        ]
+      },
+      {
+        "stage": "Thickness micrometer contact",
+        "reference_ids": [
+          "PR0081",
+          "PR0385"
+        ]
+      }
+    ],
+    "execution_gate": "Scope: visible surface only or accessible measurement per mechanical baseline; no approval based on photograph; professional runout."
+  },
+  {
+    "operation_id": "T-CALIPER",
+    "visual_readiness": "Missing important instructional photographs",
+    "primary_stages": [
+      {
+        "stage": "Installed/part orientation",
+        "reference_ids": [
+          "PR0080",
+          "PR0105"
+        ]
+      },
+      {
+        "stage": "Guide boot and damage examples",
+        "reference_ids": [
+          "PR0099",
+          "PR0100",
+          "PR0101",
+          "PR0102"
+        ]
+      },
+      {
+        "stage": "Hose junction",
+        "reference_ids": [
+          "PR0103"
+        ]
+      }
+    ],
+    "execution_gate": "Visual external check only, no dismantling or retracting piston."
+  },
+  {
+    "operation_id": "T-BRAKE-HOSE",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Hose location and routing",
+        "reference_ids": [
+          "PR0424",
+          "PR0107"
+        ]
+      },
+      {
+        "stage": "Healthy, cracked, bulged and abraded hose",
+        "reference_ids": [
+          "PR0108",
+          "PR0109",
+          "PR0110",
+          "PR0111"
+        ]
+      }
+    ],
+    "execution_gate": "Only accessible visual, no pulling/pressurizing or claiming hose integrity."
+  },
+  {
+    "operation_id": "H-PADS",
+    "visual_readiness": "Missing important instructional photographs",
+    "primary_stages": [
+      {
+        "stage": "Wheel-off assembly orientation",
+        "reference_ids": [
+          "PR0389"
+        ]
+      },
+      {
+        "stage": "Outboard vs removed inner pad orientation",
+        "reference_ids": [
+          "PR0086",
+          "PR0085"
+        ]
+      },
+      {
+        "stage": "Color gauge friction lining",
+        "reference_ids": [
+          "PR0013",
+          "PR0078",
+          "PR0383",
+          "PR0440"
+        ]
+      },
+      {
+        "stage": "New, thin and tapered pads",
+        "reference_ids": [
+          "PR0015",
+          "PR0016",
+          "PR0017",
+          "PR0018"
+        ]
+      },
+      {
+        "stage": "Compatible 2021 RW2 pad edge and slide pin orientation, disassembled shop view only",
+        "reference_ids": [
+          "PR0453"
+        ]
+      }
+    ],
+    "execution_gate": "Only accessible visual/measurement; record not inspected if hidden; never certify all pads from outer alone. No caliper disassembly or EPB operation."
+  },
+  {
+    "operation_id": "H-ROTORS",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Rotor context",
+        "reference_ids": [
+          "PR0389"
+        ]
+      },
+      {
+        "stage": "Surface comparisons",
+        "reference_ids": [
+          "PR0090",
+          "PR0091",
+          "PR0092",
+          "PR0093",
+          "PR0020",
+          "PR0094"
+        ]
+      },
+      {
+        "stage": "Thickness micrometer contact",
+        "reference_ids": [
+          "PR0081",
+          "PR0385"
+        ]
+      }
+    ],
+    "execution_gate": "Scope: visible surface only or accessible measurement per mechanical baseline; no approval based on photograph; professional runout."
+  },
+  {
+    "operation_id": "H-CALIPER",
+    "visual_readiness": "Missing important instructional photographs",
+    "primary_stages": [
+      {
+        "stage": "Installed/part orientation",
+        "reference_ids": [
+          "PR0389",
+          "PR0104"
+        ]
+      },
+      {
+        "stage": "Guide boot and damage examples",
+        "reference_ids": [
+          "PR0099",
+          "PR0100",
+          "PR0101",
+          "PR0102"
+        ]
+      },
+      {
+        "stage": "Hose junction",
+        "reference_ids": [
+          "PR0103"
+        ]
+      },
+      {
+        "stage": "Compatible 2021 RW2 pad edge and slide pin orientation, disassembled shop view only",
+        "reference_ids": [
+          "PR0453"
+        ]
+      }
+    ],
+    "execution_gate": "Visual external check only, no dismantling or retracting piston."
+  },
+  {
+    "operation_id": "H-BRAKE-HOSE",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Hose location and routing",
+        "reference_ids": [
+          "PR0423",
+          "PR0107"
+        ]
+      },
+      {
+        "stage": "Healthy, cracked, bulged and abraded hose",
+        "reference_ids": [
+          "PR0108",
+          "PR0109",
+          "PR0110",
+          "PR0111"
+        ]
+      }
+    ],
+    "execution_gate": "Only accessible visual, no pulling/pressurizing or claiming hose integrity."
+  },
+  {
+    "operation_id": "T-BRAKE-MEASURE",
+    "visual_readiness": "Appropriate for professional-service explanation rather than DIY guidance",
+    "primary_stages": [
+      {
+        "stage": "Generic gauge and micrometer",
+        "reference_ids": [
+          "PR0078",
+          "PR0081",
+          "PR0385"
+        ]
+      },
+      {
+        "stage": "Runout explanation, not DIY",
+        "reference_ids": [
+          "PR0096",
+          "PR0387"
+        ]
+      }
+    ],
+    "execution_gate": "Accessible lining/rotor measurements may be presented in pad/rotor visual inspection; full invasive measurement routed to technician."
+  },
+  {
+    "operation_id": "T-OIL",
+    "visual_readiness": "Missing important instructional photographs",
+    "primary_stages": [
+      {
+        "stage": "Factory under-cover and drain distinction",
+        "reference_ids": [
+          "PR0133"
+        ]
+      },
+      {
+        "stage": "Generic drain hardware and washer",
+        "reference_ids": [
+          "PR0137",
+          "PR0138"
+        ]
+      },
+      {
+        "stage": "Compatible filter and filler",
+        "reference_ids": [
+          "PR0404",
+          "PR0406",
+          "PR0407"
+        ]
+      },
+      {
+        "stage": "New filter gasket and mounting face, universal",
+        "reference_ids": [
+          "PR0147",
+          "PR0148",
+          "PR0149"
+        ]
+      },
+      {
+        "stage": "Dipstick oil film between marks",
+        "reference_ids": [
+          "PR0408"
+        ]
+      },
+      {
+        "stage": "Post-service leak inspection and severity examples",
+        "reference_ids": [
+          "PR0153",
+          "PR0155",
+          "PR0157"
+        ]
+      }
+    ],
+    "execution_gate": "Confirm exact drain and approved support before DIY; hybrid OFF and not READY."
+  },
+  {
+    "operation_id": "T-OIL-FILTER",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Installed AXVH70 spin-on filter",
+        "reference_ids": [
+          "PR0404",
+          "PR0405"
+        ]
+      },
+      {
+        "stage": "Filter wrench and universal cup technique",
+        "reference_ids": [
+          "PR0411",
+          "PR0145"
+        ]
+      },
+      {
+        "stage": "New filter gasket and mounting face, universal",
+        "reference_ids": [
+          "PR0147",
+          "PR0148",
+          "PR0149"
+        ]
+      },
+      {
+        "stage": "Post-service leak inspection and severity examples",
+        "reference_ids": [
+          "PR0153",
+          "PR0155",
+          "PR0157"
+        ]
+      }
+    ],
+    "execution_gate": "Support and correct drain identification gate applies to combined oil service."
+  },
+  {
+    "operation_id": "T-OIL-LEVEL",
+    "visual_readiness": "Ready for application integration",
+    "primary_stages": [
+      {
+        "stage": "Engine bay, fill point",
+        "reference_ids": [
+          "PR0031",
+          "PR0406",
+          "PR0407"
+        ]
+      },
+      {
+        "stage": "Dipstick oil film between marks",
+        "reference_ids": [
+          "PR0408"
+        ]
+      },
+      {
+        "stage": "Post-service leak inspection and severity examples",
+        "reference_ids": [
+          "PR0153",
+          "PR0155",
+          "PR0157"
+        ]
+      }
+    ],
+    "execution_gate": "Follow warm-off waiting interval on level ground; do not inspect while READY."
+  },
+  {
+    "operation_id": "H-OIL",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Underbody context and removed service cover",
+        "reference_ids": [
+          "PR0409",
+          "PR0410",
+          "PR0441"
+        ]
+      },
+      {
+        "stage": "Drain bolt identification and oil capture",
+        "reference_ids": [
+          "PR0444",
+          "PR0442",
+          "PR0443",
+          "PR0141"
+        ]
+      },
+      {
+        "stage": "Filter access",
+        "reference_ids": [
+          "PR0445"
+        ]
+      },
+      {
+        "stage": "New filter gasket and mounting face, universal",
+        "reference_ids": [
+          "PR0147",
+          "PR0148",
+          "PR0149"
+        ]
+      },
+      {
+        "stage": "Oil fill and dipstick",
+        "reference_ids": [
+          "PR0446",
+          "PR0447",
+          "PR0408"
+        ]
+      },
+      {
+        "stage": "Post-service leak inspection and severity examples",
+        "reference_ids": [
+          "PR0153",
+          "PR0155",
+          "PR0157"
+        ]
+      }
+    ],
+    "execution_gate": "Do not initiate underbody work until actual jack/stand setup verified; confirm drain bolt against factory figure."
+  },
+  {
+    "operation_id": "H-OIL-FILTER",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Installed filter and wrench access",
+        "reference_ids": [
+          "PR0445",
+          "PR0142"
+        ]
+      },
+      {
+        "stage": "New filter gasket and mounting face, universal",
+        "reference_ids": [
+          "PR0147",
+          "PR0148",
+          "PR0149"
+        ]
+      },
+      {
+        "stage": "Post-service leak inspection and severity examples",
+        "reference_ids": [
+          "PR0153",
+          "PR0155",
+          "PR0157"
+        ]
+      }
+    ],
+    "execution_gate": "Mechanical tightening specification, no copying workshop wrench technique."
+  },
+  {
+    "operation_id": "H-OIL-LEVEL",
+    "visual_readiness": "Ready for application integration",
+    "primary_stages": [
+      {
+        "stage": "Filler and dipstick location",
+        "reference_ids": [
+          "PR0132",
+          "PR0446",
+          "PR0447"
+        ]
+      },
+      {
+        "stage": "Dipstick oil film between marks",
+        "reference_ids": [
+          "PR0408"
+        ]
+      },
+      {
+        "stage": "Post-service leak inspection and severity examples",
+        "reference_ids": [
+          "PR0153",
+          "PR0155",
+          "PR0157"
+        ]
+      }
+    ],
+    "execution_gate": "Use specified temperature/waiting procedure on level ground."
+  },
+  {
+    "operation_id": "T-AIR-FILTER",
+    "visual_readiness": "Missing important instructional photographs",
+    "primary_stages": [
+      {
+        "stage": "Exact engine bay",
+        "reference_ids": [
+          "PR0031"
+        ]
+      },
+      {
+        "stage": "Clip release generic orientation",
+        "reference_ids": [
+          "PR0049"
+        ]
+      },
+      {
+        "stage": "Removed sealing rim",
+        "reference_ids": [
+          "PR0400"
+        ]
+      },
+      {
+        "stage": "Clean, dust-loaded, collapsed and moisture damaged filter",
+        "reference_ids": [
+          "PR0036",
+          "PR0037",
+          "PR0038"
+        ]
+      }
+    ],
+    "execution_gate": "Do not force clips; confirm stock housing and follow OEM inspection guidance, no generic compressed-air cleaning recommendation."
+  },
+  {
+    "operation_id": "T-AIR-FILTER-INSPECT",
+    "visual_readiness": "Missing important instructional photographs",
+    "primary_stages": [
+      {
+        "stage": "Exact engine bay",
+        "reference_ids": [
+          "PR0031"
+        ]
+      },
+      {
+        "stage": "Clip release generic orientation",
+        "reference_ids": [
+          "PR0049"
+        ]
+      },
+      {
+        "stage": "Removed sealing rim",
+        "reference_ids": [
+          "PR0400"
+        ]
+      },
+      {
+        "stage": "Clean, dust-loaded, collapsed and moisture damaged filter",
+        "reference_ids": [
+          "PR0036",
+          "PR0037",
+          "PR0038"
+        ]
+      }
+    ],
+    "execution_gate": "Do not force clips; confirm stock housing and follow OEM inspection guidance, no generic compressed-air cleaning recommendation."
+  },
+  {
+    "operation_id": "H-AIR-FILTER",
+    "visual_readiness": "Ready for application integration",
+    "primary_stages": [
+      {
+        "stage": "Airbox and fasteners",
+        "reference_ids": [
+          "PR0448",
+          "PR0032"
+        ]
+      },
+      {
+        "stage": "Loosen four captive screws",
+        "reference_ids": [
+          "PR0449",
+          "PR0033"
+        ]
+      },
+      {
+        "stage": "Withdraw and seat new element",
+        "reference_ids": [
+          "PR0450",
+          "PR0451"
+        ]
+      },
+      {
+        "stage": "Clean, dust-loaded, collapsed and moisture damaged filter",
+        "reference_ids": [
+          "PR0036",
+          "PR0037",
+          "PR0038"
+        ]
+      },
+      {
+        "stage": "Recheck cover and rim",
+        "reference_ids": [
+          "PR0035"
+        ]
+      }
+    ],
+    "execution_gate": "Confirm housing matches; no debris into inlet, no overtightening plastic screws."
+  },
+  {
+    "operation_id": "T-CABIN-FILTER",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Glovebox and inner panel",
+        "reference_ids": [
+          "PR0391",
+          "PR0050"
+        ]
+      },
+      {
+        "stage": "Release latch and withdraw tray",
+        "reference_ids": [
+          "PR0393",
+          "PR0392",
+          "PR0394"
+        ]
+      },
+      {
+        "stage": "Debris loading and clean/dirty comparison",
+        "reference_ids": [
+          "PR0057",
+          "PR0058",
+          "PR0021"
+        ]
+      },
+      {
+        "stage": "Factory UP orientation diagram",
+        "reference_ids": [
+          "PR0060"
+        ]
+      }
+    ],
+    "execution_gate": "Distinguish UP from AIR FLOW arrows; follow case and replacement maker markings."
+  },
+  {
+    "operation_id": "H-CABIN-FILTER",
+    "visual_readiness": "Ready for application integration",
+    "primary_stages": [
+      {
+        "stage": "Damper and stops",
+        "reference_ids": [
+          "PR0395",
+          "PR0396",
+          "PR0397",
+          "PR0398"
+        ]
+      },
+      {
+        "stage": "Lower glovebox, release lid and withdraw",
+        "reference_ids": [
+          "PR0052",
+          "PR0053",
+          "PR0056"
+        ]
+      },
+      {
+        "stage": "Debris loading and clean/dirty comparison",
+        "reference_ids": [
+          "PR0057",
+          "PR0058",
+          "PR0021"
+        ]
+      },
+      {
+        "stage": "Cover UP mark and horizontal handling",
+        "reference_ids": [
+          "PR0054",
+          "PR0055"
+        ]
+      }
+    ],
+    "execution_gate": "Follow actual filter airflow and case marking, do not equate UP with airflow."
+  },
+  {
+    "operation_id": "T-BALL-JOINT",
+    "visual_readiness": "Missing important instructional photographs",
+    "primary_stages": [
+      {
+        "stage": "Joint and dust boot identification",
+        "reference_ids": [
+          "PR0413"
+        ]
+      },
+      {
+        "stage": "Intact, torn and separated boot",
+        "reference_ids": [
+          "PR0185",
+          "PR0186",
+          "PR0187",
+          "PR0188"
+        ]
+      }
+    ],
+    "execution_gate": "Accessible visual only; safe support gate if wheel removal needed; no loaded play test, levering, dismantling or replacement. Refer for hidden areas or suspect looseness."
+  },
+  {
+    "operation_id": "T-CV-BOOT",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Inner vs outer boots",
+        "reference_ids": [
+          "PR0418"
+        ]
+      },
+      {
+        "stage": "Intact boot, cracking and escaped grease",
+        "reference_ids": [
+          "PR0191",
+          "PR0192",
+          "PR0022",
+          "PR0195",
+          "PR0196"
+        ]
+      }
+    ],
+    "execution_gate": "Accessible visual only; safe support gate if wheel removal needed; no loaded play test, levering, dismantling or replacement. Refer for hidden areas or suspect looseness."
+  },
+  {
+    "operation_id": "T-RACK-BOOT",
+    "visual_readiness": "Missing important instructional photographs",
+    "primary_stages": [
+      {
+        "stage": "Rack and bellows distinction",
+        "reference_ids": [
+          "PR0158",
+          "PR0422",
+          "PR0174"
+        ]
+      },
+      {
+        "stage": "Intact, weathered, open bellows",
+        "reference_ids": [
+          "PR0169",
+          "PR0170",
+          "PR0172",
+          "PR0173",
+          "PR0175"
+        ]
+      }
+    ],
+    "execution_gate": "Accessible visual only; safe support gate if wheel removal needed; no loaded play test, levering, dismantling or replacement. Refer for hidden areas or suspect looseness."
+  },
+  {
+    "operation_id": "T-TIE-ROD",
+    "visual_readiness": "Missing important instructional photographs",
+    "primary_stages": [
+      {
+        "stage": "Inner vs outer and joint",
+        "reference_ids": [
+          "PR0176",
+          "PR0177",
+          "PR0415"
+        ]
+      },
+      {
+        "stage": "Torn and split dust boots",
+        "reference_ids": [
+          "PR0178",
+          "PR0179",
+          "PR0182"
+        ]
+      }
+    ],
+    "execution_gate": "Accessible visual only; safe support gate if wheel removal needed; no loaded play test, levering, dismantling or replacement. Refer for hidden areas or suspect looseness."
+  },
+  {
+    "operation_id": "H-BALL-JOINT",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Joint and dust boot identification",
+        "reference_ids": [
+          "PR0414",
+          "PR0416",
+          "PR0417"
+        ]
+      },
+      {
+        "stage": "Intact, torn and separated boot",
+        "reference_ids": [
+          "PR0185",
+          "PR0186",
+          "PR0187",
+          "PR0188"
+        ]
+      }
+    ],
+    "execution_gate": "Accessible visual only; safe support gate if wheel removal needed; no loaded play test, levering, dismantling or replacement. Refer for hidden areas or suspect looseness."
+  },
+  {
+    "operation_id": "H-CV-BOOT",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Inner vs outer boots",
+        "reference_ids": [
+          "PR0419",
+          "PR0420",
+          "PR0452"
+        ]
+      },
+      {
+        "stage": "Intact boot, cracking and escaped grease",
+        "reference_ids": [
+          "PR0191",
+          "PR0192",
+          "PR0022",
+          "PR0195",
+          "PR0196"
+        ]
+      }
+    ],
+    "execution_gate": "Accessible visual only; safe support gate if wheel removal needed; no loaded play test, levering, dismantling or replacement. Refer for hidden areas or suspect looseness."
+  },
+  {
+    "operation_id": "H-RACK-BOOT",
+    "visual_readiness": "Missing important instructional photographs",
+    "primary_stages": [
+      {
+        "stage": "Rack and bellows distinction",
+        "reference_ids": [
+          "PR0160",
+          "PR0422",
+          "PR0174"
+        ]
+      },
+      {
+        "stage": "Intact, weathered, open bellows",
+        "reference_ids": [
+          "PR0169",
+          "PR0170",
+          "PR0172",
+          "PR0173",
+          "PR0175"
+        ]
+      }
+    ],
+    "execution_gate": "Accessible visual only; safe support gate if wheel removal needed; no loaded play test, levering, dismantling or replacement. Refer for hidden areas or suspect looseness."
+  },
+  {
+    "operation_id": "H-TIE-ROD",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Inner vs outer and joint",
+        "reference_ids": [
+          "PR0176",
+          "PR0177",
+          "PR0416"
+        ]
+      },
+      {
+        "stage": "Torn and split dust boots",
+        "reference_ids": [
+          "PR0178",
+          "PR0179",
+          "PR0182"
+        ]
+      }
+    ],
+    "execution_gate": "Accessible visual only; safe support gate if wheel removal needed; no loaded play test, levering, dismantling or replacement. Refer for hidden areas or suspect looseness."
+  },
+  {
+    "operation_id": "H-SUSPENSION-ARM",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Front and rear arm context",
+        "reference_ids": [
+          "PR0417",
+          "PR0202",
+          "PR0452"
+        ]
+      },
+      {
+        "stage": "Bushing condition",
+        "reference_ids": [
+          "PR0204",
+          "PR0205",
+          "PR0206",
+          "PR0207"
+        ]
+      }
+    ],
+    "execution_gate": "Accessible visual only; no lever test."
+  },
+  {
+    "operation_id": "H-SUSPENSION-LINK",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Front and rear link orientation",
+        "reference_ids": [
+          "PR0201",
+          "PR0202",
+          "PR0200"
+        ]
+      },
+      {
+        "stage": "Intact and damaged links",
+        "reference_ids": [
+          "PR0210",
+          "PR0208",
+          "PR0209"
+        ]
+      }
+    ],
+    "execution_gate": "Visual only; professional evaluation for noise/play."
+  },
+  {
+    "operation_id": "H-SUSPENSION-STRUT",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Installed front and rear damper context",
+        "reference_ids": [
+          "PR0201",
+          "PR0202"
+        ]
+      },
+      {
+        "stage": "Misting versus active wet leak",
+        "reference_ids": [
+          "PR0454",
+          "PR0219",
+          "PR0217",
+          "PR0218",
+          "PR0221"
+        ]
+      }
+    ],
+    "execution_gate": "No spring or strut disassembly; follow factory criteria and technician evaluation."
+  },
+  {
+    "operation_id": "T-BRAKE-LEVEL",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Reservoir identification",
+        "reference_ids": [
+          "PR0120"
+        ]
+      },
+      {
+        "stage": "Reading level marks",
+        "reference_ids": [
+          "PR0123",
+          "PR0125"
+        ]
+      }
+    ],
+    "execution_gate": "External visual on level ground; no opening, topping to conceal low level, or judging fluid quality by color."
+  },
+  {
+    "operation_id": "T-COOL-HOSE",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Underhood hose landmarks",
+        "reference_ids": [
+          "PR0271"
+        ]
+      },
+      {
+        "stage": "Intact, cracked, dried residue, exposed reinforcement",
+        "reference_ids": [
+          "PR0277",
+          "PR0278",
+          "PR0280",
+          "PR0279"
+        ]
+      }
+    ],
+    "execution_gate": "Engine cold, OFF; no squeezing hot/pressurized hoses or touching moving parts."
+  },
+  {
+    "operation_id": "T-COOL-LEVEL",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Coolant reservoir orientation",
+        "reference_ids": [
+          "PR0429",
+          "PR0262",
+          "PR0263"
+        ]
+      },
+      {
+        "stage": "Universal level mark examples",
+        "reference_ids": [
+          "PR0266",
+          "PR0267"
+        ]
+      }
+    ],
+    "execution_gate": "Cold level, vehicle level; never open hot pressurized system; identify correct tank."
+  },
+  {
+    "operation_id": "T-RADIATOR",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Cooling module orientation",
+        "reference_ids": [
+          "PR0286"
+        ]
+      },
+      {
+        "stage": "Intact and damaged fin surfaces",
+        "reference_ids": [
+          "PR0282",
+          "PR0283"
+        ]
+      }
+    ],
+    "execution_gate": "Visible debris only; no grille removal or probing fins; hidden leaks professional."
+  },
+  {
+    "operation_id": "T-TRANS-LEAK",
+    "visual_readiness": "Missing important instructional photographs",
+    "primary_stages": [
+      {
+        "stage": "Factory or removed assembly context",
+        "reference_ids": [
+          "PR0259"
+        ]
+      },
+      {
+        "stage": "Dry, localized wet seal, widespread wetting and drops",
+        "reference_ids": [
+          "PR0254",
+          "PR0255",
+          "PR0256",
+          "PR0257",
+          "PR0258"
+        ]
+      }
+    ],
+    "execution_gate": "Visual only on verified support; no plug loosening or fluid identification by color alone."
+  },
+  {
+    "operation_id": "H-BRAKE-LEVEL",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Reservoir identification",
+        "reference_ids": [
+          "PR0119"
+        ]
+      },
+      {
+        "stage": "Reading level marks",
+        "reference_ids": [
+          "PR0123",
+          "PR0124"
+        ]
+      }
+    ],
+    "execution_gate": "External visual on level ground; no opening, topping to conceal low level, or judging fluid quality by color."
+  },
+  {
+    "operation_id": "H-COOL-HOSE",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Underhood hose landmarks",
+        "reference_ids": [
+          "PR0281"
+        ]
+      },
+      {
+        "stage": "Intact, cracked, dried residue, exposed reinforcement",
+        "reference_ids": [
+          "PR0277",
+          "PR0278",
+          "PR0280",
+          "PR0279"
+        ]
+      }
+    ],
+    "execution_gate": "Engine cold, OFF; no squeezing hot/pressurized hoses or touching moving parts."
+  },
+  {
+    "operation_id": "H-COOL-LEVEL",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Coolant reservoir orientation",
+        "reference_ids": [
+          "PR0265"
+        ]
+      },
+      {
+        "stage": "Universal level mark examples",
+        "reference_ids": [
+          "PR0266",
+          "PR0267"
+        ]
+      }
+    ],
+    "execution_gate": "Cold level, vehicle level; never open hot pressurized system; identify correct tank."
+  },
+  {
+    "operation_id": "H-RADIATOR",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Cooling module orientation",
+        "reference_ids": [
+          "PR0284"
+        ]
+      },
+      {
+        "stage": "Intact and damaged fin surfaces",
+        "reference_ids": [
+          "PR0282",
+          "PR0283"
+        ]
+      }
+    ],
+    "execution_gate": "Visible debris only; no grille removal or probing fins; hidden leaks professional."
+  },
+  {
+    "operation_id": "H-TRANS-LEAK",
+    "visual_readiness": "Missing important instructional photographs",
+    "primary_stages": [
+      {
+        "stage": "Factory or removed assembly context",
+        "reference_ids": [
+          "PR0261"
+        ]
+      },
+      {
+        "stage": "Dry, localized wet seal, widespread wetting and drops",
+        "reference_ids": [
+          "PR0254",
+          "PR0255",
+          "PR0256",
+          "PR0257",
+          "PR0258"
+        ]
+      }
+    ],
+    "execution_gate": "Visual only on verified support; no plug loosening or fluid identification by color alone."
+  },
+  {
+    "operation_id": "T-INV-LEVEL",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Separate inverter tank and engine tank",
+        "reference_ids": [
+          "PR0429",
+          "PR0270",
+          "PR0271"
+        ]
+      },
+      {
+        "stage": "Factory level marks and generic reading",
+        "reference_ids": [
+          "PR0272",
+          "PR0273",
+          "PR0274"
+        ]
+      }
+    ],
+    "execution_gate": "Hybrid OFF, cold; external visual only, never open HV components."
+  },
+  {
+    "operation_id": "H-BELT",
+    "visual_readiness": "Missing important instructional photographs",
+    "primary_stages": [
+      {
+        "stage": "Generic belt wear and tensioner indication",
+        "reference_ids": [
+          "PR0287",
+          "PR0288",
+          "PR0289"
+        ]
+      }
+    ],
+    "execution_gate": "Engine OFF, key away; no rotating belt by engine, no tensioner release."
+  },
+  {
+    "operation_id": "T-LEAK-GROUND",
+    "visual_readiness": "Ready for application integration",
+    "primary_stages": [
+      {
+        "stage": "Cardboard under parked vehicle",
+        "reference_ids": [
+          "PR0361"
+        ]
+      },
+      {
+        "stage": "Dry residue versus active drip",
+        "reference_ids": [
+          "PR0257",
+          "PR0258"
+        ]
+      }
+    ],
+    "execution_gate": "Do not crawl beneath vehicle; record location/quantity, do not diagnose solely by color."
+  },
+  {
+    "operation_id": "T-HV-INTAKE",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Factory right-rear intake and vacuum diagram",
+        "reference_ids": [
+          "PR0061"
+        ]
+      },
+      {
+        "stage": "Visible grille dust",
+        "reference_ids": [
+          "PR0067"
+        ]
+      },
+      {
+        "stage": "Removed filter and contamination",
+        "reference_ids": [
+          "PR0064",
+          "PR0065",
+          "PR0066",
+          "PR0428"
+        ]
+      },
+      {
+        "stage": "Factory clip/claw and reinstall illustrations",
+        "reference_ids": [
+          "PR0062",
+          "PR0063"
+        ]
+      },
+      {
+        "stage": "High-voltage keep-out illustration",
+        "reference_ids": [
+          "PR0068"
+        ]
+      }
+    ],
+    "execution_gate": "Power OFF, no seat removal, no access to HV connectors/battery or service plug; only owner-manual permitted intake/filter cleaning. No compressed air or water substitution."
+  },
+  {
+    "operation_id": "T-HV-CLEAN",
+    "visual_readiness": "Missing important instructional photographs",
+    "primary_stages": [
+      {
+        "stage": "Factory right-rear intake and vacuum diagram",
+        "reference_ids": [
+          "PR0061"
+        ]
+      },
+      {
+        "stage": "Visible grille dust",
+        "reference_ids": [
+          "PR0067"
+        ]
+      },
+      {
+        "stage": "Removed filter and contamination",
+        "reference_ids": [
+          "PR0064",
+          "PR0065",
+          "PR0066",
+          "PR0428"
+        ]
+      },
+      {
+        "stage": "Factory clip/claw and reinstall illustrations",
+        "reference_ids": [
+          "PR0062",
+          "PR0063"
+        ]
+      },
+      {
+        "stage": "High-voltage keep-out illustration",
+        "reference_ids": [
+          "PR0068"
+        ]
+      }
+    ],
+    "execution_gate": "Power OFF, no seat removal, no access to HV connectors/battery or service plug; only owner-manual permitted intake/filter cleaning. No compressed air or water substitution."
+  },
+  {
+    "operation_id": "T-ENGINE-COOLANT",
+    "visual_readiness": "Appropriate for professional-service explanation rather than DIY guidance",
+    "primary_stages": [
+      {
+        "stage": "Two tanks and factory coolant circuit identification",
+        "reference_ids": [
+          "PR0429",
+          "PR0290",
+          "PR0291",
+          "PR0292"
+        ]
+      }
+    ],
+    "execution_gate": "Retain mechanical inventory schedule, professional/advanced gate and factory procedure; do not unlock DIY merely because a reference exists."
+  },
+  {
+    "operation_id": "T-INVERTER-COOLANT",
+    "visual_readiness": "Appropriate for professional-service explanation rather than DIY guidance",
+    "primary_stages": [
+      {
+        "stage": "Inverter circuit and separate reservoir, explanation only",
+        "reference_ids": [
+          "PR0296",
+          "PR0297",
+          "PR0298",
+          "PR0429"
+        ]
+      }
+    ],
+    "execution_gate": "Retain mechanical inventory schedule, professional/advanced gate and factory procedure; do not unlock DIY merely because a reference exists."
+  },
+  {
+    "operation_id": "T-TRANS-FLUID",
+    "visual_readiness": "Appropriate for professional-service explanation rather than DIY guidance",
+    "primary_stages": [
+      {
+        "stage": "P710 factory drain/filler distinction, professional explanation",
+        "reference_ids": [
+          "PR0303",
+          "PR0304",
+          "PR0305"
+        ]
+      }
+    ],
+    "execution_gate": "Retain mechanical inventory schedule, professional/advanced gate and factory procedure; do not unlock DIY merely because a reference exists."
+  },
+  {
+    "operation_id": "H-BRAKE-FLUID",
+    "visual_readiness": "Appropriate for professional-service explanation rather than DIY guidance",
+    "primary_stages": [
+      {
+        "stage": "Reservoir and bleed equipment, professional explanation",
+        "reference_ids": [
+          "PR0300",
+          "PR0301",
+          "PR0302"
+        ]
+      }
+    ],
+    "execution_gate": "Retain mechanical inventory schedule, professional/advanced gate and factory procedure; do not unlock DIY merely because a reference exists."
+  },
+  {
+    "operation_id": "H-DIFF-FLUID",
+    "visual_readiness": "Appropriate for professional-service explanation rather than DIY guidance",
+    "primary_stages": [
+      {
+        "stage": "Factory rear differential and plug identification, professional explanation",
+        "reference_ids": [
+          "PR0313",
+          "PR0314",
+          "PR0315",
+          "PR0317"
+        ]
+      }
+    ],
+    "execution_gate": "Retain mechanical inventory schedule, professional/advanced gate and factory procedure; do not unlock DIY merely because a reference exists."
+  },
+  {
+    "operation_id": "H-ENGINE-COOLANT",
+    "visual_readiness": "Appropriate for professional-service explanation rather than DIY guidance",
+    "primary_stages": [
+      {
+        "stage": "Reservoir and removed drain cap, professional explanation",
+        "reference_ids": [
+          "PR0294",
+          "PR0295",
+          "PR0430"
+        ]
+      }
+    ],
+    "execution_gate": "Retain mechanical inventory schedule, professional/advanced gate and factory procedure; do not unlock DIY merely because a reference exists."
+  },
+  {
+    "operation_id": "H-TRANS-FLUID",
+    "visual_readiness": "Appropriate for professional-service explanation rather than DIY guidance",
+    "primary_stages": [
+      {
+        "stage": "Factory CVT drain, filler and check bolt, professional explanation",
+        "reference_ids": [
+          "PR0308",
+          "PR0309",
+          "PR0310"
+        ]
+      }
+    ],
+    "execution_gate": "Retain mechanical inventory schedule, professional/advanced gate and factory procedure; do not unlock DIY merely because a reference exists."
+  },
+  {
+    "operation_id": "T-PLUGS",
+    "visual_readiness": "Appropriate for professional-service explanation rather than DIY guidance",
+    "primary_stages": [
+      {
+        "stage": "Condition examples and plug identification",
+        "reference_ids": [
+          "PR0322",
+          "PR0323",
+          "PR0324",
+          "PR0329"
+        ]
+      },
+      {
+        "stage": "Coil/plug well orientation",
+        "reference_ids": [
+          "PR0327",
+          "PR0326"
+        ]
+      }
+    ],
+    "execution_gate": "Intermediate operation in mechanical baseline; for beginner use schedule/explanation, technician service unless competence and exact procedure established."
+  },
+  {
+    "operation_id": "T-RESET",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Factory control and maintenance screen",
+        "reference_ids": [
+          "PR0370",
+          "PR0371"
+        ]
+      }
+    ],
+    "execution_gate": "Reset only completed services; verify displayed result. Do not reset incomplete Maintenance Minder subitems."
+  },
+  {
+    "operation_id": "T-WASHER",
+    "visual_readiness": "Ready for application integration",
+    "primary_stages": [
+      {
+        "stage": "Washer filler location",
+        "reference_ids": [
+          "PR0338",
+          "PR0339",
+          "PR0340"
+        ]
+      },
+      {
+        "stage": "Normal and uneven spray",
+        "reference_ids": [
+          "PR0343",
+          "PR0344"
+        ]
+      }
+    ],
+    "execution_gate": "Correct fluid and filler; do not confuse with coolant."
+  },
+  {
+    "operation_id": "T-WIPERS",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Rubber wear and contamination",
+        "reference_ids": [
+          "PR0345",
+          "PR0346",
+          "PR0347",
+          "PR0348"
+        ]
+      },
+      {
+        "stage": "Arm/adapter orientation",
+        "reference_ids": [
+          "PR0349",
+          "PR0350"
+        ]
+      }
+    ],
+    "execution_gate": "Prevent arm snapping against glass; follow actual adapter and service position instructions."
+  },
+  {
+    "operation_id": "T-BATTERY",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "12V auxiliary battery location",
+        "reference_ids": [
+          "PR0354",
+          "PR0355"
+        ]
+      },
+      {
+        "stage": "Terminal corrosion",
+        "reference_ids": [
+          "PR0357"
+        ]
+      }
+    ],
+    "execution_gate": "No HV battery work or terminal shorting; no disconnection procedure in beginner visual inspection."
+  },
+  {
+    "operation_id": "H-PLUGS",
+    "visual_readiness": "Appropriate for professional-service explanation rather than DIY guidance",
+    "primary_stages": [
+      {
+        "stage": "Condition examples and plug identification",
+        "reference_ids": [
+          "PR0322",
+          "PR0323",
+          "PR0324",
+          "PR0325"
+        ]
+      },
+      {
+        "stage": "Coil/plug well orientation",
+        "reference_ids": [
+          "PR0328",
+          "PR0326"
+        ]
+      }
+    ],
+    "execution_gate": "Intermediate operation in mechanical baseline; for beginner use schedule/explanation, technician service unless competence and exact procedure established."
+  },
+  {
+    "operation_id": "H-RESET",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Factory control and maintenance screen",
+        "reference_ids": [
+          "PR0372",
+          "PR0373"
+        ]
+      }
+    ],
+    "execution_gate": "Reset only completed services; verify displayed result. Do not reset incomplete Maintenance Minder subitems."
+  },
+  {
+    "operation_id": "H-WASHER",
+    "visual_readiness": "Ready for application integration",
+    "primary_stages": [
+      {
+        "stage": "Washer filler location",
+        "reference_ids": [
+          "PR0341",
+          "PR0342"
+        ]
+      },
+      {
+        "stage": "Normal and uneven spray",
+        "reference_ids": [
+          "PR0343",
+          "PR0344"
+        ]
+      }
+    ],
+    "execution_gate": "Correct fluid and filler; do not confuse with coolant."
+  },
+  {
+    "operation_id": "H-WIPERS",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "Rubber wear and contamination",
+        "reference_ids": [
+          "PR0345",
+          "PR0346",
+          "PR0347",
+          "PR0348"
+        ]
+      },
+      {
+        "stage": "Arm/adapter orientation",
+        "reference_ids": [
+          "PR0351",
+          "PR0352",
+          "PR0353"
+        ]
+      }
+    ],
+    "execution_gate": "Prevent arm snapping against glass; follow actual adapter and service position instructions."
+  },
+  {
+    "operation_id": "H-BATTERY",
+    "visual_readiness": "Usable with minor photographic deficiencies",
+    "primary_stages": [
+      {
+        "stage": "12V auxiliary battery location",
+        "reference_ids": [
+          "PR0356"
+        ]
+      },
+      {
+        "stage": "Terminal corrosion",
+        "reference_ids": [
+          "PR0357"
+        ]
+      }
+    ],
+    "execution_gate": "No HV battery work or terminal shorting; no disconnection procedure in beginner visual inspection."
+  }
+]

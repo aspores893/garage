@@ -1,0 +1,34 @@
+[
+  {
+    "id": "SHARED-SESSION",
+    "actions": [
+      "Record date, odometer and displayed reminder before work.",
+      "Confirm saved vehicle configuration against actual fitted part only when needed.",
+      "Prepare parts/tools and verify relevant source, torque range and fit before loosening hardware."
+    ]
+  },
+  {
+    "id": "SHARED-OBSERVATION",
+    "actions": [
+      "Record actual component/corner and measured units.",
+      "Use states observed_acceptable, developing, attention, stop, unobserved, not_applicable; unobserved never passes.",
+      "Record owner visual versus formal professional method; never fabricate missing readings."
+    ]
+  },
+  {
+    "id": "SHARED-SAFETY",
+    "actions": [
+      "Use hard level ground and verified support if lifting; never work under jack alone.",
+      "Vehicle OFF and secured except exact documented running tests. Camry Hybrid only: READY can start the engine automatically and ECB can actuate even with power OFF.",
+      "Avoid hot components, rotating parts, ignition sources; stop when tool fit, component identity or support uncertain.",
+      "Restore guards, caps and fasteners affected by work; verify safe release."
+    ]
+  },
+  {
+    "id": "SHARED-WASTE",
+    "actions": [
+      "Capture used fluid in dedicated containers; do not mix unknown waste streams.",
+      "Clean spills, label waste and use local authorized recycling/disposal; never discharge into ground or drain."
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "batch_id": "PB001",
+  "status": "Verified",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-TREAD-PHOTO-OK",
+    "T-TREAD-PHOTO-ACTION",
+    "T-TREAD-PHOTO-EDGE",
+    "T-TREAD-PHOTO-CENTER",
+    "T-TREAD-PHOTO-BOTH",
+    "T-TREAD-PHOTO-CUP",
+    "T-TREAD-PHOTO-BULGE",
+    "T-TREAD-PHOTO-CORD",
+    "T-TREAD-PHOTO-BAR",
+    "H-TREAD-PHOTO-OK",
+    "H-TREAD-PHOTO-ACTION"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0001",
+    "PR0002",
+    "PR0003",
+    "PR0004",
+    "PR0005",
+    "PR0006",
+    "PR0007",
+    "PR0008",
+    "PR0009",
+    "PR0010"
+  ],
+  "issues": []
+}

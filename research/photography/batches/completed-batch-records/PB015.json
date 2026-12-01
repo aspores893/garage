@@ -1,0 +1,117 @@
+{
+  "batch_id": "PB015",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-BRAKE-LEVEL-PHOTO-LOC",
+    "T-BRAKE-LEVEL-PHOTO-ACCESS",
+    "T-BRAKE-LEVEL-PHOTO-OK",
+    "T-BRAKE-LEVEL-PHOTO-WARN",
+    "T-BRAKE-LEVEL-PHOTO-BAD",
+    "T-BRAKE-LEVEL-PHOTO-ACTION",
+    "T-BRAKE-LEVEL-PHOTO-DETAIL1",
+    "H-BRAKE-LEVEL-PHOTO-LOC",
+    "H-BRAKE-LEVEL-PHOTO-ACCESS",
+    "H-BRAKE-LEVEL-PHOTO-OK",
+    "H-BRAKE-LEVEL-PHOTO-WARN",
+    "H-BRAKE-LEVEL-PHOTO-BAD",
+    "H-BRAKE-LEVEL-PHOTO-ACTION",
+    "H-BRAKE-LEVEL-PHOTO-DETAIL1",
+    "T-BRAKE-PEDAL-PHOTO-LOC",
+    "T-BRAKE-PEDAL-PHOTO-ACTION",
+    "T-BRAKE-FUNCTION-PHOTO-LOC",
+    "T-BRAKE-FUNCTION-PHOTO-ACTION"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0119",
+    "PR0120",
+    "PR0121",
+    "PR0122",
+    "PR0123",
+    "PR0124",
+    "PR0125",
+    "PR0126",
+    "PR0127",
+    "PR0128"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-BRAKE-LEVEL-PHOTO-LOC",
+      "gap": "Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations."
+    },
+    {
+      "requirement_id": "T-BRAKE-LEVEL-PHOTO-ACCESS",
+      "gap": "Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations."
+    },
+    {
+      "requirement_id": "T-BRAKE-LEVEL-PHOTO-OK",
+      "gap": "Educational images show reservoir marks and possible level appearance, but no unambiguous verified fluid boundary establishing requested condition; color alone cannot diagnose fluid condition."
+    },
+    {
+      "requirement_id": "T-BRAKE-LEVEL-PHOTO-WARN",
+      "gap": "Educational images show reservoir marks and possible level appearance, but no unambiguous verified fluid boundary establishing requested condition; color alone cannot diagnose fluid condition."
+    },
+    {
+      "requirement_id": "T-BRAKE-LEVEL-PHOTO-BAD",
+      "gap": "Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations."
+    },
+    {
+      "requirement_id": "T-BRAKE-LEVEL-PHOTO-ACTION",
+      "gap": "Factory diagrams establish controlled adjustment references, but no visually verified exact reservoir photo showing all marks and correct power state."
+    },
+    {
+      "requirement_id": "T-BRAKE-LEVEL-PHOTO-DETAIL1",
+      "gap": "Factory level/support-line diagrams inspected; close installed photo showing all three marks missing."
+    },
+    {
+      "requirement_id": "H-BRAKE-LEVEL-PHOTO-ACCESS",
+      "gap": "Wide view identifies access from above; close-up of actual cap and unobstructed reading still missing."
+    },
+    {
+      "requirement_id": "H-BRAKE-LEVEL-PHOTO-OK",
+      "gap": "Educational images show reservoir marks and possible level appearance, but no unambiguous verified fluid boundary establishing requested condition; color alone cannot diagnose fluid condition."
+    },
+    {
+      "requirement_id": "H-BRAKE-LEVEL-PHOTO-WARN",
+      "gap": "Educational images show reservoir marks and possible level appearance, but no unambiguous verified fluid boundary establishing requested condition; color alone cannot diagnose fluid condition."
+    },
+    {
+      "requirement_id": "H-BRAKE-LEVEL-PHOTO-BAD",
+      "gap": "Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations."
+    },
+    {
+      "requirement_id": "H-BRAKE-LEVEL-PHOTO-ACTION",
+      "gap": "Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations."
+    },
+    {
+      "requirement_id": "H-BRAKE-LEVEL-PHOTO-DETAIL1",
+      "gap": "Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations."
+    },
+    {
+      "requirement_id": "T-BRAKE-PEDAL-PHOTO-LOC",
+      "gap": "Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations."
+    },
+    {
+      "requirement_id": "T-BRAKE-PEDAL-PHOTO-ACTION",
+      "gap": "Earlier factory diagrams inspected; actual ruler and 300 N measurement setup unavailable; later 41 mm datum not automatically applicable."
+    },
+    {
+      "requirement_id": "T-BRAKE-FUNCTION-PHOTO-LOC",
+      "gap": "Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations."
+    },
+    {
+      "requirement_id": "T-BRAKE-FUNCTION-PHOTO-ACTION",
+      "gap": "A still photograph cannot demonstrate actual braking response; no inspected video sequence showing safe applicable test. Qualitative observation in mechanical record remains controlling."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

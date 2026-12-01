@@ -1,0 +1,84 @@
+{
+  "batch_id": "PB020",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-RACK-PHOTO-LOC",
+    "T-RACK-PHOTO-ACCESS",
+    "T-RACK-PHOTO-OK",
+    "T-RACK-PHOTO-WARN",
+    "T-RACK-PHOTO-BAD",
+    "T-RACK-PHOTO-DETAIL1",
+    "H-RACK-PHOTO-LOC",
+    "H-RACK-PHOTO-ACCESS",
+    "H-RACK-PHOTO-OK",
+    "H-RACK-PHOTO-WARN",
+    "H-RACK-PHOTO-BAD",
+    "H-RACK-PHOTO-DETAIL1"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0158",
+    "PR0159",
+    "PR0160",
+    "PR0161",
+    "PR0162",
+    "PR0163",
+    "PR0164",
+    "PR0165",
+    "PR0166",
+    "PR0167",
+    "PR0168"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-RACK-PHOTO-LOC",
+      "gap": "Removed rack photos and partial manufacturer diagrams support identification; exact wide installed subframe and safe access views remain missing. VIN-dependent assembly not established."
+    },
+    {
+      "requirement_id": "T-RACK-PHOTO-ACCESS",
+      "gap": "Removed rack photos and partial manufacturer diagrams support identification; exact wide installed subframe and safe access views remain missing. VIN-dependent assembly not established."
+    },
+    {
+      "requirement_id": "T-RACK-PHOTO-OK",
+      "gap": "Visible housing and seated fastener examples; no actual installed intact subframe mounts confirmed. Static images cannot prove secure mounting."
+    },
+    {
+      "requirement_id": "T-RACK-PHOTO-WARN",
+      "gap": "Actual unseated housing bolt shows visible gap; gradual corrosion or loose subframe mount photo not verified."
+    },
+    {
+      "requirement_id": "T-RACK-PHOTO-DETAIL1",
+      "gap": "Removed rack photos and partial manufacturer diagrams support identification; exact wide installed subframe and safe access views remain missing. VIN-dependent assembly not established."
+    },
+    {
+      "requirement_id": "H-RACK-PHOTO-LOC",
+      "gap": "Removed rack photos and partial manufacturer diagrams support identification; exact wide installed subframe and safe access views remain missing. VIN-dependent assembly not established."
+    },
+    {
+      "requirement_id": "H-RACK-PHOTO-ACCESS",
+      "gap": "Removed rack photos and partial manufacturer diagrams support identification; exact wide installed subframe and safe access views remain missing. VIN-dependent assembly not established."
+    },
+    {
+      "requirement_id": "H-RACK-PHOTO-OK",
+      "gap": "Visible housing and seated fastener examples; no actual installed intact subframe mounts confirmed. Static images cannot prove secure mounting."
+    },
+    {
+      "requirement_id": "H-RACK-PHOTO-WARN",
+      "gap": "Actual unseated housing bolt shows visible gap; gradual corrosion or loose subframe mount photo not verified."
+    },
+    {
+      "requirement_id": "H-RACK-PHOTO-DETAIL1",
+      "gap": "Removed rack photos and partial manufacturer diagrams support identification; exact wide installed subframe and safe access views remain missing. VIN-dependent assembly not established."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

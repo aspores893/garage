@@ -1,0 +1,2185 @@
+[
+  {
+    "id": "T-OIL-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-OIL",
+    "name": "viscosity",
+    "value": "0W-16",
+    "unit": "SAE",
+    "context": "US 0W-16 API SN/RC per OM and 10/2020–08/2021 article; 08/2021 onward article specifies ILSAC GF-6B; check date, use compatible current certified 0W-16. Temporary 0W-20 only when unavailable; replace at next oil change per owner and guide.",
+    "source_id": "T-OFFLINE-24633",
+    "status": "B06 exact source confirmed; physical part/setup applicability as documented",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24633",
+        "section": "10/2020–08/2021 replacement; GTY753717",
+        "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+      },
+      {
+        "source_id": "T-OFFLINE-24635",
+        "section": "08/2021–08/2023 replacement; GTY753717",
+        "finding": "Same procedure, torques and volumes; 0W-16 ILSAC GF-6B for later production. Confirm build-date applicability."
+      }
+    ]
+  },
+  {
+    "id": "T-OIL-SPEC-2",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-OIL",
+    "name": "with filter",
+    "value": 4.8,
+    "unit": "US qt",
+    "context": "drain/refill reference",
+    "source_id": "T-OFFLINE-24633",
+    "status": "B06 exact source confirmed; physical part/setup applicability as documented",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24633",
+        "section": "10/2020–08/2021 replacement; GTY753717",
+        "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+      },
+      {
+        "source_id": "T-OFFLINE-24635",
+        "section": "08/2021–08/2023 replacement; GTY753717",
+        "finding": "Same procedure, torques and volumes; 0W-16 ILSAC GF-6B for later production. Confirm build-date applicability."
+      }
+    ]
+  },
+  {
+    "id": "T-OIL-SPEC-3",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-OIL",
+    "name": "without filter",
+    "value": 4.4,
+    "unit": "US qt",
+    "context": "drain/refill reference",
+    "source_id": "T-OFFLINE-24633",
+    "status": "B06 exact source confirmed; physical part/setup applicability as documented",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24633",
+        "section": "10/2020–08/2021 replacement; GTY753717",
+        "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+      },
+      {
+        "source_id": "T-OFFLINE-24635",
+        "section": "08/2021–08/2023 replacement; GTY753717",
+        "finding": "Same procedure, torques and volumes; 0W-16 ILSAC GF-6B for later production. Confirm build-date applicability."
+      }
+    ]
+  },
+  {
+    "id": "T-OIL-SPEC-4",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-OIL",
+    "name": "dry fill",
+    "value": 5.7,
+    "unit": "US qt",
+    "context": "dry engine, NOT routine refill",
+    "source_id": "T-OFFLINE-24633",
+    "status": "B06 exact source confirmed; physical part/setup applicability as documented",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24633",
+        "section": "10/2020–08/2021 replacement; GTY753717",
+        "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+      },
+      {
+        "source_id": "T-OFFLINE-24635",
+        "section": "08/2021–08/2023 replacement; GTY753717",
+        "finding": "Same procedure, torques and volumes; 0W-16 ILSAC GF-6B for later production. Confirm build-date applicability."
+      }
+    ]
+  },
+  {
+    "id": "T-OIL-SPEC-5",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-OIL",
+    "name": "drain plug",
+    "value": 40,
+    "unit": "N·m",
+    "context": "new gasket",
+    "source_id": "T-OFFLINE-24633",
+    "status": "B06 exact source confirmed; physical part/setup applicability as documented",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24633",
+        "section": "10/2020–08/2021 replacement; GTY753717",
+        "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+      },
+      {
+        "source_id": "T-OFFLINE-24635",
+        "section": "08/2021–08/2023 replacement; GTY753717",
+        "finding": "Same procedure, torques and volumes; 0W-16 ILSAC GF-6B for later production. Confirm build-date applicability."
+      }
+    ]
+  },
+  {
+    "id": "T-OIL-FILTER-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-OIL-FILTER",
+    "name": "filter torque",
+    "value": 17.5,
+    "unit": "N·m",
+    "context": "gasket seated; alternative 3/4 turn",
+    "source_id": "T-OFFLINE-24633",
+    "status": "B06 exact source confirmed; physical part/setup applicability as documented",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24633",
+        "section": "10/2020–08/2021 replacement; GTY753717",
+        "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+      },
+      {
+        "source_id": "T-OFFLINE-24635",
+        "section": "08/2021–08/2023 replacement; GTY753717",
+        "finding": "Same procedure, torques and volumes; 0W-16 ILSAC GF-6B for later production. Confirm build-date applicability."
+      }
+    ]
+  },
+  {
+    "id": "H-OIL-SPEC-1",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-OIL",
+    "name": "viscosity",
+    "value": "0W-20",
+    "unit": "SAE",
+    "context": "US gas API-certified 0W-20; no additives.",
+    "source_id": "H-OFFLINE-17436",
+    "status": "B06 exact source confirmed; physical part/setup applicability as documented",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-17436",
+        "section": "KA/KC engine lubricant",
+        "finding": "API certification seal for gasoline engines, 0W-20."
+      }
+    ]
+  },
+  {
+    "id": "H-OIL-SPEC-2",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-OIL",
+    "name": "with filter",
+    "value": 3.7,
+    "unit": "US qt",
+    "context": "change reference",
+    "source_id": "H-OFFLINE-18176",
+    "status": "B06 exact source confirmed; physical part/setup applicability as documented",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-18176",
+        "section": "1.5L oil replacement GHH429277–278",
+        "finding": "Warm 3000 rpm until fan, OFF; lift, lid, new washer 40 N·m, 3.2 L without /3.5 L with /4.0 L overhaul; >3 min engine run, level and leak check; on-cycle gauge reset, off-cycle HDS."
+      }
+    ]
+  },
+  {
+    "id": "H-OIL-SPEC-3",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-OIL",
+    "name": "without filter",
+    "value": 3.4,
+    "unit": "US qt",
+    "context": "change reference",
+    "source_id": "H-OFFLINE-18176",
+    "status": "B06 exact source confirmed; physical part/setup applicability as documented",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-18176",
+        "section": "1.5L oil replacement GHH429277–278",
+        "finding": "Warm 3000 rpm until fan, OFF; lift, lid, new washer 40 N·m, 3.2 L without /3.5 L with /4.0 L overhaul; >3 min engine run, level and leak check; on-cycle gauge reset, off-cycle HDS."
+      }
+    ]
+  },
+  {
+    "id": "H-OIL-SPEC-4",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-OIL",
+    "name": "drain bolt",
+    "value": 40,
+    "unit": "N·m",
+    "context": "new washer; do not overtighten",
+    "source_id": "H-OFFLINE-18176",
+    "status": "B06 exact source confirmed; physical part/setup applicability as documented",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-18176",
+        "section": "1.5L oil replacement GHH429277–278",
+        "finding": "Warm 3000 rpm until fan, OFF; lift, lid, new washer 40 N·m, 3.2 L without /3.5 L with /4.0 L overhaul; >3 min engine run, level and leak check; on-cycle gauge reset, off-cycle HDS."
+      }
+    ]
+  },
+  {
+    "id": "T-TRANS-FLUID-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-TRANS-FLUID",
+    "name": "fluid",
+    "value": "Toyota ATF WS",
+    "unit": null,
+    "context": "P710",
+    "source_id": "T-AT",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24639",
+        "section": "Replacement GTY769610/GTY745432/GTY769368",
+        "finding": "Level lift within ±1° fore/aft, 10 mm hex plugs, old gaskets only temporary, ATF WS 0–10 mm from lip, lower and 30 s READY inspection-mode idle; repeat, final third drain with new gasket 50 N·m."
+      }
+    ]
+  },
+  {
+    "id": "T-TRANS-FLUID-SPEC-2",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-TRANS-FLUID",
+    "name": "standard capacity for reference (not total replacement consumption)",
+    "value": 4.1,
+    "unit": "US qt",
+    "context": "3.9 L final reference; full replacement article 24639 requires three drain/refill cycles, two interim circulation periods",
+    "source_id": "T-OFFLINE-26984",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-26984",
+        "section": "Adjustment step 6 GTY769368",
+        "finding": "Remove temporary filler, slowly add WS until direct 0–10 mm, 3.9 L reference, wait 30 s and recheck, temporarily reinstall old gasket before inspection."
+      }
+    ]
+  },
+  {
+    "id": "T-TRANS-FLUID-SPEC-3",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-TRANS-FLUID",
+    "name": "drain torque",
+    "value": 50,
+    "unit": "N·m",
+    "context": "new gasket",
+    "source_id": "T-AT",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24639",
+        "section": "Replacement GTY769610/GTY745432/GTY769368",
+        "finding": "Level lift within ±1° fore/aft, 10 mm hex plugs, old gaskets only temporary, ATF WS 0–10 mm from lip, lower and 30 s READY inspection-mode idle; repeat, final third drain with new gasket 50 N·m."
+      }
+    ]
+  },
+  {
+    "id": "T-TRANS-FLUID-SPEC-4",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-TRANS-FLUID",
+    "name": "fill torque",
+    "value": 50,
+    "unit": "N·m",
+    "context": "final new gasket",
+    "source_id": "T-AT-I",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-26991",
+        "section": "On-vehicle inspection GTY762052",
+        "finding": "Level directly 0–10 mm, new filler gasket 50 N·m, leak inspection and restore panels; recheck after driving if fluid replaced or added."
+      }
+    ]
+  },
+  {
+    "id": "T-TRANS-FLUID-SPEC-5",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-TRANS-FLUID",
+    "name": "fluid level",
+    "value": [
+      0,
+      10
+    ],
+    "unit": "mm below lip",
+    "context": "level vehicle",
+    "source_id": "T-AT-I",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-26991",
+        "section": "On-vehicle inspection GTY762052",
+        "finding": "Level directly 0–10 mm, new filler gasket 50 N·m, leak inspection and restore panels; recheck after driving if fluid replaced or added."
+      }
+    ]
+  },
+  {
+    "id": "T-TRANS-FLUID-SPEC-6",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-TRANS-FLUID",
+    "name": "plug tool",
+    "value": 10,
+    "unit": "mm internal hex",
+    "context": "drain and fill",
+    "source_id": "T-AT",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24639",
+        "section": "Replacement GTY769610/GTY745432/GTY769368",
+        "finding": "Level lift within ±1° fore/aft, 10 mm hex plugs, old gaskets only temporary, ATF WS 0–10 mm from lip, lower and 30 s READY inspection-mode idle; repeat, final third drain with new gasket 50 N·m."
+      }
+    ]
+  },
+  {
+    "id": "H-TRANS-FLUID-SPEC-1",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-TRANS-FLUID",
+    "name": "fluid",
+    "value": "Honda HCF-2",
+    "unit": null,
+    "context": "CVT AWD",
+    "source_id": "H-SPEC",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OM",
+        "section": "printed pp584,655",
+        "finding": "Do not attempt CVT check/change yourself, dealer; HCF-2 not mixed; AWD 4.3 L routine reference; DPSF-II 1.247 L routine reference."
+      }
+    ]
+  },
+  {
+    "id": "H-TRANS-FLUID-SPEC-2",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-TRANS-FLUID",
+    "name": "change capacity",
+    "value": 4.5,
+    "unit": "US qt",
+    "context": "AWD not FWD",
+    "source_id": "H-SPEC",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OM",
+        "section": "printed pp584,655",
+        "finding": "Do not attempt CVT check/change yourself, dealer; HCF-2 not mixed; AWD 4.3 L routine reference; DPSF-II 1.247 L routine reference."
+      }
+    ]
+  },
+  {
+    "id": "H-DIFF-FLUID-SPEC-1",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-DIFF-FLUID",
+    "name": "fluid",
+    "value": "Honda DPSF-II",
+    "unit": null,
+    "context": "rear differential",
+    "source_id": "H-SPEC",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20206",
+        "section": "AWD diff replacement GHH423761–764",
+        "finding": "AWD indicator off, filler first, drain/clean magnet, new washers 47 N·m both; 1.2 L change, 1.5 overhaul; grounded four >6 s start/idle/OFF and four D brake-held 2 s accelerator tests, indicator off; applicable gauge/HDS reset."
+      }
+    ]
+  },
+  {
+    "id": "H-DIFF-FLUID-SPEC-2",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-DIFF-FLUID",
+    "name": "change capacity",
+    "value": 1.32,
+    "unit": "US qt",
+    "context": "Owner routine change reference 1.247 L; factory 20206 gives 1.2 L. Actual level at filler lip controls.",
+    "source_id": "H-SPEC",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OM",
+        "section": "printed pp584,655",
+        "finding": "Do not attempt CVT check/change yourself, dealer; HCF-2 not mixed; AWD 4.3 L routine reference; DPSF-II 1.247 L routine reference."
+      }
+    ]
+  },
+  {
+    "id": "H-BRAKE-FLUID-SPEC-1",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-BRAKE-FLUID",
+    "name": "fluid",
+    "value": "Honda Heavy Duty DOT 3",
+    "unit": null,
+    "context": "brake hydraulic fluid",
+    "source_id": "H-SPEC",
+    "status": "B11 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OM",
+        "section": "printed p585",
+        "finding": "Honda Heavy Duty Brake Fluid DOT 3; sealed DOT3/DOT4 only temporary if unavailable, flush/refill Honda promptly; no DOT5."
+      }
+    ]
+  },
+  {
+    "id": "T-ENGINE-COOLANT-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-ENGINE-COOLANT",
+    "name": "specified capacity",
+    "value": 6.4,
+    "unit": "US qt",
+    "context": "not measured drain quantity",
+    "source_id": "T-COOL",
+    "status": "B11 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24619",
+        "section": "Engine coolant replacement, GTY773739/GTY773913/GTY745155/GTY747944",
+        "finding": "Cold drain cock, 8.3 mm hose; hand-close; optional EGR water connector; radiator 6.1 L reference, reservoir F, hose squeeze, secure retainer and caps; P/inspection mode pump check and cycling; cold level; leak inspection required."
+      }
+    ]
+  },
+  {
+    "id": "T-ENGINE-COOLANT-SPEC-2",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-ENGINE-COOLANT",
+    "name": "drain hose ID",
+    "value": 8.3,
+    "unit": "mm",
+    "context": "radiator cock",
+    "source_id": "T-COOL",
+    "status": "B11 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24619",
+        "section": "Engine coolant replacement, GTY773739/GTY773913/GTY745155/GTY747944",
+        "finding": "Cold drain cock, 8.3 mm hose; hand-close; optional EGR water connector; radiator 6.1 L reference, reservoir F, hose squeeze, secure retainer and caps; P/inspection mode pump check and cycling; cold level; leak inspection required."
+      }
+    ]
+  },
+  {
+    "id": "T-INVERTER-COOLANT-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-INVERTER-COOLANT",
+    "name": "standard capacity",
+    "value": 1.9,
+    "unit": "US qt",
+    "context": "not blind refill",
+    "source_id": "T-INV",
+    "status": "B11 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24616",
+        "section": "Inverter coolant replacement GTY757452/GTY754493/GTY771604",
+        "finding": "Cold 9 mm hose, hand-close, measured drainage not reused, add greater than drained, 1.8 L reference. IG Techstream pump 1-min intervals or READY/OFF cycles, add only OFF in no-tool path; quieter pump and improved circulation; FULL; required leak test."
+      }
+    ]
+  },
+  {
+    "id": "T-INVERTER-COOLANT-SPEC-2",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-INVERTER-COOLANT",
+    "name": "drain hose ID",
+    "value": 9,
+    "unit": "mm",
+    "context": "inverter radiator cock",
+    "source_id": "T-INV",
+    "status": "B11 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24616",
+        "section": "Inverter coolant replacement GTY757452/GTY754493/GTY771604",
+        "finding": "Cold 9 mm hose, hand-close, measured drainage not reused, add greater than drained, 1.8 L reference. IG Techstream pump 1-min intervals or READY/OFF cycles, add only OFF in no-tool path; quieter pump and improved circulation; FULL; required leak test."
+      }
+    ]
+  },
+  {
+    "id": "T-ENGINE-COOLANT-SPEC-3",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-ENGINE-COOLANT",
+    "name": "coolant",
+    "value": "Toyota SLLC",
+    "unit": null,
+    "context": "engine circuit",
+    "source_id": "T-COOL",
+    "status": "B11 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24619",
+        "section": "Engine coolant replacement, GTY773739/GTY773913/GTY745155/GTY747944",
+        "finding": "Cold drain cock, 8.3 mm hose; hand-close; optional EGR water connector; radiator 6.1 L reference, reservoir F, hose squeeze, secure retainer and caps; P/inspection mode pump check and cycling; cold level; leak inspection required."
+      }
+    ]
+  },
+  {
+    "id": "T-INVERTER-COOLANT-SPEC-3",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-INVERTER-COOLANT",
+    "name": "coolant",
+    "value": "Toyota SLLC",
+    "unit": null,
+    "context": "inverter circuit",
+    "source_id": "T-INV",
+    "status": "B11 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24616",
+        "section": "Inverter coolant replacement GTY757452/GTY754493/GTY771604",
+        "finding": "Cold 9 mm hose, hand-close, measured drainage not reused, add greater than drained, 1.8 L reference. IG Techstream pump 1-min intervals or READY/OFF cycles, add only OFF in no-tool path; quieter pump and improved circulation; FULL; required leak test."
+      }
+    ]
+  },
+  {
+    "id": "T-PLUGS-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-PLUGS",
+    "name": "spark plug tightening",
+    "value": 20,
+    "unit": "N·m",
+    "context": "A25A-FXS original type; no dropped plug",
+    "source_id": "T-OFFLINE-24613",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24613",
+        "section": "Installation",
+        "finding": "20 N·m; replace dropped plugs; original positions; inspection after repair."
+      }
+    ]
+  },
+  {
+    "id": "T-PADS-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-PADS",
+    "name": "rear pad standard",
+    "value": 9.5,
+    "unit": "mm",
+    "context": "rear only",
+    "source_id": "T-OFFLINE-27362",
+    "status": "verified exact US 2021 hybrid factory-derived inspection article"
+  },
+  {
+    "id": "T-PADS-SPEC-2",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-PADS",
+    "name": "rear pad minimum",
+    "value": 1.0,
+    "unit": "mm",
+    "context": "rear only; not planning target",
+    "source_id": "T-OFFLINE-27362",
+    "status": "verified exact US 2021 hybrid factory-derived inspection article"
+  },
+  {
+    "id": "T-ROTORS-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-ROTORS",
+    "name": "rear disc standard",
+    "value": 12.0,
+    "unit": "mm",
+    "context": "rear only",
+    "source_id": "T-OFFLINE-27362",
+    "status": "verified exact US 2021 hybrid factory-derived inspection article"
+  },
+  {
+    "id": "T-ROTORS-SPEC-2",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-ROTORS",
+    "name": "rear disc minimum",
+    "value": 10.5,
+    "unit": "mm",
+    "context": "rear only",
+    "source_id": "T-OFFLINE-27362",
+    "status": "verified exact US 2021 hybrid factory-derived inspection article"
+  },
+  {
+    "id": "T-ROTORS-SPEC-3",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-ROTORS",
+    "name": "rear disc max runout",
+    "value": 0.15,
+    "unit": "mm",
+    "context": "10 mm from outer edge; hub checked",
+    "source_id": "T-OFFLINE-27362",
+    "status": "verified exact US 2021 hybrid factory-derived inspection article"
+  },
+  {
+    "id": "T-ROTATE-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-ROTATE",
+    "name": "wheel nut torque",
+    "value": 103,
+    "unit": "N·m",
+    "context": "OEM compatible nut, clean dry mounting surfaces and threads",
+    "source_id": "T-OFFLINE-24600",
+    "status": "verified in applicable offline factory-derived article; confirm actual assembly/variant before service"
+  },
+  {
+    "id": "H-ROTATE-SPEC-1",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-ROTATE",
+    "name": "wheel nut torque",
+    "value": 108,
+    "unit": "N·m",
+    "context": "OEM wheel/nut, clean mating face",
+    "source_id": "H-OFFLINE-18231",
+    "status": "verified in applicable offline factory-derived article; confirm actual assembly/variant before service"
+  },
+  {
+    "id": "H-ENGINE-COOLANT-SPEC-1",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-ENGINE-COOLANT",
+    "name": "coolant",
+    "value": "Honda Type 2 premix",
+    "unit": null,
+    "context": "engine coolant",
+    "source_id": "H-OM",
+    "status": "B11 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OM",
+        "section": "printed pp582–583,655",
+        "finding": "Type 2 premix, cold MAX/MIN, no additives; published 6.19 L reference; cold cap safety."
+      }
+    ]
+  },
+  {
+    "id": "H-TRANS-FLUID-SPEC-3",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-TRANS-FLUID",
+    "name": "drain plug torque",
+    "value": 49,
+    "unit": "N·m",
+    "context": "new sealing washer",
+    "source_id": "H-OFFLINE-20249",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20249",
+        "section": "CVT replacement GHH423245/246",
+        "finding": "Warm at ~3000 rpm until fan, OFF; drain safety cool note, 5 min minimum, clean magnet, new washer, torque 49 N·m figure; AWD 4.2 L change / 8.4 overhaul; filler lever forward; idle-stop pump bleed if fitted, level and applicable reset."
+      }
+    ]
+  },
+  {
+    "id": "H-TRANS-FLUID-SPEC-4",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-TRANS-FLUID",
+    "name": "factory routine AWD refill reference",
+    "value": 4.2,
+    "unit": "L",
+    "context": "owner manual differs; final physical level controls",
+    "source_id": "H-OFFLINE-20249",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20249",
+        "section": "CVT replacement GHH423245/246",
+        "finding": "Warm at ~3000 rpm until fan, OFF; drain safety cool note, 5 min minimum, clean magnet, new washer, torque 49 N·m figure; AWD 4.2 L change / 8.4 overhaul; filler lever forward; idle-stop pump bleed if fitted, level and applicable reset."
+      }
+    ]
+  },
+  {
+    "id": "H-TRANS-FLUID-SPEC-5",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-TRANS-FLUID",
+    "name": "drain time",
+    "value": 5,
+    "unit": "min",
+    "context": "after plug removal",
+    "source_id": "H-CVT-TSB",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20249",
+        "section": "CVT replacement GHH423245/246",
+        "finding": "Warm at ~3000 rpm until fan, OFF; drain safety cool note, 5 min minimum, clean magnet, new washer, torque 49 N·m figure; AWD 4.2 L change / 8.4 overhaul; filler lever forward; idle-stop pump bleed if fitted, level and applicable reset."
+      }
+    ]
+  },
+  {
+    "id": "H-DIFF-FLUID-SPEC-3",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-DIFF-FLUID",
+    "name": "drain plug torque",
+    "value": 47,
+    "unit": "N·m",
+    "context": "2018–2024 CR-V AWD; no impact",
+    "source_id": "H-DIFF-TSB",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20206",
+        "section": "AWD diff replacement GHH423761–764",
+        "finding": "AWD indicator off, filler first, drain/clean magnet, new washers 47 N·m both; 1.2 L change, 1.5 overhaul; grounded four >6 s start/idle/OFF and four D brake-held 2 s accelerator tests, indicator off; applicable gauge/HDS reset."
+      }
+    ]
+  },
+  {
+    "id": "H-DIFF-FLUID-SPEC-4",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-DIFF-FLUID",
+    "name": "level",
+    "value": "bottom of filler opening",
+    "unit": "qualitative",
+    "context": "vehicle level",
+    "source_id": "H-DRIVE",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20205",
+        "section": "AWD diff inspection GHH423760",
+        "finding": "Clean filler exterior with solvent/brush and dry compressed air, remove filler washer, replace if dirty/burnt, level bottom of opening; fix leak before add; new washer 47 N·m."
+      }
+    ]
+  },
+  {
+    "id": "H-ENGINE-COOLANT-SPEC-2",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-ENGINE-COOLANT",
+    "name": "owner manual coolant capacity",
+    "value": 6.19,
+    "unit": "L",
+    "context": "1.64 US gal; includes remaining 0.2 US gal reserve; not guarantee of drained volume",
+    "source_id": "H-OM-TEXT",
+    "status": "B11 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OM",
+        "section": "printed pp582–583,655",
+        "finding": "Type 2 premix, cold MAX/MIN, no additives; published 6.19 L reference; cold cap safety."
+      }
+    ]
+  },
+  {
+    "id": "H-ENGINE-COOLANT-SPEC-3",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-ENGINE-COOLANT",
+    "name": "family service refill range",
+    "value": [
+      6.2,
+      6.3
+    ],
+    "unit": "L",
+    "context": "6.2 L without cooler valve body, 6.3 L with, includes 0.8 L expansion tank; actual configuration controls; cold level controls final refill.",
+    "source_id": "H-ENGINE",
+    "status": "B11 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20323",
+        "section": "1.5L coolant replacement GHH426652–655",
+        "finding": "Cold drain radiator/block/expansion tank; new block washer and 80 N·m shown in GHH426654; 6.3 L with/6.2 without cooler valve body (includes tank); 7.6 overhaul; Type2 50/50 normal, documented very cold branch; fan twice with AC off, secure cap restart leak check; gauge/HDS reset path."
+      }
+    ]
+  },
+  {
+    "id": "H-PLUGS-SPEC-1",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-PLUGS",
+    "name": "spark plug tightening",
+    "value": 22,
+    "unit": "N·m",
+    "context": "1.5 L; small amount anti-seize per factory installation note",
+    "source_id": "H-OFFLINE-17432",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-17432",
+        "section": "Removal/install, GHH428923",
+        "finding": "12 N·m coil, 22 N·m plug; small anti-seize on threads and finger-tight; reverse removal; indicated gauge reset."
+      }
+    ]
+  },
+  {
+    "id": "H-PLUGS-SPEC-2",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-PLUGS",
+    "name": "new plug gap",
+    "value": "0.70–0.75",
+    "unit": "mm",
+    "context": "iridium; do not adjust",
+    "source_id": "H-OFFLINE-17427",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-17427",
+        "section": "Inspection GHH428917/918",
+        "finding": "Iridium electrodes/ceramic, new 0.70–0.75 mm, do not adjust gap or use plug cleaner."
+      }
+    ]
+  },
+  {
+    "id": "H-PLUGS-SPEC-3",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-PLUGS",
+    "name": "ignition coil bolt",
+    "value": 12,
+    "unit": "N·m",
+    "context": "1.5 L",
+    "source_id": "H-OFFLINE-17432",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-17432",
+        "section": "Removal/install, GHH428923",
+        "finding": "12 N·m coil, 22 N·m plug; small anti-seize on threads and finger-tight; reverse removal; indicated gauge reset."
+      }
+    ]
+  },
+  {
+    "id": "T-PLUGS-SPEC-2",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-PLUGS",
+    "name": "new gap",
+    "value": "0.7–0.8",
+    "unit": "mm",
+    "context": "Denso FC16HR-Q8",
+    "source_id": "T-OFFLINE-30935",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-30935",
+        "section": "Spark plug inspection",
+        "finding": "FC16HR-Q8, 0.7–0.8 mm new; 1.2 mm used maximum; do not adjust used plug gap."
+      }
+    ]
+  },
+  {
+    "id": "T-PLUGS-SPEC-3",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-PLUGS",
+    "name": "coil bolt torque",
+    "value": 7.5,
+    "unit": "N·m",
+    "context": "factory installation",
+    "source_id": "T-OFFLINE-27071",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-27071",
+        "section": "Coil installation",
+        "finding": "7.5 N·m."
+      }
+    ]
+  },
+  {
+    "id": "T-PLUGS-SPEC-4",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-PLUGS",
+    "name": "used plug max gap",
+    "value": 1.2,
+    "unit": "mm",
+    "context": "replace if exceeded; do not adjust used plug",
+    "source_id": "T-OFFLINE-30935",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-30935",
+        "section": "Spark plug inspection",
+        "finding": "FC16HR-Q8, 0.7–0.8 mm new; 1.2 mm used maximum; do not adjust used plug gap."
+      }
+    ]
+  },
+  {
+    "id": "H-TPMS-SPEC-1",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-TPMS",
+    "name": "learning speed",
+    "value": [
+      30,
+      65
+    ],
+    "unit": "mph",
+    "context": "cumulative driving approximately 30 min",
+    "source_id": "H-OM-TEXT",
+    "status": "manufacturer owner manual verified"
+  },
+  {
+    "id": "H-TPMS-SPEC-2",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-TPMS",
+    "name": "learning driving time",
+    "value": 30,
+    "unit": "min",
+    "context": "cumulative at specified speed",
+    "source_id": "H-OM-TEXT",
+    "status": "manufacturer owner manual verified"
+  },
+  {
+    "id": "T-OIL-LEVEL-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-OIL-LEVEL",
+    "name": "low-to-full dipstick span",
+    "value": 1.5,
+    "unit": "L",
+    "context": "owner p445; not normal refill quantity",
+    "source_id": "T-OM",
+    "status": "B06 exact source confirmed; physical part/setup applicability as documented",
+    "source_evidence": [
+      {
+        "source_id": "T-OM",
+        "section": "pp443–446,559",
+        "finding": "Engine compartment diagram, warm engine hybrid OFF on level ground >5 min, dipstick and cap; low-to-full 1.5 L; 0W-16 API SN/RC, temporary 0W-20 if unavailable then 0W-16 at next change; 4.5/4.2 L with/without filter; no overfill; recycle safely."
+      }
+    ]
+  },
+  {
+    "id": "T-PADS-SPEC-3",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-PADS",
+    "name": "front pad minimum",
+    "value": 1,
+    "unit": "mm",
+    "context": "US hybrid factory service data",
+    "source_id": "T-OFFLINE-39844",
+    "status": "verified in applicable offline factory-derived article; confirm actual assembly/variant before service"
+  },
+  {
+    "id": "T-ROTORS-SPEC-4",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-ROTORS",
+    "name": "front disc standard",
+    "value": 28,
+    "unit": "mm",
+    "context": "US hybrid factory service data",
+    "source_id": "T-OFFLINE-39844",
+    "status": "verified in applicable offline factory-derived article; confirm actual assembly/variant before service"
+  },
+  {
+    "id": "T-ROTORS-SPEC-5",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-ROTORS",
+    "name": "front disc minimum",
+    "value": 25,
+    "unit": "mm",
+    "context": "US hybrid factory service data",
+    "source_id": "T-OFFLINE-39844",
+    "status": "verified in applicable offline factory-derived article; confirm actual assembly/variant before service"
+  },
+  {
+    "id": "T-BRAKE-MEASURE-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-BRAKE-MEASURE",
+    "name": "front disc maximum runout",
+    "value": 0.05,
+    "unit": "mm",
+    "context": "US hybrid factory service data",
+    "source_id": "T-OFFLINE-39844",
+    "status": "verified in applicable offline factory-derived article; confirm actual assembly/variant before service"
+  },
+  {
+    "id": "H-OIL-FILTER-SPEC-1",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-OIL-FILTER",
+    "name": "oil filter tightening torque",
+    "value": 12,
+    "unit": "N·m",
+    "context": "OEM filter after gasket contact; alternative 3/4 turn",
+    "source_id": "H-OFFLINE-18087",
+    "status": "B06 exact source confirmed; physical part/setup applicability as documented",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-18087",
+        "section": "Oil filter installation GHH429334–336",
+        "finding": "Remove old gasket, inspect new threads/seal, oil lightly, built-in bypass, hand start, 12 N·m or 3/4 clockwise after seal seats; >3 min leak check; USA reset if requested."
+      }
+    ]
+  },
+  {
+    "id": "H-OIL-SPEC-5",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-OIL",
+    "name": "dry overhaul capacity",
+    "value": 4.0,
+    "unit": "L",
+    "context": "not drain/refill",
+    "source_id": "H-OFFLINE-18176",
+    "status": "B06 exact source confirmed; physical part/setup applicability as documented",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-18176",
+        "section": "1.5L oil replacement GHH429277–278",
+        "finding": "Warm 3000 rpm until fan, OFF; lift, lid, new washer 40 N·m, 3.2 L without /3.5 L with /4.0 L overhaul; >3 min engine run, level and leak check; on-cycle gauge reset, off-cycle HDS."
+      }
+    ]
+  },
+  {
+    "id": "H-PADS-SPEC-1",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-PADS",
+    "name": "front lining standard",
+    "value": 11,
+    "unit": "mm",
+    "context": "friction material only",
+    "source_id": "H-OFFLINE-17537",
+    "status": "verified in applicable offline factory-derived article; confirm actual assembly/variant before service"
+  },
+  {
+    "id": "H-PADS-SPEC-2",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-PADS",
+    "name": "front lining service limit",
+    "value": 1.6,
+    "unit": "mm",
+    "context": "friction material only",
+    "source_id": "H-OFFLINE-17537",
+    "status": "verified in applicable offline factory-derived article; confirm actual assembly/variant before service"
+  },
+  {
+    "id": "H-PADS-SPEC-3",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-PADS",
+    "name": "rear lining standard",
+    "value": 10,
+    "unit": "mm",
+    "context": "friction material only",
+    "source_id": "H-OFFLINE-17543",
+    "status": "verified in applicable offline factory-derived article; confirm actual assembly/variant before service"
+  },
+  {
+    "id": "H-PADS-SPEC-4",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-PADS",
+    "name": "rear lining service limit",
+    "value": 1.6,
+    "unit": "mm",
+    "context": "friction material only",
+    "source_id": "H-OFFLINE-17543",
+    "status": "verified in applicable offline factory-derived article; confirm actual assembly/variant before service"
+  },
+  {
+    "id": "H-ROTORS-SPEC-1",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-ROTORS",
+    "name": "front disc standard",
+    "value": 25,
+    "unit": "mm",
+    "context": "new nominal",
+    "source_id": "H-OFFLINE-17533",
+    "status": "verified in applicable offline factory-derived article; confirm actual assembly/variant before service"
+  },
+  {
+    "id": "H-ROTORS-SPEC-2",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-ROTORS",
+    "name": "front maximum refinishing limit",
+    "value": 23,
+    "unit": "mm",
+    "context": "not a generic discard specification",
+    "source_id": "H-OFFLINE-17533",
+    "status": "verified in applicable offline factory-derived article; confirm actual assembly/variant before service"
+  },
+  {
+    "id": "H-ROTORS-SPEC-3",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-ROTORS",
+    "name": "front thickness variation maximum",
+    "value": 0.015,
+    "unit": "mm",
+    "context": "eight points",
+    "source_id": "H-OFFLINE-17533",
+    "status": "verified in applicable offline factory-derived article; confirm actual assembly/variant before service"
+  },
+  {
+    "id": "H-ROTORS-SPEC-4",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-ROTORS",
+    "name": "front runout maximum",
+    "value": 0.04,
+    "unit": "mm",
+    "context": "disc seated on hub",
+    "source_id": "H-OFFLINE-17533",
+    "status": "verified in applicable offline factory-derived article; confirm actual assembly/variant before service"
+  },
+  {
+    "id": "H-ROTORS-SPEC-5",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-ROTORS",
+    "name": "rear disc standard",
+    "value": 10,
+    "unit": "mm",
+    "context": "new nominal",
+    "source_id": "H-OFFLINE-17539",
+    "status": "verified in applicable offline factory-derived article; confirm actual assembly/variant before service"
+  },
+  {
+    "id": "H-ROTORS-SPEC-6",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-ROTORS",
+    "name": "rear maximum refinishing limit",
+    "value": 8,
+    "unit": "mm",
+    "context": "not a generic discard specification",
+    "source_id": "H-OFFLINE-17539",
+    "status": "verified in applicable offline factory-derived article; confirm actual assembly/variant before service"
+  },
+  {
+    "id": "H-ROTORS-SPEC-7",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-ROTORS",
+    "name": "rear thickness variation maximum",
+    "value": 0.015,
+    "unit": "mm",
+    "context": "eight points",
+    "source_id": "H-OFFLINE-17539",
+    "status": "verified in applicable offline factory-derived article; confirm actual assembly/variant before service"
+  },
+  {
+    "id": "H-ROTORS-SPEC-8",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-ROTORS",
+    "name": "rear runout maximum",
+    "value": 0.04,
+    "unit": "mm",
+    "context": "disc seated on hub",
+    "source_id": "H-OFFLINE-17539",
+    "status": "verified in applicable offline factory-derived article; confirm actual assembly/variant before service"
+  },
+  {
+    "id": "H-BRAKE-FLUID-SPEC-2",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-BRAKE-FLUID",
+    "name": "front and rear bleed screw torque",
+    "value": 8.5,
+    "unit": "N·m",
+    "context": "normal service",
+    "source_id": "H-OFFLINE-17498",
+    "status": "B11 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-17498",
+        "section": "Connection table A/B",
+        "finding": "Front and rear bleed screw torque 8.5 N·m; separate banjo and other fittings."
+      }
+    ]
+  },
+  {
+    "id": "H-TRANS-FLUID-SPEC-6",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-TRANS-FLUID",
+    "name": "level-check bolt torque",
+    "value": 20,
+    "unit": "N·m",
+    "context": "new sealing washer",
+    "source_id": "H-OFFLINE-20250",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20250",
+        "section": "CVT check GHH423247/260",
+        "finding": "Firm brake and P R N D S L S D N R P with >=3 s between shifts, OFF check immediately; gradual drip, no drip leak repair then temporary closure/lower/top-up/repeat; stream wait, new washer 20 N·m."
+      }
+    ]
+  },
+  {
+    "id": "H-TRANS-FLUID-SPEC-7",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-TRANS-FLUID",
+    "name": "AWD overhaul capacity",
+    "value": 8.4,
+    "unit": "L",
+    "context": "not routine refill",
+    "source_id": "H-OFFLINE-20249",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20249",
+        "section": "CVT replacement GHH423245/246",
+        "finding": "Warm at ~3000 rpm until fan, OFF; drain safety cool note, 5 min minimum, clean magnet, new washer, torque 49 N·m figure; AWD 4.2 L change / 8.4 overhaul; filler lever forward; idle-stop pump bleed if fitted, level and applicable reset."
+      }
+    ]
+  },
+  {
+    "id": "H-DIFF-FLUID-SPEC-5",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-DIFF-FLUID",
+    "name": "filler plug torque",
+    "value": 47,
+    "unit": "N·m",
+    "context": "new sealing washer",
+    "source_id": "H-OFFLINE-20206",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20206",
+        "section": "AWD diff replacement GHH423761–764",
+        "finding": "AWD indicator off, filler first, drain/clean magnet, new washers 47 N·m both; 1.2 L change, 1.5 overhaul; grounded four >6 s start/idle/OFF and four D brake-held 2 s accelerator tests, indicator off; applicable gauge/HDS reset."
+      }
+    ]
+  },
+  {
+    "id": "H-DIFF-FLUID-SPEC-6",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-DIFF-FLUID",
+    "name": "overhaul capacity",
+    "value": 1.5,
+    "unit": "L",
+    "context": "not routine refill",
+    "source_id": "H-OFFLINE-20206",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20206",
+        "section": "AWD diff replacement GHH423761–764",
+        "finding": "AWD indicator off, filler first, drain/clean magnet, new washers 47 N·m both; 1.2 L change, 1.5 overhaul; grounded four >6 s start/idle/OFF and four D brake-held 2 s accelerator tests, indicator off; applicable gauge/HDS reset."
+      }
+    ]
+  },
+  {
+    "id": "H-ENGINE-COOLANT-SPEC-4",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-ENGINE-COOLANT",
+    "name": "engine block drain bolt torque",
+    "value": 80,
+    "unit": "N·m",
+    "context": "new washer",
+    "source_id": "H-OFFLINE-20323",
+    "status": "B11 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20323",
+        "section": "1.5L coolant replacement GHH426652–655",
+        "finding": "Cold drain radiator/block/expansion tank; new block washer and 80 N·m shown in GHH426654; 6.3 L with/6.2 without cooler valve body (includes tank); 7.6 overhaul; Type2 50/50 normal, documented very cold branch; fan twice with AC off, secure cap restart leak check; gauge/HDS reset path."
+      }
+    ]
+  },
+  {
+    "id": "H-ENGINE-COOLANT-SPEC-5",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-ENGINE-COOLANT",
+    "name": "overhaul capacity",
+    "value": 7.6,
+    "unit": "L",
+    "context": "not routine refill",
+    "source_id": "H-OFFLINE-20323",
+    "status": "B11 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20323",
+        "section": "1.5L coolant replacement GHH426652–655",
+        "finding": "Cold drain radiator/block/expansion tank; new block washer and 80 N·m shown in GHH426654; 6.3 L with/6.2 without cooler valve body (includes tank); 7.6 overhaul; Type2 50/50 normal, documented very cold branch; fan twice with AC off, secure cap restart leak check; gauge/HDS reset path."
+      }
+    ]
+  },
+  {
+    "id": "H-VALVE-CLEARANCE-SPEC-1",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-VALVE-CLEARANCE",
+    "name": "intake cold clearance",
+    "value": [
+      0.21,
+      0.25
+    ],
+    "unit": "mm",
+    "context": "coolant <38 °C",
+    "source_id": "H-OFFLINE-20499",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20499",
+        "section": "Valve adjustment GHH426977–982",
+        "finding": "HDS ECT1 <38°C, intake 0.21–0.25 mm, exhaust 0.25–0.29 mm, slight drag, oil nut threads and 14 N·m/recheck; cylinder 1,3,4,2."
+      }
+    ]
+  },
+  {
+    "id": "H-VALVE-CLEARANCE-SPEC-2",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-VALVE-CLEARANCE",
+    "name": "exhaust cold clearance",
+    "value": [
+      0.25,
+      0.29
+    ],
+    "unit": "mm",
+    "context": "coolant <38 °C",
+    "source_id": "H-OFFLINE-20499",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20499",
+        "section": "Valve adjustment GHH426977–982",
+        "finding": "HDS ECT1 <38°C, intake 0.21–0.25 mm, exhaust 0.25–0.29 mm, slight drag, oil nut threads and 14 N·m/recheck; cylinder 1,3,4,2."
+      }
+    ]
+  },
+  {
+    "id": "H-VALVE-CLEARANCE-SPEC-3",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-VALVE-CLEARANCE",
+    "name": "max coolant temperature",
+    "value": 38,
+    "unit": "°C",
+    "context": "strictly below",
+    "source_id": "H-OFFLINE-20499",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20499",
+        "section": "Valve adjustment GHH426977–982",
+        "finding": "HDS ECT1 <38°C, intake 0.21–0.25 mm, exhaust 0.25–0.29 mm, slight drag, oil nut threads and 14 N·m/recheck; cylinder 1,3,4,2."
+      }
+    ]
+  },
+  {
+    "id": "H-VALVE-ADJUST-SPEC-1",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-VALVE-ADJUST",
+    "name": "adjuster locknut torque",
+    "value": 14,
+    "unit": "N·m",
+    "context": "oil nut threads; recheck clearance",
+    "source_id": "H-OFFLINE-20499",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20499",
+        "section": "Valve adjustment GHH426977–982",
+        "finding": "HDS ECT1 <38°C, intake 0.21–0.25 mm, exhaust 0.25–0.29 mm, slight drag, oil nut threads and 14 N·m/recheck; cylinder 1,3,4,2."
+      }
+    ]
+  },
+  {
+    "id": "H-VALVE-ADJUST-SPEC-2",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-VALVE-ADJUST",
+    "name": "cover final bolt torque",
+    "value": 7,
+    "unit": "N·m",
+    "context": "two-stage prescribed sequence",
+    "source_id": "H-OFFLINE-17411",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-17411",
+        "section": "Cover installation GHH426746–752",
+        "finding": "Gasket seated, damaged plug seals require cover, seal lips oiled, slide to seat and inspect, 2-stage 1–10 sequence final 7 N·m, pipe and holder 12, return pipe/insulator 12, air cleaner stay 24; new break-head band if cut, no air tool."
+      }
+    ]
+  },
+  {
+    "id": "H-IDLE-SPEC-1",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-IDLE",
+    "name": "normal idle speed",
+    "value": [
+      670,
+      770
+    ],
+    "unit": "rpm",
+    "context": "720 ±50, P/N, no load or specified high load",
+    "source_id": "H-OFFLINE-20513",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20513",
+        "section": "Idle speed inspection",
+        "finding": "Prerequisites, P/N, warm 3000 rpm until fan, no load and high load 720±50, no-load high altitude 975±50 below 563 mmHg."
+      }
+    ]
+  },
+  {
+    "id": "H-IDLE-SPEC-2",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-IDLE",
+    "name": "high altitude no-load idle",
+    "value": [
+      925,
+      1025
+    ],
+    "unit": "rpm",
+    "context": "BARO <563 mmHg, 975 ±50",
+    "source_id": "H-OFFLINE-20513",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20513",
+        "section": "Idle speed inspection",
+        "finding": "Prerequisites, P/N, warm 3000 rpm until fan, no load and high load 720±50, no-load high altitude 975±50 below 563 mmHg."
+      }
+    ]
+  },
+  {
+    "id": "T-PADS-SPEC-4",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-PADS",
+    "name": "front pad standard",
+    "value": 11,
+    "unit": "mm",
+    "context": "US hybrid factory service data",
+    "source_id": "T-OFFLINE-39844",
+    "status": "verified in applicable offline factory-derived article; confirm actual assembly/variant before service"
+  },
+  {
+    "id": "T-BALL-JOINT-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-BALL-JOINT",
+    "name": "maximum vertical play",
+    "value": 0,
+    "unit": "mm",
+    "context": "0 mm max vertical play in Toyota 24607 specified partially loaded chassis method; qualified setup only.",
+    "source_id": "T-OFFLINE-24607",
+    "status": "B08 exact routine chassis method verified",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24607",
+        "section": "Chassis: ball joints/dust covers; drive shaft boots",
+        "finding": "Front tires on 180–200 mm wooden blocks, lower until coil spring approximately half ordinary load, safety stands, straight wheels/chock all four; lever lower arm end, max vertical play 0 mm; inspect covers. CV boots loose clamps, cracks, grease leaks, kinks, damage."
+      }
+    ]
+  },
+  {
+    "id": "T-COOL-LEVEL-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-COOL-LEVEL",
+    "name": "factory leak test pressure",
+    "value": 103,
+    "unit": "kPa",
+    "context": "Separate professional engine leak test, 103 kPa, requires exact warm-up/Techstream inspection mode.",
+    "source_id": "T-OFFLINE-26992",
+    "status": "B10 exact factory/owner source verified",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-26992",
+        "section": "Engine coolant; GTY746996",
+        "finding": "Cold F/L, check leaks and add to F; cold radiator cap/filler rust, scale and oil; pressure test separate professional maintenance mode 103 kPa."
+      }
+    ]
+  },
+  {
+    "id": "T-INV-LEVEL-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-INV-LEVEL",
+    "name": "factory leak test pressure",
+    "value": 122,
+    "unit": "kPa",
+    "context": "Separate professional inverter leak test, 122 kPa, exact cap tester procedure.",
+    "source_id": "T-OFFLINE-36323",
+    "status": "B10 exact factory/owner source verified",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-36323",
+        "section": "Inverter coolant; GTY771604",
+        "finding": "Cold LOW/FULL, check leaks and add to FULL; rust/scale at cold cap opening; separate pressure test 122 kPa."
+      }
+    ]
+  },
+  {
+    "id": "T-FASTENERS-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-FASTENERS",
+    "name": "front seat mounting",
+    "value": 37,
+    "unit": "N·m",
+    "context": "T50, 37 N·m; exact manual/power seat diagrams and sequence; no seat removal.",
+    "source_id": "T-OFFLINE-36381",
+    "status": "B09 exact source and figure reviewed; applicability gate remains",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24364",
+        "section": "GTY745148/GTY743797",
+        "finding": "Manual seat: T50, 37 N·m, front pair seat rearward, rear pair seat forward, sequence shown."
+      },
+      {
+        "source_id": "T-OFFLINE-36381",
+        "section": "GTY747989/GTY576868",
+        "finding": "Power seat: T50, 37 N·m, front and rear pair sequences shown."
+      }
+    ]
+  },
+  {
+    "id": "T-FASTENERS-SPEC-2",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-FASTENERS",
+    "name": "front member retaining bolt C/E",
+    "value": 135,
+    "unit": "N·m",
+    "context": "135 N·m only C/E in GTY760674, both 26972 (09/2018–10/2020) and 26973 (10/2020 onward); actual matching build and fastener confirmation required. Never apply to A/B/D or bracket nuts.",
+    "source_id": "T-OFFLINE-26973",
+    "status": "B09 exact source and figure reviewed; applicability gate remains",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-26973",
+        "section": "GTY760674",
+        "finding": "C/E primary front retaining bolts 135 N·m; A/B/D and bracket nuts have distinct lower torques; October 2020 onward article."
+      },
+      {
+        "source_id": "T-OFFLINE-26972",
+        "section": "GTY760674, front member installation C/E",
+        "finding": "Earlier 09/2018–10/2020 production article explicitly has C/E 135 N·m and identical figure; lower torque A/B/D/bracket nuts distinct."
+      }
+    ]
+  },
+  {
+    "id": "T-FASTENERS-SPEC-3",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-FASTENERS",
+    "name": "rear member bolt A/nut B",
+    "value": 158,
+    "unit": "N·m",
+    "context": "158 N·m only A bolts and B nuts, matching rear member figure and build branch.",
+    "source_id": "T-OFFLINE-27424",
+    "status": "B09 exact source and figure reviewed; applicability gate remains",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-27423",
+        "section": "GTY742881",
+        "finding": "Rear member A bolts and B nuts 158 N·m; separate C brace nuts 18 N·m; applicable build branch."
+      },
+      {
+        "source_id": "T-OFFLINE-27424",
+        "section": "GTY742881",
+        "finding": "Rear member A bolts and B nuts 158 N·m; separate C brace nuts 18 N·m; applicable build branch."
+      }
+    ]
+  },
+  {
+    "id": "T-FASTENERS-SPEC-4",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-FASTENERS",
+    "name": "rear member nut C",
+    "value": 18,
+    "unit": "N·m",
+    "context": "18 N·m only C brace nuts, identification context; not a primary member retaining fastener or independent scheduled operation.",
+    "source_id": "T-OFFLINE-27424",
+    "status": "B09 exact source and figure reviewed; applicability gate remains",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-27423",
+        "section": "GTY742881",
+        "finding": "Rear member A bolts and B nuts 158 N·m; separate C brace nuts 18 N·m; applicable build branch."
+      },
+      {
+        "source_id": "T-OFFLINE-27424",
+        "section": "GTY742881",
+        "finding": "Rear member A bolts and B nuts 158 N·m; separate C brace nuts 18 N·m; applicable build branch."
+      }
+    ]
+  },
+  {
+    "id": "T-COOL-LEVEL-SPEC-2",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-COOL-LEVEL",
+    "name": "Toyota US premixed coolant freeze protection",
+    "value": -35,
+    "unit": "°C",
+    "context": "US new 50% SLLC and 50% deionized water reference -35°C, not used-fluid reject threshold.",
+    "source_id": "T-OM",
+    "status": "B10 exact factory/owner source verified",
+    "source_evidence": [
+      {
+        "source_id": "T-OM",
+        "section": "pp438,447–448",
+        "finding": "Cold engine F/L and PCU FULL/LOW; fill to upper mark at/below lower, no hot cap; US SLLC 50% deionized water / -35°C; leaks, caps, drain cock, pumps; clear foreign objects, refer extremely dirty heat exchangers."
+      }
+    ]
+  },
+  {
+    "id": "T-INV-LEVEL-SPEC-2",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-INV-LEVEL",
+    "name": "Toyota US premixed coolant freeze protection",
+    "value": -35,
+    "unit": "°C",
+    "context": "US new 50% SLLC and 50% deionized water reference -35°C, not used-fluid reject threshold.",
+    "source_id": "T-OM",
+    "status": "B10 exact factory/owner source verified",
+    "source_evidence": [
+      {
+        "source_id": "T-OM",
+        "section": "pp438,447–448",
+        "finding": "Cold engine F/L and PCU FULL/LOW; fill to upper mark at/below lower, no hot cap; US SLLC 50% deionized water / -35°C; leaks, caps, drain cock, pumps; clear foreign objects, refer extremely dirty heat exchangers."
+      }
+    ]
+  },
+  {
+    "id": "T-BRAKE-LEVEL-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-BRAKE-LEVEL",
+    "name": "Specified brake fluid",
+    "value": "FMVSS No.116 DOT 3 / SAE J1703 or DOT 4 / SAE J1704",
+    "unit": "classification",
+    "context": "T-OM p449 specifies DOT 3/J1703 for owner addition; p561 and factory 26936 permit DOT 3/J1703 or DOT 4/J1704. Use newly opened DOT 3 for owner specification; qualified adjustment per accumulator state. No DOT 5.",
+    "source_id": "T-OM",
+    "status": "verified exact US owner manual"
+  },
+  {
+    "id": "T-BRAKE-MEASURE-SPEC-2",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-BRAKE-MEASURE",
+    "name": "dial-indicator radial inset",
+    "value": 10,
+    "unit": "mm",
+    "context": "from disc outer edge",
+    "source_id": "T-OFFLINE-27170",
+    "status": "verified applicable factory-derived text/figure"
+  },
+  {
+    "id": "T-BRAKE-MEASURE-SPEC-3",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-BRAKE-MEASURE",
+    "name": "disc temporary retaining nut torque",
+    "value": 103,
+    "unit": "N·m",
+    "context": "five hub nuts; front/rear",
+    "source_id": "T-OFFLINE-27170",
+    "status": "verified applicable factory-derived text/figure"
+  },
+  {
+    "id": "H-VALVE-CLEARANCE-SPEC-4",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-VALVE-CLEARANCE",
+    "name": "bypass control solenoid pipe and harness holder indicated bolts",
+    "value": 12,
+    "unit": "N·m",
+    "context": "GHH426748–752; exactly indicated hardware",
+    "source_id": "H-OFFLINE-17411",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-17411",
+        "section": "Cover installation GHH426746–752",
+        "finding": "Gasket seated, damaged plug seals require cover, seal lips oiled, slide to seat and inspect, 2-stage 1–10 sequence final 7 N·m, pipe and holder 12, return pipe/insulator 12, air cleaner stay 24; new break-head band if cut, no air tool."
+      }
+    ]
+  },
+  {
+    "id": "H-VALVE-CLEARANCE-SPEC-5",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-VALVE-CLEARANCE",
+    "name": "water return pipe/heat insulator indicated bolts",
+    "value": 12,
+    "unit": "N·m",
+    "context": "GHH426748–752; exactly indicated hardware",
+    "source_id": "H-OFFLINE-17411",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-17411",
+        "section": "Cover installation GHH426746–752",
+        "finding": "Gasket seated, damaged plug seals require cover, seal lips oiled, slide to seat and inspect, 2-stage 1–10 sequence final 7 N·m, pipe and holder 12, return pipe/insulator 12, air cleaner stay 24; new break-head band if cut, no air tool."
+      }
+    ]
+  },
+  {
+    "id": "H-VALVE-CLEARANCE-SPEC-6",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-VALVE-CLEARANCE",
+    "name": "air cleaner stay indicated bolt",
+    "value": 24,
+    "unit": "N·m",
+    "context": "GHH426748–752; exactly indicated hardware",
+    "source_id": "H-OFFLINE-17411",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-17411",
+        "section": "Cover installation GHH426746–752",
+        "finding": "Gasket seated, damaged plug seals require cover, seal lips oiled, slide to seat and inspect, 2-stage 1–10 sequence final 7 N·m, pipe and holder 12, return pipe/insulator 12, air cleaner stay 24; new break-head band if cut, no air tool."
+      }
+    ]
+  },
+  {
+    "id": "H-VALVE-CLEARANCE-SPEC-7",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-VALVE-CLEARANCE",
+    "name": "head cover final torque",
+    "value": 7,
+    "unit": "N·m",
+    "context": "GHH426748–752; exactly indicated hardware",
+    "source_id": "H-OFFLINE-17411",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-17411",
+        "section": "Cover installation GHH426746–752",
+        "finding": "Gasket seated, damaged plug seals require cover, seal lips oiled, slide to seat and inspect, 2-stage 1–10 sequence final 7 N·m, pipe and holder 12, return pipe/insulator 12, air cleaner stay 24; new break-head band if cut, no air tool."
+      }
+    ]
+  },
+  {
+    "id": "H-VALVE-ADJUST-SPEC-4",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-VALVE-ADJUST",
+    "name": "bypass control solenoid pipe and harness holder indicated bolts",
+    "value": 12,
+    "unit": "N·m",
+    "context": "GHH426748–752; exactly indicated hardware",
+    "source_id": "H-OFFLINE-17411",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-17411",
+        "section": "Cover installation GHH426746–752",
+        "finding": "Gasket seated, damaged plug seals require cover, seal lips oiled, slide to seat and inspect, 2-stage 1–10 sequence final 7 N·m, pipe and holder 12, return pipe/insulator 12, air cleaner stay 24; new break-head band if cut, no air tool."
+      }
+    ]
+  },
+  {
+    "id": "H-VALVE-ADJUST-SPEC-5",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-VALVE-ADJUST",
+    "name": "water return pipe/heat insulator indicated bolts",
+    "value": 12,
+    "unit": "N·m",
+    "context": "GHH426748–752; exactly indicated hardware",
+    "source_id": "H-OFFLINE-17411",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-17411",
+        "section": "Cover installation GHH426746–752",
+        "finding": "Gasket seated, damaged plug seals require cover, seal lips oiled, slide to seat and inspect, 2-stage 1–10 sequence final 7 N·m, pipe and holder 12, return pipe/insulator 12, air cleaner stay 24; new break-head band if cut, no air tool."
+      }
+    ]
+  },
+  {
+    "id": "H-VALVE-ADJUST-SPEC-6",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-VALVE-ADJUST",
+    "name": "air cleaner stay indicated bolt",
+    "value": 24,
+    "unit": "N·m",
+    "context": "GHH426748–752; exactly indicated hardware",
+    "source_id": "H-OFFLINE-17411",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-17411",
+        "section": "Cover installation GHH426746–752",
+        "finding": "Gasket seated, damaged plug seals require cover, seal lips oiled, slide to seat and inspect, 2-stage 1–10 sequence final 7 N·m, pipe and holder 12, return pipe/insulator 12, air cleaner stay 24; new break-head band if cut, no air tool."
+      }
+    ]
+  },
+  {
+    "id": "H-VALVE-ADJUST-SPEC-7",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-VALVE-ADJUST",
+    "name": "head cover final torque",
+    "value": 7,
+    "unit": "N·m",
+    "context": "GHH426748–752; exactly indicated hardware",
+    "source_id": "H-OFFLINE-17411",
+    "status": "B13 source reviewed; applicable original component/configuration",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-17411",
+        "section": "Cover installation GHH426746–752",
+        "finding": "Gasket seated, damaged plug seals require cover, seal lips oiled, slide to seat and inspect, 2-stage 1–10 sequence final 7 N·m, pipe and holder 12, return pipe/insulator 12, air cleaner stay 24; new break-head band if cut, no air tool."
+      }
+    ]
+  },
+  {
+    "id": "H-CVT-LEVEL-SPEC-1",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-CVT-LEVEL",
+    "name": "check bolt torque",
+    "value": 20,
+    "unit": "N·m",
+    "context": "new washer",
+    "source_id": "H-OFFLINE-20250",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20250",
+        "section": "CVT check GHH423247/260",
+        "finding": "Firm brake and P R N D S L S D N R P with >=3 s between shifts, OFF check immediately; gradual drip, no drip leak repair then temporary closure/lower/top-up/repeat; stream wait, new washer 20 N·m."
+      }
+    ]
+  },
+  {
+    "id": "H-DIFF-LEVEL-SPEC-1",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-DIFF-LEVEL",
+    "name": "filler plug torque",
+    "value": 47,
+    "unit": "N·m",
+    "context": "new washer",
+    "source_id": "H-OFFLINE-20205",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20205",
+        "section": "AWD diff inspection GHH423760",
+        "finding": "Clean filler exterior with solvent/brush and dry compressed air, remove filler washer, replace if dirty/burnt, level bottom of opening; fix leak before add; new washer 47 N·m."
+      }
+    ]
+  },
+  {
+    "id": "T-BRAKE-PEDAL-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-BRAKE-PEDAL",
+    "name": "pedal free play",
+    "value": [
+      1,
+      6
+    ],
+    "unit": "mm",
+    "context": "owner p561",
+    "source_id": "T-OM",
+    "status": "verified applicable factory-derived text/figure"
+  },
+  {
+    "id": "T-BRAKE-PEDAL-SPEC-2",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-BRAKE-PEDAL",
+    "name": "minimum pedal clearance",
+    "value": 85,
+    "unit": "mm",
+    "context": "300 N force, hybrid system operating; owner p561",
+    "source_id": "T-OM",
+    "status": "verified applicable factory-derived text/figure"
+  },
+  {
+    "id": "T-BRAKE-PEDAL-SPEC-3",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-BRAKE-PEDAL",
+    "name": "measurement force",
+    "value": 300,
+    "unit": "N",
+    "context": "owner p561",
+    "source_id": "T-OM",
+    "status": "verified applicable factory-derived text/figure"
+  },
+  {
+    "id": "T-STEERING-WHEEL-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-STEERING-WHEEL",
+    "name": "steering wheel free play maximum",
+    "value": 30,
+    "unit": "mm",
+    "context": "Factory maximum 30 mm; owner p561 says less than 30 mm. At boundary do not pass without qualified assessment; READY and straight wheels.",
+    "source_id": "T-OFFLINE-35646",
+    "status": "B07 owner and factory limit checked",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-35646",
+        "section": "On-vehicle inspection, steering wheel free play",
+        "finding": "READY, vehicle stationary, front wheels straight, gently move wheel left/right; maximum 30 mm; investigate excessive play."
+      },
+      {
+        "source_id": "T-OM",
+        "section": "pp435,561",
+        "finding": "Ongoing steering wheel smoothness, correct free play and no unusual sounds; specification less than 30 mm."
+      }
+    ]
+  },
+  {
+    "id": "T-WHEEL-NUT-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-WHEEL-NUT",
+    "name": "wheel nut torque",
+    "value": 103,
+    "unit": "N·m",
+    "context": "OEM hardware",
+    "source_id": "T-OFFLINE-24600",
+    "status": "verified applicable factory-derived text/figure"
+  },
+  {
+    "id": "T-TRANS-FLUID-SPEC-7",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-TRANS-FLUID",
+    "name": "maximum absolute fore/aft tilt during replacement",
+    "value": 1,
+    "unit": "degree",
+    "context": "scheduled replacement article 24639",
+    "source_id": "T-OFFLINE-24639",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24639",
+        "section": "Replacement GTY769610/GTY745432/GTY769368",
+        "finding": "Level lift within ±1° fore/aft, 10 mm hex plugs, old gaskets only temporary, ATF WS 0–10 mm from lip, lower and 30 s READY inspection-mode idle; repeat, final third drain with new gasket 50 N·m."
+      }
+    ]
+  },
+  {
+    "id": "T-TRANS-FLUID-SPEC-8",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-TRANS-FLUID",
+    "name": "intermediate circulation duration",
+    "value": 30,
+    "unit": "s",
+    "context": "scheduled replacement article 24639",
+    "source_id": "T-OFFLINE-24639",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24639",
+        "section": "Replacement GTY769610/GTY745432/GTY769368",
+        "finding": "Level lift within ±1° fore/aft, 10 mm hex plugs, old gaskets only temporary, ATF WS 0–10 mm from lip, lower and 30 s READY inspection-mode idle; repeat, final third drain with new gasket 50 N·m."
+      }
+    ]
+  },
+  {
+    "id": "T-TRANS-FLUID-SPEC-9",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-TRANS-FLUID",
+    "name": "number of drain/refill cycles in replacement",
+    "value": 3,
+    "unit": "cycles",
+    "context": "scheduled replacement article 24639",
+    "source_id": "T-OFFLINE-24639",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "T-OFFLINE-24639",
+        "section": "Replacement GTY769610/GTY745432/GTY769368",
+        "finding": "Level lift within ±1° fore/aft, 10 mm hex plugs, old gaskets only temporary, ATF WS 0–10 mm from lip, lower and 30 s READY inspection-mode idle; repeat, final third drain with new gasket 50 N·m."
+      }
+    ]
+  },
+  {
+    "id": "H-DIFF-FLUID-SPEC-7",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-DIFF-FLUID",
+    "name": "factory routine fluid change reference",
+    "value": 1.2,
+    "unit": "L",
+    "context": "Factory 20206 (1.3 US qt); owner gives 1.247 L (1.32 US qt). Bottom of filler opening controls.",
+    "source_id": "H-OFFLINE-20206",
+    "status": "B12 exact source reviewed; actual hardware/configuration confirmation as applicable",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-20206",
+        "section": "AWD diff replacement GHH423761–764",
+        "finding": "AWD indicator off, filler first, drain/clean magnet, new washers 47 N·m both; 1.2 L change, 1.5 overhaul; grounded four >6 s start/idle/OFF and four D brake-held 2 s accelerator tests, indicator off; applicable gauge/HDS reset."
+      }
+    ]
+  },
+  {
+    "id": "T-TPMS-B02-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-TPMS",
+    "name": "stationary OFF minimum",
+    "value": 20,
+    "unit": "min",
+    "context": "Before initialization; actual tire cold condition independent",
+    "source_id": "T-OM",
+    "status": "B02 verified; general safety guidance explicitly separated from factory requirements"
+  },
+  {
+    "id": "T-TPMS-B02-SPEC-2",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-TPMS",
+    "name": "confirmation blink count",
+    "value": 3,
+    "unit": "blinks",
+    "context": "Set Pressure start",
+    "source_id": "T-OM",
+    "status": "B02 verified; general safety guidance explicitly separated from factory requirements"
+  },
+  {
+    "id": "T-TPMS-B02-SPEC-3",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-TPMS",
+    "name": "display learning speed approximately minimum",
+    "value": 25,
+    "unit": "mph",
+    "context": "Individual-pressure display branch; slower possible with longer driving",
+    "source_id": "T-OM",
+    "status": "B02 verified; general safety guidance explicitly separated from factory requirements"
+  },
+  {
+    "id": "T-TPMS-B02-SPEC-4",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-TPMS",
+    "name": "display learning approximate time",
+    "value": [
+      10,
+      30
+    ],
+    "unit": "min",
+    "context": "Individual-pressure display branch",
+    "source_id": "T-OM",
+    "status": "B02 verified; general safety guidance explicitly separated from factory requirements"
+  },
+  {
+    "id": "T-TREAD-B02-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-TREAD",
+    "name": "general minimum tread depth",
+    "value": 2,
+    "unit": "32nds in",
+    "context": "NHTSA safety replacement limit; Toyota wear bar flush; not snow-specific",
+    "source_id": "B02-NHTSA-TIRE",
+    "status": "B02 verified; general safety guidance explicitly separated from factory requirements"
+  },
+  {
+    "id": "H-TREAD-B02-SPEC-1",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-TREAD",
+    "name": "general minimum tread depth",
+    "value": 2,
+    "unit": "32nds in",
+    "context": "NHTSA/Honda p601 wear indicator; replace at limit",
+    "source_id": "B02-NHTSA-TIRE",
+    "status": "B02 verified; general safety guidance explicitly separated from factory requirements"
+  },
+  {
+    "id": "H-CALIPER-SPEC-1",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-CALIPER",
+    "name": "front caliper body/slide fasteners",
+    "value": 50,
+    "unit": "N·m",
+    "context": "GHH423084; 37 lbf·ft; distinct from bracket bolts",
+    "source_id": "H-OFFLINE-19968",
+    "status": "B04 factory text/illustration verified; actual installed assembly must match"
+  },
+  {
+    "id": "H-CALIPER-SPEC-2",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-CALIPER",
+    "name": "front caliper mounting/bracket fasteners",
+    "value": 137,
+    "unit": "N·m",
+    "context": "GHH423085; 101 lbf·ft",
+    "source_id": "H-OFFLINE-19968",
+    "status": "B04 factory text/illustration verified; actual installed assembly must match"
+  },
+  {
+    "id": "H-CALIPER-SPEC-3",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-CALIPER",
+    "name": "rear caliper body/slide fasteners",
+    "value": 23,
+    "unit": "N·m",
+    "context": "GHH423086; 17 lbf·ft",
+    "source_id": "H-OFFLINE-19969",
+    "status": "B04 factory text/illustration verified; actual installed assembly must match"
+  },
+  {
+    "id": "H-CALIPER-SPEC-4",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-CALIPER",
+    "name": "rear caliper mounting/bracket fasteners",
+    "value": 108,
+    "unit": "N·m",
+    "context": "GHH423087; 80 lbf·ft; replace-marked bolts if removed",
+    "source_id": "H-OFFLINE-19969",
+    "status": "B04 factory text/illustration verified; actual installed assembly must match"
+  },
+  {
+    "id": "H-ROTORS-SPEC-9",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-ROTORS",
+    "name": "temporary disc retaining wheel nut torque",
+    "value": 108,
+    "unit": "N·m",
+    "context": "Front GHH423031 and rear GHH423041; suitable flat washers, professional fixture",
+    "source_id": "H-OFFLINE-17533",
+    "status": "B04 factory text/illustration verified; actual installed assembly must match"
+  },
+  {
+    "id": "H-ROTORS-SPEC-10",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-ROTORS",
+    "name": "rotor thickness and runout radial inset",
+    "value": 10,
+    "unit": "mm",
+    "context": "Front and rear articles; eight thickness points about 45 degrees apart",
+    "source_id": "H-OFFLINE-17533",
+    "status": "B04 factory text/illustration verified; actual installed assembly must match"
+  },
+  {
+    "id": "H-BRAKE-LEVEL-SPEC-1",
+    "operation_id": "H-BRAKE-LEVEL",
+    "vehicle_id": "crv-awd",
+    "name": "specified brake fluid",
+    "value": "Honda Heavy Duty Brake Fluid DOT 3",
+    "unit": "classification",
+    "source_id": "H-OM",
+    "context": "printed p585/PDF p587; DOT 3 or DOT 4 sealed temporary only if specified fluid unavailable; DOT 5 incompatible",
+    "status": "B05 source verified, exact connection/assembly confirmation required"
+  },
+  {
+    "id": "H-BRAKE-HOSE-SPEC-1",
+    "operation_id": "H-BRAKE-HOSE",
+    "vehicle_id": "crv-awd",
+    "name": "caliper-to-brake hose banjo bolt",
+    "value": 35,
+    "unit": "N·m",
+    "source_id": "H-OFFLINE-17498",
+    "context": "front/rear; qualified repair only, no routine opening",
+    "status": "B05 source verified, exact connection/assembly confirmation required"
+  },
+  {
+    "id": "H-BRAKE-HOSE-SPEC-2",
+    "operation_id": "H-BRAKE-HOSE",
+    "vehicle_id": "crv-awd",
+    "name": "brake hose to hard line flare nut",
+    "value": 15,
+    "unit": "N·m",
+    "source_id": "H-OFFLINE-17498",
+    "context": "connection C; qualified if necessary, do not blindly retighten",
+    "status": "B05 source verified, exact connection/assembly confirmation required"
+  },
+  {
+    "id": "H-BRAKE-LINE-SPEC-1",
+    "operation_id": "H-BRAKE-LINE",
+    "vehicle_id": "crv-awd",
+    "name": "master cylinder to brake line flare nut",
+    "value": 22,
+    "unit": "N·m",
+    "source_id": "H-OFFLINE-17498",
+    "context": "connection D; professional if necessary",
+    "status": "B05 source verified, exact connection/assembly confirmation required"
+  },
+  {
+    "id": "H-BRAKE-LINE-SPEC-2",
+    "operation_id": "H-BRAKE-LINE",
+    "vehicle_id": "crv-awd",
+    "name": "VSA 10 mm flare nut",
+    "value": 15,
+    "unit": "N·m",
+    "source_id": "H-OFFLINE-17498",
+    "context": "connection E, nut size as specified",
+    "status": "B05 source verified, exact connection/assembly confirmation required"
+  },
+  {
+    "id": "H-BRAKE-LINE-SPEC-3",
+    "operation_id": "H-BRAKE-LINE",
+    "vehicle_id": "crv-awd",
+    "name": "VSA 12 mm flare nut",
+    "value": 22,
+    "unit": "N·m",
+    "source_id": "H-OFFLINE-17498",
+    "context": "connection E, nut size as specified",
+    "status": "B05 source verified, exact connection/assembly confirmation required"
+  },
+  {
+    "id": "H-RACK-SPEC-1",
+    "vehicle_id": "crv-awd",
+    "operation_id": "H-RACK",
+    "name": "steering wheel rotational play (supplementary factory check)",
+    "value": [
+      0,
+      10
+    ],
+    "unit": "mm",
+    "context": "Factory linked check only; not separate new scheduled operation; front wheels straight, total rim movement before front wheels move. No Toyota 30 mm limit.",
+    "source_id": "H-OFFLINE-18541",
+    "status": "B07 exact factory article and diagram verified",
+    "source_evidence": [
+      {
+        "source_id": "H-OFFLINE-18541",
+        "section": "Steering wheel rotational play check, GHH431065",
+        "finding": "Front wheels straight; measure left/right wheel rim movement without road-wheel movement; 0–10 mm; if above limit inspect linkage/gearbox. Article does not specify powered state; do not import Toyota READY or assume condition."
+      }
+    ]
+  },
+  {
+    "id": "T-BALL-JOINT-SPEC-2",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-BALL-JOINT",
+    "name": "front lower arm force for alternate factory on-vehicle check",
+    "value": 294,
+    "unit": "N",
+    "context": "Minimum applied hand force; lifted vehicle and no looseness; not general wheel wiggle.",
+    "source_id": "T-OFFLINE-27133",
+    "status": "B08 exact factory reference, professional test only"
+  },
+  {
+    "id": "T-BALL-JOINT-SPEC-3",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-BALL-JOINT",
+    "name": "wooden block height for formal chassis method",
+    "value": [
+      180,
+      200
+    ],
+    "unit": "mm",
+    "context": "Qualified approved setup, half ordinary spring load, stands and all four wheels chocked.",
+    "source_id": "T-OFFLINE-24607",
+    "status": "B08 exact factory reference, professional test only"
+  }
+]

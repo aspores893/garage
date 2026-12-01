@@ -1,0 +1,478 @@
+{
+  "title": "Brake fluid replacement",
+  "group": 4,
+  "location": "Brake fluid reservoir and strainer; four caliper bleed screws LF/RF/RR/LR, GHH422983; not banjo bolts.",
+  "tools": "Fresh sealed Honda DOT 3; Clear bleed tube and bottle; Fitting bleeder wrench; Low-range torque wrench covering 8.5 N·m; Two people and approved support; Eye protection. Formal: Qualified brake service for special bleeding or abnormal pedal",
+  "steps": [
+    "Qualified or supervised two-person service on approved support; fresh sealed Honda Heavy Duty DOT 3, correct bleeder wrench, clear tubing/bottle, low-range torque wrench. DOT5 prohibited; owner temporary fluid exception not normal replacement.",
+    "Protect paint and clean around reservoir; remove cap and strainer, remove dirt/debris and old fluid as appropriate for exchange without emptying hydraulic feed, reinstall strainer only, fill MAX. Keep MAX/adequate fluid throughout, never let dry.",
+    "Use sequence driver front, passenger front, passenger rear, driver rear. At each wheel fit tube over bleeder, immerse outlet in fluid in bottle.",
+    "Assistant slowly pumps pedal several times then applies steady pressure; open bleed screw slowly, pedal travels toward floor. With pedal held down close bleed screw before assistant releases. Never combine pedal pumping with pressure-feed method.",
+    "Repeat until fresh, bubble-free fluid emerges; torque bleed screw 8.5 N·m, refit dust cap. Recheck reservoir after each wheel and throughout; stop before dry.",
+    "Repeat exact LF, RF, RR, LR order; pressure/vacuum alternative only per tool maker, not combined. Special rear caliper bleed after hose disconnect/overhaul is separate, not normal exchange; VSA routine exchange same as conventional.",
+    "Set correct reservoir level, cap, clean spills. Check no leaks, normal firm pedal and no warning; qualified controlled brake check. No driving with abnormal pedal/warning. Reset 7 on gauge only if indicated; off-cycle HDS individual reset."
+  ],
+  "acceptable": "Correct fluid, firm normal pedal, no leaks",
+  "developing": "Old/contaminated fluid or uncertain history",
+  "stop": "Soft pedal, air, leak, warning or wrong fluid; no driving",
+  "measurement": "8.5 N·m each bleed screw; sequence LF, RF, RR, LR.",
+  "unresolved": "Qualified or supervised brake hydraulic service with suitable support, exact bleed screw condition and tools; abnormal pedal/leaks require professional correction before driving.",
+  "kind": "replacement",
+  "suitability": "Qualified or supervised brake hydraulic service with suitable support, exact bleed screw condition and tools; abnormal pedal/leaks require professional correction before driving.",
+  "consumables": "Honda DOT 3",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "H-BRAKE-FLUID-P01",
+  "operation_id": "H-BRAKE-FLUID",
+  "component_id": "H-BRAKE-FLUID-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "H-SPEC",
+    "GEN",
+    "H-OFFLINE-17496",
+    "H-OFFLINE-17498",
+    "H-OFFLINE-19217",
+    "H-OM"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-17496, H-OFFLINE-17498, H-OFFLINE-19217. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B11_completed_with_external_dependencies",
+  "execution_readiness": "professional_or_supervised_qualified_setup",
+  "schedule": {
+    "codes": [
+      "7"
+    ],
+    "has_exception": true,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "US code 7 or 3-year fallback if no indicator >36 months after item 7 reset; off-cycle reset HDS."
+  },
+  "purpose": "Brake fluid replacement to maintain intended function and document condition or completed service.",
+  "preparation": "Qualified bleed setup, correct fresh sealed fluid, vehicle supported and sequence known.",
+  "final_checks": [
+    "Set correct reservoir level, cap, clean spills. Check no leaks, normal firm pedal and no warning; qualified controlled brake check. No driving with abnormal pedal/warning. Reset 7 on gauge only if indicated; off-cycle HDS individual reset."
+  ],
+  "common_mistakes": [
+    "Allowing reservoir to run dry",
+    "mixing incompatible fluid",
+    "forcing a damaged bleeder."
+  ],
+  "specification_ids": [
+    "H-BRAKE-FLUID-SPEC-1",
+    "H-BRAKE-FLUID-SPEC-2"
+  ],
+  "inspection_criteria_id": "H-BRAKE-FLUID-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Qualified or supervised two-person service on approved support; fresh sealed Honda Heavy Duty DOT 3, correct bleeder wrench, clear tubing/bottle, low-range torque wrench. DOT5 prohibited; owner temporary fluid exception not normal replacement.",
+      "phase": "safety_gate",
+      "id": "H-BRAKE-FLUID-P01-STEP-01",
+      "component_id": "H-BRAKE-FLUID-C01",
+      "location": "Brake fluid reservoir and strainer; four caliper bleed screws LF/RF/RR/LR, GHH422983; not banjo bolts.",
+      "source_ids": [
+        "H-OM",
+        "H-OFFLINE-17496"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [
+        "H-BRAKE-FLUID-SPEC-1"
+      ],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance if prerequisites or specified result absent.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-BRAKE-FLUID-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "printed p585",
+          "finding": "Honda Heavy Duty Brake Fluid DOT 3; sealed DOT3/DOT4 only temporary if unavailable, flush/refill Honda promptly; no DOT5."
+        },
+        {
+          "source_id": "H-OFFLINE-17496",
+          "section": "Conventional normal bleed GHH422983",
+          "finding": "Separate methods, no pressure feeder plus pedal; remove cap/strainer clean and reinstall strainer; MAX throughout, LF RF RR LR, submerged tube, pump/hold, open slowly, close with pedal down before release, fresh bubble-free, special rear service distinct."
+        }
+      ]
+    },
+    {
+      "action": "Protect paint and clean around reservoir; remove cap and strainer, remove dirt/debris and old fluid as appropriate for exchange without emptying hydraulic feed, reinstall strainer only, fill MAX. Keep MAX/adequate fluid throughout, never let dry.",
+      "phase": "action",
+      "id": "H-BRAKE-FLUID-P01-STEP-01-02",
+      "component_id": "H-BRAKE-FLUID-C01",
+      "location": "Brake fluid reservoir and strainer; four caliper bleed screws LF/RF/RR/LR, GHH422983; not banjo bolts.",
+      "source_ids": [
+        "H-OFFLINE-17496"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance if prerequisites or specified result absent.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-BRAKE-FLUID-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17496",
+          "section": "Conventional normal bleed GHH422983",
+          "finding": "Separate methods, no pressure feeder plus pedal; remove cap/strainer clean and reinstall strainer; MAX throughout, LF RF RR LR, submerged tube, pump/hold, open slowly, close with pedal down before release, fresh bubble-free, special rear service distinct."
+        }
+      ]
+    },
+    {
+      "action": "Use sequence driver front, passenger front, passenger rear, driver rear. At each wheel fit tube over bleeder, immerse outlet in fluid in bottle.",
+      "phase": "action",
+      "id": "H-BRAKE-FLUID-P01-STEP-02",
+      "component_id": "H-BRAKE-FLUID-C01",
+      "location": "Brake fluid reservoir and strainer; four caliper bleed screws LF/RF/RR/LR, GHH422983; not banjo bolts.",
+      "source_ids": [
+        "H-OFFLINE-17496"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Clear tubing, catch bottle",
+      "completion_check": "Record actual action/result; do not advance if prerequisites or specified result absent.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-BRAKE-FLUID-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17496",
+          "section": "Conventional normal bleed GHH422983",
+          "finding": "Separate methods, no pressure feeder plus pedal; remove cap/strainer clean and reinstall strainer; MAX throughout, LF RF RR LR, submerged tube, pump/hold, open slowly, close with pedal down before release, fresh bubble-free, special rear service distinct."
+        }
+      ]
+    },
+    {
+      "action": "Assistant slowly pumps pedal several times then applies steady pressure; open bleed screw slowly, pedal travels toward floor. With pedal held down close bleed screw before assistant releases. Never combine pedal pumping with pressure-feed method.",
+      "phase": "action",
+      "id": "H-BRAKE-FLUID-P01-STEP-02-02",
+      "component_id": "H-BRAKE-FLUID-C01",
+      "location": "Brake fluid reservoir and strainer; four caliper bleed screws LF/RF/RR/LR, GHH422983; not banjo bolts.",
+      "source_ids": [
+        "H-OFFLINE-17496"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance if prerequisites or specified result absent.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-BRAKE-FLUID-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17496",
+          "section": "Conventional normal bleed GHH422983",
+          "finding": "Separate methods, no pressure feeder plus pedal; remove cap/strainer clean and reinstall strainer; MAX throughout, LF RF RR LR, submerged tube, pump/hold, open slowly, close with pedal down before release, fresh bubble-free, special rear service distinct."
+        }
+      ]
+    },
+    {
+      "action": "Repeat until fresh, bubble-free fluid emerges; torque bleed screw 8.5 N·m, refit dust cap. Recheck reservoir after each wheel and throughout; stop before dry.",
+      "phase": "action",
+      "id": "H-BRAKE-FLUID-P01-STEP-02-03",
+      "component_id": "H-BRAKE-FLUID-C01",
+      "location": "Brake fluid reservoir and strainer; four caliper bleed screws LF/RF/RR/LR, GHH422983; not banjo bolts.",
+      "source_ids": [
+        "H-OFFLINE-17496",
+        "H-OFFLINE-17498"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [
+        "H-BRAKE-FLUID-SPEC-2"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Low-range torque wrench",
+      "completion_check": "Record actual action/result; do not advance if prerequisites or specified result absent.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-BRAKE-FLUID-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-17498"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17496",
+          "section": "Conventional normal bleed GHH422983",
+          "finding": "Separate methods, no pressure feeder plus pedal; remove cap/strainer clean and reinstall strainer; MAX throughout, LF RF RR LR, submerged tube, pump/hold, open slowly, close with pedal down before release, fresh bubble-free, special rear service distinct."
+        },
+        {
+          "source_id": "H-OFFLINE-17498",
+          "section": "Connection table A/B",
+          "finding": "Front and rear bleed screw torque 8.5 N·m; separate banjo and other fittings."
+        }
+      ]
+    },
+    {
+      "action": "Repeat exact LF, RF, RR, LR order; pressure/vacuum alternative only per tool maker, not combined. Special rear caliper bleed after hose disconnect/overhaul is separate, not normal exchange; VSA routine exchange same as conventional.",
+      "phase": "action",
+      "id": "H-BRAKE-FLUID-P01-STEP-03",
+      "component_id": "H-BRAKE-FLUID-C01",
+      "location": "Brake fluid reservoir and strainer; four caliper bleed screws LF/RF/RR/LR, GHH422983; not banjo bolts.",
+      "source_ids": [
+        "H-OFFLINE-17496",
+        "H-OFFLINE-19217"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance if prerequisites or specified result absent.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-BRAKE-FLUID-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17496",
+          "section": "Conventional normal bleed GHH422983",
+          "finding": "Separate methods, no pressure feeder plus pedal; remove cap/strainer clean and reinstall strainer; MAX throughout, LF RF RR LR, submerged tube, pump/hold, open slowly, close with pedal down before release, fresh bubble-free, special rear service distinct."
+        },
+        {
+          "source_id": "H-OFFLINE-19217",
+          "section": "VSA brake fluid replacement/air bleeding",
+          "finding": "Normal brake fluid replacement same as conventional; no special VSA routine flush method."
+        }
+      ]
+    },
+    {
+      "action": "Set correct reservoir level, cap, clean spills. Check no leaks, normal firm pedal and no warning; qualified controlled brake check. No driving with abnormal pedal/warning. Reset 7 on gauge only if indicated; off-cycle HDS individual reset.",
+      "phase": "verification",
+      "id": "H-BRAKE-FLUID-P01-STEP-04",
+      "component_id": "H-BRAKE-FLUID-C01",
+      "location": "Brake fluid reservoir and strainer; four caliper bleed screws LF/RF/RR/LR, GHH422983; not banjo bolts.",
+      "source_ids": [
+        "H-MM",
+        "H-OM",
+        "H-OFFLINE-17496"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Required final verification and actual completion recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-BRAKE-FLUID-P01-STEP-04",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-MM",
+          "section": "US codes 5 and 7, footnote 5",
+          "finding": "Coolant code 5; brake fluid code 7 or every 3 years if no message more than 36 months since item 7 reset."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed p585",
+          "finding": "Honda Heavy Duty Brake Fluid DOT 3; sealed DOT3/DOT4 only temporary if unavailable, flush/refill Honda promptly; no DOT5."
+        },
+        {
+          "source_id": "H-OFFLINE-17496",
+          "section": "Conventional normal bleed GHH422983",
+          "finding": "Separate methods, no pressure feeder plus pedal; remove cap/strainer clean and reinstall strainer; MAX throughout, LF RF RR LR, submerged tube, pump/hold, open slowly, close with pedal down before release, fresh bubble-free, special rear service distinct."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY",
+    "SHARED-WASTE"
+  ],
+  "tool_plan": {
+    "required": [
+      "Fresh sealed Honda DOT 3",
+      "Clear bleed tube and bottle",
+      "Fitting bleeder wrench",
+      "Low-range torque wrench covering 8.5 N·m",
+      "Two people and approved support",
+      "Eye protection"
+    ],
+    "optional": [
+      "Paint protection and absorbent towels"
+    ],
+    "formal_measurement_only": [
+      "Qualified brake service for special bleeding or abnormal pedal"
+    ],
+    "verify_on_vehicle": [
+      "Actual bleeder size/condition and approved support."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "H-BRAKE-FLUID-PHOTO-ACCESS",
+    "H-BRAKE-FLUID-PHOTO-ACTION",
+    "H-BRAKE-FLUID-PHOTO-DETAIL1",
+    "H-BRAKE-FLUID-PHOTO-DETAIL2",
+    "H-BRAKE-FLUID-PHOTO-DETAIL3",
+    "H-BRAKE-FLUID-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Fresh specified fluid, no bubbles/leak, correct level, normal firm pedal.",
+    "developing_or_attention": "Discolored or uncertain history; code/time controls replacement, not color alone.",
+    "stop_or_professional": "Air, leak, wrong fluid, low reservoir or spongy pedal: no drive until professional correction.",
+    "misleading_appearances": "Clear fluid does not prove moisture content or completed exchange.",
+    "inspection_limitations": "Qualified or supervised brake hydraulic service with suitable support, exact bleed screw condition and tools; abnormal pedal/leaks require professional correction before driving.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "fluid",
+      "wheel_sequence",
+      "bubble_free_by_corner",
+      "bleeder_torque",
+      "final_level",
+      "pedal",
+      "leak"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Professional or supervised two-person service on secure lift, Honda DOT 3 fluid, clear tube, catch bottle with clean fluid, proper wrench and low-range torque wrench. Protect paint; remove dirt around reservoir and strainer, reinstall strainer, fill MAX.",
+      "phase": "action",
+      "id": "H-BRAKE-FLUID-P01-STEP-01",
+      "component_id": "H-BRAKE-FLUID-C01",
+      "location": "Reservoir, hydraulic unit, each wheel bleeder",
+      "source_ids": [
+        "H-MM",
+        "H-SPEC",
+        "GEN",
+        "H-OFFLINE-17496",
+        "H-OFFLINE-17498",
+        "H-OFFLINE-19217"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Sequence is driver front, passenger front, passenger rear, driver rear. Attach tube to bleeder; immerse outlet in fluid in bottle. Assistant slowly pumps several times then maintains pressure; open screw slowly; close before releasing pedal. Repeat until fresh and bubble-free; torque bleeder 8.5 N·m.",
+      "phase": "action",
+      "id": "H-BRAKE-FLUID-P01-STEP-02",
+      "component_id": "H-BRAKE-FLUID-C01",
+      "location": "Reservoir, hydraulic unit, each wheel bleeder",
+      "source_ids": [
+        "H-MM",
+        "H-SPEC",
+        "GEN",
+        "H-OFFLINE-17496",
+        "H-OFFLINE-17498",
+        "H-OFFLINE-19217"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Check/top up reservoir after each wheel; never allow reservoir to empty. Do not combine pressure bleeder and pedal pumping. Normal replacement uses same procedure with VSA. Rear caliper hydraulic disconnect/overhaul triggers special bleed procedure, not part of normal fluid exchange.",
+      "phase": "action",
+      "id": "H-BRAKE-FLUID-P01-STEP-03",
+      "component_id": "H-BRAKE-FLUID-C01",
+      "location": "Reservoir, hydraulic unit, each wheel bleeder",
+      "source_ids": [
+        "H-MM",
+        "H-SPEC",
+        "GEN",
+        "H-OFFLINE-17496",
+        "H-OFFLINE-17498",
+        "H-OFFLINE-19217"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Set reservoir level, fit cap, clean spills, confirm no leaks, firm pedal and safe brake operation; do not drive with spongy pedal/warnings. Reset only completed code 7.",
+      "phase": "action",
+      "id": "H-BRAKE-FLUID-P01-STEP-04",
+      "component_id": "H-BRAKE-FLUID-C01",
+      "location": "Reservoir, hydraulic unit, each wheel bleeder",
+      "source_ids": [
+        "H-MM",
+        "H-SPEC",
+        "GEN",
+        "H-OFFLINE-17496",
+        "H-OFFLINE-17498",
+        "H-OFFLINE-19217"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "fluid",
+    "wheel_sequence",
+    "bubble_free_by_corner",
+    "bleeder_torque",
+    "final_level",
+    "pedal",
+    "leak"
+  ],
+  "completion_pass_status": "B11 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "fluid",
+      "wheel_sequence",
+      "bubble_free_by_corner",
+      "bleeder_torque",
+      "final_level",
+      "pedal",
+      "leak"
+    ],
+    "required_outcome": "All specified drain/refill, bleed, actual required final leak/condition checks and qualified gate satisfied; no reset before completion.",
+    "final_checks": [
+      "Set correct reservoir level, cap, clean spills. Check no leaks, normal firm pedal and no warning; qualified controlled brake check. No driving with abnormal pedal/warning. Reset 7 on gauge only if indicated; off-cycle HDS individual reset."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "H-BRAKE-FLUID-P01-STEP-02",
+      "H-BRAKE-FLUID-P01-STEP-02-03"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

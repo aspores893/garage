@@ -1,0 +1,441 @@
+{
+  "title": "Disc brake rotor condition",
+  "group": 1,
+  "location": "Circular friction disc at each hub; inspect both faces where accessible",
+  "tools": "Light, inspection mirror, pad thickness gauge/ruler, micrometer, dial indicator with magnetic base, suitable hub-nut fixture, calibrated torque wrench; professional access for hidden surfaces and runout.",
+  "steps": [
+    "Identify rotor swept faces between hub and caliper at each wheel; inspect both outer and inboard faces with safe wheel access.",
+    "Look for cracks, deep circular scoring, persistent pitting, heat discoloration and uneven swept band. Light rust film after rain and rust on unswept hat can be normal; neither lip height nor color is a thickness reading. Avoid dust and never touch hot brakes.",
+    "Toyota guide calls for visual checks at ordinary milestones and measured thickness/runout at 30/60/90/120k. Qualified technician for manufacturer inspection; do not disassemble for owner preview.",
+    "For formal measurement, use T-BRAKE-MEASURE: qualified technician with verified brake isolation measures thickness with micrometer, front minimum 25.0 mm, rear 10.5 mm. Runout after hub checks and five hub nuts at 103 N·m, dial indicator 10 mm in from edge; front max 0.05, rear 0.15 mm. Do not use generic Honda eight-point/parallelism limit.",
+    "Log both faces and any inaccessible area. Cracks, severe loss or impaired brakes: no driving until evaluated. Shop confirms required measurements and restored brake operation; reinstall wheels at correct torque if removed."
+  ],
+  "acceptable": "No cracks, contamination, severe scoring or abnormal wear; all observed pad/rotor measurements within applicable OEM limits. A pass close to the minimum does not imply adequate remaining service life.",
+  "developing": "Unequal inner/outer wear, taper, thin lining, deepening grooves, rust pitting or heat marks; recommend timely technician evaluation.",
+  "stop": "Pad at/below minimum, metal-to-metal, cracked disc, fluid leak, abnormal brake warning or pedal, severe vibration or poor braking: do not continue routine driving until evaluated.",
+  "measurement": "Front disc standard 28.0 mm, minimum 25.0 mm, max runout 0.05 mm; rear 12.0/10.5 mm, max runout 0.15 mm. Formal measurement T-BRAKE-MEASURE.",
+  "unresolved": "Actual assembly/fitment and safe access on vehicle; qualified technician for manufacturer scheduled brake inspection per guide; ECB/EPB-safe measured access where required.",
+  "kind": "inspection",
+  "suitability": "Visual inspection beginner with verified support; formal runout and inaccessible measurements professional",
+  "consumables": "None for inspection",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "T-ROTORS-P01",
+  "operation_id": "T-ROTORS",
+  "component_id": "T-ROTORS-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "T-BRAKE-R",
+    "GEN",
+    "T-HV-BRAKE",
+    "T-OFFLINE-24606",
+    "T-OFFLINE-39844",
+    "T-OFFLINE-39842",
+    "T-OFFLINE-27170",
+    "T-OFFLINE-27362",
+    "T-OFFLINE-27164",
+    "T-OFFLINE-27359"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: T-OFFLINE-24606, T-OFFLINE-39844, T-OFFLINE-39842. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B04_completed_with_external_dependencies",
+  "execution_readiness": "owner_noninvasive_visual_or_accessible_measurement; qualified_technician_for_hidden_pad_and_runout",
+  "schedule": {
+    "fixed_milestones_miles": [
+      5000,
+      10000,
+      15000,
+      20000,
+      25000,
+      30000,
+      35000,
+      40000,
+      45000,
+      50000,
+      55000,
+      60000,
+      65000,
+      70000,
+      75000,
+      80000,
+      85000,
+      90000,
+      95000,
+      100000,
+      105000,
+      110000,
+      115000,
+      120000
+    ],
+    "conditional_branches": [],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "Decomposition of visual pad/disc check at 20 listed visual milestones and measured brake inspection at 30/60/90/120k; not an independent separately printed caliper or pad/rotor interval. Guide directs qualified technician; owner preview is supplemental."
+  },
+  "purpose": "Disc brake rotor condition to maintain intended function and document condition or completed service.",
+  "preparation": "Cool vehicle, safe grounded or verified support, light/mirror; do not operate exposed brakes. ECB may activate OFF; no intrusive owner work.",
+  "final_checks": [
+    "Both faces observed or unobserved recorded; required thickness measurements at correct corners, formal runout when required/applicable; safe brake operation and wheel torque after access."
+  ],
+  "common_mistakes": [
+    "Judging thickness by lip",
+    "Measuring across rust lip",
+    "Mistaking flash rust for deep pitting",
+    "Confusing thickness variation and runout"
+  ],
+  "specification_ids": [
+    "T-ROTORS-SPEC-1",
+    "T-ROTORS-SPEC-2",
+    "T-ROTORS-SPEC-3",
+    "T-ROTORS-SPEC-4",
+    "T-ROTORS-SPEC-5"
+  ],
+  "inspection_criteria_id": "T-ROTORS-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "For wheel-off inspection use T-LIFT; do not actuate brakes or parking brake while exposed components are being inspected. Hybrid electronically controlled brakes may operate with power OFF; qualified shop must establish safe brake isolation and restore normal operation if accessing pads or moving calipers. No hydraulic disconnection, caliper rebuild or pad replacement is included in routine inspection.",
+    "Inspect both inner/outer pad edges, both rotor faces, caliper and visible hardware at each corner. Record any unobserved surface separately. Look for uneven/tapered wear, scoring, cracks, fluid contamination, severe pitting, overheating and damaged boots.",
+    "At a routine visual-only milestone, record visible lining/disc condition; do not require removal or a dial indicator solely because the 5,000-mile check is due. When scheduled measured inspection T-BRAKE-MEASURE is due, or visual findings require further evaluation, follow that record or arrange qualified measurement.",
+    "If any measured result fails, document professional follow-up; no resurfacing or replacement instructions in this inspection record. Restore all components, torque wheels, verify warning lights and normal brake pedal/holding function before release. Do not record inaccessible measurements as complete."
+  ],
+  "guided_steps": [
+    {
+      "action": "Identify rotor swept faces between hub and caliper at each wheel; inspect both outer and inboard faces with safe wheel access.",
+      "phase": "inspection",
+      "tool": "Flashlight; inspection mirror",
+      "id": "T-ROTORS-P01-STEP-01",
+      "component_id": "T-ROTORS-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-ROTORS-PHOTO-LOC",
+        "T-ROTORS-PHOTO-ACCESS"
+      ],
+      "completion_check": "Both faces observed or explicitly inaccessible.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Look for cracks, deep circular scoring, persistent pitting, heat discoloration and uneven swept band. Light rust film after rain and rust on unswept hat can be normal; neither lip height nor color is a thickness reading. Avoid dust and never touch hot brakes.",
+      "phase": "inspection",
+      "tool": "Light; mirror",
+      "id": "T-ROTORS-P01-STEP-02",
+      "component_id": "T-ROTORS-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362",
+        "T-OFFLINE-27164",
+        "T-OFFLINE-27359",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-ROTORS-PHOTO-WARN",
+        "T-ROTORS-PHOTO-BAD",
+        "T-ROTORS-PHOTO-PIT"
+      ],
+      "completion_check": "Defects and both face conditions recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27164",
+          "section": "Disable Brake Control, 10/2020 onward",
+          "finding": "Brake pedal or door switch may activate ECB even OFF. Qualified isolation procedure required for intrusive service."
+        },
+        {
+          "source_id": "T-OFFLINE-27359",
+          "section": "Rear brake pad replacement mode and disable brake control, 10/2020 onward",
+          "finding": "Rear EPB requires applicable factory service precautions for intrusive work."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    },
+    {
+      "action": "Toyota guide calls for visual checks at ordinary milestones and measured thickness/runout at 30/60/90/120k. Qualified technician for manufacturer inspection; do not disassemble for owner preview.",
+      "phase": "decision",
+      "id": "T-ROTORS-P01-STEP-03",
+      "component_id": "T-ROTORS-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Correct inspection path chosen, missing measurements not passed.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55 (PDF pp42–57); explanation of maintenance items p56",
+          "finding": "20 visual brake check entries and 4 thickness/runout entries at 30/60/90/120k or 36/72/108/144 months; guide directs qualified technician for brake inspection."
+        },
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        }
+      ]
+    },
+    {
+      "action": "For formal measurement, use T-BRAKE-MEASURE: qualified technician with verified brake isolation measures thickness with micrometer, front minimum 25.0 mm, rear 10.5 mm. Runout after hub checks and five hub nuts at 103 N·m, dial indicator 10 mm in from edge; front max 0.05, rear 0.15 mm. Do not use generic Honda eight-point/parallelism limit.",
+      "phase": "measurement",
+      "prerequisites": [
+        "T-BRAKE-MEASURE"
+      ],
+      "id": "T-ROTORS-P01-STEP-04",
+      "component_id": "T-ROTORS-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362",
+        "T-OFFLINE-27164",
+        "T-OFFLINE-27359"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [
+        "T-ROTORS-SPEC-1",
+        "T-ROTORS-SPEC-2",
+        "T-ROTORS-SPEC-3",
+        "T-ROTORS-SPEC-4",
+        "T-ROTORS-SPEC-5",
+        "T-BRAKE-MEASURE-SPEC-1",
+        "T-BRAKE-MEASURE-SPEC-2",
+        "T-BRAKE-MEASURE-SPEC-3"
+      ],
+      "photo_requirement_ids": [
+        "T-ROTORS-PHOTO-DISC-MIC",
+        "T-ROTORS-PHOTO-RUNOUT"
+      ],
+      "tool": "Shop micrometer, dial indicator and fixture",
+      "completion_check": "Formal results linked to T-BRAKE-MEASURE if due.",
+      "precaution": null,
+      "record_fields": [
+        "corner",
+        "measurement_kind",
+        "value_mm",
+        "coverage"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27164",
+          "section": "Disable Brake Control, 10/2020 onward",
+          "finding": "Brake pedal or door switch may activate ECB even OFF. Qualified isolation procedure required for intrusive service."
+        },
+        {
+          "source_id": "T-OFFLINE-27359",
+          "section": "Rear brake pad replacement mode and disable brake control, 10/2020 onward",
+          "finding": "Rear EPB requires applicable factory service precautions for intrusive work."
+        }
+      ]
+    },
+    {
+      "action": "Log both faces and any inaccessible area. Cracks, severe loss or impaired brakes: no driving until evaluated. Shop confirms required measurements and restored brake operation; reinstall wheels at correct torque if removed.",
+      "phase": "verification",
+      "record_fields": [
+        "corner",
+        "face",
+        "visual_condition",
+        "unobserved_reason",
+        "disposition"
+      ],
+      "id": "T-ROTORS-P01-STEP-05",
+      "component_id": "T-ROTORS-C01",
+      "location": "Circular friction disc at each hub; inspect both faces where accessible",
+      "source_ids": [
+        "T-OFFLINE-27170",
+        "T-OFFLINE-27362",
+        "T-GUIDE",
+        "GEN"
+      ],
+      "source_granularity": "B04 exact article/diagram or explicitly editorial educational guidance.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Torque wrench if wheel removed",
+      "completion_check": "Actual condition or measurements recorded, not assumed.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27170",
+          "section": "Pad lining thickness, disc thickness and runout; GTY769684, GTY744324, GTY773252",
+          "finding": "Front pad 11/1 mm; disc 28/25 mm; runout 0.05 mm; hub checked; 103 N·m; 10 mm radial inset."
+        },
+        {
+          "source_id": "T-OFFLINE-27362",
+          "section": "Pad lining thickness, disc thickness and runout; GTY645689, GTY771779, GTY773420",
+          "finding": "Rear pad 9.5/1 mm; disc 12/10.5 mm; runout 0.15 mm; hub checked; 103 N·m; 10 mm inset."
+        },
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55 (PDF pp42–57); explanation of maintenance items p56",
+          "finding": "20 visual brake check entries and 4 thickness/runout entries at 30/60/90/120k or 36/72/108/144 months; guide directs qualified technician for brake inspection."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition assessment, safety triage and measurement recordkeeping",
+          "finding": "Editorial owner guidance; not an added factory numerical threshold or additional service interval."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "light",
+      "mirror"
+    ],
+    "optional": [],
+    "formal_measurement_only": [
+      "Calibrated disc micrometer spanning actual thickness (0–25 and/or 25–50 mm as needed), with resolution suitable for required limits",
+      "Rigid dial indicator with resolution appropriate to runout limit; approved retaining washers/fixture and torque wrench",
+      "Qualified brake access and safe restoration"
+    ],
+    "verify_on_vehicle": [
+      "Actual brake assembly and visibility; correct access and measuring tool range; shop for unverified access."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "corner",
+    "face",
+    "min_thickness_mm",
+    "max_thickness_mm",
+    "variation_mm",
+    "runout_mm",
+    "method",
+    "unobserved_reason"
+  ],
+  "service_paths": {
+    "owner": "Visual checks only where safely accessible.",
+    "professional": "Formal thickness/runout when required or indicated."
+  },
+  "condition_assessment": {
+    "normal": "Smooth even swept area",
+    "acceptable_wear": "Thin transient surface rust after rain, normal unswept hat corrosion",
+    "developing_or_attention": "Persistent rust patches, pitting, uneven band or grooves",
+    "prompt_professional": "Heat discoloration, deep grooves, measured limits exceeded or vibration",
+    "do_not_drive": "Cracked disc, severe material loss, impaired braking; do not drive",
+    "misleading_appearances": "Flash rust and outer lip are not reliable thickness indicators",
+    "inspection_limitations": "Actual assembly/fitment and safe access on vehicle; qualified technician for manufacturer scheduled brake inspection per guide; ECB/EPB-safe measured access where required."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "T-PADS-PHOTO-INNER",
+    "T-PADS-PHOTO-OUTER",
+    "T-PADS-PHOTO-TAPER",
+    "T-ROTORS-PHOTO-ACCESS",
+    "T-ROTORS-PHOTO-ACTION",
+    "T-ROTORS-PHOTO-BAD",
+    "T-ROTORS-PHOTO-DISC-MIC",
+    "T-ROTORS-PHOTO-LOC",
+    "T-ROTORS-PHOTO-OK",
+    "T-ROTORS-PHOTO-PIT",
+    "T-ROTORS-PHOTO-RUNOUT",
+    "T-ROTORS-PHOTO-WARN"
+  ],
+  "measurement_plan": {
+    "instrument": "Micrometer; formal runout dial indicator",
+    "setup": "See T-BRAKE-MEASURE for qualified isolation and setup",
+    "placement_and_technique": "Measure swept faces, not lip; use formal procedure for runout.",
+    "record_individually": "Corner, thickness minimum, runout",
+    "interpretation": "25 mm front/10.5 mm rear minimum; 0.05/0.15 mm front/rear maximum runout.",
+    "measurement_errors": "Same as T-BRAKE-MEASURE",
+    "source_ids": [
+      "T-OFFLINE-39844",
+      "T-OFFLINE-27362",
+      "T-OFFLINE-27170"
+    ],
+    "owner_path": "Visual owner path; formal per T-BRAKE-MEASURE."
+  },
+  "completion_pass_status": "B04 criterion-level evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "corner",
+      "face",
+      "min_thickness_mm",
+      "max_thickness_mm",
+      "variation_mm",
+      "runout_mm",
+      "method",
+      "unobserved_reason"
+    ],
+    "required_outcome": "Actual manufacturer-required checks completed through suitable owner or professional path; inaccessible/required unmeasured checks remain pending.",
+    "final_checks": [
+      "Both faces observed or unobserved recorded; required thickness measurements at correct corners, formal runout when required/applicable; safe brake operation and wheel torque after access."
+    ],
+    "if_unobserved": "Record not inspected/not measured; required manufacturer check stays pending.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

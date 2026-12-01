@@ -1,0 +1,338 @@
+{
+  "title": "Engine oil level and visible leakage",
+  "group": 2,
+  "location": "Underhood engine oil dipstick and filler cap per OM p443; distinguish coolant reservoirs.",
+  "tools": "Rag, light, funnel",
+  "steps": [
+    "Park level, engine warm and OFF. Hybrid fully OFF, wait >5 minutes; formal factory uses Inspection Mode warm-up, qualified service if required.",
+    "Identify dipstick and oil filler from engine compartment diagram. Withdraw dipstick with clean rag beneath; avoid hot/moving parts.",
+    "Wipe clean, reinsert fully, withdraw smoothly and read between low/full marks. Repeat if smear/unclear; record actual level and visible leak signs.",
+    "If near/below low, inspect for leaks then add matching approved oil in small increments through oil filler; slowly add while rechecking; low-to-full span 1.5 L is not an automatic dose. Do not overfill. Unexplained rise/contamination requires assessment.",
+    "Fully seat dipstick and filler cap, wipe spills and record amount/level/leaks. If no readable oil, pressure warning, severe leak or significant overfill, stop and evaluate before driving."
+  ],
+  "acceptable": "Between marks, stable level",
+  "developing": "Falling or rising level; seepage; fuel odor is a lead not diagnosis",
+  "stop": "Oil pressure warning, no readable oil, major leak, overfill; stop and assess",
+  "measurement": "Warm-off dipstick upper/lower marks; more than 5 minutes, hybrid system fully OFF; low-to-full 1.5 L (not refill dose).",
+  "unresolved": "No pending research; actual observed oil level and condition per session; abnormal findings require evaluation.",
+  "kind": "inspection",
+  "suitability": "Beginner owner warm-off observation; abnormal condition qualified diagnosis",
+  "consumables": "None to inspect; matching approved oil if needed, clean funnel.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "T-OIL-LEVEL-P01",
+  "operation_id": "T-OIL-LEVEL",
+  "component_id": "T-OIL-LEVEL-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OM",
+    "T-OFFLINE-24604",
+    "T-OFFLINE-24633",
+    "T-OFFLINE-26989",
+    "T-OFFLINE-24635"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: T-OFFLINE-24604. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B06_completed",
+  "execution_readiness": "owner",
+  "schedule": {
+    "fixed_milestones_miles": [
+      5000,
+      10000,
+      15000,
+      20000,
+      25000,
+      30000,
+      35000,
+      40000,
+      45000,
+      50000,
+      55000,
+      60000,
+      65000,
+      70000,
+      75000,
+      80000,
+      85000,
+      90000,
+      95000,
+      100000,
+      105000,
+      110000,
+      115000,
+      120000
+    ],
+    "conditional_branches": [],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "Inspect/adjust all fluids at each 5k/6mo milestone and ongoing owner checks."
+  },
+  "purpose": "Engine oil level and visible leakage to maintain intended function and document condition or completed service.",
+  "preparation": "Level surface, warm engine then OFF, wait 5 minutes as specified; no active hybrid READY state.",
+  "final_checks": [
+    "Cap/dipstick secure; actual level and any abnormality recorded."
+  ],
+  "common_mistakes": [
+    "Reading before drain-back",
+    "Reading a smeared stick",
+    "Adding full capacity to partially filled engine",
+    "Using dark oil alone as a failure indicator"
+  ],
+  "specification_ids": [
+    "T-OIL-LEVEL-SPEC-1"
+  ],
+  "inspection_criteria_id": "T-OIL-LEVEL-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "On level ground, bring engine to operating temperature; turn hybrid system OFF and wait more than 5 minutes (owner p444). Pull dipstick with rag beneath, wipe, reinsert fully, withdraw and read between low/full.",
+    "If near/below low, check leaks and add small amounts of same approved oil with clean funnel, recheck after settling. Low-to-full difference 1.5 L; never automatically add that amount. Replace cap and dipstick, wipe spills."
+  ],
+  "guided_steps": [
+    {
+      "action": "Park level, engine warm and OFF. Hybrid fully OFF, wait >5 minutes; formal factory uses Inspection Mode warm-up, qualified service if required.",
+      "phase": "preparation",
+      "record_fields": [
+        "warm_off_wait_minutes"
+      ],
+      "id": "T-OIL-LEVEL-P01-STEP-01",
+      "component_id": "T-OIL-LEVEL-C01",
+      "location": "Underhood engine oil dipstick and filler cap per OM p443; distinguish coolant reservoirs.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-26989"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Correct level ground, engine state and wait recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp443–446,559",
+          "finding": "Engine compartment diagram, warm engine hybrid OFF on level ground >5 min, dipstick and cap; low-to-full 1.5 L; 0W-16 API SN/RC, temporary 0W-20 if unavailable then 0W-16 at next change; 4.5/4.2 L with/without filter; no overfill; recycle safely."
+        },
+        {
+          "source_id": "T-OFFLINE-26989",
+          "section": "On-vehicle inspection, oil level and quality steps 1–2",
+          "finding": "Factory inspection mode, warm/stop wait five minutes; low–full; low investigate leakage; deterioration/water/discoloration/thinning; no above full."
+        }
+      ]
+    },
+    {
+      "action": "Identify dipstick and oil filler from engine compartment diagram. Withdraw dipstick with clean rag beneath; avoid hot/moving parts.",
+      "phase": "action",
+      "tool": "Lint-free rag",
+      "id": "T-OIL-LEVEL-P01-STEP-02",
+      "component_id": "T-OIL-LEVEL-C01",
+      "location": "Underhood engine oil dipstick and filler cap per OM p443; distinguish coolant reservoirs.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-26989"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-OIL-LEVEL-PHOTO-LOC"
+      ],
+      "completion_check": "Correct dipstick identified and removed safely.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp443–446,559",
+          "finding": "Engine compartment diagram, warm engine hybrid OFF on level ground >5 min, dipstick and cap; low-to-full 1.5 L; 0W-16 API SN/RC, temporary 0W-20 if unavailable then 0W-16 at next change; 4.5/4.2 L with/without filter; no overfill; recycle safely."
+        },
+        {
+          "source_id": "T-OFFLINE-26989",
+          "section": "On-vehicle inspection, oil level and quality steps 1–2",
+          "finding": "Factory inspection mode, warm/stop wait five minutes; low–full; low investigate leakage; deterioration/water/discoloration/thinning; no above full."
+        }
+      ]
+    },
+    {
+      "action": "Wipe clean, reinsert fully, withdraw smoothly and read between low/full marks. Repeat if smear/unclear; record actual level and visible leak signs.",
+      "phase": "measurement",
+      "tool": "Dipstick; rag",
+      "record_fields": [
+        "dipstick_level"
+      ],
+      "id": "T-OIL-LEVEL-P01-STEP-03",
+      "component_id": "T-OIL-LEVEL-C01",
+      "location": "Underhood engine oil dipstick and filler cap per OM p443; distinguish coolant reservoirs.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-26989"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [
+        "T-OIL-LEVEL-SPEC-1"
+      ],
+      "photo_requirement_ids": [
+        "T-OIL-PHOTO-DETAIL4"
+      ],
+      "completion_check": "Repeatable reading and inspection recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp443–446,559",
+          "finding": "Engine compartment diagram, warm engine hybrid OFF on level ground >5 min, dipstick and cap; low-to-full 1.5 L; 0W-16 API SN/RC, temporary 0W-20 if unavailable then 0W-16 at next change; 4.5/4.2 L with/without filter; no overfill; recycle safely."
+        },
+        {
+          "source_id": "T-OFFLINE-26989",
+          "section": "On-vehicle inspection, oil level and quality steps 1–2",
+          "finding": "Factory inspection mode, warm/stop wait five minutes; low–full; low investigate leakage; deterioration/water/discoloration/thinning; no above full."
+        }
+      ]
+    },
+    {
+      "action": "If near/below low, inspect for leaks then add matching approved oil in small increments through oil filler; slowly add while rechecking; low-to-full span 1.5 L is not an automatic dose. Do not overfill. Unexplained rise/contamination requires assessment.",
+      "phase": "action",
+      "tool": "Matching oil; clean funnel",
+      "record_fields": [
+        "oil_added_ml"
+      ],
+      "id": "T-OIL-LEVEL-P01-STEP-04",
+      "component_id": "T-OIL-LEVEL-C01",
+      "location": "Underhood engine oil dipstick and filler cap per OM p443; distinguish coolant reservoirs.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-26989"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [
+        "T-OIL-LEVEL-SPEC-1"
+      ],
+      "photo_requirement_ids": [],
+      "completion_check": "Level between marks or qualified follow-up if abnormal.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp443–446,559",
+          "finding": "Engine compartment diagram, warm engine hybrid OFF on level ground >5 min, dipstick and cap; low-to-full 1.5 L; 0W-16 API SN/RC, temporary 0W-20 if unavailable then 0W-16 at next change; 4.5/4.2 L with/without filter; no overfill; recycle safely."
+        },
+        {
+          "source_id": "T-OFFLINE-26989",
+          "section": "On-vehicle inspection, oil level and quality steps 1–2",
+          "finding": "Factory inspection mode, warm/stop wait five minutes; low–full; low investigate leakage; deterioration/water/discoloration/thinning; no above full."
+        }
+      ]
+    },
+    {
+      "action": "Fully seat dipstick and filler cap, wipe spills and record amount/level/leaks. If no readable oil, pressure warning, severe leak or significant overfill, stop and evaluate before driving.",
+      "phase": "verification",
+      "id": "T-OIL-LEVEL-P01-STEP-05",
+      "component_id": "T-OIL-LEVEL-C01",
+      "location": "Underhood engine oil dipstick and filler cap per OM p443; distinguish coolant reservoirs.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-26989"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service log",
+      "completion_check": "Cap/dipstick secure; actual level and any abnormality recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp443–446,559",
+          "finding": "Engine compartment diagram, warm engine hybrid OFF on level ground >5 min, dipstick and cap; low-to-full 1.5 L; 0W-16 API SN/RC, temporary 0W-20 if unavailable then 0W-16 at next change; 4.5/4.2 L with/without filter; no overfill; recycle safely."
+        },
+        {
+          "source_id": "T-OFFLINE-26989",
+          "section": "On-vehicle inspection, oil level and quality steps 1–2",
+          "finding": "Factory inspection mode, warm/stop wait five minutes; low–full; low investigate leakage; deterioration/water/discoloration/thinning; no above full."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Clean lint-free rag",
+      "Dipstick; level ground"
+    ],
+    "optional": [
+      "Clean funnel; matching approved oil if needed"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "warm_off_wait",
+    "dipstick_level",
+    "oil_added_ml",
+    "leaks"
+  ],
+  "condition_assessment": {
+    "normal": "Between marks, stable level",
+    "acceptable_wear": "Darkening in service can be normal",
+    "developing_or_attention": "Level trending down or up; seepage",
+    "prompt_professional": "Recurring low level, fuel smell with rising level, unexpected contamination",
+    "do_not_drive": "Oil pressure warning, no reading, major leak or significant overfill; stop and evaluate",
+    "misleading_appearances": "Color alone does not establish oil life",
+    "inspection_limitations": "Dipstick reading does not establish pressure/internal wear; dark oil alone not failure. Low-to-full span not a refill dose."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY",
+    "SHARED-WASTE"
+  ],
+  "active_photo_requirement_ids": [
+    "T-OIL-LEVEL-PHOTO-ACCESS",
+    "T-OIL-LEVEL-PHOTO-BAD",
+    "T-OIL-LEVEL-PHOTO-DETAIL1",
+    "T-OIL-LEVEL-PHOTO-LOC",
+    "T-OIL-LEVEL-PHOTO-OK",
+    "T-OIL-LEVEL-PHOTO-WARN",
+    "T-OIL-PHOTO-DETAIL4"
+  ],
+  "measurement_plan": {
+    "instrument": "Factory dipstick, lint-free rag",
+    "setup": "Warm engine, level surface, fully OFF; wait at least 5 minutes",
+    "placement_and_technique": "Withdraw, wipe, fully reinsert then withdraw straight; read oil wet boundary between low and full marks, repeat if smeared; add correct oil in small increments.",
+    "record_individually": "Power state, wait time, level relative to marks, volume added",
+    "interpretation": "Between marks, no overfill; unexpected loss requires inspection.",
+    "measurement_errors": "Sloped vehicle, oil still draining, incompletely inserted dipstick, smear up tube, confusion with fluid elsewhere",
+    "source_ids": [
+      "T-OM",
+      "GEN"
+    ],
+    "owner_path": "Owner suitable; do not enter READY to check."
+  },
+  "completion_pass_status": "B06 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "warm_off_wait",
+      "dipstick_level",
+      "oil_added_ml",
+      "leaks"
+    ],
+    "required_outcome": "Actual required steps and measured final checks recorded; required leak/level test cannot be assumed.",
+    "final_checks": [
+      "Cap/dipstick secure; actual level and any abnormality recorded."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

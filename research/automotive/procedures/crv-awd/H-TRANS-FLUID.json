@@ -1,0 +1,742 @@
+{
+  "title": "Transmission fluid replacement",
+  "group": 4,
+  "location": "CVT drain GHH423245, filler cap GHH423246, distinct check bolt GHH423247/260.",
+  "tools": "Dealer service: level lift; HCF-2; New drain and check washers; Clean funnel; Drain pan >5 L; Torque wrenches covering 49 and 20 N·m. Formal: Auxiliary pump bleeding where fitted, HDS or documented no-HDS method; Factory level check",
+  "steps": [
+    "Record code 3 and verify actual selector, auto idle-stop fitment, correct HCF-2, new drain/check washers and all three ports with OEM diagrams.",
+    "Dealer service required by Honda owner manual p584; use a level approved lift. Do not present this as an owner DIY option.",
+    "Remove undercover lid.",
+    "Dealer follows 20249 warm-up at ~3000 rpm until fan, then OFF; source also says drain when engine cool, so technician must ensure safe handling and protect against nearby hot parts before draining. No invented cooling time.",
+    "Remove magnetic drain plug and washer; drain at least five minutes.",
+    "Clean magnet; install new washer and torque 49 N·m.",
+    "Lower vehicle, remove identified filler cap and add HCF-2. Factory AWD reference 4.2 L vs exact US owner 4.3 L; no source explains difference, actual gradual-drip level controls; never mix fluids.",
+    "Do not assume capacity equals proper level.",
+    "Cap lever toward front.",
+    "For idle-stop-equipped CVT, 20245 bleed is mandatory after fluid replacement: check level, warm at ~3000 rpm until fan, switch OFF for HDS path; HDS A/T Function Test pump >=15 s, <=160 s at a time. Alternative valid auto idle stop >=15 s per source, retry or use HDS; qualified grounded test only.",
+    "Recheck level after pump bleed as required; no completion if bleed required but unconfirmed.",
+    "For fitted P/R/N/D/S/L selector, with engine running and brake firmly applied, cycle P-R-N-D-S-L-S-D-N-R-P, waiting >=3 seconds per position; stop engine and immediately remove check bolt.",
+    "If the actual selector differs, confirm applicable sequence before proceeding.",
+    "Gradual drip is correct.",
+    "If no drip, inspect case/pan/hoses/lines and repair leaks first. Temporarily reinstall check bolt and washer, lower, add HCF-2 through filler, cap lever forward, raise level and repeat full selector sequence then immediately recheck; repeat until gradual drip.",
+    "Stream: wait until slow drip.",
+    "Fit new sealing washer and torque check bolt 20 N·m.",
+    "Restore covers; verify leaks and normal operation. If code 3 was indicated, reset only that completed item; if service was performed before it was indicated, dealer uses HDS individual-item reset per 20249. Record original code, actual service and reset outcome."
+  ],
+  "acceptable": "Correct fluid and level, no leaks",
+  "developing": "Seepage or unexpected drain volume",
+  "stop": "Wrong fluid, wrong plug, no fill access or incorrect level; stop",
+  "measurement": "4.2 L factory AWD change reference vs 4.3 L exact owner manual; 8.4 L overhaul; 49 N·m drain; 20 N·m check. Final level by gradual drip.",
+  "unresolved": "Owner manual p584 prohibits owner checking/changing; dealer service. Confirm actual selector and idle-stop equipment, safe handling of warm/cool source instructions, correct washers/port identification.",
+  "kind": "replacement",
+  "suitability": "Owner manual p584 prohibits owner checking/changing; dealer service. Confirm actual selector and idle-stop equipment, safe handling of warm/cool source instructions, correct washers/port identification.",
+  "consumables": "Exact fluid and new specified sealing washers",
+  "access": "Level vehicle; remove lower shield; qualified technician if idle-stop auxiliary pump bleed or level check cannot be executed safely.",
+  "id": "H-TRANS-FLUID-P01",
+  "operation_id": "H-TRANS-FLUID",
+  "component_id": "H-TRANS-FLUID-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "H-SPEC",
+    "GEN",
+    "H-OM-TEXT",
+    "H-DRIVE",
+    "H-CVT-TSB",
+    "H-OFFLINE-20249",
+    "H-OFFLINE-20250",
+    "H-OFFLINE-20245",
+    "H-OFFLINE-18071",
+    "H-OM"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-20249, H-OFFLINE-20250, H-OFFLINE-20245, H-OFFLINE-18071. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B12_completed_with_external_dependencies",
+  "execution_readiness": "professional_only_per_Honda_owner_manual_p584",
+  "schedule": {
+    "codes": [
+      "3"
+    ],
+    "has_exception": true,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "US code 3; 25k miles when regularly low-speed mountainous or towing, per footnote 4; dealer only."
+  },
+  "purpose": "Transmission fluid replacement to maintain intended function and document condition or completed service.",
+  "preparation": "Dealer/professional path per Honda owner p584. Confirm AWD, selector and idle-stop branch; identify drain, check and fill ports with exact diagrams; level lift and new seals.",
+  "final_checks": [
+    "Restore covers; verify leaks and normal operation. If code 3 was indicated, reset only that completed item; if service was performed before it was indicated, dealer uses HDS individual-item reset per 20249. Record original code, actual service and reset outcome."
+  ],
+  "common_mistakes": [
+    "Using HCF-2 reference volume as a final level rather than check-port result",
+    "Confusing drain and check bolts",
+    "Omitting applicable idle-stop pump bleeding",
+    "Using ATF instead of HCF-2",
+    "Attempting Honda owner-prohibited DIY check/change"
+  ],
+  "specification_ids": [
+    "H-TRANS-FLUID-SPEC-1",
+    "H-TRANS-FLUID-SPEC-2",
+    "H-TRANS-FLUID-SPEC-3",
+    "H-TRANS-FLUID-SPEC-4",
+    "H-TRANS-FLUID-SPEC-5",
+    "H-TRANS-FLUID-SPEC-6",
+    "H-TRANS-FLUID-SPEC-7"
+  ],
+  "inspection_criteria_id": "H-TRANS-FLUID-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "specification_conflict": {
+    "owner_reference": {
+      "value_l": 4.3,
+      "value_us_qt": 4.5,
+      "source_id": "H-OM",
+      "section": "Specifications, AWD capacity table"
+    },
+    "factory_reference": {
+      "value_l": 4.2,
+      "value_us_qt": 4.4,
+      "source_id": "H-OFFLINE-20249",
+      "section": "Transmission Fluid (HCF-2) Capacity, AWD at change"
+    },
+    "finding": "Both explicitly AWD routine change. Unit conversions are internally consistent within rounding; difference cannot be attributed solely to L/qt conversion. The article notes variation for fluid pan removal, not an explanation for this routine-change difference. Cause unresolved.",
+    "control": "Qualified shop uses factory procedure, including applicable auxiliary pump bleed and immediate level check; actual slow drip controls, not either nominal volume. Owner manual directs dealer check/change."
+  },
+  "tool_plan": {
+    "required": [
+      "Dealer service: level lift",
+      "HCF-2",
+      "New drain and check washers",
+      "Clean funnel",
+      "Drain pan >5 L",
+      "Torque wrenches covering 49 and 20 N·m"
+    ],
+    "optional": [
+      "Graduated container"
+    ],
+    "formal_measurement_only": [
+      "Auxiliary pump bleeding where fitted, HDS or documented no-HDS method",
+      "Factory level check"
+    ],
+    "verify_on_vehicle": [
+      "Selector, idle-stop equipment, actual filler/check/drain geometry and washer fit."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "prior_source_reviewed_steps": [
+    "Record code 3 and verify actual selector, auto idle-stop fitment, correct HCF-2, new drain/check washers and all three ports with OEM diagrams. Use a level lift; professional recommended. Remove undercover lid. Warm engine at about 3000 rpm until fan operates, then stop; heed cool-engine drain warning and protect against hot components.",
+    "Remove magnetic drain plug and washer; drain at least five minutes. Clean magnet; install new washer and torque 49 N·m. Lower vehicle, remove filler cap, fill Honda HCF-2 at reference quantity 4.2 L (factory) vs owner reference 4.3 L. Do not assume capacity equals proper level. Cap lever toward front.",
+    "For idle-stop-equipped vehicles bleed auxiliary pump per 20245: check level, warm engine at about 3000 rpm until fan, stop; use HDS A/T Function Test for at least 15 seconds, no more than 160 seconds at a time; or factory no-HDS method: check level, warm, achieve auto idle stop for at least 15 seconds, retry or use HDS if it cannot. Recheck level after bleeding.",
+    "For fitted P/R/N/D/S/L selector, with engine running and brake firmly applied, cycle P-R-N-D-S-L-S-D-N-R-P, waiting >=3 seconds per position; stop engine and immediately remove check bolt. If the actual selector differs, confirm applicable sequence before proceeding.",
+    "Gradual drip is correct. No drip: check for leaks and rectify before adding fluid through filler cap and rechecking. Stream: wait until slow drip. Fit new sealing washer and torque check bolt 20 N·m. Restore covers; check leaks/normal operation and record/reset code only when complete."
+  ],
+  "guided_steps": [
+    {
+      "action": "Record code 3 and verify actual selector, auto idle-stop fitment, correct HCF-2, new drain/check washers and all three ports with OEM diagrams.",
+      "phase": "safety_gate",
+      "id": "H-TRANS-FLUID-P01-STEP-01",
+      "component_id": "H-TRANS-FLUID-C01",
+      "location": "CVT drain GHH423245, filler cap GHH423246, distinct check bolt GHH423247/260.",
+      "source_ids": [
+        "H-MM",
+        "H-OFFLINE-20249",
+        "H-OFFLINE-20245"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-MM",
+          "section": "US B, 3, 6 and footnote 4",
+          "finding": "B all applicable fluid levels/condition; 3 CVT fluid, 6 AWD differential fluid; 25k mi when regularly mountainous low-speed or trailer towing."
+        },
+        {
+          "source_id": "H-OFFLINE-20249",
+          "section": "CVT replacement GHH423245/246",
+          "finding": "Warm at ~3000 rpm until fan, OFF; drain safety cool note, 5 min minimum, clean magnet, new washer, torque 49 N·m figure; AWD 4.2 L change / 8.4 overhaul; filler lever forward; idle-stop pump bleed if fitted, level and applicable reset."
+        },
+        {
+          "source_id": "H-OFFLINE-20245",
+          "section": "Auxiliary transmission pump bleed (2020–21)",
+          "finding": "Mandatory after fluid replacement when equipped: level, warm, HDS A/T Function Test >=15 s <=160 s at time or valid auto idle stop >=15 s, recheck level."
+        }
+      ]
+    },
+    {
+      "action": "Dealer service required by Honda owner manual p584; use a level approved lift. Do not present this as an owner DIY option.",
+      "phase": "action",
+      "id": "H-TRANS-FLUID-P01-STEP-02",
+      "component_id": "H-TRANS-FLUID-C01",
+      "location": "CVT drain GHH423245, filler cap GHH423246, distinct check bolt GHH423247/260.",
+      "source_ids": [
+        "H-OM",
+        "H-OFFLINE-20249"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Approved level lift",
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "printed pp584,655",
+          "finding": "Do not attempt CVT check/change yourself, dealer; HCF-2 not mixed; AWD 4.3 L routine reference; DPSF-II 1.247 L routine reference."
+        },
+        {
+          "source_id": "H-OFFLINE-20249",
+          "section": "CVT replacement GHH423245/246",
+          "finding": "Warm at ~3000 rpm until fan, OFF; drain safety cool note, 5 min minimum, clean magnet, new washer, torque 49 N·m figure; AWD 4.2 L change / 8.4 overhaul; filler lever forward; idle-stop pump bleed if fitted, level and applicable reset."
+        }
+      ]
+    },
+    {
+      "action": "Remove undercover lid.",
+      "phase": "action",
+      "id": "H-TRANS-FLUID-P01-STEP-03",
+      "component_id": "H-TRANS-FLUID-C01",
+      "location": "CVT drain GHH423245, filler cap GHH423246, distinct check bolt GHH423247/260.",
+      "source_ids": [
+        "H-OFFLINE-20249"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20249",
+          "section": "CVT replacement GHH423245/246",
+          "finding": "Warm at ~3000 rpm until fan, OFF; drain safety cool note, 5 min minimum, clean magnet, new washer, torque 49 N·m figure; AWD 4.2 L change / 8.4 overhaul; filler lever forward; idle-stop pump bleed if fitted, level and applicable reset."
+        }
+      ]
+    },
+    {
+      "action": "Dealer follows 20249 warm-up at ~3000 rpm until fan, then OFF; source also says drain when engine cool, so technician must ensure safe handling and protect against nearby hot parts before draining. No invented cooling time.",
+      "phase": "safety_gate",
+      "id": "H-TRANS-FLUID-P01-STEP-04",
+      "component_id": "H-TRANS-FLUID-C01",
+      "location": "CVT drain GHH423245, filler cap GHH423246, distinct check bolt GHH423247/260.",
+      "source_ids": [
+        "H-OFFLINE-20249"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20249",
+          "section": "CVT replacement GHH423245/246",
+          "finding": "Warm at ~3000 rpm until fan, OFF; drain safety cool note, 5 min minimum, clean magnet, new washer, torque 49 N·m figure; AWD 4.2 L change / 8.4 overhaul; filler lever forward; idle-stop pump bleed if fitted, level and applicable reset."
+        }
+      ]
+    },
+    {
+      "action": "Remove magnetic drain plug and washer; drain at least five minutes.",
+      "phase": "action",
+      "id": "H-TRANS-FLUID-P01-STEP-05",
+      "component_id": "H-TRANS-FLUID-C01",
+      "location": "CVT drain GHH423245, filler cap GHH423246, distinct check bolt GHH423247/260.",
+      "source_ids": [
+        "H-OFFLINE-20249"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [
+        "H-TRANS-FLUID-SPEC-5"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Drain pan, fitting drain plug tool",
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20249",
+          "section": "CVT replacement GHH423245/246",
+          "finding": "Warm at ~3000 rpm until fan, OFF; drain safety cool note, 5 min minimum, clean magnet, new washer, torque 49 N·m figure; AWD 4.2 L change / 8.4 overhaul; filler lever forward; idle-stop pump bleed if fitted, level and applicable reset."
+        }
+      ]
+    },
+    {
+      "action": "Clean magnet; install new washer and torque 49 N·m.",
+      "phase": "action",
+      "id": "H-TRANS-FLUID-P01-STEP-06",
+      "component_id": "H-TRANS-FLUID-C01",
+      "location": "CVT drain GHH423245, filler cap GHH423246, distinct check bolt GHH423247/260.",
+      "source_ids": [
+        "H-OFFLINE-20249"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [
+        "H-TRANS-FLUID-SPEC-3"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Calibrated torque wrench, new sealing washer",
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20249",
+          "section": "CVT replacement GHH423245/246",
+          "finding": "Warm at ~3000 rpm until fan, OFF; drain safety cool note, 5 min minimum, clean magnet, new washer, torque 49 N·m figure; AWD 4.2 L change / 8.4 overhaul; filler lever forward; idle-stop pump bleed if fitted, level and applicable reset."
+        }
+      ]
+    },
+    {
+      "action": "Lower vehicle, remove identified filler cap and add HCF-2. Factory AWD reference 4.2 L vs exact US owner 4.3 L; no source explains difference, actual gradual-drip level controls; never mix fluids.",
+      "phase": "action",
+      "id": "H-TRANS-FLUID-P01-STEP-07",
+      "component_id": "H-TRANS-FLUID-C01",
+      "location": "CVT drain GHH423245, filler cap GHH423246, distinct check bolt GHH423247/260.",
+      "source_ids": [
+        "H-OFFLINE-20249",
+        "H-OM"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [
+        "H-TRANS-FLUID-SPEC-1",
+        "H-TRANS-FLUID-SPEC-2",
+        "H-TRANS-FLUID-SPEC-4"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Clean funnel and HCF-2",
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20249",
+          "section": "CVT replacement GHH423245/246",
+          "finding": "Warm at ~3000 rpm until fan, OFF; drain safety cool note, 5 min minimum, clean magnet, new washer, torque 49 N·m figure; AWD 4.2 L change / 8.4 overhaul; filler lever forward; idle-stop pump bleed if fitted, level and applicable reset."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp584,655",
+          "finding": "Do not attempt CVT check/change yourself, dealer; HCF-2 not mixed; AWD 4.3 L routine reference; DPSF-II 1.247 L routine reference."
+        }
+      ]
+    },
+    {
+      "action": "Do not assume capacity equals proper level.",
+      "phase": "safety_gate",
+      "id": "H-TRANS-FLUID-P01-STEP-08",
+      "component_id": "H-TRANS-FLUID-C01",
+      "location": "CVT drain GHH423245, filler cap GHH423246, distinct check bolt GHH423247/260.",
+      "source_ids": [
+        "H-OFFLINE-20249",
+        "H-OFFLINE-20250"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20249",
+          "section": "CVT replacement GHH423245/246",
+          "finding": "Warm at ~3000 rpm until fan, OFF; drain safety cool note, 5 min minimum, clean magnet, new washer, torque 49 N·m figure; AWD 4.2 L change / 8.4 overhaul; filler lever forward; idle-stop pump bleed if fitted, level and applicable reset."
+        },
+        {
+          "source_id": "H-OFFLINE-20250",
+          "section": "CVT check GHH423247/260",
+          "finding": "Firm brake and P R N D S L S D N R P with >=3 s between shifts, OFF check immediately; gradual drip, no drip leak repair then temporary closure/lower/top-up/repeat; stream wait, new washer 20 N·m."
+        }
+      ]
+    },
+    {
+      "action": "Cap lever toward front.",
+      "phase": "action",
+      "id": "H-TRANS-FLUID-P01-STEP-09",
+      "component_id": "H-TRANS-FLUID-C01",
+      "location": "CVT drain GHH423245, filler cap GHH423246, distinct check bolt GHH423247/260.",
+      "source_ids": [
+        "H-OFFLINE-20249"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20249",
+          "section": "CVT replacement GHH423245/246",
+          "finding": "Warm at ~3000 rpm until fan, OFF; drain safety cool note, 5 min minimum, clean magnet, new washer, torque 49 N·m figure; AWD 4.2 L change / 8.4 overhaul; filler lever forward; idle-stop pump bleed if fitted, level and applicable reset."
+        }
+      ]
+    },
+    {
+      "action": "For idle-stop-equipped CVT, 20245 bleed is mandatory after fluid replacement: check level, warm at ~3000 rpm until fan, switch OFF for HDS path; HDS A/T Function Test pump >=15 s, <=160 s at a time. Alternative valid auto idle stop >=15 s per source, retry or use HDS; qualified grounded test only.",
+      "phase": "safety_gate",
+      "id": "H-TRANS-FLUID-P01-STEP-10",
+      "component_id": "H-TRANS-FLUID-C01",
+      "location": "CVT drain GHH423245, filler cap GHH423246, distinct check bolt GHH423247/260.",
+      "source_ids": [
+        "H-OFFLINE-20245",
+        "H-OFFLINE-18071"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20245",
+          "section": "Auxiliary transmission pump bleed (2020–21)",
+          "finding": "Mandatory after fluid replacement when equipped: level, warm, HDS A/T Function Test >=15 s <=160 s at time or valid auto idle stop >=15 s, recheck level."
+        },
+        {
+          "source_id": "H-OFFLINE-18071",
+          "section": "Auto idle stop operation conditions",
+          "finding": "Qualified no-HDS method only under actual valid operation conditions; no unsafe attempts to bypass conditions."
+        }
+      ]
+    },
+    {
+      "action": "Recheck level after pump bleed as required; no completion if bleed required but unconfirmed.",
+      "phase": "action",
+      "id": "H-TRANS-FLUID-P01-STEP-11",
+      "component_id": "H-TRANS-FLUID-C01",
+      "location": "CVT drain GHH423245, filler cap GHH423246, distinct check bolt GHH423247/260.",
+      "source_ids": [
+        "H-OFFLINE-20245",
+        "H-OFFLINE-20250"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20245",
+          "section": "Auxiliary transmission pump bleed (2020–21)",
+          "finding": "Mandatory after fluid replacement when equipped: level, warm, HDS A/T Function Test >=15 s <=160 s at time or valid auto idle stop >=15 s, recheck level."
+        },
+        {
+          "source_id": "H-OFFLINE-20250",
+          "section": "CVT check GHH423247/260",
+          "finding": "Firm brake and P R N D S L S D N R P with >=3 s between shifts, OFF check immediately; gradual drip, no drip leak repair then temporary closure/lower/top-up/repeat; stream wait, new washer 20 N·m."
+        }
+      ]
+    },
+    {
+      "action": "For fitted P/R/N/D/S/L selector, with engine running and brake firmly applied, cycle P-R-N-D-S-L-S-D-N-R-P, waiting >=3 seconds per position; stop engine and immediately remove check bolt.",
+      "phase": "safety_gate",
+      "id": "H-TRANS-FLUID-P01-STEP-12",
+      "component_id": "H-TRANS-FLUID-C01",
+      "location": "CVT drain GHH423245, filler cap GHH423246, distinct check bolt GHH423247/260.",
+      "source_ids": [
+        "H-OFFLINE-20250"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Level lift and qualified driver/technician",
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": "No one under a moving or inadequately supported vehicle.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20250",
+          "section": "CVT check GHH423247/260",
+          "finding": "Firm brake and P R N D S L S D N R P with >=3 s between shifts, OFF check immediately; gradual drip, no drip leak repair then temporary closure/lower/top-up/repeat; stream wait, new washer 20 N·m."
+        }
+      ]
+    },
+    {
+      "action": "If the actual selector differs, confirm applicable sequence before proceeding.",
+      "phase": "action",
+      "id": "H-TRANS-FLUID-P01-STEP-13",
+      "component_id": "H-TRANS-FLUID-C01",
+      "location": "CVT drain GHH423245, filler cap GHH423246, distinct check bolt GHH423247/260.",
+      "source_ids": [
+        "H-OFFLINE-20250"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20250",
+          "section": "CVT check GHH423247/260",
+          "finding": "Firm brake and P R N D S L S D N R P with >=3 s between shifts, OFF check immediately; gradual drip, no drip leak repair then temporary closure/lower/top-up/repeat; stream wait, new washer 20 N·m."
+        }
+      ]
+    },
+    {
+      "action": "Gradual drip is correct.",
+      "phase": "action",
+      "id": "H-TRANS-FLUID-P01-STEP-14",
+      "component_id": "H-TRANS-FLUID-C01",
+      "location": "CVT drain GHH423245, filler cap GHH423246, distinct check bolt GHH423247/260.",
+      "source_ids": [
+        "H-OFFLINE-20250"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20250",
+          "section": "CVT check GHH423247/260",
+          "finding": "Firm brake and P R N D S L S D N R P with >=3 s between shifts, OFF check immediately; gradual drip, no drip leak repair then temporary closure/lower/top-up/repeat; stream wait, new washer 20 N·m."
+        }
+      ]
+    },
+    {
+      "action": "If no drip, inspect case/pan/hoses/lines and repair leaks first. Temporarily reinstall check bolt and washer, lower, add HCF-2 through filler, cap lever forward, raise level and repeat full selector sequence then immediately recheck; repeat until gradual drip.",
+      "phase": "action",
+      "id": "H-TRANS-FLUID-P01-STEP-15",
+      "component_id": "H-TRANS-FLUID-C01",
+      "location": "CVT drain GHH423245, filler cap GHH423246, distinct check bolt GHH423247/260.",
+      "source_ids": [
+        "H-OFFLINE-20250"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [
+        "H-TRANS-FLUID-SPEC-1"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "HCF-2, clean funnel, approved level lift",
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20250",
+          "section": "CVT check GHH423247/260",
+          "finding": "Firm brake and P R N D S L S D N R P with >=3 s between shifts, OFF check immediately; gradual drip, no drip leak repair then temporary closure/lower/top-up/repeat; stream wait, new washer 20 N·m."
+        }
+      ]
+    },
+    {
+      "action": "Stream: wait until slow drip.",
+      "phase": "action",
+      "id": "H-TRANS-FLUID-P01-STEP-16",
+      "component_id": "H-TRANS-FLUID-C01",
+      "location": "CVT drain GHH423245, filler cap GHH423246, distinct check bolt GHH423247/260.",
+      "source_ids": [
+        "H-OFFLINE-20250"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20250",
+          "section": "CVT check GHH423247/260",
+          "finding": "Firm brake and P R N D S L S D N R P with >=3 s between shifts, OFF check immediately; gradual drip, no drip leak repair then temporary closure/lower/top-up/repeat; stream wait, new washer 20 N·m."
+        }
+      ]
+    },
+    {
+      "action": "Fit new sealing washer and torque check bolt 20 N·m.",
+      "phase": "action",
+      "id": "H-TRANS-FLUID-P01-STEP-17",
+      "component_id": "H-TRANS-FLUID-C01",
+      "location": "CVT drain GHH423245, filler cap GHH423246, distinct check bolt GHH423247/260.",
+      "source_ids": [
+        "H-OFFLINE-20250"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [
+        "H-TRANS-FLUID-SPEC-6"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Torque wrench and new sealing washer",
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20250",
+          "section": "CVT check GHH423247/260",
+          "finding": "Firm brake and P R N D S L S D N R P with >=3 s between shifts, OFF check immediately; gradual drip, no drip leak repair then temporary closure/lower/top-up/repeat; stream wait, new washer 20 N·m."
+        }
+      ]
+    },
+    {
+      "action": "Restore covers; verify leaks and normal operation. If code 3 was indicated, reset only that completed item; if service was performed before it was indicated, dealer uses HDS individual-item reset per 20249. Record original code, actual service and reset outcome.",
+      "phase": "action",
+      "id": "H-TRANS-FLUID-P01-STEP-18",
+      "component_id": "H-TRANS-FLUID-C01",
+      "location": "CVT drain GHH423245, filler cap GHH423246, distinct check bolt GHH423247/260.",
+      "source_ids": [
+        "H-OFFLINE-20249",
+        "H-MM"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Required final verification and actual completion recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20249",
+          "section": "CVT replacement GHH423245/246",
+          "finding": "Warm at ~3000 rpm until fan, OFF; drain safety cool note, 5 min minimum, clean magnet, new washer, torque 49 N·m figure; AWD 4.2 L change / 8.4 overhaul; filler lever forward; idle-stop pump bleed if fitted, level and applicable reset."
+        },
+        {
+          "source_id": "H-MM",
+          "section": "US B, 3, 6 and footnote 4",
+          "finding": "B all applicable fluid levels/condition; 3 CVT fluid, 6 AWD differential fluid; 25k mi when regularly mountainous low-speed or trailer towing."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY",
+    "SHARED-WASTE"
+  ],
+  "active_photo_requirement_ids": [
+    "H-CVT-LEVEL-PHOTO-CHECK",
+    "H-CVT-LEVEL-PHOTO-FILL",
+    "H-TRANS-FLUID-PHOTO-ACCESS",
+    "H-TRANS-FLUID-PHOTO-ACTION",
+    "H-TRANS-FLUID-PHOTO-CHECK-PORT",
+    "H-TRANS-FLUID-PHOTO-DETAIL1",
+    "H-TRANS-FLUID-PHOTO-DRAIN",
+    "H-TRANS-FLUID-PHOTO-FILL",
+    "H-TRANS-FLUID-PHOTO-HDS-BLEED",
+    "H-TRANS-FLUID-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Correct HCF-2, level verified after specified pump bleed if fitted, dry plugs.",
+    "developing_or_attention": "Unexpected drain amount or contamination: dealer evaluates.",
+    "stop_or_professional": "Wrong fluid, incorrect level, missing pump bleed or active leak: do not release.",
+    "misleading_appearances": "Owner 4.3 L vs factory 4.2 L are reference quantities; actual level controls.",
+    "inspection_limitations": "Owner manual p584 prohibits owner checking/changing; dealer service. Confirm actual selector and idle-stop equipment, safe handling of warm/cool source instructions, correct washers/port identification.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "fluid",
+      "drained_l",
+      "added_l",
+      "drain_torque",
+      "check_torque",
+      "pump_bleed",
+      "level",
+      "leak"
+    ]
+  },
+  "observation_fields": [
+    "fluid",
+    "drained_l",
+    "added_l",
+    "drain_torque",
+    "check_torque",
+    "pump_bleed",
+    "level",
+    "leak"
+  ],
+  "measurement_plan": {
+    "instrument": "Factory level-check opening; graduated refill container only for reference",
+    "setup": "Dealer; level lift; prescribed selector sequence with engine running/brake held, ≥3 s at each position, switch OFF and check immediately; pump bleed if applicable for replacement",
+    "placement_and_technique": "No drip: inspect for and correct leaks. Temporarily reinstall check bolt and washer before lowering; add HCF-2 via filler, replace filler cap lever toward front, raise on approved level lift, repeat the full selector sequence and immediately recheck. Repeat until gradual drip. Fit new sealing washer and torque check bolt 20 N·m.",
+    "record_individually": "Selector branch, timing, drip state, pump bleed if applicable, actual volume",
+    "interpretation": "Factory 4.2 L vs owner 4.3 L AWD nominal change; correct level determined by drip.",
+    "measurement_errors": "Delayed check, wrong selector, tilted lift, wrong port, reliance on nominal fill",
+    "source_ids": [
+      "H-OFFLINE-20249",
+      "H-OFFLINE-20250",
+      "H-OM"
+    ],
+    "owner_path": "Owner manual explicitly directs dealer."
+  },
+  "completion_pass_status": "B12 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "fluid",
+      "drained_l",
+      "added_l",
+      "drain_torque",
+      "check_torque",
+      "pump_bleed",
+      "level",
+      "leak"
+    ],
+    "required_outcome": "Actual specified fluid/level/condition, complete required sequence, checks and applicable reset; no nominal-volume-only completion.",
+    "final_checks": [
+      "Restore covers; verify leaks and normal operation. If code 3 was indicated, reset only that completed item; if service was performed before it was indicated, dealer uses HDS individual-item reset per 20249. Record original code, actual service and reset outcome."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "H-TRANS-FLUID-P01-STEP-02",
+      "H-TRANS-FLUID-P01-STEP-04",
+      "H-TRANS-FLUID-P01-STEP-05",
+      "H-TRANS-FLUID-P01-STEP-06",
+      "H-TRANS-FLUID-P01-STEP-07",
+      "H-TRANS-FLUID-P01-STEP-12",
+      "H-TRANS-FLUID-P01-STEP-15",
+      "H-TRANS-FLUID-P01-STEP-17",
+      "H-TRANS-FLUID-P01-STEP-18"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

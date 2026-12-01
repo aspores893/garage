@@ -1,0 +1,20 @@
+@media print {
+  @page { size: letter; margin: 0.5in; }
+  header, nav, [role="navigation"], button { display: none !important; }
+  body:has(.print-preview) * { visibility: hidden; }
+  body:has(.print-preview) .print-preview,
+  body:has(.print-preview) .print-preview * { visibility: visible; color: #17221b !important; }
+  .print-preview { position: absolute; left: 0; top: 0; width: 100%; background: white; }
+}
+
+.fleet,.quick-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.work-next {background:#183535;color:#f6fbf9;padding:clamp(17px,2.8vw,28px);border-radius:10px;border-left:5px solid #e4b366}
+.work-next .MuiTypography-overline {color:#f8ce89}.work-next h2 {margin:3px 0 6px}.work-next p {max-width:58ch;color:#d7e8e2}
+.work-next .MuiButton-root {margin-top:15px;background:#f4c87b;color:#222b21}.work-next .MuiButton-root:hover{background:#ffe3ab}
+.status-line {border-bottom:1px solid var(--mui-palette-divider,#8e9996);gap:6px;margin-bottom:20px}
+.quick-actions {margin:10px 0 18px}.quick-actions button {justify-content:flex-start;text-align:left;line-height:1.2;min-height:50px}
+.home-columns {display:grid;gap:12px}.timeline-row.MuiButton-root {width:100%;justify-content:flex-start;text-align:left;gap:.5rem;padding:10px 0;color:inherit}.timeline-row>span:nth-last-child(2){flex:1}.timeline-row small {display:block;font-weight:400}
+@media(min-width:900px){.home-columns{grid-template-columns:1fr 1fr;gap:36px}.vehicle-home{max-width:1060px}.fleet{max-width:480px}}
+html {scroll-padding-block:80px 100px}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;transition-duration:0.01ms!important;animation-duration:0.01ms!important}}
+.sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}

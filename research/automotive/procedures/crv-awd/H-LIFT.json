@@ -1,0 +1,467 @@
+{
+  "title": "Vehicle lifting and support",
+  "group": 1,
+  "location": "Front/rear central brackets A/B and side support points B/C in GHH428400/GHH428399, behind front wheel and ahead of rear wheel on each side.",
+  "tools": "Rated floor jack with sufficient reach/travel; matched rated stands; wheel chocks; exact diagrams and equipment instructions",
+  "steps": [
+    "Choose a hard, level, load-bearing floor, inspect jack and matched stands for damage, read rating and operating manuals, and confirm reach, saddle fit and clearance before starting.",
+    "Do not use a slope, soft ground or improvised cribbing. If approved equipment and support plan cannot be established, use a shop.",
+    "For a front-only lift set the parking brake; for a rear-only lift select P. Shut engine off, secure against rolling and do not use an improvised all-four sequence.",
+    "Chock the wheels that remain on the ground so they cannot roll in either direction.",
+    "Identify the front central jacking bracket A or rear central bracket B using GHH428400; locate side stand points B and C using GHH428399. Compare exact installed geometry before placing equipment.",
+    "Do not use oil pan, differential case, exhaust, floor sheet metal or an unmarked part as a jack or stand contact point.",
+    "Center the floor jack platform under the specified bracket. Raise only high enough to position matched stands at the side support points, adjusting them level side-to-side. Keep clear of pinch zones.",
+    "Lower slowly onto stands. Confirm both saddles fully engaged and vehicle stable before wheel or underbody access. Never rely on the jack alone.",
+    "If work needs all wheels off the ground, vehicle level front-to-rear, engine running, or wheels driven, use a qualified shop lift unless a separately documented suitable setup exists.",
+    "Before lowering, clear tools and people, confirm chocks and original securing state remain correct.",
+    "Raise just enough at the same designated bracket to unload stands; remove them from outside the underbody. Lower slowly, confirm vehicle fully grounded and restore normal parked state before removing chocks."
+  ],
+  "acceptable": "Stable supported vehicle",
+  "developing": "Uncertain point or pad fit",
+  "stop": "Slope, instability, missing chocks/stands or unsupported vehicle; stop",
+  "measurement": "Confirm equipment labels, contact geometry, sufficient clearance and stable support; no universal numerical jack/stand rating is prescribed in this factory article.",
+  "unresolved": "Actual jack reach, rated capacity, stand saddle/rubber fit, level work area and safe support configuration; qualified shop for unverified all-wheel setup.",
+  "kind": "support",
+  "suitability": "Equipment-dependent; factory points verified, physical setup must be demonstrated safe; use professional lift if unavailable.",
+  "consumables": "None.",
+  "access": "Hard level floor only; actual contact geometry, equipment, and safe support plan verified before access.",
+  "id": "H-LIFT-P01",
+  "operation_id": "H-LIFT",
+  "component_id": "H-LIFT-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "H-FSM",
+    "GEN",
+    "H-OFFLINE-17608",
+    "H-OFFLINE-17609",
+    "H-OFFLINE-17610",
+    "H-OFFLINE-17607"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-17608, H-OFFLINE-17609, H-OFFLINE-17610, H-OFFLINE-17607. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B03_completed_with_external_dependencies",
+  "execution_readiness": "conditional_on_equipment_and_verified_physical_setup",
+  "schedule": "supporting owner care, not scheduled as a standalone operation",
+  "purpose": "Vehicle lifting and support to maintain intended function and document condition or completed service.",
+  "preparation": "Choose a hard, level, load-bearing floor, inspect jack and matched stands for damage, read rating and operating manuals, and confirm reach, saddle fit and clearance before starting.",
+  "final_checks": [
+    "Before access: specified contacts, chocks, both stands bearing, safe operating state.",
+    "After work: fully grounded, normal parked state, all equipment removed."
+  ],
+  "common_mistakes": [
+    "Using a suspension or plate-only contact point instead of designated stand point",
+    "Using jack alone, sloped floor or incompatible saddle",
+    "Assuming a complete all-wheel lifting sequence from an axle-lift diagram"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "H-LIFT-I01",
+  "scope_class": "supporting_owner_care_or_prerequisite",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "On a hard level floor, inspect jack and stands, check rated loads and saddle fit. Never use sloped driveway. For front lifting set parking brake; for rear lifting select P. Chock wheels remaining on floor.",
+    "Identify front central bracket A or rear central bracket B from factory illustration GHH428400. Do not lift on oil pan, differential casing, floor sheet metal, or any point not designated in the illustration.",
+    "Center jack platform under bracket, lift only enough to place matched stands beneath factory side support points shown in GHH428399; adjust to level side-to-side. Lower slowly to stands and confirm full contact and stability before access.",
+    "For all-four-wheel support or running/gear-shift checks use a suitably rated level vehicle lift unless a qualified safe setup has been established. Do not improvise. Reverse the sequence to lower; remove stands only while supported by the jack."
+  ],
+  "guided_steps": [
+    {
+      "action": "Choose a hard, level, load-bearing floor, inspect jack and matched stands for damage, read rating and operating manuals, and confirm reach, saddle fit and clearance before starting.",
+      "phase": "preparation",
+      "id": "H-LIFT-P01-STEP-01",
+      "component_id": "H-LIFT-C01",
+      "location": "Front/rear central brackets A/B and side support points B/C in GHH428400/GHH428399, behind front wheel and ahead of rear wheel on each side.",
+      "source_ids": [
+        "H-OFFLINE-17610"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Rated floor jack; stands; equipment manuals",
+      "completion_check": "Ratings and suitability confirmed, no defects.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17610",
+          "section": "Floor Jack steps 1–5; GHH428400",
+          "finding": "Correct central lifting points, side supports, securing state, chocking and stand placement."
+        }
+      ]
+    },
+    {
+      "action": "Do not use a slope, soft ground or improvised cribbing. If approved equipment and support plan cannot be established, use a shop.",
+      "phase": "safety_gate",
+      "id": "H-LIFT-P01-STEP-02",
+      "component_id": "H-LIFT-C01",
+      "location": "Front/rear central brackets A/B and side support points B/C in GHH428400/GHH428399, behind front wheel and ahead of rear wheel on each side.",
+      "source_ids": [
+        "H-OFFLINE-17610"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Level location or qualified shop selected.",
+      "prerequisites": [],
+      "precaution": "Do not use a slope, soft ground or improvised cribbing. If approved equipment and support plan cannot be established, use a shop.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17610",
+          "section": "Floor Jack steps 1–5; GHH428400",
+          "finding": "Correct central lifting points, side supports, securing state, chocking and stand placement."
+        }
+      ]
+    },
+    {
+      "action": "For a front-only lift set the parking brake; for a rear-only lift select P. Shut engine off, secure against rolling and do not use an improvised all-four sequence.",
+      "phase": "safety_gate",
+      "id": "H-LIFT-P01-STEP-03",
+      "component_id": "H-LIFT-C01",
+      "location": "Front/rear central brackets A/B and side support points B/C in GHH428400/GHH428399, behind front wheel and ahead of rear wheel on each side.",
+      "source_ids": [
+        "H-OFFLINE-17610"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Correct axle-specific securing state established.",
+      "prerequisites": [],
+      "precaution": "For a front-only lift set the parking brake; for a rear-only lift select P. Shut engine off, secure against rolling and do not use an improvised all-four sequence.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17610",
+          "section": "Floor Jack steps 1–5; GHH428400",
+          "finding": "Correct central lifting points, side supports, securing state, chocking and stand placement."
+        }
+      ]
+    },
+    {
+      "action": "Chock the wheels that remain on the ground so they cannot roll in either direction.",
+      "phase": "preparation",
+      "id": "H-LIFT-P01-STEP-04",
+      "component_id": "H-LIFT-C01",
+      "location": "Front/rear central brackets A/B and side support points B/C in GHH428400/GHH428399, behind front wheel and ahead of rear wheel on each side.",
+      "source_ids": [
+        "H-OFFLINE-17610"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Wheel chocks",
+      "completion_check": "Grounded wheels blocked.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17610",
+          "section": "Floor Jack steps 1–5; GHH428400",
+          "finding": "Correct central lifting points, side supports, securing state, chocking and stand placement."
+        }
+      ]
+    },
+    {
+      "action": "Identify the front central jacking bracket A or rear central bracket B using GHH428400; locate side stand points B and C using GHH428399. Compare exact installed geometry before placing equipment.",
+      "phase": "inspection",
+      "id": "H-LIFT-P01-STEP-05",
+      "component_id": "H-LIFT-C01",
+      "location": "Front/rear central brackets A/B and side support points B/C in GHH428400/GHH428399, behind front wheel and ahead of rear wheel on each side.",
+      "source_ids": [
+        "H-OFFLINE-17610",
+        "H-OFFLINE-17608"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-LIFT-PHOTO-FRONT",
+        "H-LIFT-PHOTO-REAR"
+      ],
+      "tool": "Factory diagrams; light",
+      "completion_check": "Central and side contact points matched.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17610",
+          "section": "Floor Jack steps 1–5; GHH428400",
+          "finding": "Correct central lifting points, side supports, securing state, chocking and stand placement."
+        },
+        {
+          "source_id": "H-OFFLINE-17608",
+          "section": "GHH428399; lift pad support positions (same points per 17609)",
+          "finding": "Distinct supported contact points confirmed visually."
+        }
+      ]
+    },
+    {
+      "action": "Do not use oil pan, differential case, exhaust, floor sheet metal or an unmarked part as a jack or stand contact point.",
+      "phase": "safety_gate",
+      "id": "H-LIFT-P01-STEP-06",
+      "component_id": "H-LIFT-C01",
+      "location": "Front/rear central brackets A/B and side support points B/C in GHH428400/GHH428399, behind front wheel and ahead of rear wheel on each side.",
+      "source_ids": [
+        "H-OFFLINE-17610",
+        "H-OFFLINE-17608"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "No unintended contact.",
+      "prerequisites": [],
+      "precaution": "Do not use oil pan, differential case, exhaust, floor sheet metal or an unmarked part as a jack or stand contact point.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17610",
+          "section": "Floor Jack steps 1–5; GHH428400",
+          "finding": "Correct central lifting points, side supports, securing state, chocking and stand placement."
+        },
+        {
+          "source_id": "H-OFFLINE-17608",
+          "section": "GHH428399; lift pad support positions (same points per 17609)",
+          "finding": "Distinct supported contact points confirmed visually."
+        }
+      ]
+    },
+    {
+      "action": "Center the floor jack platform under the specified bracket. Raise only high enough to position matched stands at the side support points, adjusting them level side-to-side. Keep clear of pinch zones.",
+      "phase": "action",
+      "id": "H-LIFT-P01-STEP-07",
+      "component_id": "H-LIFT-C01",
+      "location": "Front/rear central brackets A/B and side support points B/C in GHH428400/GHH428399, behind front wheel and ahead of rear wheel on each side.",
+      "source_ids": [
+        "H-OFFLINE-17610",
+        "H-OFFLINE-17608"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-LIFT-PHOTO-STAND"
+      ],
+      "tool": "Floor jack; matched stands",
+      "completion_check": "Both stands correctly positioned and level.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17610",
+          "section": "Floor Jack steps 1–5; GHH428400",
+          "finding": "Correct central lifting points, side supports, securing state, chocking and stand placement."
+        },
+        {
+          "source_id": "H-OFFLINE-17608",
+          "section": "GHH428399; lift pad support positions (same points per 17609)",
+          "finding": "Distinct supported contact points confirmed visually."
+        }
+      ]
+    },
+    {
+      "action": "Lower slowly onto stands. Confirm both saddles fully engaged and vehicle stable before wheel or underbody access. Never rely on the jack alone.",
+      "phase": "verification",
+      "id": "H-LIFT-P01-STEP-08",
+      "component_id": "H-LIFT-C01",
+      "location": "Front/rear central brackets A/B and side support points B/C in GHH428400/GHH428399, behind front wheel and ahead of rear wheel on each side.",
+      "source_ids": [
+        "H-OFFLINE-17610",
+        "H-OFFLINE-17609"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Stands",
+      "completion_check": "Both stands bearing securely; no movement.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17610",
+          "section": "Floor Jack steps 1–5; GHH428400",
+          "finding": "Correct central lifting points, side supports, securing state, chocking and stand placement."
+        },
+        {
+          "source_id": "H-OFFLINE-17609",
+          "section": "Safety Stands",
+          "finding": "Use designated lift points and stands when working on/under jacked vehicle."
+        }
+      ]
+    },
+    {
+      "action": "If work needs all wheels off the ground, vehicle level front-to-rear, engine running, or wheels driven, use a qualified shop lift unless a separately documented suitable setup exists.",
+      "phase": "safety_gate",
+      "id": "H-LIFT-P01-STEP-09",
+      "component_id": "H-LIFT-C01",
+      "location": "Front/rear central brackets A/B and side support points B/C in GHH428400/GHH428399, behind front wheel and ahead of rear wheel on each side.",
+      "source_ids": [
+        "H-OFFLINE-17610",
+        "H-OFFLINE-17608"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Work-specific support approved or professional path selected.",
+      "prerequisites": [],
+      "precaution": "If work needs all wheels off the ground, vehicle level front-to-rear, engine running, or wheels driven, use a qualified shop lift unless a separately documented suitable setup exists.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17610",
+          "section": "Floor Jack steps 1–5; GHH428400",
+          "finding": "Correct central lifting points, side supports, securing state, chocking and stand placement."
+        },
+        {
+          "source_id": "H-OFFLINE-17608",
+          "section": "GHH428399; lift pad support positions (same points per 17609)",
+          "finding": "Distinct supported contact points confirmed visually."
+        }
+      ]
+    },
+    {
+      "action": "Before lowering, clear tools and people, confirm chocks and original securing state remain correct.",
+      "phase": "preparation",
+      "id": "H-LIFT-P01-STEP-10",
+      "component_id": "H-LIFT-C01",
+      "location": "Front/rear central brackets A/B and side support points B/C in GHH428400/GHH428399, behind front wheel and ahead of rear wheel on each side.",
+      "source_ids": [
+        "H-OFFLINE-17610"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Chocks",
+      "completion_check": "Area cleared; no trapped tools or persons.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17610",
+          "section": "Floor Jack steps 1–5; GHH428400",
+          "finding": "Correct central lifting points, side supports, securing state, chocking and stand placement."
+        }
+      ]
+    },
+    {
+      "action": "Raise just enough at the same designated bracket to unload stands; remove them from outside the underbody. Lower slowly, confirm vehicle fully grounded and restore normal parked state before removing chocks.",
+      "phase": "verification",
+      "id": "H-LIFT-P01-STEP-11",
+      "component_id": "H-LIFT-C01",
+      "location": "Front/rear central brackets A/B and side support points B/C in GHH428400/GHH428399, behind front wheel and ahead of rear wheel on each side.",
+      "source_ids": [
+        "H-OFFLINE-17610",
+        "H-OFFLINE-17608"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Floor jack",
+      "completion_check": "All wheels grounded and equipment removed.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17610",
+          "section": "Floor Jack steps 1–5; GHH428400",
+          "finding": "Correct central lifting points, side supports, securing state, chocking and stand placement."
+        },
+        {
+          "source_id": "H-OFFLINE-17608",
+          "section": "GHH428399; lift pad support positions (same points per 17609)",
+          "finding": "Distinct supported contact points confirmed visually."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Rated floor jack with sufficient reach/travel and correct platform",
+      "Matched rated stands with compatible saddles",
+      "Wheel chocks",
+      "Exact factory diagrams and equipment instructions"
+    ],
+    "optional": [
+      "Flashlight"
+    ],
+    "formal_measurement_only": [
+      "Qualified vehicle lift where safe setup not demonstrated."
+    ],
+    "verify_on_vehicle": [
+      "Actual jack reach, rated capacity, stand saddle/rubber fit, level work area and safe support configuration; qualified shop for unverified all-wheel setup."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "H-LIFT-PHOTO-ACCESS",
+    "H-LIFT-PHOTO-ACTION",
+    "H-LIFT-PHOTO-DETAIL1",
+    "H-LIFT-PHOTO-DETAIL2",
+    "H-LIFT-PHOTO-FRONT",
+    "H-LIFT-PHOTO-LOC",
+    "H-LIFT-PHOTO-REAR",
+    "H-LIFT-PHOTO-STAND"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Specified support geometry, both stands bearing, secure chocks, verified level floor and safe vehicle state.",
+    "developing_or_attention": "Any doubt about fit, reach, floor or safe immobilization: stop before raising.",
+    "stop_or_professional": "Movement, slope, damaged equipment, unknown contact point, jack-only support or unverified shift/power-state method: stop; use qualified shop.",
+    "misleading_appearances": "Raised wheels do not prove stability; hydraulic jack is not a stand.",
+    "inspection_limitations": "No generic four-stand approval; diagrams identify points, not an equipment-specific complete setup.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "floor",
+      "jack_rating",
+      "stand_rating",
+      "point_id",
+      "saddle",
+      "chocks",
+      "stability"
+    ]
+  },
+  "observation_fields": [
+    "floor",
+    "jack_rating",
+    "stand_rating",
+    "point_id",
+    "saddle",
+    "chocks",
+    "stability"
+  ],
+  "completion_pass_status": "B03 criterion-level evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "floor",
+      "jack_rating",
+      "stand_rating",
+      "point_id",
+      "saddle",
+      "chocks",
+      "stability"
+    ],
+    "required_outcome": "All applicable actions performed and final checks verified; unsafe or unknown configuration means defer/professional, not completed.",
+    "final_checks": [
+      "Before access: specified contacts, chocks, both stands bearing, safe operating state.",
+      "After work: fully grounded, normal parked state, all equipment removed."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

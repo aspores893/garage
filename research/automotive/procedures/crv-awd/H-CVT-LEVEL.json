@@ -1,0 +1,433 @@
+{
+  "title": "CVT fluid level and condition",
+  "group": 4,
+  "location": "CVT check bolt GHH423247/260, distinct filler cap and drain, 1.5L AWD.",
+  "tools": "Dealer service: approved level lift; HCF-2; Correct new check washer; Clean filler funnel; Torque wrench covering 20 N·m. Formal: Factory shift/level check and leak evaluation",
+  "steps": [
+    "Honda owner p584 explicitly directs dealer checking/changing of CVT fluid; owner records technician result, not DIY.",
+    "Technician supports vehicle level on approved lift, removes engine undercover lid. Start engine and hold brake firmly.",
+    "Move selector through applicable factory sequence P→R→N→D→S→L→S→D→N→R→P, ≥3 seconds at each position; verify actual selector. Engine OFF, check immediately.",
+    "Immediately after engine OFF remove check bolt/washer; gradual drip is proper. No drip: inspect case/pan/hoses/lines and correct leaks first. Stream: wait until gradual drip.",
+    "If adding, temporarily reinstall bolt and washer, lower as required, add HCF-2 via correct filler, fit cap lever forward; raise level and repeat full selector/stop/immediate-check sequence until gradual drip.",
+    "Fit new check-bolt washer, torque 20 N·m and restore undercover. Record condition/contamination and level, not inferred remaining life from color. Level check alone does not complete code 3."
+  ],
+  "acceptable": "Gradual drip after exact sequence; no leaks/abnormal contamination.",
+  "developing": "Incorrect level, seepage, uncertain fluid history; technician review.",
+  "stop": "Wrong fluid, significant leak, warning or severe contamination: no continued driving until evaluated.",
+  "measurement": "Gradual drip; check bolt 20 N·m; HCF-2 only.",
+  "unresolved": "Dealer check required by Honda owner manual; exact selector and check bolt washer confirmation, level lift and safe immediate check.",
+  "kind": "inspection",
+  "suitability": "Dealer check required by Honda owner manual; exact selector and check bolt washer confirmation, level lift and safe immediate check.",
+  "consumables": "New check-bolt sealing washer; HCF-2 only if needed",
+  "access": "Hard level surface; follow specific power state and access in steps; no unsupported underbody access.",
+  "id": "H-CVT-LEVEL-P01",
+  "operation_id": "H-CVT-LEVEL",
+  "component_id": "H-CVT-LEVEL-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "H-OM",
+    "H-OFFLINE-20250"
+  ],
+  "vehicle_specific_evidence": "Relevant manufacturer owner guidance and offline factory article identified in source register.",
+  "verification": "systematic_batch_B12_completed_with_external_dependencies",
+  "execution_readiness": "professional_only_per_owner_manual",
+  "schedule": {
+    "codes": [
+      "B"
+    ],
+    "has_exception": false,
+    "source_id": "H-MM",
+    "status": "individual fluid inspection within all fluid levels and condition of fluids",
+    "systematic_verification_note": "US B fluid level/condition; dealer only. No code 3 completion from level check."
+  },
+  "purpose": "CVT fluid level and condition",
+  "preparation": "Honda professional-only path; exact selector and check port, approved HCF-2, level lift and new seal.",
+  "final_checks": [
+    "Fit new check-bolt washer, torque 20 N·m and restore undercover. Record condition/contamination and level, not inferred remaining life from color. Level check alone does not complete code 3."
+  ],
+  "common_mistakes": [
+    "Checking cold or after wrong sequence",
+    "mistaking drain for level check",
+    "omitting pump bleed if applicable."
+  ],
+  "specification_ids": [
+    "H-CVT-LEVEL-SPEC-1"
+  ],
+  "inspection_criteria_id": "H-CVT-LEVEL-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Honda owner p584 explicitly directs dealer checking/changing of CVT fluid; owner records technician result, not DIY.",
+      "phase": "action",
+      "id": "H-CVT-LEVEL-P01-STEP-01",
+      "component_id": "H-CVT-LEVEL-C01",
+      "location": "CVT check bolt GHH423247/260, distinct filler cap and drain, 1.5L AWD.",
+      "source_ids": [
+        "H-MM",
+        "H-OM"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-CVT-LEVEL-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-MM",
+          "section": "US B, 3, 6 and footnote 4",
+          "finding": "B all applicable fluid levels/condition; 3 CVT fluid, 6 AWD differential fluid; 25k mi when regularly mountainous low-speed or trailer towing."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp584,655",
+          "finding": "Do not attempt CVT check/change yourself, dealer; HCF-2 not mixed; AWD 4.3 L routine reference; DPSF-II 1.247 L routine reference."
+        }
+      ]
+    },
+    {
+      "action": "Technician supports vehicle level on approved lift, removes engine undercover lid. Start engine and hold brake firmly.",
+      "phase": "action",
+      "id": "H-CVT-LEVEL-P01-STEP-02",
+      "component_id": "H-CVT-LEVEL-C01",
+      "location": "CVT check bolt GHH423247/260, distinct filler cap and drain, 1.5L AWD.",
+      "source_ids": [
+        "H-OFFLINE-20250"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-CVT-LEVEL-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20250",
+          "section": "CVT check GHH423247/260",
+          "finding": "Firm brake and P R N D S L S D N R P with >=3 s between shifts, OFF check immediately; gradual drip, no drip leak repair then temporary closure/lower/top-up/repeat; stream wait, new washer 20 N·m."
+        }
+      ]
+    },
+    {
+      "action": "Move selector through applicable factory sequence P→R→N→D→S→L→S→D→N→R→P, ≥3 seconds at each position; verify actual selector. Engine OFF, check immediately.",
+      "phase": "action",
+      "id": "H-CVT-LEVEL-P01-STEP-02-02",
+      "component_id": "H-CVT-LEVEL-C01",
+      "location": "CVT check bolt GHH423247/260, distinct filler cap and drain, 1.5L AWD.",
+      "source_ids": [
+        "H-OFFLINE-20250"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-CVT-LEVEL-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-20250"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20250",
+          "section": "CVT check GHH423247/260",
+          "finding": "Firm brake and P R N D S L S D N R P with >=3 s between shifts, OFF check immediately; gradual drip, no drip leak repair then temporary closure/lower/top-up/repeat; stream wait, new washer 20 N·m."
+        }
+      ]
+    },
+    {
+      "action": "Immediately after engine OFF remove check bolt/washer; gradual drip is proper. No drip: inspect case/pan/hoses/lines and correct leaks first. Stream: wait until gradual drip.",
+      "phase": "action",
+      "id": "H-CVT-LEVEL-P01-STEP-03",
+      "component_id": "H-CVT-LEVEL-C01",
+      "location": "CVT check bolt GHH423247/260, distinct filler cap and drain, 1.5L AWD.",
+      "source_ids": [
+        "H-OFFLINE-20250"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-CVT-LEVEL-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-20250"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20250",
+          "section": "CVT check GHH423247/260",
+          "finding": "Firm brake and P R N D S L S D N R P with >=3 s between shifts, OFF check immediately; gradual drip, no drip leak repair then temporary closure/lower/top-up/repeat; stream wait, new washer 20 N·m."
+        }
+      ]
+    },
+    {
+      "action": "If adding, temporarily reinstall bolt and washer, lower as required, add HCF-2 via correct filler, fit cap lever forward; raise level and repeat full selector/stop/immediate-check sequence until gradual drip.",
+      "phase": "decision",
+      "id": "H-CVT-LEVEL-P01-STEP-03-02",
+      "component_id": "H-CVT-LEVEL-C01",
+      "location": "CVT check bolt GHH423247/260, distinct filler cap and drain, 1.5L AWD.",
+      "source_ids": [
+        "H-OFFLINE-20250"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [
+        "H-TRANS-FLUID-SPEC-1"
+      ],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-CVT-LEVEL-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-20250"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20250",
+          "section": "CVT check GHH423247/260",
+          "finding": "Firm brake and P R N D S L S D N R P with >=3 s between shifts, OFF check immediately; gradual drip, no drip leak repair then temporary closure/lower/top-up/repeat; stream wait, new washer 20 N·m."
+        }
+      ]
+    },
+    {
+      "action": "Fit new check-bolt washer, torque 20 N·m and restore undercover. Record condition/contamination and level, not inferred remaining life from color. Level check alone does not complete code 3.",
+      "phase": "action",
+      "id": "H-CVT-LEVEL-P01-STEP-04",
+      "component_id": "H-CVT-LEVEL-C01",
+      "location": "CVT check bolt GHH423247/260, distinct filler cap and drain, 1.5L AWD.",
+      "source_ids": [
+        "H-OFFLINE-20250",
+        "H-MM"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [
+        "H-CVT-LEVEL-SPEC-1"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Torque wrench and new washer",
+      "completion_check": "Required final verification and actual completion recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-CVT-LEVEL-P01-STEP-04",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-20250"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20250",
+          "section": "CVT check GHH423247/260",
+          "finding": "Firm brake and P R N D S L S D N R P with >=3 s between shifts, OFF check immediately; gradual drip, no drip leak repair then temporary closure/lower/top-up/repeat; stream wait, new washer 20 N·m."
+        },
+        {
+          "source_id": "H-MM",
+          "section": "US B, 3, 6 and footnote 4",
+          "finding": "B all applicable fluid levels/condition; 3 CVT fluid, 6 AWD differential fluid; 25k mi when regularly mountainous low-speed or trailer towing."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Dealer service: approved level lift",
+      "HCF-2",
+      "Correct new check washer",
+      "Clean filler funnel",
+      "Torque wrench covering 20 N·m"
+    ],
+    "optional": [
+      "Graduated container"
+    ],
+    "formal_measurement_only": [
+      "Factory shift/level check and leak evaluation"
+    ],
+    "verify_on_vehicle": [
+      "Actual selector, correct check bolt and washer."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "H-CVT-LEVEL-PHOTO-ACTION",
+    "H-CVT-LEVEL-PHOTO-CHECK",
+    "H-CVT-LEVEL-PHOTO-FILL",
+    "H-CVT-LEVEL-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Gradual drip at correct factory shift/check sequence, no leak.",
+    "developing_or_attention": "No drip or excess flow; correct level with dealer; inspect abnormal contamination.",
+    "stop_or_professional": "Wrong fluid, active leak or cannot establish level: no return to service until corrected.",
+    "misleading_appearances": "Color alone not remaining fluid life; nominal fill not level.",
+    "inspection_limitations": "Dealer check required by Honda owner manual; exact selector and check bolt washer confirmation, level lift and safe immediate check.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "fluid",
+      "selector",
+      "shift_wait",
+      "drip_state",
+      "washer",
+      "check_torque",
+      "leak"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Honda owner p584 directs that checking/changing CVT fluid be done by dealer; do not attempt as beginner. Record technician result.",
+      "phase": "action",
+      "id": "H-CVT-LEVEL-P01-STEP-01",
+      "component_id": "H-CVT-LEVEL-C01",
+      "location": "CVT case under engine/transmission assembly; level check bolt on case and filler cap location varies by selector/assembly, GHH423247/258/259/260.",
+      "source_ids": [
+        "H-MM",
+        "H-OM",
+        "H-OFFLINE-20250"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Factory 20250: lift level, remove engine undercover lid. Start engine, hold brake firmly, move through P→R→N→D→S→L→S→D→N→R→P (verify actual selector), wait ≥3 s at each position; engine OFF. Check immediately.",
+      "phase": "action",
+      "id": "H-CVT-LEVEL-P01-STEP-02",
+      "component_id": "H-CVT-LEVEL-C01",
+      "location": "CVT case under engine/transmission assembly; level check bolt on case and filler cap location varies by selector/assembly, GHH423247/258/259/260.",
+      "source_ids": [
+        "H-MM",
+        "H-OM",
+        "H-OFFLINE-20250"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Remove check bolt and washer; gradual drip indicates level correct. No drip: examine for leaks and have corrected; temporarily fit bolt, lower, add appropriate HCF-2 through filler, install cap lever toward front, repeat shift/check sequence. Excess flow: wait until gradual drip.",
+      "phase": "action",
+      "id": "H-CVT-LEVEL-P01-STEP-03",
+      "component_id": "H-CVT-LEVEL-C01",
+      "location": "CVT case under engine/transmission assembly; level check bolt on case and filler cap location varies by selector/assembly, GHH423247/258/259/260.",
+      "source_ids": [
+        "H-MM",
+        "H-OM",
+        "H-OFFLINE-20250"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Install new washer and torque check bolt 20 N·m; reinstall undercover. Assess sample for contamination or abnormal appearance; do not infer remaining life from color alone. No code 3 reset for level inspection only.",
+      "phase": "action",
+      "id": "H-CVT-LEVEL-P01-STEP-04",
+      "component_id": "H-CVT-LEVEL-C01",
+      "location": "CVT case under engine/transmission assembly; level check bolt on case and filler cap location varies by selector/assembly, GHH423247/258/259/260.",
+      "source_ids": [
+        "H-MM",
+        "H-OM",
+        "H-OFFLINE-20250"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "fluid",
+    "selector",
+    "shift_wait",
+    "drip_state",
+    "washer",
+    "check_torque",
+    "leak"
+  ],
+  "measurement_plan": {
+    "instrument": "Factory level-check opening; graduated refill container only for reference",
+    "setup": "Dealer; level lift; prescribed selector sequence with engine running/brake held, ≥3 s at each position, switch OFF and check immediately; pump bleed if applicable for replacement",
+    "placement_and_technique": "Remove check bolt and observe flow. Gradual drip correct; no drip requires leak correction/add HCF-2 and repeat; continuous flow wait until gradual drip. New washer and 20 N·m.",
+    "record_individually": "Selector branch, timing, drip state, pump bleed if applicable, actual volume",
+    "interpretation": "Factory 4.2 L vs owner 4.3 L AWD nominal change; correct level determined by drip.",
+    "measurement_errors": "Delayed check, wrong selector, tilted lift, wrong port, reliance on nominal fill",
+    "source_ids": [
+      "H-OFFLINE-20249",
+      "H-OFFLINE-20250",
+      "H-OM"
+    ],
+    "owner_path": "Owner manual explicitly directs dealer."
+  },
+  "completion_pass_status": "B12 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "fluid",
+      "selector",
+      "shift_wait",
+      "drip_state",
+      "washer",
+      "check_torque",
+      "leak"
+    ],
+    "required_outcome": "Actual specified fluid/level/condition, complete required sequence, checks and applicable reset; no nominal-volume-only completion.",
+    "final_checks": [
+      "Fit new check-bolt washer, torque 20 N·m and restore undercover. Record condition/contamination and level, not inferred remaining life from color. Level check alone does not complete code 3."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "H-CVT-LEVEL-P01-STEP-04"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

@@ -1,0 +1,901 @@
+{
+  "title": "Transmission fluid replacement",
+  "group": 4,
+  "location": "P710 hybrid transaxle filler GTY769610, drain GTY745432, direct level GTY769368/GTY762052; not engine or coolant ports.",
+  "tools": "Level approved support; 10 mm hex socket; Torque wrench covering 50 N·m; Dedicated clean fluid pump/nozzle; Toyota ATF WS; Millimeter level gauge; Drain pan with capacity for each drain, separate closed waste containers; New final drain and filler gaskets; Enough ATF WS for two intermediate fills and final fill; 3.9 L is not total purchase quantity; Additional new filler gasket for required post-drive level recheck. Formal: Qualified lift if level support not available",
+  "steps": [
+    "Qualified service: use approved lift with vehicle kept level, fore/aft tilt within ±1° per replacement article 24639. Confirm ability to lower and re-lift safely for each circulation cycle. Power OFF during underbody work.",
+    "Remove RH/LH front wheel opening extension pads and No.1/No.2 engine undercovers per build date. Identify P710 filler and drain from GTY769610/GTY745432. Fit 10 mm internal hex fully; never loosen an unidentified plug.",
+    "First cycle: remove filler and old gasket, then drain and old gasket; catch fluid. Temporarily reinstall drain using old gasket only because it will be removed again.",
+    "Fill slowly with Toyota Genuine ATF WS, nozzle fully inserted. Directly verify level 0–10 mm below filler lip. Temporarily reinstall filler with old gasket.",
+    "Lower vehicle completely; qualified technician enters factory Inspection Mode, idles engine 30 seconds in READY, then switches power OFF. Do not work underneath with READY on.",
+    "Repeat the complete first cycle (lift, drain, temporary plug, refill, temporary filler, lower, 30-second READY circulation, OFF) once. Keep intermediate fluid separate for disposal; never reuse drained fluid.",
+    "Third drain: lift level again, remove filler and drain, drain old fluid. Hand-start drain plug with new gasket; torque 50 N·m. Temporarily fit filler using old gasket.",
+    "Remove temporary filler. Final fill per 26984 step 6 with slow WS fill, 3.9 L reference only, directly verify 0–10 mm below lip; wait 30 s and recheck/repeat if low. Temporarily reinstall old filler gasket before final inspection. Capacity not total fluid consumed.",
+    "Final 26991 inspection: remove temporary filler, confirm direct level 0–10 mm on level lift; new filler gasket, 50 N·m, check leaks, restore covers. After safe driving repeat level check on approved level lift OFF; new filler gasket 50 N·m, check leaks and restore panels; if low find leaks and correct before adding. Record all cycles and post-drive check."
+  ],
+  "acceptable": "Correct fluid and level, no leaks",
+  "developing": "Seepage or unexpected drain volume",
+  "stop": "Wrong fluid, wrong plug, no fill access or incorrect level; stop",
+  "measurement": "±1° fore/aft tilt maximum during replacement, direct 0–10 mm below filler lip, final standard reference 3.9 L, settle 30 s, 50 N·m final plugs.",
+  "unresolved": "Qualified service on verified level lift with safe lowering/re-lifting and inspection-mode engine operation. Actual build/cover and gasket fitment required.",
+  "kind": "replacement",
+  "suitability": "Qualified service on verified level lift with safe lowering/re-lifting and inspection-mode engine operation. Actual build/cover and gasket fitment required.",
+  "consumables": "Toyota Genuine ATF WS for all three drain/refill cycles; new final drain and filler gaskets; old gaskets only for temporary intermediate plugs. Additional fresh filler gasket for post-drive check.",
+  "access": "Level vehicle, verified support; separate from engine drain",
+  "id": "T-TRANS-FLUID-P01",
+  "operation_id": "T-TRANS-FLUID",
+  "component_id": "T-TRANS-FLUID-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "T-AT",
+    "GEN",
+    "T-OFFLINE-23569",
+    "T-OFFLINE-23570",
+    "T-OFFLINE-23571",
+    "T-OFFLINE-23572",
+    "T-OFFLINE-24639",
+    "T-AT-I",
+    "T-OFFLINE-26984",
+    "T-OFFLINE-26991"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: T-OFFLINE-23569, T-OFFLINE-23570, T-OFFLINE-23571, T-OFFLINE-23572, T-OFFLINE-24639. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B12_completed_with_external_dependencies",
+  "execution_readiness": "professional_path_required_without_verified_repeated_level_lift_and_inspection_mode",
+  "schedule": {
+    "fixed_milestones_miles": [],
+    "conditional_branches": [
+      "heavy_load"
+    ],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "Heavy-load branch 60k/72mo, 120k/144mo; no normal fixed replacement listed."
+  },
+  "purpose": "Transmission fluid replacement to maintain intended function and document condition or completed service.",
+  "preparation": "Exact transmission configuration, approved fluid, new seals, level professional setup and source diagrams.",
+  "final_checks": [
+    "Final 26991 inspection: remove temporary filler, confirm direct level 0–10 mm on level lift; new filler gasket, 50 N·m, check leaks, restore covers. After safe driving repeat level check on approved level lift OFF; new filler gasket 50 N·m, check leaks and restore panels; if low find leaks and correct before adding. Record all cycles and post-drive check."
+  ],
+  "common_mistakes": [
+    "Using single adjustment as scheduled replacement",
+    "Buying only final capacity for multiple cycles",
+    "Confusing P710 and engine drain",
+    "Working under READY vehicle",
+    "Using old final gasket or level by volume alone"
+  ],
+  "specification_ids": [
+    "T-TRANS-FLUID-SPEC-1",
+    "T-TRANS-FLUID-SPEC-2",
+    "T-TRANS-FLUID-SPEC-3",
+    "T-TRANS-FLUID-SPEC-4",
+    "T-TRANS-FLUID-SPEC-5",
+    "T-TRANS-FLUID-SPEC-6",
+    "T-TRANS-FLUID-SPEC-7",
+    "T-TRANS-FLUID-SPEC-8",
+    "T-TRANS-FLUID-SPEC-9"
+  ],
+  "inspection_criteria_id": "T-TRANS-FLUID-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Qualified service: use approved lift with vehicle kept level, fore/aft tilt within ±1° per replacement article 24639. Confirm ability to lower and re-lift safely for each circulation cycle. Power OFF during underbody work.",
+      "phase": "safety_gate",
+      "id": "T-TRANS-FLUID-P01-STEP-01",
+      "component_id": "T-TRANS-FLUID-C01",
+      "location": "P710 hybrid transaxle filler GTY769610, drain GTY745432, direct level GTY769368/GTY762052; not engine or coolant ports.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24639"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [
+        "T-TRANS-FLUID-SPEC-7"
+      ],
+      "photo_requirement_ids": [
+        "T-TRANS-FLUID-PHOTO-DETAIL1",
+        "T-TRANS-FLUID-PHOTO-DETAIL2",
+        "T-TRANS-FLUID-PHOTO-DETAIL3",
+        "T-TRANS-FLUID-PHOTO-DRAIN",
+        "T-TRANS-FLUID-PHOTO-FILL"
+      ],
+      "tool": "10 mm hex, calibrated torque wrench, level lift and ATF equipment; see tool plan",
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [
+        "T-LIFT"
+      ],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-TRANS-FLUID-P01-STEP-01",
+      "photo_link_scope": "operation-level candidate links",
+      "specific_evidence_ids": [
+        "T-OFFLINE-24639"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "60k/72mo, 120k/144mo heavy load branches",
+          "finding": "Transmission fluid replacement when towing, using car-top carrier, or heavy vehicle loading; no normal fixed replacement in printed log."
+        },
+        {
+          "source_id": "T-OFFLINE-24639",
+          "section": "Replacement GTY769610/GTY745432/GTY769368",
+          "finding": "Level lift within ±1° fore/aft, 10 mm hex plugs, old gaskets only temporary, ATF WS 0–10 mm from lip, lower and 30 s READY inspection-mode idle; repeat, final third drain with new gasket 50 N·m."
+        }
+      ]
+    },
+    {
+      "action": "Remove RH/LH front wheel opening extension pads and No.1/No.2 engine undercovers per build date. Identify P710 filler and drain from GTY769610/GTY745432. Fit 10 mm internal hex fully; never loosen an unidentified plug.",
+      "phase": "preparation",
+      "id": "T-TRANS-FLUID-P01-STEP-01-02",
+      "component_id": "T-TRANS-FLUID-C01",
+      "location": "P710 hybrid transaxle filler GTY769610, drain GTY745432, direct level GTY769368/GTY762052; not engine or coolant ports.",
+      "source_ids": [
+        "T-OFFLINE-24639"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [
+        "T-TRANS-FLUID-SPEC-6"
+      ],
+      "photo_requirement_ids": [
+        "T-TRANS-FLUID-PHOTO-DETAIL1",
+        "T-TRANS-FLUID-PHOTO-DETAIL2",
+        "T-TRANS-FLUID-PHOTO-DETAIL3",
+        "T-TRANS-FLUID-PHOTO-DRAIN",
+        "T-TRANS-FLUID-PHOTO-FILL"
+      ],
+      "tool": "10 mm hex, calibrated torque wrench, level lift and ATF equipment; see tool plan",
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [
+        "T-LIFT"
+      ],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-TRANS-FLUID-P01-STEP-01",
+      "photo_link_scope": "operation-level candidate links",
+      "specific_evidence_ids": [
+        "T-OFFLINE-24639"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24639",
+          "section": "Replacement GTY769610/GTY745432/GTY769368",
+          "finding": "Level lift within ±1° fore/aft, 10 mm hex plugs, old gaskets only temporary, ATF WS 0–10 mm from lip, lower and 30 s READY inspection-mode idle; repeat, final third drain with new gasket 50 N·m."
+        }
+      ]
+    },
+    {
+      "action": "First cycle: remove filler and old gasket, then drain and old gasket; catch fluid. Temporarily reinstall drain using old gasket only because it will be removed again.",
+      "phase": "action",
+      "id": "T-TRANS-FLUID-P01-STEP-02",
+      "component_id": "T-TRANS-FLUID-C01",
+      "location": "P710 hybrid transaxle filler GTY769610, drain GTY745432, direct level GTY769368/GTY762052; not engine or coolant ports.",
+      "source_ids": [
+        "T-OFFLINE-24639"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [
+        "T-TRANS-FLUID-SPEC-6"
+      ],
+      "photo_requirement_ids": [
+        "T-TRANS-FLUID-PHOTO-DETAIL1",
+        "T-TRANS-FLUID-PHOTO-DETAIL2",
+        "T-TRANS-FLUID-PHOTO-DETAIL3",
+        "T-TRANS-FLUID-PHOTO-DRAIN",
+        "T-TRANS-FLUID-PHOTO-FILL"
+      ],
+      "tool": "10 mm hex, calibrated torque wrench, level lift and ATF equipment; see tool plan",
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [
+        "T-LIFT"
+      ],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-TRANS-FLUID-P01-STEP-01",
+      "photo_link_scope": "operation-level candidate links",
+      "specific_evidence_ids": [
+        "T-OFFLINE-24639"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24639",
+          "section": "Replacement GTY769610/GTY745432/GTY769368",
+          "finding": "Level lift within ±1° fore/aft, 10 mm hex plugs, old gaskets only temporary, ATF WS 0–10 mm from lip, lower and 30 s READY inspection-mode idle; repeat, final third drain with new gasket 50 N·m."
+        }
+      ]
+    },
+    {
+      "action": "Fill slowly with Toyota Genuine ATF WS, nozzle fully inserted. Directly verify level 0–10 mm below filler lip. Temporarily reinstall filler with old gasket.",
+      "phase": "action",
+      "id": "T-TRANS-FLUID-P01-STEP-02-02",
+      "component_id": "T-TRANS-FLUID-C01",
+      "location": "P710 hybrid transaxle filler GTY769610, drain GTY745432, direct level GTY769368/GTY762052; not engine or coolant ports.",
+      "source_ids": [
+        "T-OFFLINE-24639"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [
+        "T-TRANS-FLUID-SPEC-1",
+        "T-TRANS-FLUID-SPEC-5"
+      ],
+      "photo_requirement_ids": [
+        "T-TRANS-FLUID-PHOTO-DETAIL1",
+        "T-TRANS-FLUID-PHOTO-DETAIL2",
+        "T-TRANS-FLUID-PHOTO-DETAIL3",
+        "T-TRANS-FLUID-PHOTO-DRAIN",
+        "T-TRANS-FLUID-PHOTO-FILL"
+      ],
+      "tool": "10 mm hex, calibrated torque wrench, level lift and ATF equipment; see tool plan",
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [
+        "T-LIFT"
+      ],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-TRANS-FLUID-P01-STEP-01",
+      "photo_link_scope": "operation-level candidate links",
+      "specific_evidence_ids": [
+        "T-OFFLINE-24639"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24639",
+          "section": "Replacement GTY769610/GTY745432/GTY769368",
+          "finding": "Level lift within ±1° fore/aft, 10 mm hex plugs, old gaskets only temporary, ATF WS 0–10 mm from lip, lower and 30 s READY inspection-mode idle; repeat, final third drain with new gasket 50 N·m."
+        }
+      ]
+    },
+    {
+      "action": "Lower vehicle completely; qualified technician enters factory Inspection Mode, idles engine 30 seconds in READY, then switches power OFF. Do not work underneath with READY on.",
+      "phase": "safety_gate",
+      "id": "T-TRANS-FLUID-P01-STEP-02-03",
+      "component_id": "T-TRANS-FLUID-C01",
+      "location": "P710 hybrid transaxle filler GTY769610, drain GTY745432, direct level GTY769368/GTY762052; not engine or coolant ports.",
+      "source_ids": [
+        "T-OFFLINE-24639"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [
+        "T-TRANS-FLUID-SPEC-8"
+      ],
+      "photo_requirement_ids": [
+        "T-TRANS-FLUID-PHOTO-DETAIL1",
+        "T-TRANS-FLUID-PHOTO-DETAIL2",
+        "T-TRANS-FLUID-PHOTO-DETAIL3",
+        "T-TRANS-FLUID-PHOTO-DRAIN",
+        "T-TRANS-FLUID-PHOTO-FILL"
+      ],
+      "tool": "10 mm hex, calibrated torque wrench, level lift and ATF equipment; see tool plan",
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [
+        "T-LIFT"
+      ],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-TRANS-FLUID-P01-STEP-01",
+      "photo_link_scope": "operation-level candidate links",
+      "specific_evidence_ids": [
+        "T-OFFLINE-24639"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24639",
+          "section": "Replacement GTY769610/GTY745432/GTY769368",
+          "finding": "Level lift within ±1° fore/aft, 10 mm hex plugs, old gaskets only temporary, ATF WS 0–10 mm from lip, lower and 30 s READY inspection-mode idle; repeat, final third drain with new gasket 50 N·m."
+        }
+      ]
+    },
+    {
+      "action": "Repeat the complete first cycle (lift, drain, temporary plug, refill, temporary filler, lower, 30-second READY circulation, OFF) once. Keep intermediate fluid separate for disposal; never reuse drained fluid.",
+      "phase": "action",
+      "id": "T-TRANS-FLUID-P01-STEP-03",
+      "component_id": "T-TRANS-FLUID-C01",
+      "location": "P710 hybrid transaxle filler GTY769610, drain GTY745432, direct level GTY769368/GTY762052; not engine or coolant ports.",
+      "source_ids": [
+        "T-OFFLINE-24639"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [
+        "T-TRANS-FLUID-SPEC-9"
+      ],
+      "photo_requirement_ids": [
+        "T-TRANS-FLUID-PHOTO-DETAIL1",
+        "T-TRANS-FLUID-PHOTO-DETAIL2",
+        "T-TRANS-FLUID-PHOTO-DETAIL3",
+        "T-TRANS-FLUID-PHOTO-DRAIN",
+        "T-TRANS-FLUID-PHOTO-FILL"
+      ],
+      "tool": "10 mm hex, calibrated torque wrench, level lift and ATF equipment; see tool plan",
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [
+        "T-LIFT"
+      ],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-TRANS-FLUID-P01-STEP-01",
+      "photo_link_scope": "operation-level candidate links",
+      "specific_evidence_ids": [
+        "T-OFFLINE-24639"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24639",
+          "section": "Replacement GTY769610/GTY745432/GTY769368",
+          "finding": "Level lift within ±1° fore/aft, 10 mm hex plugs, old gaskets only temporary, ATF WS 0–10 mm from lip, lower and 30 s READY inspection-mode idle; repeat, final third drain with new gasket 50 N·m."
+        }
+      ]
+    },
+    {
+      "action": "Third drain: lift level again, remove filler and drain, drain old fluid. Hand-start drain plug with new gasket; torque 50 N·m. Temporarily fit filler using old gasket.",
+      "phase": "action",
+      "id": "T-TRANS-FLUID-P01-STEP-03-02",
+      "component_id": "T-TRANS-FLUID-C01",
+      "location": "P710 hybrid transaxle filler GTY769610, drain GTY745432, direct level GTY769368/GTY762052; not engine or coolant ports.",
+      "source_ids": [
+        "T-OFFLINE-24639"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [
+        "T-TRANS-FLUID-SPEC-3"
+      ],
+      "photo_requirement_ids": [
+        "T-TRANS-FLUID-PHOTO-DETAIL1",
+        "T-TRANS-FLUID-PHOTO-DETAIL2",
+        "T-TRANS-FLUID-PHOTO-DETAIL3",
+        "T-TRANS-FLUID-PHOTO-DRAIN",
+        "T-TRANS-FLUID-PHOTO-FILL"
+      ],
+      "tool": "10 mm hex, calibrated torque wrench, level lift and ATF equipment; see tool plan",
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [
+        "T-LIFT"
+      ],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-TRANS-FLUID-P01-STEP-01",
+      "photo_link_scope": "operation-level candidate links",
+      "specific_evidence_ids": [
+        "T-OFFLINE-24639"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24639",
+          "section": "Replacement GTY769610/GTY745432/GTY769368",
+          "finding": "Level lift within ±1° fore/aft, 10 mm hex plugs, old gaskets only temporary, ATF WS 0–10 mm from lip, lower and 30 s READY inspection-mode idle; repeat, final third drain with new gasket 50 N·m."
+        }
+      ]
+    },
+    {
+      "action": "Remove temporary filler. Final fill per 26984 step 6 with slow WS fill, 3.9 L reference only, directly verify 0–10 mm below lip; wait 30 s and recheck/repeat if low. Temporarily reinstall old filler gasket before final inspection. Capacity not total fluid consumed.",
+      "phase": "measurement",
+      "id": "T-TRANS-FLUID-P01-STEP-04",
+      "component_id": "T-TRANS-FLUID-C01",
+      "location": "P710 hybrid transaxle filler GTY769610, drain GTY745432, direct level GTY769368/GTY762052; not engine or coolant ports.",
+      "source_ids": [
+        "T-OFFLINE-26984"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [
+        "T-TRANS-FLUID-SPEC-1",
+        "T-TRANS-FLUID-SPEC-2",
+        "T-TRANS-FLUID-SPEC-5"
+      ],
+      "photo_requirement_ids": [
+        "T-TRANS-FLUID-PHOTO-DETAIL1",
+        "T-TRANS-FLUID-PHOTO-DETAIL2",
+        "T-TRANS-FLUID-PHOTO-DETAIL3",
+        "T-TRANS-FLUID-PHOTO-DRAIN",
+        "T-TRANS-FLUID-PHOTO-FILL"
+      ],
+      "tool": "10 mm hex, calibrated torque wrench, level lift and ATF equipment; see tool plan",
+      "completion_check": "Record actual action/result; do not advance without prerequisite or specified result.",
+      "prerequisites": [
+        "T-LIFT"
+      ],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-TRANS-FLUID-P01-STEP-01",
+      "photo_link_scope": "operation-level candidate links",
+      "specific_evidence_ids": [
+        "T-OFFLINE-26984"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-26984",
+          "section": "Adjustment step 6 GTY769368",
+          "finding": "Remove temporary filler, slowly add WS until direct 0–10 mm, 3.9 L reference, wait 30 s and recheck, temporarily reinstall old gasket before inspection."
+        }
+      ]
+    },
+    {
+      "action": "Final 26991 inspection: remove temporary filler, confirm direct level 0–10 mm on level lift; new filler gasket, 50 N·m, check leaks, restore covers. After safe driving repeat level check on approved level lift OFF; new filler gasket 50 N·m, check leaks and restore panels; if low find leaks and correct before adding. Record all cycles and post-drive check.",
+      "phase": "verification",
+      "id": "T-TRANS-FLUID-P01-STEP-04-02",
+      "component_id": "T-TRANS-FLUID-C01",
+      "location": "P710 hybrid transaxle filler GTY769610, drain GTY745432, direct level GTY769368/GTY762052; not engine or coolant ports.",
+      "source_ids": [
+        "T-OFFLINE-26991",
+        "T-OFFLINE-24639"
+      ],
+      "source_granularity": "B12 exact routine article and applicable diagrams reviewed.",
+      "specification_ids": [
+        "T-TRANS-FLUID-SPEC-4",
+        "T-TRANS-FLUID-SPEC-5"
+      ],
+      "photo_requirement_ids": [
+        "T-TRANS-FLUID-PHOTO-DETAIL1",
+        "T-TRANS-FLUID-PHOTO-DETAIL2",
+        "T-TRANS-FLUID-PHOTO-DETAIL3",
+        "T-TRANS-FLUID-PHOTO-DRAIN",
+        "T-TRANS-FLUID-PHOTO-FILL"
+      ],
+      "tool": "10 mm hex, calibrated torque wrench, level lift and ATF equipment; see tool plan",
+      "completion_check": "Required final verification and actual completion recorded.",
+      "prerequisites": [
+        "T-LIFT"
+      ],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-TRANS-FLUID-P01-STEP-01",
+      "photo_link_scope": "operation-level candidate links",
+      "specific_evidence_ids": [
+        "T-OFFLINE-26991",
+        "T-OFFLINE-24639"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-26991",
+          "section": "On-vehicle inspection GTY762052",
+          "finding": "Level directly 0–10 mm, new filler gasket 50 N·m, leak inspection and restore panels; recheck after driving if fluid replaced or added."
+        },
+        {
+          "source_id": "T-OFFLINE-24639",
+          "section": "Replacement GTY769610/GTY745432/GTY769368",
+          "finding": "Level lift within ±1° fore/aft, 10 mm hex plugs, old gaskets only temporary, ATF WS 0–10 mm from lip, lower and 30 s READY inspection-mode idle; repeat, final third drain with new gasket 50 N·m."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY",
+    "SHARED-WASTE"
+  ],
+  "tool_plan": {
+    "required": [
+      "Level approved support",
+      "10 mm hex socket",
+      "Torque wrench covering 50 N·m",
+      "Dedicated clean fluid pump/nozzle",
+      "Toyota ATF WS",
+      "Millimeter level gauge",
+      "Drain pan with capacity for each drain, separate closed waste containers",
+      "New final drain and filler gaskets",
+      "Enough ATF WS for two intermediate fills and final fill; 3.9 L is not total purchase quantity",
+      "Additional new filler gasket for required post-drive level recheck"
+    ],
+    "optional": [
+      "Graduated container"
+    ],
+    "formal_measurement_only": [
+      "Qualified lift if level support not available"
+    ],
+    "verify_on_vehicle": [
+      "Actual build-specific access, gasket fit and approved level lift."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "T-TRANS-FLUID-PHOTO-ACCESS",
+    "T-TRANS-FLUID-PHOTO-ACTION",
+    "T-TRANS-FLUID-PHOTO-DETAIL1",
+    "T-TRANS-FLUID-PHOTO-DETAIL2",
+    "T-TRANS-FLUID-PHOTO-DETAIL3",
+    "T-TRANS-FLUID-PHOTO-DRAIN",
+    "T-TRANS-FLUID-PHOTO-FILL",
+    "T-TRANS-FLUID-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Correct ATF WS, level 0–10 mm below lower lip on level vehicle, dry plugs.",
+    "developing_or_attention": "Unexpected amount or recurring seepage: inspect.",
+    "stop_or_professional": "Wrong fluid, unidentified plug, uncertain level or damaged threads: stop.",
+    "misleading_appearances": "Drain quantity is not final level; splash at filler can falsely imply full.",
+    "inspection_limitations": "Qualified service on verified level lift with safe lowering/re-lifting and inspection-mode engine operation. Actual build/cover and gasket fitment required.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "fluid",
+      "quantity_l",
+      "level_mm_below_lip",
+      "drain_torque",
+      "fill_torque",
+      "post_drive_recheck"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Confirm level vehicle, safely supported, OFF. Remove both front wheel opening extension pads and No.1/No.2 engine undercovers per applicable build date. Identify P710 filler/drain from OEM diagram; use 10 mm hex socket.",
+      "phase": "action",
+      "id": "T-TRANS-FLUID-P01-STEP-01",
+      "component_id": "T-TRANS-FLUID-C01",
+      "location": "P710 hybrid transaxle at engine side, undercovers; confirm exact plug drawings.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-AT",
+        "GEN",
+        "T-OFFLINE-23569",
+        "T-OFFLINE-23570",
+        "T-OFFLINE-23571",
+        "T-OFFLINE-23572",
+        "T-OFFLINE-24639",
+        "T-AT-I"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Remove filler and gasket first; remove drain and gasket, drain fluid. Fit new drain gasket, torque 50 N·m. Temporarily reuse filler gasket only for interim check.",
+      "phase": "action",
+      "id": "T-TRANS-FLUID-P01-STEP-02",
+      "component_id": "T-TRANS-FLUID-C01",
+      "location": "P710 hybrid transaxle at engine side, undercovers; confirm exact plug drawings.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-AT",
+        "GEN",
+        "T-OFFLINE-23569",
+        "T-OFFLINE-23570",
+        "T-OFFLINE-23571",
+        "T-OFFLINE-23572",
+        "T-OFFLINE-24639",
+        "T-AT-I"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Fill slowly with Toyota Genuine ATF WS, nozzle fully inserted to prevent splashback. Reference 3.9 L, direct level 0–10 mm below filler lower lip. Wait 30 seconds for level to settle and measure again; do not fill by volume alone.",
+      "phase": "action",
+      "id": "T-TRANS-FLUID-P01-STEP-03",
+      "component_id": "T-TRANS-FLUID-C01",
+      "location": "P710 hybrid transaxle at engine side, undercovers; confirm exact plug drawings.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-AT",
+        "GEN",
+        "T-OFFLINE-23569",
+        "T-OFFLINE-23570",
+        "T-OFFLINE-23571",
+        "T-OFFLINE-23572",
+        "T-OFFLINE-24639",
+        "T-AT-I"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Install filler with new gasket at 50 N·m, check leaks and restore panels. After driving, recheck level with vehicle level and install fresh gasket if opened.",
+      "phase": "action",
+      "id": "T-TRANS-FLUID-P01-STEP-04",
+      "component_id": "T-TRANS-FLUID-C01",
+      "location": "P710 hybrid transaxle at engine side, undercovers; confirm exact plug drawings.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-AT",
+        "GEN",
+        "T-OFFLINE-23569",
+        "T-OFFLINE-23570",
+        "T-OFFLINE-23571",
+        "T-OFFLINE-23572",
+        "T-OFFLINE-24639",
+        "T-AT-I"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "fluid",
+    "quantity_l",
+    "level_mm_below_lip",
+    "drain_torque",
+    "fill_torque",
+    "post_drive_recheck",
+    "interim_cycles_completed",
+    "tilt_degrees",
+    "inspection_mode_cycle_seconds",
+    "total_atf_used_l",
+    "post_drive_level_mm"
+  ],
+  "superseded_single_drain_adjustment_steps": [
+    {
+      "action": "Vehicle OFF on verified level lift/support. Remove front wheel opening extension pads and No.1/No.2 engine undercovers per build-date branch; identify P710 filler and drain by OEM diagrams, not appearance alone.",
+      "phase": "action",
+      "id": "T-TRANS-FLUID-P01-STEP-01",
+      "component_id": "T-TRANS-FLUID-C01",
+      "location": "P710 hybrid transaxle at engine side, undercovers; confirm exact plug drawings.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-AT",
+        "GEN",
+        "T-OFFLINE-23569",
+        "T-OFFLINE-23570",
+        "T-OFFLINE-23571",
+        "T-OFFLINE-23572",
+        "T-OFFLINE-24639",
+        "T-AT-I"
+      ],
+      "source_granularity": "operation source references; action-specific interpretation/editorial detail not separately factory-verified",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-TRANS-FLUID-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action"
+    },
+    {
+      "action": "Fit 10 mm internal hex tool fully in each plug; stop if plug identity or access uncertain.",
+      "phase": "action",
+      "id": "T-TRANS-FLUID-P01-STEP-01-02",
+      "component_id": "T-TRANS-FLUID-C01",
+      "location": "P710 hybrid transaxle at engine side, undercovers; confirm exact plug drawings.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-AT",
+        "GEN",
+        "T-OFFLINE-23569",
+        "T-OFFLINE-23570",
+        "T-OFFLINE-23571",
+        "T-OFFLINE-23572",
+        "T-OFFLINE-24639",
+        "T-AT-I"
+      ],
+      "source_granularity": "operation source references; action-specific interpretation/editorial detail not separately factory-verified",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-TRANS-FLUID-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action"
+    },
+    {
+      "action": "Remove filler first and confirm it can be opened. Then place pan and remove drain plug/gasket; collect fluid for disposal.",
+      "phase": "action",
+      "id": "T-TRANS-FLUID-P01-STEP-02",
+      "component_id": "T-TRANS-FLUID-C01",
+      "location": "P710 hybrid transaxle at engine side, undercovers; confirm exact plug drawings.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-AT",
+        "GEN",
+        "T-OFFLINE-23569",
+        "T-OFFLINE-23570",
+        "T-OFFLINE-23571",
+        "T-OFFLINE-23572",
+        "T-OFFLINE-24639",
+        "T-AT-I"
+      ],
+      "source_granularity": "operation source references; action-specific interpretation/editorial detail not separately factory-verified",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-TRANS-FLUID-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action"
+    },
+    {
+      "action": "Install drain plug with new gasket, hand-start then torque 50 N·m. Retain filler gasket only for temporary check, not final installation.",
+      "phase": "action",
+      "id": "T-TRANS-FLUID-P01-STEP-02-02",
+      "component_id": "T-TRANS-FLUID-C01",
+      "location": "P710 hybrid transaxle at engine side, undercovers; confirm exact plug drawings.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-AT",
+        "GEN",
+        "T-OFFLINE-23569",
+        "T-OFFLINE-23570",
+        "T-OFFLINE-23571",
+        "T-OFFLINE-23572",
+        "T-OFFLINE-24639",
+        "T-AT-I"
+      ],
+      "source_granularity": "specific numeric/sequence evidence linked; explanatory details may be general guidance",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-TRANS-FLUID-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "T-AT"
+      ]
+    },
+    {
+      "action": "Use clean dedicated nozzle fully inserted into filler and slowly add Toyota Genuine ATF WS. Reference 3.9 L; do not set level by amount alone.",
+      "phase": "action",
+      "id": "T-TRANS-FLUID-P01-STEP-03",
+      "component_id": "T-TRANS-FLUID-C01",
+      "location": "P710 hybrid transaxle at engine side, undercovers; confirm exact plug drawings.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-AT",
+        "GEN",
+        "T-OFFLINE-23569",
+        "T-OFFLINE-23570",
+        "T-OFFLINE-23571",
+        "T-OFFLINE-23572",
+        "T-OFFLINE-24639",
+        "T-AT-I"
+      ],
+      "source_granularity": "operation source references; action-specific interpretation/editorial detail not separately factory-verified",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-TRANS-FLUID-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action"
+    },
+    {
+      "action": "On level vehicle, measure fluid surface 0–10 mm below lower lip of filler opening. Wait 30 seconds for level to settle and recheck; correct level before closing.",
+      "phase": "action",
+      "id": "T-TRANS-FLUID-P01-STEP-03-02",
+      "component_id": "T-TRANS-FLUID-C01",
+      "location": "P710 hybrid transaxle at engine side, undercovers; confirm exact plug drawings.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-AT",
+        "GEN",
+        "T-OFFLINE-23569",
+        "T-OFFLINE-23570",
+        "T-OFFLINE-23571",
+        "T-OFFLINE-23572",
+        "T-OFFLINE-24639",
+        "T-AT-I"
+      ],
+      "source_granularity": "specific numeric/sequence evidence linked; explanatory details may be general guidance",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-TRANS-FLUID-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "T-AT-I"
+      ]
+    },
+    {
+      "action": "Fit fresh filler gasket and torque 50 N·m; inspect for leaks and restore panels. Factory calls for post-drive level recheck with vehicle level; use new gasket again if opened. Record quantity and actual measured level.",
+      "phase": "action",
+      "id": "T-TRANS-FLUID-P01-STEP-04",
+      "component_id": "T-TRANS-FLUID-C01",
+      "location": "P710 hybrid transaxle at engine side, undercovers; confirm exact plug drawings.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-AT",
+        "GEN",
+        "T-OFFLINE-23569",
+        "T-OFFLINE-23570",
+        "T-OFFLINE-23571",
+        "T-OFFLINE-23572",
+        "T-OFFLINE-24639",
+        "T-AT-I"
+      ],
+      "source_granularity": "specific numeric/sequence evidence linked; explanatory details may be general guidance",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-TRANS-FLUID-P01-STEP-04",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "T-AT"
+      ]
+    }
+  ],
+  "service_paths": {
+    "owner": "Understand service and record invoice; do not attempt without verified level lift and safe factory inspection-mode capability.",
+    "professional": "Perform all repeated replacement cycles per 24639, final adjustment and inspection per 26984/26991."
+  },
+  "measurement_plan": {
+    "instrument": "Millimeter depth/level reference at filler lip; tilt measurement suitable for lift",
+    "setup": "Qualified level lift, power OFF; ±1° fore/aft max during replacement",
+    "placement_and_technique": "Use exact filler opening, nozzle fully inserted and slow fill; check fluid surface relative to lower lip, settle 30 seconds and repeat. Recheck after driving with fresh filler gasket.",
+    "record_individually": "Each cycle added/drained quantity, final mm below lip, post-drive level",
+    "interpretation": "0–10 mm below filler lip; 3.9 L final reference only, not total replacement consumption.",
+    "measurement_errors": "Splashback, tilted vehicle, relying on capacity instead of actual level",
+    "source_ids": [
+      "T-OFFLINE-24639",
+      "T-OFFLINE-26984",
+      "T-OFFLINE-26991"
+    ],
+    "owner_path": "Qualified service unless verified repeated lift and inspection-mode setup."
+  },
+  "completion_pass_status": "B12 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "fluid",
+      "quantity_l",
+      "level_mm_below_lip",
+      "drain_torque",
+      "fill_torque",
+      "post_drive_recheck",
+      "interim_cycles_completed",
+      "tilt_degrees",
+      "inspection_mode_cycle_seconds",
+      "total_atf_used_l",
+      "post_drive_level_mm"
+    ],
+    "required_outcome": "Actual specified fluid/level/condition, complete required sequence, checks and applicable reset; no nominal-volume-only completion.",
+    "final_checks": [
+      "Final 26991 inspection: remove temporary filler, confirm direct level 0–10 mm on level lift; new filler gasket, 50 N·m, check leaks, restore covers. After safe driving repeat level check on approved level lift OFF; new filler gasket 50 N·m, check leaks and restore panels; if low find leaks and correct before adding. Record all cycles and post-drive check."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "T-TRANS-FLUID-P01-STEP-01",
+      "T-TRANS-FLUID-P01-STEP-02",
+      "T-TRANS-FLUID-P01-STEP-02-02",
+      "T-TRANS-FLUID-P01-STEP-02-03",
+      "T-TRANS-FLUID-P01-STEP-03",
+      "T-TRANS-FLUID-P01-STEP-03-02",
+      "T-TRANS-FLUID-P01-STEP-04",
+      "T-TRANS-FLUID-P01-STEP-04-02"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

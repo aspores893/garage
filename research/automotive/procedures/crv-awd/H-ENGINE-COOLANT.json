@@ -1,0 +1,461 @@
+{
+  "title": "Engine coolant replacement",
+  "group": 4,
+  "location": "1.5L expansion tank, radiator drain plug GHH426653 and distinct cylinder block bolt GHH426654 (not other engine bolts).",
+  "tools": "Honda Type 2 premix; Drain pan >6.3 L; New block drain washer; Torque wrench covering 80 N·m; Fitting drain/access tools; Clean funnel. Formal: Qualified bleeding/leak evaluation if circulation abnormal",
+  "steps": [
+    "Fully cold: remove expansion tank cap. Identify radiator drain and cylinder block drain by factory figures.",
+    "Drain radiator, block and expansion tank (factory links expansion tank removal/access method). Fit new block drain washer B, torque bolt A 80 N·m per GHH426654; close radiator drain plug securely. Restore tank and any access components.",
+    "Confirm actual cooler valve body configuration: 6.3 L with, 6.2 L without, 7.6 L overhaul not refill. Owner 6.19 L reference. Fill tank MAX with Honda Long Life Type 2 50/50 in normal US climate; no water. If regularly below -30°C/-22°F, use qualified exact factory 60% branch, not guessed dilution.",
+    "With tank cap loosely installed per factory, run engine outdoors A/C OFF until fan comes on at least twice. Stay clear of fans and hot components; stop if overheating.",
+    "Switch engine OFF; allow safe cooling before opening cap and adjust with correct coolant to MAX if needed. Secure cap, restart outdoors and check leaks, then OFF and cool.",
+    "Verify final cold level and dry joints, fan cycles, no overheat; dispose and record actual amount/configuration. Code 5 reset on gauge only if indicated; off-cycle HDS individual item reset. No release with incomplete bleed or leak."
+  ],
+  "acceptable": "Stable cold level, normal temperature",
+  "developing": "Repeated level drop or air noises",
+  "stop": "Overheating, steam, unstable temperature, loss of coolant; stop",
+  "measurement": "6.2/6.3 L depending on cooler valve; 80 N·m block drain.",
+  "unresolved": "Qualified access to radiator/block and expansion tank; actual cooler valve body and washer fitment; safe bleed and leak check, no hot cap.",
+  "kind": "replacement",
+  "suitability": "Qualified access to radiator/block and expansion tank; actual cooler valve body and washer fitment; safe bleed and leak check, no hot cap.",
+  "consumables": "Specified coolant premix; applicable seals",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "H-ENGINE-COOLANT-P01",
+  "operation_id": "H-ENGINE-COOLANT",
+  "component_id": "H-ENGINE-COOLANT-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "H-OM",
+    "GEN",
+    "H-OM-TEXT",
+    "H-ENGINE",
+    "H-OFFLINE-20323",
+    "BASE"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-20323. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B11_completed_with_external_dependencies",
+  "execution_readiness": "advanced_professional_recommended",
+  "schedule": {
+    "codes": [
+      "5"
+    ],
+    "has_exception": false,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "US Maintenance Minder 5; off-cycle HDS individual item reset if service not indicated."
+  },
+  "purpose": "Engine coolant replacement to maintain intended function and document condition or completed service.",
+  "preparation": "Fully cold cooling system, exact circuit/drain diagram, specified premix, safe catch and verified fill/bleed path.",
+  "final_checks": [
+    "Verify final cold level and dry joints, fan cycles, no overheat; dispose and record actual amount/configuration. Code 5 reset on gauge only if indicated; off-cycle HDS individual item reset. No release with incomplete bleed or leak."
+  ],
+  "common_mistakes": [
+    "Opening pressurized cap",
+    "treating nominal system capacity as drain quantity",
+    "incomplete bleeding."
+  ],
+  "specification_ids": [
+    "H-ENGINE-COOLANT-SPEC-1",
+    "H-ENGINE-COOLANT-SPEC-2",
+    "H-ENGINE-COOLANT-SPEC-3",
+    "H-ENGINE-COOLANT-SPEC-4",
+    "H-ENGINE-COOLANT-SPEC-5"
+  ],
+  "inspection_criteria_id": "H-ENGINE-COOLANT-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Fully cold: remove expansion tank cap. Identify radiator drain and cylinder block drain by factory figures.",
+      "phase": "action",
+      "id": "H-ENGINE-COOLANT-P01-STEP-01",
+      "component_id": "H-ENGINE-COOLANT-C01",
+      "location": "1.5L expansion tank, radiator drain plug GHH426653 and distinct cylinder block bolt GHH426654 (not other engine bolts).",
+      "source_ids": [
+        "H-OFFLINE-20323",
+        "H-OM"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance if prerequisites or specified result absent.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-ENGINE-COOLANT-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20323",
+          "section": "1.5L coolant replacement GHH426652–655",
+          "finding": "Cold drain radiator/block/expansion tank; new block washer and 80 N·m shown in GHH426654; 6.3 L with/6.2 without cooler valve body (includes tank); 7.6 overhaul; Type2 50/50 normal, documented very cold branch; fan twice with AC off, secure cap restart leak check; gauge/HDS reset path."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp582–583,655",
+          "finding": "Type 2 premix, cold MAX/MIN, no additives; published 6.19 L reference; cold cap safety."
+        }
+      ]
+    },
+    {
+      "action": "Drain radiator, block and expansion tank (factory links expansion tank removal/access method). Fit new block drain washer B, torque bolt A 80 N·m per GHH426654; close radiator drain plug securely. Restore tank and any access components.",
+      "phase": "action",
+      "id": "H-ENGINE-COOLANT-P01-STEP-01-02",
+      "component_id": "H-ENGINE-COOLANT-C01",
+      "location": "1.5L expansion tank, radiator drain plug GHH426653 and distinct cylinder block bolt GHH426654 (not other engine bolts).",
+      "source_ids": [
+        "H-OFFLINE-20323"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [
+        "H-ENGINE-COOLANT-SPEC-4"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Drain pan, new washer, torque wrench",
+      "completion_check": "Record actual action/result; do not advance if prerequisites or specified result absent.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-ENGINE-COOLANT-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-20323"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20323",
+          "section": "1.5L coolant replacement GHH426652–655",
+          "finding": "Cold drain radiator/block/expansion tank; new block washer and 80 N·m shown in GHH426654; 6.3 L with/6.2 without cooler valve body (includes tank); 7.6 overhaul; Type2 50/50 normal, documented very cold branch; fan twice with AC off, secure cap restart leak check; gauge/HDS reset path."
+        }
+      ]
+    },
+    {
+      "action": "Confirm actual cooler valve body configuration: 6.3 L with, 6.2 L without, 7.6 L overhaul not refill. Owner 6.19 L reference. Fill tank MAX with Honda Long Life Type 2 50/50 in normal US climate; no water. If regularly below -30°C/-22°F, use qualified exact factory 60% branch, not guessed dilution.",
+      "phase": "action",
+      "id": "H-ENGINE-COOLANT-P01-STEP-02",
+      "component_id": "H-ENGINE-COOLANT-C01",
+      "location": "1.5L expansion tank, radiator drain plug GHH426653 and distinct cylinder block bolt GHH426654 (not other engine bolts).",
+      "source_ids": [
+        "H-OFFLINE-20323",
+        "H-OM"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [
+        "H-ENGINE-COOLANT-SPEC-1",
+        "H-ENGINE-COOLANT-SPEC-2",
+        "H-ENGINE-COOLANT-SPEC-3",
+        "H-ENGINE-COOLANT-SPEC-5"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Correct Type 2 coolant",
+      "completion_check": "Record actual action/result; do not advance if prerequisites or specified result absent.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-ENGINE-COOLANT-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-20323"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20323",
+          "section": "1.5L coolant replacement GHH426652–655",
+          "finding": "Cold drain radiator/block/expansion tank; new block washer and 80 N·m shown in GHH426654; 6.3 L with/6.2 without cooler valve body (includes tank); 7.6 overhaul; Type2 50/50 normal, documented very cold branch; fan twice with AC off, secure cap restart leak check; gauge/HDS reset path."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp582–583,655",
+          "finding": "Type 2 premix, cold MAX/MIN, no additives; published 6.19 L reference; cold cap safety."
+        }
+      ]
+    },
+    {
+      "action": "With tank cap loosely installed per factory, run engine outdoors A/C OFF until fan comes on at least twice. Stay clear of fans and hot components; stop if overheating.",
+      "phase": "action",
+      "id": "H-ENGINE-COOLANT-P01-STEP-03",
+      "component_id": "H-ENGINE-COOLANT-C01",
+      "location": "1.5L expansion tank, radiator drain plug GHH426653 and distinct cylinder block bolt GHH426654 (not other engine bolts).",
+      "source_ids": [
+        "H-OFFLINE-20323"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance if prerequisites or specified result absent.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-ENGINE-COOLANT-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "specific_evidence_ids": [
+        "H-OFFLINE-20323"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20323",
+          "section": "1.5L coolant replacement GHH426652–655",
+          "finding": "Cold drain radiator/block/expansion tank; new block washer and 80 N·m shown in GHH426654; 6.3 L with/6.2 without cooler valve body (includes tank); 7.6 overhaul; Type2 50/50 normal, documented very cold branch; fan twice with AC off, secure cap restart leak check; gauge/HDS reset path."
+        }
+      ]
+    },
+    {
+      "action": "Switch engine OFF; allow safe cooling before opening cap and adjust with correct coolant to MAX if needed. Secure cap, restart outdoors and check leaks, then OFF and cool.",
+      "phase": "action",
+      "id": "H-ENGINE-COOLANT-P01-STEP-03-02",
+      "component_id": "H-ENGINE-COOLANT-C01",
+      "location": "1.5L expansion tank, radiator drain plug GHH426653 and distinct cylinder block bolt GHH426654 (not other engine bolts).",
+      "source_ids": [
+        "H-OFFLINE-20323",
+        "H-OM"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action/result; do not advance if prerequisites or specified result absent.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-ENGINE-COOLANT-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20323",
+          "section": "1.5L coolant replacement GHH426652–655",
+          "finding": "Cold drain radiator/block/expansion tank; new block washer and 80 N·m shown in GHH426654; 6.3 L with/6.2 without cooler valve body (includes tank); 7.6 overhaul; Type2 50/50 normal, documented very cold branch; fan twice with AC off, secure cap restart leak check; gauge/HDS reset path."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp582–583,655",
+          "finding": "Type 2 premix, cold MAX/MIN, no additives; published 6.19 L reference; cold cap safety."
+        }
+      ]
+    },
+    {
+      "action": "Verify final cold level and dry joints, fan cycles, no overheat; dispose and record actual amount/configuration. Code 5 reset on gauge only if indicated; off-cycle HDS individual item reset. No release with incomplete bleed or leak.",
+      "phase": "action",
+      "id": "H-ENGINE-COOLANT-P01-STEP-04",
+      "component_id": "H-ENGINE-COOLANT-C01",
+      "location": "1.5L expansion tank, radiator drain plug GHH426653 and distinct cylinder block bolt GHH426654 (not other engine bolts).",
+      "source_ids": [
+        "H-OFFLINE-20323",
+        "H-MM"
+      ],
+      "source_granularity": "B11 exact routine article/figure reopened; qualified workflow/safety checks explicit.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Required final verification and actual completion recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "H-ENGINE-COOLANT-P01-STEP-04",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20323",
+          "section": "1.5L coolant replacement GHH426652–655",
+          "finding": "Cold drain radiator/block/expansion tank; new block washer and 80 N·m shown in GHH426654; 6.3 L with/6.2 without cooler valve body (includes tank); 7.6 overhaul; Type2 50/50 normal, documented very cold branch; fan twice with AC off, secure cap restart leak check; gauge/HDS reset path."
+        },
+        {
+          "source_id": "H-MM",
+          "section": "US codes 5 and 7, footnote 5",
+          "finding": "Coolant code 5; brake fluid code 7 or every 3 years if no message more than 36 months since item 7 reset."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY",
+    "SHARED-WASTE"
+  ],
+  "tool_plan": {
+    "required": [
+      "Honda Type 2 premix",
+      "Drain pan >6.3 L",
+      "New block drain washer",
+      "Torque wrench covering 80 N·m",
+      "Fitting drain/access tools",
+      "Clean funnel"
+    ],
+    "optional": [
+      "Graduated container",
+      "Spill mat"
+    ],
+    "formal_measurement_only": [
+      "Qualified bleeding/leak evaluation if circulation abnormal"
+    ],
+    "verify_on_vehicle": [
+      "Actual cooler valve body configuration, block washer, and safe tank/drain access."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "H-ENGINE-COOLANT-PHOTO-ACCESS",
+    "H-ENGINE-COOLANT-PHOTO-ACTION",
+    "H-ENGINE-COOLANT-PHOTO-BLOCK-DRAIN",
+    "H-ENGINE-COOLANT-PHOTO-DETAIL1",
+    "H-ENGINE-COOLANT-PHOTO-DETAIL2",
+    "H-ENGINE-COOLANT-PHOTO-DETAIL3",
+    "H-ENGINE-COOLANT-PHOTO-DRAIN",
+    "H-ENGINE-COOLANT-PHOTO-FILL",
+    "H-ENGINE-COOLANT-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Specified Type 2, correct cold level, fan cycles verified, dry joints.",
+    "developing_or_attention": "Recurring loss, residue or incomplete air purge: technician.",
+    "stop_or_professional": "Overheating, active leak or no circulation: stop engine, do not drive.",
+    "misleading_appearances": "Warm tank level may be higher than cold; color not chemistry proof.",
+    "inspection_limitations": "Qualified access to radiator/block and expansion tank; actual cooler valve body and washer fitment; safe bleed and leak check, no hot cap.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "product",
+      "cooler_valve_body",
+      "quantity_l",
+      "fan_cycles",
+      "cold_level",
+      "leak"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Start fully cold, never open hot expansion tank cap. Identify radiator drain and engine block drain from exact diagrams. Drain radiator, block and expansion tank into clean disposal container. Fit new block drain washer; torque 80 N·m; close radiator drain securely.",
+      "phase": "action",
+      "id": "H-ENGINE-COOLANT-P01-STEP-01",
+      "component_id": "H-ENGINE-COOLANT-C01",
+      "location": "Pressurized coolant expansion tank, radiator lower drain, cylinder block drain; 1.5 turbo cooling circuit.",
+      "source_ids": [
+        "H-MM",
+        "H-OM",
+        "GEN",
+        "H-OM-TEXT",
+        "H-ENGINE",
+        "H-OFFLINE-20323",
+        "BASE"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Fill expansion tank to MAX using Honda Type 2 premix (normal US climate). Factory change quantity 6.3 L with cooler valve body or 6.2 L without; 7.6 L overhaul. Confirm configuration and do not overfill.",
+      "phase": "action",
+      "id": "H-ENGINE-COOLANT-P01-STEP-02",
+      "component_id": "H-ENGINE-COOLANT-C01",
+      "location": "Pressurized coolant expansion tank, radiator lower drain, cylinder block drain; 1.5 turbo cooling circuit.",
+      "source_ids": [
+        "H-MM",
+        "H-OM",
+        "GEN",
+        "H-OM-TEXT",
+        "H-ENGINE",
+        "H-OFFLINE-20323",
+        "BASE"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Install expansion cap loosely and run engine outdoors with A/C off until fan has operated at least twice. Stop; allow safe cooling before opening cap, check tank and top up as needed. Secure cap, restart and check for leaks.",
+      "phase": "action",
+      "id": "H-ENGINE-COOLANT-P01-STEP-03",
+      "component_id": "H-ENGINE-COOLANT-C01",
+      "location": "Pressurized coolant expansion tank, radiator lower drain, cylinder block drain; 1.5 turbo cooling circuit.",
+      "source_ids": [
+        "H-MM",
+        "H-OM",
+        "GEN",
+        "H-OM-TEXT",
+        "H-ENGINE",
+        "H-OFFLINE-20323",
+        "BASE"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Stop for overheating, no circulation, persistent level loss or leaks. Recheck cold level, clean spills, document/reset code 5 only on completion.",
+      "phase": "action",
+      "id": "H-ENGINE-COOLANT-P01-STEP-04",
+      "component_id": "H-ENGINE-COOLANT-C01",
+      "location": "Pressurized coolant expansion tank, radiator lower drain, cylinder block drain; 1.5 turbo cooling circuit.",
+      "source_ids": [
+        "H-MM",
+        "H-OM",
+        "GEN",
+        "H-OM-TEXT",
+        "H-ENGINE",
+        "H-OFFLINE-20323",
+        "BASE"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "product",
+    "cooler_valve_body",
+    "quantity_l",
+    "fan_cycles",
+    "cold_level",
+    "leak"
+  ],
+  "completion_pass_status": "B11 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "product",
+      "cooler_valve_body",
+      "quantity_l",
+      "fan_cycles",
+      "cold_level",
+      "leak"
+    ],
+    "required_outcome": "All specified drain/refill, bleed, actual required final leak/condition checks and qualified gate satisfied; no reset before completion.",
+    "final_checks": [
+      "Verify final cold level and dry joints, fan cycles, no overheat; dispose and record actual amount/configuration. Code 5 reset on gauge only if indicated; off-cycle HDS individual item reset. No release with incomplete bleed or leak."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "H-ENGINE-COOLANT-P01-STEP-01-02",
+      "H-ENGINE-COOLANT-P01-STEP-02"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

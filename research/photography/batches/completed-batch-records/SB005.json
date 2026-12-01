@@ -1,0 +1,182 @@
+{
+  "id": "SB005",
+  "subject": "Brake pad and friction surface measurement",
+  "applicability": "Universal measurement; fitted axle geometry only when needed",
+  "requirement_ids": [
+    "T-CALIPER-PHOTO-DETAIL1"
+  ],
+  "status": "Verified — targeted pass complete",
+  "items": [
+    {
+      "requirement_id": "T-CALIPER-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Separate general boot, hose junction and removed rear caliper views; exact installed junction and housing not shown.",
+      "initial_batch_id": "PB012",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Removed compatible assembly and universal boot/junction photographs available; stock installed EPB housing, pad abutments and junction context remain unverified.",
+      "added_reference_ids": [
+        "PR0390"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-CALIPER-PHOTO-DETAIL1",
+        "batch_id": "PB012",
+        "priority": "P1",
+        "operation_id": "T-CALIPER",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Caliper housing, visible slide boot and hose junction",
+              "At wheel hub, caliper body, slide pin bellows, pad abutments, rear EPB actuator"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-CALIPER.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0099",
+              "PR0103",
+              "PR0105"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0099: Actual displayed image inspected 2026-12-01: Black intact-looking accordion bellows around smooth guide pin, pin extended from housing.",
+              "PR0103: Actual displayed image inspected 2026-12-01: Caliper casting with hose/fitting entering below and bleeder above; connection in close view.",
+              "PR0105: Actual displayed image inspected 2026-12-01: ADVICS-marked removed caliper, accordion boots, hose port and black actuator."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "PR0099: Black intact-looking accordion bellows around smooth guide pin, pin extended from housing.",
+              "PR0103: Caliper casting with hose/fitting entering below and bleeder above; connection in close view.",
+              "PR0105: ADVICS-marked removed caliper, accordion boots, hose port and black actuator."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0099: Portable passenger-car component condition/measurement; no exact fitment claim.",
+              "PR0103: Portable passenger-car component condition/measurement; no exact fitment claim.",
+              "PR0105: Portable passenger-car component condition/measurement; no exact fitment claim.",
+              "Separate general boot, hose junction and removed rear caliper views; exact installed junction and housing not shown."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0099: Black intact-looking accordion bellows around smooth guide pin, pin extended from housing.",
+              "PR0103: Caliper casting with hose/fitting entering below and bleeder above; connection in close view.",
+              "PR0105: ADVICS-marked removed caliper, accordion boots, hose port and black actuator.",
+              "Separate general boot, hose junction and removed rear caliper views; exact installed junction and housing not shown."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed visual sufficient for stated scope: PR0099",
+              "Displayed visual sufficient for stated scope: PR0103",
+              "Displayed visual sufficient for stated scope: PR0105"
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Separate general boot, hose junction and removed rear caliper views; exact installed junction and housing not shown."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0093",
+              "PS0096",
+              "PS0098"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://d3t0tbmlie281e.cloudfront.net/igi/oscaro/GdOTtoL5XhXRJlKH.medium",
+              "https://static.nhtsa.gov/odi/tsbs/2020/MC-10183963-0001.pdf — PDF page 3 lower photo",
+              "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/5xQAAOSw2qNnId5Y/%24_57.PNG?set_id=880000500F"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (2018 wheel-off front only; production change not resolved)",
+              "https://www.youtube.com/watch?v=RtyD-8lBCMI (thumbnail only)",
+              "https://static.nhtsa.gov/odi/tsbs/2020/MC-10183963-0001.pdf (pages 2–3 actual photos reviewed)",
+              "https://www.brakepartsinc.com/dam/jcr%3A6b698f68-b53d-4f91-804c-0b0a3103dece/Problems%20with%20Corrosion%20on%20Calipers.pdf (two mirror screenshot attempts failed, not accepted)",
+              "https://www.hondapartsnow.com/parts-list/2021-honda-cr_v--5dr_ex_awd_indiana-ka_cvt/chassis/rear_brake.html (part numbers checked)",
+              "https://teamghettoracing.com/mechanical/brakes/grease-sliding-caliper-pins/ (actual advanced corrosion photo)",
+              "https://www.lexusownersclub.co.uk/forum/topic/94687-seized-calipers/ (actual rust seat photo)",
+              "https://www.ebay.com/itm/395845925638 (used rear part photo, fitment not certain)",
+              "https://extreme-auto-parts.com/honda-crv-cr-v-rear-electric-brake-caliper-right-43018-txm-a02-oem-c008-19-21-2019-2020-2021-43018-tla-a01-c006 (removed rear assembly photo)"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0099",
+              "PR0103",
+              "PR0105"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Partially verified",
+            "evidence": [
+              "Partially covered",
+              "PR0099",
+              "PR0103",
+              "PR0105",
+              "Separate general boot, hose junction and removed rear caliper views; exact installed junction and housing not shown."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0103",
+          "PR0105",
+          "PR0099"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Hyundai 20-BR-002H brake caliper fluid inspection — https://static.nhtsa.gov/odi/tsbs/2020/MC-10183963-0001.pdf",
+          "2018–2024 Camry rear passenger caliper — https://www.ebay.com/itm/395845925638",
+          "https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html (2018 wheel-off front only; production change not resolved)",
+          "https://www.youtube.com/watch?v=RtyD-8lBCMI (thumbnail only)",
+          "https://static.nhtsa.gov/odi/tsbs/2020/MC-10183963-0001.pdf (pages 2–3 actual photos reviewed)",
+          "https://www.brakepartsinc.com/dam/jcr%3A6b698f68-b53d-4f91-804c-0b0a3103dece/Problems%20with%20Corrosion%20on%20Calipers.pdf (two mirror screenshot attempts failed, not accepted)",
+          "https://www.hondapartsnow.com/parts-list/2021-honda-cr_v--5dr_ex_awd_indiana-ka_cvt/chassis/rear_brake.html (part numbers checked)",
+          "https://teamghettoracing.com/mechanical/brakes/grease-sliding-caliper-pins/ (actual advanced corrosion photo)",
+          "https://www.lexusownersclub.co.uk/forum/topic/94687-seized-calipers/ (actual rust seat photo)",
+          "https://www.ebay.com/itm/395845925638 (used rear part photo, fitment not certain)",
+          "https://extreme-auto-parts.com/honda-crv-cr-v-rear-electric-brake-caliper-right-43018-txm-a02-oem-c008-19-21-2019-2020-2021-43018-tla-a01-c006 (removed rear assembly photo)"
+        ],
+        "remaining_gap": "Separate general boot, hose junction and removed rear caliper views; exact installed junction and housing not shown."
+      }
+    }
+  ],
+  "search_attempts": [
+    "OEM used caliper image visually inspected; full assembly shows hose and both boots but not mounting landmarks.",
+    "XV70 rear EPB factory exploded image inspected; Paul’s Travel Pictures donor is non-EPB (not transferable for EPB access). 2021 EPB video candidate logged; no inspected frames."
+  ],
+  "verification": {
+    "all_items_addressed": true,
+    "actual_visuals_reviewed": true,
+    "original_research_preserved": true,
+    "no_adequate_requirements_reopened": true,
+    "residual_gaps_preserved": true
+  }
+}

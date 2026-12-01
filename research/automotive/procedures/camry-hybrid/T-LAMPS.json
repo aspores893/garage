@@ -1,0 +1,313 @@
+{
+  "title": "Exterior lighting function",
+  "group": 6,
+  "location": "Front and rear fitted lamps including high/low, markers/parking/tail, turns/hazards, stop/center stop, reverse, license and fitted fog/DRL.",
+  "tools": "Vehicle controls; Helper or safe reflection. Formal: OEM headlamp aiming equipment only if formal adjustment needed",
+  "steps": [
+    "Park securely, use helper standing beside vehicle outside travel path or a safe reflection; check fitted high/low beam, parking/markers/tail, DRL/fog where applicable, turns/hazards one function at a time.",
+    "Driver seated, brake applied; observe stop/center and license lamps. For reverse lamps use secure stationary setup with brakes and chocks as applicable, no person behind vehicle; if safe activation cannot be established, defer to shop. Never use moving vehicle to test.",
+    "Record side/function and obvious lens damage, persistent water, dark/intermittent segments, grossly abnormal brightness or aim; visual assessment cannot certify photometric output or formal aiming.",
+    "Confirm actual bulb/LED type from owner manual and installed equipment; refer formal aim or LED assembly work as directed. No replacement or adjustment by guess."
+  ],
+  "acceptable": "All required lamps function",
+  "developing": "Fogging, intermittent light",
+  "stop": "Failed required lighting; correct before use",
+  "measurement": "Function and visible condition of each installed lamp; qualitative, no invented brightness limit.",
+  "unresolved": "Actual fitted lamps and controls; exact bulb/LED variant before any replacement.; Formal aim/brightness verification if required cannot be certified visually; qualified aim/evaluation for abnormal result.",
+  "kind": "owner_care",
+  "suitability": "beginner visual",
+  "consumables": "None for inspection",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "T-LAMPS-P01",
+  "operation_id": "T-LAMPS",
+  "component_id": "T-LAMPS-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OFFLINE-24603",
+    "T-OM"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: T-OFFLINE-24603. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B14_completed_with_external_dependencies",
+  "execution_readiness": "owner_function_check",
+  "schedule": "Toyota general owner light operation (T-OM p434); no separate fixed log interval.",
+  "purpose": "Exterior lighting function to maintain intended function and document condition or completed service.",
+  "preparation": "Park safely; use helper or reflection to view front/rear lamps.",
+  "final_checks": [
+    "Each applicable lamp observed and recorded; incomplete/failed lamp not counted as satisfactory; formal aim or brightness concern referred."
+  ],
+  "common_mistakes": [
+    "Assuming indicator means lamp actually lights",
+    "standing behind moving vehicle."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-LAMPS-I01",
+  "scope_class": "manufacturer_general_owner_care",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Park securely, use helper standing beside vehicle outside travel path or a safe reflection; check fitted high/low beam, parking/markers/tail, DRL/fog where applicable, turns/hazards one function at a time.",
+      "phase": "action",
+      "id": "T-LAMPS-P01-STEP-01",
+      "component_id": "T-LAMPS-C01",
+      "location": "Front and rear fitted lamps including high/low, markers/parking/tail, turns/hazards, stop/center stop, reverse, license and fitted fog/DRL.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Secure parked vehicle; helper clear of travel path; never stand behind vehicle during reverse test.",
+      "record_fields": [],
+      "legacy_step_id": "T-LAMPS-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp430,433–436",
+          "finding": "General maintenance including washer, battery connections, lights, fluid leakage and wipers; owner checks separate from fixed log."
+        },
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Lights and windshield wiper/washer",
+          "finding": "Proper illumination, flashing, brightness/aim; washer hits center of each wiping range; replace streaking blades as necessary."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp488–498",
+          "finding": "Actual bulb/LED variant; correct specified replacement; no formal aim by eye."
+        }
+      ]
+    },
+    {
+      "action": "Driver seated, brake applied; observe stop/center and license lamps. For reverse lamps use secure stationary setup with brakes and chocks as applicable, no person behind vehicle; if safe activation cannot be established, defer to shop. Never use moving vehicle to test.",
+      "phase": "action",
+      "id": "T-LAMPS-P01-STEP-01-02",
+      "component_id": "T-LAMPS-C01",
+      "location": "Front and rear fitted lamps including high/low, markers/parking/tail, turns/hazards, stop/center stop, reverse, license and fitted fog/DRL.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Secure parked vehicle; helper clear of travel path; never stand behind vehicle during reverse test.",
+      "record_fields": [],
+      "legacy_step_id": "T-LAMPS-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp430,433–436",
+          "finding": "General maintenance including washer, battery connections, lights, fluid leakage and wipers; owner checks separate from fixed log."
+        },
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Lights and windshield wiper/washer",
+          "finding": "Proper illumination, flashing, brightness/aim; washer hits center of each wiping range; replace streaking blades as necessary."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp488–498",
+          "finding": "Actual bulb/LED variant; correct specified replacement; no formal aim by eye."
+        }
+      ]
+    },
+    {
+      "action": "Record side/function and obvious lens damage, persistent water, dark/intermittent segments, grossly abnormal brightness or aim; visual assessment cannot certify photometric output or formal aiming.",
+      "phase": "action",
+      "id": "T-LAMPS-P01-STEP-01-03",
+      "component_id": "T-LAMPS-C01",
+      "location": "Front and rear fitted lamps including high/low, markers/parking/tail, turns/hazards, stop/center stop, reverse, license and fitted fog/DRL.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Secure parked vehicle; helper clear of travel path; never stand behind vehicle during reverse test.",
+      "record_fields": [],
+      "legacy_step_id": "T-LAMPS-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp430,433–436",
+          "finding": "General maintenance including washer, battery connections, lights, fluid leakage and wipers; owner checks separate from fixed log."
+        },
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Lights and windshield wiper/washer",
+          "finding": "Proper illumination, flashing, brightness/aim; washer hits center of each wiping range; replace streaking blades as necessary."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp488–498",
+          "finding": "Actual bulb/LED variant; correct specified replacement; no formal aim by eye."
+        }
+      ]
+    },
+    {
+      "action": "Confirm actual bulb/LED type from owner manual and installed equipment; refer formal aim or LED assembly work as directed. No replacement or adjustment by guess.",
+      "phase": "action",
+      "id": "T-LAMPS-P01-STEP-02",
+      "component_id": "T-LAMPS-C01",
+      "location": "Front and rear fitted lamps including high/low, markers/parking/tail, turns/hazards, stop/center stop, reverse, license and fitted fog/DRL.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Verify actual final outcome; record abnormality and any unresolved access.",
+      "prerequisites": [],
+      "precaution": "Secure parked vehicle; helper clear of travel path; never stand behind vehicle during reverse test.",
+      "record_fields": [],
+      "legacy_step_id": "T-LAMPS-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp430,433–436",
+          "finding": "General maintenance including washer, battery connections, lights, fluid leakage and wipers; owner checks separate from fixed log."
+        },
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Lights and windshield wiper/washer",
+          "finding": "Proper illumination, flashing, brightness/aim; washer hits center of each wiping range; replace streaking blades as necessary."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp488–498",
+          "finding": "Actual bulb/LED variant; correct specified replacement; no formal aim by eye."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Vehicle controls",
+      "Helper or safe reflection"
+    ],
+    "optional": [
+      "Flashlight"
+    ],
+    "formal_measurement_only": [
+      "OEM headlamp aiming equipment only if formal adjustment needed"
+    ],
+    "verify_on_vehicle": [
+      "Actual fitted lamps and controls; exact bulb/LED variant before any replacement."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "T-LAMPS-PHOTO-ACCESS",
+    "T-LAMPS-PHOTO-DETAIL1",
+    "T-LAMPS-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "All fitted functions illuminate consistently, lenses clear enough.",
+    "developing_or_attention": "Clouded lens, intermittent segment or condensation that persists; investigate.",
+    "stop_or_professional": "Required lamp failed or visibility unsafe: correct before use in conditions requiring it.",
+    "misleading_appearances": "Brief light misting may clear; standing water or persistent droplets differ.",
+    "inspection_limitations": "Actual fitted lamps and controls; exact bulb/LED variant before any replacement.; Formal aim/brightness verification if required cannot be certified visually; qualified aim/evaluation for abnormal result. Visual check cannot certify photometric output or alignment; trim determines actual lamps.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "lamp_function",
+      "side",
+      "operates",
+      "lens",
+      "condensation"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Park safely with helper or stationary reflection, operate headlights low/high, tail/parking, turn/hazard, stop/center brake, reverse and license lamps; check proper brightness, operation, lens cracks, condensation and headlight aim appearance. Keep driver in control and foot brake applied for reverse lamp check.",
+      "phase": "action",
+      "id": "T-LAMPS-P01-STEP-01",
+      "component_id": "T-LAMPS-C01",
+      "location": "Front/rear lamps, turn signals, brake lamps, reverse lights",
+      "source_ids": [
+        "T-GUIDE",
+        "GEN",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "No blind bulb/LED substitution. Check owner pp488–498 for exact lamp type if repair required; LED assemblies may need professional replacement. Record failed lamp, side, function and visibility issue.",
+      "phase": "action",
+      "id": "T-LAMPS-P01-STEP-02",
+      "component_id": "T-LAMPS-C01",
+      "location": "Front/rear lamps, turn signals, brake lamps, reverse lights",
+      "source_ids": [
+        "T-GUIDE",
+        "GEN",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "lamp_function",
+    "side",
+    "operates",
+    "lens",
+    "condensation"
+  ],
+  "completion_pass_status": "B14 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "lamp_function",
+      "side",
+      "operates",
+      "lens",
+      "condensation"
+    ],
+    "required_outcome": "Perform actual applicable operation and all required observations/checks; record omissions, abnormalities and legitimate nonapplicability rather than claiming satisfactory.",
+    "final_checks": [
+      "Each applicable lamp observed and recorded; incomplete/failed lamp not counted as satisfactory; formal aim or brightness concern referred."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

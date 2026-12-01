@@ -1,0 +1,116 @@
+{
+  "batch_id": "PB027",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-EXHAUST-PHOTO-LOC",
+    "T-EXHAUST-PHOTO-ACCESS",
+    "T-EXHAUST-PHOTO-OK",
+    "T-EXHAUST-PHOTO-WARN",
+    "T-EXHAUST-PHOTO-BAD",
+    "T-EXHAUST-PHOTO-DETAIL1",
+    "H-EXHAUST-PHOTO-LOC",
+    "H-EXHAUST-PHOTO-ACCESS",
+    "H-EXHAUST-PHOTO-OK",
+    "H-EXHAUST-PHOTO-DETAIL1",
+    "T-FUEL-LINES-PHOTO-LOC",
+    "T-FUEL-LINES-PHOTO-ACCESS",
+    "T-FUEL-LINES-PHOTO-OK",
+    "T-FUEL-LINES-PHOTO-WARN",
+    "T-FUEL-LINES-PHOTO-BAD",
+    "T-FUEL-LINES-PHOTO-DETAIL1",
+    "H-FUEL-LINES-PHOTO-LOC",
+    "H-FUEL-LINES-PHOTO-ACCESS",
+    "H-FUEL-LINES-PHOTO-OK",
+    "H-FUEL-LINES-PHOTO-DETAIL1"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0203",
+    "PR0222",
+    "PR0223",
+    "PR0224",
+    "PR0225",
+    "PR0226",
+    "PR0227",
+    "PR0228",
+    "PR0229",
+    "PR0230",
+    "PR0231",
+    "PR0232",
+    "PR0233",
+    "PR0234",
+    "PR0235"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-EXHAUST-PHOTO-LOC",
+      "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+    },
+    {
+      "requirement_id": "T-EXHAUST-PHOTO-ACCESS",
+      "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+    },
+    {
+      "requirement_id": "T-EXHAUST-PHOTO-BAD",
+      "gap": "Severe corrosion and suspect crack/soot shown, but confirmed installed open failure not independently photographed."
+    },
+    {
+      "requirement_id": "T-EXHAUST-PHOTO-DETAIL1",
+      "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+    },
+    {
+      "requirement_id": "H-EXHAUST-PHOTO-LOC",
+      "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+    },
+    {
+      "requirement_id": "H-EXHAUST-PHOTO-ACCESS",
+      "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+    },
+    {
+      "requirement_id": "H-EXHAUST-PHOTO-DETAIL1",
+      "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+    },
+    {
+      "requirement_id": "T-FUEL-LINES-PHOTO-LOC",
+      "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+    },
+    {
+      "requirement_id": "T-FUEL-LINES-PHOTO-ACCESS",
+      "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+    },
+    {
+      "requirement_id": "T-FUEL-LINES-PHOTO-OK",
+      "gap": "New filler tube and unrelated manufacturer feed-line photos are useful but normal complete installed feed connections not established."
+    },
+    {
+      "requirement_id": "T-FUEL-LINES-PHOTO-DETAIL1",
+      "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+    },
+    {
+      "requirement_id": "H-FUEL-LINES-PHOTO-LOC",
+      "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+    },
+    {
+      "requirement_id": "H-FUEL-LINES-PHOTO-ACCESS",
+      "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+    },
+    {
+      "requirement_id": "H-FUEL-LINES-PHOTO-OK",
+      "gap": "New filler tube and unrelated manufacturer feed-line photos are useful but normal complete installed feed connections not established."
+    },
+    {
+      "requirement_id": "H-FUEL-LINES-PHOTO-DETAIL1",
+      "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

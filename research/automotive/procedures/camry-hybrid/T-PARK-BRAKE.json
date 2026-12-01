@@ -1,0 +1,332 @@
+{
+  "title": "Parking brake functional check",
+  "group": 1,
+  "location": "Electronic parking brake switch and rear brake actuators",
+  "tools": "Vehicle controls; no hand tools needed for basic check. Formal: Approved lift and OEM actuator-test setup",
+  "steps": [
+    "On level ground P, hold service brake, ignition ON (not necessarily engine/READY). Pull EPB switch gently to apply and observe red parking brake indicator; keep service brake held and press switch to release, confirm red indicator off. Secure in P and reapply EPB before leaving.",
+    "Listen for normal brief motor whir from rear wheel area; short temporary restriction may occur after repeated operation; wait per owner guidance; persistent malfunction message/indicator requires dealer. If warning or failed hold/release, stop; do not drive with brake applied.",
+    "Factory general inspection includes slight-grade holding by parking brake alone. Do not improvise on a slope; qualified service performs safely with roll-away control if owner cannot establish safe setup. Separate factory actuator test: all wheels off ground on approved lift, IG ON, pull switch ~1 s verify rear wheels locked/red on; push ~1 s verify freely rotate/red off, yellow warning off. Qualified personnel only.",
+    "If failed holding, release, or warning, arrange professional evaluation. No manual adjustment or piston retraction. Secure in P with EPB applied at finish."
+  ],
+  "acceptable": "Normal indication and function",
+  "developing": "Unusual noise or intermittent indication",
+  "stop": "Brake warning or inability to secure vehicle; do not rely on EPB",
+  "measurement": "Qualitative switch/indicator/holding observation; no manual adjustment or invented holding-force threshold. Slight-grade holding per general check; separate qualified all-wheel lift actuator test.",
+  "unresolved": "Actual safe access, installed component and required qualified holding or actuator evaluation.",
+  "kind": "inspection",
+  "suitability": "beginner functional",
+  "consumables": "No routine replacement parts for inspection; damaged/leaking component professionally evaluated.",
+  "access": "Grounded vehicle; foot brake and safe area",
+  "id": "T-PARK-BRAKE-P01",
+  "operation_id": "T-PARK-BRAKE",
+  "component_id": "T-PARK-BRAKE-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OFFLINE-24603",
+    "T-OFFLINE-24587",
+    "T-OM"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: T-OFFLINE-24603, T-OFFLINE-24587. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B05_completed_with_external_dependencies",
+  "execution_readiness": "owner_switch_check_professional_lift_test",
+  "schedule": "Toyota general ongoing owner maintenance, T-OM p434 and 24603 include parking brake operation and slight-grade holding; no standalone fixed log interval.",
+  "purpose": "Parking brake functional check to maintain intended function and document condition or completed service.",
+  "preparation": "Level secure vehicle, ordinary control test only unless qualified holding-force setup available.",
+  "final_checks": [
+    "Apply and release verified, red indicator correct, normal parked state restored; any warning/failed holding referred.",
+    "Slight-grade holding or professional check status separate; actuator lift test when appropriate."
+  ],
+  "common_mistakes": [
+    "Relying on parking brake as sole support",
+    "actuating while wheel assembly exposed."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-PARK-BRAKE-I01",
+  "scope_class": "manufacturer_ongoing_owner_check",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "On level ground P, hold service brake, ignition ON (not necessarily engine/READY). Pull EPB switch gently to apply and observe red parking brake indicator; keep service brake held and press switch to release, confirm red indicator off. Secure in P and reapply EPB before leaving.",
+      "phase": "inspection",
+      "id": "T-PARK-BRAKE-P01-STEP-01",
+      "component_id": "T-PARK-BRAKE-C01",
+      "location": "Electronic parking brake switch and rear brake actuators",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-PARK-BRAKE-PHOTO-DETAIL1"
+      ],
+      "tool": "Cabin controls",
+      "completion_check": "Apply/release and indicator function verified while secured.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-PARK-BRAKE-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp230–232,434",
+          "finding": "EPB manual apply, ON mode release with brake pedal; red lamp; normal motor whir; secure parking; slight grade hold check in general maintenance."
+        },
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Inside vehicle: Brake Pedal, Brakes, Parking Brake",
+          "finding": "Owner checks pedal smoothness, reserve/free play, READY booster and warning indicator; no pull during braking; EPB alone holds on slight grade."
+        }
+      ]
+    },
+    {
+      "action": "Listen for normal brief motor whir from rear wheel area; short temporary restriction may occur after repeated operation; wait per owner guidance; persistent malfunction message/indicator requires dealer. If warning or failed hold/release, stop; do not drive with brake applied.",
+      "phase": "decision",
+      "id": "T-PARK-BRAKE-P01-STEP-01-02",
+      "component_id": "T-PARK-BRAKE-C01",
+      "location": "Electronic parking brake switch and rear brake actuators",
+      "source_ids": [
+        "T-OM",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Normal or abnormal actuation recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-PARK-BRAKE-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp230–232,434",
+          "finding": "EPB manual apply, ON mode release with brake pedal; red lamp; normal motor whir; secure parking; slight grade hold check in general maintenance."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    },
+    {
+      "action": "Factory general inspection includes slight-grade holding by parking brake alone. Do not improvise on a slope; qualified service performs safely with roll-away control if owner cannot establish safe setup. Separate factory actuator test: all wheels off ground on approved lift, IG ON, pull switch ~1 s verify rear wheels locked/red on; push ~1 s verify freely rotate/red off, yellow warning off. Qualified personnel only.",
+      "phase": "measurement",
+      "id": "T-PARK-BRAKE-P01-STEP-02",
+      "component_id": "T-PARK-BRAKE-C01",
+      "location": "Electronic parking brake switch and rear brake actuators",
+      "source_ids": [
+        "T-OFFLINE-24603",
+        "T-OM",
+        "T-OFFLINE-24587"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Qualified lift/controlled holding-check setup",
+      "completion_check": "Required holding/actuator check observed by qualified person or pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-PARK-BRAKE-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Inside vehicle: Brake Pedal, Brakes, Parking Brake",
+          "finding": "Owner checks pedal smoothness, reserve/free play, READY booster and warning indicator; no pull during braking; EPB alone holds on slight grade."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp230–232,434",
+          "finding": "EPB manual apply, ON mode release with brake pedal; red lamp; normal motor whir; secure parking; slight grade hold check in general maintenance."
+        },
+        {
+          "source_id": "T-OFFLINE-24587",
+          "section": "Actuator on-vehicle inspection 10/2020 onward",
+          "finding": "IG ON, wheels off ground, pull switch about 1 s: rear wheels locked, red lamp on; push 1 s: released, red off; yellow warning off."
+        }
+      ]
+    },
+    {
+      "action": "If failed holding, release, or warning, arrange professional evaluation. No manual adjustment or piston retraction. Secure in P with EPB applied at finish.",
+      "phase": "verification",
+      "id": "T-PARK-BRAKE-P01-STEP-03",
+      "component_id": "T-PARK-BRAKE-C01",
+      "location": "Electronic parking brake switch and rear brake actuators",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24587",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Normal operation/holding confirmed or unresolved and referred.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "legacy_step_id": "T-PARK-BRAKE-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp230–232,434",
+          "finding": "EPB manual apply, ON mode release with brake pedal; red lamp; normal motor whir; secure parking; slight grade hold check in general maintenance."
+        },
+        {
+          "source_id": "T-OFFLINE-24587",
+          "section": "Actuator on-vehicle inspection 10/2020 onward",
+          "finding": "IG ON, wheels off ground, pull switch about 1 s: rear wheels locked, red lamp on; push 1 s: released, red off; yellow warning off."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Cabin controls"
+    ],
+    "optional": [
+      "Flashlight for obscured area"
+    ],
+    "formal_measurement_only": [
+      "Qualified shop holding/actuator evaluation if needed."
+    ],
+    "verify_on_vehicle": [
+      "Actual safe access, installed component and required qualified holding or actuator evaluation."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "T-PARK-BRAKE-PHOTO-ACCESS",
+    "T-PARK-BRAKE-PHOTO-DETAIL1",
+    "T-PARK-BRAKE-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Switch commands apply and release; expected indicator changes, no warning.",
+    "developing_or_attention": "Unusual actuator sound or inconsistent response: service promptly.",
+    "stop_or_professional": "Cannot secure or release, warning or suspected drag: no driving until evaluated.",
+    "misleading_appearances": "Normal motor sound is expected; indicator alone is not holding-force proof.",
+    "inspection_limitations": "Indicator response does not prove holding force; no unsafe roll-away experiment.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "apply",
+      "release",
+      "indicator",
+      "noise",
+      "formal_test_result"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Vehicle stationary on level ground, foot brake applied. Operate EPB switch and confirm red indicator toggles and no yellow malfunction light. Do not attempt a holding-force test on sloped driveway.",
+      "phase": "action",
+      "id": "T-PARK-BRAKE-P01-STEP-01",
+      "component_id": "T-PARK-BRAKE-C01",
+      "location": "Electronic parking brake switch and rear brake actuators",
+      "source_ids": [
+        "T-GUIDE",
+        "GEN",
+        "T-OFFLINE-24603",
+        "T-OFFLINE-24587"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Factory actuator test is with all wheels not contacting ground, ignition ON, pull lock switch ~1 s then push release ~1 s; rear wheels must be locked then freely rotate, red indicator on/off, no yellow brake warning. Use professional lift and controlled setup, not improvised stands.",
+      "phase": "action",
+      "id": "T-PARK-BRAKE-P01-STEP-02",
+      "component_id": "T-PARK-BRAKE-C01",
+      "location": "Electronic parking brake switch and rear brake actuators",
+      "source_ids": [
+        "T-GUIDE",
+        "GEN",
+        "T-OFFLINE-24603",
+        "T-OFFLINE-24587"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "If fails, seek diagnosis; no manual adjust/retract. Record actual observed switch and indicator function.",
+      "phase": "action",
+      "id": "T-PARK-BRAKE-P01-STEP-03",
+      "component_id": "T-PARK-BRAKE-C01",
+      "location": "Electronic parking brake switch and rear brake actuators",
+      "source_ids": [
+        "T-GUIDE",
+        "GEN",
+        "T-OFFLINE-24603",
+        "T-OFFLINE-24587"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "apply",
+    "release",
+    "indicator",
+    "noise",
+    "formal_test_result"
+  ],
+  "completion_pass_status": "B05 criterion-level evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "apply",
+      "release",
+      "indicator",
+      "noise",
+      "formal_test_result"
+    ],
+    "required_outcome": "Actual applicable checks and final results recorded; unobserved/unmeasured required checks not passed.",
+    "final_checks": [
+      "Apply and release verified, red indicator correct, normal parked state restored; any warning/failed holding referred.",
+      "Slight-grade holding or professional check status separate; actuator lift test when appropriate."
+    ],
+    "if_unobserved": "Record unobserved or pending required professional check, not satisfactory.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

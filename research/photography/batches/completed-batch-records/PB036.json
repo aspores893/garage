@@ -1,0 +1,123 @@
+{
+  "batch_id": "PB036",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-TRANS-FLUID-PHOTO-LOC",
+    "T-TRANS-FLUID-PHOTO-ACCESS",
+    "T-TRANS-FLUID-PHOTO-ACTION",
+    "T-TRANS-FLUID-PHOTO-DRAIN",
+    "T-TRANS-FLUID-PHOTO-FILL",
+    "T-TRANS-FLUID-PHOTO-DETAIL1",
+    "T-TRANS-FLUID-PHOTO-DETAIL2",
+    "T-TRANS-FLUID-PHOTO-DETAIL3",
+    "H-TRANS-FLUID-PHOTO-LOC",
+    "H-TRANS-FLUID-PHOTO-ACCESS",
+    "H-TRANS-FLUID-PHOTO-ACTION",
+    "H-TRANS-FLUID-PHOTO-DRAIN",
+    "H-TRANS-FLUID-PHOTO-FILL",
+    "H-TRANS-FLUID-PHOTO-CHECK-PORT",
+    "H-TRANS-FLUID-PHOTO-HDS-BLEED",
+    "H-TRANS-FLUID-PHOTO-DETAIL1",
+    "H-CVT-LEVEL-PHOTO-LOC",
+    "H-CVT-LEVEL-PHOTO-ACTION",
+    "H-CVT-LEVEL-PHOTO-CHECK",
+    "H-CVT-LEVEL-PHOTO-FILL"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0303",
+    "PR0304",
+    "PR0305",
+    "PR0306",
+    "PR0307",
+    "PR0308",
+    "PR0309",
+    "PR0310",
+    "PR0311",
+    "PR0312"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-TRANS-FLUID-PHOTO-LOC",
+      "gap": "Relevant photo or drawing available; complete installed location, access or port distinction not verified."
+    },
+    {
+      "requirement_id": "T-TRANS-FLUID-PHOTO-ACCESS",
+      "gap": "Same-generation service video candidate located; corresponding frames not verified."
+    },
+    {
+      "requirement_id": "T-TRANS-FLUID-PHOTO-DRAIN",
+      "gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+    },
+    {
+      "requirement_id": "T-TRANS-FLUID-PHOTO-FILL",
+      "gap": "Relevant photo or drawing available; complete installed location, access or port distinction not verified."
+    },
+    {
+      "requirement_id": "T-TRANS-FLUID-PHOTO-DETAIL1",
+      "gap": "Relevant photo or drawing available; complete installed location, access or port distinction not verified."
+    },
+    {
+      "requirement_id": "T-TRANS-FLUID-PHOTO-DETAIL2",
+      "gap": "Same-generation service video candidate located; corresponding frames not verified."
+    },
+    {
+      "requirement_id": "T-TRANS-FLUID-PHOTO-DETAIL3",
+      "gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+    },
+    {
+      "requirement_id": "H-TRANS-FLUID-PHOTO-LOC",
+      "gap": "Relevant photo or drawing available; complete installed location, access or port distinction not verified."
+    },
+    {
+      "requirement_id": "H-TRANS-FLUID-PHOTO-ACCESS",
+      "gap": "Same-generation service video candidate located; corresponding frames not verified."
+    },
+    {
+      "requirement_id": "H-TRANS-FLUID-PHOTO-ACTION",
+      "gap": "Same-generation service video candidate located; corresponding frames not verified."
+    },
+    {
+      "requirement_id": "H-TRANS-FLUID-PHOTO-DRAIN",
+      "gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+    },
+    {
+      "requirement_id": "H-TRANS-FLUID-PHOTO-FILL",
+      "gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+    },
+    {
+      "requirement_id": "H-TRANS-FLUID-PHOTO-CHECK-PORT",
+      "gap": "Relevant photo or drawing available; complete installed location, access or port distinction not verified."
+    },
+    {
+      "requirement_id": "H-TRANS-FLUID-PHOTO-HDS-BLEED",
+      "gap": "Exact 2021 Honda factory bulletin p54 confirms auxiliary pump function test; actual HDS interface screenshot unavailable. Bulletin describes replacement, not a routine-drain authority."
+    },
+    {
+      "requirement_id": "H-CVT-LEVEL-PHOTO-LOC",
+      "gap": "Relevant photo or drawing available; complete installed location, access or port distinction not verified."
+    },
+    {
+      "requirement_id": "H-CVT-LEVEL-PHOTO-ACTION",
+      "gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+    },
+    {
+      "requirement_id": "H-CVT-LEVEL-PHOTO-CHECK",
+      "gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+    },
+    {
+      "requirement_id": "H-CVT-LEVEL-PHOTO-FILL",
+      "gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

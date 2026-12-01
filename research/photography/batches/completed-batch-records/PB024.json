@@ -1,0 +1,95 @@
+{
+  "batch_id": "PB024",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-CV-BOOT-PHOTO-LOC",
+    "T-CV-BOOT-PHOTO-ACCESS",
+    "T-CV-BOOT-PHOTO-OK",
+    "T-CV-BOOT-PHOTO-WARN",
+    "T-CV-BOOT-PHOTO-BAD",
+    "T-CV-BOOT-PHOTO-INNER",
+    "T-CV-BOOT-PHOTO-DETAIL1",
+    "T-CV-BOOT-PHOTO-DETAIL2",
+    "T-CV-BOOT-PHOTO-DETAIL3",
+    "H-CV-BOOT-PHOTO-LOC",
+    "H-CV-BOOT-PHOTO-ACCESS",
+    "H-CV-BOOT-PHOTO-OK",
+    "H-CV-BOOT-PHOTO-INNER",
+    "H-CV-BOOT-PHOTO-DETAIL1",
+    "H-CV-BOOT-PHOTO-DETAIL2",
+    "H-CV-BOOT-PHOTO-DETAIL3"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0022",
+    "PR0191",
+    "PR0192",
+    "PR0193",
+    "PR0194",
+    "PR0195",
+    "PR0196",
+    "PR0197",
+    "PR0198",
+    "PR0199"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-CV-BOOT-PHOTO-LOC",
+      "gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+    },
+    {
+      "requirement_id": "T-CV-BOOT-PHOTO-ACCESS",
+      "gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+    },
+    {
+      "requirement_id": "T-CV-BOOT-PHOTO-BAD",
+      "gap": "Actual grease contamination and clamp leakage visible; no reliable through-tear photograph paired with clearly visible sling, nor loose band independently confirmed."
+    },
+    {
+      "requirement_id": "T-CV-BOOT-PHOTO-INNER",
+      "gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+    },
+    {
+      "requirement_id": "T-CV-BOOT-PHOTO-DETAIL1",
+      "gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+    },
+    {
+      "requirement_id": "T-CV-BOOT-PHOTO-DETAIL2",
+      "gap": "Actual grease contamination and clamp leakage visible; no reliable through-tear photograph paired with clearly visible sling, nor loose band independently confirmed."
+    },
+    {
+      "requirement_id": "H-CV-BOOT-PHOTO-LOC",
+      "gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+    },
+    {
+      "requirement_id": "H-CV-BOOT-PHOTO-ACCESS",
+      "gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+    },
+    {
+      "requirement_id": "H-CV-BOOT-PHOTO-INNER",
+      "gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+    },
+    {
+      "requirement_id": "H-CV-BOOT-PHOTO-DETAIL1",
+      "gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+    },
+    {
+      "requirement_id": "H-CV-BOOT-PHOTO-DETAIL2",
+      "gap": "Actual grease contamination and clamp leakage visible; no reliable through-tear photograph paired with clearly visible sling, nor loose band independently confirmed."
+    },
+    {
+      "requirement_id": "H-CV-BOOT-PHOTO-DETAIL3",
+      "gap": "Actual grease contamination and clamp leakage visible; no reliable through-tear photograph paired with clearly visible sling, nor loose band independently confirmed."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

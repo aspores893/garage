@@ -1,0 +1,422 @@
+{
+  "title": "Transmission/transaxle external leak inspection",
+  "group": 3,
+  "location": "Front P710 hybrid transaxle case seams, fill/drain plugs, axle seal areas, and cooler/hoses; separate coolant and ATF leakage identification.",
+  "tools": "Light; inspection mirror; exact component diagrams; Approved access/support per T-LIFT",
+  "steps": [
+    "Identify Front P710 hybrid transaxle case seams, fill/drain plugs, axle seal areas, and cooler/hoses; separate coolant and ATF leakage identification. using diagrams; distinguish engine oil, cooling components and transmission housings.",
+    "Park securely, engine/hybrid fully OFF, allow hot components to cool. Use approved support or shop lift if access beneath vehicle is necessary. Avoid hot parts; no plug removal or drivetrain operation.",
+    "Inspect accessible housing seams, seals, plug surroundings, hose connections and lines for fresh wetness, drips, cracked/deformed hoses or loose connections. Distinguish old residue from active seepage; fluid color alone not diagnostic.",
+    "Record cooler/hoses separately from case/shaft areas; sealed component leakage footnote calls for qualified follow-up if suspected. Do not open filler/drain plugs or top up blindly.",
+    "Refer unexplained wetness or suspected leak for qualified fluid identification and level confirmation. Major leak, warning or abnormal drive: stop and arrange professional evaluation. Record unobserved areas pending."
+  ],
+  "acceptable": "No active leak; dry connections. Dust on dry residue alone does not prove current leakage.",
+  "developing": "Seepage or dampness",
+  "stop": "Active leak, low fluid warning, severe driveline symptoms; stop and evaluate",
+  "measurement": "Qualitative dry/wet/dripping condition; no level or fluid identity from appearance alone.",
+  "unresolved": "Qualified safe access for hidden/underside checks; no jack-only work. If fresh leakage or unknown fluid, qualified identification and level assessment; no plug opening in this procedure.",
+  "kind": "inspection",
+  "suitability": "Owner accessible check; qualified access, measurement or correction where necessary.",
+  "consumables": "No routine replacement parts for inspection; repair only after diagnosis.",
+  "access": "Park securely, engine/hybrid fully OFF, allow hot components to cool. Use approved support or shop lift if access beneath vehicle is necessary.",
+  "id": "T-TRANS-LEAK-P01",
+  "operation_id": "T-TRANS-LEAK",
+  "component_id": "T-TRANS-LEAK-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "T-AT-I",
+    "GEN",
+    "T-OFFLINE-24607",
+    "T-OFFLINE-36476",
+    "T-OFFLINE-36481",
+    "T-OFFLINE-32866"
+  ],
+  "vehicle_specific_evidence": "Exact US hybrid parts diagrams and relevant inspection guidance reviewed: T-OFFLINE-36476, T-OFFLINE-36481, T-OFFLINE-32866",
+  "verification": "systematic_batch_B09_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+  "schedule": {
+    "fixed_milestones_miles": [
+      5000,
+      10000,
+      15000,
+      20000,
+      25000,
+      30000,
+      35000,
+      40000,
+      45000,
+      50000,
+      55000,
+      60000,
+      65000,
+      70000,
+      75000,
+      80000,
+      85000,
+      90000,
+      95000,
+      100000,
+      105000,
+      110000,
+      115000,
+      120000
+    ],
+    "conditional_branches": [],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "Toyota 5k/6mo log sealed component leakage footnote; leakage only, no routine level check."
+  },
+  "purpose": "Transmission/transaxle external leak inspection to maintain intended function and document condition or completed service.",
+  "preparation": "Locate transmission/transaxle external leak inspection from the linked vehicle-specific diagram; cool/OFF and safely secure before inspection.",
+  "final_checks": [
+    "Inspection completed or qualified follow-up pending."
+  ],
+  "common_mistakes": [
+    "Oil from engine above can migrate onto transmission",
+    "Treating unobserved areas as satisfactory",
+    "Performing removal or tightening not required for inspection"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-TRANS-LEAK-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "With vehicle OFF and safely supported if needed, check exposed case, plug areas, axle seal exits and cooler/hoses. Inspect for fresh wet trails, drips or damaged connections. Distinguish coolant or engine oil from transmission-fluid leakage before assigning source.",
+    "Record actual areas observed, findings and inaccessible sections. If damage or leakage is suspected, arrange professional evaluation before continuing as appropriate."
+  ],
+  "guided_steps": [
+    {
+      "action": "Identify Front P710 hybrid transaxle case seams, fill/drain plugs, axle seal areas, and cooler/hoses; separate coolant and ATF leakage identification. using diagrams; distinguish engine oil, cooling components and transmission housings.",
+      "phase": "inspection",
+      "tool": "Light; diagrams",
+      "id": "T-TRANS-LEAK-P01-STEP-01",
+      "component_id": "T-TRANS-LEAK-C01",
+      "location": "Front P710 hybrid transaxle case seams, fill/drain plugs, axle seal areas, and cooler/hoses; separate coolant and ATF leakage identification.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24607",
+        "T-OFFLINE-36476",
+        "T-OFFLINE-36481",
+        "T-OFFLINE-32866"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-TRANS-LEAK-PHOTO-LOC"
+      ],
+      "completion_check": "Applicable assemblies identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55,58",
+          "finding": "Exhaust 15k/18mo, fuel lines/connections/cap gasket/tank bands/vapor hoses 30k/36mo; special-condition specified seat and suspension-member mounting bolts; sealed transmission components leakage inspection per log footnote."
+        },
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis inspection",
+          "finding": "Check hybrid transaxle fluid leakage; cooler hoses cracks, leakage, loose connection, deformation."
+        },
+        {
+          "source_id": "T-OFFLINE-36476",
+          "section": "GTY752578",
+          "finding": "Hybrid transaxle fill/drain and undercover geometry, no plug removal for visual inspection."
+        },
+        {
+          "source_id": "T-OFFLINE-36481",
+          "section": "GTY772046",
+          "finding": "Hybrid transaxle cooler/pipe/hose routing; identify separate coolant circuit."
+        },
+        {
+          "source_id": "T-OFFLINE-32866",
+          "section": "GTY869436",
+          "finding": "Front shaft/transaxle interface and seals."
+        }
+      ]
+    },
+    {
+      "action": "Park securely, engine/hybrid fully OFF, allow hot components to cool. Use approved support or shop lift if access beneath vehicle is necessary. Avoid hot parts; no plug removal or drivetrain operation.",
+      "phase": "safety_gate",
+      "prerequisites": [
+        "T-LIFT"
+      ],
+      "id": "T-TRANS-LEAK-P01-STEP-02",
+      "component_id": "T-TRANS-LEAK-C01",
+      "location": "Front P710 hybrid transaxle case seams, fill/drain plugs, axle seal areas, and cooler/hoses; separate coolant and ATF leakage identification.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24607",
+        "T-OFFLINE-36476",
+        "T-OFFLINE-36481",
+        "T-OFFLINE-32866"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Approved support",
+      "completion_check": "Safe access established.",
+      "precaution": "Park securely, engine/hybrid fully OFF, allow hot components to cool. Use approved support or shop lift if access beneath vehicle is necessary. Avoid hot parts; no plug removal or drivetrain operation.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55,58",
+          "finding": "Exhaust 15k/18mo, fuel lines/connections/cap gasket/tank bands/vapor hoses 30k/36mo; special-condition specified seat and suspension-member mounting bolts; sealed transmission components leakage inspection per log footnote."
+        },
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis inspection",
+          "finding": "Check hybrid transaxle fluid leakage; cooler hoses cracks, leakage, loose connection, deformation."
+        },
+        {
+          "source_id": "T-OFFLINE-36476",
+          "section": "GTY752578",
+          "finding": "Hybrid transaxle fill/drain and undercover geometry, no plug removal for visual inspection."
+        },
+        {
+          "source_id": "T-OFFLINE-36481",
+          "section": "GTY772046",
+          "finding": "Hybrid transaxle cooler/pipe/hose routing; identify separate coolant circuit."
+        },
+        {
+          "source_id": "T-OFFLINE-32866",
+          "section": "GTY869436",
+          "finding": "Front shaft/transaxle interface and seals."
+        }
+      ]
+    },
+    {
+      "action": "Inspect accessible housing seams, seals, plug surroundings, hose connections and lines for fresh wetness, drips, cracked/deformed hoses or loose connections. Distinguish old residue from active seepage; fluid color alone not diagnostic.",
+      "phase": "inspection",
+      "tool": "Light; mirror",
+      "record_fields": [
+        "component_position",
+        "condition",
+        "observed_area"
+      ],
+      "id": "T-TRANS-LEAK-P01-STEP-03",
+      "component_id": "T-TRANS-LEAK-C01",
+      "location": "Front P710 hybrid transaxle case seams, fill/drain plugs, axle seal areas, and cooler/hoses; separate coolant and ATF leakage identification.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24607",
+        "T-OFFLINE-36476",
+        "T-OFFLINE-36481",
+        "T-OFFLINE-32866"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-TRANS-LEAK-PHOTO-ACCESS",
+        "T-TRANS-LEAK-PHOTO-BAD",
+        "T-TRANS-LEAK-PHOTO-WARN"
+      ],
+      "completion_check": "Actual areas and leakage recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55,58",
+          "finding": "Exhaust 15k/18mo, fuel lines/connections/cap gasket/tank bands/vapor hoses 30k/36mo; special-condition specified seat and suspension-member mounting bolts; sealed transmission components leakage inspection per log footnote."
+        },
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis inspection",
+          "finding": "Check hybrid transaxle fluid leakage; cooler hoses cracks, leakage, loose connection, deformation."
+        },
+        {
+          "source_id": "T-OFFLINE-36476",
+          "section": "GTY752578",
+          "finding": "Hybrid transaxle fill/drain and undercover geometry, no plug removal for visual inspection."
+        },
+        {
+          "source_id": "T-OFFLINE-36481",
+          "section": "GTY772046",
+          "finding": "Hybrid transaxle cooler/pipe/hose routing; identify separate coolant circuit."
+        },
+        {
+          "source_id": "T-OFFLINE-32866",
+          "section": "GTY869436",
+          "finding": "Front shaft/transaxle interface and seals."
+        }
+      ]
+    },
+    {
+      "action": "Record cooler/hoses separately from case/shaft areas; sealed component leakage footnote calls for qualified follow-up if suspected. Do not open filler/drain plugs or top up blindly.",
+      "phase": "decision",
+      "record_fields": [
+        "unobserved_reason",
+        "disposition"
+      ],
+      "id": "T-TRANS-LEAK-P01-STEP-04",
+      "component_id": "T-TRANS-LEAK-C01",
+      "location": "Front P710 hybrid transaxle case seams, fill/drain plugs, axle seal areas, and cooler/hoses; separate coolant and ATF leakage identification.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24607",
+        "T-OFFLINE-36476",
+        "T-OFFLINE-36481",
+        "T-OFFLINE-32866"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "Leak location and separate service requirements recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55,58",
+          "finding": "Exhaust 15k/18mo, fuel lines/connections/cap gasket/tank bands/vapor hoses 30k/36mo; special-condition specified seat and suspension-member mounting bolts; sealed transmission components leakage inspection per log footnote."
+        },
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis inspection",
+          "finding": "Check hybrid transaxle fluid leakage; cooler hoses cracks, leakage, loose connection, deformation."
+        },
+        {
+          "source_id": "T-OFFLINE-36476",
+          "section": "GTY752578",
+          "finding": "Hybrid transaxle fill/drain and undercover geometry, no plug removal for visual inspection."
+        },
+        {
+          "source_id": "T-OFFLINE-36481",
+          "section": "GTY772046",
+          "finding": "Hybrid transaxle cooler/pipe/hose routing; identify separate coolant circuit."
+        },
+        {
+          "source_id": "T-OFFLINE-32866",
+          "section": "GTY869436",
+          "finding": "Front shaft/transaxle interface and seals."
+        }
+      ]
+    },
+    {
+      "action": "Refer unexplained wetness or suspected leak for qualified fluid identification and level confirmation. Major leak, warning or abnormal drive: stop and arrange professional evaluation. Record unobserved areas pending.",
+      "phase": "verification",
+      "id": "T-TRANS-LEAK-P01-STEP-05",
+      "component_id": "T-TRANS-LEAK-C01",
+      "location": "Front P710 hybrid transaxle case seams, fill/drain plugs, axle seal areas, and cooler/hoses; separate coolant and ATF leakage identification.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24607",
+        "T-OFFLINE-36476",
+        "T-OFFLINE-36481",
+        "T-OFFLINE-32866"
+      ],
+      "source_granularity": "B09 exact routine and component articles/figures; safety and qualitative interpretation editorial where applicable.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "Inspection completed or qualified follow-up pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp40–55,58",
+          "finding": "Exhaust 15k/18mo, fuel lines/connections/cap gasket/tank bands/vapor hoses 30k/36mo; special-condition specified seat and suspension-member mounting bolts; sealed transmission components leakage inspection per log footnote."
+        },
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis inspection",
+          "finding": "Check hybrid transaxle fluid leakage; cooler hoses cracks, leakage, loose connection, deformation."
+        },
+        {
+          "source_id": "T-OFFLINE-36476",
+          "section": "GTY752578",
+          "finding": "Hybrid transaxle fill/drain and undercover geometry, no plug removal for visual inspection."
+        },
+        {
+          "source_id": "T-OFFLINE-36481",
+          "section": "GTY772046",
+          "finding": "Hybrid transaxle cooler/pipe/hose routing; identify separate coolant circuit."
+        },
+        {
+          "source_id": "T-OFFLINE-32866",
+          "section": "GTY869436",
+          "finding": "Front shaft/transaxle interface and seals."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Light; inspection mirror; exact component diagrams",
+      "Approved access/support per T-LIFT"
+    ],
+    "optional": [
+      "camera"
+    ],
+    "formal_measurement_only": [
+      "Qualified safe access for hidden/underside checks; no jack-only work. If fresh leakage or unknown fluid, qualified identification and level assessment; no plug opening in this procedure."
+    ],
+    "verify_on_vehicle": [
+      "Actual component layout/access, exact hardware/variant if applicable."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "component_position",
+    "observed_area",
+    "condition",
+    "unobserved_reason",
+    "disposition"
+  ],
+  "service_paths": {
+    "owner": "Accessible visual condition only.",
+    "professional": "Original factory technique, including any formal play measurement, retained in prior_source_reviewed_steps."
+  },
+  "condition_assessment": {
+    "normal": "Dry case and joints",
+    "acceptable_wear": "Old dry residue",
+    "developing_or_attention": "Fresh seepage",
+    "prompt_professional": "Recurring wetness or drops; shop confirms fluid and level",
+    "do_not_drive": "Major leak, warning or abnormal drive; stop",
+    "misleading_appearances": "Oil from engine above can migrate onto transmission",
+    "inspection_limitations": "Qualified safe access for hidden/underside checks; no jack-only work. If fresh leakage or unknown fluid, qualified identification and level assessment; no plug opening in this procedure.",
+    "status": "B09 exact routine criteria reviewed; qualitative educational cues not numeric factory limits."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "T-TRANS-LEAK-PHOTO-ACCESS",
+    "T-TRANS-LEAK-PHOTO-BAD",
+    "T-TRANS-LEAK-PHOTO-DETAIL1",
+    "T-TRANS-LEAK-PHOTO-LOC",
+    "T-TRANS-LEAK-PHOTO-OK",
+    "T-TRANS-LEAK-PHOTO-WARN"
+  ],
+  "completion_pass_status": "B09 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "component_position",
+      "observed_area",
+      "condition",
+      "unobserved_reason",
+      "disposition"
+    ],
+    "required_outcome": "All required actual checks recorded; missing access or required formal check remains pending.",
+    "final_checks": [
+      "Inspection completed or qualified follow-up pending."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

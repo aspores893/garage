@@ -1,0 +1,985 @@
+{
+  "id": "SB001",
+  "subject": "Tire tread and casing",
+  "applicability": "Universal",
+  "requirement_ids": [
+    "T-TREAD-PHOTO-LOC",
+    "T-TREAD-PHOTO-ACCESS",
+    "H-TREAD-PHOTO-LOC",
+    "H-TREAD-PHOTO-ACCESS",
+    "T-TREAD-PHOTO-DETAIL1",
+    "H-TREAD-PHOTO-DETAIL1"
+  ],
+  "status": "Verified — targeted pass complete",
+  "items": [
+    {
+      "requirement_id": "T-TREAD-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Shows safe external orientation but not full inner sidewall, bead or entire circumference; combine with PR0023/PR0024. No reaching under unsupported vehicle.",
+      "initial_batch_id": "PB002",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by appropriate general educational photographs",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0375",
+        "PR0376"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-TREAD-PHOTO-LOC",
+        "batch_id": "PB002",
+        "priority": "P1",
+        "operation_id": "T-TREAD",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Tire tread and casing inspection location",
+              "Entire tread, both shoulders, inner and outer sidewalls, bead area when visible; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-TREAD.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0023",
+              "PR0024",
+              "PR0040"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0023: Oblique wheel-on view shows tread grooves, outside shoulder, rim and sidewall; mechanic’s hand at shoulder.",
+              "PR0024: Technician uses a small flashlight next to inward face of a mounted wheel.",
+              "PR0040: Front wheel angled out of wheel opening; person crouched beside tread, hands at tread and sidewall."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Oblique wheel-on view shows tread grooves, outside shoulder, rim and sidewall; mechanic’s hand at shoulder.",
+              "Technician uses a small flashlight next to inward face of a mounted wheel.",
+              "Front wheel angled out of wheel opening; person crouched beside tread, hands at tread and sidewall."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Owner-approved universal passenger-vehicle component or technique example; not an exact fitment or location claim."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Oblique wheel-on view shows tread grooves, outside shoulder, rim and sidewall; mechanic’s hand at shoulder.",
+              "Technician uses a small flashlight next to inward face of a mounted wheel.",
+              "Front wheel angled out of wheel opening; person crouched beside tread, hands at tread and sidewall."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Does not show complete inner sidewall or full bead; use safe verified access or shop for hidden surfaces. Vehicle-specific orientation not asserted.",
+              "Professional workshop lift shown; does not establish safe owner support or all inspection zones. Never reach under unsupported vehicle.",
+              "Shows safe external orientation but not full inner sidewall, bead or entire circumference; combine with PR0023/PR0024. No reaching under unsupported vehicle."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0022",
+              "PS0023",
+              "PS0039"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://images.squarespace-cdn.com/content/v1/68b1c7aa4b15bb3327de4f70/1759338386294-1YILICH5DV0G3B8X80MT/Jack%3Bs%2BBlogs%2BOctober%2B2025.png",
+              "https://images.assets-landingi.com/uc/f40ff51b-9881-4ce5-96ce-75fb1dd4eabf/oficina_pneu_1920x1440.webp",
+              "https://assets.virtual-college.co.uk/f/304531/1440x960/1dcd24d5e9/man-examining-tires-at-his-new-car.webp/m/2560x0/filters%3Aquality%2860%29"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0023",
+              "PR0024",
+              "Mounted passenger tire tread and outer sidewall — https://www.jacksbrake.com/blog",
+              "Inner-facing tire sidewall visual inspection — https://volvo.jop.pt/",
+              "Grounded front tire inspection — https://www.virtual-college.co.uk/resources/important-vehicle-safety-checks",
+              "PR0040"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0023",
+              "PR0024",
+              "PR0040"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "PR0023",
+              "PR0024",
+              "PR0040",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0023",
+          "PR0024",
+          "PR0040"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Mounted passenger tire tread and outer sidewall — https://www.jacksbrake.com/blog",
+          "Inner-facing tire sidewall visual inspection — https://volvo.jop.pt/",
+          "Grounded front tire inspection — https://www.virtual-college.co.uk/resources/important-vehicle-safety-checks"
+        ],
+        "remaining_gap": "Shows safe external orientation but not full inner sidewall, bead or entire circumference; combine with PR0023/PR0024. No reaching under unsupported vehicle.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "T-TREAD-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Shows safe external orientation but not full inner sidewall, bead or entire circumference; combine with PR0023/PR0024. No reaching under unsupported vehicle.",
+      "initial_batch_id": "PB002",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by appropriate general educational photographs",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0375",
+        "PR0376"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-TREAD-PHOTO-ACCESS",
+        "batch_id": "PB002",
+        "priority": "P1",
+        "operation_id": "T-TREAD",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Tire tread and casing inspection access or controls",
+              "access",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-TREAD.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0011",
+              "PR0023",
+              "PR0024",
+              "PR0040"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0011: Four-panel gallery shows a hand positioning sliding depth gauge in different grooves on mounted tires.",
+              "PR0023: Oblique wheel-on view shows tread grooves, outside shoulder, rim and sidewall; mechanic’s hand at shoulder.",
+              "PR0024: Technician uses a small flashlight next to inward face of a mounted wheel.",
+              "PR0040: Front wheel angled out of wheel opening; person crouched beside tread, hands at tread and sidewall."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "PR0011: Four-panel gallery shows a hand positioning sliding depth gauge in different grooves on mounted tires.",
+              "Oblique wheel-on view shows tread grooves, outside shoulder, rim and sidewall; mechanic’s hand at shoulder.",
+              "Technician uses a small flashlight next to inward face of a mounted wheel.",
+              "Front wheel angled out of wheel opening; person crouched beside tread, hands at tread and sidewall."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged.",
+              "Different positions shown, but no reliable identification of all three inner/center/outer locations; pictured seasonal thresholds are not vehicle specifications.",
+              "Owner-approved universal passenger-vehicle component or technique example; not an exact fitment or location claim."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0011: Four-panel gallery shows a hand positioning sliding depth gauge in different grooves on mounted tires.",
+              "Oblique wheel-on view shows tread grooves, outside shoulder, rim and sidewall; mechanic’s hand at shoulder.",
+              "Technician uses a small flashlight next to inward face of a mounted wheel.",
+              "Front wheel angled out of wheel opening; person crouched beside tread, hands at tread and sidewall."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Visible and sufficiently clear for the stated educational purpose; original resolution unknown unless recorded.",
+              "PR0011: Four-panel gallery shows a hand positioning sliding depth gauge in different grooves on mounted tires.",
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Different positions shown, but no reliable identification of all three inner/center/outer locations; pictured seasonal thresholds are not vehicle specifications.",
+              "Does not show complete inner sidewall or full bead; use safe verified access or shop for hidden surfaces. Vehicle-specific orientation not asserted.",
+              "Professional workshop lift shown; does not establish safe owner support or all inspection zones. Never reach under unsupported vehicle.",
+              "Shows safe external orientation but not full inner sidewall, bead or entire circumference; combine with PR0023/PR0024. No reaching under unsupported vehicle."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0007",
+              "PS0022",
+              "PS0023",
+              "PS0039"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://mdcarcare.com.au/cdn/shop/files/Tyre_Tread_Depth_Gauge.jpg?v=1763556576&width=1214",
+              "https://images.squarespace-cdn.com/content/v1/68b1c7aa4b15bb3327de4f70/1759338386294-1YILICH5DV0G3B8X80MT/Jack%3Bs%2BBlogs%2BOctober%2B2025.png",
+              "https://images.assets-landingi.com/uc/f40ff51b-9881-4ce5-96ce-75fb1dd4eabf/oficina_pneu_1920x1440.webp",
+              "https://assets.virtual-college.co.uk/f/304531/1440x960/1dcd24d5e9/man-examining-tires-at-his-new-car.webp/m/2560x0/filters%3Aquality%2860%29"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0011",
+              "PR0023",
+              "PR0024",
+              "Measuring at multiple positions on mounted tire — https://mdcarcare.com.au/products/tyre-depth-measuring-gauge",
+              "Mounted passenger tire tread and outer sidewall — https://www.jacksbrake.com/blog",
+              "Inner-facing tire sidewall visual inspection — https://volvo.jop.pt/",
+              "Grounded front tire inspection — https://www.virtual-college.co.uk/resources/important-vehicle-safety-checks",
+              "PR0040"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0011",
+              "PR0023",
+              "PR0024",
+              "PR0040"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Different positions shown, but no reliable identification of all three inner/center/outer locations; pictured seasonal thresholds are not vehicle specifications.",
+              "Partially covered",
+              "PR0023",
+              "PR0024",
+              "PR0040",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0011",
+          "PR0023",
+          "PR0024",
+          "PR0040"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Measuring at multiple positions on mounted tire — https://mdcarcare.com.au/products/tyre-depth-measuring-gauge",
+          "Mounted passenger tire tread and outer sidewall — https://www.jacksbrake.com/blog",
+          "Inner-facing tire sidewall visual inspection — https://volvo.jop.pt/",
+          "Grounded front tire inspection — https://www.virtual-college.co.uk/resources/important-vehicle-safety-checks"
+        ],
+        "remaining_gap": "Shows safe external orientation but not full inner sidewall, bead or entire circumference; combine with PR0023/PR0024. No reaching under unsupported vehicle.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "H-TREAD-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Shows safe external orientation but not full inner sidewall, bead or entire circumference; combine with PR0023/PR0024. No reaching under unsupported vehicle.",
+      "initial_batch_id": "PB002",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by appropriate general educational photographs",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0375",
+        "PR0376"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-TREAD-PHOTO-LOC",
+        "batch_id": "PB002",
+        "priority": "P1",
+        "operation_id": "H-TREAD",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Tire tread and casing inspection location",
+              "Entire tread, both shoulders, inner and outer sidewalls, bead area when visible; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-TREAD.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0023",
+              "PR0024",
+              "PR0040"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0023: Oblique wheel-on view shows tread grooves, outside shoulder, rim and sidewall; mechanic’s hand at shoulder.",
+              "PR0024: Technician uses a small flashlight next to inward face of a mounted wheel.",
+              "PR0040: Front wheel angled out of wheel opening; person crouched beside tread, hands at tread and sidewall."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "Oblique wheel-on view shows tread grooves, outside shoulder, rim and sidewall; mechanic’s hand at shoulder.",
+              "Technician uses a small flashlight next to inward face of a mounted wheel.",
+              "Front wheel angled out of wheel opening; person crouched beside tread, hands at tread and sidewall."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Owner-approved universal passenger-vehicle component or technique example; not an exact fitment or location claim."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Oblique wheel-on view shows tread grooves, outside shoulder, rim and sidewall; mechanic’s hand at shoulder.",
+              "Technician uses a small flashlight next to inward face of a mounted wheel.",
+              "Front wheel angled out of wheel opening; person crouched beside tread, hands at tread and sidewall."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Does not show complete inner sidewall or full bead; use safe verified access or shop for hidden surfaces. Vehicle-specific orientation not asserted.",
+              "Professional workshop lift shown; does not establish safe owner support or all inspection zones. Never reach under unsupported vehicle.",
+              "Shows safe external orientation but not full inner sidewall, bead or entire circumference; combine with PR0023/PR0024. No reaching under unsupported vehicle."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0022",
+              "PS0023",
+              "PS0039"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://images.squarespace-cdn.com/content/v1/68b1c7aa4b15bb3327de4f70/1759338386294-1YILICH5DV0G3B8X80MT/Jack%3Bs%2BBlogs%2BOctober%2B2025.png",
+              "https://images.assets-landingi.com/uc/f40ff51b-9881-4ce5-96ce-75fb1dd4eabf/oficina_pneu_1920x1440.webp",
+              "https://assets.virtual-college.co.uk/f/304531/1440x960/1dcd24d5e9/man-examining-tires-at-his-new-car.webp/m/2560x0/filters%3Aquality%2860%29"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0023",
+              "PR0024",
+              "Mounted passenger tire tread and outer sidewall — https://www.jacksbrake.com/blog",
+              "Inner-facing tire sidewall visual inspection — https://volvo.jop.pt/",
+              "Grounded front tire inspection — https://www.virtual-college.co.uk/resources/important-vehicle-safety-checks",
+              "PR0040"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0023",
+              "PR0024",
+              "PR0040"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "PR0023",
+              "PR0024",
+              "PR0040",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0023",
+          "PR0024",
+          "PR0040"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Mounted passenger tire tread and outer sidewall — https://www.jacksbrake.com/blog",
+          "Inner-facing tire sidewall visual inspection — https://volvo.jop.pt/",
+          "Grounded front tire inspection — https://www.virtual-college.co.uk/resources/important-vehicle-safety-checks"
+        ],
+        "remaining_gap": "Shows safe external orientation but not full inner sidewall, bead or entire circumference; combine with PR0023/PR0024. No reaching under unsupported vehicle.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "H-TREAD-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Shows safe external orientation but not full inner sidewall, bead or entire circumference; combine with PR0023/PR0024. No reaching under unsupported vehicle.",
+      "initial_batch_id": "PB002",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by appropriate general educational photographs",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0375",
+        "PR0376"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-TREAD-PHOTO-ACCESS",
+        "batch_id": "PB002",
+        "priority": "P1",
+        "operation_id": "H-TREAD",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Tire tread and casing inspection access or controls",
+              "access",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-TREAD.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0011",
+              "PR0023",
+              "PR0024",
+              "PR0040"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0011: Four-panel gallery shows a hand positioning sliding depth gauge in different grooves on mounted tires.",
+              "PR0023: Oblique wheel-on view shows tread grooves, outside shoulder, rim and sidewall; mechanic’s hand at shoulder.",
+              "PR0024: Technician uses a small flashlight next to inward face of a mounted wheel.",
+              "PR0040: Front wheel angled out of wheel opening; person crouched beside tread, hands at tread and sidewall."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "PR0011: Four-panel gallery shows a hand positioning sliding depth gauge in different grooves on mounted tires.",
+              "Oblique wheel-on view shows tread grooves, outside shoulder, rim and sidewall; mechanic’s hand at shoulder.",
+              "Technician uses a small flashlight next to inward face of a mounted wheel.",
+              "Front wheel angled out of wheel opening; person crouched beside tread, hands at tread and sidewall."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged.",
+              "Different positions shown, but no reliable identification of all three inner/center/outer locations; pictured seasonal thresholds are not vehicle specifications.",
+              "Owner-approved universal passenger-vehicle component or technique example; not an exact fitment or location claim."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0011: Four-panel gallery shows a hand positioning sliding depth gauge in different grooves on mounted tires.",
+              "Oblique wheel-on view shows tread grooves, outside shoulder, rim and sidewall; mechanic’s hand at shoulder.",
+              "Technician uses a small flashlight next to inward face of a mounted wheel.",
+              "Front wheel angled out of wheel opening; person crouched beside tread, hands at tread and sidewall."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Visible and sufficiently clear for the stated educational purpose; original resolution unknown unless recorded.",
+              "PR0011: Four-panel gallery shows a hand positioning sliding depth gauge in different grooves on mounted tires.",
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Different positions shown, but no reliable identification of all three inner/center/outer locations; pictured seasonal thresholds are not vehicle specifications.",
+              "Does not show complete inner sidewall or full bead; use safe verified access or shop for hidden surfaces. Vehicle-specific orientation not asserted.",
+              "Professional workshop lift shown; does not establish safe owner support or all inspection zones. Never reach under unsupported vehicle.",
+              "Shows safe external orientation but not full inner sidewall, bead or entire circumference; combine with PR0023/PR0024. No reaching under unsupported vehicle."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0007",
+              "PS0022",
+              "PS0023",
+              "PS0039"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://mdcarcare.com.au/cdn/shop/files/Tyre_Tread_Depth_Gauge.jpg?v=1763556576&width=1214",
+              "https://images.squarespace-cdn.com/content/v1/68b1c7aa4b15bb3327de4f70/1759338386294-1YILICH5DV0G3B8X80MT/Jack%3Bs%2BBlogs%2BOctober%2B2025.png",
+              "https://images.assets-landingi.com/uc/f40ff51b-9881-4ce5-96ce-75fb1dd4eabf/oficina_pneu_1920x1440.webp",
+              "https://assets.virtual-college.co.uk/f/304531/1440x960/1dcd24d5e9/man-examining-tires-at-his-new-car.webp/m/2560x0/filters%3Aquality%2860%29"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0011",
+              "PR0023",
+              "PR0024",
+              "Measuring at multiple positions on mounted tire — https://mdcarcare.com.au/products/tyre-depth-measuring-gauge",
+              "Mounted passenger tire tread and outer sidewall — https://www.jacksbrake.com/blog",
+              "Inner-facing tire sidewall visual inspection — https://volvo.jop.pt/",
+              "Grounded front tire inspection — https://www.virtual-college.co.uk/resources/important-vehicle-safety-checks",
+              "PR0040"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0011",
+              "PR0023",
+              "PR0024",
+              "PR0040"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Different positions shown, but no reliable identification of all three inner/center/outer locations; pictured seasonal thresholds are not vehicle specifications.",
+              "Partially covered",
+              "PR0023",
+              "PR0024",
+              "PR0040",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0011",
+          "PR0023",
+          "PR0024",
+          "PR0040"
+        ],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Measuring at multiple positions on mounted tire — https://mdcarcare.com.au/products/tyre-depth-measuring-gauge",
+          "Mounted passenger tire tread and outer sidewall — https://www.jacksbrake.com/blog",
+          "Inner-facing tire sidewall visual inspection — https://volvo.jop.pt/",
+          "Grounded front tire inspection — https://www.virtual-college.co.uk/resources/important-vehicle-safety-checks"
+        ],
+        "remaining_gap": "Shows safe external orientation but not full inner sidewall, bead or entire circumference; combine with PR0023/PR0024. No reaching under unsupported vehicle.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "T-TREAD-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Multiple gauge views and AAA three-position guidance available, but no unambiguous labeled inner/center/outer series. Repeat several circumferential positions. Capture during regular grounded inspection if safely accessible.",
+      "initial_batch_id": "PB002",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by appropriate general educational photographs",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0374"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-TREAD-PHOTO-DETAIL1",
+        "batch_id": "PB002",
+        "priority": "P1",
+        "operation_id": "T-TREAD",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Tread gauge inner/center/outer measurement",
+              "specific inspection or procedural action",
+              "Entire tread, both shoulders, inner and outer sidewalls, bead area when visible"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-TREAD.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0011",
+              "PC0003",
+              "PR0025",
+              "PC0006",
+              "PR0039"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0011: Four-panel gallery shows a hand positioning sliding depth gauge in different grooves on mounted tires.",
+              "PR0025: Flat gauge base spans tread blocks and yellow probe enters groove; hand holds gauge upright.",
+              "PR0039: Four distinct mounted tire gauge close-ups, with probes at differing positions across tread and wheel sidewall photographs."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "PR0011: Four-panel gallery shows a hand positioning sliding depth gauge in different grooves on mounted tires.",
+              "Flat gauge base spans tread blocks and yellow probe enters groove; hand holds gauge upright.",
+              "Four distinct mounted tire gauge close-ups, with probes at differing positions across tread and wheel sidewall photographs."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged.",
+              "Different positions shown, but no reliable identification of all three inner/center/outer locations; pictured seasonal thresholds are not vehicle specifications.",
+              "Owner-approved universal passenger-vehicle component or technique example; not an exact fitment or location claim."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0011: Four-panel gallery shows a hand positioning sliding depth gauge in different grooves on mounted tires.",
+              "Flat gauge base spans tread blocks and yellow probe enters groove; hand holds gauge upright.",
+              "Four distinct mounted tire gauge close-ups, with probes at differing positions across tread and wheel sidewall photographs."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Visible and sufficiently clear for the stated educational purpose; original resolution unknown unless recorded.",
+              "PR0011: Four-panel gallery shows a hand positioning sliding depth gauge in different grooves on mounted tires.",
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Different positions shown, but no reliable identification of all three inner/center/outer locations; pictured seasonal thresholds are not vehicle specifications.",
+              "Shows only one position; repeat main grooves inner/center/outer at multiple circumferential positions. Do not use pictured metric marks as vehicle-specific limits.",
+              "Auction photos do not label which groove is inner, center or outer or establish that all are the same tire. Pair with AAA three-position guidance and existing flat-base photograph; use US units and vehicle criteria."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0007",
+              "PS0024",
+              "PS0038"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://mdcarcare.com.au/cdn/shop/files/Tyre_Tread_Depth_Gauge.jpg?v=1763556576&width=1214",
+              "https://auto-eder.de/typo3temp/tx_lazyload/webp/67743e26540f-csm_profiltiefenmessung_mit_lehre_4e71355528.webp",
+              "https://www.zoll-auktion.de/auktion/bilder/1_Ford_Focus_Turnier/958260_e623b0e/958260_Reifen.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0011",
+              "PC0003",
+              "PR0025",
+              "Measuring at multiple positions on mounted tire — https://mdcarcare.com.au/products/tyre-depth-measuring-gauge",
+              "https://www.tirerack.com/upgrade-garage/how-do-i-measure-tread-depth-with-a-tire-gauge — Text supports multi-zone measurement; individual instructional photographs not inspected.",
+              "Tread depth gauge resting on tread blocks — https://auto-eder.de/gruppe/service/werkstatt/reifenwechsel/profiltiefe-reifen/",
+              "CAA-Quebec tire inspection demonstration — https://www.caaquebec.com/en/advices/videos/how-to-take-proper-care-of-your-vehicle/vehicle-maintenance-testing-tires — Transcript describes three groove locations; video frames not inspected; no timestamp verified.",
+              "Multiple tire tread readings across different grooves — https://www.zoll-auktion.de/auktion/produkt/1_Ford_Focus_Turnier/958260",
+              "AAA Tire Tread Inspection: explicitly specifies outer, center and inner measurements; no labeled three-position photograph shown. https://autoclubsouth.aaa.com/Automotive/auto_maintenance_text.aspx?section=Tires",
+              "PR0039"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0011",
+              "PR0025",
+              "PR0039"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Different positions shown, but no reliable identification of all three inner/center/outer locations; pictured seasonal thresholds are not vehicle specifications.",
+              "Partially covered",
+              "PR0025",
+              "PR0039",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0011",
+          "PR0025",
+          "PR0039"
+        ],
+        "candidate_reference_ids": [
+          "PC0003",
+          "PC0006"
+        ],
+        "search_attempts": [
+          "Measuring at multiple positions on mounted tire — https://mdcarcare.com.au/products/tyre-depth-measuring-gauge",
+          "https://www.tirerack.com/upgrade-garage/how-do-i-measure-tread-depth-with-a-tire-gauge — Text supports multi-zone measurement; individual instructional photographs not inspected.",
+          "Tread depth gauge resting on tread blocks — https://auto-eder.de/gruppe/service/werkstatt/reifenwechsel/profiltiefe-reifen/",
+          "CAA-Quebec tire inspection demonstration — https://www.caaquebec.com/en/advices/videos/how-to-take-proper-care-of-your-vehicle/vehicle-maintenance-testing-tires — Transcript describes three groove locations; video frames not inspected; no timestamp verified.",
+          "Multiple tire tread readings across different grooves — https://www.zoll-auktion.de/auktion/produkt/1_Ford_Focus_Turnier/958260",
+          "AAA Tire Tread Inspection: explicitly specifies outer, center and inner measurements; no labeled three-position photograph shown. https://autoclubsouth.aaa.com/Automotive/auto_maintenance_text.aspx?section=Tires"
+        ],
+        "remaining_gap": "Multiple gauge views and AAA three-position guidance available, but no unambiguous labeled inner/center/outer series. Repeat several circumferential positions. Capture during regular grounded inspection if safely accessible.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    },
+    {
+      "requirement_id": "H-TREAD-PHOTO-DETAIL1",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Multiple gauge views and AAA three-position guidance available, but no unambiguous labeled inner/center/outer series. Repeat several circumferential positions. Capture during regular grounded inspection if safely accessible.",
+      "initial_batch_id": "PB002",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by appropriate general educational photographs",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0374"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-TREAD-PHOTO-DETAIL1",
+        "batch_id": "PB002",
+        "priority": "P1",
+        "operation_id": "H-TREAD",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Tread gauge inner/center/outer measurement",
+              "specific inspection or procedural action",
+              "Entire tread, both shoulders, inner and outer sidewalls, bead area when visible"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-TREAD.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0011",
+              "PC0003",
+              "PR0025",
+              "PC0006",
+              "PR0039"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0011: Four-panel gallery shows a hand positioning sliding depth gauge in different grooves on mounted tires.",
+              "PR0025: Flat gauge base spans tread blocks and yellow probe enters groove; hand holds gauge upright.",
+              "PR0039: Four distinct mounted tire gauge close-ups, with probes at differing positions across tread and wheel sidewall photographs."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Verified",
+            "evidence": [
+              "PR0011: Four-panel gallery shows a hand positioning sliding depth gauge in different grooves on mounted tires.",
+              "Flat gauge base spans tread blocks and yellow probe enters groove; hand holds gauge upright.",
+              "Four distinct mounted tire gauge close-ups, with probes at differing positions across tread and wheel sidewall photographs."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged.",
+              "Different positions shown, but no reliable identification of all three inner/center/outer locations; pictured seasonal thresholds are not vehicle specifications.",
+              "Owner-approved universal passenger-vehicle component or technique example; not an exact fitment or location claim."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0011: Four-panel gallery shows a hand positioning sliding depth gauge in different grooves on mounted tires.",
+              "Flat gauge base spans tread blocks and yellow probe enters groove; hand holds gauge upright.",
+              "Four distinct mounted tire gauge close-ups, with probes at differing positions across tread and wheel sidewall photographs."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Visible and sufficiently clear for the stated educational purpose; original resolution unknown unless recorded.",
+              "PR0011: Four-panel gallery shows a hand positioning sliding depth gauge in different grooves on mounted tires.",
+              "Displayed view clear for stated scope; original dimensions not verified."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Different positions shown, but no reliable identification of all three inner/center/outer locations; pictured seasonal thresholds are not vehicle specifications.",
+              "Shows only one position; repeat main grooves inner/center/outer at multiple circumferential positions. Do not use pictured metric marks as vehicle-specific limits.",
+              "Auction photos do not label which groove is inner, center or outer or establish that all are the same tire. Pair with AAA three-position guidance and existing flat-base photograph; use US units and vehicle criteria."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0007",
+              "PS0024",
+              "PS0038"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://mdcarcare.com.au/cdn/shop/files/Tyre_Tread_Depth_Gauge.jpg?v=1763556576&width=1214",
+              "https://auto-eder.de/typo3temp/tx_lazyload/webp/67743e26540f-csm_profiltiefenmessung_mit_lehre_4e71355528.webp",
+              "https://www.zoll-auktion.de/auktion/bilder/1_Ford_Focus_Turnier/958260_e623b0e/958260_Reifen.jpg"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Partially verified",
+            "evidence": [
+              "PR0011",
+              "PC0003",
+              "PR0025",
+              "Measuring at multiple positions on mounted tire — https://mdcarcare.com.au/products/tyre-depth-measuring-gauge",
+              "https://www.tirerack.com/upgrade-garage/how-do-i-measure-tread-depth-with-a-tire-gauge — Text supports multi-zone measurement; individual instructional photographs not inspected.",
+              "Tread depth gauge resting on tread blocks — https://auto-eder.de/gruppe/service/werkstatt/reifenwechsel/profiltiefe-reifen/",
+              "CAA-Quebec tire inspection demonstration — https://www.caaquebec.com/en/advices/videos/how-to-take-proper-care-of-your-vehicle/vehicle-maintenance-testing-tires — Transcript describes three groove locations; video frames not inspected; no timestamp verified.",
+              "Multiple tire tread readings across different grooves — https://www.zoll-auktion.de/auktion/produkt/1_Ford_Focus_Turnier/958260",
+              "AAA Tire Tread Inspection: explicitly specifies outer, center and inner measurements; no labeled three-position photograph shown. https://autoclubsouth.aaa.com/Automotive/auto_maintenance_text.aspx?section=Tires",
+              "PR0039"
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0011",
+              "PR0025",
+              "PR0039"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Different positions shown, but no reliable identification of all three inner/center/outer locations; pictured seasonal thresholds are not vehicle specifications.",
+              "Partially covered",
+              "PR0025",
+              "PR0039",
+              "Terminal research determination, not a claim of full photographic coverage."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0011",
+          "PR0025",
+          "PR0039"
+        ],
+        "candidate_reference_ids": [
+          "PC0003",
+          "PC0006"
+        ],
+        "search_attempts": [
+          "Measuring at multiple positions on mounted tire — https://mdcarcare.com.au/products/tyre-depth-measuring-gauge",
+          "https://www.tirerack.com/upgrade-garage/how-do-i-measure-tread-depth-with-a-tire-gauge — Text supports multi-zone measurement; individual instructional photographs not inspected.",
+          "Tread depth gauge resting on tread blocks — https://auto-eder.de/gruppe/service/werkstatt/reifenwechsel/profiltiefe-reifen/",
+          "CAA-Quebec tire inspection demonstration — https://www.caaquebec.com/en/advices/videos/how-to-take-proper-care-of-your-vehicle/vehicle-maintenance-testing-tires — Transcript describes three groove locations; video frames not inspected; no timestamp verified.",
+          "Multiple tire tread readings across different grooves — https://www.zoll-auktion.de/auktion/produkt/1_Ford_Focus_Turnier/958260",
+          "AAA Tire Tread Inspection: explicitly specifies outer, center and inner measurements; no labeled three-position photograph shown. https://autoclubsouth.aaa.com/Automotive/auto_maintenance_text.aspx?section=Tires"
+        ],
+        "remaining_gap": "Multiple gauge views and AAA three-position guidance available, but no unambiguous labeled inner/center/outer series. Repeat several circumferential positions. Capture during regular grounded inspection if safely accessible.",
+        "research_terminal": true,
+        "terminal_reason": "Sources and alternative approaches investigated; accepted visual scope and remaining deficiency retained. No further routine searches; reopen only on specific new evidence."
+      }
+    }
+  ],
+  "search_attempts": [
+    "ATEQ manual page 50 screenshot inspected: real tread image clearly labels all three measurement zones. Pair with existing actual manual-gauge contact image PR0025; no requirement for separate exact-car photographs at each groove.",
+    "TECH guide PDF page 10 screenshot inspected: actual photographs of tread, shoulder, sidewall, bead and inner liner. Taiyakan workshop photo shows bead and liner.",
+    "Existing verified PR0023/PR0024/PR0040 show outer mounted access, inward-facing wheel with flashlight in shop, and front wheel turned for safe external access. Combined instructional reference set covers locations and access; no claim of complete inspection from one photo.",
+    "Michelin visual tire inspection guidance confirms both sidewalls and professional demounting only for concealed surfaces."
+  ],
+  "verification": {
+    "all_items_addressed": true,
+    "actual_visuals_reviewed": true,
+    "original_research_preserved": true,
+    "no_adequate_requirements_reopened": true,
+    "residual_gaps_preserved": true
+  }
+}

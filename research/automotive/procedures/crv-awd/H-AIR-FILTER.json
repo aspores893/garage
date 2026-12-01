@@ -1,0 +1,387 @@
+{
+  "title": "Engine air filter",
+  "group": 2,
+  "location": "Vehicle-left front engine compartment, rectangular plastic air cleaner housing behind headlamp near intake duct, accessed above hood; compare GHH427031/GHH427032.",
+  "tools": "Flashlight; 8 mm socket and short hand ratchet (same-generation access corroborated)",
+  "steps": [
+    "Park in P on stable ground, shut engine/power fully OFF, open and secure hood. Identify black rectangular airbox near vehicle-left front corner, beside intake duct; compare housing to exact assembly illustration.",
+    "Loosen four captive housing-cover screws with an 8 mm socket/hand ratchet if fitted as shown in the same-generation guide; do not remove housing mounting bolts. Stop if retainers differ.",
+    "Lift the free cover only far enough to remove the element. Note its seating rim, orientation and which side faces the clean intake. Keep dirt from entering the duct; stop if cover cannot move without disconnecting components.",
+    "Inspect removed element for dirt, clogging, torn pleats, oiliness or water and examine the rim. Record defects; install a new compatible element regardless of apparent condition when replacement is due. Honda forbids compressed-air cleaning of this element.",
+    "Remove loose housing debris with clean cloth, keeping dirt out of clean intake. Fit new compatible element. Seat entire seal without pinching or gaps; do not force a mismatched element.",
+    "Lower housing cover and hand-tighten the four cover screws evenly until seated, without stripping plastic. Do not use the separate 12 N·m housing-mount torque for lid screws. Confirm cover flush all around; check any disturbed duct or wiring. Close hood; if abnormal idle or warning develops, stop and seek qualified evaluation. Record actual filter service before any eligible reset."
+  ],
+  "acceptable": "Intact pleats and seal; no gaps",
+  "developing": "Loaded dust, distorted pleats or damaged seal",
+  "stop": "Torn or missing element, debris past clean side; correct before use",
+  "measurement": "Visual; do not judge solely by color or light transmission",
+  "unresolved": "Actual housing fasteners and VIN/assembly before buying element. If airbox differs or requires duct removal, use qualified path.",
+  "kind": "inspect_or_replace",
+  "suitability": "beginner",
+  "consumables": "17220-5AA-A00 listed for US EX AWD and EX-L AWD 1.5T; verify VIN/installed housing.",
+  "access": "Grounded, vehicle OFF; no lifting. Follow component-specific guided access; stop if retainers differ or damaged.",
+  "id": "H-AIR-FILTER-P01",
+  "operation_id": "H-AIR-FILTER",
+  "component_id": "H-AIR-FILTER-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OFFLINE-20538",
+    "H-OFFLINE-20539",
+    "H-OFFLINE-20540",
+    "H-B01-AIR-CATALOG",
+    "H-B01-AIR-ACCESS"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-20538, H-OFFLINE-20539, H-OFFLINE-20540. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "routine_scope_source_reviewed",
+  "execution_readiness": "conditional_on_exact_access_and_source",
+  "schedule": {
+    "codes": [
+      "2"
+    ],
+    "has_exception": true,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "Honda US code 2; 15,000 mi if dusty (H-MM US table footnote 2)."
+  },
+  "purpose": "Engine air filter to maintain intended function and document condition or completed service.",
+  "preparation": "Confirm vehicle and filter configuration, park on stable ground, power/ignition OFF, prepare tools before opening cover.",
+  "final_checks": [
+    "Cover retained, no gap, intake path intact; work recorded"
+  ],
+  "common_mistakes": [
+    "Using compressed air on Honda engine air filter",
+    "Removing whole airbox or applying housing mount torque to captive lid screws",
+    "Pinching filter seal",
+    "Leaving debris on clean side"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "H-AIR-FILTER-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Engine OFF, identify air cleaner housing in exploded view and remove housing cover as required. Remove element, inspect damage or clogging. Do not clean Honda element with compressed air.",
+    "Remove debris from box without introducing dirt downstream. Fit correct element and restore covers/ducts. If idle fluctuates, perform H-IDLE diagnosis. Reset code 2 only when all represented items completed."
+  ],
+  "guided_steps": [
+    {
+      "action": "Park in P on stable ground, shut engine/power fully OFF, open and secure hood. Identify black rectangular airbox near vehicle-left front corner, beside intake duct; compare housing to exact assembly illustration.",
+      "phase": "preparation",
+      "tool": "Flashlight",
+      "id": "H-AIR-FILTER-P01-STEP-01",
+      "component_id": "H-AIR-FILTER-C01",
+      "location": "Vehicle-left front engine compartment, rectangular plastic air cleaner housing behind headlamp near intake duct, accessed above hood; compare GHH427031/GHH427032.",
+      "source_ids": [
+        "H-OFFLINE-20538",
+        "H-OFFLINE-20539",
+        "H-B01-AIR-ACCESS"
+      ],
+      "source_granularity": "specific articles/sections independently checked in batch B01; ordinary safety and recordkeeping checks are editorial",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-AIR-FILTER-PHOTO-LOC"
+      ],
+      "completion_check": "Correct airbox found and engine OFF",
+      "prerequisites": [
+        "vehicle OFF"
+      ],
+      "precaution": "Do not work near running engine or fan.",
+      "record_fields": [],
+      "conditional": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20538",
+          "section": "LEMON Manuals : Even more car manuals for everyone: 1960-2025 Home >> Honda >> 2021 >> CR-V EX, AWD >> Repair and Diagnosis >> Engine Performance >> Remove, Overhaul & Install >> Engine Control System / Engine Mechanical - Testing & Troubleshooting (Except Hybrid) >> Removal & Installation Inspection >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Removal, Installation, and Inspection (1.5 L Engine) >> Removal and Installation >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Exploded View"
+        },
+        {
+          "source_id": "H-OFFLINE-20539",
+          "section": "LEMON Manuals : Even more car manuals for everyone: 1960-2025 Home >> Honda >> 2021 >> CR-V EX, AWD >> Repair and Diagnosis >> Engine Performance >> Remove, Overhaul & Install >> Engine Control System / Engine Mechanical - Testing & Troubleshooting (Except Hybrid) >> Removal & Installation Inspection >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Removal, Installation, and Inspection (1.5 L Engine) >> Removal and Installation >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Removal"
+        },
+        {
+          "source_id": "H-B01-AIR-ACCESS",
+          "section": "Step 3: four captive screws, 8 mm socket; supplemental same-generation hands-on method"
+        }
+      ]
+    },
+    {
+      "action": "Loosen four captive housing-cover screws with an 8 mm socket/hand ratchet if fitted as shown in the same-generation guide; do not remove housing mounting bolts. Stop if retainers differ.",
+      "phase": "action",
+      "tool": "8 mm socket and hand ratchet; matching Phillips alternative only if head fits",
+      "id": "H-AIR-FILTER-P01-STEP-02",
+      "component_id": "H-AIR-FILTER-C01",
+      "location": "Vehicle-left front engine compartment, rectangular plastic air cleaner housing behind headlamp near intake duct, accessed above hood; compare GHH427031/GHH427032.",
+      "source_ids": [
+        "H-OFFLINE-20538",
+        "H-OFFLINE-20539",
+        "H-B01-AIR-ACCESS"
+      ],
+      "source_granularity": "specific articles/sections independently checked in batch B01; ordinary safety and recordkeeping checks are editorial",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-AIR-FILTER-PHOTO-ACCESS",
+        "H-AIR-FILTER-PHOTO-DETAIL1"
+      ],
+      "completion_check": "Cover free without damage",
+      "prerequisites": [
+        "vehicle OFF"
+      ],
+      "precaution": "Do not force plastic or use impact driver.",
+      "record_fields": [],
+      "conditional": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20538",
+          "section": "LEMON Manuals : Even more car manuals for everyone: 1960-2025 Home >> Honda >> 2021 >> CR-V EX, AWD >> Repair and Diagnosis >> Engine Performance >> Remove, Overhaul & Install >> Engine Control System / Engine Mechanical - Testing & Troubleshooting (Except Hybrid) >> Removal & Installation Inspection >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Removal, Installation, and Inspection (1.5 L Engine) >> Removal and Installation >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Exploded View"
+        },
+        {
+          "source_id": "H-OFFLINE-20539",
+          "section": "LEMON Manuals : Even more car manuals for everyone: 1960-2025 Home >> Honda >> 2021 >> CR-V EX, AWD >> Repair and Diagnosis >> Engine Performance >> Remove, Overhaul & Install >> Engine Control System / Engine Mechanical - Testing & Troubleshooting (Except Hybrid) >> Removal & Installation Inspection >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Removal, Installation, and Inspection (1.5 L Engine) >> Removal and Installation >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Removal"
+        },
+        {
+          "source_id": "H-B01-AIR-ACCESS",
+          "section": "Step 3: four captive screws, 8 mm socket; supplemental same-generation hands-on method"
+        }
+      ]
+    },
+    {
+      "action": "Lift the free cover only far enough to remove the element. Note its seating rim, orientation and which side faces the clean intake. Keep dirt from entering the duct; stop if cover cannot move without disconnecting components.",
+      "phase": "action",
+      "tool": "Hands; light",
+      "id": "H-AIR-FILTER-P01-STEP-03",
+      "component_id": "H-AIR-FILTER-C01",
+      "location": "Vehicle-left front engine compartment, rectangular plastic air cleaner housing behind headlamp near intake duct, accessed above hood; compare GHH427031/GHH427032.",
+      "source_ids": [
+        "H-OFFLINE-20538",
+        "H-OFFLINE-20539",
+        "H-B01-AIR-ACCESS"
+      ],
+      "source_granularity": "specific articles/sections independently checked in batch B01; ordinary safety and recordkeeping checks are editorial",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-AIR-FILTER-PHOTO-DETAIL2"
+      ],
+      "completion_check": "Element removed; duct protected",
+      "prerequisites": [
+        "vehicle OFF"
+      ],
+      "precaution": "Do not drop debris or strain sensor wiring.",
+      "record_fields": [],
+      "conditional": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20538",
+          "section": "LEMON Manuals : Even more car manuals for everyone: 1960-2025 Home >> Honda >> 2021 >> CR-V EX, AWD >> Repair and Diagnosis >> Engine Performance >> Remove, Overhaul & Install >> Engine Control System / Engine Mechanical - Testing & Troubleshooting (Except Hybrid) >> Removal & Installation Inspection >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Removal, Installation, and Inspection (1.5 L Engine) >> Removal and Installation >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Exploded View"
+        },
+        {
+          "source_id": "H-OFFLINE-20539",
+          "section": "LEMON Manuals : Even more car manuals for everyone: 1960-2025 Home >> Honda >> 2021 >> CR-V EX, AWD >> Repair and Diagnosis >> Engine Performance >> Remove, Overhaul & Install >> Engine Control System / Engine Mechanical - Testing & Troubleshooting (Except Hybrid) >> Removal & Installation Inspection >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Removal, Installation, and Inspection (1.5 L Engine) >> Removal and Installation >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Removal"
+        },
+        {
+          "source_id": "H-B01-AIR-ACCESS",
+          "section": "Step 3: four captive screws, 8 mm socket; supplemental same-generation hands-on method"
+        }
+      ]
+    },
+    {
+      "action": "Inspect removed element for dirt, clogging, torn pleats, oiliness or water and examine the rim. Record defects; install a new compatible element regardless of apparent condition when replacement is due. Honda forbids compressed-air cleaning of this element.",
+      "phase": "inspection",
+      "tool": "Light",
+      "id": "H-AIR-FILTER-P01-STEP-04",
+      "component_id": "H-AIR-FILTER-C01",
+      "location": "Vehicle-left front engine compartment, rectangular plastic air cleaner housing behind headlamp near intake duct, accessed above hood; compare GHH427031/GHH427032.",
+      "source_ids": [
+        "H-OFFLINE-20540"
+      ],
+      "source_granularity": "specific articles/sections independently checked in batch B01; ordinary safety and recordkeeping checks are editorial",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-AIR-FILTER-PHOTO-OK",
+        "H-AIR-FILTER-PHOTO-WARN",
+        "H-AIR-FILTER-PHOTO-BAD"
+      ],
+      "completion_check": "Media and seal condition recorded; replacement versus reuse decision made",
+      "prerequisites": [
+        "vehicle OFF"
+      ],
+      "precaution": "Do not judge solely by color; never blow dirt into installed intake.",
+      "record_fields": [],
+      "conditional": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20540",
+          "section": "LEMON Manuals : Even more car manuals for everyone: 1960-2025 Home >> Honda >> 2021 >> CR-V EX, AWD >> Repair and Diagnosis >> Engine Performance >> Remove, Overhaul & Install >> Engine Control System / Engine Mechanical - Testing & Troubleshooting (Except Hybrid) >> Removal & Installation Inspection >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Removal, Installation, and Inspection (1.5 L Engine) >> Inspection"
+        }
+      ]
+    },
+    {
+      "action": "Remove loose housing debris with clean cloth, keeping dirt out of clean intake. Fit new compatible element. Seat entire seal without pinching or gaps; do not force a mismatched element.",
+      "phase": "action",
+      "tool": "Clean lint-free cloth; correct filter as needed",
+      "id": "H-AIR-FILTER-P01-STEP-05",
+      "component_id": "H-AIR-FILTER-C01",
+      "location": "Vehicle-left front engine compartment, rectangular plastic air cleaner housing behind headlamp near intake duct, accessed above hood; compare GHH427031/GHH427032.",
+      "source_ids": [
+        "H-OFFLINE-20540",
+        "H-OFFLINE-20538",
+        "H-OFFLINE-20539"
+      ],
+      "source_granularity": "specific articles/sections independently checked in batch B01; ordinary safety and recordkeeping checks are editorial",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-AIR-FILTER-PHOTO-DETAIL2"
+      ],
+      "completion_check": "Sealing rim flat and fully supported",
+      "prerequisites": [
+        "vehicle OFF"
+      ],
+      "precaution": "No loose cloth or debris in airbox.",
+      "record_fields": [],
+      "conditional": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20540",
+          "section": "LEMON Manuals : Even more car manuals for everyone: 1960-2025 Home >> Honda >> 2021 >> CR-V EX, AWD >> Repair and Diagnosis >> Engine Performance >> Remove, Overhaul & Install >> Engine Control System / Engine Mechanical - Testing & Troubleshooting (Except Hybrid) >> Removal & Installation Inspection >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Removal, Installation, and Inspection (1.5 L Engine) >> Inspection"
+        },
+        {
+          "source_id": "H-OFFLINE-20538",
+          "section": "LEMON Manuals : Even more car manuals for everyone: 1960-2025 Home >> Honda >> 2021 >> CR-V EX, AWD >> Repair and Diagnosis >> Engine Performance >> Remove, Overhaul & Install >> Engine Control System / Engine Mechanical - Testing & Troubleshooting (Except Hybrid) >> Removal & Installation Inspection >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Removal, Installation, and Inspection (1.5 L Engine) >> Removal and Installation >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Exploded View"
+        },
+        {
+          "source_id": "H-OFFLINE-20539",
+          "section": "LEMON Manuals : Even more car manuals for everyone: 1960-2025 Home >> Honda >> 2021 >> CR-V EX, AWD >> Repair and Diagnosis >> Engine Performance >> Remove, Overhaul & Install >> Engine Control System / Engine Mechanical - Testing & Troubleshooting (Except Hybrid) >> Removal & Installation Inspection >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Removal, Installation, and Inspection (1.5 L Engine) >> Removal and Installation >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Removal"
+        }
+      ]
+    },
+    {
+      "action": "Lower housing cover and hand-tighten the four cover screws evenly until seated, without stripping plastic. Do not use the separate 12 N·m housing-mount torque for lid screws. Confirm cover flush all around; check any disturbed duct or wiring. Close hood; if abnormal idle or warning develops, stop and seek qualified evaluation. Record actual filter service before any eligible reset.",
+      "phase": "verification",
+      "id": "H-AIR-FILTER-P01-STEP-06",
+      "component_id": "H-AIR-FILTER-C01",
+      "location": "Vehicle-left front engine compartment, rectangular plastic air cleaner housing behind headlamp near intake duct, accessed above hood; compare GHH427031/GHH427032.",
+      "source_ids": [
+        "H-OFFLINE-20538",
+        "H-OFFLINE-20539",
+        "H-B01-AIR-ACCESS"
+      ],
+      "source_granularity": "specific articles/sections independently checked in batch B01; ordinary safety and recordkeeping checks are editorial",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-AIR-FILTER-PHOTO-ACCESS",
+        "H-AIR-FILTER-PHOTO-DETAIL2"
+      ],
+      "tool": "Hand ratchet/appropriate screwdriver",
+      "completion_check": "Cover retained, no gap, intake path intact; work recorded",
+      "prerequisites": [],
+      "precaution": "No driving with missing or unsecured element.",
+      "record_fields": [],
+      "conditional": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-20538",
+          "section": "LEMON Manuals : Even more car manuals for everyone: 1960-2025 Home >> Honda >> 2021 >> CR-V EX, AWD >> Repair and Diagnosis >> Engine Performance >> Remove, Overhaul & Install >> Engine Control System / Engine Mechanical - Testing & Troubleshooting (Except Hybrid) >> Removal & Installation Inspection >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Removal, Installation, and Inspection (1.5 L Engine) >> Removal and Installation >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Exploded View"
+        },
+        {
+          "source_id": "H-OFFLINE-20539",
+          "section": "LEMON Manuals : Even more car manuals for everyone: 1960-2025 Home >> Honda >> 2021 >> CR-V EX, AWD >> Repair and Diagnosis >> Engine Performance >> Remove, Overhaul & Install >> Engine Control System / Engine Mechanical - Testing & Troubleshooting (Except Hybrid) >> Removal & Installation Inspection >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Removal, Installation, and Inspection (1.5 L Engine) >> Removal and Installation >> Air Cleaner Element/Air Cleaner/Intake Air Resonator Removal"
+        },
+        {
+          "source_id": "H-B01-AIR-ACCESS",
+          "section": "Step 3: four captive screws, 8 mm socket; supplemental same-generation hands-on method"
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Flashlight",
+      "8 mm socket and short hand ratchet (same-generation access corroborated)"
+    ],
+    "optional": [
+      "Clean lint-free cloth"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [
+      "Actual housing fasteners and VIN/assembly before buying element. If airbox differs or requires duct removal, use qualified path."
+    ],
+    "note": "No additional disassembly beyond filter access. Catalog candidates not unconditional compatibility claims."
+  },
+  "observation_fields": [
+    "filter_part",
+    "replaced_or_inspected",
+    "media_condition",
+    "seal_condition"
+  ],
+  "condition_assessment": {
+    "normal": "Intact pleats and sealing lip seated flat",
+    "acceptable_wear": "Moderate dry dust can be normal",
+    "developing_or_attention": "Heavy dust loading or distorted pleats",
+    "prompt_professional": "Wet filter, torn media or dirt on clean side",
+    "do_not_drive": "Missing/torn filter or unsecured housing; correct before operation",
+    "misleading_appearances": "Color or light transmission alone does not establish capacity",
+    "inspection_limitations": "Visual check does not measure intake restriction"
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "H-AIR-FILTER-PHOTO-ACCESS",
+    "H-AIR-FILTER-PHOTO-BAD",
+    "H-AIR-FILTER-PHOTO-DETAIL1",
+    "H-AIR-FILTER-PHOTO-DETAIL2",
+    "H-AIR-FILTER-PHOTO-LOC",
+    "H-AIR-FILTER-PHOTO-OK",
+    "H-AIR-FILTER-PHOTO-WARN"
+  ],
+  "completion_pass_status": {
+    "action_sequence": "operation-specific revised or prior expansion retained",
+    "tool_plan": "structured",
+    "condition_assessment": "expanded",
+    "measurement_plan": "existing procedure/measurement text; qualitative when applicable",
+    "individual_step_metadata": "partially populated; absent fields must not be interpreted as verified",
+    "independent_verification": "Systematic batch B01 checked; see field evidence and external dependencies in verification ledger."
+  },
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "filter_part",
+      "replaced_or_inspected",
+      "media_condition",
+      "seal_condition"
+    ],
+    "required_outcome": "Actual applicable actions performed and required final checks verified; recorded component observations distinguish observed and unobserved.",
+    "final_checks": [
+      "Cover retained, no gap, intake path intact; work recorded"
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility.",
+    "replacement_gate": "New compatible element actually installed; inspection or cleaning alone does not satisfy scheduled replacement."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "H-AIR-FILTER-P01-STEP-05"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  },
+  "parts_plan": {
+    "catalog_reference": "17220-5AA-A00 listed for US EX AWD and EX-L AWD 1.5T; verify VIN/installed housing.",
+    "source_id": "H-B01-AIR-CATALOG",
+    "fitment_gate": "Actual housing fasteners and VIN/assembly before buying element. If airbox differs or requires duct removal, use qualified path.",
+    "washers_seals_gaskets": "No routine separate washer/gasket; filter sealing rim integral; replace damaged cover retainers only if needed."
+  },
+  "numeric_specification_note": "No torque required for Toyota cap clamps; Honda 12 N·m in figure GHH427031 applies to housing/resonator mount bolts, not cap screws. Routine element-only access does not remove those bolts.",
+  "workflow_dependency_note": "Engine/power OFF, no lifting. Filter fitment before opening. Honda reset code 2 only when all applicable indicated code 2 components complete or appropriate separate off-cycle procedure; refer H-RESET.",
+  "systematic_verification": {
+    "batch_id": "B01",
+    "status": "Verified with external fitment confirmation as applicable",
+    "ledger": "coverage/verification-ledger.json",
+    "changes": "Added exact component position and owner access; Honda 8 mm/four captive screws, no compressed air; Toyota two clamps and guides, distinction of cleaning vs replacement; catalog-specific fitment and completion gates."
+  },
+  "prior_source_reviewed_steps_status": "Historical baseline only; current guided_steps and steps control; any conflicting prior text superseded by B01."
+}

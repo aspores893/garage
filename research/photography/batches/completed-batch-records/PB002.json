@@ -1,0 +1,56 @@
+{
+  "batch_id": "PB002",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-TREAD-PHOTO-LOC",
+    "T-TREAD-PHOTO-ACCESS",
+    "T-TREAD-PHOTO-DETAIL1",
+    "T-TREAD-PHOTO-DETAIL2",
+    "T-TREAD-PHOTO-DETAIL3",
+    "H-TREAD-PHOTO-LOC",
+    "H-TREAD-PHOTO-ACCESS",
+    "H-TREAD-PHOTO-DETAIL1",
+    "H-TREAD-PHOTO-DETAIL2",
+    "H-TREAD-PHOTO-DETAIL3"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0006",
+    "PR0007",
+    "PR0009",
+    "PR0010",
+    "PR0011",
+    "PR0023",
+    "PR0024",
+    "PR0025",
+    "PR0039",
+    "PR0040"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-TREAD-PHOTO-LOC",
+      "gap": "Shows safe external orientation but not full inner sidewall, bead or entire circumference; combine with PR0023/PR0024. No reaching under unsupported vehicle."
+    },
+    {
+      "requirement_id": "T-TREAD-PHOTO-ACCESS",
+      "gap": "Shows safe external orientation but not full inner sidewall, bead or entire circumference; combine with PR0023/PR0024. No reaching under unsupported vehicle."
+    },
+    {
+      "requirement_id": "T-TREAD-PHOTO-DETAIL1",
+      "gap": "Multiple gauge views and AAA three-position guidance available, but no unambiguous labeled inner/center/outer series. Repeat several circumferential positions. Capture during regular grounded inspection if safely accessible."
+    },
+    {
+      "requirement_id": "H-TREAD-PHOTO-LOC",
+      "gap": "Shows safe external orientation but not full inner sidewall, bead or entire circumference; combine with PR0023/PR0024. No reaching under unsupported vehicle."
+    },
+    {
+      "requirement_id": "H-TREAD-PHOTO-ACCESS",
+      "gap": "Shows safe external orientation but not full inner sidewall, bead or entire circumference; combine with PR0023/PR0024. No reaching under unsupported vehicle."
+    },
+    {
+      "requirement_id": "H-TREAD-PHOTO-DETAIL1",
+      "gap": "Multiple gauge views and AAA three-position guidance available, but no unambiguous labeled inner/center/outer series. Repeat several circumferential positions. Capture during regular grounded inspection if safely accessible."
+    }
+  ]
+}

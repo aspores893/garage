@@ -1,0 +1,407 @@
+{
+  "title": "Maintenance reminder reset",
+  "group": 6,
+  "location": "Steering-wheel display/info and ENTER, MID; actual SEL/RESET knob if equipped; display audio or HDS as applicable.",
+  "tools": "Vehicle controls; no hand tools needed for basic check",
+  "steps": [
+    "Record observed oil-life percentage, displayed codes, date and odometer before work; preserve actual observations, not estimated future codes.",
+    "Vehicle stopped securely, ignition ON without starting; identify actual instrument variant.",
+    "MID path: display/info until wrench, ENTER to remaining oil life, hold ENTER ≥10s to Maintenance Reset, choose completed item and ENTER. Repeat for other completed items; All Due Items only if all due work performed. Cancel if uncertain. If oil life >15%, first ensure all required maintenance items being reset are performed.",
+    "Without MID path only if installed SEL/RESET knob matches factory: press until oil life, hold ≥10s until blinking; rotate to choose individual completed item, hold ≥5s. All-item long hold only if all due work performed. Do not infer this interface from unknown trim.",
+    "Qualified HDS path: BODY ELECTRICAL > GAUGES > ADJUSTMENT > MAINTENANCE INFORMATION > MAINTENANCE MINDER; select exact individual completed item. Display Audio alternative per owner p366 only when equipped.",
+    "Confirm selected code removed or reset state and preserve unrelated due items. Oil life returns to 100% when oil-life item/all relevant items reset; do not require 100% after a non-oil item alone. Record actual before/after result.",
+    "Do not reset incomplete A/B or subcode 2/4 groups. Off-cycle oil, CVT, rear differential or coolant service not requested by Minder: relevant factory articles specify individual HDS reset; qualified service, preserve unrelated codes, record actual completed service and reset separately."
+  ],
+  "acceptable": "Correct reset after actual service",
+  "developing": "Unknown reset history",
+  "stop": "Do not reset incomplete code to silence reminder",
+  "measurement": "Date, odometer, before/after display",
+  "unresolved": "Actual cluster/trim controls, displayed due codes, HDS access if off-cycle and exact service instructions.; HDS individual reset when factory requires off-cycle reset; qualified scan access.",
+  "kind": "reset",
+  "suitability": "beginner visual",
+  "consumables": "None for inspection",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "H-RESET-P01",
+  "operation_id": "H-RESET",
+  "component_id": "H-RESET-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OFFLINE-17439",
+    "H-OFFLINE-17443",
+    "H-OFFLINE-18176",
+    "H-OFFLINE-20249",
+    "H-OFFLINE-20206",
+    "H-OFFLINE-20323",
+    "H-OM",
+    "H-OFFLINE-17440",
+    "H-OFFLINE-17444"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-17439, H-OFFLINE-17443. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B16_completed_with_external_dependencies",
+  "execution_readiness": "owner",
+  "schedule": "Reset only actual completed indicated item(s) after work. Separate off-cycle HDS path where specified. No standalone interval.",
+  "purpose": "Maintenance reminder reset to maintain intended function and document condition or completed service.",
+  "preparation": "Photograph or record displayed reminder and all represented work before changing settings.",
+  "final_checks": [
+    "Before/after displayed codes and oil life recorded; only completed indicated item(s) reset; deferred codes retained, off-cycle HDS separately documented."
+  ],
+  "common_mistakes": [
+    "Resetting all items after partial work",
+    "inferring service from reminder disappearance."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "H-RESET-I01",
+  "scope_class": "supporting_owner_care_or_prerequisite",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Record displayed codes and oil-life percent before service. Vehicle stopped, ignition ON. With MID select Maintenance Minder icon and remaining oil life, hold ENTER at least 10 s, select completed individual item and ENTER; choose All Due Items only if all completed.",
+    "Without MID use SEL/RESET knob to display oil life, hold at least 10 s until blinking, select individual item by rotating knob then hold ≥5 s; all-item reset only for complete work. HDS can independently reset oil life/items.",
+    "Confirm completed item disappears and oil life reset where applicable; preserve remaining codes and actual recorded work. No reset if partial A/B or 2/4 group remains incomplete."
+  ],
+  "guided_steps": [
+    {
+      "action": "Record observed oil-life percentage, displayed codes, date and odometer before work; preserve actual observations, not estimated future codes.",
+      "phase": "action",
+      "id": "H-RESET-P01-STEP-01",
+      "component_id": "H-RESET-C01",
+      "location": "Steering-wheel display/info and ENTER, MID; actual SEL/RESET knob if equipped; display audio or HDS as applicable.",
+      "source_ids": [
+        "H-MM",
+        "H-OM"
+      ],
+      "source_granularity": "B16 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Secure parked vehicle, record actual maintenance first; no reset for incomplete represented service.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-MM",
+          "section": "US main/subcode table; reset section",
+          "finding": "Maintain observed codes and annual oil / three-year brake exceptions after appropriate reset."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "p574 illustrated",
+          "finding": "Stopped ON, display/info until wrench, ENTER, hold about 10s, select specific item/All Due Items/Cancel, ENTER, repeat; display audio alternative p366."
+        }
+      ]
+    },
+    {
+      "action": "Vehicle stopped securely, ignition ON without starting; identify actual instrument variant.",
+      "phase": "safety_gate",
+      "id": "H-RESET-P01-STEP-02",
+      "component_id": "H-RESET-C01",
+      "location": "Steering-wheel display/info and ENTER, MID; actual SEL/RESET knob if equipped; display audio or HDS as applicable.",
+      "source_ids": [
+        "H-OM",
+        "H-OFFLINE-17439",
+        "H-OFFLINE-17443"
+      ],
+      "source_granularity": "B16 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Secure parked vehicle, record actual maintenance first; no reset for incomplete represented service.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "p574 illustrated",
+          "finding": "Stopped ON, display/info until wrench, ENTER, hold about 10s, select specific item/All Due Items/Cancel, ENTER, repeat; display audio alternative p366."
+        },
+        {
+          "source_id": "H-OFFLINE-17439",
+          "section": "MID GHH429372/373",
+          "finding": "Individual reset or all due, ≥10s ENTER, cancel option, >15% only if required service done; all item example returns oil life to 100%."
+        },
+        {
+          "source_id": "H-OFFLINE-17443",
+          "section": "Without MID GHH429379",
+          "finding": "SEL/RESET press until oil life, hold ≥10s until blink, rotate to select item, hold ≥5s; all item path separate."
+        }
+      ]
+    },
+    {
+      "action": "MID path: display/info until wrench, ENTER to remaining oil life, hold ENTER ≥10s to Maintenance Reset, choose completed item and ENTER. Repeat for other completed items; All Due Items only if all due work performed. Cancel if uncertain. If oil life >15%, first ensure all required maintenance items being reset are performed.",
+      "phase": "action",
+      "id": "H-RESET-P01-STEP-03",
+      "component_id": "H-RESET-C01",
+      "location": "Steering-wheel display/info and ENTER, MID; actual SEL/RESET knob if equipped; display audio or HDS as applicable.",
+      "source_ids": [
+        "H-OM",
+        "H-OFFLINE-17439"
+      ],
+      "source_granularity": "B16 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Secure parked vehicle, record actual maintenance first; no reset for incomplete represented service.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "p574 illustrated",
+          "finding": "Stopped ON, display/info until wrench, ENTER, hold about 10s, select specific item/All Due Items/Cancel, ENTER, repeat; display audio alternative p366."
+        },
+        {
+          "source_id": "H-OFFLINE-17439",
+          "section": "MID GHH429372/373",
+          "finding": "Individual reset or all due, ≥10s ENTER, cancel option, >15% only if required service done; all item example returns oil life to 100%."
+        }
+      ]
+    },
+    {
+      "action": "Without MID path only if installed SEL/RESET knob matches factory: press until oil life, hold ≥10s until blinking; rotate to choose individual completed item, hold ≥5s. All-item long hold only if all due work performed. Do not infer this interface from unknown trim.",
+      "phase": "action",
+      "id": "H-RESET-P01-STEP-04",
+      "component_id": "H-RESET-C01",
+      "location": "Steering-wheel display/info and ENTER, MID; actual SEL/RESET knob if equipped; display audio or HDS as applicable.",
+      "source_ids": [
+        "H-OFFLINE-17443"
+      ],
+      "source_granularity": "B16 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Secure parked vehicle, record actual maintenance first; no reset for incomplete represented service.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17443",
+          "section": "Without MID GHH429379",
+          "finding": "SEL/RESET press until oil life, hold ≥10s until blink, rotate to select item, hold ≥5s; all item path separate."
+        }
+      ]
+    },
+    {
+      "action": "Qualified HDS path: BODY ELECTRICAL > GAUGES > ADJUSTMENT > MAINTENANCE INFORMATION > MAINTENANCE MINDER; select exact individual completed item. Display Audio alternative per owner p366 only when equipped.",
+      "phase": "action",
+      "id": "H-RESET-P01-STEP-05",
+      "component_id": "H-RESET-C01",
+      "location": "Steering-wheel display/info and ENTER, MID; actual SEL/RESET knob if equipped; display audio or HDS as applicable.",
+      "source_ids": [
+        "H-OFFLINE-17440",
+        "H-OFFLINE-17444",
+        "H-OM"
+      ],
+      "source_granularity": "B16 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Secure parked vehicle, record actual maintenance first; no reset for incomplete represented service.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17440",
+          "section": "Individual maintenance items by HDS",
+          "finding": "BODY ELECTRICAL > GAUGES > ADJUSTMENT > MAINTENANCE INFORMATION > MAINTENANCE MINDER > individual item."
+        },
+        {
+          "source_id": "H-OFFLINE-17444",
+          "section": "Individual maintenance items by HDS",
+          "finding": "BODY ELECTRICAL > GAUGES > ADJUSTMENT > MAINTENANCE INFORMATION > MAINTENANCE MINDER > individual item."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "p574 illustrated",
+          "finding": "Stopped ON, display/info until wrench, ENTER, hold about 10s, select specific item/All Due Items/Cancel, ENTER, repeat; display audio alternative p366."
+        }
+      ]
+    },
+    {
+      "action": "Confirm selected code removed or reset state and preserve unrelated due items. Oil life returns to 100% when oil-life item/all relevant items reset; do not require 100% after a non-oil item alone. Record actual before/after result.",
+      "phase": "action",
+      "id": "H-RESET-P01-STEP-06",
+      "component_id": "H-RESET-C01",
+      "location": "Steering-wheel display/info and ENTER, MID; actual SEL/RESET knob if equipped; display audio or HDS as applicable.",
+      "source_ids": [
+        "H-OM",
+        "H-OFFLINE-17439",
+        "H-OFFLINE-17443",
+        "H-OFFLINE-17440",
+        "H-OFFLINE-17444"
+      ],
+      "source_granularity": "B16 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Secure parked vehicle, record actual maintenance first; no reset for incomplete represented service.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "p574 illustrated",
+          "finding": "Stopped ON, display/info until wrench, ENTER, hold about 10s, select specific item/All Due Items/Cancel, ENTER, repeat; display audio alternative p366."
+        },
+        {
+          "source_id": "H-OFFLINE-17439",
+          "section": "MID GHH429372/373",
+          "finding": "Individual reset or all due, ≥10s ENTER, cancel option, >15% only if required service done; all item example returns oil life to 100%."
+        },
+        {
+          "source_id": "H-OFFLINE-17443",
+          "section": "Without MID GHH429379",
+          "finding": "SEL/RESET press until oil life, hold ≥10s until blink, rotate to select item, hold ≥5s; all item path separate."
+        },
+        {
+          "source_id": "H-OFFLINE-17440",
+          "section": "Individual maintenance items by HDS",
+          "finding": "BODY ELECTRICAL > GAUGES > ADJUSTMENT > MAINTENANCE INFORMATION > MAINTENANCE MINDER > individual item."
+        },
+        {
+          "source_id": "H-OFFLINE-17444",
+          "section": "Individual maintenance items by HDS",
+          "finding": "BODY ELECTRICAL > GAUGES > ADJUSTMENT > MAINTENANCE INFORMATION > MAINTENANCE MINDER > individual item."
+        }
+      ]
+    },
+    {
+      "action": "Do not reset incomplete A/B or subcode 2/4 groups. Off-cycle oil, CVT, rear differential or coolant service not requested by Minder: relevant factory articles specify individual HDS reset; qualified service, preserve unrelated codes, record actual completed service and reset separately.",
+      "phase": "action",
+      "id": "H-RESET-P01-STEP-07",
+      "component_id": "H-RESET-C01",
+      "location": "Steering-wheel display/info and ENTER, MID; actual SEL/RESET knob if equipped; display audio or HDS as applicable.",
+      "source_ids": [
+        "H-MM",
+        "H-OFFLINE-18176",
+        "H-OFFLINE-20249",
+        "H-OFFLINE-20206",
+        "H-OFFLINE-20323",
+        "H-OFFLINE-17440",
+        "H-OFFLINE-17444"
+      ],
+      "source_granularity": "B16 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Verify actual final outcome; record abnormality and any unresolved access.",
+      "prerequisites": [],
+      "precaution": "Secure parked vehicle, record actual maintenance first; no reset for incomplete represented service.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-MM",
+          "section": "US main/subcode table; reset section",
+          "finding": "Maintain observed codes and annual oil / three-year brake exceptions after appropriate reset."
+        },
+        {
+          "source_id": "H-OFFLINE-18176",
+          "section": "Maintenance Minder reset step",
+          "finding": "If service not requested, individual reset via HDS; if requested, gauge reset. Preserve unrelated codes."
+        },
+        {
+          "source_id": "H-OFFLINE-20249",
+          "section": "Maintenance Minder reset step",
+          "finding": "If service not requested, individual reset via HDS; if requested, gauge reset. Preserve unrelated codes."
+        },
+        {
+          "source_id": "H-OFFLINE-20206",
+          "section": "Maintenance Minder reset step",
+          "finding": "If service not requested, individual reset via HDS; if requested, gauge reset. Preserve unrelated codes."
+        },
+        {
+          "source_id": "H-OFFLINE-20323",
+          "section": "Maintenance Minder reset step",
+          "finding": "If service not requested, individual reset via HDS; if requested, gauge reset. Preserve unrelated codes."
+        },
+        {
+          "source_id": "H-OFFLINE-17440",
+          "section": "Individual maintenance items by HDS",
+          "finding": "BODY ELECTRICAL > GAUGES > ADJUSTMENT > MAINTENANCE INFORMATION > MAINTENANCE MINDER > individual item."
+        },
+        {
+          "source_id": "H-OFFLINE-17444",
+          "section": "Individual maintenance items by HDS",
+          "finding": "BODY ELECTRICAL > GAUGES > ADJUSTMENT > MAINTENANCE INFORMATION > MAINTENANCE MINDER > individual item."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Vehicle controls; no hand tools needed for basic check"
+    ],
+    "optional": [
+      "Flashlight for obscured area"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [
+      "Actual cluster/trim controls, displayed due codes, HDS access if off-cycle and exact service instructions."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "H-RESET-PHOTO-ACCESS",
+    "H-RESET-PHOTO-ACTION",
+    "H-RESET-PHOTO-DETAIL1",
+    "H-RESET-PHOTO-DETAIL2",
+    "H-RESET-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Only completed maintenance represented by indicator is reset; history saved first.",
+    "developing_or_attention": "Unknown prior reset or incomplete work: preserve observed codes/status.",
+    "stop_or_professional": "Do not erase incomplete required work merely to silence reminder.",
+    "misleading_appearances": "Reset is not evidence maintenance was done.",
+    "inspection_limitations": "Actual cluster/trim controls, displayed due codes, HDS access if off-cycle and exact service instructions.; HDS individual reset when factory requires off-cycle reset; qualified scan access. Actual instrument interface and completed operations control.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "observed_indicator",
+      "completed_items",
+      "reset_selection",
+      "reset_result"
+    ]
+  },
+  "observation_fields": [
+    "observed_indicator",
+    "completed_items",
+    "reset_selection",
+    "reset_result"
+  ],
+  "completion_pass_status": "B16 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "observed_indicator",
+      "completed_items",
+      "reset_selection",
+      "reset_result"
+    ],
+    "required_outcome": "Perform actual applicable operation and all required observations/checks; record omissions, abnormalities and legitimate nonapplicability rather than claiming satisfactory.",
+    "final_checks": [
+      "Before/after displayed codes and oil life recorded; only completed indicated item(s) reset; deferred codes retained, off-cycle HDS separately documented."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "H-RESET-P01-STEP-07"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

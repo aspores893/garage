@@ -1,0 +1,34 @@
+{
+  "batch_id": "PB044",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-HOOD-PHOTO-LOC",
+    "T-HOOD-PHOTO-ACTION"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0367",
+    "PR0368",
+    "PR0369"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-HOOD-PHOTO-LOC",
+      "gap": "Close-up of latch and cabin release available; wide front-center landmark and exact hybrid donor absent."
+    },
+    {
+      "requirement_id": "T-HOOD-PHOTO-ACTION",
+      "gap": "Secondary release action shown; primary and secondary retention checks not shown."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

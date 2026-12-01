@@ -1,0 +1,83 @@
+{
+  "batch_id": "PB012",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-CALIPER-PHOTO-LOC",
+    "T-CALIPER-PHOTO-ACCESS",
+    "T-CALIPER-PHOTO-OK",
+    "T-CALIPER-PHOTO-WARN",
+    "T-CALIPER-PHOTO-BAD",
+    "T-CALIPER-PHOTO-INNER",
+    "T-CALIPER-PHOTO-DETAIL1",
+    "H-CALIPER-PHOTO-LOC",
+    "H-CALIPER-PHOTO-ACCESS",
+    "H-CALIPER-PHOTO-OK",
+    "H-CALIPER-PHOTO-WARN",
+    "H-CALIPER-PHOTO-BAD",
+    "H-CALIPER-PHOTO-INNER",
+    "H-CALIPER-PHOTO-BOOT",
+    "H-CALIPER-PHOTO-EPB"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0084",
+    "PR0085",
+    "PR0087",
+    "PR0099",
+    "PR0100",
+    "PR0101",
+    "PR0102",
+    "PR0103",
+    "PR0104",
+    "PR0105"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-CALIPER-PHOTO-LOC",
+      "gap": "Front wheel-off view and removed rear part available, exact installed front/rear assembly not established."
+    },
+    {
+      "requirement_id": "T-CALIPER-PHOTO-ACCESS",
+      "gap": "Wheel-off front orientation shown; exact safe rear access view missing."
+    },
+    {
+      "requirement_id": "T-CALIPER-PHOTO-INNER",
+      "gap": "Removed inner pad orientation only; exact installed inboard friction surface not shown."
+    },
+    {
+      "requirement_id": "T-CALIPER-PHOTO-DETAIL1",
+      "gap": "Separate general boot, hose junction and removed rear caliper views; exact installed junction and housing not shown."
+    },
+    {
+      "requirement_id": "H-CALIPER-PHOTO-LOC",
+      "gap": "Front wheel-off view and removed rear part available, exact installed front/rear assembly not established."
+    },
+    {
+      "requirement_id": "H-CALIPER-PHOTO-ACCESS",
+      "gap": "Wheel-off front orientation shown; exact safe rear access view missing."
+    },
+    {
+      "requirement_id": "H-CALIPER-PHOTO-INNER",
+      "gap": "Removed inner pad orientation only; exact installed inboard friction surface not shown."
+    },
+    {
+      "requirement_id": "H-CALIPER-PHOTO-BOOT",
+      "gap": "Generic intact slider bellows and removed rear assembly shown; installed front/rear piston dust boots not confirmed."
+    },
+    {
+      "requirement_id": "H-CALIPER-PHOTO-EPB",
+      "gap": "Rear motor visible on removed part; installed connector/loom routing and donor fitment unresolved."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "prior_references_reviewed_from_persisted_visual_evidence_not_independently_reinspected": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

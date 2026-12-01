@@ -1,0 +1,70 @@
+import {z} from 'zod';
+
+export const corners=['LF','RF','LR','RR'] as const;
+export type Corner=typeof corners[number];
+export const cornerNames:Record<Corner,string>={LF:'Left front',RF:'Right front',LR:'Left rear',RR:'Right rear'};
+const notes=z.string().trim().max(160);
+const pressure=z.number().positive().max(100).nullable();
+export const installedSetup=z.object({
+  setId:z.uuid(), frontSize:notes, rearSize:notes, tireModel:notes,
+  direction:z.enum(['unknown','directional','unmarked']),
+  fit:z.enum(['unknown','original-interchangeable','other']),
+  installedDate:z.iso.date().or(z.literal('')), installedMiles:z.number().int().nonnegative().max(2000000).nullable(),
+  frontPsi:pressure,rearPsi:pressure,oil:notes,oilFilter:notes,battery:notes,fluids:notes,preferences:notes,
+});
+export type InstalledSetup=z.infer<typeof installedSetup>;
+export function blankSetup():InstalledSetup{
+  return {setId:crypto.randomUUID(),frontSize:'',rearSize:'',tireModel:'',direction:'unknown',fit:'unknown',
+    installedDate:'',installedMiles:null,frontPsi:null,rearPsi:null,oil:'',oilFilter:'',battery:'',fluids:'',preferences:''};
+}
+export const equipmentNames=['Floor jack','Jack stands','Wheel chocks','Torque wrench','Wheel nut socket','Tire pressure gauge','Diagnostic scan tool','Tread-depth gauge','Brake pad gauge','Drain pan','Other tools and supplies'] as const;
+export const equipment=z.array(z.object({name:z.enum(equipmentNames),quantity:z.number().int().min(1).max(99),details:notes})).max(equipmentNames.length)
+  .refine(rows=>new Set(rows.map(row=>row.name)).size===rows.length,'Duplicate equipment item');
+export type Equipment=z.infer<typeof equipment>;
+export type SettingsBundle={setup:InstalledSetup|null;setupRevision:number;equipment:Equipment;equipmentRevision:number};
+const cornersSchema=z.enum(corners);
+export const rotationPlan=z.object({setup:installedSetup,vehicle:z.enum(['camry','crv']),tires:z.record(cornersSchema,z.string().max(90)),previous:z.uuid().nullable(),baseline:z.uuid().optional()});
+export type RotationPlan=z.infer<typeof rotationPlan>;
+export const rotationRecord=z.object({plan:rotationPlan,stages:z.record(cornersSchema,z.number().int().min(0).max(4)),grounded:z.boolean(),tpms:z.boolean(),
+  focus:cornersSchema.optional(),observations:z.partialRecord(cornersSchema,z.object({psi:pressure,tread:z.number().min(0).max(40).nullable(),note:z.string().max(1000)})).optional()});
+export type RotationRecord=z.infer<typeof rotationRecord>;
+export const emptyStages=():RotationRecord['stages']=>({LF:0,RF:0,LR:0,RR:0});
+export function pattern(vehicle:'camry'|'crv',setup:InstalledSetup):Record<Corner,Corner>|null{
+  const size=(s:string)=>s.toUpperCase().replace(/\s/g,'');
+  const front=size(setup.frontSize);
+  if(!/^P?\d{3}\/\d{2}R\d{2}$/.test(front)||front!==size(setup.rearSize)||setup.direction==='unknown'||setup.fit!=='original-interchangeable')return null;
+  return vehicle==='crv'&&setup.direction==='unmarked'?{LF:'LR',RF:'RR',LR:'RF',RR:'LF'}:{LF:'LR',RF:'RR',LR:'LF',RR:'RF'};
+}
+export function rotationReady(kit:Equipment){
+  const owns=(name:Equipment[number]['name'],quantity:number)=>kit.some(item=>item.name===name&&item.quantity>=quantity);
+  return owns('Floor jack',1)&&owns('Jack stands',4)&&owns('Torque wrench',1)&&owns('Wheel nut socket',1)&&owns('Wheel chocks',2);
+}
+type RotationHistory={id:string;status:string;work:{date:string;rotation?:RotationRecord;taskStates:Record<string,string>}};
+export function makePlan(vehicle:'camry'|'crv',setup:InstalledSetup,history:RotationHistory[]):RotationPlan{
+  const completedWork=history.filter(row=>row.status==='finished'&&row.work.taskStates.rotate==='done'&&row.work.date>=setup.installedDate);
+  const untracked=completedWork.filter(row=>!row.work.rotation)
+    .sort((a,b)=>b.work.date.localeCompare(a.work.date)||b.id.localeCompare(a.id))[0];
+  const completed=completedWork.filter(row=>row.work.rotation?.plan.setup.setId===setup.setId&&
+    (!untracked||row.work.date>untracked.work.date||row.work.rotation.plan.baseline===untracked.id));
+  const superseded=new Set(completed.map(row=>row.work.rotation!.plan.previous));
+  const prior=completed.find(row=>!superseded.has(row.id));
+  const tires={LF:'',RF:'',LR:'',RR:''};
+  const rotation=prior?.work.rotation;
+  if(rotation){
+    const route=pattern(vehicle,rotation.plan.setup)!;
+    for(const origin of corners)tires[route[origin]]=rotation.plan.tires[origin];
+  }else for(const origin of corners)tires[origin]=[setup.setId,untracked?.id,origin].filter(Boolean).join('/');
+  return {vehicle,setup,tires,previous:prior?.id??null,...untracked&&{baseline:untracked.id}};
+}
+export function rotationComplete(record:RotationRecord){return corners.every(c=>record.stages[c]===4)&&record.grounded&&record.tpms;}
+export function rotationError(record:RotationRecord):string|null{
+  const route=pattern(record.plan.vehicle,record.plan.setup);
+  if(!route)return 'Verify the installed tire sizes, wheel compatibility and direction marks.';
+  for(const c of corners){
+    if(record.stages[c]>=3&&record.stages[route[c]]===0)return 'Remove the original wheel at the destination before confirming installation.';
+    if(record.stages[c]===4&&!record.grounded)return 'Confirm the installed wheels are on the ground before final torque.';
+  }
+  if(record.grounded&&corners.some(c=>record.stages[c]<3))return 'Install all four wheels before confirming the vehicle is on the ground.';
+  if(record.tpms&&corners.some(c=>record.stages[c]<4))return 'Confirm final torque at every wheel before completing the final checks.';
+  return null;
+}

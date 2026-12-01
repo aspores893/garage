@@ -1,0 +1,410 @@
+{
+  "title": "Wiper blade inspection",
+  "group": 6,
+  "location": "Front windshield two recessed arms; service position p246–247, matching OEM holders/insert only.",
+  "tools": "Correct insert or blade only if replacement needed; Soft towel to protect glass; Washer fluid for test",
+  "steps": [
+    "Wet windshield, observe full wipe pattern and inspect rubber for cracks, splitting, contamination, deformation or poor contact. If acceptable, no insert removal needed; record actual result.",
+    "If replacement needed, IG ON then OFF, within about 45 s hold MIST ≥2 s until service position. Never lift arms while retracted; lift by hook and do not operate raised.",
+    "Lift holder safely and release blade from arm; cushion glass and never let bare arm fall.",
+    "Remove old insert and two backing plates; align plate curvature, notch and protrusions with correct new rubber; seat ends securely.",
+    "Slide correct blade assembly onto arm and lower its holder/lock; gently lower arm onto glass before energizing.",
+    "IG ON, operate switch to return blades to park, OFF. Test with wet glass and verify retainers remain seated."
+  ],
+  "acceptable": "Smooth wipe, no streaks or chatter",
+  "developing": "Streaking, skipping or split rubber",
+  "stop": "Detached blade, severe visibility loss; replace before driving in rain",
+  "measurement": "Qualitative; actual installed lengths",
+  "unresolved": "Installed blade/insert length, attachment, profile; only replace if needed.",
+  "kind": "inspection",
+  "suitability": "beginner visual",
+  "consumables": "Matching rubber inserts or blades only if condition requires replacement.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "T-WIPERS-P01",
+  "operation_id": "T-WIPERS",
+  "component_id": "T-WIPERS-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OFFLINE-24602",
+    "T-OFFLINE-24695",
+    "T-OFFLINE-24697",
+    "T-OM",
+    "T-OFFLINE-24603"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: T-OFFLINE-24602, T-OFFLINE-24695, T-OFFLINE-24697. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B14_completed_with_external_dependencies",
+  "execution_readiness": "owner",
+  "schedule": {
+    "fixed_milestones_miles": [
+      5000,
+      10000,
+      15000,
+      20000,
+      25000,
+      30000,
+      35000,
+      40000,
+      45000,
+      50000,
+      55000,
+      60000,
+      65000,
+      70000,
+      75000,
+      80000,
+      85000,
+      90000,
+      95000,
+      100000,
+      105000,
+      110000,
+      115000,
+      120000
+    ],
+    "conditional_branches": [],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "Every published 5k/6mo wiper inspection; general check when poor wipe; replace only as needed."
+  },
+  "purpose": "Wiper blade inspection to maintain intended function and document condition or completed service.",
+  "preparation": "Wet glass, correct blade/interface, power OFF before lifting arms.",
+  "final_checks": [
+    "Blades latched, arms restored, wet-glass sweep and washer check."
+  ],
+  "common_mistakes": [
+    "Letting spring-loaded bare arm hit glass",
+    "dry wiping",
+    "reversing front arm lowering order."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-WIPERS-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Wet windshield, observe full wipe pattern and inspect rubber for cracks, splitting, contamination, deformation or poor contact. If acceptable, no insert removal needed; record actual result.",
+      "phase": "action",
+      "id": "T-WIPERS-P01-STEP-01",
+      "component_id": "T-WIPERS-C01",
+      "location": "Front windshield two recessed arms; service position p246–247, matching OEM holders/insert only.",
+      "source_ids": [
+        "T-OFFLINE-24602",
+        "T-OFFLINE-24603",
+        "T-OM"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Cloth protects glass; hold bare arm, no arm movement in raised position; no forced retracted-arm lifting.",
+      "record_fields": [],
+      "legacy_step_id": "T-WIPERS-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24602",
+          "section": "Outside vehicle wipers/leaks",
+          "finding": "Inspect blades wear/cracks when poor wipe, inspect under car for fluid leaks, correct cause."
+        },
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Lights and windshield wiper/washer",
+          "finding": "Proper illumination, flashing, brightness/aim; washer hits center of each wiping range; replace streaking blades as necessary."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp430,433–436",
+          "finding": "General maintenance including washer, battery connections, lights, fluid leakage and wipers; owner checks separate from fixed log."
+        }
+      ]
+    },
+    {
+      "action": "If replacement needed, IG ON then OFF, within about 45 s hold MIST ≥2 s until service position. Never lift arms while retracted; lift by hook and do not operate raised.",
+      "phase": "action",
+      "id": "T-WIPERS-P01-STEP-01-02",
+      "component_id": "T-WIPERS-C01",
+      "location": "Front windshield two recessed arms; service position p246–247, matching OEM holders/insert only.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24695"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Cloth protects glass; hold bare arm, no arm movement in raised position; no forced retracted-arm lifting.",
+      "record_fields": [],
+      "legacy_step_id": "T-WIPERS-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp246–247 illustrated",
+          "finding": "Within about 45 s OFF hold MIST ≥2 s, lift by hook; do not lift retracted blades or operate raised; lower first before ON and park."
+        },
+        {
+          "source_id": "T-OFFLINE-24695",
+          "section": "Removal GTY741773/769266/748403/769900",
+          "finding": "IG ON then OFF MIST ≥2 s, remove holder/arm, cloth, remove insert and two backing plates."
+        }
+      ]
+    },
+    {
+      "action": "Lift holder safely and release blade from arm; cushion glass and never let bare arm fall.",
+      "phase": "action",
+      "id": "T-WIPERS-P01-STEP-02",
+      "component_id": "T-WIPERS-C01",
+      "location": "Front windshield two recessed arms; service position p246–247, matching OEM holders/insert only.",
+      "source_ids": [
+        "T-OFFLINE-24695"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Cloth protects glass; hold bare arm, no arm movement in raised position; no forced retracted-arm lifting.",
+      "record_fields": [],
+      "legacy_step_id": "T-WIPERS-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24695",
+          "section": "Removal GTY741773/769266/748403/769900",
+          "finding": "IG ON then OFF MIST ≥2 s, remove holder/arm, cloth, remove insert and two backing plates."
+        }
+      ]
+    },
+    {
+      "action": "Remove old insert and two backing plates; align plate curvature, notch and protrusions with correct new rubber; seat ends securely.",
+      "phase": "action",
+      "id": "T-WIPERS-P01-STEP-02-02",
+      "component_id": "T-WIPERS-C01",
+      "location": "Front windshield two recessed arms; service position p246–247, matching OEM holders/insert only.",
+      "source_ids": [
+        "T-OFFLINE-24697"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Cloth protects glass; hold bare arm, no arm movement in raised position; no forced retracted-arm lifting.",
+      "record_fields": [],
+      "legacy_step_id": "T-WIPERS-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24697",
+          "section": "Installation GTY752143/772774/745032/746148",
+          "finding": "Align rubber protrusions/notches and plate/glass curves; fully engage rubber; holder down, IG ON operate then OFF."
+        }
+      ]
+    },
+    {
+      "action": "Slide correct blade assembly onto arm and lower its holder/lock; gently lower arm onto glass before energizing.",
+      "phase": "action",
+      "id": "T-WIPERS-P01-STEP-02-03",
+      "component_id": "T-WIPERS-C01",
+      "location": "Front windshield two recessed arms; service position p246–247, matching OEM holders/insert only.",
+      "source_ids": [
+        "T-OFFLINE-24697"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Cloth protects glass; hold bare arm, no arm movement in raised position; no forced retracted-arm lifting.",
+      "record_fields": [],
+      "legacy_step_id": "T-WIPERS-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24697",
+          "section": "Installation GTY752143/772774/745032/746148",
+          "finding": "Align rubber protrusions/notches and plate/glass curves; fully engage rubber; holder down, IG ON operate then OFF."
+        }
+      ]
+    },
+    {
+      "action": "IG ON, operate switch to return blades to park, OFF. Test with wet glass and verify retainers remain seated.",
+      "phase": "action",
+      "id": "T-WIPERS-P01-STEP-03",
+      "component_id": "T-WIPERS-C01",
+      "location": "Front windshield two recessed arms; service position p246–247, matching OEM holders/insert only.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24697"
+      ],
+      "source_granularity": "B14 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Verify actual final outcome; record abnormality and any unresolved access.",
+      "prerequisites": [],
+      "precaution": "Cloth protects glass; hold bare arm, no arm movement in raised position; no forced retracted-arm lifting.",
+      "record_fields": [],
+      "legacy_step_id": "T-WIPERS-P01-STEP-03",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp246–247 illustrated",
+          "finding": "Within about 45 s OFF hold MIST ≥2 s, lift by hook; do not lift retracted blades or operate raised; lower first before ON and park."
+        },
+        {
+          "source_id": "T-OFFLINE-24697",
+          "section": "Installation GTY752143/772774/745032/746148",
+          "finding": "Align rubber protrusions/notches and plate/glass curves; fully engage rubber; holder down, IG ON operate then OFF."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Correct insert or blade only if replacement needed",
+      "Soft towel to protect glass",
+      "Washer fluid for test"
+    ],
+    "optional": [
+      "Light"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [
+      "Installed blade/insert length, attachment, profile; only replace if needed."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "T-WIPERS-PHOTO-ACCESS",
+    "T-WIPERS-PHOTO-BAD",
+    "T-WIPERS-PHOTO-DETAIL1",
+    "T-WIPERS-PHOTO-LOC",
+    "T-WIPERS-PHOTO-OK",
+    "T-WIPERS-PHOTO-WARN"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Continuous flexible edge wipes wet glass evenly without skipping; holder retained.",
+    "developing_or_attention": "Streaks, chatter, split ends, hardened edge or missed band: clean and replace if persists.",
+    "stop_or_professional": "Loose holder or impaired visibility: correct before driving in wet conditions.",
+    "misleading_appearances": "Dry-glass chatter is not a meaningful wet test; dirt/wax may streak sound blade.",
+    "inspection_limitations": "Installed blade/insert length, attachment, profile; only replace if needed. Confirm installed blade attachment; no forced arm lift.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "blade_position",
+      "edge",
+      "retainer",
+      "wet_test"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Test on wetted glass for streaking, chatter, missed areas; inspect stationary rubber for cracks, tears, hardened edge. For OEM rubber replacement, ignition IG ON then OFF and hold MIST at least 2 s to enter service position; do not force arm from parked position.",
+      "phase": "action",
+      "id": "T-WIPERS-P01-STEP-01",
+      "component_id": "T-WIPERS-C01",
+      "location": "Front windshield arms only; no rear hatch wiper.",
+      "source_ids": [
+        "T-GUIDE",
+        "GEN",
+        "T-OFFLINE-24602",
+        "T-OFFLINE-24695",
+        "T-OFFLINE-24697"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Lift holder, slide blade off arm, cushion glass with cloth and never let bare arm drop. Remove rubber and two backing plates; fit new correct insert with protrusions/notches and curvature aligned. Seat securely, slide assembly onto arm, lock holder.",
+      "phase": "action",
+      "id": "T-WIPERS-P01-STEP-02",
+      "component_id": "T-WIPERS-C01",
+      "location": "Front windshield arms only; no rear hatch wiper.",
+      "source_ids": [
+        "T-GUIDE",
+        "GEN",
+        "T-OFFLINE-24602",
+        "T-OFFLINE-24695",
+        "T-OFFLINE-24697"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Set IG ON and operate wiper switch to return to parked position, power OFF. Test wet-glass wiping and ensure correct blade fit.",
+      "phase": "action",
+      "id": "T-WIPERS-P01-STEP-03",
+      "component_id": "T-WIPERS-C01",
+      "location": "Front windshield arms only; no rear hatch wiper.",
+      "source_ids": [
+        "T-GUIDE",
+        "GEN",
+        "T-OFFLINE-24602",
+        "T-OFFLINE-24695",
+        "T-OFFLINE-24697"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "blade_position",
+    "edge",
+    "retainer",
+    "wet_test"
+  ],
+  "completion_pass_status": "B14 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "blade_position",
+      "edge",
+      "retainer",
+      "wet_test"
+    ],
+    "required_outcome": "Perform actual applicable operation and all required observations/checks; record omissions, abnormalities and legitimate nonapplicability rather than claiming satisfactory.",
+    "final_checks": [
+      "Blades latched, arms restored, wet-glass sweep and washer check."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

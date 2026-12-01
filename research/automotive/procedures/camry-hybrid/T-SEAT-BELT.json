@@ -1,0 +1,246 @@
+{
+  "title": "Seat belt webbing, buckles and retractors",
+  "group": 6,
+  "location": "Each seating position, belt webbing, buckle and anchor",
+  "tools": "Vehicle controls; no hand tools needed for basic check",
+  "steps": [
+    "Inspect each belt slowly along both faces and edges for cuts, fraying, damage, loose components, contamination or trapped webbing; do not pull violently. Passenger ALR can intentionally lock when fully extended and slightly retracted; fully retract to restore normal extension. ELR locks on rapid pull as designed.",
+    "Insert plate into matching buckle to audible click, verify with gentle tug, release and guide retraction. Inspect visible anchors and front shoulder height adjuster click; ensure webbing through correct rear guide, not twisted or trapped.",
+    "Do not use damaged/failed restraint. Activated pretensioner/SRS warning or serious crash requires dealer replacement/evaluation even if visually sound. Never dismantle, oil, modify or replace belt yourself."
+  ],
+  "acceptable": "Intact webbing, smooth action, secure buckle",
+  "developing": "Frayed edge, slow retraction or questionable buckle",
+  "stop": "Cut belt, failed latch or damaged anchor; seat unusable until repaired",
+  "measurement": "Qualitative",
+  "unresolved": "No outstanding research dependency for the described scope. Abnormal findings require appropriate follow-up.",
+  "kind": "inspection",
+  "suitability": "owner visual/function check",
+  "consumables": "None",
+  "access": "Hard level surface; follow specific power state and access in steps; no unsupported underbody access.",
+  "id": "T-SEAT-BELT-P01",
+  "operation_id": "T-SEAT-BELT",
+  "component_id": "T-SEAT-BELT-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "T-OM",
+    "T-OFFLINE-24603"
+  ],
+  "vehicle_specific_evidence": "Relevant manufacturer owner guidance and offline factory article identified in source register.",
+  "verification": "systematic_batch_B15_completed",
+  "execution_readiness": "owner_visual_or_function_check",
+  "schedule": "Toyota general owner maintenance p430/433–435; no standalone fixed mileage interval.",
+  "purpose": "Seat belt webbing, buckles and retractors",
+  "preparation": "Stationary, inspect each seating position with belt extended.",
+  "final_checks": [
+    "Each belt webbing, buckle/release, retraction, visible anchors and routing checked; no damaged or nonfunctional restraint used."
+  ],
+  "common_mistakes": [
+    "Ignoring frayed edge or twisted belt",
+    "applying lubricant to buckle."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-SEAT-BELT-I01",
+  "scope_class": "manufacturer_general_owner_care",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Inspect each belt slowly along both faces and edges for cuts, fraying, damage, loose components, contamination or trapped webbing; do not pull violently. Passenger ALR can intentionally lock when fully extended and slightly retracted; fully retract to restore normal extension. ELR locks on rapid pull as designed.",
+      "phase": "action",
+      "id": "T-SEAT-BELT-P01-STEP-01",
+      "component_id": "T-SEAT-BELT-C01",
+      "location": "Each seating position, belt webbing, buckle and anchor",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "B15 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "No restraint disassembly or interference with pretensioner; do not use damaged belt.",
+      "record_fields": [],
+      "legacy_step_id": "T-SEAT-BELT-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp28–32",
+          "finding": "Buckle click/release, front shoulder-anchor click, ELR/ALR normal lock distinction, periodic webbing and loose parts check; no damaged belt use; dealer repairs, activated pretensioner and severe crash replacement."
+        },
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Seat belts",
+          "finding": "Buckles, retractors, anchors smooth; webbing not cut/frayed/worn/damaged."
+        }
+      ]
+    },
+    {
+      "action": "Insert plate into matching buckle to audible click, verify with gentle tug, release and guide retraction. Inspect visible anchors and front shoulder height adjuster click; ensure webbing through correct rear guide, not twisted or trapped.",
+      "phase": "action",
+      "id": "T-SEAT-BELT-P01-STEP-01-02",
+      "component_id": "T-SEAT-BELT-C01",
+      "location": "Each seating position, belt webbing, buckle and anchor",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "B15 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "No restraint disassembly or interference with pretensioner; do not use damaged belt.",
+      "record_fields": [],
+      "legacy_step_id": "T-SEAT-BELT-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp28–32",
+          "finding": "Buckle click/release, front shoulder-anchor click, ELR/ALR normal lock distinction, periodic webbing and loose parts check; no damaged belt use; dealer repairs, activated pretensioner and severe crash replacement."
+        },
+        {
+          "source_id": "T-OFFLINE-24603",
+          "section": "Seat belts",
+          "finding": "Buckles, retractors, anchors smooth; webbing not cut/frayed/worn/damaged."
+        }
+      ]
+    },
+    {
+      "action": "Do not use damaged/failed restraint. Activated pretensioner/SRS warning or serious crash requires dealer replacement/evaluation even if visually sound. Never dismantle, oil, modify or replace belt yourself.",
+      "phase": "action",
+      "id": "T-SEAT-BELT-P01-STEP-02",
+      "component_id": "T-SEAT-BELT-C01",
+      "location": "Each seating position, belt webbing, buckle and anchor",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B15 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Verify actual final outcome; record abnormality and any unresolved access.",
+      "prerequisites": [],
+      "precaution": "No restraint disassembly or interference with pretensioner; do not use damaged belt.",
+      "record_fields": [],
+      "legacy_step_id": "T-SEAT-BELT-P01-STEP-02",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp28–32",
+          "finding": "Buckle click/release, front shoulder-anchor click, ELR/ALR normal lock distinction, periodic webbing and loose parts check; no damaged belt use; dealer repairs, activated pretensioner and severe crash replacement."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Vehicle controls; no hand tools needed for basic check"
+    ],
+    "optional": [
+      "Flashlight for obscured area"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "T-SEAT-BELT-PHOTO-ACTION",
+    "T-SEAT-BELT-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Continuous intact webbing, buckle clicks and retains, retracts without binding.",
+    "developing_or_attention": "Frayed edge or slow retraction; prompt evaluation.",
+    "stop_or_professional": "Cut/melted webbing, loose anchor, failed buckle: do not use seat.",
+    "misleading_appearances": "Belt locks during fast pull by design; slow pull tests retraction.",
+    "inspection_limitations": "No outstanding research dependency for the described scope. Abnormal findings require appropriate follow-up. No pretensioner or crash strength testing.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "seat_position",
+      "webbing",
+      "buckle",
+      "retractor",
+      "anchor"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "With vehicle parked, pull belt out slowly, examine exposed webbing both faces and edges for cuts, fraying, wear or contamination. Latch and unlatch; verify positive engagement, smooth retraction and secure visible anchor. Do not disassemble or lubricate restraint parts.",
+      "phase": "action",
+      "id": "T-SEAT-BELT-P01-STEP-01",
+      "component_id": "T-SEAT-BELT-C01",
+      "location": "Each seating position, belt webbing, buckle and anchor",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    },
+    {
+      "action": "Do not use seating position if belt damaged or buckle/retractor fails.",
+      "phase": "action",
+      "id": "T-SEAT-BELT-P01-STEP-02",
+      "component_id": "T-SEAT-BELT-C01",
+      "location": "Each seating position, belt webbing, buckle and anchor",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24603"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "seat_position",
+    "webbing",
+    "buckle",
+    "retractor",
+    "anchor"
+  ],
+  "completion_pass_status": "B15 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "seat_position",
+      "webbing",
+      "buckle",
+      "retractor",
+      "anchor"
+    ],
+    "required_outcome": "Perform actual applicable operation and all required observations/checks; record omissions, abnormalities and legitimate nonapplicability rather than claiming satisfactory.",
+    "final_checks": [
+      "Each belt webbing, buckle/release, retraction, visible anchors and routing checked; no damaged or nonfunctional restraint used."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "title": "Door and trunk latch function",
+  "group": 6,
+  "location": "All doors and trunk opening/striker",
+  "tools": "Vehicle controls; no hand tools needed for basic check",
+  "steps": [
+    "Park, keep key accessible and fingers clear of hinge/latch. Open and close each door and trunk individually, confirm smooth movement, secure latch and lock/unlock/release using applicable controls. Check warning display closes; rear child-protector setting can explain inside handle behavior. Do not lock person/key in trunk.",
+    "Record individual closure and release results. Failed retention or insecure closure must be corrected before driving; do not dismantle or force latch."
+  ],
+  "acceptable": "Smooth operation and secure latch",
+  "developing": "Stiff latch or intermittent closed indicator",
+  "stop": "Door or trunk cannot secure",
+  "measurement": "Qualitative",
+  "unresolved": "No outstanding research dependency for the described scope. Abnormal findings require appropriate follow-up.",
+  "kind": "inspection",
+  "suitability": "owner visual/function check",
+  "consumables": "None",
+  "access": "Hard level surface; follow specific power state and access in steps; no unsupported underbody access.",
+  "id": "T-DOORS-P01",
+  "operation_id": "T-DOORS",
+  "component_id": "T-DOORS-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "T-OM",
+    "T-OFFLINE-24602"
+  ],
+  "vehicle_specific_evidence": "Relevant manufacturer owner guidance and offline factory article identified in source register.",
+  "verification": "systematic_batch_B15_completed",
+  "execution_readiness": "owner_visual_or_function_check",
+  "schedule": "Toyota general owner maintenance p430/433–435; no standalone fixed mileage interval.",
+  "purpose": "Door and trunk latch function",
+  "preparation": "Park securely, keep fingers clear of striker/latch.",
+  "final_checks": [
+    "Each fitted door/trunk opens, closes and retains securely; lock/release functioning or abnormality referred."
+  ],
+  "common_mistakes": [
+    "Slamming to overcome binding",
+    "testing with child/occupant in path."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-DOORS-I01",
+  "scope_class": "manufacturer_general_owner_care",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Park, keep key accessible and fingers clear of hinge/latch. Open and close each door and trunk individually, confirm smooth movement, secure latch and lock/unlock/release using applicable controls. Check warning display closes; rear child-protector setting can explain inside handle behavior. Do not lock person/key in trunk.",
+      "phase": "action",
+      "id": "T-DOORS-P01-STEP-01",
+      "component_id": "T-DOORS-C01",
+      "location": "All doors and trunk opening/striker",
+      "source_ids": [
+        "T-OFFLINE-24602",
+        "T-OM"
+      ],
+      "source_granularity": "B15 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "Park securely; keep fingers clear and key outside trunk; no occupant trapped or latch dismantling.",
+      "record_fields": [],
+      "legacy_step_id": "T-DOORS-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24602",
+          "section": "Doors and engine hood",
+          "finding": "Smooth movement and secure latches; secondary hood latch catches on primary release."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp158–166",
+          "finding": "Doors and trunk opening/locking, key and trunk precautions, rear child protector where fitted."
+        }
+      ]
+    },
+    {
+      "action": "Record individual closure and release results. Failed retention or insecure closure must be corrected before driving; do not dismantle or force latch.",
+      "phase": "action",
+      "id": "T-DOORS-P01-STEP-01-02",
+      "component_id": "T-DOORS-C01",
+      "location": "All doors and trunk opening/striker",
+      "source_ids": [
+        "T-OFFLINE-24602",
+        "T-OM"
+      ],
+      "source_granularity": "B15 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Verify actual final outcome; record abnormality and any unresolved access.",
+      "prerequisites": [],
+      "precaution": "Park securely; keep fingers clear and key outside trunk; no occupant trapped or latch dismantling.",
+      "record_fields": [],
+      "legacy_step_id": "T-DOORS-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24602",
+          "section": "Doors and engine hood",
+          "finding": "Smooth movement and secure latches; secondary hood latch catches on primary release."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp430,433–436",
+          "finding": "Ongoing general maintenance: accelerator, P mechanism, headrests, indicators/buzzers, seatbelts, seats, doors/trunk and hood; report abnormality to qualified service."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Vehicle controls; no hand tools needed for basic check"
+    ],
+    "optional": [
+      "Flashlight for obscured area"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [
+    "T-DOORS-PHOTO-ACTION",
+    "T-DOORS-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Door/trunk closes flush and latch retains; indicator agrees.",
+    "developing_or_attention": "Hinge stiffness, repeated closing effort or inconsistent display.",
+    "stop_or_professional": "Door that will not latch securely: do not drive.",
+    "misleading_appearances": "Door ajar warning with shut door can be switch issue, not proof of secure latch.",
+    "inspection_limitations": "No outstanding research dependency for the described scope. Abnormal findings require appropriate follow-up. No hidden latch strength assessment.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "door_position",
+      "latch",
+      "indicator",
+      "hinge"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Park safely and check each door/trunk opens and closes normally; verify latch holds and instrument shows closed. Keep hands clear; no latch disassembly.",
+      "phase": "action",
+      "id": "T-DOORS-P01-STEP-01",
+      "component_id": "T-DOORS-C01",
+      "location": "All doors and trunk opening/striker",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24602"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "door_position",
+    "latch",
+    "indicator",
+    "hinge"
+  ],
+  "completion_pass_status": "B15 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "door_position",
+      "latch",
+      "indicator",
+      "hinge"
+    ],
+    "required_outcome": "Perform actual applicable operation and all required observations/checks; record omissions, abnormalities and legitimate nonapplicability rather than claiming satisfactory.",
+    "final_checks": [
+      "Each fitted door/trunk opens, closes and retains securely; lock/release functioning or abnormality referred."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

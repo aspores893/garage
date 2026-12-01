@@ -1,0 +1,57 @@
+{
+  "batch_id": "PB013",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-BRAKE-MEASURE-PHOTO-LOC",
+    "T-BRAKE-MEASURE-PHOTO-ACCESS",
+    "T-BRAKE-MEASURE-PHOTO-OK",
+    "T-BRAKE-MEASURE-PHOTO-WARN",
+    "T-BRAKE-MEASURE-PHOTO-BAD",
+    "T-BRAKE-MEASURE-PHOTO-ACTION",
+    "T-BRAKE-MEASURE-PHOTO-RUNOUT-GAUGE"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0015",
+    "PR0016",
+    "PR0017",
+    "PR0018",
+    "PR0020",
+    "PR0078",
+    "PR0080",
+    "PR0081",
+    "PR0084",
+    "PR0085",
+    "PR0089",
+    "PR0090",
+    "PR0092",
+    "PR0095",
+    "PR0096",
+    "PR0106"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-BRAKE-MEASURE-PHOTO-LOC",
+      "gap": "Available front wheel-off images do not verify exact installed inner/rear views or qualified ECB-isolated access. No owner intrusive work."
+    },
+    {
+      "requirement_id": "T-BRAKE-MEASURE-PHOTO-ACCESS",
+      "gap": "Available front wheel-off images do not verify exact installed inner/rear views or qualified ECB-isolated access. No owner intrusive work."
+    },
+    {
+      "requirement_id": "T-BRAKE-MEASURE-PHOTO-RUNOUT-GAUGE",
+      "gap": "Actual photo of five-nut retained disc and indicator, plus matching Toyota front setup diagram. Exact 2021 Toyota physical photo proving correct magnet position, all five nuts at 103 N m and 10 mm inset not available; use factory instructions for qualified shop only."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "prior_references_reviewed_from_persisted_visual_evidence_not_independently_reinspected": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

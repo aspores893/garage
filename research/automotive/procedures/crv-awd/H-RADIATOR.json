@@ -1,0 +1,359 @@
+{
+  "title": "Radiator/condenser and accessible heat exchangers",
+  "group": 2,
+  "location": "Front cooling module radiator, A/C condenser and fans; GHH426704.",
+  "tools": "Light; clean cloth; exact diagrams; Inspection mirror; qualified access if necessary",
+  "steps": [
+    "Identify Front cooling module radiator, A/C condenser and fans; GHH426704. Match actual routing; distinguish other fluid/air lines.",
+    "Level ground; engine/hybrid fully OFF, allow cooling system and heat exchangers to become cold. Stay clear of fan blades and moving parts. Do not reach between fans or touch hot radiator/cap.",
+    "Inspect visible cores for debris, damaged fins, corrosion and active wetness. Clear only readily accessible foreign objects safely. Do not push through grille or use aggressive spray. Honda owner preview only, not full concealed-core inspection.",
+    "Record all observed components and any obscured areas; refer persistent leak, damage, severe blockage or repeated coolant loss. Overheat/major leak: stop driving.",
+    "For necessary concealed checks/cleaning use qualified exact service method; restore any removed components and confirm actual check completed. No routine pressure test or disassembly merely because guide lists inspection."
+  ],
+  "acceptable": "Clear airflow, dry core",
+  "developing": "Localized bent fins, debris or crust",
+  "stop": "Major leakage, obstruction, overheating; professional assessment",
+  "measurement": "Qualitative condition, no universal corrosion or blockage threshold. Separate pressure test or disassembly only when warranted.",
+  "unresolved": "Qualified concealed component inspection and any necessary disassembly, leak testing or cleaning; no forced reach near fans.",
+  "kind": "inspection",
+  "suitability": "Owner accessible cold visual/level check; qualified required inspection or service where indicated.",
+  "consumables": "None for visual inspection.",
+  "access": "Level ground; engine/hybrid fully OFF, allow cooling system and heat exchangers to become cold. Stay clear of fan blades and moving parts.",
+  "id": "H-RADIATOR-P01",
+  "operation_id": "H-RADIATOR",
+  "component_id": "H-RADIATOR-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OFFLINE-19863",
+    "H-OFFLINE-17445",
+    "H-OM",
+    "H-OFFLINE-20328"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-19863. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B10_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+  "schedule": "supporting owner care, not scheduled as a standalone operation",
+  "purpose": "Radiator/condenser and accessible heat exchangers to maintain intended function and document condition or completed service.",
+  "preparation": "Locate radiator/condenser and accessible heat exchangers from the linked vehicle-specific diagram; cool/OFF and safely secure before inspection.",
+  "final_checks": [
+    "Actual inspection or pending follow-up recorded."
+  ],
+  "common_mistakes": [
+    "A/C condensation is not necessarily coolant",
+    "Treating unobserved areas as satisfactory",
+    "Performing removal or tightening not required for inspection"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "H-RADIATOR-I01",
+  "scope_class": "supporting_owner_care_or_prerequisite",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Cold engine OFF; identify radiator and expansion tank via GHH426704, inspect front stack for debris, damaged fins, corrosion, wetness or obstruction. Check accessible hoses and supports. Do not reach fans or open hot cap.",
+    "Gentle accessible debris removal only; suspected blockage, persistent coolant loss or overheating requires technician."
+  ],
+  "guided_steps": [
+    {
+      "action": "Identify Front cooling module radiator, A/C condenser and fans; GHH426704. Match actual routing; distinguish other fluid/air lines.",
+      "phase": "inspection",
+      "tool": "Light; diagrams",
+      "id": "H-RADIATOR-P01-STEP-01",
+      "component_id": "H-RADIATOR-C01",
+      "location": "Front cooling module radiator, A/C condenser and fans; GHH426704.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OM",
+        "H-OFFLINE-19863",
+        "H-OFFLINE-20328"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-RADIATOR-PHOTO-LOC"
+      ],
+      "completion_check": "Correct components identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Engine coolant level and condition; hose/radiator visual work supports coolant check, not independent code."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp582–583",
+          "finding": "Cold reserve tank MIN/MAX, check every refuel, inspect leaks; Honda Type 2 50/50; temporary non-silicate aluminum-engine coolant only if unavailable, flush/refill Honda as soon as possible. Open cap 1/8 turn to relieve pressure, then press and turn CCW; fill MAX, secure."
+        },
+        {
+          "source_id": "H-OFFLINE-19863",
+          "section": "GHH426704",
+          "finding": "1.5L cooling location index: expansion tank, connecting pipe, engine cooling, thermostat, CVTF warmer, radiator and two fan assemblies."
+        },
+        {
+          "source_id": "H-OFFLINE-20328",
+          "section": "GHH426666",
+          "finding": "1.5L US expansion tank MAX A/MIN B, at/below MIN add then inspect leaks; Honda Long Life Antifreeze/Coolant Type 2 50/50, no water."
+        }
+      ]
+    },
+    {
+      "action": "Level ground; engine/hybrid fully OFF, allow cooling system and heat exchangers to become cold. Stay clear of fan blades and moving parts. Do not reach between fans or touch hot radiator/cap.",
+      "phase": "safety_gate",
+      "prerequisites": [
+        "H-LIFT"
+      ],
+      "id": "H-RADIATOR-P01-STEP-02",
+      "component_id": "H-RADIATOR-C01",
+      "location": "Front cooling module radiator, A/C condenser and fans; GHH426704.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OM",
+        "H-OFFLINE-19863",
+        "H-OFFLINE-20328"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "None",
+      "completion_check": "Safe cold access.",
+      "precaution": "Level ground; engine/hybrid fully OFF, allow cooling system and heat exchangers to become cold. Stay clear of fan blades and moving parts. Do not reach between fans or touch hot radiator/cap.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Engine coolant level and condition; hose/radiator visual work supports coolant check, not independent code."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp582–583",
+          "finding": "Cold reserve tank MIN/MAX, check every refuel, inspect leaks; Honda Type 2 50/50; temporary non-silicate aluminum-engine coolant only if unavailable, flush/refill Honda as soon as possible. Open cap 1/8 turn to relieve pressure, then press and turn CCW; fill MAX, secure."
+        },
+        {
+          "source_id": "H-OFFLINE-19863",
+          "section": "GHH426704",
+          "finding": "1.5L cooling location index: expansion tank, connecting pipe, engine cooling, thermostat, CVTF warmer, radiator and two fan assemblies."
+        },
+        {
+          "source_id": "H-OFFLINE-20328",
+          "section": "GHH426666",
+          "finding": "1.5L US expansion tank MAX A/MIN B, at/below MIN add then inspect leaks; Honda Long Life Antifreeze/Coolant Type 2 50/50, no water."
+        }
+      ]
+    },
+    {
+      "action": "Inspect visible cores for debris, damaged fins, corrosion and active wetness. Clear only readily accessible foreign objects safely. Do not push through grille or use aggressive spray. Honda owner preview only, not full concealed-core inspection.",
+      "phase": "inspection",
+      "tool": "Light; mirror",
+      "record_fields": [
+        "component_position",
+        "condition",
+        "observed_area"
+      ],
+      "id": "H-RADIATOR-P01-STEP-03",
+      "component_id": "H-RADIATOR-C01",
+      "location": "Front cooling module radiator, A/C condenser and fans; GHH426704.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OM",
+        "H-OFFLINE-19863",
+        "H-OFFLINE-20328"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-RADIATOR-PHOTO-ACCESS",
+        "H-RADIATOR-PHOTO-BAD",
+        "H-RADIATOR-PHOTO-WARN"
+      ],
+      "completion_check": "Observed condition and coverage recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Engine coolant level and condition; hose/radiator visual work supports coolant check, not independent code."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp582–583",
+          "finding": "Cold reserve tank MIN/MAX, check every refuel, inspect leaks; Honda Type 2 50/50; temporary non-silicate aluminum-engine coolant only if unavailable, flush/refill Honda as soon as possible. Open cap 1/8 turn to relieve pressure, then press and turn CCW; fill MAX, secure."
+        },
+        {
+          "source_id": "H-OFFLINE-19863",
+          "section": "GHH426704",
+          "finding": "1.5L cooling location index: expansion tank, connecting pipe, engine cooling, thermostat, CVTF warmer, radiator and two fan assemblies."
+        },
+        {
+          "source_id": "H-OFFLINE-20328",
+          "section": "GHH426666",
+          "finding": "1.5L US expansion tank MAX A/MIN B, at/below MIN add then inspect leaks; Honda Long Life Antifreeze/Coolant Type 2 50/50, no water."
+        }
+      ]
+    },
+    {
+      "action": "Record all observed components and any obscured areas; refer persistent leak, damage, severe blockage or repeated coolant loss. Overheat/major leak: stop driving.",
+      "phase": "decision",
+      "record_fields": [
+        "unobserved_reason",
+        "disposition"
+      ],
+      "id": "H-RADIATOR-P01-STEP-04",
+      "component_id": "H-RADIATOR-C01",
+      "location": "Front cooling module radiator, A/C condenser and fans; GHH426704.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OM",
+        "H-OFFLINE-19863",
+        "H-OFFLINE-20328"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "Deficiencies and unobserved areas recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Engine coolant level and condition; hose/radiator visual work supports coolant check, not independent code."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp582–583",
+          "finding": "Cold reserve tank MIN/MAX, check every refuel, inspect leaks; Honda Type 2 50/50; temporary non-silicate aluminum-engine coolant only if unavailable, flush/refill Honda as soon as possible. Open cap 1/8 turn to relieve pressure, then press and turn CCW; fill MAX, secure."
+        },
+        {
+          "source_id": "H-OFFLINE-19863",
+          "section": "GHH426704",
+          "finding": "1.5L cooling location index: expansion tank, connecting pipe, engine cooling, thermostat, CVTF warmer, radiator and two fan assemblies."
+        },
+        {
+          "source_id": "H-OFFLINE-20328",
+          "section": "GHH426666",
+          "finding": "1.5L US expansion tank MAX A/MIN B, at/below MIN add then inspect leaks; Honda Long Life Antifreeze/Coolant Type 2 50/50, no water."
+        }
+      ]
+    },
+    {
+      "action": "For necessary concealed checks/cleaning use qualified exact service method; restore any removed components and confirm actual check completed. No routine pressure test or disassembly merely because guide lists inspection.",
+      "phase": "verification",
+      "id": "H-RADIATOR-P01-STEP-05",
+      "component_id": "H-RADIATOR-C01",
+      "location": "Front cooling module radiator, A/C condenser and fans; GHH426704.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OM",
+        "H-OFFLINE-19863",
+        "H-OFFLINE-20328"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Qualified service record as needed",
+      "completion_check": "Actual inspection or pending follow-up recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Engine coolant level and condition; hose/radiator visual work supports coolant check, not independent code."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp582–583",
+          "finding": "Cold reserve tank MIN/MAX, check every refuel, inspect leaks; Honda Type 2 50/50; temporary non-silicate aluminum-engine coolant only if unavailable, flush/refill Honda as soon as possible. Open cap 1/8 turn to relieve pressure, then press and turn CCW; fill MAX, secure."
+        },
+        {
+          "source_id": "H-OFFLINE-19863",
+          "section": "GHH426704",
+          "finding": "1.5L cooling location index: expansion tank, connecting pipe, engine cooling, thermostat, CVTF warmer, radiator and two fan assemblies."
+        },
+        {
+          "source_id": "H-OFFLINE-20328",
+          "section": "GHH426666",
+          "finding": "1.5L US expansion tank MAX A/MIN B, at/below MIN add then inspect leaks; Honda Long Life Antifreeze/Coolant Type 2 50/50, no water."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Light; clean cloth; exact diagrams",
+      "Inspection mirror; qualified access if necessary"
+    ],
+    "optional": [
+      "camera"
+    ],
+    "formal_measurement_only": [
+      "Qualified concealed component inspection and any necessary disassembly, leak testing or cleaning; no forced reach near fans."
+    ],
+    "verify_on_vehicle": [
+      "Actual component and safe access; compatible existing fluid where relevant."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "component_position",
+    "observed_area",
+    "condition",
+    "unobserved_reason",
+    "disposition"
+  ],
+  "service_paths": {
+    "owner": "Accessible visual condition only.",
+    "professional": "Original factory technique, including any formal play measurement, retained in prior_source_reviewed_steps."
+  },
+  "condition_assessment": {
+    "normal": "Air passage clear, cores dry",
+    "acceptable_wear": "Small local fin bends",
+    "developing_or_attention": "Accumulated debris or residue",
+    "prompt_professional": "Persistent wet core, major bent area or repeated loss",
+    "do_not_drive": "Overheating or active coolant loss; stop",
+    "misleading_appearances": "A/C condensation is not necessarily coolant",
+    "inspection_limitations": "Qualified concealed component inspection and any necessary disassembly, leak testing or cleaning; no forced reach near fans.",
+    "status": "B10 exact routine factory and owner sources reviewed; qualitative educational cues distinguished from published criteria."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "H-RADIATOR-PHOTO-ACCESS",
+    "H-RADIATOR-PHOTO-BAD",
+    "H-RADIATOR-PHOTO-DETAIL1",
+    "H-RADIATOR-PHOTO-LOC",
+    "H-RADIATOR-PHOTO-OK",
+    "H-RADIATOR-PHOTO-WARN"
+  ],
+  "completion_pass_status": "B10 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "component_position",
+      "observed_area",
+      "condition",
+      "unobserved_reason",
+      "disposition"
+    ],
+    "required_outcome": "Actual applicable actions performed and required final checks verified; recorded component observations distinguish observed and unobserved.",
+    "final_checks": [
+      "Actual inspection or pending follow-up recorded."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

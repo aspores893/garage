@@ -1,0 +1,419 @@
+{
+  "title": "Engine coolant level",
+  "group": 2,
+  "location": "Engine expansion/reserve tank with MAX/MIN at GHH426666, not washer reservoir.",
+  "tools": "Light; clean cloth; exact diagrams; Correct premix and clean dedicated funnel only if addition needed.",
+  "steps": [
+    "Level ground; engine/hybrid fully OFF, allow cooling system and heat exchangers to become cold. Stay clear of fan blades and moving parts. Do not remove hot cap.",
+    "Identify expansion tank (GHH426666), translucent tank with MAX and MIN arrows; view at eye level.",
+    "Record cold fluid level relative to MIN/MAX; check condition visible through reservoir and any nearby leak evidence.",
+    "Inspect cooling system for visible leaks; especially if at/below MIN. Refer contamination, repeated loss, empty tank, major leak or overheating; stop driving when unsafe.",
+    "If at/below MIN and safe, cold reserve cap turn 1/8 CCW to relieve pressure, push down and turn CCW to remove; slowly add correct Honda Type 2 premix up to MAX. Never add water or additives in routine service.",
+    "Fully tighten cap, clean spills, record cold level, condition and leakage check; recurring loss needs professional check, not repeat top-offs."
+  ],
+  "acceptable": "Between cold marks, stable level",
+  "developing": "Repeated loss, residue or hose deterioration",
+  "stop": "Overheat warning, steam, empty reservoir or active major leak; stop driving",
+  "measurement": "Cold level between MIN and MAX; quality/leak concern referred; no color-only diagnosis.",
+  "unresolved": "Recurring loss, empty tank, contamination or hidden leakage requires qualified evaluation; B condition check not inferred from level.",
+  "kind": "inspection",
+  "suitability": "Owner accessible cold visual/level check; qualified required inspection or service where indicated.",
+  "consumables": "Honda Long Life Antifreeze/Coolant Type 2 50/50 premix only if needed; owner temporary non-silicate aluminum-engine coolant exception only when Honda unavailable, flush/refill Honda promptly.",
+  "access": "Level ground; engine/hybrid fully OFF, allow cooling system and heat exchangers to become cold. Stay clear of fan blades and moving parts.",
+  "id": "H-COOL-LEVEL-P01",
+  "operation_id": "H-COOL-LEVEL",
+  "component_id": "H-COOL-LEVEL-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OFFLINE-20328",
+    "H-OFFLINE-17445",
+    "H-OM",
+    "H-OFFLINE-19863"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-20328. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B10_completed_with_external_dependencies",
+  "execution_readiness": "owner_cold_level_only",
+  "schedule": {
+    "codes": [
+      "B"
+    ],
+    "has_exception": false,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "US code B engine coolant level/condition; owner manual also recommends level every refuel."
+  },
+  "purpose": "Engine coolant level to maintain intended function and document condition or completed service.",
+  "preparation": "Level ground, correct reservoir diagram, fully cold circuit.",
+  "final_checks": [
+    "All B coolant checks or pending follow-up recorded."
+  ],
+  "common_mistakes": [
+    "Confusing reservoirs",
+    "Opening hot cooling circuit",
+    "Reading from angled viewpoint",
+    "Judging fluid condition solely by color"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "H-COOL-LEVEL-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Engine fully cold, vehicle level, inspect expansion tank MIN/MAX (GHH426666). At/below MIN check for leaks and add Honda Type 2 premix to MAX, do not dilute. Open cap only when fully cool following owner p583, slowly relieve any residual pressure.",
+    "Restore cap, monitor level and leaks after cool-down. If recurrent loss, overheating or empty tank, stop and seek service."
+  ],
+  "guided_steps": [
+    {
+      "action": "Level ground; engine/hybrid fully OFF, allow cooling system and heat exchangers to become cold. Stay clear of fan blades and moving parts. Do not remove hot cap.",
+      "phase": "safety_gate",
+      "id": "H-COOL-LEVEL-P01-STEP-01",
+      "component_id": "H-COOL-LEVEL-C01",
+      "location": "Engine expansion/reserve tank with MAX/MIN at GHH426666, not washer reservoir.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OM",
+        "H-OFFLINE-20328",
+        "H-OFFLINE-19863"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "None",
+      "completion_check": "Engine and radiator cold, safe access.",
+      "prerequisites": [],
+      "precaution": "Level ground; engine/hybrid fully OFF, allow cooling system and heat exchangers to become cold. Stay clear of fan blades and moving parts. Do not remove hot cap.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Engine coolant level and condition; hose/radiator visual work supports coolant check, not independent code."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp582–583",
+          "finding": "Cold reserve tank MIN/MAX, check every refuel, inspect leaks; Honda Type 2 50/50; temporary non-silicate aluminum-engine coolant only if unavailable, flush/refill Honda as soon as possible. Open cap 1/8 turn to relieve pressure, then press and turn CCW; fill MAX, secure."
+        },
+        {
+          "source_id": "H-OFFLINE-20328",
+          "section": "GHH426666",
+          "finding": "1.5L US expansion tank MAX A/MIN B, at/below MIN add then inspect leaks; Honda Long Life Antifreeze/Coolant Type 2 50/50, no water."
+        },
+        {
+          "source_id": "H-OFFLINE-19863",
+          "section": "GHH426704",
+          "finding": "1.5L cooling location index: expansion tank, connecting pipe, engine cooling, thermostat, CVTF warmer, radiator and two fan assemblies."
+        }
+      ]
+    },
+    {
+      "action": "Identify expansion tank (GHH426666), translucent tank with MAX and MIN arrows; view at eye level.",
+      "phase": "inspection",
+      "tool": "Light",
+      "id": "H-COOL-LEVEL-P01-STEP-02",
+      "component_id": "H-COOL-LEVEL-C01",
+      "location": "Engine expansion/reserve tank with MAX/MIN at GHH426666, not washer reservoir.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OM",
+        "H-OFFLINE-20328",
+        "H-OFFLINE-19863"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-COOL-LEVEL-PHOTO-LOC"
+      ],
+      "completion_check": "Correct reservoir identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Engine coolant level and condition; hose/radiator visual work supports coolant check, not independent code."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp582–583",
+          "finding": "Cold reserve tank MIN/MAX, check every refuel, inspect leaks; Honda Type 2 50/50; temporary non-silicate aluminum-engine coolant only if unavailable, flush/refill Honda as soon as possible. Open cap 1/8 turn to relieve pressure, then press and turn CCW; fill MAX, secure."
+        },
+        {
+          "source_id": "H-OFFLINE-20328",
+          "section": "GHH426666",
+          "finding": "1.5L US expansion tank MAX A/MIN B, at/below MIN add then inspect leaks; Honda Long Life Antifreeze/Coolant Type 2 50/50, no water."
+        },
+        {
+          "source_id": "H-OFFLINE-19863",
+          "section": "GHH426704",
+          "finding": "1.5L cooling location index: expansion tank, connecting pipe, engine cooling, thermostat, CVTF warmer, radiator and two fan assemblies."
+        }
+      ]
+    },
+    {
+      "action": "Record cold fluid level relative to MIN/MAX; check condition visible through reservoir and any nearby leak evidence.",
+      "phase": "measurement",
+      "tool": "Light",
+      "record_fields": [
+        "circuit",
+        "level_state",
+        "temperature_condition"
+      ],
+      "id": "H-COOL-LEVEL-P01-STEP-03",
+      "component_id": "H-COOL-LEVEL-C01",
+      "location": "Engine expansion/reserve tank with MAX/MIN at GHH426666, not washer reservoir.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OM",
+        "H-OFFLINE-20328",
+        "H-OFFLINE-19863"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "completion_check": "Actual level, condition and observation recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Engine coolant level and condition; hose/radiator visual work supports coolant check, not independent code."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp582–583",
+          "finding": "Cold reserve tank MIN/MAX, check every refuel, inspect leaks; Honda Type 2 50/50; temporary non-silicate aluminum-engine coolant only if unavailable, flush/refill Honda as soon as possible. Open cap 1/8 turn to relieve pressure, then press and turn CCW; fill MAX, secure."
+        },
+        {
+          "source_id": "H-OFFLINE-20328",
+          "section": "GHH426666",
+          "finding": "1.5L US expansion tank MAX A/MIN B, at/below MIN add then inspect leaks; Honda Long Life Antifreeze/Coolant Type 2 50/50, no water."
+        },
+        {
+          "source_id": "H-OFFLINE-19863",
+          "section": "GHH426704",
+          "finding": "1.5L cooling location index: expansion tank, connecting pipe, engine cooling, thermostat, CVTF warmer, radiator and two fan assemblies."
+        }
+      ]
+    },
+    {
+      "action": "Inspect cooling system for visible leaks; especially if at/below MIN. Refer contamination, repeated loss, empty tank, major leak or overheating; stop driving when unsafe.",
+      "phase": "inspection",
+      "id": "H-COOL-LEVEL-P01-STEP-04",
+      "component_id": "H-COOL-LEVEL-C01",
+      "location": "Engine expansion/reserve tank with MAX/MIN at GHH426666, not washer reservoir.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OM",
+        "H-OFFLINE-20328",
+        "H-OFFLINE-19863"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Light",
+      "completion_check": "Leak and condition checks resolved or pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Engine coolant level and condition; hose/radiator visual work supports coolant check, not independent code."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp582–583",
+          "finding": "Cold reserve tank MIN/MAX, check every refuel, inspect leaks; Honda Type 2 50/50; temporary non-silicate aluminum-engine coolant only if unavailable, flush/refill Honda as soon as possible. Open cap 1/8 turn to relieve pressure, then press and turn CCW; fill MAX, secure."
+        },
+        {
+          "source_id": "H-OFFLINE-20328",
+          "section": "GHH426666",
+          "finding": "1.5L US expansion tank MAX A/MIN B, at/below MIN add then inspect leaks; Honda Long Life Antifreeze/Coolant Type 2 50/50, no water."
+        },
+        {
+          "source_id": "H-OFFLINE-19863",
+          "section": "GHH426704",
+          "finding": "1.5L cooling location index: expansion tank, connecting pipe, engine cooling, thermostat, CVTF warmer, radiator and two fan assemblies."
+        }
+      ]
+    },
+    {
+      "action": "If at/below MIN and safe, cold reserve cap turn 1/8 CCW to relieve pressure, push down and turn CCW to remove; slowly add correct Honda Type 2 premix up to MAX. Never add water or additives in routine service.",
+      "phase": "action",
+      "id": "H-COOL-LEVEL-P01-STEP-05",
+      "component_id": "H-COOL-LEVEL-C01",
+      "location": "Engine expansion/reserve tank with MAX/MIN at GHH426666, not washer reservoir.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OM",
+        "H-OFFLINE-20328",
+        "H-OFFLINE-19863"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Correct premix; clean funnel",
+      "completion_check": "Correct fluid/level and any quantity added recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Engine coolant level and condition; hose/radiator visual work supports coolant check, not independent code."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp582–583",
+          "finding": "Cold reserve tank MIN/MAX, check every refuel, inspect leaks; Honda Type 2 50/50; temporary non-silicate aluminum-engine coolant only if unavailable, flush/refill Honda as soon as possible. Open cap 1/8 turn to relieve pressure, then press and turn CCW; fill MAX, secure."
+        },
+        {
+          "source_id": "H-OFFLINE-20328",
+          "section": "GHH426666",
+          "finding": "1.5L US expansion tank MAX A/MIN B, at/below MIN add then inspect leaks; Honda Long Life Antifreeze/Coolant Type 2 50/50, no water."
+        },
+        {
+          "source_id": "H-OFFLINE-19863",
+          "section": "GHH426704",
+          "finding": "1.5L cooling location index: expansion tank, connecting pipe, engine cooling, thermostat, CVTF warmer, radiator and two fan assemblies."
+        }
+      ]
+    },
+    {
+      "action": "Fully tighten cap, clean spills, record cold level, condition and leakage check; recurring loss needs professional check, not repeat top-offs.",
+      "phase": "verification",
+      "record_fields": [
+        "fluid_product",
+        "amount_added",
+        "disposition"
+      ],
+      "id": "H-COOL-LEVEL-P01-STEP-06",
+      "component_id": "H-COOL-LEVEL-C01",
+      "location": "Engine expansion/reserve tank with MAX/MIN at GHH426666, not washer reservoir.",
+      "source_ids": [
+        "H-OFFLINE-17445",
+        "H-OM",
+        "H-OFFLINE-20328",
+        "H-OFFLINE-19863"
+      ],
+      "source_granularity": "B10 exact manufacturer/factory routine and illustration; educational condition cues and instrument operation where specified.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "All B coolant checks or pending follow-up recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "KA code B",
+          "finding": "Engine coolant level and condition; hose/radiator visual work supports coolant check, not independent code."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed pp582–583",
+          "finding": "Cold reserve tank MIN/MAX, check every refuel, inspect leaks; Honda Type 2 50/50; temporary non-silicate aluminum-engine coolant only if unavailable, flush/refill Honda as soon as possible. Open cap 1/8 turn to relieve pressure, then press and turn CCW; fill MAX, secure."
+        },
+        {
+          "source_id": "H-OFFLINE-20328",
+          "section": "GHH426666",
+          "finding": "1.5L US expansion tank MAX A/MIN B, at/below MIN add then inspect leaks; Honda Long Life Antifreeze/Coolant Type 2 50/50, no water."
+        },
+        {
+          "source_id": "H-OFFLINE-19863",
+          "section": "GHH426704",
+          "finding": "1.5L cooling location index: expansion tank, connecting pipe, engine cooling, thermostat, CVTF warmer, radiator and two fan assemblies."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Light; clean cloth; exact diagrams",
+      "Correct premix and clean dedicated funnel only if addition needed."
+    ],
+    "optional": [
+      "dedicated funnel only if approved refill required"
+    ],
+    "formal_measurement_only": [
+      "Recurring loss, empty tank, contamination or hidden leakage requires qualified evaluation; B condition check not inferred from level."
+    ],
+    "verify_on_vehicle": [
+      "Actual component and safe access; compatible existing fluid where relevant."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "circuit",
+    "level_state",
+    "temperature_condition",
+    "fluid_added",
+    "leak_observation",
+    "disposition"
+  ],
+  "condition_assessment": {
+    "normal": "Stable level between marks",
+    "acceptable_wear": "Normal small variation with operating conditions",
+    "developing_or_attention": "Declining level or residue",
+    "prompt_professional": "Recurring loss or condition concern; shop",
+    "do_not_drive": "Major coolant leak, empty reservoir, steam or overheating: stop safely and arrange professional evaluation.",
+    "misleading_appearances": "Color alone does not establish condition",
+    "inspection_limitations": "Recurring loss, empty tank, contamination or hidden leakage requires qualified evaluation; B condition check not inferred from level.",
+    "status": "B10 exact routine factory and owner sources reviewed; qualitative educational cues distinguished from published criteria."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "H-COOL-LEVEL-PHOTO-ACCESS",
+    "H-COOL-LEVEL-PHOTO-ACTION",
+    "H-COOL-LEVEL-PHOTO-BAD",
+    "H-COOL-LEVEL-PHOTO-LOC",
+    "H-COOL-LEVEL-PHOTO-OK",
+    "H-COOL-LEVEL-PHOTO-WARN"
+  ],
+  "measurement_plan": {
+    "instrument": "Visual reservoir marks; light if needed",
+    "setup": "Level parked vehicle, power/engine OFF. Coolant fully cold. Do not open hot cooling cap or brake reservoir for ordinary visual check.",
+    "placement_and_technique": "View at reservoir mark height, distinguish actual liquid boundary from stained plastic. Identify exact circuit and reservoir using linked component diagram.",
+    "record_individually": "Circuit, actual mark/level, temperature state, visible contamination or loss",
+    "interpretation": "Cold level between marks; no color-only condition diagnosis; unexplained low level requires cause evaluation, not merely topping up.",
+    "measurement_errors": "Wrong reservoir, parallax, staining mistaken for level, hot coolant level compared to cold marks",
+    "source_ids": [
+      "H-MM",
+      "GEN",
+      "H-OFFLINE-20328"
+    ],
+    "owner_path": "Basic visual check; formal pressure or leak testing by qualified service."
+  },
+  "completion_pass_status": "B10 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "circuit",
+      "level_state",
+      "temperature_condition",
+      "fluid_added",
+      "leak_observation",
+      "disposition"
+    ],
+    "required_outcome": "Actual cold level, coolant condition, leak check recorded; unavailable required check remains pending.",
+    "final_checks": [
+      "All B coolant checks or pending follow-up recorded."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

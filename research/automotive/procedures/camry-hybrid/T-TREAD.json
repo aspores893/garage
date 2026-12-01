@@ -1,0 +1,394 @@
+{
+  "title": "Tire tread and casing inspection",
+  "group": 1,
+  "location": "All four road tires: outside/inside sidewalls, tread shoulders/main grooves, valve stem and spare if fitted. Tire TIN/date code may be on inward-facing sidewall.",
+  "tools": "Tread depth gauge in mm or 32nds of inch; Flashlight",
+  "steps": [
+    "Identify each tire and original wheel position. Find main tread grooves and TWI marks/triangle on sidewall; record size, direction marking if present, and DOT date code (last four digits = week/year) where visible.",
+    "Inspect accessible tread and both sidewalls using light and mirror as safe. Look for bulges, exposed cord/fabric, splits, cuts, cracks, lifted tread or embedded object and valve-stem damage. Do not pull out a suspected puncturing object until evaluated by a tire professional; it may be sealing a leak.",
+    "Check tread gauge zero/reference on flat surface according to gauge instructions. Rest its base square across adjacent tread blocks, probe perpendicular into principal groove away from molded wear bar and narrow sipes. Record reading and units.",
+    "Repeat across inner, center and outer main grooves wherever present at several circumferential points. Use safely accessible positions; to see hidden areas use separately verified lifting/workflow or tire shop. Record all readings, not just average; note unavailable grooves/surfaces.",
+    "Compare lowest depth with wear bars. At or below 2/32 in (1.6 mm), or if tread surface flush with wear indicators, replace tire. Compare zone readings: inner/outer shoulder, both shoulders, center, scalloping; patterns are clues, not diagnoses. For snow tires, Toyota states winter effectiveness lost below 4 mm; this is not general all-season retirement depth.",
+    "Record condition, all readings/minimum, tire age and visibility limits; inspect spare. Any tire over six years old needs qualified inspection, even unused. Refer irregular wear or suspected puncture to shop; unsafe tire must not be driven."
+  ],
+  "acceptable": "Even wear; no casing damage",
+  "developing": "One-sided wear suggests alignment; both shoulders may suggest underinflation, center wear overinflation, cupping possible damping/balance problem; patterns are not diagnoses",
+  "stop": "Wear bars flush, exposed cords, bulge, separation, rapid loss or deep damage; replace/evaluate before use",
+  "measurement": "32nds inch or mm; 2/32 in (1.6 mm) general US wear-bar limit, not safe wet-weather target; 4/32 planning heuristic",
+  "unresolved": "Actual tire construction, DOT code, original/aftermarket size and repairability; shop evaluates hidden/internal casing and any damage.",
+  "kind": "inspection",
+  "suitability": "beginner visual",
+  "consumables": "None for inspection; replacement specification, size/load/speed/fitment and repairability determined separately by qualified tire service.",
+  "access": "Grounded, vehicle safely parked; hidden surfaces or incompatible configuration require verified access/professional path. No unsupported lifting.",
+  "id": "T-TREAD-P01",
+  "operation_id": "T-TREAD",
+  "component_id": "T-TREAD-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OM",
+    "B02-NHTSA-TIRE",
+    "B02-MICHELIN-TREAD",
+    "B02-MICHELIN-VISUAL"
+  ],
+  "vehicle_specific_evidence": "T-OM, p455: manufacturer text/illustration reviewed; educational handling and safety guidance identified separately.",
+  "verification": "routine_scope_source_reviewed",
+  "execution_readiness": "owner_visual",
+  "schedule": "supporting owner care, not scheduled as a standalone operation",
+  "purpose": "Tire tread and casing inspection to maintain intended function and document condition or completed service.",
+  "preparation": "Measure before rotation and keep tire identity attached to observations. Park securely and use verified lift or shop for inaccessible surfaces.",
+  "final_checks": [
+    "Each tire has actual observed status, age/condition follow-up and no hidden-area pass"
+  ],
+  "common_mistakes": [
+    "Measuring on a wear bar",
+    "Tilting gauge or resting base on uneven blocks",
+    "Reporting only center depth",
+    "Calling hidden sidewall healthy",
+    "Pulling out an embedded screw during inspection"
+  ],
+  "specification_ids": [
+    "T-TREAD-B02-SPEC-1"
+  ],
+  "inspection_criteria_id": "T-TREAD-I01",
+  "scope_class": "manufacturer_general_owner_care",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "With tires stationary inspect full tread circumference where safely accessible, both sidewalls (inner requires safe lift or shop), shoulders and valve. Locate molded TWI indicators; measure tread in major grooves at inner/center/outer positions and several points around circumference, avoiding wear bars. Record minimum and distribution.",
+    "Replace at exposed/worn-flush treadwear indicators (2/32 inch common US wear bar reference); unequal shoulder/center wear, cupping, feathering or localized baldness needs pressure/alignment/suspension diagnosis. Bulges, exposed cords, deep cuts or separated tread: do not drive. Inspect spare separately.",
+    "General educational guidance: wet/snow performance can decline before wear bars; never confuse wear indicator with a recommended proactive replacement threshold."
+  ],
+  "guided_steps": [
+    {
+      "action": "Identify each tire and original wheel position. Find main tread grooves and TWI marks/triangle on sidewall; record size, direction marking if present, and DOT date code (last four digits = week/year) where visible.",
+      "phase": "preparation",
+      "tool": "Flashlight; tire identity record",
+      "id": "T-TREAD-P01-STEP-01",
+      "component_id": "T-TREAD-C01",
+      "location": "All four road tires: outside/inside sidewalls, tread shoulders/main grooves, valve stem and spare if fitted. Tire TIN/date code may be on inward-facing sidewall.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-TREAD-PHOTO-LOC",
+        "T-TREAD-PHOTO-DETAIL1"
+      ],
+      "completion_check": "Tire identity and observable date/size recorded",
+      "prerequisites": [],
+      "precaution": "Do not crawl beneath unsupported vehicle or infer hidden date code.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp455,461–462"
+        }
+      ],
+      "conditional": null
+    },
+    {
+      "action": "Inspect accessible tread and both sidewalls using light and mirror as safe. Look for bulges, exposed cord/fabric, splits, cuts, cracks, lifted tread or embedded object and valve-stem damage. Do not pull out a suspected puncturing object until evaluated by a tire professional; it may be sealing a leak.",
+      "phase": "inspection",
+      "tool": "Flashlight; mirror",
+      "id": "T-TREAD-P01-STEP-02",
+      "component_id": "T-TREAD-C01",
+      "location": "All four road tires: outside/inside sidewalls, tread shoulders/main grooves, valve stem and spare if fitted. Tire TIN/date code may be on inward-facing sidewall.",
+      "source_ids": [
+        "T-OM",
+        "B02-MICHELIN-VISUAL"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-TREAD-PHOTO-ACCESS",
+        "T-TREAD-PHOTO-BULGE",
+        "T-TREAD-PHOTO-CORD"
+      ],
+      "completion_check": "Observable areas and defects recorded; hidden areas explicitly unknown",
+      "prerequisites": [
+        "Applicable preparation and safety gate satisfied"
+      ],
+      "precaution": "No driving on bulge, exposed cord, separation or rapid leakage. Toyota directs replacement when fabric exposed, bulges, repeated flats or unrepairable damage.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp455,461–462"
+        },
+        {
+          "source_id": "B02-MICHELIN-VISUAL",
+          "section": "Tread and sidewall inspection"
+        }
+      ],
+      "conditional": null
+    },
+    {
+      "action": "Check tread gauge zero/reference on flat surface according to gauge instructions. Rest its base square across adjacent tread blocks, probe perpendicular into principal groove away from molded wear bar and narrow sipes. Record reading and units.",
+      "phase": "measurement",
+      "tool": "Tread gauge in mm or 32nds in",
+      "id": "T-TREAD-P01-STEP-03",
+      "component_id": "T-TREAD-C01",
+      "location": "All four road tires: outside/inside sidewalls, tread shoulders/main grooves, valve stem and spare if fitted. Tire TIN/date code may be on inward-facing sidewall.",
+      "source_ids": [
+        "B02-MICHELIN-TREAD"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-TREAD-PHOTO-ACTION",
+        "T-TREAD-PHOTO-DETAIL2"
+      ],
+      "completion_check": "Stable gauge placement, plausible reading",
+      "prerequisites": [
+        "Applicable preparation and safety gate satisfied"
+      ],
+      "precaution": "Avoid tilting or measuring wear bar itself.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "B02-MICHELIN-TREAD",
+          "section": "Check tread wear with depth gauge"
+        }
+      ],
+      "conditional": null
+    },
+    {
+      "action": "Repeat across inner, center and outer main grooves wherever present at several circumferential points. Use safely accessible positions; to see hidden areas use separately verified lifting/workflow or tire shop. Record all readings, not just average; note unavailable grooves/surfaces.",
+      "phase": "measurement",
+      "tool": "Tread gauge; mirror; position record",
+      "record_fields": [
+        "tire_id",
+        "corner",
+        "circumferential_position",
+        "groove_zone",
+        "depth",
+        "unit"
+      ],
+      "id": "T-TREAD-P01-STEP-04",
+      "component_id": "T-TREAD-C01",
+      "location": "All four road tires: outside/inside sidewalls, tread shoulders/main grooves, valve stem and spare if fitted. Tire TIN/date code may be on inward-facing sidewall.",
+      "source_ids": [
+        "B02-MICHELIN-TREAD"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-TREAD-PHOTO-DETAIL3"
+      ],
+      "completion_check": "Individual reading distribution and minimum recorded",
+      "prerequisites": [
+        "Applicable preparation and safety gate satisfied"
+      ],
+      "precaution": "Never move vehicle with someone measuring or under it; no unsafe reach.",
+      "source_evidence": [
+        {
+          "source_id": "B02-MICHELIN-TREAD",
+          "section": "Main grooves in several places across and around tire"
+        }
+      ],
+      "conditional": null
+    },
+    {
+      "action": "Compare lowest depth with wear bars. At or below 2/32 in (1.6 mm), or if tread surface flush with wear indicators, replace tire. Compare zone readings: inner/outer shoulder, both shoulders, center, scalloping; patterns are clues, not diagnoses. For snow tires, Toyota states winter effectiveness lost below 4 mm; this is not general all-season retirement depth.",
+      "phase": "decision",
+      "id": "T-TREAD-P01-STEP-05",
+      "component_id": "T-TREAD-C01",
+      "location": "All four road tires: outside/inside sidewalls, tread shoulders/main grooves, valve stem and spare if fitted. Tire TIN/date code may be on inward-facing sidewall.",
+      "source_ids": [
+        "T-OM",
+        "B02-NHTSA-TIRE",
+        "B02-MICHELIN-VISUAL"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [
+        "T-TREAD-B02-SPEC-1"
+      ],
+      "photo_requirement_ids": [
+        "T-TREAD-PHOTO-BAR",
+        "T-TREAD-PHOTO-EDGE",
+        "T-TREAD-PHOTO-BOTH",
+        "T-TREAD-PHOTO-CENTER",
+        "T-TREAD-PHOTO-CUP"
+      ],
+      "tool": "Tread gauge; light",
+      "completion_check": "Minimum and abnormal wear pattern interpreted",
+      "prerequisites": [
+        "Applicable preparation and safety gate satisfied"
+      ],
+      "precaution": "Do not average away a low spot; tread depth cannot prove casing integrity.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp455,461–462"
+        },
+        {
+          "source_id": "B02-NHTSA-TIRE",
+          "section": "Tire tread minimum and damage"
+        },
+        {
+          "source_id": "B02-MICHELIN-VISUAL",
+          "section": "Uneven wear assessment"
+        }
+      ],
+      "conditional": null
+    },
+    {
+      "action": "Record condition, all readings/minimum, tire age and visibility limits; inspect spare. Any tire over six years old needs qualified inspection, even unused. Refer irregular wear or suspected puncture to shop; unsafe tire must not be driven.",
+      "phase": "verification",
+      "record_fields": [
+        "min_depth",
+        "wear_pattern",
+        "damage",
+        "unobserved_zones"
+      ],
+      "id": "T-TREAD-P01-STEP-06",
+      "component_id": "T-TREAD-C01",
+      "location": "All four road tires: outside/inside sidewalls, tread shoulders/main grooves, valve stem and spare if fitted. Tire TIN/date code may be on inward-facing sidewall.",
+      "source_ids": [
+        "T-OM"
+      ],
+      "source_granularity": "B02 source section verified; instructional/recordkeeping additions identified in evidence.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Recordkeeping",
+      "completion_check": "Each tire has actual observed status, age/condition follow-up and no hidden-area pass",
+      "prerequisites": [
+        "Applicable preparation and safety gate satisfied"
+      ],
+      "precaution": "Do not treat unobserved as satisfactory.",
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp455,461–462"
+        }
+      ],
+      "conditional": null
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Tread depth gauge in mm or 32nds of inch",
+      "Flashlight"
+    ],
+    "optional": [
+      "Inspection mirror",
+      "Chalk/removable marks for tread reading positions"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [
+      "Actual tire construction, DOT code, original/aftermarket size and repairability; shop evaluates hidden/internal casing and any damage."
+    ]
+  },
+  "observation_fields": [
+    "tire_id",
+    "corner",
+    "zone",
+    "position",
+    "depth",
+    "unit",
+    "min_depth",
+    "damage",
+    "inspection_coverage"
+  ],
+  "condition_assessment": {
+    "normal": "Intact tread and sidewalls, grooves above wear bars, no localized structural defects.",
+    "acceptable_wear": "Uniform tread wear without structural damage",
+    "developing_or_attention": "Uneven patterns, aging, cracking or embedded object warrant professional assessment; avoid guessing cause.",
+    "prompt_professional": "Irregular wear, embedded object, cracks or unexplained pressure loss; tire shop assesses repairability",
+    "do_not_drive": "Bulge, exposed cords, separated tread or rapid pressure loss; do not drive",
+    "misleading_appearances": "Mold seams and shallow manufacturer-designed sipes are not automatically cracks; pattern alone does not diagnose alignment",
+    "inspection_limitations": "Visible surface and gauge cannot assess internal carcass, hidden inner sidewall or repairability.",
+    "do_not_drive_or_professional": "At/below wear bars, bulge, exposed fabric/cord, separation or rapid pressure loss; remove from service."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "T-TREAD-PHOTO-ACCESS",
+    "T-TREAD-PHOTO-ACTION",
+    "T-TREAD-PHOTO-BAR",
+    "T-TREAD-PHOTO-BOTH",
+    "T-TREAD-PHOTO-BULGE",
+    "T-TREAD-PHOTO-CENTER",
+    "T-TREAD-PHOTO-CORD",
+    "T-TREAD-PHOTO-CUP",
+    "T-TREAD-PHOTO-DETAIL1",
+    "T-TREAD-PHOTO-DETAIL2",
+    "T-TREAD-PHOTO-DETAIL3",
+    "T-TREAD-PHOTO-EDGE",
+    "T-TREAD-PHOTO-LOC",
+    "T-TREAD-PHOTO-OK"
+  ],
+  "measurement_plan": {
+    "instrument": "Tread depth gauge with base and sliding probe, mm or 32nds in",
+    "setup": "Before rotation; safe stationary access, inspect full circumference if safely accessible",
+    "placement_and_technique": "Seat base flat across adjacent tread blocks, probe perpendicular into main groove, not wear bar or narrow sipe. Repeat inner, center, outer main grooves at several circumferential locations; do not average away the minimum.",
+    "record_individually": "Tire ID, original corner, each zone/position and reading, minimum, unobserved zones",
+    "interpretation": "Wear bars flush ≈2/32 in; earlier replacement may be appropriate for traction. Uneven pattern calls for evaluation; no tire repairability threshold inferred.",
+    "measurement_errors": "Tilting gauge, measuring wear bar or shallow designed sipe, only measuring center, confusing tire ID after rotation",
+    "source_ids": [
+      "T-OM",
+      "T-OM",
+      "B02-NHTSA-TIRE",
+      "B02-MICHELIN-TREAD"
+    ],
+    "owner_path": "Owner accessible; shop for hidden sidewall/full circumference if unsafe.",
+    "verified_technique": "Gauge base flat across blocks; probe vertical into main groove not wear bar. Several points across width and circumference, retain minimum and actual location, units and unobserved areas.",
+    "applicable_specification_ids": [
+      "T-TREAD-B02-SPEC-1"
+    ],
+    "limits": "Actual condition, target or configuration gates apply."
+  },
+  "completion_pass_status": {
+    "action_sequence": "operation-specific revised or prior expansion retained",
+    "tool_plan": "structured",
+    "condition_assessment": "expanded",
+    "measurement_plan": "structured",
+    "individual_step_metadata": "partially populated; absent fields must not be interpreted as verified",
+    "independent_verification": "Systematic B02 criterion-level review; see ledger"
+  },
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "tire_id",
+      "corner",
+      "zone",
+      "position",
+      "depth",
+      "unit",
+      "min_depth",
+      "damage",
+      "inspection_coverage"
+    ],
+    "required_outcome": "Each tire has actual observed status, age/condition follow-up and no hidden-area pass",
+    "final_checks": [
+      "Each tire has actual observed status, age/condition follow-up and no hidden-area pass"
+    ],
+    "if_unobserved": "Record as unobserved/unmeasured/pending, never satisfactory; seek safe access or qualified assistance.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "parts_plan": {
+    "routine": "None for inspection; replacement specification, size/load/speed/fitment and repairability determined separately by qualified tire service.",
+    "fitment_gate": "Actual tire construction, DOT code, original/aftermarket size and repairability; shop evaluates hidden/internal casing and any damage."
+  },
+  "numeric_specification_note": "Vehicle manual requires replacement when wear indicator is exposed/flush. NHTSA 2/32 in (~1.6 mm) general safety limit. Toyota p461: qualified check for any tire >6 yr; p462 snow tire winter effectiveness <4 mm only.",
+  "workflow_dependency_note": "Measure and record original tire positions before rotation; any inaccessible inner sidewall or circumference remains incomplete until safe wheel access or shop.",
+  "schedule_verification_note": "Ongoing condition checks; rotate at maintenance schedule; check spare condition. Any tire over six years old must be checked by qualified technician even if unused (p461); winter tire effectiveness lost below 4 mm (p462).",
+  "safety_gate_note": "No driving with structurally unsafe tire or tread at limit; refer abnormal wear/damage; no unsafe access or pulling embedded puncturing objects.",
+  "systematic_verification": {
+    "batch_id": "B02",
+    "status": "Verified with documented external confirmation",
+    "ledger": "coverage/verification-ledger.json",
+    "changes": "Added age-related manufacturer instructions, exact damage/referral distinctions, spare/valve inspection, tire identity and measurement error controls."
+  },
+  "prior_source_reviewed_steps_status": "Historical baseline only; current guided_steps and steps control; any conflicting prior text superseded by B02."
+}

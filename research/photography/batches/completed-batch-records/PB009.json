@@ -1,0 +1,46 @@
+{
+  "batch_id": "PB009",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-ROTATE-PHOTO-ACTION",
+    "T-ROTATE-PHOTO-DETAIL1",
+    "T-ROTATE-PHOTO-DETAIL2",
+    "H-ROTATE-PHOTO-ACTION",
+    "H-ROTATE-PHOTO-DETAIL1",
+    "H-ROTATE-PHOTO-DETAIL2"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0074",
+    "PR0075",
+    "PR0076",
+    "PR0077"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-ROTATE-PHOTO-ACTION",
+      "gap": "Torque setting and tool calibration not visible; no OEM wheel seat identification."
+    },
+    {
+      "requirement_id": "T-ROTATE-PHOTO-DETAIL1",
+      "gap": "Diagram only, exactly the specified rotation pattern; no photo needed to demonstrate arrows."
+    },
+    {
+      "requirement_id": "T-ROTATE-PHOTO-DETAIL2",
+      "gap": "Torque setting and tool calibration not visible; no OEM wheel seat identification."
+    },
+    {
+      "requirement_id": "H-ROTATE-PHOTO-ACTION",
+      "gap": "Torque setting and tool calibration not visible; no OEM wheel seat identification."
+    },
+    {
+      "requirement_id": "H-ROTATE-PHOTO-DETAIL1",
+      "gap": "Source page does not establish exact manual edition; corroborated by baseline and 2021 gas manual printed p603, https://www.manualslib.com/manual/3105665/Honda-Cr-V-2021.html?page=605. Diagram only."
+    },
+    {
+      "requirement_id": "H-ROTATE-PHOTO-DETAIL2",
+      "gap": "Source page does not establish exact manual edition; corroborated by baseline and 2021 gas manual printed p603, https://www.manualslib.com/manual/3105665/Honda-Cr-V-2021.html?page=605. Diagram only."
+    }
+  ]
+}

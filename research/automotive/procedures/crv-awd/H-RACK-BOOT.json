@@ -1,0 +1,302 @@
+{
+  "title": "Steering rack bellows",
+  "group": 3,
+  "location": "Stationary accordion bellows on both ends of steering gearbox, inner tie rods passing through; not rotating CV boots. GHH431082.",
+  "tools": "Light, mirror",
+  "steps": [
+    "Follow each tie rod inward to stationary bellows on gear ends; identify left/right boot, inboard/outboard attachment; distinguish from axle boots.",
+    "Engine/hybrid OFF and secure, use appropriate verified support per H-LIFT if underside needed. Set wheel positions safely before reaching; no powered steering while person near joints or underneath.",
+    "Inspect all accessible folds and both ends with light/mirror for splits, deterioration, chafing, grease escape, water-entry evidence and loose/displaced clamps or clips. Honda B specifically checks grease leaks. Do not remove or squeeze aggressively.",
+    "Record left/right separately, including grease leak, damaged folds and clamp security. Dust/mold seams alone are not splits; open boot or leakage warrants qualified evaluation.",
+    "Refer hidden areas or abnormality for qualified inspection; no boot replacement or alignment work in routine check. Unsafe steering or separation: do not drive."
+  ],
+  "acceptable": "Intact folds and clamps",
+  "developing": "Weathered rubber, small splits",
+  "stop": "Torn boot with contamination, steering looseness or abnormal control; prompt evaluation",
+  "measurement": "Qualitative damage/deterioration, grease leakage and clamp condition; no arbitrary quantitative crack size or routine removal.",
+  "unresolved": "Safe access to hidden steering components and qualified movement/looseness assessment where required.",
+  "kind": "inspection",
+  "suitability": "Owner visual preview where accessible; qualified technician for required hidden or movement/looseness inspection.",
+  "consumables": "None for routine inspection; repair parts outside scope.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "H-RACK-BOOT-P01",
+  "operation_id": "H-RACK-BOOT",
+  "component_id": "H-RACK-BOOT-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "GEN",
+    "H-OFFLINE-18549",
+    "H-OFFLINE-17445",
+    "H-OFFLINE-18541"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-18549. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B07_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_professional_for_play",
+  "schedule": {
+    "codes": [
+      "B"
+    ],
+    "has_exception": false,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "US Honda code B steering inspection; no fixed mileage."
+  },
+  "purpose": "Steering rack bellows to maintain intended function and document condition or completed service.",
+  "preparation": "Locate steering rack bellows from the linked vehicle-specific diagram; cool/OFF and safely secure before inspection.",
+  "final_checks": [
+    "All required checks resolved or explicitly pending."
+  ],
+  "common_mistakes": [
+    "Rack boot not an axle boot; surface dust alone is not failure",
+    "Treating unobserved areas as satisfactory",
+    "Performing removal or tightening not required for inspection"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "H-RACK-BOOT-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Engine OFF, safely supported or accessible from wheel well; identify Accordion boots at each end of steering gearbox.",
+    "Check deterioration, tears and insecure clamps; do not pull boots off.",
+    "Record loose hardware, abnormal motion, deterioration or damage. Do not tighten steering fasteners blindly; steering play or missing hardware requires professional evaluation before use."
+  ],
+  "guided_steps": [
+    {
+      "action": "Follow each tie rod inward to stationary bellows on gear ends; identify left/right boot, inboard/outboard attachment; distinguish from axle boots.",
+      "phase": "inspection",
+      "tool": "Light; diagram",
+      "id": "H-RACK-BOOT-P01-STEP-01",
+      "component_id": "H-RACK-BOOT-C01",
+      "location": "Stationary accordion bellows on both ends of steering gearbox, inner tie rods passing through; not rotating CV boots. GHH431082.",
+      "source_ids": [
+        "H-OFFLINE-18549"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-RACK-BOOT-PHOTO-LOC"
+      ],
+      "completion_check": "Both bellows positively identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18549",
+          "section": "Steering linkage and gearbox inspection, GHH431082",
+          "finding": "Inspect steering column/gearbox loose mounting hardware, steering joints loose bolt or faulty movement, tie-rod end ball joint faulty movement/damage, locknut looseness, rack and ball joint boots deterioration/damage."
+        }
+      ]
+    },
+    {
+      "action": "Engine/hybrid OFF and secure, use appropriate verified support per H-LIFT if underside needed. Set wheel positions safely before reaching; no powered steering while person near joints or underneath.",
+      "phase": "safety_gate",
+      "prerequisites": [
+        "H-LIFT"
+      ],
+      "id": "H-RACK-BOOT-P01-STEP-02",
+      "component_id": "H-RACK-BOOT-C01",
+      "location": "Stationary accordion bellows on both ends of steering gearbox, inner tie rods passing through; not rotating CV boots. GHH431082.",
+      "source_ids": [
+        "H-OFFLINE-18549"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Verified support; mirror",
+      "completion_check": "Safe viewing without moving steering near hands.",
+      "precaution": "Engine/hybrid OFF and secure, use appropriate verified support per H-LIFT if underside needed. Set wheel positions safely before reaching; no powered steering while person near joints or underneath.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18549",
+          "section": "Steering linkage and gearbox inspection, GHH431082",
+          "finding": "Inspect steering column/gearbox loose mounting hardware, steering joints loose bolt or faulty movement, tie-rod end ball joint faulty movement/damage, locknut looseness, rack and ball joint boots deterioration/damage."
+        },
+        {
+          "source_id": "H-OFFLINE-18549",
+          "section": "Steering linkage and gearbox inspection, GHH431082",
+          "finding": "Inspect steering column/gearbox loose mounting hardware, steering joints loose bolt or faulty movement, tie-rod end ball joint faulty movement/damage, locknut looseness, rack and ball joint boots deterioration/damage."
+        }
+      ]
+    },
+    {
+      "action": "Inspect all accessible folds and both ends with light/mirror for splits, deterioration, chafing, grease escape, water-entry evidence and loose/displaced clamps or clips. Honda B specifically checks grease leaks. Do not remove or squeeze aggressively.",
+      "phase": "inspection",
+      "tool": "Light; mirror",
+      "record_fields": [
+        "component_position",
+        "condition",
+        "observed_area"
+      ],
+      "id": "H-RACK-BOOT-P01-STEP-03",
+      "component_id": "H-RACK-BOOT-C01",
+      "location": "Stationary accordion bellows on both ends of steering gearbox, inner tie rods passing through; not rotating CV boots. GHH431082.",
+      "source_ids": [
+        "H-OFFLINE-18549",
+        "H-OFFLINE-17445"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-RACK-BOOT-PHOTO-ACCESS",
+        "T-RACK-BOOT-PHOTO-BAD",
+        "T-RACK-BOOT-PHOTO-WARN"
+      ],
+      "completion_check": "Both sides and ends inspected or marked unobserved.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18549",
+          "section": "Steering linkage and gearbox inspection, GHH431082",
+          "finding": "Inspect steering column/gearbox loose mounting hardware, steering joints loose bolt or faulty movement, tie-rod end ball joint faulty movement/damage, locknut looseness, rack and ball joint boots deterioration/damage."
+        },
+        {
+          "source_id": "H-OFFLINE-18549",
+          "section": "Steering linkage and gearbox inspection, GHH431082",
+          "finding": "Inspect steering column/gearbox loose mounting hardware, steering joints loose bolt or faulty movement, tie-rod end ball joint faulty movement/damage, locknut looseness, rack and ball joint boots deterioration/damage."
+        },
+        {
+          "source_id": "H-OFFLINE-17445",
+          "section": "US/KA B maintenance items",
+          "finding": "Check tie-rod ends, steering gearbox and boots, steering linkage and grease leakage."
+        }
+      ]
+    },
+    {
+      "action": "Record left/right separately, including grease leak, damaged folds and clamp security. Dust/mold seams alone are not splits; open boot or leakage warrants qualified evaluation.",
+      "phase": "recordkeeping",
+      "record_fields": [
+        "unobserved_reason",
+        "disposition"
+      ],
+      "id": "H-RACK-BOOT-P01-STEP-04",
+      "component_id": "H-RACK-BOOT-C01",
+      "location": "Stationary accordion bellows on both ends of steering gearbox, inner tie rods passing through; not rotating CV boots. GHH431082.",
+      "source_ids": [
+        "H-OFFLINE-18549"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "Actual observed findings distinct from hidden areas.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18549",
+          "section": "Steering linkage and gearbox inspection, GHH431082",
+          "finding": "Inspect steering column/gearbox loose mounting hardware, steering joints loose bolt or faulty movement, tie-rod end ball joint faulty movement/damage, locknut looseness, rack and ball joint boots deterioration/damage."
+        },
+        {
+          "source_id": "H-OFFLINE-18549",
+          "section": "Steering linkage and gearbox inspection, GHH431082",
+          "finding": "Inspect steering column/gearbox loose mounting hardware, steering joints loose bolt or faulty movement, tie-rod end ball joint faulty movement/damage, locknut looseness, rack and ball joint boots deterioration/damage."
+        }
+      ]
+    },
+    {
+      "action": "Refer hidden areas or abnormality for qualified inspection; no boot replacement or alignment work in routine check. Unsafe steering or separation: do not drive.",
+      "phase": "verification",
+      "id": "H-RACK-BOOT-P01-STEP-05",
+      "component_id": "H-RACK-BOOT-C01",
+      "location": "Stationary accordion bellows on both ends of steering gearbox, inner tie rods passing through; not rotating CV boots. GHH431082.",
+      "source_ids": [
+        "H-OFFLINE-18549"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "All required checks resolved or explicitly pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18549",
+          "section": "Steering linkage and gearbox inspection, GHH431082",
+          "finding": "Inspect steering column/gearbox loose mounting hardware, steering joints loose bolt or faulty movement, tie-rod end ball joint faulty movement/damage, locknut looseness, rack and ball joint boots deterioration/damage."
+        },
+        {
+          "source_id": "H-OFFLINE-18549",
+          "section": "Steering linkage and gearbox inspection, GHH431082",
+          "finding": "Inspect steering column/gearbox loose mounting hardware, steering joints loose bolt or faulty movement, tie-rod end ball joint faulty movement/damage, locknut looseness, rack and ball joint boots deterioration/damage."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Flashlight; inspection mirror; verified safe access",
+      "Factory diagram to identify components"
+    ],
+    "optional": [
+      "camera"
+    ],
+    "formal_measurement_only": [
+      "Qualified lift and safe linkage movement/looseness checks; no repair/retorque as part of inspection."
+    ],
+    "verify_on_vehicle": [
+      "Actual access and component configuration."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "component_position",
+    "observed_area",
+    "condition",
+    "unobserved_reason",
+    "disposition"
+  ],
+  "service_paths": {
+    "owner": "Accessible visual condition only.",
+    "professional": "Original factory technique, including any formal play measurement, retained in prior_source_reviewed_steps."
+  },
+  "condition_assessment": {
+    "normal": "Both ends sealed, no torn folds",
+    "acceptable_wear": "Dust and molded seams",
+    "developing_or_attention": "Fine splits or loose band",
+    "prompt_professional": "Open bellows or evidence of water entry; shop checks rack",
+    "do_not_drive": "Unsafe steering or separated linkage; do not drive",
+    "misleading_appearances": "Rack boot not an axle boot; surface dust alone is not failure",
+    "inspection_limitations": "Visual check alone cannot prove required joint movement/mount security; no guessed torque, boot removal or steering repair. Record hidden checks pending."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "H-RACK-BOOT-PHOTO-ACCESS",
+    "H-RACK-BOOT-PHOTO-DETAIL1",
+    "H-RACK-BOOT-PHOTO-LOC",
+    "H-RACK-BOOT-PHOTO-OK",
+    "T-RACK-BOOT-PHOTO-BAD",
+    "T-RACK-BOOT-PHOTO-WARN"
+  ],
+  "completion_pass_status": "B07 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "component_position",
+      "observed_area",
+      "condition",
+      "unobserved_reason",
+      "disposition"
+    ],
+    "required_outcome": "All required observed and movement/looseness checks recorded; unobserved components cannot pass.",
+    "final_checks": [
+      "All required checks resolved or explicitly pending."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

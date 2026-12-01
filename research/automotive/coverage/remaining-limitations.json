@@ -1,0 +1,1037 @@
+[
+  {
+    "operation_id": "H-AIR-FILTER",
+    "classification": [
+      "requires_actual_vehicle_confirmation"
+    ],
+    "specific_limitation": "Actual housing fasteners and VIN/assembly before buying element. If airbox differs or requires duct removal, use qualified path.",
+    "resolution": "Check VIN/installed assembly or filter manufacturer marking before part purchase; dealer branch if required.",
+    "research_verification": "B01 completed with documented external fitment gate; no pending criterion within this operation."
+  },
+  {
+    "operation_id": "H-BALL-JOINT",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified safely supported loaded/strong movement test; actual jack/stands setup not approved for strong shaking or partly loaded test.",
+    "resolution": "Qualified verified access and applicable formal inspection; record unobserved checks pending.",
+    "research_verification": "B08 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-BATTERY",
+    "classification": [
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Actual battery chemistry/rating/size, sensor and idle-stop applicability, tester suitability.",
+    "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion.",
+    "research_verification": "B14 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-BELT",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified access if pointer or required belt surface cannot be observed; replacement if cracks/damage or pointer outside range, no running engine check.",
+    "resolution": "Qualified access/replacement if inspection cannot be safely completed or belt fails criteria.",
+    "research_verification": "B10 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-BRAKE-FLUID",
+    "classification": [
+      "requires_professional_measurement_or_service",
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Qualified or supervised brake hydraulic service with suitable support, exact bleed screw condition and tools; abnormal pedal/leaks require professional correction before driving.",
+    "resolution": "Qualified service or approved supervised setup as specified; all required checks documented.; Confirm exact actual configuration and matching fitment before work.",
+    "research_verification": "B11 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-BRAKE-HOSE",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Actual safe access, installed component and required qualified inspection of hidden sections and any needed hydraulic fitting evaluation.",
+    "resolution": "Use verified applicable safe access or qualified professional; record missing required outcomes, do not count incomplete check.",
+    "research_verification": "B05 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-BRAKE-LEVEL",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Actual safe access, installed component and required qualified condition/controlled level adjustment if needed.",
+    "resolution": "Use verified applicable safe access or qualified professional; record missing required outcomes, do not count incomplete check.",
+    "research_verification": "B05 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-BRAKE-LINE",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Actual safe access, installed component and required qualified inspection of hidden sections and any needed hydraulic fitting evaluation.",
+    "resolution": "Use verified applicable safe access or qualified professional; record missing required outcomes, do not count incomplete check.",
+    "research_verification": "B05 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-CABIN-FILTER",
+    "classification": [
+      "requires_actual_vehicle_confirmation"
+    ],
+    "specific_limitation": "VIN and actual filter shape/marking; confirm damper/lid retainers are intact.",
+    "resolution": "Check VIN/installed assembly or filter manufacturer marking before part purchase; dealer branch if required.",
+    "research_verification": "B01 completed with documented external fitment gate; no pending criterion within this operation."
+  },
+  {
+    "operation_id": "H-CALIPER",
+    "classification": [
+      "requires_actual_vehicle_confirmation",
+      "requires_professional_measurement_or_service",
+      "requires_actual_equipment_or_garage_confirmation"
+    ],
+    "specific_limitation": "Required measurements or inspection of obscured components; mounting bolt check where applicable.; Actual installed brake assembly, variant and replacement hardware; exact trim unknown for Honda.; Actual access, appropriate gauge/micrometer range and resolution, qualified support/fixture and tool fit.",
+    "resolution": "Qualified service with exact applicable factory method; log actual readings/coverage.; Compare installed assembly and applicable service reference before relying on specifications.; Confirm actual tools and safe access; qualified shop if not available.",
+    "research_verification": "B04 completed; documented external dependencies, no pending research criterion."
+  },
+  {
+    "operation_id": "H-COOL-HOSE",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified concealed component inspection and any necessary disassembly, leak testing or cleaning; no forced reach near fans.",
+    "resolution": "Qualified concealed inspection/cleaning if needed.",
+    "research_verification": "B10 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-COOL-LEVEL",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Recurring loss, empty tank, contamination or hidden leakage requires qualified evaluation; B condition check not inferred from level.",
+    "resolution": "Qualified inspection for obscured/abnormal condition or leak.",
+    "research_verification": "B10 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-CV-BOOT",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Safe access to entire boot circumference including concealed inner surfaces; qualified front joint manual movement check where needed.",
+    "resolution": "Qualified verified access and applicable formal inspection; record unobserved checks pending.",
+    "research_verification": "B08 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-CVT-LEVEL",
+    "classification": [
+      "requires_professional_measurement_or_service",
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Dealer check required by Honda owner manual; exact selector and check bolt washer confirmation, level lift and safe immediate check.",
+    "resolution": "Qualified exact service and approved setup; record required check results.; Confirm exact actual configuration and fit before work.",
+    "research_verification": "B12 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-DIFF-FLUID",
+    "classification": [
+      "requires_professional_measurement_or_service",
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Qualified service, approved level lift and controlled grounded post-service brake-held D-mode test; do not drive with AWD warning. Actual plug/washer fitment.",
+    "resolution": "Qualified exact service and approved setup; record required check results.; Confirm exact actual configuration and fit before work.",
+    "research_verification": "B12 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-DIFF-LEVEL",
+    "classification": [
+      "requires_professional_measurement_or_service",
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Qualified level access and fluid assessment; fix leaks before topping up, replace if dirty/burnt.",
+    "resolution": "Qualified exact service and approved setup; record required check results.; Confirm exact actual configuration and fit before work.",
+    "research_verification": "B12 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-ENGINE-COOLANT",
+    "classification": [
+      "requires_professional_measurement_or_service",
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Qualified access to radiator/block and expansion tank; actual cooler valve body and washer fitment; safe bleed and leak check, no hot cap.",
+    "resolution": "Qualified service or approved supervised setup as specified; all required checks documented.; Confirm exact actual configuration and matching fitment before work.",
+    "research_verification": "B11 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-EXHAUST",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified safe access for hidden/underside checks; no jack-only work. If leak/tightness or concealed catalyst/shield cannot be confirmed, qualified inspection. Never run in enclosed garage.",
+    "resolution": "Qualified access and applicable inspection; unobserved required areas remain pending.",
+    "research_verification": "B09 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-FUEL-LINES",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified safe access for hidden/underside checks; no jack-only work. Fuel odor/leak or questionable connection: qualified fuel system evaluation; no opening or pressure cycling during routine owner inspection.",
+    "resolution": "Qualified access and applicable inspection; unobserved required areas remain pending.",
+    "research_verification": "B09 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-IDLE",
+    "classification": [
+      "requires_physical_vehicle_confirmation",
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified HDS measurement and PCM learn if outside specification. No diagnosis expansion; refer persistent abnormal idle. Actual HDS capability and BARO.",
+    "resolution": "Confirm actual configuration or obtain qualified service evidence before completing operation.; Confirm actual configuration or obtain qualified service evidence before completing operation.",
+    "research_verification": "B13 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-LAMPS",
+    "classification": [
+      "requires_physical_vehicle_confirmation",
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Actual fitted lamps and controls; exact bulb/LED variant before any replacement.; Formal aim/brightness verification if required cannot be certified visually; qualified aim/evaluation for abnormal result.",
+    "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion.; Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion.",
+    "research_verification": "B14 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-LIFT",
+    "classification": [
+      "requires_actual_vehicle_confirmation",
+      "requires_actual_equipment_or_garage_confirmation",
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Actual level floor, clearances, support point integrity and safe configuration.; Rated equipment, saddle fit and reach/travel.; Qualified support plan for unverified setups",
+    "resolution": "Verify on actual car before lifting; otherwise qualified lift.; Check equipment manuals and actual contact fit; no assumption from ownership.; Use qualified shop where not demonstrably established.",
+    "research_verification": "B03 completed; documented external dependencies, no pending research criterion."
+  },
+  {
+    "operation_id": "H-OIL",
+    "classification": [
+      "requires_actual_vehicle_confirmation",
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Verified safe support, access and running leak-check capability; Honda owner directs authorized dealer.; Actual VIN-compatible drain washer and filter and matching tools; actual drain hex",
+    "resolution": "Use approved qualified setup or shop; no jack-only work or unsupported running inspection.; Confirm installed parts/date and catalog fit before draining; do not infer wrench size from washer diameter.",
+    "research_verification": "B06 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-OIL-FILTER",
+    "classification": [
+      "requires_actual_vehicle_confirmation",
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Actual filter part and wrench fit, compatible replacement instructions.; Safe running leak-check and support capability per H-OIL.",
+    "resolution": "Verify VIN, installed filter and replacement labeling before removing.; Use qualified oil-service path when not available; verify actual running leak check.",
+    "research_verification": "B06 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-OIL-LEVEL",
+    "classification": [
+      "resolved_through_additional_research"
+    ],
+    "specific_limitation": "No pending research; actual observed oil level and condition per session; abnormal findings require evaluation.",
+    "resolution": "No pending research.",
+    "research_verification": "B06 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-PADS",
+    "classification": [
+      "requires_actual_vehicle_confirmation",
+      "requires_professional_measurement_or_service",
+      "requires_actual_equipment_or_garage_confirmation"
+    ],
+    "specific_limitation": "Required measurements or inspection of obscured components; mounting bolt check where applicable.; Actual installed brake assembly, variant and replacement hardware; exact trim unknown for Honda.; Actual access, appropriate gauge/micrometer range and resolution, qualified support/fixture and tool fit.",
+    "resolution": "Qualified service with exact applicable factory method; log actual readings/coverage.; Compare installed assembly and applicable service reference before relying on specifications.; Confirm actual tools and safe access; qualified shop if not available.",
+    "research_verification": "B04 completed; documented external dependencies, no pending research criterion."
+  },
+  {
+    "operation_id": "H-PARK-BRAKE",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Actual safe access, installed component and required qualified holding or actuator evaluation.",
+    "resolution": "Use verified applicable safe access or qualified professional; record missing required outcomes, do not count incomplete check.",
+    "research_verification": "B05 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-PLUGS",
+    "classification": [
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Cool stopped engine; protect wells, hand start, stop cross-thread/abnormal operation. Actual VIN/plug hex, coil bolt head; 14 mm catalog guidance for exact original, not universal. Honda factory small anti-seize for original-type plug; resolve replacement instructions before installation.",
+    "resolution": "Confirm actual configuration or obtain qualified service evidence before completing operation.",
+    "research_verification": "B13 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-PRESSURE",
+    "classification": [
+      "requires_actual_vehicle_confirmation"
+    ],
+    "specific_limitation": "Actual door placard front/rear/spare targets and tire size/fitment; approved target for nonstandard tires.",
+    "resolution": "Read actual placard/sidewall/interface/hardware and record configuration before work; if nonstandard, verify approved fitment or consult qualified professional.",
+    "research_verification": "B02 completed; documented external dependencies, no pending research criterion."
+  },
+  {
+    "operation_id": "H-RACK",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Safe access to hidden steering components and qualified movement/looseness assessment where required.",
+    "resolution": "Use approved lift/work setup and qualified technician; owner visual preview alone does not satisfy inaccessible or required functional checks.",
+    "research_verification": "B07 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-RACK-BOOT",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Safe access to hidden steering components and qualified movement/looseness assessment where required.",
+    "resolution": "Use approved lift/work setup and qualified technician; owner visual preview alone does not satisfy inaccessible or required functional checks.",
+    "research_verification": "B07 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-RADIATOR",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified concealed component inspection and any necessary disassembly, leak testing or cleaning; no forced reach near fans.",
+    "resolution": "Qualified concealed inspection/cleaning if needed.",
+    "research_verification": "B10 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-RESET",
+    "classification": [
+      "requires_physical_vehicle_confirmation",
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Actual cluster/trim controls, displayed due codes, HDS access if off-cycle and exact service instructions.; HDS individual reset when factory requires off-cycle reset; qualified scan access.",
+    "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion.; Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion.",
+    "research_verification": "B16 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-ROTATE",
+    "classification": [
+      "requires_actual_vehicle_confirmation",
+      "requires_actual_equipment_or_garage_confirmation"
+    ],
+    "specific_limitation": "Verified all-wheel support setup.; Actual installed nut/socket or lock key and torque-wrench suitability.; Actual tire/wheel/nut fit and orientation.",
+    "resolution": "Confirm safe equipment/geometry using lifting operation or use tire shop.; Test exact socket fit and verify equipment range.; Inspect actual markings and compatible seat; confirm nonstandard fitment with qualified tire professional.",
+    "research_verification": "B03 completed; documented external dependencies, no pending research criterion."
+  },
+  {
+    "operation_id": "H-ROTORS",
+    "classification": [
+      "requires_actual_vehicle_confirmation",
+      "requires_professional_measurement_or_service",
+      "requires_actual_equipment_or_garage_confirmation"
+    ],
+    "specific_limitation": "Required measurements or inspection of obscured components; mounting bolt check where applicable.; Actual installed brake assembly, variant and replacement hardware; exact trim unknown for Honda.; Actual access, appropriate gauge/micrometer range and resolution, qualified support/fixture and tool fit.",
+    "resolution": "Qualified service with exact applicable factory method; log actual readings/coverage.; Compare installed assembly and applicable service reference before relying on specifications.; Confirm actual tools and safe access; qualified shop if not available.",
+    "research_verification": "B04 completed; documented external dependencies, no pending research criterion."
+  },
+  {
+    "operation_id": "H-SUSPENSION",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified checks of designated suspension fastener tightness, concealed bushings and lower-arm movement; no universal retorque.",
+    "resolution": "Qualified verified access and applicable formal inspection; record unobserved checks pending.",
+    "research_verification": "B08 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-SUSPENSION-ARM",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Safe access to all required mounts/fasteners/bushings and qualified tightness verification; formal diagnosis if abnormal.",
+    "resolution": "Qualified verified access and applicable formal inspection; record unobserved checks pending.",
+    "research_verification": "B08 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-SUSPENSION-LINK",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Safe access to all required mounts/fasteners/bushings and qualified tightness verification; formal diagnosis if abnormal.",
+    "resolution": "Qualified verified access and applicable formal inspection; record unobserved checks pending.",
+    "research_verification": "B08 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-SUSPENSION-SPRING",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Safe access to all required mounts/fasteners/bushings and qualified tightness verification; formal diagnosis if abnormal.",
+    "resolution": "Qualified verified access and applicable formal inspection; record unobserved checks pending.",
+    "research_verification": "B08 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-SUSPENSION-STRUT",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Safe access to all required mounts/fasteners/bushings and qualified tightness verification; formal diagnosis if abnormal. Removed-unit damper diagnostic only if fault suspected, not part of routine B.",
+    "resolution": "Qualified verified access and applicable formal inspection; record unobserved checks pending.",
+    "research_verification": "B08 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-TIE-ROD",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Safe access to hidden steering components and qualified movement/looseness assessment where required.",
+    "resolution": "Use approved lift/work setup and qualified technician; owner visual preview alone does not satisfy inaccessible or required functional checks.",
+    "research_verification": "B07 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-TPMS",
+    "classification": [
+      "requires_actual_vehicle_confirmation"
+    ],
+    "specific_limitation": "Actual trim/display interface and fitted tire/wheel configuration; Toyota sensor registration only if relevant.",
+    "resolution": "Read actual placard/sidewall/interface/hardware and record configuration before work; if nonstandard, verify approved fitment or consult qualified professional.",
+    "research_verification": "B02 completed; documented external dependencies, no pending research criterion."
+  },
+  {
+    "operation_id": "H-TRANS-FLUID",
+    "classification": [
+      "requires_professional_measurement_or_service",
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Owner manual p584 prohibits owner checking/changing; dealer service. Confirm actual selector and idle-stop equipment, safe handling of warm/cool source instructions, correct washers/port identification.",
+    "resolution": "Qualified exact service and approved setup; record required check results.; Confirm exact actual configuration and fit before work.",
+    "research_verification": "B12 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-TRANS-LEAK",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified safe access for hidden/underside checks; no jack-only work. If fresh leakage or unknown fluid, qualified identification and level assessment; no plug opening in this procedure.",
+    "resolution": "Qualified access and applicable inspection; unobserved required areas remain pending.",
+    "research_verification": "B09 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-TREAD",
+    "classification": [
+      "requires_actual_vehicle_confirmation",
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Actual tire construction, DOT code, original/aftermarket size and repairability; shop evaluates hidden/internal casing and any damage.; Unobserved inner sidewall or full circumference/structural damage if safe access unavailable",
+    "resolution": "Read actual placard/sidewall/interface/hardware and record configuration before work; if nonstandard, verify approved fitment or consult qualified professional.; Verified wheel access under B03 or qualified tire service; do not mark hidden areas satisfactory.",
+    "research_verification": "B02 completed; documented external dependencies, no pending research criterion."
+  },
+  {
+    "operation_id": "H-VALVE-ADJUST",
+    "classification": [
+      "requires_physical_vehicle_confirmation",
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified timing and HDS access, exact valve measurement/adjustment, cover sealing and support. Stop misaligned timing or failed seal; no invasive unrelated repair. Actual cover/gasket, break-head band and hose fitment, crank pulley socket, correct sealant; replace cover only if spark plug seals damaged.",
+    "resolution": "Confirm actual configuration or obtain qualified service evidence before completing operation.; Confirm actual configuration or obtain qualified service evidence before completing operation.",
+    "research_verification": "B13 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-VALVE-CLEARANCE",
+    "classification": [
+      "requires_physical_vehicle_confirmation",
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified timing and HDS access, exact valve measurement/adjustment, cover sealing and support. Stop misaligned timing or failed seal; no invasive unrelated repair. Actual cover/gasket, break-head band and hose fitment, crank pulley socket, correct sealant; replace cover only if spark plug seals damaged.",
+    "resolution": "Confirm actual configuration or obtain qualified service evidence before completing operation.; Confirm actual configuration or obtain qualified service evidence before completing operation.",
+    "research_verification": "B13 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-WASHER",
+    "classification": [
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Actual level and chosen fluid label.",
+    "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion.",
+    "research_verification": "B14 complete; ledger controls."
+  },
+  {
+    "operation_id": "H-WIPERS",
+    "classification": [
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Installed front/rear blade attachment, rubber length/profile; only replace if needed.",
+    "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion.",
+    "research_verification": "B14 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-ACCEL-PEDAL",
+    "classification": [
+      "resolved_through_additional_research"
+    ],
+    "specific_limitation": "No outstanding research dependency for the described scope. Abnormal findings require appropriate follow-up.",
+    "resolution": "No unresolved research task for scoped operation.",
+    "research_verification": "B15 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-ADDITIVE",
+    "classification": [
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Actual operating region; exact additive product label if regional condition changes.",
+    "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion.",
+    "research_verification": "B16 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-AIR-FILTER",
+    "classification": [
+      "requires_actual_vehicle_confirmation"
+    ],
+    "specific_limitation": "VIN/airbox and installed element type/cleanability before selecting new element or reusing. No need to disconnect intake duct for routine path.",
+    "resolution": "Check VIN/installed assembly or filter manufacturer marking before part purchase; dealer branch if required.",
+    "research_verification": "B01 completed with documented external fitment gate; no pending criterion within this operation."
+  },
+  {
+    "operation_id": "T-AIR-FILTER-INSPECT",
+    "classification": [
+      "requires_actual_vehicle_confirmation"
+    ],
+    "specific_limitation": "VIN/airbox and installed element type/cleanability before selecting new element or reusing. No need to disconnect intake duct for routine path.",
+    "resolution": "Check VIN/installed assembly or filter manufacturer marking before part purchase; dealer branch if required.",
+    "research_verification": "B01 completed with documented external fitment gate; no pending criterion within this operation."
+  },
+  {
+    "operation_id": "T-BALL-JOINT",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified safely supported loaded/strong movement test; actual jack/stands setup not approved for strong shaking or partly loaded test.",
+    "resolution": "Qualified verified access and applicable formal inspection; record unobserved checks pending.",
+    "research_verification": "B08 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-BATTERY",
+    "classification": [
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Actual battery chemistry, rating, vent path, cell marking/access and tester suitability.",
+    "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion.",
+    "research_verification": "B14 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-BRAKE-FUNCTION",
+    "classification": [
+      "resolved_through_additional_research"
+    ],
+    "specific_limitation": "No independent research gap; actual safe driving conditions and observed response checked during service.",
+    "resolution": "No outstanding research requirement.",
+    "research_verification": "B05 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-BRAKE-HOSE",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Actual safe access, installed component and required qualified inspection of hidden sections and any needed hydraulic fitting evaluation.",
+    "resolution": "Use verified applicable safe access or qualified professional; record missing required outcomes, do not count incomplete check.",
+    "research_verification": "B05 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-BRAKE-LEVEL",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Actual safe access, installed component and required qualified condition/controlled level adjustment if needed.",
+    "resolution": "Use verified applicable safe access or qualified professional; record missing required outcomes, do not count incomplete check.",
+    "research_verification": "B05 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-BRAKE-LINE",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Actual safe access, installed component and required qualified inspection of hidden sections and any needed hydraulic fitting evaluation.",
+    "resolution": "Use verified applicable safe access or qualified professional; record missing required outcomes, do not count incomplete check.",
+    "research_verification": "B05 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-BRAKE-MEASURE",
+    "classification": [
+      "requires_actual_vehicle_confirmation",
+      "requires_professional_measurement_or_service",
+      "requires_actual_equipment_or_garage_confirmation"
+    ],
+    "specific_limitation": "Required measurements or inspection of obscured components; manufacturer qualified technician and ECB/EPB isolation for intrusive measurement.; Actual installed brake assembly/aftermarket substitutions.; Actual access, appropriate gauge/micrometer range and resolution, qualified support/fixture and tool fit.",
+    "resolution": "Qualified service with exact applicable factory method; log actual readings/coverage.; Compare installed assembly and applicable service reference before relying on specifications.; Confirm actual tools and safe access; qualified shop if not available.",
+    "research_verification": "B04 completed; documented external dependencies, no pending research criterion."
+  },
+  {
+    "operation_id": "T-BRAKE-PEDAL",
+    "classification": [
+      "requires_professional_measurement_or_service",
+      "requires_actual_vehicle_confirmation"
+    ],
+    "specific_limitation": "Actual safe access, installed component and required qualified formal pedal measuring plane/build date and force gauge.",
+    "resolution": "Use verified applicable safe access or qualified professional; record missing required outcomes, do not count incomplete check.; Read manufacturing date label and confirm applicable article before formal measurement.",
+    "research_verification": "B05 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-CABIN-FILTER",
+    "classification": [
+      "requires_actual_vehicle_confirmation"
+    ],
+    "specific_limitation": "VIN and actual filter shape/marking; confirm damper/lid retainers are intact.",
+    "resolution": "Check VIN/installed assembly or filter manufacturer marking before part purchase; dealer branch if required.",
+    "research_verification": "B01 completed with documented external fitment gate; no pending criterion within this operation."
+  },
+  {
+    "operation_id": "T-CALIPER",
+    "classification": [
+      "requires_actual_vehicle_confirmation",
+      "requires_professional_measurement_or_service",
+      "requires_actual_equipment_or_garage_confirmation"
+    ],
+    "specific_limitation": "Required measurements or inspection of obscured components; manufacturer qualified technician and ECB/EPB isolation for intrusive measurement.; Actual installed brake assembly/aftermarket substitutions.; Actual access, appropriate gauge/micrometer range and resolution, qualified support/fixture and tool fit.",
+    "resolution": "Qualified service with exact applicable factory method; log actual readings/coverage.; Compare installed assembly and applicable service reference before relying on specifications.; Confirm actual tools and safe access; qualified shop if not available.",
+    "research_verification": "B04 completed; documented external dependencies, no pending research criterion."
+  },
+  {
+    "operation_id": "T-COOL-HOSE",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified concealed component inspection and any necessary disassembly, leak testing or cleaning; no forced reach near fans.",
+    "resolution": "Qualified concealed inspection/cleaning if needed.",
+    "research_verification": "B10 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-COOL-LEVEL",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified cap/filler condition and freeze-point check if safe representative sample cannot be obtained; recurring/hidden leakage and separate pressure testing require appropriate equipment and exact source procedure.",
+    "resolution": "Use correct calibrated instrument and safely representative sampling; qualified testing if inaccessible.",
+    "research_verification": "B10 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-CV-BOOT",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Safe access to entire boot circumference including concealed inner surfaces.",
+    "resolution": "Qualified verified access and applicable formal inspection; record unobserved checks pending.",
+    "research_verification": "B08 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-DOORS",
+    "classification": [
+      "resolved_through_additional_research"
+    ],
+    "specific_limitation": "No outstanding research dependency for the described scope. Abnormal findings require appropriate follow-up.",
+    "resolution": "No unresolved research task for scoped operation.",
+    "research_verification": "B15 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-ENGINE-COOLANT",
+    "classification": [
+      "requires_professional_measurement_or_service",
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Qualified service: Techstream inspection mode, pump speed check, hot operating state/pressure leak test and approved access. Confirm actual EGR connector configuration.",
+    "resolution": "Qualified service or approved supervised setup as specified; all required checks documented.; Confirm exact actual configuration and matching fitment before work.",
+    "research_verification": "B11 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-EXHAUST",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified safe access for hidden/underside checks; no jack-only work. If leak/tightness or concealed catalyst/shield cannot be confirmed, qualified inspection. Never run in enclosed garage.",
+    "resolution": "Qualified access and applicable inspection; unobserved required areas remain pending.",
+    "research_verification": "B09 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-FASTENERS",
+    "classification": [
+      "requires_physical_vehicle_confirmation",
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified structural check and build-specific fastener mapping; confirm actual production date, seat variant and exact matching C/E, A/B, and seat fasteners before any torque check. Both relevant front-member articles 26972/26973 support 135 N·m only for C/E. Do not loosen or guess.",
+    "resolution": "Confirm actual build and matching fastener; both relevant branches verified; qualified shop.",
+    "research_verification": "B09 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-FUEL-CAP",
+    "classification": [
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "If cap/gasket damaged verify exact cap ID/VIN before replacement; suspected fuel leakage requires qualified evaluation.",
+    "resolution": "Match ID and applicable part before replacing.",
+    "research_verification": "B09 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-FUEL-LINES",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified safe access for hidden/underside checks; no jack-only work. Fuel odor/leak or questionable connection: qualified fuel system evaluation; no opening or pressure cycling during routine owner inspection.",
+    "resolution": "Qualified access and applicable inspection; unobserved required areas remain pending.",
+    "research_verification": "B09 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-HEADREST",
+    "classification": [
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Actual adjustable vs integrated type at each seat; do not force fixed restraint.",
+    "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion.",
+    "research_verification": "B15 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-HOOD",
+    "classification": [
+      "resolved_through_additional_research"
+    ],
+    "specific_limitation": "No outstanding research dependency for the described scope. Abnormal findings require appropriate follow-up.",
+    "resolution": "No unresolved research task for scoped operation.",
+    "research_verification": "B15 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-HV-CLEAN",
+    "classification": [
+      "requires_actual_vehicle_confirmation"
+    ],
+    "specific_limitation": "Actual trim clips, mesh integrity and warning condition checked in session; dealer confirms correct filter and battery chemistry only if replacement/technician reset needed.",
+    "resolution": "Check VIN/installed assembly or filter manufacturer marking before part purchase; dealer branch if required.",
+    "research_verification": "B01 completed with documented external fitment gate; no pending criterion within this operation."
+  },
+  {
+    "operation_id": "T-HV-INTAKE",
+    "classification": [
+      "requires_actual_vehicle_confirmation"
+    ],
+    "specific_limitation": "Actual trim clips, mesh integrity and warning condition checked in session; dealer confirms correct filter and battery chemistry only if replacement/technician reset needed.",
+    "resolution": "Check VIN/installed assembly or filter manufacturer marking before part purchase; dealer branch if required.",
+    "research_verification": "B01 completed with documented external fitment gate; no pending criterion within this operation."
+  },
+  {
+    "operation_id": "T-INV-LEVEL",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified cap/filler condition and freeze-point check if safe representative sample cannot be obtained; recurring/hidden leakage and separate pressure testing require appropriate equipment and exact source procedure.",
+    "resolution": "Use correct calibrated instrument and safely representative sampling; qualified testing if inaccessible.",
+    "research_verification": "B10 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-INVERTER-COOLANT",
+    "classification": [
+      "requires_professional_measurement_or_service",
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Qualified access, safe pump operation and mandatory 122 kPa leak inspection; no work under READY. Confirm actual drain and safe power-state setup.",
+    "resolution": "Qualified service or approved supervised setup as specified; all required checks documented.; Confirm exact actual configuration and matching fitment before work.",
+    "research_verification": "B11 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-LAMPS",
+    "classification": [
+      "requires_physical_vehicle_confirmation",
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Actual fitted lamps and controls; exact bulb/LED variant before any replacement.; Formal aim/brightness verification if required cannot be certified visually; qualified aim/evaluation for abnormal result.",
+    "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion.; Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion.",
+    "research_verification": "B14 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-LEAK-GROUND",
+    "classification": [
+      "resolved_through_additional_research"
+    ],
+    "specific_limitation": "No outstanding research dependency for the described scope. Abnormal findings require appropriate follow-up.",
+    "resolution": "No unresolved research task for scoped operation.",
+    "research_verification": "B14 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-LIFT",
+    "classification": [
+      "requires_actual_vehicle_confirmation",
+      "requires_actual_equipment_or_garage_confirmation",
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Actual level floor, clearances, support point integrity and safe configuration.; Rated equipment, saddle fit and reach/travel.; Qualified support plan for unverified setups; safe N/parking-brake and hybrid power state",
+    "resolution": "Verify on actual car before lifting; otherwise qualified lift.; Check equipment manuals and actual contact fit; no assumption from ownership.; Use qualified shop where not demonstrably established.",
+    "research_verification": "B03 completed; documented external dependencies, no pending research criterion."
+  },
+  {
+    "operation_id": "T-MAT",
+    "classification": [
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Actual installed mat designed for 2021 Camry driver position and every matching retaining hook.",
+    "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion.",
+    "research_verification": "B15 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-OIL",
+    "classification": [
+      "requires_actual_vehicle_confirmation",
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Verified safe support, access and running leak-check capability; Techstream inspection-mode capability.; Actual VIN-compatible drain washer and filter and matching tools; production date and applicable oil certification",
+    "resolution": "Use approved qualified setup or shop; no jack-only work or unsupported running inspection.; Confirm installed parts/date and catalog fit before draining; do not infer wrench size from washer diameter.",
+    "research_verification": "B06 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-OIL-FILTER",
+    "classification": [
+      "requires_actual_vehicle_confirmation",
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Actual filter part and wrench fit, compatible replacement instructions.; Safe running leak-check and support capability per T-OIL.",
+    "resolution": "Verify VIN, installed filter and replacement labeling before removing.; Use qualified oil-service path when not available; verify actual running leak check.",
+    "research_verification": "B06 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-OIL-LEVEL",
+    "classification": [
+      "resolved_through_additional_research"
+    ],
+    "specific_limitation": "No pending research; actual observed oil level and condition per session; abnormal findings require evaluation.",
+    "resolution": "No pending research.",
+    "research_verification": "B06 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-PADS",
+    "classification": [
+      "requires_actual_vehicle_confirmation",
+      "requires_professional_measurement_or_service",
+      "requires_actual_equipment_or_garage_confirmation"
+    ],
+    "specific_limitation": "Required measurements or inspection of obscured components; manufacturer qualified technician and ECB/EPB isolation for intrusive measurement.; Actual installed brake assembly/aftermarket substitutions.; Actual access, appropriate gauge/micrometer range and resolution, qualified support/fixture and tool fit.",
+    "resolution": "Qualified service with exact applicable factory method; log actual readings/coverage.; Compare installed assembly and applicable service reference before relying on specifications.; Confirm actual tools and safe access; qualified shop if not available.",
+    "research_verification": "B04 completed; documented external dependencies, no pending research criterion."
+  },
+  {
+    "operation_id": "T-PARK-BRAKE",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Actual safe access, installed component and required qualified holding or actuator evaluation.",
+    "resolution": "Use verified applicable safe access or qualified professional; record missing required outcomes, do not count incomplete check.",
+    "research_verification": "B05 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-PARK-MECH",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Formal P-mechanism holding test on slight grade with all brakes released requires qualified safe control; owner functional observation cannot substitute.",
+    "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion.",
+    "research_verification": "B15 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-PLUGS",
+    "classification": [
+      "requires_physical_vehicle_confirmation",
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Hybrid OFF/key away before access; qualified conditional Techstream pre/post checks and learning if indicated. Actual plug fitment/hex profile and condition; catalog 14 mm for named original, 8 mm factory coil bolt.",
+    "resolution": "Confirm actual configuration or obtain qualified service evidence before completing operation.; Confirm actual configuration or obtain qualified service evidence before completing operation.",
+    "research_verification": "B13 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-PRESSURE",
+    "classification": [
+      "requires_actual_vehicle_confirmation"
+    ],
+    "specific_limitation": "Actual door placard front/rear/spare targets and tire size/fitment; approved target for nonstandard tires.",
+    "resolution": "Read actual placard/sidewall/interface/hardware and record configuration before work; if nonstandard, verify approved fitment or consult qualified professional.",
+    "research_verification": "B02 completed; documented external dependencies, no pending research criterion."
+  },
+  {
+    "operation_id": "T-RACK",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Safe access to hidden steering components and qualified movement/looseness assessment where required.",
+    "resolution": "Use approved lift/work setup and qualified technician; owner visual preview alone does not satisfy inaccessible or required functional checks.",
+    "research_verification": "B07 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-RACK-BOOT",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Safe access to hidden steering components and qualified movement/looseness assessment where required.",
+    "resolution": "Use approved lift/work setup and qualified technician; owner visual preview alone does not satisfy inaccessible or required functional checks.",
+    "research_verification": "B07 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-RADIATOR",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified concealed component inspection and any necessary disassembly, leak testing or cleaning; no forced reach near fans.",
+    "resolution": "Qualified concealed inspection/cleaning if needed.",
+    "research_verification": "B10 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-RESET",
+    "classification": [
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Actual MID variant; use correct settings controls.",
+    "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion.",
+    "research_verification": "B16 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-ROTATE",
+    "classification": [
+      "requires_actual_vehicle_confirmation",
+      "requires_actual_equipment_or_garage_confirmation"
+    ],
+    "specific_limitation": "Verified all-wheel support setup.; Actual installed nut/socket or lock key and torque-wrench suitability.; Actual tire/wheel/nut fit and orientation.",
+    "resolution": "Confirm safe equipment/geometry using lifting operation or use tire shop.; Test exact socket fit and verify equipment range.; Inspect actual markings and compatible seat; confirm nonstandard fitment with qualified tire professional.",
+    "research_verification": "B03 completed; documented external dependencies, no pending research criterion."
+  },
+  {
+    "operation_id": "T-ROTORS",
+    "classification": [
+      "requires_actual_vehicle_confirmation",
+      "requires_professional_measurement_or_service",
+      "requires_actual_equipment_or_garage_confirmation"
+    ],
+    "specific_limitation": "Required measurements or inspection of obscured components; manufacturer qualified technician and ECB/EPB isolation for intrusive measurement.; Actual installed brake assembly/aftermarket substitutions.; Actual access, appropriate gauge/micrometer range and resolution, qualified support/fixture and tool fit.",
+    "resolution": "Qualified service with exact applicable factory method; log actual readings/coverage.; Compare installed assembly and applicable service reference before relying on specifications.; Confirm actual tools and safe access; qualified shop if not available.",
+    "research_verification": "B04 completed; documented external dependencies, no pending research criterion."
+  },
+  {
+    "operation_id": "T-SEAT",
+    "classification": [
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Actual power/manual controls and rear fold-down seatback arrangement; skip only genuinely not equipped.",
+    "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion.",
+    "research_verification": "B15 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-SEAT-BELT",
+    "classification": [
+      "resolved_through_additional_research"
+    ],
+    "specific_limitation": "No outstanding research dependency for the described scope. Abnormal findings require appropriate follow-up.",
+    "resolution": "No unresolved research task for scoped operation.",
+    "research_verification": "B15 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-STEERING-WHEEL",
+    "classification": [
+      "resolved_through_additional_research"
+    ],
+    "specific_limitation": "No pending research; actual free play and steering condition per session; refer abnormal/boundary reading.",
+    "resolution": "No pending research.",
+    "research_verification": "B07 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-TANK-BAND",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified safe access for hidden/underside checks; no jack-only work.",
+    "resolution": "Qualified access and applicable inspection; unobserved required areas remain pending.",
+    "research_verification": "B09 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-TIE-ROD",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Safe access to hidden steering components and qualified movement/looseness assessment where required.",
+    "resolution": "Use approved lift/work setup and qualified technician; owner visual preview alone does not satisfy inaccessible or required functional checks.",
+    "research_verification": "B07 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-TPMS",
+    "classification": [
+      "requires_actual_vehicle_confirmation"
+    ],
+    "specific_limitation": "Actual trim/display interface and fitted tire/wheel configuration; Toyota sensor registration only if relevant.",
+    "resolution": "Read actual placard/sidewall/interface/hardware and record configuration before work; if nonstandard, verify approved fitment or consult qualified professional.",
+    "research_verification": "B02 completed; documented external dependencies, no pending research criterion."
+  },
+  {
+    "operation_id": "T-TRANS-FLUID",
+    "classification": [
+      "requires_professional_measurement_or_service",
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Qualified service on verified level lift with safe lowering/re-lifting and inspection-mode engine operation. Actual build/cover and gasket fitment required.",
+    "resolution": "Qualified exact service and approved setup; record required check results.; Confirm exact actual configuration and fit before work.",
+    "research_verification": "B12 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-TRANS-LEAK",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified safe access for hidden/underside checks; no jack-only work. If fresh leakage or unknown fluid, qualified identification and level assessment; no plug opening in this procedure.",
+    "resolution": "Qualified access and applicable inspection; unobserved required areas remain pending.",
+    "research_verification": "B09 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-TREAD",
+    "classification": [
+      "requires_actual_vehicle_confirmation",
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Actual tire construction, DOT code, original/aftermarket size and repairability; shop evaluates hidden/internal casing and any damage.; Unobserved inner sidewall or full circumference/structural damage if safe access unavailable",
+    "resolution": "Read actual placard/sidewall/interface/hardware and record configuration before work; if nonstandard, verify approved fitment or consult qualified professional.; Verified wheel access under B03 or qualified tire service; do not mark hidden areas satisfactory.",
+    "research_verification": "B02 completed; documented external dependencies, no pending research criterion."
+  },
+  {
+    "operation_id": "T-VAPOR-HOSE",
+    "classification": [
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Qualified safe access for hidden/underside checks; no jack-only work.",
+    "resolution": "Qualified access and applicable inspection; unobserved required areas remain pending.",
+    "research_verification": "B09 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-WARNINGS",
+    "classification": [
+      "requires_physical_vehicle_confirmation",
+      "requires_professional_measurement_or_service"
+    ],
+    "specific_limitation": "Actual 4.2/7-inch cluster and equipped warning/indicator functions.; Unobserved warning or buzzer circuits cannot be certified by ordinary observation; qualified evaluation if required/missing/persistent.",
+    "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion.; Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion.",
+    "research_verification": "B15 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-WASHER",
+    "classification": [
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Actual washer fluid freeze rating/dilution, cap and installed level indication.",
+    "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion.",
+    "research_verification": "B14 complete; ledger controls."
+  },
+  {
+    "operation_id": "T-WHEEL-NUT",
+    "classification": [
+      "requires_actual_vehicle_confirmation"
+    ],
+    "specific_limitation": "Actual wheel/nut seat, lock key, hex size and compatibility; if aftermarket wheel follow verified applicable specs, do not automatically use OEM torque.",
+    "resolution": "Read actual placard/sidewall/interface/hardware and record configuration before work; if nonstandard, verify approved fitment or consult qualified professional.",
+    "research_verification": "B02 completed; documented external dependencies, no pending research criterion."
+  },
+  {
+    "operation_id": "T-WIPERS",
+    "classification": [
+      "requires_physical_vehicle_confirmation"
+    ],
+    "specific_limitation": "Installed blade/insert length, attachment, profile; only replace if needed.",
+    "resolution": "Confirm actual equipment/component or obtain qualified evaluation before applicable work/completion.",
+    "research_verification": "B14 complete; ledger controls."
+  }
+]

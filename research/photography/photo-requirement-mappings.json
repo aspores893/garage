@@ -1,0 +1,4652 @@
+[
+  {
+    "original_id": "T-ADDITIVE-PHOTO-LOC",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Regional additive requirement not applicable to ordinary Indiana use; no photo collection needed."
+  },
+  {
+    "original_id": "T-ADDITIVE-PHOTO-ACCESS",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Regional additive requirement not applicable to ordinary Indiana use; no photo collection needed."
+  },
+  {
+    "original_id": "T-ADDITIVE-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Regional additive requirement not applicable to ordinary Indiana use; no photo collection needed."
+  },
+  {
+    "original_id": "T-ADDITIVE-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Regional additive requirement not applicable to ordinary Indiana use; no photo collection needed."
+  },
+  {
+    "original_id": "T-ADDITIVE-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Regional additive requirement not applicable to ordinary Indiana use; no photo collection needed."
+  },
+  {
+    "original_id": "T-ADDITIVE-PHOTO-ACTION",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Regional additive requirement not applicable to ordinary Indiana use; no photo collection needed."
+  },
+  {
+    "original_id": "T-AIR-FILTER-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-AIR-FILTER-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-AIR-FILTER-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-AIR-FILTER-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-AIR-FILTER-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-AIR-FILTER-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-AIR-FILTER-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-AIR-FILTER-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-AIR-FILTER-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-AIR-FILTER-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BALL-JOINT-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-BALL-JOINT-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BALL-JOINT-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-BALL-JOINT-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BALL-JOINT-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-BALL-JOINT-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BALL-JOINT-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-BALL-JOINT-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BALL-JOINT-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-BALL-JOINT-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-HOSE-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-BRAKE-HOSE-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-HOSE-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-BRAKE-HOSE-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-HOSE-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-BRAKE-HOSE-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-HOSE-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-BRAKE-HOSE-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-HOSE-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-BRAKE-HOSE-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-LEVEL-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-BRAKE-LEVEL-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-LEVEL-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-BRAKE-LEVEL-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-LEVEL-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-BRAKE-LEVEL-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-LEVEL-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-BRAKE-LEVEL-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-LEVEL-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-BRAKE-LEVEL-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-LEVEL-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-BRAKE-LEVEL-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-LINE-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-BRAKE-LINE-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-LINE-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-BRAKE-LINE-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-LINE-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-BRAKE-LINE-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-LINE-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-BRAKE-LINE-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-LINE-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-BRAKE-LINE-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-MEASURE-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-BRAKE-MEASURE-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-MEASURE-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-BRAKE-MEASURE-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-MEASURE-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-BRAKE-MEASURE-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-MEASURE-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-BRAKE-MEASURE-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-MEASURE-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-BRAKE-MEASURE-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-MEASURE-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-BRAKE-MEASURE-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-MEASURE-PHOTO-INNER",
+    "status": "consolidated",
+    "canonical_id": "T-PADS-PHOTO-INNER",
+    "reason": "Same vehicle brake measurement or condition example; reuse instead of recollecting."
+  },
+  {
+    "original_id": "T-CABIN-FILTER-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-CABIN-FILTER-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CABIN-FILTER-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-CABIN-FILTER-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CABIN-FILTER-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-CABIN-FILTER-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CABIN-FILTER-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-CABIN-FILTER-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CABIN-FILTER-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-CABIN-FILTER-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CABIN-FILTER-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-CABIN-FILTER-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CALIPER-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-CALIPER-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CALIPER-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-CALIPER-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CALIPER-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-CALIPER-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CALIPER-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-CALIPER-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CALIPER-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-CALIPER-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CALIPER-PHOTO-INNER",
+    "status": "active",
+    "canonical_id": "T-CALIPER-PHOTO-INNER",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-COOL-HOSE-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-COOL-HOSE-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-COOL-HOSE-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-COOL-HOSE-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-COOL-HOSE-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-COOL-HOSE-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-COOL-HOSE-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-COOL-HOSE-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-COOL-HOSE-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-COOL-HOSE-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-COOL-LEVEL-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-COOL-LEVEL-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-COOL-LEVEL-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-COOL-LEVEL-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-COOL-LEVEL-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-COOL-LEVEL-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-COOL-LEVEL-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-COOL-LEVEL-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-COOL-LEVEL-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-COOL-LEVEL-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-COOL-LEVEL-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-COOL-LEVEL-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CV-BOOT-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-CV-BOOT-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CV-BOOT-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-CV-BOOT-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CV-BOOT-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-CV-BOOT-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CV-BOOT-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-CV-BOOT-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CV-BOOT-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-CV-BOOT-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CV-BOOT-PHOTO-INNER",
+    "status": "active",
+    "canonical_id": "T-CV-BOOT-PHOTO-INNER",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ENGINE-COOLANT-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-ENGINE-COOLANT-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ENGINE-COOLANT-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-ENGINE-COOLANT-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ENGINE-COOLANT-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "T-ENGINE-COOLANT-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "T-ENGINE-COOLANT-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "T-ENGINE-COOLANT-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-ENGINE-COOLANT-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ENGINE-COOLANT-PHOTO-DRAIN",
+    "status": "active",
+    "canonical_id": "T-ENGINE-COOLANT-PHOTO-DRAIN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ENGINE-COOLANT-PHOTO-FILL",
+    "status": "active",
+    "canonical_id": "T-ENGINE-COOLANT-PHOTO-FILL",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-EXHAUST-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-EXHAUST-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-EXHAUST-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-EXHAUST-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-EXHAUST-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-EXHAUST-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-EXHAUST-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-EXHAUST-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-EXHAUST-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-EXHAUST-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FASTENERS-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-FASTENERS-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FASTENERS-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-FASTENERS-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FASTENERS-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-FASTENERS-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FUEL-CAP-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-FUEL-CAP-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FUEL-CAP-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-FUEL-CAP-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FUEL-CAP-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-FUEL-CAP-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FUEL-CAP-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-FUEL-CAP-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FUEL-CAP-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-FUEL-CAP-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FUEL-LINES-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-FUEL-LINES-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FUEL-LINES-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-FUEL-LINES-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FUEL-LINES-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-FUEL-LINES-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FUEL-LINES-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-FUEL-LINES-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FUEL-LINES-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-FUEL-LINES-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-HV-CLEAN-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-HV-CLEAN-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-HV-CLEAN-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-HV-CLEAN-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-HV-CLEAN-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-HV-CLEAN-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-HV-CLEAN-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-HV-CLEAN-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-HV-CLEAN-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-HV-CLEAN-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-HV-CLEAN-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-HV-CLEAN-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-HV-INTAKE-PHOTO-LOC",
+    "status": "consolidated",
+    "canonical_id": "T-HV-CLEAN-PHOTO-LOC",
+    "reason": "Same installed component and condition; exact vehicle unchanged."
+  },
+  {
+    "original_id": "T-HV-INTAKE-PHOTO-ACCESS",
+    "status": "consolidated",
+    "canonical_id": "T-HV-CLEAN-PHOTO-ACCESS",
+    "reason": "Same installed component and condition; exact vehicle unchanged."
+  },
+  {
+    "original_id": "T-HV-INTAKE-PHOTO-OK",
+    "status": "consolidated",
+    "canonical_id": "T-HV-CLEAN-PHOTO-OK",
+    "reason": "Same installed component and condition; exact vehicle unchanged."
+  },
+  {
+    "original_id": "T-HV-INTAKE-PHOTO-WARN",
+    "status": "consolidated",
+    "canonical_id": "T-HV-CLEAN-PHOTO-WARN",
+    "reason": "Same installed component and condition; exact vehicle unchanged."
+  },
+  {
+    "original_id": "T-HV-INTAKE-PHOTO-BAD",
+    "status": "consolidated",
+    "canonical_id": "T-HV-CLEAN-PHOTO-BAD",
+    "reason": "Same installed component and condition; exact vehicle unchanged."
+  },
+  {
+    "original_id": "T-INV-LEVEL-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-INV-LEVEL-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-INV-LEVEL-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-INV-LEVEL-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-INV-LEVEL-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-INV-LEVEL-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-INV-LEVEL-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-INV-LEVEL-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-INV-LEVEL-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-INV-LEVEL-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-INV-LEVEL-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-INV-LEVEL-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-INVERTER-COOLANT-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-INVERTER-COOLANT-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-INVERTER-COOLANT-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-INVERTER-COOLANT-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-INVERTER-COOLANT-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "T-INVERTER-COOLANT-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "T-INVERTER-COOLANT-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "T-INVERTER-COOLANT-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-INVERTER-COOLANT-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-INVERTER-COOLANT-PHOTO-DRAIN",
+    "status": "active",
+    "canonical_id": "T-INVERTER-COOLANT-PHOTO-DRAIN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-INVERTER-COOLANT-PHOTO-FILL",
+    "status": "active",
+    "canonical_id": "T-INVERTER-COOLANT-PHOTO-FILL",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-MAT-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-MAT-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-MAT-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-MAT-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-MAT-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-MAT-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-MAT-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-MAT-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-MAT-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-MAT-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-OIL-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-OIL-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-OIL-PHOTO-ACCESS",
+    "status": "consolidated",
+    "canonical_id": "T-OIL-PHOTO-DETAIL2",
+    "reason": "Four-screw cover specifically shows access."
+  },
+  {
+    "original_id": "T-OIL-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "T-OIL-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "T-OIL-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "T-OIL-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-OIL-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-OIL-PHOTO-DRAIN",
+    "status": "consolidated",
+    "canonical_id": "T-OIL-PHOTO-DETAIL1",
+    "reason": "Exact drain and P710 lookalike distinction."
+  },
+  {
+    "original_id": "T-OIL-PHOTO-FILL",
+    "status": "active",
+    "canonical_id": "T-OIL-PHOTO-FILL",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-OIL-FILTER-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-OIL-FILTER-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-OIL-FILTER-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-OIL-FILTER-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-OIL-FILTER-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "T-OIL-FILTER-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "T-OIL-FILTER-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "T-OIL-FILTER-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-OIL-FILTER-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-OIL-LEVEL-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-OIL-LEVEL-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-OIL-LEVEL-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-OIL-LEVEL-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-OIL-LEVEL-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-OIL-LEVEL-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-OIL-LEVEL-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-OIL-LEVEL-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-OIL-LEVEL-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-OIL-LEVEL-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-OIL-LEVEL-PHOTO-ACTION",
+    "status": "consolidated",
+    "canonical_id": "T-OIL-PHOTO-DETAIL4",
+    "reason": "Same dipstick reading."
+  },
+  {
+    "original_id": "T-PADS-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-PADS-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PADS-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-PADS-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PADS-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-PADS-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PADS-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-PADS-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PADS-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-PADS-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PADS-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-PADS-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PADS-PHOTO-INNER",
+    "status": "active",
+    "canonical_id": "T-PADS-PHOTO-INNER",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PARK-BRAKE-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-PARK-BRAKE-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PARK-BRAKE-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-PARK-BRAKE-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PARK-BRAKE-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Function or measurement cannot reliably be established by a still image. Retain controls, visible damage if separately specified, and technique."
+  },
+  {
+    "original_id": "T-PARK-BRAKE-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Function or measurement cannot reliably be established by a still image. Retain controls, visible damage if separately specified, and technique."
+  },
+  {
+    "original_id": "T-PARK-BRAKE-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Function or measurement cannot reliably be established by a still image. Retain controls, visible damage if separately specified, and technique."
+  },
+  {
+    "original_id": "T-PLUGS-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-PLUGS-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PLUGS-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-PLUGS-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PLUGS-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-PLUGS-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PLUGS-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-PLUGS-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PLUGS-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-PLUGS-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PLUGS-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-PLUGS-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PRESSURE-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-PRESSURE-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PRESSURE-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-PRESSURE-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PRESSURE-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "T-PRESSURE-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "T-PRESSURE-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "T-PRESSURE-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-PRESSURE-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RACK-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-RACK-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RACK-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-RACK-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RACK-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-RACK-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RACK-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-RACK-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RACK-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-RACK-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RACK-BOOT-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-RACK-BOOT-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RACK-BOOT-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-RACK-BOOT-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RACK-BOOT-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-RACK-BOOT-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RACK-BOOT-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-RACK-BOOT-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RACK-BOOT-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-RACK-BOOT-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RADIATOR-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-RADIATOR-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RADIATOR-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-RADIATOR-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RADIATOR-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-RADIATOR-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RADIATOR-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-RADIATOR-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RADIATOR-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-RADIATOR-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RESET-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-RESET-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RESET-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-RESET-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RESET-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-RESET-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ROTATE-PHOTO-LOC",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Rotation is a movement workflow, not a component condition. Use tire/wheel inspection, rotation diagram and torque action."
+  },
+  {
+    "original_id": "T-ROTATE-PHOTO-ACCESS",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Rotation is a movement workflow, not a component condition. Use tire/wheel inspection, rotation diagram and torque action."
+  },
+  {
+    "original_id": "T-ROTATE-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Rotation is a movement workflow, not a component condition. Use tire/wheel inspection, rotation diagram and torque action."
+  },
+  {
+    "original_id": "T-ROTATE-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Rotation is a movement workflow, not a component condition. Use tire/wheel inspection, rotation diagram and torque action."
+  },
+  {
+    "original_id": "T-ROTATE-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Rotation is a movement workflow, not a component condition. Use tire/wheel inspection, rotation diagram and torque action."
+  },
+  {
+    "original_id": "T-ROTATE-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-ROTATE-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ROTORS-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-ROTORS-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ROTORS-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-ROTORS-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ROTORS-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-ROTORS-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ROTORS-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-ROTORS-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ROTORS-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-ROTORS-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ROTORS-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-ROTORS-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ROTORS-PHOTO-INNER",
+    "status": "consolidated",
+    "canonical_id": "T-PADS-PHOTO-INNER",
+    "reason": "Same vehicle brake measurement or condition example; reuse instead of recollecting."
+  },
+  {
+    "original_id": "T-TANK-BAND-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-TANK-BAND-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TANK-BAND-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-TANK-BAND-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TANK-BAND-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-TANK-BAND-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TANK-BAND-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-TANK-BAND-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TANK-BAND-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-TANK-BAND-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TIE-ROD-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-TIE-ROD-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TIE-ROD-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-TIE-ROD-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TIE-ROD-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-TIE-ROD-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TIE-ROD-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-TIE-ROD-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TIE-ROD-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-TIE-ROD-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TPMS-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-TPMS-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TPMS-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-TPMS-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TPMS-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-TPMS-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TRANS-FLUID-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-TRANS-FLUID-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TRANS-FLUID-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-TRANS-FLUID-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TRANS-FLUID-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "T-TRANS-FLUID-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "T-TRANS-FLUID-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "T-TRANS-FLUID-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-TRANS-FLUID-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TRANS-FLUID-PHOTO-DRAIN",
+    "status": "active",
+    "canonical_id": "T-TRANS-FLUID-PHOTO-DRAIN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TRANS-FLUID-PHOTO-FILL",
+    "status": "active",
+    "canonical_id": "T-TRANS-FLUID-PHOTO-FILL",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TRANS-LEAK-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-TRANS-LEAK-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TRANS-LEAK-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-TRANS-LEAK-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TRANS-LEAK-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-TRANS-LEAK-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TRANS-LEAK-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-TRANS-LEAK-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TRANS-LEAK-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-TRANS-LEAK-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TREAD-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-TREAD-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TREAD-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-TREAD-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TREAD-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-TREAD-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TREAD-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Specific wear-pattern requirements replace generic developing-condition image."
+  },
+  {
+    "original_id": "T-TREAD-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Specific bulge/cord requirements replace generic severe image."
+  },
+  {
+    "original_id": "T-TREAD-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-TREAD-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TREAD-PHOTO-EDGE",
+    "status": "active",
+    "canonical_id": "T-TREAD-PHOTO-EDGE",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TREAD-PHOTO-CENTER",
+    "status": "active",
+    "canonical_id": "T-TREAD-PHOTO-CENTER",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TREAD-PHOTO-BOTH",
+    "status": "active",
+    "canonical_id": "T-TREAD-PHOTO-BOTH",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TREAD-PHOTO-CUP",
+    "status": "active",
+    "canonical_id": "T-TREAD-PHOTO-CUP",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TREAD-PHOTO-BULGE",
+    "status": "active",
+    "canonical_id": "T-TREAD-PHOTO-BULGE",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TREAD-PHOTO-CORD",
+    "status": "active",
+    "canonical_id": "T-TREAD-PHOTO-CORD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TREAD-PHOTO-BAR",
+    "status": "active",
+    "canonical_id": "T-TREAD-PHOTO-BAR",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-VAPOR-HOSE-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-VAPOR-HOSE-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-VAPOR-HOSE-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-VAPOR-HOSE-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-VAPOR-HOSE-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-VAPOR-HOSE-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-VAPOR-HOSE-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-VAPOR-HOSE-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-VAPOR-HOSE-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-VAPOR-HOSE-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-WASHER-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-WASHER-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-WASHER-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-WASHER-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-WASHER-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-WASHER-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-WASHER-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-WASHER-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-WASHER-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-WASHER-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-WIPERS-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-WIPERS-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-WIPERS-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-WIPERS-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-WIPERS-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-WIPERS-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-WIPERS-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-WIPERS-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-WIPERS-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-WIPERS-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BATTERY-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-BATTERY-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BATTERY-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-BATTERY-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BATTERY-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "T-BATTERY-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BATTERY-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "T-BATTERY-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BATTERY-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "T-BATTERY-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-LAMPS-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-LAMPS-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-LAMPS-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-LAMPS-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-LAMPS-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Function or measurement cannot reliably be established by a still image. Retain controls, visible damage if separately specified, and technique."
+  },
+  {
+    "original_id": "T-LAMPS-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Function or measurement cannot reliably be established by a still image. Retain controls, visible damage if separately specified, and technique."
+  },
+  {
+    "original_id": "T-LAMPS-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Function or measurement cannot reliably be established by a still image. Retain controls, visible damage if separately specified, and technique."
+  },
+  {
+    "original_id": "T-LIFT-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-LIFT-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-LIFT-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "T-LIFT-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-LIFT-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-LIFT-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-LIFT-PHOTO-FRONT",
+    "status": "active",
+    "canonical_id": "T-LIFT-PHOTO-FRONT",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-LIFT-PHOTO-REAR",
+    "status": "active",
+    "canonical_id": "T-LIFT-PHOTO-REAR",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-LIFT-PHOTO-STAND",
+    "status": "active",
+    "canonical_id": "T-LIFT-PHOTO-STAND",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-AIR-FILTER-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-AIR-FILTER-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-AIR-FILTER-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-AIR-FILTER-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-AIR-FILTER-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-AIR-FILTER-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-AIR-FILTER-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-AIR-FILTER-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-AIR-FILTER-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-AIR-FILTER-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BALL-JOINT-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-BALL-JOINT-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BALL-JOINT-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-BALL-JOINT-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BALL-JOINT-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-BALL-JOINT-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BALL-JOINT-PHOTO-WARN",
+    "status": "consolidated",
+    "canonical_id": "T-BALL-JOINT-PHOTO-WARN",
+    "reason": "General same-component deterioration example; do not infer exact installed location."
+  },
+  {
+    "original_id": "H-BALL-JOINT-PHOTO-BAD",
+    "status": "consolidated",
+    "canonical_id": "T-BALL-JOINT-PHOTO-BAD",
+    "reason": "General same-component deterioration example; do not infer exact installed location."
+  },
+  {
+    "original_id": "H-BELT-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-BELT-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BELT-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-BELT-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BELT-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-BELT-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BELT-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-BELT-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BELT-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-BELT-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-FLUID-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-BRAKE-FLUID-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-FLUID-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-BRAKE-FLUID-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-FLUID-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-BRAKE-FLUID-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-BRAKE-FLUID-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-BRAKE-FLUID-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-BRAKE-FLUID-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-HOSE-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-BRAKE-HOSE-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-HOSE-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-BRAKE-HOSE-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-HOSE-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-BRAKE-HOSE-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-HOSE-PHOTO-WARN",
+    "status": "consolidated",
+    "canonical_id": "T-BRAKE-HOSE-PHOTO-WARN",
+    "reason": "General same-component deterioration example; do not infer exact installed location."
+  },
+  {
+    "original_id": "H-BRAKE-HOSE-PHOTO-BAD",
+    "status": "consolidated",
+    "canonical_id": "T-BRAKE-HOSE-PHOTO-BAD",
+    "reason": "General same-component deterioration example; do not infer exact installed location."
+  },
+  {
+    "original_id": "H-BRAKE-LEVEL-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-BRAKE-LEVEL-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-LEVEL-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-BRAKE-LEVEL-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-LEVEL-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-BRAKE-LEVEL-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-LEVEL-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-BRAKE-LEVEL-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-LEVEL-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-BRAKE-LEVEL-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-LEVEL-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-BRAKE-LEVEL-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-LINE-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-BRAKE-LINE-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-LINE-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-BRAKE-LINE-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-LINE-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-BRAKE-LINE-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-LINE-PHOTO-WARN",
+    "status": "consolidated",
+    "canonical_id": "T-BRAKE-LINE-PHOTO-WARN",
+    "reason": "General same-component deterioration example; do not infer exact installed location."
+  },
+  {
+    "original_id": "H-BRAKE-LINE-PHOTO-BAD",
+    "status": "consolidated",
+    "canonical_id": "T-BRAKE-LINE-PHOTO-BAD",
+    "reason": "General same-component deterioration example; do not infer exact installed location."
+  },
+  {
+    "original_id": "H-CABIN-FILTER-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-CABIN-FILTER-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CABIN-FILTER-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-CABIN-FILTER-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CABIN-FILTER-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-CABIN-FILTER-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CABIN-FILTER-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-CABIN-FILTER-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CABIN-FILTER-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-CABIN-FILTER-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CABIN-FILTER-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-CABIN-FILTER-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CALIPER-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-CALIPER-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CALIPER-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-CALIPER-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CALIPER-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-CALIPER-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CALIPER-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-CALIPER-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CALIPER-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-CALIPER-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CALIPER-PHOTO-INNER",
+    "status": "active",
+    "canonical_id": "H-CALIPER-PHOTO-INNER",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-COOL-HOSE-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-COOL-HOSE-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-COOL-HOSE-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-COOL-HOSE-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-COOL-HOSE-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-COOL-HOSE-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-COOL-HOSE-PHOTO-WARN",
+    "status": "consolidated",
+    "canonical_id": "T-COOL-HOSE-PHOTO-WARN",
+    "reason": "General same-component deterioration example; do not infer exact installed location."
+  },
+  {
+    "original_id": "H-COOL-HOSE-PHOTO-BAD",
+    "status": "consolidated",
+    "canonical_id": "T-COOL-HOSE-PHOTO-BAD",
+    "reason": "General same-component deterioration example; do not infer exact installed location."
+  },
+  {
+    "original_id": "H-COOL-LEVEL-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-COOL-LEVEL-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-COOL-LEVEL-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-COOL-LEVEL-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-COOL-LEVEL-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-COOL-LEVEL-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-COOL-LEVEL-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-COOL-LEVEL-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-COOL-LEVEL-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-COOL-LEVEL-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-COOL-LEVEL-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-COOL-LEVEL-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CV-BOOT-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-CV-BOOT-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CV-BOOT-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-CV-BOOT-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CV-BOOT-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-CV-BOOT-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CV-BOOT-PHOTO-WARN",
+    "status": "consolidated",
+    "canonical_id": "T-CV-BOOT-PHOTO-WARN",
+    "reason": "Generic CV boot deterioration example; exact installed locations remain separate."
+  },
+  {
+    "original_id": "H-CV-BOOT-PHOTO-BAD",
+    "status": "consolidated",
+    "canonical_id": "T-CV-BOOT-PHOTO-BAD",
+    "reason": "Generic CV boot deterioration example; exact installed locations remain separate."
+  },
+  {
+    "original_id": "H-CV-BOOT-PHOTO-INNER",
+    "status": "active",
+    "canonical_id": "H-CV-BOOT-PHOTO-INNER",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-DIFF-FLUID-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-DIFF-FLUID-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-DIFF-FLUID-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-DIFF-FLUID-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-DIFF-FLUID-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-DIFF-FLUID-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-DIFF-FLUID-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-DIFF-FLUID-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-DIFF-FLUID-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-DIFF-FLUID-PHOTO-DRAIN",
+    "status": "active",
+    "canonical_id": "H-DIFF-FLUID-PHOTO-DRAIN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-DIFF-FLUID-PHOTO-FILL",
+    "status": "active",
+    "canonical_id": "H-DIFF-FLUID-PHOTO-FILL",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ENGINE-COOLANT-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-ENGINE-COOLANT-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ENGINE-COOLANT-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-ENGINE-COOLANT-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ENGINE-COOLANT-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-ENGINE-COOLANT-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-ENGINE-COOLANT-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-ENGINE-COOLANT-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-ENGINE-COOLANT-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ENGINE-COOLANT-PHOTO-DRAIN",
+    "status": "active",
+    "canonical_id": "H-ENGINE-COOLANT-PHOTO-DRAIN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ENGINE-COOLANT-PHOTO-FILL",
+    "status": "active",
+    "canonical_id": "H-ENGINE-COOLANT-PHOTO-FILL",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-EXHAUST-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-EXHAUST-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-EXHAUST-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-EXHAUST-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-EXHAUST-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-EXHAUST-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-EXHAUST-PHOTO-WARN",
+    "status": "consolidated",
+    "canonical_id": "T-EXHAUST-PHOTO-WARN",
+    "reason": "General same-component deterioration example; do not infer exact installed location."
+  },
+  {
+    "original_id": "H-EXHAUST-PHOTO-BAD",
+    "status": "consolidated",
+    "canonical_id": "T-EXHAUST-PHOTO-BAD",
+    "reason": "General same-component deterioration example; do not infer exact installed location."
+  },
+  {
+    "original_id": "H-FUEL-LINES-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-FUEL-LINES-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-FUEL-LINES-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-FUEL-LINES-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-FUEL-LINES-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-FUEL-LINES-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-FUEL-LINES-PHOTO-WARN",
+    "status": "consolidated",
+    "canonical_id": "T-FUEL-LINES-PHOTO-WARN",
+    "reason": "General same-component deterioration example; do not infer exact installed location."
+  },
+  {
+    "original_id": "H-FUEL-LINES-PHOTO-BAD",
+    "status": "consolidated",
+    "canonical_id": "T-FUEL-LINES-PHOTO-BAD",
+    "reason": "General same-component deterioration example; do not infer exact installed location."
+  },
+  {
+    "original_id": "H-IDLE-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-IDLE-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-IDLE-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-IDLE-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-IDLE-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Function or measurement cannot reliably be established by a still image. Retain controls, visible damage if separately specified, and technique."
+  },
+  {
+    "original_id": "H-IDLE-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Function or measurement cannot reliably be established by a still image. Retain controls, visible damage if separately specified, and technique."
+  },
+  {
+    "original_id": "H-IDLE-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Function or measurement cannot reliably be established by a still image. Retain controls, visible damage if separately specified, and technique."
+  },
+  {
+    "original_id": "H-OIL-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-OIL-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-OIL-PHOTO-ACCESS",
+    "status": "consolidated",
+    "canonical_id": "H-OIL-PHOTO-DETAIL1",
+    "reason": "Exact undercover access."
+  },
+  {
+    "original_id": "H-OIL-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-OIL-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-OIL-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-OIL-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-OIL-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-OIL-PHOTO-DRAIN",
+    "status": "consolidated",
+    "canonical_id": "H-OIL-PHOTO-DETAIL2",
+    "reason": "Exact drain and washer."
+  },
+  {
+    "original_id": "H-OIL-PHOTO-FILL",
+    "status": "consolidated",
+    "canonical_id": "H-OIL-PHOTO-DETAIL3",
+    "reason": "Exact filler and dipstick."
+  },
+  {
+    "original_id": "H-OIL-FILTER-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-OIL-FILTER-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-OIL-FILTER-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-OIL-FILTER-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-OIL-FILTER-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-OIL-FILTER-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-OIL-FILTER-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-OIL-FILTER-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-OIL-FILTER-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-OIL-LEVEL-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-OIL-LEVEL-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-OIL-LEVEL-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-OIL-LEVEL-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-OIL-LEVEL-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-OIL-LEVEL-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-OIL-LEVEL-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-OIL-LEVEL-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-OIL-LEVEL-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-OIL-LEVEL-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-OIL-LEVEL-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-OIL-LEVEL-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PADS-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-PADS-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PADS-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-PADS-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PADS-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-PADS-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PADS-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-PADS-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PADS-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-PADS-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PADS-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-PADS-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PADS-PHOTO-INNER",
+    "status": "active",
+    "canonical_id": "H-PADS-PHOTO-INNER",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PARK-BRAKE-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-PARK-BRAKE-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PARK-BRAKE-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-PARK-BRAKE-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PARK-BRAKE-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Function or measurement cannot reliably be established by a still image. Retain controls, visible damage if separately specified, and technique."
+  },
+  {
+    "original_id": "H-PARK-BRAKE-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Function or measurement cannot reliably be established by a still image. Retain controls, visible damage if separately specified, and technique."
+  },
+  {
+    "original_id": "H-PARK-BRAKE-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Function or measurement cannot reliably be established by a still image. Retain controls, visible damage if separately specified, and technique."
+  },
+  {
+    "original_id": "H-PLUGS-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-PLUGS-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PLUGS-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-PLUGS-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PLUGS-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-PLUGS-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PLUGS-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-PLUGS-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PLUGS-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-PLUGS-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PLUGS-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-PLUGS-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PRESSURE-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-PRESSURE-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PRESSURE-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-PRESSURE-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PRESSURE-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-PRESSURE-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-PRESSURE-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-PRESSURE-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-PRESSURE-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RACK-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-RACK-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RACK-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-RACK-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RACK-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-RACK-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RACK-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-RACK-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RACK-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-RACK-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RACK-BOOT-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-RACK-BOOT-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RACK-BOOT-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-RACK-BOOT-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RACK-BOOT-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-RACK-BOOT-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RACK-BOOT-PHOTO-WARN",
+    "status": "consolidated",
+    "canonical_id": "T-RACK-BOOT-PHOTO-WARN",
+    "reason": "General same-component deterioration example; do not infer exact installed location."
+  },
+  {
+    "original_id": "H-RACK-BOOT-PHOTO-BAD",
+    "status": "consolidated",
+    "canonical_id": "T-RACK-BOOT-PHOTO-BAD",
+    "reason": "General same-component deterioration example; do not infer exact installed location."
+  },
+  {
+    "original_id": "H-RADIATOR-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-RADIATOR-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RADIATOR-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-RADIATOR-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RADIATOR-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-RADIATOR-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RADIATOR-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-RADIATOR-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RADIATOR-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-RADIATOR-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RESET-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-RESET-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RESET-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-RESET-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RESET-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-RESET-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ROTATE-PHOTO-LOC",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Rotation is a movement workflow, not a component condition. Use tire/wheel inspection, rotation diagram and torque action."
+  },
+  {
+    "original_id": "H-ROTATE-PHOTO-ACCESS",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Rotation is a movement workflow, not a component condition. Use tire/wheel inspection, rotation diagram and torque action."
+  },
+  {
+    "original_id": "H-ROTATE-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Rotation is a movement workflow, not a component condition. Use tire/wheel inspection, rotation diagram and torque action."
+  },
+  {
+    "original_id": "H-ROTATE-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Rotation is a movement workflow, not a component condition. Use tire/wheel inspection, rotation diagram and torque action."
+  },
+  {
+    "original_id": "H-ROTATE-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Rotation is a movement workflow, not a component condition. Use tire/wheel inspection, rotation diagram and torque action."
+  },
+  {
+    "original_id": "H-ROTATE-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-ROTATE-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ROTORS-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-ROTORS-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ROTORS-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-ROTORS-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ROTORS-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-ROTORS-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ROTORS-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-ROTORS-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ROTORS-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-ROTORS-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ROTORS-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-ROTORS-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ROTORS-PHOTO-INNER",
+    "status": "consolidated",
+    "canonical_id": "H-PADS-PHOTO-INNER",
+    "reason": "Same vehicle brake measurement or condition example; reuse instead of recollecting."
+  },
+  {
+    "original_id": "H-SUSPENSION-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-ARM-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-ARM-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-ARM-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-ARM-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-ARM-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-ARM-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-ARM-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-ARM-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-ARM-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-ARM-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-LINK-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-LINK-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-LINK-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-LINK-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-LINK-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-LINK-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-LINK-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-LINK-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-LINK-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-LINK-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-SPRING-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-SPRING-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-SPRING-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-SPRING-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-SPRING-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-SPRING-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-SPRING-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-SPRING-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-SPRING-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-SPRING-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-STRUT-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-STRUT-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-STRUT-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-STRUT-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-STRUT-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-STRUT-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-STRUT-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-STRUT-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-STRUT-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-STRUT-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TIE-ROD-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-TIE-ROD-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TIE-ROD-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-TIE-ROD-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TIE-ROD-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-TIE-ROD-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TIE-ROD-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-TIE-ROD-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TIE-ROD-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-TIE-ROD-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TPMS-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-TPMS-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TPMS-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-TPMS-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TPMS-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-TPMS-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TRANS-FLUID-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-TRANS-FLUID-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TRANS-FLUID-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-TRANS-FLUID-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TRANS-FLUID-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-TRANS-FLUID-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-TRANS-FLUID-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Cannot establish successful service or measured value from generic condition photo; retain component, tool, procedural and measurement references."
+  },
+  {
+    "original_id": "H-TRANS-FLUID-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-TRANS-FLUID-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TRANS-FLUID-PHOTO-DRAIN",
+    "status": "active",
+    "canonical_id": "H-TRANS-FLUID-PHOTO-DRAIN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TRANS-FLUID-PHOTO-FILL",
+    "status": "active",
+    "canonical_id": "H-TRANS-FLUID-PHOTO-FILL",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TRANS-LEAK-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-TRANS-LEAK-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TRANS-LEAK-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-TRANS-LEAK-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TRANS-LEAK-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-TRANS-LEAK-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TRANS-LEAK-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-TRANS-LEAK-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TRANS-LEAK-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-TRANS-LEAK-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TREAD-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-TREAD-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TREAD-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-TREAD-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TREAD-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-TREAD-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TREAD-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Specific wear-pattern requirements replace generic developing-condition image."
+  },
+  {
+    "original_id": "H-TREAD-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Specific bulge/cord requirements replace generic severe image."
+  },
+  {
+    "original_id": "H-TREAD-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-TREAD-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TREAD-PHOTO-EDGE",
+    "status": "consolidated",
+    "canonical_id": "T-TREAD-PHOTO-EDGE",
+    "reason": "General passenger-tire wear example, transferable across vehicles."
+  },
+  {
+    "original_id": "H-TREAD-PHOTO-CENTER",
+    "status": "consolidated",
+    "canonical_id": "T-TREAD-PHOTO-CENTER",
+    "reason": "General passenger-tire wear example, transferable across vehicles."
+  },
+  {
+    "original_id": "H-TREAD-PHOTO-BOTH",
+    "status": "consolidated",
+    "canonical_id": "T-TREAD-PHOTO-BOTH",
+    "reason": "General passenger-tire wear example, transferable across vehicles."
+  },
+  {
+    "original_id": "H-TREAD-PHOTO-CUP",
+    "status": "consolidated",
+    "canonical_id": "T-TREAD-PHOTO-CUP",
+    "reason": "General passenger-tire wear example, transferable across vehicles."
+  },
+  {
+    "original_id": "H-TREAD-PHOTO-BULGE",
+    "status": "consolidated",
+    "canonical_id": "T-TREAD-PHOTO-BULGE",
+    "reason": "General passenger-tire wear example, transferable across vehicles."
+  },
+  {
+    "original_id": "H-TREAD-PHOTO-CORD",
+    "status": "consolidated",
+    "canonical_id": "T-TREAD-PHOTO-CORD",
+    "reason": "General passenger-tire wear example, transferable across vehicles."
+  },
+  {
+    "original_id": "H-TREAD-PHOTO-BAR",
+    "status": "consolidated",
+    "canonical_id": "T-TREAD-PHOTO-BAR",
+    "reason": "General passenger-tire wear example, transferable across vehicles."
+  },
+  {
+    "original_id": "H-VALVE-ADJUST-PHOTO-LOC",
+    "status": "consolidated",
+    "canonical_id": "H-VALVE-CLEARANCE-PHOTO-LOC",
+    "reason": "Same installed component and condition; exact vehicle unchanged."
+  },
+  {
+    "original_id": "H-VALVE-ADJUST-PHOTO-ACCESS",
+    "status": "consolidated",
+    "canonical_id": "H-VALVE-CLEARANCE-PHOTO-ACCESS",
+    "reason": "Same installed component and condition; exact vehicle unchanged."
+  },
+  {
+    "original_id": "H-VALVE-ADJUST-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-VALVE-ADJUST-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-VALVE-CLEARANCE-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-VALVE-CLEARANCE-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-VALVE-CLEARANCE-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-VALVE-CLEARANCE-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-VALVE-CLEARANCE-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-VALVE-CLEARANCE-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-VALVE-CLEARANCE-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-VALVE-CLEARANCE-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-VALVE-CLEARANCE-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-VALVE-CLEARANCE-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-WASHER-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-WASHER-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-WASHER-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-WASHER-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-WASHER-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-WASHER-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-WASHER-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-WASHER-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-WASHER-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-WASHER-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-WIPERS-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-WIPERS-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-WIPERS-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-WIPERS-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-WIPERS-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-WIPERS-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-WIPERS-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-WIPERS-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-WIPERS-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-WIPERS-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BATTERY-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-BATTERY-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BATTERY-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-BATTERY-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BATTERY-PHOTO-OK",
+    "status": "active",
+    "canonical_id": "H-BATTERY-PHOTO-OK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BATTERY-PHOTO-WARN",
+    "status": "active",
+    "canonical_id": "H-BATTERY-PHOTO-WARN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BATTERY-PHOTO-BAD",
+    "status": "active",
+    "canonical_id": "H-BATTERY-PHOTO-BAD",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-LAMPS-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-LAMPS-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-LAMPS-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-LAMPS-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-LAMPS-PHOTO-OK",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Function or measurement cannot reliably be established by a still image. Retain controls, visible damage if separately specified, and technique."
+  },
+  {
+    "original_id": "H-LAMPS-PHOTO-WARN",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Function or measurement cannot reliably be established by a still image. Retain controls, visible damage if separately specified, and technique."
+  },
+  {
+    "original_id": "H-LAMPS-PHOTO-BAD",
+    "status": "retired",
+    "canonical_id": null,
+    "reason": "Function or measurement cannot reliably be established by a still image. Retain controls, visible damage if separately specified, and technique."
+  },
+  {
+    "original_id": "H-LIFT-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-LIFT-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-LIFT-PHOTO-ACCESS",
+    "status": "active",
+    "canonical_id": "H-LIFT-PHOTO-ACCESS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-LIFT-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-LIFT-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-LIFT-PHOTO-FRONT",
+    "status": "active",
+    "canonical_id": "H-LIFT-PHOTO-FRONT",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-LIFT-PHOTO-REAR",
+    "status": "active",
+    "canonical_id": "H-LIFT-PHOTO-REAR",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-LIFT-PHOTO-STAND",
+    "status": "active",
+    "canonical_id": "H-LIFT-PHOTO-STAND",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-AIR-FILTER-INSPECT-PHOTO-LOC",
+    "status": "consolidated",
+    "canonical_id": "T-AIR-FILTER-PHOTO-LOC",
+    "reason": "Same installed component and condition; exact vehicle unchanged."
+  },
+  {
+    "original_id": "T-AIR-FILTER-INSPECT-PHOTO-ACCESS",
+    "status": "consolidated",
+    "canonical_id": "T-AIR-FILTER-PHOTO-ACCESS",
+    "reason": "Same installed component and condition; exact vehicle unchanged."
+  },
+  {
+    "original_id": "T-AIR-FILTER-INSPECT-PHOTO-OK",
+    "status": "consolidated",
+    "canonical_id": "T-AIR-FILTER-PHOTO-OK",
+    "reason": "Same installed component and condition; exact vehicle unchanged."
+  },
+  {
+    "original_id": "T-AIR-FILTER-INSPECT-PHOTO-WARN",
+    "status": "consolidated",
+    "canonical_id": "T-AIR-FILTER-PHOTO-WARN",
+    "reason": "Same installed component and condition; exact vehicle unchanged."
+  },
+  {
+    "original_id": "T-AIR-FILTER-INSPECT-PHOTO-BAD",
+    "status": "consolidated",
+    "canonical_id": "T-AIR-FILTER-PHOTO-BAD",
+    "reason": "Same installed component and condition; exact vehicle unchanged."
+  },
+  {
+    "original_id": "H-TRANS-FLUID-PHOTO-CHECK-PORT",
+    "status": "active",
+    "canonical_id": "H-TRANS-FLUID-PHOTO-CHECK-PORT",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TRANS-FLUID-PHOTO-DRIP",
+    "status": "alias",
+    "canonical_id": "H-CVT-LEVEL-PHOTO-CHECK",
+    "reason": "Same exact assembly and physical action; reuse one photographic reference."
+  },
+  {
+    "original_id": "H-TRANS-FLUID-PHOTO-CAP-ORIENT",
+    "status": "alias",
+    "canonical_id": "H-CVT-LEVEL-PHOTO-FILL",
+    "reason": "Same exact assembly and physical action; reuse one photographic reference."
+  },
+  {
+    "original_id": "H-TRANS-FLUID-PHOTO-HDS-BLEED",
+    "status": "active",
+    "canonical_id": "H-TRANS-FLUID-PHOTO-HDS-BLEED",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-DIFF-FLUID-PHOTO-MAGNET",
+    "status": "active",
+    "canonical_id": "H-DIFF-FLUID-PHOTO-MAGNET",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-DIFF-FLUID-PHOTO-LEVEL",
+    "status": "active",
+    "canonical_id": "H-DIFF-FLUID-PHOTO-LEVEL",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ENGINE-COOLANT-PHOTO-BLOCK-DRAIN",
+    "status": "active",
+    "canonical_id": "H-ENGINE-COOLANT-PHOTO-BLOCK-DRAIN",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BELT-PHOTO-POINTER",
+    "status": "active",
+    "canonical_id": "H-BELT-PHOTO-POINTER",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TPMS-PHOTO-COLOR-MENU",
+    "status": "active",
+    "canonical_id": "H-TPMS-PHOTO-COLOR-MENU",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TPMS-PHOTO-DISPLAY-MENU",
+    "status": "active",
+    "canonical_id": "H-TPMS-PHOTO-DISPLAY-MENU",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FASTENERS-PHOTO-SEAT",
+    "status": "active",
+    "canonical_id": "T-FASTENERS-PHOTO-SEAT",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FASTENERS-PHOTO-MEMBERS",
+    "status": "active",
+    "canonical_id": "T-FASTENERS-PHOTO-MEMBERS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-COOL-LEVEL-PHOTO-FREEZE",
+    "status": "active",
+    "canonical_id": "T-COOL-LEVEL-PHOTO-FREEZE",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-INV-LEVEL-PHOTO-FREEZE",
+    "status": "active",
+    "canonical_id": "T-INV-LEVEL-PHOTO-FREEZE",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-LIFT-PHOTO-FRONT-CENTER",
+    "status": "active",
+    "canonical_id": "T-LIFT-PHOTO-FRONT-CENTER",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-LIFT-PHOTO-REAR-CENTER",
+    "status": "active",
+    "canonical_id": "T-LIFT-PHOTO-REAR-CENTER",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-LIFT-PHOTO-SIDE-STANDS",
+    "status": "active",
+    "canonical_id": "T-LIFT-PHOTO-SIDE-STANDS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-HV-CLEAN-PHOTO-CLIP",
+    "status": "active",
+    "canonical_id": "T-HV-CLEAN-PHOTO-CLIP",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-HV-CLEAN-PHOTO-CLAWS",
+    "status": "active",
+    "canonical_id": "T-HV-CLEAN-PHOTO-CLAWS",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-HV-CLEAN-PHOTO-REINSTALL",
+    "status": "active",
+    "canonical_id": "T-HV-CLEAN-PHOTO-REINSTALL",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-HV-CLEAN-PHOTO-KEEP-OUT",
+    "status": "active",
+    "canonical_id": "T-HV-CLEAN-PHOTO-KEEP-OUT",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TPMS-PHOTO-SET-PRESSURE",
+    "status": "consolidated",
+    "canonical_id": "T-TPMS-PHOTO-DETAIL1",
+    "reason": "Exact menu branch; include Set Pressure."
+  },
+  {
+    "original_id": "T-BRAKE-MEASURE-PHOTO-RUNOUT-GAUGE",
+    "status": "active",
+    "canonical_id": "T-BRAKE-MEASURE-PHOTO-RUNOUT-GAUGE",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-MEASURE-PHOTO-OUTER",
+    "status": "consolidated",
+    "canonical_id": "T-PADS-PHOTO-OUTER",
+    "reason": "Same vehicle brake measurement or condition example; reuse instead of recollecting."
+  },
+  {
+    "original_id": "T-BRAKE-MEASURE-PHOTO-DISC-MIC",
+    "status": "consolidated",
+    "canonical_id": "T-ROTORS-PHOTO-DISC-MIC",
+    "reason": "Same vehicle brake measurement or condition example; reuse instead of recollecting."
+  },
+  {
+    "original_id": "T-BRAKE-MEASURE-PHOTO-RUNOUT",
+    "status": "consolidated",
+    "canonical_id": "T-ROTORS-PHOTO-RUNOUT",
+    "reason": "Same vehicle brake measurement or condition example; reuse instead of recollecting."
+  },
+  {
+    "original_id": "T-BRAKE-MEASURE-PHOTO-TAPER",
+    "status": "consolidated",
+    "canonical_id": "T-PADS-PHOTO-TAPER",
+    "reason": "Same vehicle brake measurement or condition example; reuse instead of recollecting."
+  },
+  {
+    "original_id": "T-BRAKE-MEASURE-PHOTO-PIT",
+    "status": "consolidated",
+    "canonical_id": "T-ROTORS-PHOTO-PIT",
+    "reason": "Same vehicle brake measurement or condition example; reuse instead of recollecting."
+  },
+  {
+    "original_id": "T-PADS-PHOTO-OUTER",
+    "status": "active",
+    "canonical_id": "T-PADS-PHOTO-OUTER",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PADS-PHOTO-DISC-MIC",
+    "status": "consolidated",
+    "canonical_id": "T-ROTORS-PHOTO-DISC-MIC",
+    "reason": "Same vehicle brake measurement or condition example; reuse instead of recollecting."
+  },
+  {
+    "original_id": "T-PADS-PHOTO-RUNOUT",
+    "status": "consolidated",
+    "canonical_id": "T-ROTORS-PHOTO-RUNOUT",
+    "reason": "Same vehicle brake measurement or condition example; reuse instead of recollecting."
+  },
+  {
+    "original_id": "T-PADS-PHOTO-TAPER",
+    "status": "active",
+    "canonical_id": "T-PADS-PHOTO-TAPER",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PADS-PHOTO-PIT",
+    "status": "consolidated",
+    "canonical_id": "T-ROTORS-PHOTO-PIT",
+    "reason": "Same vehicle brake measurement or condition example; reuse instead of recollecting."
+  },
+  {
+    "original_id": "T-ROTORS-PHOTO-OUTER",
+    "status": "consolidated",
+    "canonical_id": "T-PADS-PHOTO-OUTER",
+    "reason": "Same vehicle brake measurement or condition example; reuse instead of recollecting."
+  },
+  {
+    "original_id": "T-ROTORS-PHOTO-DISC-MIC",
+    "status": "active",
+    "canonical_id": "T-ROTORS-PHOTO-DISC-MIC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ROTORS-PHOTO-RUNOUT",
+    "status": "active",
+    "canonical_id": "T-ROTORS-PHOTO-RUNOUT",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ROTORS-PHOTO-TAPER",
+    "status": "consolidated",
+    "canonical_id": "T-PADS-PHOTO-TAPER",
+    "reason": "Same vehicle brake measurement or condition example; reuse instead of recollecting."
+  },
+  {
+    "original_id": "T-ROTORS-PHOTO-PIT",
+    "status": "active",
+    "canonical_id": "T-ROTORS-PHOTO-PIT",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PADS-PHOTO-OUTER",
+    "status": "active",
+    "canonical_id": "H-PADS-PHOTO-OUTER",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PADS-PHOTO-DISC-MIC",
+    "status": "consolidated",
+    "canonical_id": "H-ROTORS-PHOTO-DISC-MIC",
+    "reason": "Same vehicle brake measurement or condition example; reuse instead of recollecting."
+  },
+  {
+    "original_id": "H-PADS-PHOTO-RUNOUT",
+    "status": "consolidated",
+    "canonical_id": "H-ROTORS-PHOTO-RUNOUT",
+    "reason": "Same vehicle brake measurement or condition example; reuse instead of recollecting."
+  },
+  {
+    "original_id": "H-PADS-PHOTO-TAPER",
+    "status": "active",
+    "canonical_id": "H-PADS-PHOTO-TAPER",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ROTORS-PHOTO-OUTER",
+    "status": "consolidated",
+    "canonical_id": "H-PADS-PHOTO-OUTER",
+    "reason": "Same vehicle brake measurement or condition example; reuse instead of recollecting."
+  },
+  {
+    "original_id": "H-ROTORS-PHOTO-DISC-MIC",
+    "status": "active",
+    "canonical_id": "H-ROTORS-PHOTO-DISC-MIC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ROTORS-PHOTO-RUNOUT",
+    "status": "active",
+    "canonical_id": "H-ROTORS-PHOTO-RUNOUT",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ROTORS-PHOTO-TAPER",
+    "status": "consolidated",
+    "canonical_id": "H-PADS-PHOTO-TAPER",
+    "reason": "Same vehicle brake measurement or condition example; reuse instead of recollecting."
+  },
+  {
+    "original_id": "H-CALIPER-PHOTO-BOOT",
+    "status": "active",
+    "canonical_id": "H-CALIPER-PHOTO-BOOT",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CALIPER-PHOTO-EPB",
+    "status": "active",
+    "canonical_id": "H-CALIPER-PHOTO-EPB",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FASTENERS-PHOTO-SEAT-F",
+    "status": "active",
+    "canonical_id": "T-FASTENERS-PHOTO-SEAT-F",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FASTENERS-PHOTO-SEAT-R",
+    "status": "active",
+    "canonical_id": "T-FASTENERS-PHOTO-SEAT-R",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FASTENERS-PHOTO-FRONT-MEMBER",
+    "status": "active",
+    "canonical_id": "T-FASTENERS-PHOTO-FRONT-MEMBER",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FASTENERS-PHOTO-REAR-MEMBER",
+    "status": "active",
+    "canonical_id": "T-FASTENERS-PHOTO-REAR-MEMBER",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-VALVE-CLEARANCE-PHOTO-FEELER",
+    "status": "active",
+    "canonical_id": "H-VALVE-CLEARANCE-PHOTO-FEELER",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-VALVE-CLEARANCE-PHOTO-TDC",
+    "status": "active",
+    "canonical_id": "H-VALVE-CLEARANCE-PHOTO-TDC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-VALVE-CLEARANCE-PHOTO-COVER",
+    "status": "active",
+    "canonical_id": "H-VALVE-CLEARANCE-PHOTO-COVER",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-VALVE-CLEARANCE-PHOTO-SEAL",
+    "status": "active",
+    "canonical_id": "H-VALVE-CLEARANCE-PHOTO-SEAL",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-VALVE-CLEARANCE-PHOTO-PIPE",
+    "status": "active",
+    "canonical_id": "H-VALVE-CLEARANCE-PHOTO-PIPE",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-VALVE-ADJUST-PHOTO-FEELER",
+    "status": "active",
+    "canonical_id": "H-VALVE-ADJUST-PHOTO-FEELER",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-VALVE-ADJUST-PHOTO-TDC",
+    "status": "active",
+    "canonical_id": "H-VALVE-ADJUST-PHOTO-TDC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-VALVE-ADJUST-PHOTO-COVER",
+    "status": "active",
+    "canonical_id": "H-VALVE-ADJUST-PHOTO-COVER",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-VALVE-ADJUST-PHOTO-SEAL",
+    "status": "active",
+    "canonical_id": "H-VALVE-ADJUST-PHOTO-SEAL",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-VALVE-ADJUST-PHOTO-PIPE",
+    "status": "active",
+    "canonical_id": "H-VALVE-ADJUST-PHOTO-PIPE",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-COOL-LEVEL-PHOTO-REFRACT",
+    "status": "active",
+    "canonical_id": "T-COOL-LEVEL-PHOTO-REFRACT",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-COOL-LEVEL-PHOTO-RESERVOIR-MARK",
+    "status": "active",
+    "canonical_id": "T-COOL-LEVEL-PHOTO-RESERVOIR-MARK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-INV-LEVEL-PHOTO-REFRACT",
+    "status": "active",
+    "canonical_id": "T-INV-LEVEL-PHOTO-REFRACT",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-INV-LEVEL-PHOTO-RESERVOIR-MARK",
+    "status": "active",
+    "canonical_id": "T-INV-LEVEL-PHOTO-RESERVOIR-MARK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CVT-LEVEL-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-CVT-LEVEL-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CVT-LEVEL-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-CVT-LEVEL-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CVT-LEVEL-PHOTO-CHECK",
+    "status": "active",
+    "canonical_id": "H-CVT-LEVEL-PHOTO-CHECK",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CVT-LEVEL-PHOTO-FILL",
+    "status": "active",
+    "canonical_id": "H-CVT-LEVEL-PHOTO-FILL",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-DIFF-LEVEL-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "H-DIFF-LEVEL-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-DIFF-LEVEL-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "H-DIFF-LEVEL-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-DIFF-LEVEL-PHOTO-FILL",
+    "status": "active",
+    "canonical_id": "H-DIFF-LEVEL-PHOTO-FILL",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ACCEL-PEDAL-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-ACCEL-PEDAL-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ACCEL-PEDAL-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-ACCEL-PEDAL-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PARK-MECH-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-PARK-MECH-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PARK-MECH-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-PARK-MECH-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-PEDAL-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-BRAKE-PEDAL-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-PEDAL-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-BRAKE-PEDAL-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-FUNCTION-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-BRAKE-FUNCTION-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-FUNCTION-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-BRAKE-FUNCTION-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-HEADREST-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-HEADREST-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-HEADREST-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-HEADREST-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-WARNINGS-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-WARNINGS-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-WARNINGS-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-WARNINGS-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-SEAT-BELT-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-SEAT-BELT-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-SEAT-BELT-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-SEAT-BELT-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-SEAT-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-SEAT-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-SEAT-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-SEAT-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-STEERING-WHEEL-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-STEERING-WHEEL-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-STEERING-WHEEL-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-STEERING-WHEEL-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-DOORS-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-DOORS-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-DOORS-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-DOORS-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-HOOD-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-HOOD-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-HOOD-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-HOOD-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-LEAK-GROUND-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-LEAK-GROUND-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-LEAK-GROUND-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-LEAK-GROUND-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-WHEEL-NUT-PHOTO-LOC",
+    "status": "active",
+    "canonical_id": "T-WHEEL-NUT-PHOTO-LOC",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-WHEEL-NUT-PHOTO-ACTION",
+    "status": "active",
+    "canonical_id": "T-WHEEL-NUT-PHOTO-ACTION",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-OIL-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-OIL-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-OIL-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "T-OIL-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-OIL-PHOTO-DETAIL3",
+    "status": "active",
+    "canonical_id": "T-OIL-PHOTO-DETAIL3",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-OIL-PHOTO-DETAIL4",
+    "status": "active",
+    "canonical_id": "T-OIL-PHOTO-DETAIL4",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-OIL-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-OIL-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-OIL-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "H-OIL-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-OIL-PHOTO-DETAIL3",
+    "status": "active",
+    "canonical_id": "H-OIL-PHOTO-DETAIL3",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-OIL-PHOTO-DETAIL4",
+    "status": "active",
+    "canonical_id": "H-OIL-PHOTO-DETAIL4",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-OIL-FILTER-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-OIL-FILTER-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-OIL-FILTER-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "T-OIL-FILTER-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-OIL-FILTER-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-OIL-FILTER-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-OIL-FILTER-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "H-OIL-FILTER-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TRANS-FLUID-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-TRANS-FLUID-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TRANS-FLUID-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "T-TRANS-FLUID-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TRANS-FLUID-PHOTO-DETAIL3",
+    "status": "active",
+    "canonical_id": "T-TRANS-FLUID-PHOTO-DETAIL3",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TRANS-FLUID-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-TRANS-FLUID-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TRANS-FLUID-PHOTO-DETAIL2",
+    "status": "alias",
+    "canonical_id": "H-CVT-LEVEL-PHOTO-CHECK",
+    "reason": "Same exact assembly and physical action; reuse one photographic reference."
+  },
+  {
+    "original_id": "H-TRANS-FLUID-PHOTO-DETAIL3",
+    "status": "alias",
+    "canonical_id": "H-CVT-LEVEL-PHOTO-FILL",
+    "reason": "Same exact assembly and physical action; reuse one photographic reference."
+  },
+  {
+    "original_id": "H-DIFF-FLUID-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-DIFF-FLUID-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-DIFF-FLUID-PHOTO-DETAIL2",
+    "status": "alias",
+    "canonical_id": "H-DIFF-FLUID-PHOTO-LEVEL",
+    "reason": "Same exact assembly and physical action; reuse one photographic reference."
+  },
+  {
+    "original_id": "H-DIFF-FLUID-PHOTO-DETAIL3",
+    "status": "active",
+    "canonical_id": "H-DIFF-FLUID-PHOTO-DETAIL3",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ENGINE-COOLANT-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-ENGINE-COOLANT-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ENGINE-COOLANT-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "T-ENGINE-COOLANT-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ENGINE-COOLANT-PHOTO-DETAIL3",
+    "status": "active",
+    "canonical_id": "T-ENGINE-COOLANT-PHOTO-DETAIL3",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-INVERTER-COOLANT-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-INVERTER-COOLANT-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-INVERTER-COOLANT-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "T-INVERTER-COOLANT-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-INVERTER-COOLANT-PHOTO-DETAIL3",
+    "status": "active",
+    "canonical_id": "T-INVERTER-COOLANT-PHOTO-DETAIL3",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ENGINE-COOLANT-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-ENGINE-COOLANT-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ENGINE-COOLANT-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "H-ENGINE-COOLANT-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ENGINE-COOLANT-PHOTO-DETAIL3",
+    "status": "active",
+    "canonical_id": "H-ENGINE-COOLANT-PHOTO-DETAIL3",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-FLUID-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-BRAKE-FLUID-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-FLUID-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "H-BRAKE-FLUID-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-FLUID-PHOTO-DETAIL3",
+    "status": "active",
+    "canonical_id": "H-BRAKE-FLUID-PHOTO-DETAIL3",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CV-BOOT-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-CV-BOOT-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CV-BOOT-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "T-CV-BOOT-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CV-BOOT-PHOTO-DETAIL3",
+    "status": "active",
+    "canonical_id": "T-CV-BOOT-PHOTO-DETAIL3",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CV-BOOT-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-CV-BOOT-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CV-BOOT-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "H-CV-BOOT-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CV-BOOT-PHOTO-DETAIL3",
+    "status": "active",
+    "canonical_id": "H-CV-BOOT-PHOTO-DETAIL3",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BALL-JOINT-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-BALL-JOINT-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BALL-JOINT-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "T-BALL-JOINT-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BALL-JOINT-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-BALL-JOINT-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BALL-JOINT-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "H-BALL-JOINT-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BELT-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-BELT-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BELT-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "H-BELT-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-HV-INTAKE-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-HV-INTAKE-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-HV-INTAKE-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "T-HV-INTAKE-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-HV-CLEAN-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-HV-CLEAN-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-HV-CLEAN-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "T-HV-CLEAN-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-HV-CLEAN-PHOTO-DETAIL3",
+    "status": "active",
+    "canonical_id": "T-HV-CLEAN-PHOTO-DETAIL3",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ROTATE-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-ROTATE-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-ROTATE-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "T-ROTATE-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ROTATE-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-ROTATE-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-ROTATE-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "H-ROTATE-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-LIFT-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-LIFT-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-LIFT-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "T-LIFT-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-LIFT-PHOTO-DETAIL3",
+    "status": "active",
+    "canonical_id": "T-LIFT-PHOTO-DETAIL3",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-LIFT-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-LIFT-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-LIFT-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "H-LIFT-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TPMS-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-TPMS-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TPMS-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "T-TPMS-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TPMS-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-TPMS-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TPMS-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "H-TPMS-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RESET-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-RESET-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RESET-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "T-RESET-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RESET-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-RESET-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RESET-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "H-RESET-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PLUGS-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-PLUGS-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PLUGS-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "H-PLUGS-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PLUGS-PHOTO-DETAIL3",
+    "status": "active",
+    "canonical_id": "H-PLUGS-PHOTO-DETAIL3",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PLUGS-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-PLUGS-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PLUGS-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "T-PLUGS-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PLUGS-PHOTO-DETAIL3",
+    "status": "active",
+    "canonical_id": "T-PLUGS-PHOTO-DETAIL3",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-IDLE-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-IDLE-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-IDLE-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "H-IDLE-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CABIN-FILTER-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-CABIN-FILTER-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-CABIN-FILTER-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "H-CABIN-FILTER-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CABIN-FILTER-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-CABIN-FILTER-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CABIN-FILTER-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "T-CABIN-FILTER-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-AIR-FILTER-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-AIR-FILTER-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-AIR-FILTER-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "H-AIR-FILTER-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-AIR-FILTER-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-AIR-FILTER-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-AIR-FILTER-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "T-AIR-FILTER-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-AIR-FILTER-INSPECT-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-AIR-FILTER-INSPECT-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-AIR-FILTER-INSPECT-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "T-AIR-FILTER-INSPECT-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PRESSURE-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-PRESSURE-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PRESSURE-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-PRESSURE-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TREAD-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-TREAD-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TREAD-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "T-TREAD-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TREAD-PHOTO-DETAIL3",
+    "status": "active",
+    "canonical_id": "T-TREAD-PHOTO-DETAIL3",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TREAD-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-TREAD-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TREAD-PHOTO-DETAIL2",
+    "status": "active",
+    "canonical_id": "H-TREAD-PHOTO-DETAIL2",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TREAD-PHOTO-DETAIL3",
+    "status": "active",
+    "canonical_id": "H-TREAD-PHOTO-DETAIL3",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-MAT-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-MAT-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FUEL-CAP-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-FUEL-CAP-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TANK-BAND-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-TANK-BAND-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-VAPOR-HOSE-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-VAPOR-HOSE-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-FUEL-LINES-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-FUEL-LINES-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-FUEL-LINES-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-FUEL-LINES-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-EXHAUST-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-EXHAUST-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-EXHAUST-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-EXHAUST-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-HOSE-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-BRAKE-HOSE-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-HOSE-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-BRAKE-HOSE-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-LINE-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-BRAKE-LINE-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-LINE-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-BRAKE-LINE-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RACK-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-RACK-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RACK-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-RACK-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RACK-BOOT-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-RACK-BOOT-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RACK-BOOT-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-RACK-BOOT-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TIE-ROD-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-TIE-ROD-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TIE-ROD-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-TIE-ROD-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-ARM-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-ARM-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-LINK-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-LINK-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-SPRING-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-SPRING-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-STRUT-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-STRUT-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-SUSPENSION-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-SUSPENSION-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-TRANS-LEAK-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-TRANS-LEAK-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-TRANS-LEAK-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-TRANS-LEAK-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-RADIATOR-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-RADIATOR-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-RADIATOR-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-RADIATOR-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-COOL-HOSE-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-COOL-HOSE-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-COOL-HOSE-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-COOL-HOSE-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BRAKE-LEVEL-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-BRAKE-LEVEL-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BRAKE-LEVEL-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-BRAKE-LEVEL-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-OIL-LEVEL-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-OIL-LEVEL-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-OIL-LEVEL-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-OIL-LEVEL-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-WASHER-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-WASHER-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-WASHER-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-WASHER-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-WIPERS-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-WIPERS-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-WIPERS-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-WIPERS-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-BATTERY-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-BATTERY-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-BATTERY-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-BATTERY-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-LAMPS-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-LAMPS-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-LAMPS-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-LAMPS-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-PARK-BRAKE-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-PARK-BRAKE-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "H-PARK-BRAKE-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "H-PARK-BRAKE-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  },
+  {
+    "original_id": "T-CALIPER-PHOTO-DETAIL1",
+    "status": "active",
+    "canonical_id": "T-CALIPER-PHOTO-DETAIL1",
+    "reason": "Distinct useful subject; priority depends on instructional value."
+  }
+]

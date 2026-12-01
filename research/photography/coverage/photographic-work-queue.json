@@ -1,0 +1,4098 @@
+{
+  "schema_version": 1,
+  "baseline_archive": "homebase-garage-automotive-research-systematic-complete(3).zip",
+  "batches": [
+    {
+      "id": "PB001",
+      "title": "Grounded wheels and tire pressure systems — TREAD",
+      "mechanical_batch_id": "B02",
+      "requirement_ids": [
+        "T-TREAD-PHOTO-OK",
+        "T-TREAD-PHOTO-ACTION",
+        "T-TREAD-PHOTO-EDGE",
+        "T-TREAD-PHOTO-CENTER",
+        "T-TREAD-PHOTO-BOTH",
+        "T-TREAD-PHOTO-CUP",
+        "T-TREAD-PHOTO-BULGE",
+        "T-TREAD-PHOTO-CORD",
+        "T-TREAD-PHOTO-BAR",
+        "H-TREAD-PHOTO-OK",
+        "H-TREAD-PHOTO-ACTION"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-TREAD",
+        "T-TREAD"
+      ],
+      "priority": "P1",
+      "status": "Verified",
+      "completed_requirements": [
+        "T-TREAD-PHOTO-OK",
+        "T-TREAD-PHOTO-ACTION",
+        "T-TREAD-PHOTO-EDGE",
+        "T-TREAD-PHOTO-CENTER",
+        "T-TREAD-PHOTO-BOTH",
+        "T-TREAD-PHOTO-CUP",
+        "T-TREAD-PHOTO-BULGE",
+        "T-TREAD-PHOTO-CORD",
+        "T-TREAD-PHOTO-BAR",
+        "H-TREAD-PHOTO-OK",
+        "H-TREAD-PHOTO-ACTION"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": []
+    },
+    {
+      "id": "PB002",
+      "title": "Grounded wheels and tire pressure systems — TREAD",
+      "mechanical_batch_id": "B02",
+      "requirement_ids": [
+        "T-TREAD-PHOTO-LOC",
+        "T-TREAD-PHOTO-ACCESS",
+        "T-TREAD-PHOTO-DETAIL1",
+        "T-TREAD-PHOTO-DETAIL2",
+        "T-TREAD-PHOTO-DETAIL3",
+        "H-TREAD-PHOTO-LOC",
+        "H-TREAD-PHOTO-ACCESS",
+        "H-TREAD-PHOTO-DETAIL1",
+        "H-TREAD-PHOTO-DETAIL2",
+        "H-TREAD-PHOTO-DETAIL3"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-TREAD",
+        "T-TREAD"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-TREAD-PHOTO-LOC",
+        "T-TREAD-PHOTO-ACCESS",
+        "T-TREAD-PHOTO-DETAIL1",
+        "T-TREAD-PHOTO-DETAIL2",
+        "T-TREAD-PHOTO-DETAIL3",
+        "H-TREAD-PHOTO-LOC",
+        "H-TREAD-PHOTO-ACCESS",
+        "H-TREAD-PHOTO-DETAIL1",
+        "H-TREAD-PHOTO-DETAIL2",
+        "H-TREAD-PHOTO-DETAIL3"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-TREAD-PHOTO-LOC",
+          "gap": "Shows safe external orientation but not full inner sidewall, bead or entire circumference; combine with PR0023/PR0024. No reaching under unsupported vehicle."
+        },
+        {
+          "requirement_id": "T-TREAD-PHOTO-ACCESS",
+          "gap": "Shows safe external orientation but not full inner sidewall, bead or entire circumference; combine with PR0023/PR0024. No reaching under unsupported vehicle."
+        },
+        {
+          "requirement_id": "T-TREAD-PHOTO-DETAIL1",
+          "gap": "Multiple gauge views and AAA three-position guidance available, but no unambiguous labeled inner/center/outer series. Repeat several circumferential positions. Capture during regular grounded inspection if safely accessible."
+        },
+        {
+          "requirement_id": "H-TREAD-PHOTO-LOC",
+          "gap": "Shows safe external orientation but not full inner sidewall, bead or entire circumference; combine with PR0023/PR0024. No reaching under unsupported vehicle."
+        },
+        {
+          "requirement_id": "H-TREAD-PHOTO-ACCESS",
+          "gap": "Shows safe external orientation but not full inner sidewall, bead or entire circumference; combine with PR0023/PR0024. No reaching under unsupported vehicle."
+        },
+        {
+          "requirement_id": "H-TREAD-PHOTO-DETAIL1",
+          "gap": "Multiple gauge views and AAA three-position guidance available, but no unambiguous labeled inner/center/outer series. Repeat several circumferential positions. Capture during regular grounded inspection if safely accessible."
+        }
+      ]
+    },
+    {
+      "id": "PB003",
+      "title": "Grounded wheels and tire pressure systems — PRESSURE, TPMS",
+      "mechanical_batch_id": "B02",
+      "requirement_ids": [
+        "T-PRESSURE-PHOTO-LOC",
+        "T-PRESSURE-PHOTO-ACCESS",
+        "T-PRESSURE-PHOTO-ACTION",
+        "T-PRESSURE-PHOTO-DETAIL1",
+        "H-PRESSURE-PHOTO-LOC",
+        "H-PRESSURE-PHOTO-ACCESS",
+        "H-PRESSURE-PHOTO-ACTION",
+        "H-PRESSURE-PHOTO-DETAIL1",
+        "T-TPMS-PHOTO-LOC",
+        "T-TPMS-PHOTO-ACCESS",
+        "T-TPMS-PHOTO-ACTION",
+        "T-TPMS-PHOTO-DETAIL1",
+        "T-TPMS-PHOTO-DETAIL2",
+        "H-TPMS-PHOTO-LOC",
+        "H-TPMS-PHOTO-ACCESS",
+        "H-TPMS-PHOTO-ACTION",
+        "H-TPMS-PHOTO-COLOR-MENU",
+        "H-TPMS-PHOTO-DISPLAY-MENU",
+        "H-TPMS-PHOTO-DETAIL1",
+        "H-TPMS-PHOTO-DETAIL2"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-PRESSURE",
+        "H-TPMS",
+        "T-PRESSURE",
+        "T-TPMS"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-PRESSURE-PHOTO-LOC",
+        "T-PRESSURE-PHOTO-ACCESS",
+        "T-PRESSURE-PHOTO-ACTION",
+        "T-PRESSURE-PHOTO-DETAIL1",
+        "H-PRESSURE-PHOTO-LOC",
+        "H-PRESSURE-PHOTO-ACCESS",
+        "H-PRESSURE-PHOTO-ACTION",
+        "H-PRESSURE-PHOTO-DETAIL1",
+        "T-TPMS-PHOTO-LOC",
+        "T-TPMS-PHOTO-ACCESS",
+        "T-TPMS-PHOTO-ACTION",
+        "T-TPMS-PHOTO-DETAIL1",
+        "T-TPMS-PHOTO-DETAIL2",
+        "H-TPMS-PHOTO-LOC",
+        "H-TPMS-PHOTO-ACCESS",
+        "H-TPMS-PHOTO-ACTION",
+        "H-TPMS-PHOTO-COLOR-MENU",
+        "H-TPMS-PHOTO-DISPLAY-MENU",
+        "H-TPMS-PHOTO-DETAIL1",
+        "H-TPMS-PHOTO-DETAIL2"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-PRESSURE-PHOTO-DETAIL1",
+          "gap": "SE trim example, not LE; do not copy tire size or PSI. Actual owner placard needed to confirm targets."
+        },
+        {
+          "requirement_id": "H-PRESSURE-PHOTO-DETAIL1",
+          "gap": "Gauge portion is generic; still need actual door placard photo. Gauge in bar; use correct units and verified cold targets; cold status not visually established."
+        },
+        {
+          "requirement_id": "T-TPMS-PHOTO-LOC",
+          "gap": "2019 donor, not exact year; TPWS submenu not open and left control partly cropped. Supplement only, no fitment claim."
+        },
+        {
+          "requirement_id": "T-TPMS-PHOTO-ACCESS",
+          "gap": "2019 donor, not exact year; TPWS submenu not open and left control partly cropped. Supplement only, no fitment claim."
+        },
+        {
+          "requirement_id": "T-TPMS-PHOTO-ACTION",
+          "gap": "Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed."
+        },
+        {
+          "requirement_id": "T-TPMS-PHOTO-DETAIL1",
+          "gap": "Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed."
+        },
+        {
+          "requirement_id": "T-TPMS-PHOTO-DETAIL2",
+          "gap": "Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed."
+        },
+        {
+          "requirement_id": "H-TPMS-PHOTO-LOC",
+          "gap": "Manufacturer screen illustrations; no actual initiation confirmation shown; return to menu is not proof that drive-cycle calibration has finished."
+        },
+        {
+          "requirement_id": "H-TPMS-PHOTO-ACCESS",
+          "gap": "2019 Canadian example; matches menu shown in US 2021 guide, but exact market/configuration and full initiation sequence not established; supplement only."
+        },
+        {
+          "requirement_id": "H-TPMS-PHOTO-ACTION",
+          "gap": "Manufacturer screen illustrations; no actual initiation confirmation shown; return to menu is not proof that drive-cycle calibration has finished."
+        },
+        {
+          "requirement_id": "H-TPMS-PHOTO-COLOR-MENU",
+          "gap": "Manufacturer screen illustrations, not photographs; no actual Calibration Started screen depicted, trim must be confirmed."
+        },
+        {
+          "requirement_id": "H-TPMS-PHOTO-DISPLAY-MENU",
+          "gap": "2019 Canadian example; matches menu shown in US 2021 guide, but exact market/configuration and full initiation sequence not established; supplement only."
+        },
+        {
+          "requirement_id": "H-TPMS-PHOTO-DETAIL1",
+          "gap": "2019 Canadian example; matches menu shown in US 2021 guide, but exact market/configuration and full initiation sequence not established; supplement only."
+        },
+        {
+          "requirement_id": "H-TPMS-PHOTO-DETAIL2",
+          "gap": "Manufacturer screen illustrations; no actual initiation confirmation shown; return to menu is not proof that drive-cycle calibration has finished."
+        }
+      ]
+    },
+    {
+      "id": "PB004",
+      "title": "Grounded wheels and tire pressure systems — WHEEL-NUT",
+      "mechanical_batch_id": "B02",
+      "requirement_ids": [
+        "T-WHEEL-NUT-PHOTO-LOC",
+        "T-WHEEL-NUT-PHOTO-ACTION"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid"
+      ],
+      "operation_ids": [
+        "T-WHEEL-NUT"
+      ],
+      "priority": "P2",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-WHEEL-NUT-PHOTO-LOC",
+        "T-WHEEL-NUT-PHOTO-ACTION"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-WHEEL-NUT-PHOTO-LOC",
+          "gap": "Generic steel wheel example; not Toyota nut style or actual torque tool verification. Pair with grounded wrench photo; use verified vehicle torque."
+        }
+      ]
+    },
+    {
+      "id": "PB005",
+      "title": "Air filtration and hybrid cooling intake — AIR-FILTER, AIR-FILTER-INSPECT",
+      "mechanical_batch_id": "B01",
+      "requirement_ids": [
+        "T-AIR-FILTER-PHOTO-LOC",
+        "T-AIR-FILTER-PHOTO-ACCESS",
+        "T-AIR-FILTER-PHOTO-OK",
+        "T-AIR-FILTER-PHOTO-WARN",
+        "T-AIR-FILTER-PHOTO-BAD",
+        "T-AIR-FILTER-PHOTO-DETAIL1",
+        "T-AIR-FILTER-PHOTO-DETAIL2",
+        "H-AIR-FILTER-PHOTO-LOC",
+        "H-AIR-FILTER-PHOTO-ACCESS",
+        "H-AIR-FILTER-PHOTO-OK",
+        "H-AIR-FILTER-PHOTO-WARN",
+        "H-AIR-FILTER-PHOTO-BAD",
+        "H-AIR-FILTER-PHOTO-DETAIL1",
+        "H-AIR-FILTER-PHOTO-DETAIL2",
+        "T-AIR-FILTER-INSPECT-PHOTO-DETAIL1",
+        "T-AIR-FILTER-INSPECT-PHOTO-DETAIL2"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-AIR-FILTER",
+        "T-AIR-FILTER",
+        "T-AIR-FILTER-INSPECT"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-AIR-FILTER-PHOTO-LOC",
+        "T-AIR-FILTER-PHOTO-ACCESS",
+        "T-AIR-FILTER-PHOTO-OK",
+        "T-AIR-FILTER-PHOTO-WARN",
+        "T-AIR-FILTER-PHOTO-BAD",
+        "T-AIR-FILTER-PHOTO-DETAIL1",
+        "T-AIR-FILTER-PHOTO-DETAIL2",
+        "H-AIR-FILTER-PHOTO-LOC",
+        "H-AIR-FILTER-PHOTO-ACCESS",
+        "H-AIR-FILTER-PHOTO-OK",
+        "H-AIR-FILTER-PHOTO-WARN",
+        "H-AIR-FILTER-PHOTO-BAD",
+        "H-AIR-FILTER-PHOTO-DETAIL1",
+        "H-AIR-FILTER-PHOTO-DETAIL2",
+        "T-AIR-FILTER-INSPECT-PHOTO-DETAIL1",
+        "T-AIR-FILTER-INSPECT-PHOTO-DETAIL2"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-AIR-FILTER-PHOTO-LOC",
+          "gap": "Airbox partly cropped, clamps/guides and seating not shown; find closer exact view before marking full location/access coverage."
+        },
+        {
+          "requirement_id": "T-AIR-FILTER-PHOTO-ACCESS",
+          "gap": "A25A-FKS gasoline engine, not A25A-FXS. Generic clip technique only; do not use to identify exact location or all clips."
+        },
+        {
+          "requirement_id": "T-AIR-FILTER-PHOTO-DETAIL1",
+          "gap": "A25A-FKS gasoline engine, not A25A-FXS. Generic clip technique only; do not use to identify exact location or all clips."
+        },
+        {
+          "requirement_id": "T-AIR-FILTER-PHOTO-DETAIL2",
+          "gap": "Image shows airbox beside conventional underhood 12V battery; hybrid fitment not established. Do not use as exact hybrid procedure."
+        },
+        {
+          "requirement_id": "H-AIR-FILTER-PHOTO-LOC",
+          "gap": "No all-four-fasteners view or complete perimeter view. Confirm exact engine against mechanical record."
+        },
+        {
+          "requirement_id": "H-AIR-FILTER-PHOTO-ACCESS",
+          "gap": "No all-four-fasteners view or complete perimeter view. Confirm exact engine against mechanical record."
+        },
+        {
+          "requirement_id": "H-AIR-FILTER-PHOTO-DETAIL1",
+          "gap": "Hands obscure socket contact and remaining screw positions; paired with screw close-up. Guide specifies 8 mm; confirm retainer fit."
+        },
+        {
+          "requirement_id": "H-AIR-FILTER-PHOTO-DETAIL2",
+          "gap": "No all-four-fasteners view or complete perimeter view. Confirm exact engine against mechanical record."
+        },
+        {
+          "requirement_id": "T-AIR-FILTER-INSPECT-PHOTO-DETAIL1",
+          "gap": "GM labels this moisture damage; the image alone cannot establish moisture source or oil contamination on an owner vehicle."
+        },
+        {
+          "requirement_id": "T-AIR-FILTER-INSPECT-PHOTO-DETAIL2",
+          "gap": "Text supports compressed-air cleaning for applicable OEM element; actual direction illustration not inspected. Do not generalize to aftermarket or Honda elements."
+        }
+      ]
+    },
+    {
+      "id": "PB006",
+      "title": "Air filtration and hybrid cooling intake — CABIN-FILTER, HV-INTAKE",
+      "mechanical_batch_id": "B01",
+      "requirement_ids": [
+        "T-CABIN-FILTER-PHOTO-LOC",
+        "T-CABIN-FILTER-PHOTO-ACCESS",
+        "T-CABIN-FILTER-PHOTO-OK",
+        "T-CABIN-FILTER-PHOTO-WARN",
+        "T-CABIN-FILTER-PHOTO-BAD",
+        "T-CABIN-FILTER-PHOTO-ACTION",
+        "T-CABIN-FILTER-PHOTO-DETAIL1",
+        "T-CABIN-FILTER-PHOTO-DETAIL2",
+        "H-CABIN-FILTER-PHOTO-LOC",
+        "H-CABIN-FILTER-PHOTO-ACCESS",
+        "H-CABIN-FILTER-PHOTO-OK",
+        "H-CABIN-FILTER-PHOTO-WARN",
+        "H-CABIN-FILTER-PHOTO-BAD",
+        "H-CABIN-FILTER-PHOTO-ACTION",
+        "H-CABIN-FILTER-PHOTO-DETAIL1",
+        "H-CABIN-FILTER-PHOTO-DETAIL2",
+        "T-HV-INTAKE-PHOTO-DETAIL1",
+        "T-HV-INTAKE-PHOTO-DETAIL2"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-CABIN-FILTER",
+        "T-CABIN-FILTER",
+        "T-HV-INTAKE"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-CABIN-FILTER-PHOTO-LOC",
+        "T-CABIN-FILTER-PHOTO-ACCESS",
+        "T-CABIN-FILTER-PHOTO-OK",
+        "T-CABIN-FILTER-PHOTO-WARN",
+        "T-CABIN-FILTER-PHOTO-BAD",
+        "T-CABIN-FILTER-PHOTO-ACTION",
+        "T-CABIN-FILTER-PHOTO-DETAIL1",
+        "T-CABIN-FILTER-PHOTO-DETAIL2",
+        "H-CABIN-FILTER-PHOTO-LOC",
+        "H-CABIN-FILTER-PHOTO-ACCESS",
+        "H-CABIN-FILTER-PHOTO-OK",
+        "H-CABIN-FILTER-PHOTO-WARN",
+        "H-CABIN-FILTER-PHOTO-BAD",
+        "H-CABIN-FILTER-PHOTO-ACTION",
+        "H-CABIN-FILTER-PHOTO-DETAIL1",
+        "H-CABIN-FILTER-PHOTO-DETAIL2",
+        "T-HV-INTAKE-PHOTO-DETAIL1",
+        "T-HV-INTAKE-PHOTO-DETAIL2"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-CABIN-FILTER-PHOTO-LOC",
+          "gap": "Factory diagram not photograph; actual withdrawal photo remains a candidate."
+        },
+        {
+          "requirement_id": "T-CABIN-FILTER-PHOTO-ACTION",
+          "gap": "Factory diagram not photograph; actual withdrawal photo remains a candidate."
+        },
+        {
+          "requirement_id": "T-CABIN-FILTER-PHOTO-DETAIL1",
+          "gap": "Factory diagram not photograph; actual withdrawal photo remains a candidate."
+        },
+        {
+          "requirement_id": "T-CABIN-FILTER-PHOTO-DETAIL2",
+          "gap": "Factory diagram; aftermarket AIR FLOW arrow is not the same as UP."
+        },
+        {
+          "requirement_id": "H-CABIN-FILTER-PHOTO-DETAIL1",
+          "gap": "Damper and exact stops not visible."
+        },
+        {
+          "requirement_id": "H-CABIN-FILTER-PHOTO-DETAIL2",
+          "gap": "Cover UP marking is not filter AIR FLOW marking; do not confuse."
+        },
+        {
+          "requirement_id": "T-HV-INTAKE-PHOTO-DETAIL1",
+          "gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it."
+        },
+        {
+          "requirement_id": "T-HV-INTAKE-PHOTO-DETAIL2",
+          "gap": "Different hybrid model and removed cover; generic illustration of dust buildup, not Camry access instructions."
+        }
+      ]
+    },
+    {
+      "id": "PB007",
+      "title": "Air filtration and hybrid cooling intake — HV-CLEAN",
+      "mechanical_batch_id": "B01",
+      "requirement_ids": [
+        "T-HV-CLEAN-PHOTO-LOC",
+        "T-HV-CLEAN-PHOTO-ACCESS",
+        "T-HV-CLEAN-PHOTO-OK",
+        "T-HV-CLEAN-PHOTO-WARN",
+        "T-HV-CLEAN-PHOTO-BAD",
+        "T-HV-CLEAN-PHOTO-ACTION",
+        "T-HV-CLEAN-PHOTO-CLIP",
+        "T-HV-CLEAN-PHOTO-CLAWS",
+        "T-HV-CLEAN-PHOTO-REINSTALL",
+        "T-HV-CLEAN-PHOTO-KEEP-OUT",
+        "T-HV-CLEAN-PHOTO-DETAIL1",
+        "T-HV-CLEAN-PHOTO-DETAIL2",
+        "T-HV-CLEAN-PHOTO-DETAIL3"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid"
+      ],
+      "operation_ids": [
+        "T-HV-CLEAN",
+        "T-HV-INTAKE"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-HV-CLEAN-PHOTO-LOC",
+        "T-HV-CLEAN-PHOTO-ACCESS",
+        "T-HV-CLEAN-PHOTO-OK",
+        "T-HV-CLEAN-PHOTO-WARN",
+        "T-HV-CLEAN-PHOTO-BAD",
+        "T-HV-CLEAN-PHOTO-ACTION",
+        "T-HV-CLEAN-PHOTO-CLIP",
+        "T-HV-CLEAN-PHOTO-CLAWS",
+        "T-HV-CLEAN-PHOTO-REINSTALL",
+        "T-HV-CLEAN-PHOTO-KEEP-OUT",
+        "T-HV-CLEAN-PHOTO-DETAIL1",
+        "T-HV-CLEAN-PHOTO-DETAIL2",
+        "T-HV-CLEAN-PHOTO-DETAIL3"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-HV-CLEAN-PHOTO-LOC",
+          "gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it."
+        },
+        {
+          "requirement_id": "T-HV-CLEAN-PHOTO-ACCESS",
+          "gap": "No real photograph of tabs or actual cover. Owner procedure only; no access to HV components."
+        },
+        {
+          "requirement_id": "T-HV-CLEAN-PHOTO-BAD",
+          "gap": "Different filter shape; generic clogging condition only, does not prove permanent restriction after cleaning."
+        },
+        {
+          "requirement_id": "T-HV-CLEAN-PHOTO-ACTION",
+          "gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it."
+        },
+        {
+          "requirement_id": "T-HV-CLEAN-PHOTO-CLIP",
+          "gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it."
+        },
+        {
+          "requirement_id": "T-HV-CLEAN-PHOTO-CLAWS",
+          "gap": "No real photograph of tabs or actual cover. Owner procedure only; no access to HV components."
+        },
+        {
+          "requirement_id": "T-HV-CLEAN-PHOTO-REINSTALL",
+          "gap": "Factory diagram only. No real photo of installed filter."
+        },
+        {
+          "requirement_id": "T-HV-CLEAN-PHOTO-KEEP-OUT",
+          "gap": "Manufacturer warning diagram, not a photograph. Do not touch or access service plug; do not request owner photos with cover removed."
+        },
+        {
+          "requirement_id": "T-HV-CLEAN-PHOTO-DETAIL1",
+          "gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it."
+        },
+        {
+          "requirement_id": "T-HV-CLEAN-PHOTO-DETAIL2",
+          "gap": "Factory diagram only. No real photo of installed filter."
+        },
+        {
+          "requirement_id": "T-HV-CLEAN-PHOTO-DETAIL3",
+          "gap": "Other Toyota hybrid, different media and geometry; do not use color as sole criterion. No Camry-specific fitment."
+        }
+      ]
+    },
+    {
+      "id": "PB008",
+      "title": "Lifting, wheel rotation and wheel fastening — LIFT",
+      "mechanical_batch_id": "B03",
+      "requirement_ids": [
+        "T-LIFT-PHOTO-LOC",
+        "T-LIFT-PHOTO-ACCESS",
+        "T-LIFT-PHOTO-ACTION",
+        "T-LIFT-PHOTO-FRONT",
+        "T-LIFT-PHOTO-REAR",
+        "T-LIFT-PHOTO-STAND",
+        "T-LIFT-PHOTO-FRONT-CENTER",
+        "T-LIFT-PHOTO-REAR-CENTER",
+        "T-LIFT-PHOTO-SIDE-STANDS",
+        "T-LIFT-PHOTO-DETAIL1",
+        "T-LIFT-PHOTO-DETAIL2",
+        "T-LIFT-PHOTO-DETAIL3",
+        "H-LIFT-PHOTO-LOC",
+        "H-LIFT-PHOTO-ACCESS",
+        "H-LIFT-PHOTO-ACTION",
+        "H-LIFT-PHOTO-FRONT",
+        "H-LIFT-PHOTO-REAR",
+        "H-LIFT-PHOTO-STAND",
+        "H-LIFT-PHOTO-DETAIL1",
+        "H-LIFT-PHOTO-DETAIL2"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-LIFT",
+        "T-LIFT"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-LIFT-PHOTO-LOC",
+        "T-LIFT-PHOTO-ACCESS",
+        "T-LIFT-PHOTO-ACTION",
+        "T-LIFT-PHOTO-FRONT",
+        "T-LIFT-PHOTO-REAR",
+        "T-LIFT-PHOTO-STAND",
+        "T-LIFT-PHOTO-FRONT-CENTER",
+        "T-LIFT-PHOTO-REAR-CENTER",
+        "T-LIFT-PHOTO-SIDE-STANDS",
+        "T-LIFT-PHOTO-DETAIL1",
+        "T-LIFT-PHOTO-DETAIL2",
+        "T-LIFT-PHOTO-DETAIL3",
+        "H-LIFT-PHOTO-LOC",
+        "H-LIFT-PHOTO-ACCESS",
+        "H-LIFT-PHOTO-ACTION",
+        "H-LIFT-PHOTO-FRONT",
+        "H-LIFT-PHOTO-REAR",
+        "H-LIFT-PHOTO-STAND",
+        "H-LIFT-PHOTO-DETAIL1",
+        "H-LIFT-PHOTO-DETAIL2"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-LIFT-PHOTO-LOC",
+          "gap": "Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points."
+        },
+        {
+          "requirement_id": "T-LIFT-PHOTO-ACCESS",
+          "gap": "Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points."
+        },
+        {
+          "requirement_id": "T-LIFT-PHOTO-ACTION",
+          "gap": "Manufacturer diagram, not actual underbody photo."
+        },
+        {
+          "requirement_id": "T-LIFT-PHOTO-FRONT",
+          "gap": "Manufacturer diagram, not actual underbody photo."
+        },
+        {
+          "requirement_id": "T-LIFT-PHOTO-REAR",
+          "gap": "Manufacturer diagram, not actual underbody photo."
+        },
+        {
+          "requirement_id": "T-LIFT-PHOTO-STAND",
+          "gap": "No real stand or chock placement photo; use rated attachment and factory positions on level ground."
+        },
+        {
+          "requirement_id": "T-LIFT-PHOTO-FRONT-CENTER",
+          "gap": "Manufacturer diagram, not actual underbody photo."
+        },
+        {
+          "requirement_id": "T-LIFT-PHOTO-REAR-CENTER",
+          "gap": "Manufacturer diagram, not actual underbody photo."
+        },
+        {
+          "requirement_id": "T-LIFT-PHOTO-SIDE-STANDS",
+          "gap": "No real stand or chock placement photo; use rated attachment and factory positions on level ground."
+        },
+        {
+          "requirement_id": "T-LIFT-PHOTO-DETAIL1",
+          "gap": "Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points."
+        },
+        {
+          "requirement_id": "T-LIFT-PHOTO-DETAIL2",
+          "gap": "Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points."
+        },
+        {
+          "requirement_id": "T-LIFT-PHOTO-DETAIL3",
+          "gap": "Generic chock placement only; not an approved jack stand attachment or proof ground is level."
+        },
+        {
+          "requirement_id": "H-LIFT-PHOTO-LOC",
+          "gap": "Professional lift illustration; not an actual stand saddle or central jack photo. Bulletin lists AWD EX/EX-L/SE/Touring; owner trim unknown."
+        },
+        {
+          "requirement_id": "H-LIFT-PHOTO-ACCESS",
+          "gap": "Professional lift illustration; not an actual stand saddle or central jack photo. Bulletin lists AWD EX/EX-L/SE/Touring; owner trim unknown."
+        },
+        {
+          "requirement_id": "H-LIFT-PHOTO-ACTION",
+          "gap": "Generic chock placement only; not an approved jack stand attachment or proof ground is level."
+        },
+        {
+          "requirement_id": "H-LIFT-PHOTO-FRONT",
+          "gap": "Relevant generation video, frames not inspected. Factory GHH428400 and GHH428399 remain controlling; do not infer central jacking point from differential."
+        },
+        {
+          "requirement_id": "H-LIFT-PHOTO-REAR",
+          "gap": "Relevant generation video, frames not inspected. Factory GHH428400 and GHH428399 remain controlling; do not infer central jacking point from differential."
+        },
+        {
+          "requirement_id": "H-LIFT-PHOTO-STAND",
+          "gap": "Professional lift illustration; not an actual stand saddle or central jack photo. Bulletin lists AWD EX/EX-L/SE/Touring; owner trim unknown."
+        },
+        {
+          "requirement_id": "H-LIFT-PHOTO-DETAIL1",
+          "gap": "Relevant generation video, frames not inspected. Factory GHH428400 and GHH428399 remain controlling; do not infer central jacking point from differential."
+        },
+        {
+          "requirement_id": "H-LIFT-PHOTO-DETAIL2",
+          "gap": "Professional lift illustration; not an actual stand saddle or central jack photo. Bulletin lists AWD EX/EX-L/SE/Touring; owner trim unknown."
+        }
+      ]
+    },
+    {
+      "id": "PB009",
+      "title": "Lifting, wheel rotation and wheel fastening — ROTATE",
+      "mechanical_batch_id": "B03",
+      "requirement_ids": [
+        "T-ROTATE-PHOTO-ACTION",
+        "T-ROTATE-PHOTO-DETAIL1",
+        "T-ROTATE-PHOTO-DETAIL2",
+        "H-ROTATE-PHOTO-ACTION",
+        "H-ROTATE-PHOTO-DETAIL1",
+        "H-ROTATE-PHOTO-DETAIL2"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-ROTATE",
+        "T-ROTATE"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-ROTATE-PHOTO-ACTION",
+        "T-ROTATE-PHOTO-DETAIL1",
+        "T-ROTATE-PHOTO-DETAIL2",
+        "H-ROTATE-PHOTO-ACTION",
+        "H-ROTATE-PHOTO-DETAIL1",
+        "H-ROTATE-PHOTO-DETAIL2"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-ROTATE-PHOTO-ACTION",
+          "gap": "Torque setting and tool calibration not visible; no OEM wheel seat identification."
+        },
+        {
+          "requirement_id": "T-ROTATE-PHOTO-DETAIL1",
+          "gap": "Diagram only, exactly the specified rotation pattern; no photo needed to demonstrate arrows."
+        },
+        {
+          "requirement_id": "T-ROTATE-PHOTO-DETAIL2",
+          "gap": "Torque setting and tool calibration not visible; no OEM wheel seat identification."
+        },
+        {
+          "requirement_id": "H-ROTATE-PHOTO-ACTION",
+          "gap": "Torque setting and tool calibration not visible; no OEM wheel seat identification."
+        },
+        {
+          "requirement_id": "H-ROTATE-PHOTO-DETAIL1",
+          "gap": "Source page does not establish exact manual edition; corroborated by baseline and 2021 gas manual printed p603, https://www.manualslib.com/manual/3105665/Honda-Cr-V-2021.html?page=605. Diagram only."
+        },
+        {
+          "requirement_id": "H-ROTATE-PHOTO-DETAIL2",
+          "gap": "Source page does not establish exact manual edition; corroborated by baseline and 2021 gas manual printed p603, https://www.manualslib.com/manual/3105665/Honda-Cr-V-2021.html?page=605. Diagram only."
+        }
+      ]
+    },
+    {
+      "id": "PB010",
+      "title": "Brake friction inspection and brake hardware — PADS",
+      "mechanical_batch_id": "B04",
+      "requirement_ids": [
+        "T-PADS-PHOTO-LOC",
+        "T-PADS-PHOTO-ACCESS",
+        "T-PADS-PHOTO-OK",
+        "T-PADS-PHOTO-WARN",
+        "T-PADS-PHOTO-BAD",
+        "T-PADS-PHOTO-ACTION",
+        "T-PADS-PHOTO-INNER",
+        "T-PADS-PHOTO-OUTER",
+        "T-PADS-PHOTO-TAPER",
+        "H-PADS-PHOTO-LOC",
+        "H-PADS-PHOTO-ACCESS",
+        "H-PADS-PHOTO-OK",
+        "H-PADS-PHOTO-WARN",
+        "H-PADS-PHOTO-BAD",
+        "H-PADS-PHOTO-ACTION",
+        "H-PADS-PHOTO-INNER",
+        "H-PADS-PHOTO-OUTER",
+        "H-PADS-PHOTO-TAPER"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-PADS",
+        "H-ROTORS",
+        "T-BRAKE-MEASURE",
+        "T-PADS",
+        "T-ROTORS"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-PADS-PHOTO-LOC",
+        "T-PADS-PHOTO-ACCESS",
+        "T-PADS-PHOTO-OK",
+        "T-PADS-PHOTO-WARN",
+        "T-PADS-PHOTO-BAD",
+        "T-PADS-PHOTO-ACTION",
+        "T-PADS-PHOTO-INNER",
+        "T-PADS-PHOTO-OUTER",
+        "T-PADS-PHOTO-TAPER",
+        "H-PADS-PHOTO-LOC",
+        "H-PADS-PHOTO-ACCESS",
+        "H-PADS-PHOTO-OK",
+        "H-PADS-PHOTO-WARN",
+        "H-PADS-PHOTO-BAD",
+        "H-PADS-PHOTO-ACTION",
+        "H-PADS-PHOTO-INNER",
+        "H-PADS-PHOTO-OUTER",
+        "H-PADS-PHOTO-TAPER"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-PADS-PHOTO-LOC",
+          "gap": "Front orientation shown, exact donor caliper/market and rear wheel-off access not verified; owner photographs at routine rotation."
+        },
+        {
+          "requirement_id": "T-PADS-PHOTO-ACCESS",
+          "gap": "Front orientation shown, exact donor caliper/market and rear wheel-off access not verified; owner photographs at routine rotation."
+        },
+        {
+          "requirement_id": "T-PADS-PHOTO-INNER",
+          "gap": "Inboard pad orientation shown by removed-pad photo, but installed inboard lining contact not clearly visible; do not infer hidden pad reading."
+        },
+        {
+          "requirement_id": "T-PADS-PHOTO-OUTER",
+          "gap": "Generic wheel-side gauge technique shown, but tip contact partly obscured and exact caliper inspection opening not confirmed. User permits generic measurement; retain as partial until clear contact or actual vehicle photo."
+        },
+        {
+          "requirement_id": "H-PADS-PHOTO-LOC",
+          "gap": "Front orientation shown, exact donor caliper/market and rear wheel-off access not verified; owner photographs at routine rotation."
+        },
+        {
+          "requirement_id": "H-PADS-PHOTO-ACCESS",
+          "gap": "Front orientation shown, exact donor caliper/market and rear wheel-off access not verified; owner photographs at routine rotation."
+        },
+        {
+          "requirement_id": "H-PADS-PHOTO-INNER",
+          "gap": "Inboard pad orientation shown by removed-pad photo, but installed inboard lining contact not clearly visible; do not infer hidden pad reading."
+        },
+        {
+          "requirement_id": "H-PADS-PHOTO-OUTER",
+          "gap": "Generic wheel-side gauge technique shown, but tip contact partly obscured and exact caliper inspection opening not confirmed. User permits generic measurement; retain as partial until clear contact or actual vehicle photo."
+        }
+      ]
+    },
+    {
+      "id": "PB011",
+      "title": "Brake friction inspection and brake hardware — ROTORS",
+      "mechanical_batch_id": "B04",
+      "requirement_ids": [
+        "T-ROTORS-PHOTO-LOC",
+        "T-ROTORS-PHOTO-ACCESS",
+        "T-ROTORS-PHOTO-OK",
+        "T-ROTORS-PHOTO-WARN",
+        "T-ROTORS-PHOTO-BAD",
+        "T-ROTORS-PHOTO-ACTION",
+        "T-ROTORS-PHOTO-DISC-MIC",
+        "T-ROTORS-PHOTO-RUNOUT",
+        "T-ROTORS-PHOTO-PIT",
+        "H-ROTORS-PHOTO-LOC",
+        "H-ROTORS-PHOTO-ACCESS",
+        "H-ROTORS-PHOTO-OK",
+        "H-ROTORS-PHOTO-WARN",
+        "H-ROTORS-PHOTO-BAD",
+        "H-ROTORS-PHOTO-ACTION",
+        "H-ROTORS-PHOTO-DISC-MIC",
+        "H-ROTORS-PHOTO-RUNOUT"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-PADS",
+        "H-ROTORS",
+        "T-BRAKE-MEASURE",
+        "T-PADS",
+        "T-ROTORS"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-ROTORS-PHOTO-LOC",
+        "T-ROTORS-PHOTO-ACCESS",
+        "T-ROTORS-PHOTO-OK",
+        "T-ROTORS-PHOTO-WARN",
+        "T-ROTORS-PHOTO-BAD",
+        "T-ROTORS-PHOTO-ACTION",
+        "T-ROTORS-PHOTO-DISC-MIC",
+        "T-ROTORS-PHOTO-RUNOUT",
+        "T-ROTORS-PHOTO-PIT",
+        "H-ROTORS-PHOTO-LOC",
+        "H-ROTORS-PHOTO-ACCESS",
+        "H-ROTORS-PHOTO-OK",
+        "H-ROTORS-PHOTO-WARN",
+        "H-ROTORS-PHOTO-BAD",
+        "H-ROTORS-PHOTO-ACTION",
+        "H-ROTORS-PHOTO-DISC-MIC",
+        "H-ROTORS-PHOTO-RUNOUT"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-ROTORS-PHOTO-LOC",
+          "gap": "Wheel-off front rotor shown but donor assembly and rear access not verified; owner can capture actual wheel-off views at routine rotation."
+        },
+        {
+          "requirement_id": "T-ROTORS-PHOTO-ACCESS",
+          "gap": "Wheel-off front rotor shown but donor assembly and rear access not verified; owner can capture actual wheel-off views at routine rotation."
+        },
+        {
+          "requirement_id": "T-ROTORS-PHOTO-RUNOUT",
+          "gap": "Actual generic dial gauge and manufacturer setup diagram found. Exact vehicle photo of fixture, torque and 10 mm inset not verified. Refer to mechanical record; professional measurement only."
+        },
+        {
+          "requirement_id": "T-ROTORS-PHOTO-PIT",
+          "gap": "Rust and documented pitting/spotting photos available; cannot independently verify that rust clears, quantify pitting depth, or show both faces of the same exact rotor."
+        },
+        {
+          "requirement_id": "H-ROTORS-PHOTO-LOC",
+          "gap": "Wheel-off front rotor shown but donor assembly and rear access not verified; owner can capture actual wheel-off views at routine rotation."
+        },
+        {
+          "requirement_id": "H-ROTORS-PHOTO-ACCESS",
+          "gap": "Wheel-off front rotor shown but donor assembly and rear access not verified; owner can capture actual wheel-off views at routine rotation."
+        },
+        {
+          "requirement_id": "H-ROTORS-PHOTO-DISC-MIC",
+          "gap": "Real micrometer action plus older Honda eight-point layout diagram; exact 2021 assembly photograph not verified. Technique transfers, use H-ROTORS procedure for measurement."
+        },
+        {
+          "requirement_id": "H-ROTORS-PHOTO-RUNOUT",
+          "gap": "Actual generic dial gauge and manufacturer setup diagram found. Exact vehicle photo of fixture, torque and 10 mm inset not verified. Refer to mechanical record; professional measurement only."
+        }
+      ]
+    },
+    {
+      "id": "PB012",
+      "title": "Brake friction inspection and brake hardware — CALIPER",
+      "mechanical_batch_id": "B04",
+      "requirement_ids": [
+        "T-CALIPER-PHOTO-LOC",
+        "T-CALIPER-PHOTO-ACCESS",
+        "T-CALIPER-PHOTO-OK",
+        "T-CALIPER-PHOTO-WARN",
+        "T-CALIPER-PHOTO-BAD",
+        "T-CALIPER-PHOTO-INNER",
+        "T-CALIPER-PHOTO-DETAIL1",
+        "H-CALIPER-PHOTO-LOC",
+        "H-CALIPER-PHOTO-ACCESS",
+        "H-CALIPER-PHOTO-OK",
+        "H-CALIPER-PHOTO-WARN",
+        "H-CALIPER-PHOTO-BAD",
+        "H-CALIPER-PHOTO-INNER",
+        "H-CALIPER-PHOTO-BOOT",
+        "H-CALIPER-PHOTO-EPB"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-CALIPER",
+        "T-CALIPER"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-CALIPER-PHOTO-LOC",
+        "T-CALIPER-PHOTO-ACCESS",
+        "T-CALIPER-PHOTO-OK",
+        "T-CALIPER-PHOTO-WARN",
+        "T-CALIPER-PHOTO-BAD",
+        "T-CALIPER-PHOTO-INNER",
+        "T-CALIPER-PHOTO-DETAIL1",
+        "H-CALIPER-PHOTO-LOC",
+        "H-CALIPER-PHOTO-ACCESS",
+        "H-CALIPER-PHOTO-OK",
+        "H-CALIPER-PHOTO-WARN",
+        "H-CALIPER-PHOTO-BAD",
+        "H-CALIPER-PHOTO-INNER",
+        "H-CALIPER-PHOTO-BOOT",
+        "H-CALIPER-PHOTO-EPB"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-CALIPER-PHOTO-LOC",
+          "gap": "Front wheel-off view and removed rear part available, exact installed front/rear assembly not established."
+        },
+        {
+          "requirement_id": "T-CALIPER-PHOTO-ACCESS",
+          "gap": "Wheel-off front orientation shown; exact safe rear access view missing."
+        },
+        {
+          "requirement_id": "T-CALIPER-PHOTO-INNER",
+          "gap": "Removed inner pad orientation only; exact installed inboard friction surface not shown."
+        },
+        {
+          "requirement_id": "T-CALIPER-PHOTO-DETAIL1",
+          "gap": "Separate general boot, hose junction and removed rear caliper views; exact installed junction and housing not shown."
+        },
+        {
+          "requirement_id": "H-CALIPER-PHOTO-LOC",
+          "gap": "Front wheel-off view and removed rear part available, exact installed front/rear assembly not established."
+        },
+        {
+          "requirement_id": "H-CALIPER-PHOTO-ACCESS",
+          "gap": "Wheel-off front orientation shown; exact safe rear access view missing."
+        },
+        {
+          "requirement_id": "H-CALIPER-PHOTO-INNER",
+          "gap": "Removed inner pad orientation only; exact installed inboard friction surface not shown."
+        },
+        {
+          "requirement_id": "H-CALIPER-PHOTO-BOOT",
+          "gap": "Generic intact slider bellows and removed rear assembly shown; installed front/rear piston dust boots not confirmed."
+        },
+        {
+          "requirement_id": "H-CALIPER-PHOTO-EPB",
+          "gap": "Rear motor visible on removed part; installed connector/loom routing and donor fitment unresolved."
+        }
+      ]
+    },
+    {
+      "id": "PB013",
+      "title": "Brake friction inspection and brake hardware — BRAKE-MEASURE",
+      "mechanical_batch_id": "B04",
+      "requirement_ids": [
+        "T-BRAKE-MEASURE-PHOTO-LOC",
+        "T-BRAKE-MEASURE-PHOTO-ACCESS",
+        "T-BRAKE-MEASURE-PHOTO-OK",
+        "T-BRAKE-MEASURE-PHOTO-WARN",
+        "T-BRAKE-MEASURE-PHOTO-BAD",
+        "T-BRAKE-MEASURE-PHOTO-ACTION",
+        "T-BRAKE-MEASURE-PHOTO-RUNOUT-GAUGE"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid"
+      ],
+      "operation_ids": [
+        "T-BRAKE-MEASURE"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-BRAKE-MEASURE-PHOTO-LOC",
+        "T-BRAKE-MEASURE-PHOTO-ACCESS",
+        "T-BRAKE-MEASURE-PHOTO-OK",
+        "T-BRAKE-MEASURE-PHOTO-WARN",
+        "T-BRAKE-MEASURE-PHOTO-BAD",
+        "T-BRAKE-MEASURE-PHOTO-ACTION",
+        "T-BRAKE-MEASURE-PHOTO-RUNOUT-GAUGE"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-BRAKE-MEASURE-PHOTO-LOC",
+          "gap": "Available front wheel-off images do not verify exact installed inner/rear views or qualified ECB-isolated access. No owner intrusive work."
+        },
+        {
+          "requirement_id": "T-BRAKE-MEASURE-PHOTO-ACCESS",
+          "gap": "Available front wheel-off images do not verify exact installed inner/rear views or qualified ECB-isolated access. No owner intrusive work."
+        },
+        {
+          "requirement_id": "T-BRAKE-MEASURE-PHOTO-RUNOUT-GAUGE",
+          "gap": "Actual photo of five-nut retained disc and indicator, plus matching Toyota front setup diagram. Exact 2021 Toyota physical photo proving correct magnet position, all five nuts at 103 N m and 10 mm inset not available; use factory instructions for qualified shop only."
+        }
+      ]
+    },
+    {
+      "id": "PB014",
+      "title": "Brake hydraulic inspection and function — BRAKE-HOSE, BRAKE-LINE",
+      "mechanical_batch_id": "B05",
+      "requirement_ids": [
+        "T-BRAKE-HOSE-PHOTO-LOC",
+        "T-BRAKE-HOSE-PHOTO-ACCESS",
+        "T-BRAKE-HOSE-PHOTO-OK",
+        "T-BRAKE-HOSE-PHOTO-WARN",
+        "T-BRAKE-HOSE-PHOTO-BAD",
+        "T-BRAKE-HOSE-PHOTO-DETAIL1",
+        "H-BRAKE-HOSE-PHOTO-LOC",
+        "H-BRAKE-HOSE-PHOTO-ACCESS",
+        "H-BRAKE-HOSE-PHOTO-OK",
+        "H-BRAKE-HOSE-PHOTO-DETAIL1",
+        "T-BRAKE-LINE-PHOTO-LOC",
+        "T-BRAKE-LINE-PHOTO-ACCESS",
+        "T-BRAKE-LINE-PHOTO-OK",
+        "T-BRAKE-LINE-PHOTO-WARN",
+        "T-BRAKE-LINE-PHOTO-BAD",
+        "T-BRAKE-LINE-PHOTO-DETAIL1",
+        "H-BRAKE-LINE-PHOTO-LOC",
+        "H-BRAKE-LINE-PHOTO-ACCESS",
+        "H-BRAKE-LINE-PHOTO-OK",
+        "H-BRAKE-LINE-PHOTO-DETAIL1"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-BRAKE-HOSE",
+        "H-BRAKE-LINE",
+        "T-BRAKE-HOSE",
+        "T-BRAKE-LINE"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-BRAKE-HOSE-PHOTO-LOC",
+        "T-BRAKE-HOSE-PHOTO-ACCESS",
+        "T-BRAKE-HOSE-PHOTO-OK",
+        "T-BRAKE-HOSE-PHOTO-WARN",
+        "T-BRAKE-HOSE-PHOTO-BAD",
+        "T-BRAKE-HOSE-PHOTO-DETAIL1",
+        "H-BRAKE-HOSE-PHOTO-LOC",
+        "H-BRAKE-HOSE-PHOTO-ACCESS",
+        "H-BRAKE-HOSE-PHOTO-OK",
+        "H-BRAKE-HOSE-PHOTO-DETAIL1",
+        "T-BRAKE-LINE-PHOTO-LOC",
+        "T-BRAKE-LINE-PHOTO-ACCESS",
+        "T-BRAKE-LINE-PHOTO-OK",
+        "T-BRAKE-LINE-PHOTO-WARN",
+        "T-BRAKE-LINE-PHOTO-BAD",
+        "T-BRAKE-LINE-PHOTO-DETAIL1",
+        "H-BRAKE-LINE-PHOTO-LOC",
+        "H-BRAKE-LINE-PHOTO-ACCESS",
+        "H-BRAKE-LINE-PHOTO-OK",
+        "H-BRAKE-LINE-PHOTO-DETAIL1"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-BRAKE-HOSE-PHOTO-LOC",
+          "gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+        },
+        {
+          "requirement_id": "T-BRAKE-HOSE-PHOTO-ACCESS",
+          "gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+        },
+        {
+          "requirement_id": "T-BRAKE-HOSE-PHOTO-DETAIL1",
+          "gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+        },
+        {
+          "requirement_id": "H-BRAKE-HOSE-PHOTO-LOC",
+          "gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+        },
+        {
+          "requirement_id": "H-BRAKE-HOSE-PHOTO-ACCESS",
+          "gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+        },
+        {
+          "requirement_id": "H-BRAKE-HOSE-PHOTO-DETAIL1",
+          "gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+        },
+        {
+          "requirement_id": "T-BRAKE-LINE-PHOTO-LOC",
+          "gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+        },
+        {
+          "requirement_id": "T-BRAKE-LINE-PHOTO-ACCESS",
+          "gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+        },
+        {
+          "requirement_id": "T-BRAKE-LINE-PHOTO-DETAIL1",
+          "gap": "Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+        },
+        {
+          "requirement_id": "H-BRAKE-LINE-PHOTO-LOC",
+          "gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+        },
+        {
+          "requirement_id": "H-BRAKE-LINE-PHOTO-ACCESS",
+          "gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+        },
+        {
+          "requirement_id": "H-BRAKE-LINE-PHOTO-DETAIL1",
+          "gap": "Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection."
+        }
+      ]
+    },
+    {
+      "id": "PB015",
+      "title": "Brake hydraulic inspection and function — BRAKE-LEVEL, BRAKE-PEDAL, BRAKE-FUNCTION",
+      "mechanical_batch_id": "B05",
+      "requirement_ids": [
+        "T-BRAKE-LEVEL-PHOTO-LOC",
+        "T-BRAKE-LEVEL-PHOTO-ACCESS",
+        "T-BRAKE-LEVEL-PHOTO-OK",
+        "T-BRAKE-LEVEL-PHOTO-WARN",
+        "T-BRAKE-LEVEL-PHOTO-BAD",
+        "T-BRAKE-LEVEL-PHOTO-ACTION",
+        "T-BRAKE-LEVEL-PHOTO-DETAIL1",
+        "H-BRAKE-LEVEL-PHOTO-LOC",
+        "H-BRAKE-LEVEL-PHOTO-ACCESS",
+        "H-BRAKE-LEVEL-PHOTO-OK",
+        "H-BRAKE-LEVEL-PHOTO-WARN",
+        "H-BRAKE-LEVEL-PHOTO-BAD",
+        "H-BRAKE-LEVEL-PHOTO-ACTION",
+        "H-BRAKE-LEVEL-PHOTO-DETAIL1",
+        "T-BRAKE-PEDAL-PHOTO-LOC",
+        "T-BRAKE-PEDAL-PHOTO-ACTION",
+        "T-BRAKE-FUNCTION-PHOTO-LOC",
+        "T-BRAKE-FUNCTION-PHOTO-ACTION"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-BRAKE-LEVEL",
+        "T-BRAKE-FUNCTION",
+        "T-BRAKE-LEVEL",
+        "T-BRAKE-PEDAL"
+      ],
+      "priority": "P2",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-BRAKE-LEVEL-PHOTO-LOC",
+        "T-BRAKE-LEVEL-PHOTO-ACCESS",
+        "T-BRAKE-LEVEL-PHOTO-OK",
+        "T-BRAKE-LEVEL-PHOTO-WARN",
+        "T-BRAKE-LEVEL-PHOTO-BAD",
+        "T-BRAKE-LEVEL-PHOTO-ACTION",
+        "T-BRAKE-LEVEL-PHOTO-DETAIL1",
+        "H-BRAKE-LEVEL-PHOTO-LOC",
+        "H-BRAKE-LEVEL-PHOTO-ACCESS",
+        "H-BRAKE-LEVEL-PHOTO-OK",
+        "H-BRAKE-LEVEL-PHOTO-WARN",
+        "H-BRAKE-LEVEL-PHOTO-BAD",
+        "H-BRAKE-LEVEL-PHOTO-ACTION",
+        "H-BRAKE-LEVEL-PHOTO-DETAIL1",
+        "T-BRAKE-PEDAL-PHOTO-LOC",
+        "T-BRAKE-PEDAL-PHOTO-ACTION",
+        "T-BRAKE-FUNCTION-PHOTO-LOC",
+        "T-BRAKE-FUNCTION-PHOTO-ACTION"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-BRAKE-LEVEL-PHOTO-LOC",
+          "gap": "Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations."
+        },
+        {
+          "requirement_id": "T-BRAKE-LEVEL-PHOTO-ACCESS",
+          "gap": "Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations."
+        },
+        {
+          "requirement_id": "T-BRAKE-LEVEL-PHOTO-OK",
+          "gap": "Educational images show reservoir marks and possible level appearance, but no unambiguous verified fluid boundary establishing requested condition; color alone cannot diagnose fluid condition."
+        },
+        {
+          "requirement_id": "T-BRAKE-LEVEL-PHOTO-WARN",
+          "gap": "Educational images show reservoir marks and possible level appearance, but no unambiguous verified fluid boundary establishing requested condition; color alone cannot diagnose fluid condition."
+        },
+        {
+          "requirement_id": "T-BRAKE-LEVEL-PHOTO-BAD",
+          "gap": "Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations."
+        },
+        {
+          "requirement_id": "T-BRAKE-LEVEL-PHOTO-ACTION",
+          "gap": "Factory diagrams establish controlled adjustment references, but no visually verified exact reservoir photo showing all marks and correct power state."
+        },
+        {
+          "requirement_id": "T-BRAKE-LEVEL-PHOTO-DETAIL1",
+          "gap": "Factory level/support-line diagrams inspected; close installed photo showing all three marks missing."
+        },
+        {
+          "requirement_id": "H-BRAKE-LEVEL-PHOTO-ACCESS",
+          "gap": "Wide view identifies access from above; close-up of actual cap and unobstructed reading still missing."
+        },
+        {
+          "requirement_id": "H-BRAKE-LEVEL-PHOTO-OK",
+          "gap": "Educational images show reservoir marks and possible level appearance, but no unambiguous verified fluid boundary establishing requested condition; color alone cannot diagnose fluid condition."
+        },
+        {
+          "requirement_id": "H-BRAKE-LEVEL-PHOTO-WARN",
+          "gap": "Educational images show reservoir marks and possible level appearance, but no unambiguous verified fluid boundary establishing requested condition; color alone cannot diagnose fluid condition."
+        },
+        {
+          "requirement_id": "H-BRAKE-LEVEL-PHOTO-BAD",
+          "gap": "Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations."
+        },
+        {
+          "requirement_id": "H-BRAKE-LEVEL-PHOTO-ACTION",
+          "gap": "Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations."
+        },
+        {
+          "requirement_id": "H-BRAKE-LEVEL-PHOTO-DETAIL1",
+          "gap": "Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations."
+        },
+        {
+          "requirement_id": "T-BRAKE-PEDAL-PHOTO-LOC",
+          "gap": "Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations."
+        },
+        {
+          "requirement_id": "T-BRAKE-PEDAL-PHOTO-ACTION",
+          "gap": "Earlier factory diagrams inspected; actual ruler and 300 N measurement setup unavailable; later 41 mm datum not automatically applicable."
+        },
+        {
+          "requirement_id": "T-BRAKE-FUNCTION-PHOTO-LOC",
+          "gap": "Relevant visual material reviewed; remaining exact location, reading, condition or measurement evidence is not established by the accepted image. See reference limitations."
+        },
+        {
+          "requirement_id": "T-BRAKE-FUNCTION-PHOTO-ACTION",
+          "gap": "A still photograph cannot demonstrate actual braking response; no inspected video sequence showing safe applicable test. Qualitative observation in mechanical record remains controlling."
+        }
+      ]
+    },
+    {
+      "id": "PB016",
+      "title": "Brake hydraulic inspection and function — PARK-BRAKE",
+      "mechanical_batch_id": "B05",
+      "requirement_ids": [
+        "T-PARK-BRAKE-PHOTO-LOC",
+        "T-PARK-BRAKE-PHOTO-ACCESS",
+        "T-PARK-BRAKE-PHOTO-DETAIL1",
+        "H-PARK-BRAKE-PHOTO-LOC",
+        "H-PARK-BRAKE-PHOTO-ACCESS",
+        "H-PARK-BRAKE-PHOTO-DETAIL1"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-PARK-BRAKE",
+        "T-PARK-BRAKE"
+      ],
+      "priority": "P2",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-PARK-BRAKE-PHOTO-LOC",
+        "T-PARK-BRAKE-PHOTO-ACCESS",
+        "T-PARK-BRAKE-PHOTO-DETAIL1",
+        "H-PARK-BRAKE-PHOTO-LOC",
+        "H-PARK-BRAKE-PHOTO-ACCESS",
+        "H-PARK-BRAKE-PHOTO-DETAIL1"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-PARK-BRAKE-PHOTO-LOC",
+          "gap": "Console switch photo plus removed caliper motor identification; installed rear actuator landmarks not verified."
+        },
+        {
+          "requirement_id": "T-PARK-BRAKE-PHOTO-DETAIL1",
+          "gap": "Switch indicator strip visible but illumination and separate cluster confirmation not established."
+        },
+        {
+          "requirement_id": "H-PARK-BRAKE-PHOTO-LOC",
+          "gap": "Console switch photo plus removed caliper motor identification; installed rear actuator landmarks not verified."
+        },
+        {
+          "requirement_id": "H-PARK-BRAKE-PHOTO-DETAIL1",
+          "gap": "Switch and removed rear motor images available; actual installed actuator and operating state not verified."
+        }
+      ]
+    },
+    {
+      "id": "PB017",
+      "title": "Engine oil service and oil level — OIL",
+      "mechanical_batch_id": "B06",
+      "requirement_ids": [
+        "T-OIL-PHOTO-LOC",
+        "T-OIL-PHOTO-ACTION",
+        "T-OIL-PHOTO-FILL",
+        "T-OIL-PHOTO-DETAIL1",
+        "T-OIL-PHOTO-DETAIL2",
+        "T-OIL-PHOTO-DETAIL3",
+        "T-OIL-PHOTO-DETAIL4",
+        "H-OIL-PHOTO-LOC",
+        "H-OIL-PHOTO-ACTION",
+        "H-OIL-PHOTO-DETAIL1",
+        "H-OIL-PHOTO-DETAIL2",
+        "H-OIL-PHOTO-DETAIL3",
+        "H-OIL-PHOTO-DETAIL4"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-OIL",
+        "T-OIL",
+        "T-OIL-LEVEL"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-OIL-PHOTO-LOC",
+        "T-OIL-PHOTO-ACTION",
+        "T-OIL-PHOTO-FILL",
+        "T-OIL-PHOTO-DETAIL1",
+        "T-OIL-PHOTO-DETAIL2",
+        "T-OIL-PHOTO-DETAIL3",
+        "T-OIL-PHOTO-DETAIL4",
+        "H-OIL-PHOTO-LOC",
+        "H-OIL-PHOTO-ACTION",
+        "H-OIL-PHOTO-DETAIL1",
+        "H-OIL-PHOTO-DETAIL2",
+        "H-OIL-PHOTO-DETAIL3",
+        "H-OIL-PHOTO-DETAIL4"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-OIL-PHOTO-LOC",
+          "gap": "Underhood cap/dipstick shown; exact installed engine drain context not photographically established."
+        },
+        {
+          "requirement_id": "T-OIL-PHOTO-ACTION",
+          "gap": "Generic draining technique shown; correct installed bolt/tool contact still unverified."
+        },
+        {
+          "requirement_id": "T-OIL-PHOTO-FILL",
+          "gap": "Exact vehicle cap and dipstick locations visible plus factory dipstick diagram; actual close-up of both correct fill opening and markings missing."
+        },
+        {
+          "requirement_id": "T-OIL-PHOTO-DETAIL1",
+          "gap": "FKS pan photo is orientation only; no exact hybrid engine drain versus P710 plug comparison. Confirm factory and actual pan before loosening."
+        },
+        {
+          "requirement_id": "T-OIL-PHOTO-DETAIL2",
+          "gap": "Exact factory diagram shows four-screw panel; exact installed photo unavailable; nonhybrid guide photo requests returned 429."
+        },
+        {
+          "requirement_id": "T-OIL-PHOTO-DETAIL3",
+          "gap": "Accepted material is supplementary; exact vehicle action or location not established."
+        },
+        {
+          "requirement_id": "H-OIL-PHOTO-LOC",
+          "gap": "Underhood cap/dipstick shown; exact installed engine drain context not photographically established."
+        },
+        {
+          "requirement_id": "H-OIL-PHOTO-ACTION",
+          "gap": "Generic draining technique shown; correct installed bolt/tool contact still unverified."
+        },
+        {
+          "requirement_id": "H-OIL-PHOTO-DETAIL1",
+          "gap": "Verified relevant owner-manual illustration; installed service lid exact photograph not found. 2017 removed cover seller photo is not verified trim/fitment."
+        },
+        {
+          "requirement_id": "H-OIL-PHOTO-DETAIL2",
+          "gap": "Illustration identifies drain and washer; new washer photo supports identification, but actual correct installed plug not verified."
+        }
+      ]
+    },
+    {
+      "id": "PB018",
+      "title": "Engine oil service and oil level — OIL-FILTER",
+      "mechanical_batch_id": "B06",
+      "requirement_ids": [
+        "T-OIL-FILTER-PHOTO-LOC",
+        "T-OIL-FILTER-PHOTO-ACCESS",
+        "T-OIL-FILTER-PHOTO-ACTION",
+        "T-OIL-FILTER-PHOTO-DETAIL1",
+        "T-OIL-FILTER-PHOTO-DETAIL2",
+        "H-OIL-FILTER-PHOTO-LOC",
+        "H-OIL-FILTER-PHOTO-ACCESS",
+        "H-OIL-FILTER-PHOTO-ACTION",
+        "H-OIL-FILTER-PHOTO-DETAIL1",
+        "H-OIL-FILTER-PHOTO-DETAIL2"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-OIL-FILTER",
+        "T-OIL-FILTER"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-OIL-FILTER-PHOTO-LOC",
+        "T-OIL-FILTER-PHOTO-ACCESS",
+        "T-OIL-FILTER-PHOTO-ACTION",
+        "T-OIL-FILTER-PHOTO-DETAIL1",
+        "T-OIL-FILTER-PHOTO-DETAIL2",
+        "H-OIL-FILTER-PHOTO-LOC",
+        "H-OIL-FILTER-PHOTO-ACCESS",
+        "H-OIL-FILTER-PHOTO-ACTION",
+        "H-OIL-FILTER-PHOTO-DETAIL1",
+        "H-OIL-FILTER-PHOTO-DETAIL2"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-OIL-FILTER-PHOTO-LOC",
+          "gap": "Conventional A25A-FKS pan view is supplementary; A25A-FXS installed filter landmark photo not verified."
+        },
+        {
+          "requirement_id": "T-OIL-FILTER-PHOTO-ACCESS",
+          "gap": "Exact under-cover diagram identifies screws; actual hybrid access photo unavailable."
+        },
+        {
+          "requirement_id": "T-OIL-FILTER-PHOTO-ACTION",
+          "gap": "Rotation reference and generic cup engagement are visible, but not actual installed tool contact with vehicle clearance."
+        },
+        {
+          "requirement_id": "T-OIL-FILTER-PHOTO-DETAIL1",
+          "gap": "Cup wrench engagement is visible on a bench and Toyota SST number is verified; installed tool contact with exact filter is missing."
+        },
+        {
+          "requirement_id": "H-OIL-FILTER-PHOTO-LOC",
+          "gap": "Honda factory filter drawing shows lower location; exact real photo unavailable."
+        },
+        {
+          "requirement_id": "H-OIL-FILTER-PHOTO-ACCESS",
+          "gap": "1.5T factory under-cover diagram; actual installed access photo not verified."
+        },
+        {
+          "requirement_id": "H-OIL-FILTER-PHOTO-ACTION",
+          "gap": "Rotation reference and generic cup engagement are visible, but not actual installed tool contact with vehicle clearance."
+        },
+        {
+          "requirement_id": "H-OIL-FILTER-PHOTO-DETAIL1",
+          "gap": "Cup wrench engagement is visible on a bench and Toyota SST number is verified; installed tool contact with exact filter is missing."
+        }
+      ]
+    },
+    {
+      "id": "PB019",
+      "title": "Engine oil service and oil level — OIL-LEVEL",
+      "mechanical_batch_id": "B06",
+      "requirement_ids": [
+        "T-OIL-LEVEL-PHOTO-LOC",
+        "T-OIL-LEVEL-PHOTO-ACCESS",
+        "T-OIL-LEVEL-PHOTO-OK",
+        "T-OIL-LEVEL-PHOTO-WARN",
+        "T-OIL-LEVEL-PHOTO-BAD",
+        "T-OIL-LEVEL-PHOTO-DETAIL1",
+        "H-OIL-LEVEL-PHOTO-LOC",
+        "H-OIL-LEVEL-PHOTO-ACCESS",
+        "H-OIL-LEVEL-PHOTO-OK",
+        "H-OIL-LEVEL-PHOTO-WARN",
+        "H-OIL-LEVEL-PHOTO-BAD",
+        "H-OIL-LEVEL-PHOTO-ACTION",
+        "H-OIL-LEVEL-PHOTO-DETAIL1"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-OIL-LEVEL",
+        "T-OIL-LEVEL"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-OIL-LEVEL-PHOTO-LOC",
+        "T-OIL-LEVEL-PHOTO-ACCESS",
+        "T-OIL-LEVEL-PHOTO-OK",
+        "T-OIL-LEVEL-PHOTO-WARN",
+        "T-OIL-LEVEL-PHOTO-BAD",
+        "T-OIL-LEVEL-PHOTO-DETAIL1",
+        "H-OIL-LEVEL-PHOTO-LOC",
+        "H-OIL-LEVEL-PHOTO-ACCESS",
+        "H-OIL-LEVEL-PHOTO-OK",
+        "H-OIL-LEVEL-PHOTO-WARN",
+        "H-OIL-LEVEL-PHOTO-BAD",
+        "H-OIL-LEVEL-PHOTO-ACTION",
+        "H-OIL-LEVEL-PHOTO-DETAIL1"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-OIL-LEVEL-PHOTO-LOC",
+          "gap": "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access."
+        },
+        {
+          "requirement_id": "T-OIL-LEVEL-PHOTO-ACCESS",
+          "gap": "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access."
+        },
+        {
+          "requirement_id": "T-OIL-LEVEL-PHOTO-OK",
+          "gap": "Marks and oil film illustrated; unambiguous measured acceptable level and complete correct reading sequence not independently demonstrated; do not infer oil quality from color."
+        },
+        {
+          "requirement_id": "T-OIL-LEVEL-PHOTO-BAD",
+          "gap": "Manufacturer photos verify active oil droplets; neither major flow nor no-readable-oil/pressure-warning condition visually verified. Never use photograph alone to infer severity."
+        },
+        {
+          "requirement_id": "T-OIL-LEVEL-PHOTO-DETAIL1",
+          "gap": "Marks and oil film illustrated; unambiguous measured acceptable level and complete correct reading sequence not independently demonstrated; do not infer oil quality from color."
+        },
+        {
+          "requirement_id": "H-OIL-LEVEL-PHOTO-LOC",
+          "gap": "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access."
+        },
+        {
+          "requirement_id": "H-OIL-LEVEL-PHOTO-ACCESS",
+          "gap": "Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access."
+        },
+        {
+          "requirement_id": "H-OIL-LEVEL-PHOTO-OK",
+          "gap": "Marks and oil film illustrated; unambiguous measured acceptable level and complete correct reading sequence not independently demonstrated; do not infer oil quality from color."
+        },
+        {
+          "requirement_id": "H-OIL-LEVEL-PHOTO-BAD",
+          "gap": "Manufacturer photos verify active oil droplets; neither major flow nor no-readable-oil/pressure-warning condition visually verified. Never use photograph alone to infer severity."
+        },
+        {
+          "requirement_id": "H-OIL-LEVEL-PHOTO-DETAIL1",
+          "gap": "Marks and oil film illustrated; unambiguous measured acceptable level and complete correct reading sequence not independently demonstrated; do not infer oil quality from color."
+        }
+      ]
+    },
+    {
+      "id": "PB020",
+      "title": "Steering inspection — RACK",
+      "mechanical_batch_id": "B07",
+      "requirement_ids": [
+        "T-RACK-PHOTO-LOC",
+        "T-RACK-PHOTO-ACCESS",
+        "T-RACK-PHOTO-OK",
+        "T-RACK-PHOTO-WARN",
+        "T-RACK-PHOTO-BAD",
+        "T-RACK-PHOTO-DETAIL1",
+        "H-RACK-PHOTO-LOC",
+        "H-RACK-PHOTO-ACCESS",
+        "H-RACK-PHOTO-OK",
+        "H-RACK-PHOTO-WARN",
+        "H-RACK-PHOTO-BAD",
+        "H-RACK-PHOTO-DETAIL1"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-RACK",
+        "T-RACK"
+      ],
+      "priority": "P2",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-RACK-PHOTO-LOC",
+        "T-RACK-PHOTO-ACCESS",
+        "T-RACK-PHOTO-OK",
+        "T-RACK-PHOTO-WARN",
+        "T-RACK-PHOTO-BAD",
+        "T-RACK-PHOTO-DETAIL1",
+        "H-RACK-PHOTO-LOC",
+        "H-RACK-PHOTO-ACCESS",
+        "H-RACK-PHOTO-OK",
+        "H-RACK-PHOTO-WARN",
+        "H-RACK-PHOTO-BAD",
+        "H-RACK-PHOTO-DETAIL1"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-RACK-PHOTO-LOC",
+          "gap": "Removed rack photos and partial manufacturer diagrams support identification; exact wide installed subframe and safe access views remain missing. VIN-dependent assembly not established."
+        },
+        {
+          "requirement_id": "T-RACK-PHOTO-ACCESS",
+          "gap": "Removed rack photos and partial manufacturer diagrams support identification; exact wide installed subframe and safe access views remain missing. VIN-dependent assembly not established."
+        },
+        {
+          "requirement_id": "T-RACK-PHOTO-OK",
+          "gap": "Visible housing and seated fastener examples; no actual installed intact subframe mounts confirmed. Static images cannot prove secure mounting."
+        },
+        {
+          "requirement_id": "T-RACK-PHOTO-WARN",
+          "gap": "Actual unseated housing bolt shows visible gap; gradual corrosion or loose subframe mount photo not verified."
+        },
+        {
+          "requirement_id": "T-RACK-PHOTO-DETAIL1",
+          "gap": "Removed rack photos and partial manufacturer diagrams support identification; exact wide installed subframe and safe access views remain missing. VIN-dependent assembly not established."
+        },
+        {
+          "requirement_id": "H-RACK-PHOTO-LOC",
+          "gap": "Removed rack photos and partial manufacturer diagrams support identification; exact wide installed subframe and safe access views remain missing. VIN-dependent assembly not established."
+        },
+        {
+          "requirement_id": "H-RACK-PHOTO-ACCESS",
+          "gap": "Removed rack photos and partial manufacturer diagrams support identification; exact wide installed subframe and safe access views remain missing. VIN-dependent assembly not established."
+        },
+        {
+          "requirement_id": "H-RACK-PHOTO-OK",
+          "gap": "Visible housing and seated fastener examples; no actual installed intact subframe mounts confirmed. Static images cannot prove secure mounting."
+        },
+        {
+          "requirement_id": "H-RACK-PHOTO-WARN",
+          "gap": "Actual unseated housing bolt shows visible gap; gradual corrosion or loose subframe mount photo not verified."
+        },
+        {
+          "requirement_id": "H-RACK-PHOTO-DETAIL1",
+          "gap": "Removed rack photos and partial manufacturer diagrams support identification; exact wide installed subframe and safe access views remain missing. VIN-dependent assembly not established."
+        }
+      ]
+    },
+    {
+      "id": "PB021",
+      "title": "Steering inspection — RACK-BOOT",
+      "mechanical_batch_id": "B07",
+      "requirement_ids": [
+        "T-RACK-BOOT-PHOTO-LOC",
+        "T-RACK-BOOT-PHOTO-ACCESS",
+        "T-RACK-BOOT-PHOTO-OK",
+        "T-RACK-BOOT-PHOTO-WARN",
+        "T-RACK-BOOT-PHOTO-BAD",
+        "T-RACK-BOOT-PHOTO-DETAIL1",
+        "H-RACK-BOOT-PHOTO-LOC",
+        "H-RACK-BOOT-PHOTO-ACCESS",
+        "H-RACK-BOOT-PHOTO-OK",
+        "H-RACK-BOOT-PHOTO-DETAIL1"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-RACK-BOOT",
+        "T-RACK-BOOT"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-RACK-BOOT-PHOTO-LOC",
+        "T-RACK-BOOT-PHOTO-ACCESS",
+        "T-RACK-BOOT-PHOTO-OK",
+        "T-RACK-BOOT-PHOTO-WARN",
+        "T-RACK-BOOT-PHOTO-BAD",
+        "T-RACK-BOOT-PHOTO-DETAIL1",
+        "H-RACK-BOOT-PHOTO-LOC",
+        "H-RACK-BOOT-PHOTO-ACCESS",
+        "H-RACK-BOOT-PHOTO-OK",
+        "H-RACK-BOOT-PHOTO-DETAIL1"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-RACK-BOOT-PHOTO-LOC",
+          "gap": "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle."
+        },
+        {
+          "requirement_id": "T-RACK-BOOT-PHOTO-ACCESS",
+          "gap": "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle."
+        },
+        {
+          "requirement_id": "T-RACK-BOOT-PHOTO-DETAIL1",
+          "gap": "Generic close-ups collectively show folds, narrow and large clamp and torn rubber. Removed assembly/parts view supplements; both ends installed on target configuration not demonstrated."
+        },
+        {
+          "requirement_id": "H-RACK-BOOT-PHOTO-LOC",
+          "gap": "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle."
+        },
+        {
+          "requirement_id": "H-RACK-BOOT-PHOTO-ACCESS",
+          "gap": "Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle."
+        },
+        {
+          "requirement_id": "H-RACK-BOOT-PHOTO-DETAIL1",
+          "gap": "Generic close-ups collectively show folds, narrow and large clamp and torn rubber. Removed assembly/parts view supplements; both ends installed on target configuration not demonstrated."
+        }
+      ]
+    },
+    {
+      "id": "PB022",
+      "title": "Steering inspection — TIE-ROD, STEERING-WHEEL",
+      "mechanical_batch_id": "B07",
+      "requirement_ids": [
+        "T-TIE-ROD-PHOTO-LOC",
+        "T-TIE-ROD-PHOTO-ACCESS",
+        "T-TIE-ROD-PHOTO-OK",
+        "T-TIE-ROD-PHOTO-WARN",
+        "T-TIE-ROD-PHOTO-BAD",
+        "T-TIE-ROD-PHOTO-DETAIL1",
+        "H-TIE-ROD-PHOTO-LOC",
+        "H-TIE-ROD-PHOTO-ACCESS",
+        "H-TIE-ROD-PHOTO-OK",
+        "H-TIE-ROD-PHOTO-WARN",
+        "H-TIE-ROD-PHOTO-BAD",
+        "H-TIE-ROD-PHOTO-DETAIL1",
+        "T-STEERING-WHEEL-PHOTO-LOC",
+        "T-STEERING-WHEEL-PHOTO-ACTION"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-TIE-ROD",
+        "T-STEERING-WHEEL",
+        "T-TIE-ROD"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-TIE-ROD-PHOTO-LOC",
+        "T-TIE-ROD-PHOTO-ACCESS",
+        "T-TIE-ROD-PHOTO-OK",
+        "T-TIE-ROD-PHOTO-WARN",
+        "T-TIE-ROD-PHOTO-BAD",
+        "T-TIE-ROD-PHOTO-DETAIL1",
+        "H-TIE-ROD-PHOTO-LOC",
+        "H-TIE-ROD-PHOTO-ACCESS",
+        "H-TIE-ROD-PHOTO-OK",
+        "H-TIE-ROD-PHOTO-WARN",
+        "H-TIE-ROD-PHOTO-BAD",
+        "H-TIE-ROD-PHOTO-DETAIL1",
+        "T-STEERING-WHEEL-PHOTO-LOC",
+        "T-STEERING-WHEEL-PHOTO-ACTION"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-TIE-ROD-PHOTO-LOC",
+          "gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+        },
+        {
+          "requirement_id": "T-TIE-ROD-PHOTO-ACCESS",
+          "gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+        },
+        {
+          "requirement_id": "T-TIE-ROD-PHOTO-DETAIL1",
+          "gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+        },
+        {
+          "requirement_id": "H-TIE-ROD-PHOTO-LOC",
+          "gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+        },
+        {
+          "requirement_id": "H-TIE-ROD-PHOTO-ACCESS",
+          "gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+        },
+        {
+          "requirement_id": "H-TIE-ROD-PHOTO-DETAIL1",
+          "gap": "Generic mounted and removed views show linkage landmarks; no verified exact vehicle installed both-side knuckle/rack access photograph. Honda parts diagram supplements."
+        },
+        {
+          "requirement_id": "T-STEERING-WHEEL-PHOTO-LOC",
+          "gap": "Exact cabin photo identifies rim; front-wheel straight-ahead position not visible in same photograph."
+        },
+        {
+          "requirement_id": "T-STEERING-WHEEL-PHOTO-ACTION",
+          "gap": "Generic ruler placement visible; two-direction movement and initial wheel response not visually demonstrated. Follow target Toyota instructions."
+        }
+      ]
+    },
+    {
+      "id": "PB023",
+      "title": "Suspension and drive axle inspections — BALL-JOINT",
+      "mechanical_batch_id": "B08",
+      "requirement_ids": [
+        "T-BALL-JOINT-PHOTO-LOC",
+        "T-BALL-JOINT-PHOTO-ACCESS",
+        "T-BALL-JOINT-PHOTO-OK",
+        "T-BALL-JOINT-PHOTO-WARN",
+        "T-BALL-JOINT-PHOTO-BAD",
+        "T-BALL-JOINT-PHOTO-DETAIL1",
+        "T-BALL-JOINT-PHOTO-DETAIL2",
+        "H-BALL-JOINT-PHOTO-LOC",
+        "H-BALL-JOINT-PHOTO-ACCESS",
+        "H-BALL-JOINT-PHOTO-OK",
+        "H-BALL-JOINT-PHOTO-DETAIL1",
+        "H-BALL-JOINT-PHOTO-DETAIL2"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-BALL-JOINT",
+        "T-BALL-JOINT"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-BALL-JOINT-PHOTO-LOC",
+        "T-BALL-JOINT-PHOTO-ACCESS",
+        "T-BALL-JOINT-PHOTO-OK",
+        "T-BALL-JOINT-PHOTO-WARN",
+        "T-BALL-JOINT-PHOTO-BAD",
+        "T-BALL-JOINT-PHOTO-DETAIL1",
+        "T-BALL-JOINT-PHOTO-DETAIL2",
+        "H-BALL-JOINT-PHOTO-LOC",
+        "H-BALL-JOINT-PHOTO-ACCESS",
+        "H-BALL-JOINT-PHOTO-OK",
+        "H-BALL-JOINT-PHOTO-DETAIL1",
+        "H-BALL-JOINT-PHOTO-DETAIL2"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-BALL-JOINT-PHOTO-LOC",
+          "gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+        },
+        {
+          "requirement_id": "T-BALL-JOINT-PHOTO-ACCESS",
+          "gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+        },
+        {
+          "requirement_id": "T-BALL-JOINT-PHOTO-DETAIL1",
+          "gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+        },
+        {
+          "requirement_id": "T-BALL-JOINT-PHOTO-DETAIL2",
+          "gap": "Factory half-loaded lever method documented in mechanical record and matching chassis article; actual lever illustration/photo not visually inspected. Unrelated dial indicator technique intentionally excluded."
+        },
+        {
+          "requirement_id": "H-BALL-JOINT-PHOTO-LOC",
+          "gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+        },
+        {
+          "requirement_id": "H-BALL-JOINT-PHOTO-ACCESS",
+          "gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+        },
+        {
+          "requirement_id": "H-BALL-JOINT-PHOTO-DETAIL1",
+          "gap": "Generic lower joint close-up and removed component photographs or Honda exploded drawing support identification; exact installed both-side joint and knuckle access view not established."
+        },
+        {
+          "requirement_id": "H-BALL-JOINT-PHOTO-DETAIL2",
+          "gap": "Factory movement check location in offline article 18159; no exact demonstration inspected; unrelated MOOG method rejected. Qualified inspection remains required."
+        }
+      ]
+    },
+    {
+      "id": "PB024",
+      "title": "Suspension and drive axle inspections — CV-BOOT",
+      "mechanical_batch_id": "B08",
+      "requirement_ids": [
+        "T-CV-BOOT-PHOTO-LOC",
+        "T-CV-BOOT-PHOTO-ACCESS",
+        "T-CV-BOOT-PHOTO-OK",
+        "T-CV-BOOT-PHOTO-WARN",
+        "T-CV-BOOT-PHOTO-BAD",
+        "T-CV-BOOT-PHOTO-INNER",
+        "T-CV-BOOT-PHOTO-DETAIL1",
+        "T-CV-BOOT-PHOTO-DETAIL2",
+        "T-CV-BOOT-PHOTO-DETAIL3",
+        "H-CV-BOOT-PHOTO-LOC",
+        "H-CV-BOOT-PHOTO-ACCESS",
+        "H-CV-BOOT-PHOTO-OK",
+        "H-CV-BOOT-PHOTO-INNER",
+        "H-CV-BOOT-PHOTO-DETAIL1",
+        "H-CV-BOOT-PHOTO-DETAIL2",
+        "H-CV-BOOT-PHOTO-DETAIL3"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-CV-BOOT",
+        "T-CV-BOOT"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-CV-BOOT-PHOTO-LOC",
+        "T-CV-BOOT-PHOTO-ACCESS",
+        "T-CV-BOOT-PHOTO-OK",
+        "T-CV-BOOT-PHOTO-WARN",
+        "T-CV-BOOT-PHOTO-BAD",
+        "T-CV-BOOT-PHOTO-INNER",
+        "T-CV-BOOT-PHOTO-DETAIL1",
+        "T-CV-BOOT-PHOTO-DETAIL2",
+        "T-CV-BOOT-PHOTO-DETAIL3",
+        "H-CV-BOOT-PHOTO-LOC",
+        "H-CV-BOOT-PHOTO-ACCESS",
+        "H-CV-BOOT-PHOTO-OK",
+        "H-CV-BOOT-PHOTO-INNER",
+        "H-CV-BOOT-PHOTO-DETAIL1",
+        "H-CV-BOOT-PHOTO-DETAIL2",
+        "H-CV-BOOT-PHOTO-DETAIL3"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-CV-BOOT-PHOTO-LOC",
+          "gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+        },
+        {
+          "requirement_id": "T-CV-BOOT-PHOTO-ACCESS",
+          "gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+        },
+        {
+          "requirement_id": "T-CV-BOOT-PHOTO-BAD",
+          "gap": "Actual grease contamination and clamp leakage visible; no reliable through-tear photograph paired with clearly visible sling, nor loose band independently confirmed."
+        },
+        {
+          "requirement_id": "T-CV-BOOT-PHOTO-INNER",
+          "gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+        },
+        {
+          "requirement_id": "T-CV-BOOT-PHOTO-DETAIL1",
+          "gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+        },
+        {
+          "requirement_id": "T-CV-BOOT-PHOTO-DETAIL2",
+          "gap": "Actual grease contamination and clamp leakage visible; no reliable through-tear photograph paired with clearly visible sling, nor loose band independently confirmed."
+        },
+        {
+          "requirement_id": "H-CV-BOOT-PHOTO-LOC",
+          "gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+        },
+        {
+          "requirement_id": "H-CV-BOOT-PHOTO-ACCESS",
+          "gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+        },
+        {
+          "requirement_id": "H-CV-BOOT-PHOTO-INNER",
+          "gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+        },
+        {
+          "requirement_id": "H-CV-BOOT-PHOTO-DETAIL1",
+          "gap": "Generic labelled photos and/or relevant OEM exploded drawings support orientation but exact installed inner/outer location, both sides and access not established; Honda requires rear as well."
+        },
+        {
+          "requirement_id": "H-CV-BOOT-PHOTO-DETAIL2",
+          "gap": "Actual grease contamination and clamp leakage visible; no reliable through-tear photograph paired with clearly visible sling, nor loose band independently confirmed."
+        },
+        {
+          "requirement_id": "H-CV-BOOT-PHOTO-DETAIL3",
+          "gap": "Actual grease contamination and clamp leakage visible; no reliable through-tear photograph paired with clearly visible sling, nor loose band independently confirmed."
+        }
+      ]
+    },
+    {
+      "id": "PB025",
+      "title": "Suspension and drive axle inspections — SUSPENSION, SUSPENSION-ARM, SUSPENSION-LINK",
+      "mechanical_batch_id": "B08",
+      "requirement_ids": [
+        "H-SUSPENSION-PHOTO-LOC",
+        "H-SUSPENSION-PHOTO-ACCESS",
+        "H-SUSPENSION-PHOTO-OK",
+        "H-SUSPENSION-PHOTO-WARN",
+        "H-SUSPENSION-PHOTO-BAD",
+        "H-SUSPENSION-PHOTO-DETAIL1",
+        "H-SUSPENSION-ARM-PHOTO-LOC",
+        "H-SUSPENSION-ARM-PHOTO-ACCESS",
+        "H-SUSPENSION-ARM-PHOTO-OK",
+        "H-SUSPENSION-ARM-PHOTO-WARN",
+        "H-SUSPENSION-ARM-PHOTO-BAD",
+        "H-SUSPENSION-ARM-PHOTO-DETAIL1",
+        "H-SUSPENSION-LINK-PHOTO-LOC",
+        "H-SUSPENSION-LINK-PHOTO-ACCESS",
+        "H-SUSPENSION-LINK-PHOTO-OK",
+        "H-SUSPENSION-LINK-PHOTO-WARN",
+        "H-SUSPENSION-LINK-PHOTO-BAD",
+        "H-SUSPENSION-LINK-PHOTO-DETAIL1"
+      ],
+      "vehicle_ids": [
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-SUSPENSION",
+        "H-SUSPENSION-ARM",
+        "H-SUSPENSION-LINK"
+      ],
+      "priority": "P2",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "H-SUSPENSION-PHOTO-LOC",
+        "H-SUSPENSION-PHOTO-ACCESS",
+        "H-SUSPENSION-PHOTO-OK",
+        "H-SUSPENSION-PHOTO-WARN",
+        "H-SUSPENSION-PHOTO-BAD",
+        "H-SUSPENSION-PHOTO-DETAIL1",
+        "H-SUSPENSION-ARM-PHOTO-LOC",
+        "H-SUSPENSION-ARM-PHOTO-ACCESS",
+        "H-SUSPENSION-ARM-PHOTO-OK",
+        "H-SUSPENSION-ARM-PHOTO-WARN",
+        "H-SUSPENSION-ARM-PHOTO-BAD",
+        "H-SUSPENSION-ARM-PHOTO-DETAIL1",
+        "H-SUSPENSION-LINK-PHOTO-LOC",
+        "H-SUSPENSION-LINK-PHOTO-ACCESS",
+        "H-SUSPENSION-LINK-PHOTO-OK",
+        "H-SUSPENSION-LINK-PHOTO-WARN",
+        "H-SUSPENSION-LINK-PHOTO-BAD",
+        "H-SUSPENSION-LINK-PHOTO-DETAIL1"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "H-SUSPENSION-PHOTO-LOC",
+          "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-PHOTO-ACCESS",
+          "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-PHOTO-OK",
+          "gap": "Condition examples are genuine but incomplete across component types; see limitations and comparison group."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-PHOTO-WARN",
+          "gap": "Condition examples are genuine but incomplete across component types; see limitations and comparison group."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-PHOTO-BAD",
+          "gap": "Condition examples are genuine but incomplete across component types; see limitations and comparison group."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-PHOTO-DETAIL1",
+          "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-ARM-PHOTO-LOC",
+          "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-ARM-PHOTO-ACCESS",
+          "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-ARM-PHOTO-OK",
+          "gap": "Condition examples are genuine but incomplete across component types; see limitations and comparison group."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-ARM-PHOTO-DETAIL1",
+          "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-LINK-PHOTO-LOC",
+          "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-LINK-PHOTO-ACCESS",
+          "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-LINK-PHOTO-OK",
+          "gap": "Condition examples are genuine but incomplete across component types; see limitations and comparison group."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-LINK-PHOTO-BAD",
+          "gap": "Condition examples are genuine but incomplete across component types; see limitations and comparison group."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-LINK-PHOTO-DETAIL1",
+          "gap": "Relevant OEM drawings and vehicle-generation photos cover orientation, but exact full installed front/rear access and every component not confirmed."
+        }
+      ]
+    },
+    {
+      "id": "PB026",
+      "title": "Suspension and drive axle inspections — SUSPENSION-SPRING, SUSPENSION-STRUT",
+      "mechanical_batch_id": "B08",
+      "requirement_ids": [
+        "H-SUSPENSION-SPRING-PHOTO-LOC",
+        "H-SUSPENSION-SPRING-PHOTO-ACCESS",
+        "H-SUSPENSION-SPRING-PHOTO-OK",
+        "H-SUSPENSION-SPRING-PHOTO-WARN",
+        "H-SUSPENSION-SPRING-PHOTO-BAD",
+        "H-SUSPENSION-SPRING-PHOTO-DETAIL1",
+        "H-SUSPENSION-STRUT-PHOTO-LOC",
+        "H-SUSPENSION-STRUT-PHOTO-ACCESS",
+        "H-SUSPENSION-STRUT-PHOTO-OK",
+        "H-SUSPENSION-STRUT-PHOTO-WARN",
+        "H-SUSPENSION-STRUT-PHOTO-BAD",
+        "H-SUSPENSION-STRUT-PHOTO-DETAIL1"
+      ],
+      "vehicle_ids": [
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-SUSPENSION-SPRING",
+        "H-SUSPENSION-STRUT"
+      ],
+      "priority": "P2",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "H-SUSPENSION-SPRING-PHOTO-LOC",
+        "H-SUSPENSION-SPRING-PHOTO-ACCESS",
+        "H-SUSPENSION-SPRING-PHOTO-OK",
+        "H-SUSPENSION-SPRING-PHOTO-WARN",
+        "H-SUSPENSION-SPRING-PHOTO-BAD",
+        "H-SUSPENSION-SPRING-PHOTO-DETAIL1",
+        "H-SUSPENSION-STRUT-PHOTO-LOC",
+        "H-SUSPENSION-STRUT-PHOTO-ACCESS",
+        "H-SUSPENSION-STRUT-PHOTO-OK",
+        "H-SUSPENSION-STRUT-PHOTO-WARN",
+        "H-SUSPENSION-STRUT-PHOTO-BAD",
+        "H-SUSPENSION-STRUT-PHOTO-DETAIL1"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "H-SUSPENSION-SPRING-PHOTO-LOC",
+          "gap": "OEM diagrams and generation-specific photographs support identification but full installed access, seats and mounts at all corners remain incomplete."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-SPRING-PHOTO-ACCESS",
+          "gap": "OEM diagrams and generation-specific photographs support identification but full installed access, seats and mounts at all corners remain incomplete."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-SPRING-PHOTO-OK",
+          "gap": "New spring coating is visible but complete installed spring seat and rubber insulator condition not demonstrated."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-SPRING-PHOTO-DETAIL1",
+          "gap": "OEM diagrams and generation-specific photographs support identification but full installed access, seats and mounts at all corners remain incomplete."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-STRUT-PHOTO-LOC",
+          "gap": "OEM diagrams and generation-specific photographs support identification but full installed access, seats and mounts at all corners remain incomplete."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-STRUT-PHOTO-ACCESS",
+          "gap": "OEM diagrams and generation-specific photographs support identification but full installed access, seats and mounts at all corners remain incomplete."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-STRUT-PHOTO-WARN",
+          "gap": "Leakage and minor non-leak oil film documented; intermediate actual deterioration or loss of damping cannot be quantified from static photos."
+        },
+        {
+          "requirement_id": "H-SUSPENSION-STRUT-PHOTO-DETAIL1",
+          "gap": "OEM diagrams and generation-specific photographs support identification but full installed access, seats and mounts at all corners remain incomplete."
+        }
+      ]
+    },
+    {
+      "id": "PB027",
+      "title": "Underbody and chassis inspections — EXHAUST, FUEL-LINES",
+      "mechanical_batch_id": "B09",
+      "requirement_ids": [
+        "T-EXHAUST-PHOTO-LOC",
+        "T-EXHAUST-PHOTO-ACCESS",
+        "T-EXHAUST-PHOTO-OK",
+        "T-EXHAUST-PHOTO-WARN",
+        "T-EXHAUST-PHOTO-BAD",
+        "T-EXHAUST-PHOTO-DETAIL1",
+        "H-EXHAUST-PHOTO-LOC",
+        "H-EXHAUST-PHOTO-ACCESS",
+        "H-EXHAUST-PHOTO-OK",
+        "H-EXHAUST-PHOTO-DETAIL1",
+        "T-FUEL-LINES-PHOTO-LOC",
+        "T-FUEL-LINES-PHOTO-ACCESS",
+        "T-FUEL-LINES-PHOTO-OK",
+        "T-FUEL-LINES-PHOTO-WARN",
+        "T-FUEL-LINES-PHOTO-BAD",
+        "T-FUEL-LINES-PHOTO-DETAIL1",
+        "H-FUEL-LINES-PHOTO-LOC",
+        "H-FUEL-LINES-PHOTO-ACCESS",
+        "H-FUEL-LINES-PHOTO-OK",
+        "H-FUEL-LINES-PHOTO-DETAIL1"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-EXHAUST",
+        "H-FUEL-LINES",
+        "T-EXHAUST",
+        "T-FUEL-LINES"
+      ],
+      "priority": "P2",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-EXHAUST-PHOTO-LOC",
+        "T-EXHAUST-PHOTO-ACCESS",
+        "T-EXHAUST-PHOTO-OK",
+        "T-EXHAUST-PHOTO-WARN",
+        "T-EXHAUST-PHOTO-BAD",
+        "T-EXHAUST-PHOTO-DETAIL1",
+        "H-EXHAUST-PHOTO-LOC",
+        "H-EXHAUST-PHOTO-ACCESS",
+        "H-EXHAUST-PHOTO-OK",
+        "H-EXHAUST-PHOTO-DETAIL1",
+        "T-FUEL-LINES-PHOTO-LOC",
+        "T-FUEL-LINES-PHOTO-ACCESS",
+        "T-FUEL-LINES-PHOTO-OK",
+        "T-FUEL-LINES-PHOTO-WARN",
+        "T-FUEL-LINES-PHOTO-BAD",
+        "T-FUEL-LINES-PHOTO-DETAIL1",
+        "H-FUEL-LINES-PHOTO-LOC",
+        "H-FUEL-LINES-PHOTO-ACCESS",
+        "H-FUEL-LINES-PHOTO-OK",
+        "H-FUEL-LINES-PHOTO-DETAIL1"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-EXHAUST-PHOTO-LOC",
+          "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+        },
+        {
+          "requirement_id": "T-EXHAUST-PHOTO-ACCESS",
+          "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+        },
+        {
+          "requirement_id": "T-EXHAUST-PHOTO-BAD",
+          "gap": "Severe corrosion and suspect crack/soot shown, but confirmed installed open failure not independently photographed."
+        },
+        {
+          "requirement_id": "T-EXHAUST-PHOTO-DETAIL1",
+          "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+        },
+        {
+          "requirement_id": "H-EXHAUST-PHOTO-LOC",
+          "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+        },
+        {
+          "requirement_id": "H-EXHAUST-PHOTO-ACCESS",
+          "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+        },
+        {
+          "requirement_id": "H-EXHAUST-PHOTO-DETAIL1",
+          "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+        },
+        {
+          "requirement_id": "T-FUEL-LINES-PHOTO-LOC",
+          "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+        },
+        {
+          "requirement_id": "T-FUEL-LINES-PHOTO-ACCESS",
+          "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+        },
+        {
+          "requirement_id": "T-FUEL-LINES-PHOTO-OK",
+          "gap": "New filler tube and unrelated manufacturer feed-line photos are useful but normal complete installed feed connections not established."
+        },
+        {
+          "requirement_id": "T-FUEL-LINES-PHOTO-DETAIL1",
+          "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+        },
+        {
+          "requirement_id": "H-FUEL-LINES-PHOTO-LOC",
+          "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+        },
+        {
+          "requirement_id": "H-FUEL-LINES-PHOTO-ACCESS",
+          "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+        },
+        {
+          "requirement_id": "H-FUEL-LINES-PHOTO-OK",
+          "gap": "New filler tube and unrelated manufacturer feed-line photos are useful but normal complete installed feed connections not established."
+        },
+        {
+          "requirement_id": "H-FUEL-LINES-PHOTO-DETAIL1",
+          "gap": "Partial orientation or assembly diagrams; exact installed whole system and target-specific routing/access not confirmed. Toyota diagram endpoint inaccessible."
+        }
+      ]
+    },
+    {
+      "id": "PB028",
+      "title": "Underbody and chassis inspections — FUEL-CAP, TANK-BAND, VAPOR-HOSE",
+      "mechanical_batch_id": "B09",
+      "requirement_ids": [
+        "T-FUEL-CAP-PHOTO-LOC",
+        "T-FUEL-CAP-PHOTO-ACCESS",
+        "T-FUEL-CAP-PHOTO-OK",
+        "T-FUEL-CAP-PHOTO-WARN",
+        "T-FUEL-CAP-PHOTO-BAD",
+        "T-FUEL-CAP-PHOTO-DETAIL1",
+        "T-TANK-BAND-PHOTO-LOC",
+        "T-TANK-BAND-PHOTO-ACCESS",
+        "T-TANK-BAND-PHOTO-OK",
+        "T-TANK-BAND-PHOTO-WARN",
+        "T-TANK-BAND-PHOTO-BAD",
+        "T-TANK-BAND-PHOTO-DETAIL1",
+        "T-VAPOR-HOSE-PHOTO-LOC",
+        "T-VAPOR-HOSE-PHOTO-ACCESS",
+        "T-VAPOR-HOSE-PHOTO-OK",
+        "T-VAPOR-HOSE-PHOTO-WARN",
+        "T-VAPOR-HOSE-PHOTO-BAD",
+        "T-VAPOR-HOSE-PHOTO-DETAIL1"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid"
+      ],
+      "operation_ids": [
+        "T-FUEL-CAP",
+        "T-TANK-BAND",
+        "T-VAPOR-HOSE"
+      ],
+      "priority": "P2",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-FUEL-CAP-PHOTO-LOC",
+        "T-FUEL-CAP-PHOTO-ACCESS",
+        "T-FUEL-CAP-PHOTO-OK",
+        "T-FUEL-CAP-PHOTO-WARN",
+        "T-FUEL-CAP-PHOTO-BAD",
+        "T-FUEL-CAP-PHOTO-DETAIL1",
+        "T-TANK-BAND-PHOTO-LOC",
+        "T-TANK-BAND-PHOTO-ACCESS",
+        "T-TANK-BAND-PHOTO-OK",
+        "T-TANK-BAND-PHOTO-WARN",
+        "T-TANK-BAND-PHOTO-BAD",
+        "T-TANK-BAND-PHOTO-DETAIL1",
+        "T-VAPOR-HOSE-PHOTO-LOC",
+        "T-VAPOR-HOSE-PHOTO-ACCESS",
+        "T-VAPOR-HOSE-PHOTO-OK",
+        "T-VAPOR-HOSE-PHOTO-WARN",
+        "T-VAPOR-HOSE-PHOTO-BAD",
+        "T-VAPOR-HOSE-PHOTO-DETAIL1"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-FUEL-CAP-PHOTO-LOC",
+          "gap": "Generic condition or same-generation orientation does not establish exact 2021 US Hybrid LE installed location, complete access or routing."
+        },
+        {
+          "requirement_id": "T-FUEL-CAP-PHOTO-ACCESS",
+          "gap": "Generic condition or same-generation orientation does not establish exact 2021 US Hybrid LE installed location, complete access or routing."
+        },
+        {
+          "requirement_id": "T-FUEL-CAP-PHOTO-BAD",
+          "gap": "Actual leaking/aged seal shown but no clearly severe missing/torn seal verified; exact underside circumference not established."
+        },
+        {
+          "requirement_id": "T-FUEL-CAP-PHOTO-DETAIL1",
+          "gap": "Actual leaking/aged seal shown but no clearly severe missing/torn seal verified; exact underside circumference not established."
+        },
+        {
+          "requirement_id": "T-TANK-BAND-PHOTO-LOC",
+          "gap": "Exact installed photos not obtained; model-specific catalog text and factory figure IDs available, but no visually verified exact installed photograph."
+        },
+        {
+          "requirement_id": "T-TANK-BAND-PHOTO-ACCESS",
+          "gap": "Exact installed photos not obtained; model-specific catalog text and factory figure IDs available, but no visually verified exact installed photograph."
+        },
+        {
+          "requirement_id": "T-TANK-BAND-PHOTO-DETAIL1",
+          "gap": "Generic condition or same-generation orientation does not establish exact 2021 US Hybrid LE installed location, complete access or routing."
+        },
+        {
+          "requirement_id": "T-VAPOR-HOSE-PHOTO-LOC",
+          "gap": "Exact installed photos not obtained; model-specific catalog text and factory figure IDs available, but no visually verified exact installed photograph."
+        },
+        {
+          "requirement_id": "T-VAPOR-HOSE-PHOTO-ACCESS",
+          "gap": "Exact installed photos not obtained; model-specific catalog text and factory figure IDs available, but no visually verified exact installed photograph."
+        },
+        {
+          "requirement_id": "T-VAPOR-HOSE-PHOTO-OK",
+          "gap": "Cracked vent assembly or severe split documented, but distinct intact and early-stage deterioration photographs not verified."
+        },
+        {
+          "requirement_id": "T-VAPOR-HOSE-PHOTO-WARN",
+          "gap": "Cracked vent assembly or severe split documented, but distinct intact and early-stage deterioration photographs not verified."
+        },
+        {
+          "requirement_id": "T-VAPOR-HOSE-PHOTO-DETAIL1",
+          "gap": "Generic condition or same-generation orientation does not establish exact 2021 US Hybrid LE installed location, complete access or routing."
+        }
+      ]
+    },
+    {
+      "id": "PB029",
+      "title": "Underbody and chassis inspections — FASTENERS",
+      "mechanical_batch_id": "B09",
+      "requirement_ids": [
+        "T-FASTENERS-PHOTO-LOC",
+        "T-FASTENERS-PHOTO-ACCESS",
+        "T-FASTENERS-PHOTO-ACTION",
+        "T-FASTENERS-PHOTO-SEAT",
+        "T-FASTENERS-PHOTO-MEMBERS",
+        "T-FASTENERS-PHOTO-SEAT-F",
+        "T-FASTENERS-PHOTO-SEAT-R",
+        "T-FASTENERS-PHOTO-FRONT-MEMBER",
+        "T-FASTENERS-PHOTO-REAR-MEMBER"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid"
+      ],
+      "operation_ids": [
+        "T-FASTENERS"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-FASTENERS-PHOTO-LOC",
+        "T-FASTENERS-PHOTO-ACCESS",
+        "T-FASTENERS-PHOTO-ACTION",
+        "T-FASTENERS-PHOTO-SEAT",
+        "T-FASTENERS-PHOTO-MEMBERS",
+        "T-FASTENERS-PHOTO-SEAT-F",
+        "T-FASTENERS-PHOTO-SEAT-R",
+        "T-FASTENERS-PHOTO-FRONT-MEMBER",
+        "T-FASTENERS-PHOTO-REAR-MEMBER"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-FASTENERS-PHOTO-LOC",
+          "gap": "Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members."
+        },
+        {
+          "requirement_id": "T-FASTENERS-PHOTO-ACCESS",
+          "gap": "Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members."
+        },
+        {
+          "requirement_id": "T-FASTENERS-PHOTO-SEAT",
+          "gap": "Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members."
+        },
+        {
+          "requirement_id": "T-FASTENERS-PHOTO-MEMBERS",
+          "gap": "Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members."
+        },
+        {
+          "requirement_id": "T-FASTENERS-PHOTO-SEAT-F",
+          "gap": "Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members."
+        },
+        {
+          "requirement_id": "T-FASTENERS-PHOTO-SEAT-R",
+          "gap": "Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members."
+        },
+        {
+          "requirement_id": "T-FASTENERS-PHOTO-REAR-MEMBER",
+          "gap": "Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members."
+        },
+        {
+          "requirement_id": "T-FASTENERS-PHOTO-FRONT-MEMBER",
+          "gap": "XV70 assembly diagram not exact C/E map; exact installed photo unavailable, use GTY760674 with professional confirmation."
+        }
+      ]
+    },
+    {
+      "id": "PB030",
+      "title": "Underbody and chassis inspections — TRANS-LEAK",
+      "mechanical_batch_id": "B09",
+      "requirement_ids": [
+        "T-TRANS-LEAK-PHOTO-LOC",
+        "T-TRANS-LEAK-PHOTO-ACCESS",
+        "T-TRANS-LEAK-PHOTO-OK",
+        "T-TRANS-LEAK-PHOTO-WARN",
+        "T-TRANS-LEAK-PHOTO-BAD",
+        "T-TRANS-LEAK-PHOTO-DETAIL1",
+        "H-TRANS-LEAK-PHOTO-LOC",
+        "H-TRANS-LEAK-PHOTO-ACCESS",
+        "H-TRANS-LEAK-PHOTO-OK",
+        "H-TRANS-LEAK-PHOTO-WARN",
+        "H-TRANS-LEAK-PHOTO-BAD",
+        "H-TRANS-LEAK-PHOTO-DETAIL1"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-TRANS-LEAK",
+        "T-TRANS-LEAK"
+      ],
+      "priority": "P2",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-TRANS-LEAK-PHOTO-LOC",
+        "T-TRANS-LEAK-PHOTO-ACCESS",
+        "T-TRANS-LEAK-PHOTO-OK",
+        "T-TRANS-LEAK-PHOTO-WARN",
+        "T-TRANS-LEAK-PHOTO-BAD",
+        "T-TRANS-LEAK-PHOTO-DETAIL1",
+        "H-TRANS-LEAK-PHOTO-LOC",
+        "H-TRANS-LEAK-PHOTO-ACCESS",
+        "H-TRANS-LEAK-PHOTO-OK",
+        "H-TRANS-LEAK-PHOTO-WARN",
+        "H-TRANS-LEAK-PHOTO-BAD",
+        "H-TRANS-LEAK-PHOTO-DETAIL1"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-TRANS-LEAK-PHOTO-LOC",
+          "gap": "Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete."
+        },
+        {
+          "requirement_id": "T-TRANS-LEAK-PHOTO-ACCESS",
+          "gap": "Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete."
+        },
+        {
+          "requirement_id": "T-TRANS-LEAK-PHOTO-DETAIL1",
+          "gap": "Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete."
+        },
+        {
+          "requirement_id": "H-TRANS-LEAK-PHOTO-LOC",
+          "gap": "Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete."
+        },
+        {
+          "requirement_id": "H-TRANS-LEAK-PHOTO-ACCESS",
+          "gap": "Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete."
+        },
+        {
+          "requirement_id": "H-TRANS-LEAK-PHOTO-DETAIL1",
+          "gap": "Removed donor assembly and/or diagrams provide orientation but exact installed case, axle seals, plugs, cooler/transfer/differential and access coverage is incomplete."
+        }
+      ]
+    },
+    {
+      "id": "PB031",
+      "title": "Cooling system inspection and belt — COOL-LEVEL",
+      "mechanical_batch_id": "B10",
+      "requirement_ids": [
+        "T-COOL-LEVEL-PHOTO-LOC",
+        "T-COOL-LEVEL-PHOTO-ACCESS",
+        "T-COOL-LEVEL-PHOTO-OK",
+        "T-COOL-LEVEL-PHOTO-WARN",
+        "T-COOL-LEVEL-PHOTO-BAD",
+        "T-COOL-LEVEL-PHOTO-ACTION",
+        "T-COOL-LEVEL-PHOTO-FREEZE",
+        "T-COOL-LEVEL-PHOTO-REFRACT",
+        "T-COOL-LEVEL-PHOTO-RESERVOIR-MARK",
+        "H-COOL-LEVEL-PHOTO-LOC",
+        "H-COOL-LEVEL-PHOTO-ACCESS",
+        "H-COOL-LEVEL-PHOTO-OK",
+        "H-COOL-LEVEL-PHOTO-WARN",
+        "H-COOL-LEVEL-PHOTO-BAD",
+        "H-COOL-LEVEL-PHOTO-ACTION"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-COOL-LEVEL",
+        "T-COOL-LEVEL"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-COOL-LEVEL-PHOTO-LOC",
+        "T-COOL-LEVEL-PHOTO-ACCESS",
+        "T-COOL-LEVEL-PHOTO-OK",
+        "T-COOL-LEVEL-PHOTO-WARN",
+        "T-COOL-LEVEL-PHOTO-BAD",
+        "T-COOL-LEVEL-PHOTO-ACTION",
+        "T-COOL-LEVEL-PHOTO-FREEZE",
+        "T-COOL-LEVEL-PHOTO-REFRACT",
+        "T-COOL-LEVEL-PHOTO-RESERVOIR-MARK",
+        "H-COOL-LEVEL-PHOTO-LOC",
+        "H-COOL-LEVEL-PHOTO-ACCESS",
+        "H-COOL-LEVEL-PHOTO-OK",
+        "H-COOL-LEVEL-PHOTO-WARN",
+        "H-COOL-LEVEL-PHOTO-BAD",
+        "H-COOL-LEVEL-PHOTO-ACTION"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-COOL-LEVEL-PHOTO-LOC",
+          "gap": "Exact overview and manual available, but the smaller engine tank is not unambiguously isolated from inverter and washer in photograph."
+        },
+        {
+          "requirement_id": "T-COOL-LEVEL-PHOTO-ACCESS",
+          "gap": "Exact overview and manual available, but the smaller engine tank is not unambiguously isolated from inverter and washer in photograph."
+        },
+        {
+          "requirement_id": "T-COOL-LEVEL-PHOTO-OK",
+          "gap": "No suitable verified real photograph of this condition found; targeted alternatives searched."
+        },
+        {
+          "requirement_id": "T-COOL-LEVEL-PHOTO-BAD",
+          "gap": "No suitable verified real photograph of this condition found; targeted alternatives searched."
+        },
+        {
+          "requirement_id": "T-COOL-LEVEL-PHOTO-FREEZE",
+          "gap": "Sample-placement and digital instrument display examples; no verified actual optical ethylene glycol reading from cold representative sample."
+        },
+        {
+          "requirement_id": "T-COOL-LEVEL-PHOTO-REFRACT",
+          "gap": "Sample-placement and digital instrument display examples; no verified actual optical ethylene glycol reading from cold representative sample."
+        },
+        {
+          "requirement_id": "T-COOL-LEVEL-PHOTO-RESERVOIR-MARK",
+          "gap": "Exact F/L diagram inspected; no legible actual installed tank mark photo."
+        },
+        {
+          "requirement_id": "H-COOL-LEVEL-PHOTO-OK",
+          "gap": "Candidate video only; no verified frame of normal midrange or empty tank."
+        },
+        {
+          "requirement_id": "H-COOL-LEVEL-PHOTO-BAD",
+          "gap": "Candidate video only; no verified frame of normal midrange or empty tank."
+        }
+      ]
+    },
+    {
+      "id": "PB032",
+      "title": "Cooling system inspection and belt — INV-LEVEL, COOL-HOSE",
+      "mechanical_batch_id": "B10",
+      "requirement_ids": [
+        "T-INV-LEVEL-PHOTO-LOC",
+        "T-INV-LEVEL-PHOTO-ACCESS",
+        "T-INV-LEVEL-PHOTO-OK",
+        "T-INV-LEVEL-PHOTO-WARN",
+        "T-INV-LEVEL-PHOTO-BAD",
+        "T-INV-LEVEL-PHOTO-ACTION",
+        "T-INV-LEVEL-PHOTO-FREEZE",
+        "T-INV-LEVEL-PHOTO-REFRACT",
+        "T-INV-LEVEL-PHOTO-RESERVOIR-MARK",
+        "T-COOL-HOSE-PHOTO-LOC",
+        "T-COOL-HOSE-PHOTO-ACCESS",
+        "T-COOL-HOSE-PHOTO-OK",
+        "T-COOL-HOSE-PHOTO-WARN",
+        "T-COOL-HOSE-PHOTO-BAD",
+        "T-COOL-HOSE-PHOTO-DETAIL1",
+        "H-COOL-HOSE-PHOTO-LOC",
+        "H-COOL-HOSE-PHOTO-ACCESS",
+        "H-COOL-HOSE-PHOTO-OK",
+        "H-COOL-HOSE-PHOTO-DETAIL1"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-COOL-HOSE",
+        "T-COOL-HOSE",
+        "T-INV-LEVEL"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-INV-LEVEL-PHOTO-LOC",
+        "T-INV-LEVEL-PHOTO-ACCESS",
+        "T-INV-LEVEL-PHOTO-OK",
+        "T-INV-LEVEL-PHOTO-WARN",
+        "T-INV-LEVEL-PHOTO-BAD",
+        "T-INV-LEVEL-PHOTO-ACTION",
+        "T-INV-LEVEL-PHOTO-FREEZE",
+        "T-INV-LEVEL-PHOTO-REFRACT",
+        "T-INV-LEVEL-PHOTO-RESERVOIR-MARK",
+        "T-COOL-HOSE-PHOTO-LOC",
+        "T-COOL-HOSE-PHOTO-ACCESS",
+        "T-COOL-HOSE-PHOTO-OK",
+        "T-COOL-HOSE-PHOTO-WARN",
+        "T-COOL-HOSE-PHOTO-BAD",
+        "T-COOL-HOSE-PHOTO-DETAIL1",
+        "H-COOL-HOSE-PHOTO-LOC",
+        "H-COOL-HOSE-PHOTO-ACCESS",
+        "H-COOL-HOSE-PHOTO-OK",
+        "H-COOL-HOSE-PHOTO-DETAIL1"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-INV-LEVEL-PHOTO-OK",
+          "gap": "Video lead only; no verified normal or empty inverter tank frame."
+        },
+        {
+          "requirement_id": "T-INV-LEVEL-PHOTO-BAD",
+          "gap": "Video lead only; no verified normal or empty inverter tank frame."
+        },
+        {
+          "requirement_id": "T-INV-LEVEL-PHOTO-FREEZE",
+          "gap": "Real eyepiece scale and sample placement available but no verified calibrated inverter coolant sample."
+        },
+        {
+          "requirement_id": "T-INV-LEVEL-PHOTO-REFRACT",
+          "gap": "Real eyepiece scale and sample placement available but no verified calibrated inverter coolant sample."
+        },
+        {
+          "requirement_id": "T-INV-LEVEL-PHOTO-RESERVOIR-MARK",
+          "gap": "Factory mark diagram inspected; actual legible installed markings still absent."
+        },
+        {
+          "requirement_id": "T-COOL-HOSE-PHOTO-LOC",
+          "gap": "Some context available, but exact routing/access not fully visible."
+        },
+        {
+          "requirement_id": "T-COOL-HOSE-PHOTO-ACCESS",
+          "gap": "Some context available, but exact routing/access not fully visible."
+        },
+        {
+          "requirement_id": "T-COOL-HOSE-PHOTO-DETAIL1",
+          "gap": "Some context available, but exact routing/access not fully visible."
+        },
+        {
+          "requirement_id": "H-COOL-HOSE-PHOTO-LOC",
+          "gap": "Some context available, but exact routing/access not fully visible."
+        },
+        {
+          "requirement_id": "H-COOL-HOSE-PHOTO-ACCESS",
+          "gap": "Some context available, but exact routing/access not fully visible."
+        },
+        {
+          "requirement_id": "H-COOL-HOSE-PHOTO-DETAIL1",
+          "gap": "Some context available, but exact routing/access not fully visible."
+        }
+      ]
+    },
+    {
+      "id": "PB033",
+      "title": "Cooling system inspection and belt — RADIATOR, BELT",
+      "mechanical_batch_id": "B10",
+      "requirement_ids": [
+        "T-RADIATOR-PHOTO-LOC",
+        "T-RADIATOR-PHOTO-ACCESS",
+        "T-RADIATOR-PHOTO-OK",
+        "T-RADIATOR-PHOTO-WARN",
+        "T-RADIATOR-PHOTO-BAD",
+        "T-RADIATOR-PHOTO-DETAIL1",
+        "H-RADIATOR-PHOTO-LOC",
+        "H-RADIATOR-PHOTO-ACCESS",
+        "H-RADIATOR-PHOTO-OK",
+        "H-RADIATOR-PHOTO-WARN",
+        "H-RADIATOR-PHOTO-BAD",
+        "H-RADIATOR-PHOTO-DETAIL1",
+        "H-BELT-PHOTO-LOC",
+        "H-BELT-PHOTO-ACCESS",
+        "H-BELT-PHOTO-OK",
+        "H-BELT-PHOTO-WARN",
+        "H-BELT-PHOTO-BAD",
+        "H-BELT-PHOTO-POINTER",
+        "H-BELT-PHOTO-DETAIL1",
+        "H-BELT-PHOTO-DETAIL2"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-BELT",
+        "H-RADIATOR",
+        "T-RADIATOR"
+      ],
+      "priority": "P2",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-RADIATOR-PHOTO-LOC",
+        "T-RADIATOR-PHOTO-ACCESS",
+        "T-RADIATOR-PHOTO-OK",
+        "T-RADIATOR-PHOTO-WARN",
+        "T-RADIATOR-PHOTO-BAD",
+        "T-RADIATOR-PHOTO-DETAIL1",
+        "H-RADIATOR-PHOTO-LOC",
+        "H-RADIATOR-PHOTO-ACCESS",
+        "H-RADIATOR-PHOTO-OK",
+        "H-RADIATOR-PHOTO-WARN",
+        "H-RADIATOR-PHOTO-BAD",
+        "H-RADIATOR-PHOTO-DETAIL1",
+        "H-BELT-PHOTO-LOC",
+        "H-BELT-PHOTO-ACCESS",
+        "H-BELT-PHOTO-OK",
+        "H-BELT-PHOTO-WARN",
+        "H-BELT-PHOTO-BAD",
+        "H-BELT-PHOTO-POINTER",
+        "H-BELT-PHOTO-DETAIL1",
+        "H-BELT-PHOTO-DETAIL2"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-RADIATOR-PHOTO-LOC",
+          "gap": "Illustrative reference found, but exact installed layout, access or route not verified."
+        },
+        {
+          "requirement_id": "T-RADIATOR-PHOTO-ACCESS",
+          "gap": "Illustrative reference found, but exact installed layout, access or route not verified."
+        },
+        {
+          "requirement_id": "T-RADIATOR-PHOTO-DETAIL1",
+          "gap": "Illustrative reference found, but exact installed layout, access or route not verified."
+        },
+        {
+          "requirement_id": "H-RADIATOR-PHOTO-LOC",
+          "gap": "Illustrative reference found, but exact installed layout, access or route not verified."
+        },
+        {
+          "requirement_id": "H-RADIATOR-PHOTO-ACCESS",
+          "gap": "Illustrative reference found, but exact installed layout, access or route not verified."
+        },
+        {
+          "requirement_id": "H-RADIATOR-PHOTO-DETAIL1",
+          "gap": "Illustrative reference found, but exact installed layout, access or route not verified."
+        },
+        {
+          "requirement_id": "H-BELT-PHOTO-LOC",
+          "gap": "Relevant DIY videos located; no inspected installed frame showing belt or access."
+        },
+        {
+          "requirement_id": "H-BELT-PHOTO-ACCESS",
+          "gap": "Relevant DIY videos located; no inspected installed frame showing belt or access."
+        },
+        {
+          "requirement_id": "H-BELT-PHOTO-POINTER",
+          "gap": "Civic drawing and exact CR-V procedure text corroborate pointer concept; exact installed pointer/route photo absent."
+        },
+        {
+          "requirement_id": "H-BELT-PHOTO-DETAIL1",
+          "gap": "Civic drawing and exact CR-V procedure text corroborate pointer concept; exact installed pointer/route photo absent."
+        }
+      ]
+    },
+    {
+      "id": "PB034",
+      "title": "Coolant and hydraulic fluid service — ENGINE-COOLANT",
+      "mechanical_batch_id": "B11",
+      "requirement_ids": [
+        "T-ENGINE-COOLANT-PHOTO-LOC",
+        "T-ENGINE-COOLANT-PHOTO-ACCESS",
+        "T-ENGINE-COOLANT-PHOTO-ACTION",
+        "T-ENGINE-COOLANT-PHOTO-DRAIN",
+        "T-ENGINE-COOLANT-PHOTO-FILL",
+        "T-ENGINE-COOLANT-PHOTO-DETAIL1",
+        "T-ENGINE-COOLANT-PHOTO-DETAIL2",
+        "T-ENGINE-COOLANT-PHOTO-DETAIL3",
+        "H-ENGINE-COOLANT-PHOTO-LOC",
+        "H-ENGINE-COOLANT-PHOTO-ACCESS",
+        "H-ENGINE-COOLANT-PHOTO-ACTION",
+        "H-ENGINE-COOLANT-PHOTO-DRAIN",
+        "H-ENGINE-COOLANT-PHOTO-FILL",
+        "H-ENGINE-COOLANT-PHOTO-BLOCK-DRAIN",
+        "H-ENGINE-COOLANT-PHOTO-DETAIL1",
+        "H-ENGINE-COOLANT-PHOTO-DETAIL2",
+        "H-ENGINE-COOLANT-PHOTO-DETAIL3"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-ENGINE-COOLANT",
+        "T-ENGINE-COOLANT"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-ENGINE-COOLANT-PHOTO-LOC",
+        "T-ENGINE-COOLANT-PHOTO-ACCESS",
+        "T-ENGINE-COOLANT-PHOTO-ACTION",
+        "T-ENGINE-COOLANT-PHOTO-DRAIN",
+        "T-ENGINE-COOLANT-PHOTO-FILL",
+        "T-ENGINE-COOLANT-PHOTO-DETAIL1",
+        "T-ENGINE-COOLANT-PHOTO-DETAIL2",
+        "T-ENGINE-COOLANT-PHOTO-DETAIL3",
+        "H-ENGINE-COOLANT-PHOTO-LOC",
+        "H-ENGINE-COOLANT-PHOTO-ACCESS",
+        "H-ENGINE-COOLANT-PHOTO-ACTION",
+        "H-ENGINE-COOLANT-PHOTO-DRAIN",
+        "H-ENGINE-COOLANT-PHOTO-FILL",
+        "H-ENGINE-COOLANT-PHOTO-BLOCK-DRAIN",
+        "H-ENGINE-COOLANT-PHOTO-DETAIL1",
+        "H-ENGINE-COOLANT-PHOTO-DETAIL2",
+        "H-ENGINE-COOLANT-PHOTO-DETAIL3"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-ENGINE-COOLANT-PHOTO-LOC",
+          "gap": "Photo or drawing gives partial context; required exact installed location or complete action not verified."
+        },
+        {
+          "requirement_id": "T-ENGINE-COOLANT-PHOTO-ACCESS",
+          "gap": "Photo or drawing gives partial context; required exact installed location or complete action not verified."
+        },
+        {
+          "requirement_id": "T-ENGINE-COOLANT-PHOTO-ACTION",
+          "gap": "DIY footage or article located but no action/access frame inspected."
+        },
+        {
+          "requirement_id": "T-ENGINE-COOLANT-PHOTO-DRAIN",
+          "gap": "Exact service diagram establishes engine drain and 8.3 mm hose; adjacent two-cock DIY photo candidate not inspected."
+        },
+        {
+          "requirement_id": "T-ENGINE-COOLANT-PHOTO-FILL",
+          "gap": "Reservoir context photo and factory fill/level drawings; no legible installed F/L photo or radiator filler close-up."
+        },
+        {
+          "requirement_id": "T-ENGINE-COOLANT-PHOTO-DETAIL1",
+          "gap": "Exact service diagram establishes engine drain and 8.3 mm hose; adjacent two-cock DIY photo candidate not inspected."
+        },
+        {
+          "requirement_id": "T-ENGINE-COOLANT-PHOTO-DETAIL2",
+          "gap": "Photo or drawing gives partial context; required exact installed location or complete action not verified."
+        },
+        {
+          "requirement_id": "T-ENGINE-COOLANT-PHOTO-DETAIL3",
+          "gap": "Photo or drawing gives partial context; required exact installed location or complete action not verified."
+        },
+        {
+          "requirement_id": "H-ENGINE-COOLANT-PHOTO-LOC",
+          "gap": "Photo or drawing gives partial context; required exact installed location or complete action not verified."
+        },
+        {
+          "requirement_id": "H-ENGINE-COOLANT-PHOTO-ACCESS",
+          "gap": "DIY footage or article located but no action/access frame inspected."
+        },
+        {
+          "requirement_id": "H-ENGINE-COOLANT-PHOTO-ACTION",
+          "gap": "DIY footage or article located but no action/access frame inspected."
+        },
+        {
+          "requirement_id": "H-ENGINE-COOLANT-PHOTO-DRAIN",
+          "gap": "Removed plug photo; installed location and adjacent lookalikes unresolved."
+        },
+        {
+          "requirement_id": "H-ENGINE-COOLANT-PHOTO-FILL",
+          "gap": "Compatible installed expansion tank photographed; MIN/MAX markings illegible."
+        },
+        {
+          "requirement_id": "H-ENGINE-COOLANT-PHOTO-BLOCK-DRAIN",
+          "gap": "Exact Honda 1.5L block drain GHH426654 or cooler valve/purge point photograph unavailable; do not infer from similar bolts or generic cooling systems."
+        },
+        {
+          "requirement_id": "H-ENGINE-COOLANT-PHOTO-DETAIL1",
+          "gap": "Photo or drawing gives partial context; required exact installed location or complete action not verified."
+        },
+        {
+          "requirement_id": "H-ENGINE-COOLANT-PHOTO-DETAIL2",
+          "gap": "Photo or drawing gives partial context; required exact installed location or complete action not verified."
+        },
+        {
+          "requirement_id": "H-ENGINE-COOLANT-PHOTO-DETAIL3",
+          "gap": "Exact Honda 1.5L block drain GHH426654 or cooler valve/purge point photograph unavailable; do not infer from similar bolts or generic cooling systems."
+        }
+      ]
+    },
+    {
+      "id": "PB035",
+      "title": "Coolant and hydraulic fluid service — INVERTER-COOLANT, BRAKE-FLUID",
+      "mechanical_batch_id": "B11",
+      "requirement_ids": [
+        "T-INVERTER-COOLANT-PHOTO-LOC",
+        "T-INVERTER-COOLANT-PHOTO-ACCESS",
+        "T-INVERTER-COOLANT-PHOTO-ACTION",
+        "T-INVERTER-COOLANT-PHOTO-DRAIN",
+        "T-INVERTER-COOLANT-PHOTO-FILL",
+        "T-INVERTER-COOLANT-PHOTO-DETAIL1",
+        "T-INVERTER-COOLANT-PHOTO-DETAIL2",
+        "T-INVERTER-COOLANT-PHOTO-DETAIL3",
+        "H-BRAKE-FLUID-PHOTO-LOC",
+        "H-BRAKE-FLUID-PHOTO-ACCESS",
+        "H-BRAKE-FLUID-PHOTO-ACTION",
+        "H-BRAKE-FLUID-PHOTO-DETAIL1",
+        "H-BRAKE-FLUID-PHOTO-DETAIL2",
+        "H-BRAKE-FLUID-PHOTO-DETAIL3"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-BRAKE-FLUID",
+        "T-INVERTER-COOLANT"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-INVERTER-COOLANT-PHOTO-LOC",
+        "T-INVERTER-COOLANT-PHOTO-ACCESS",
+        "T-INVERTER-COOLANT-PHOTO-ACTION",
+        "T-INVERTER-COOLANT-PHOTO-DRAIN",
+        "T-INVERTER-COOLANT-PHOTO-FILL",
+        "T-INVERTER-COOLANT-PHOTO-DETAIL1",
+        "T-INVERTER-COOLANT-PHOTO-DETAIL2",
+        "T-INVERTER-COOLANT-PHOTO-DETAIL3",
+        "H-BRAKE-FLUID-PHOTO-LOC",
+        "H-BRAKE-FLUID-PHOTO-ACCESS",
+        "H-BRAKE-FLUID-PHOTO-ACTION",
+        "H-BRAKE-FLUID-PHOTO-DETAIL1",
+        "H-BRAKE-FLUID-PHOTO-DETAIL2",
+        "H-BRAKE-FLUID-PHOTO-DETAIL3"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-INVERTER-COOLANT-PHOTO-LOC",
+          "gap": "Partial context available; complete installed component, access or action photographic coverage remains unverified."
+        },
+        {
+          "requirement_id": "T-INVERTER-COOLANT-PHOTO-ACCESS",
+          "gap": "Exact inverter drain drawing and 9 mm hose; two-drain photograph not accessible."
+        },
+        {
+          "requirement_id": "T-INVERTER-COOLANT-PHOTO-ACTION",
+          "gap": "DIY candidate located; actual refill and purge observation unverified."
+        },
+        {
+          "requirement_id": "T-INVERTER-COOLANT-PHOTO-DRAIN",
+          "gap": "Exact inverter drain drawing and 9 mm hose; two-drain photograph not accessible."
+        },
+        {
+          "requirement_id": "T-INVERTER-COOLANT-PHOTO-FILL",
+          "gap": "Partial context available; complete installed component, access or action photographic coverage remains unverified."
+        },
+        {
+          "requirement_id": "T-INVERTER-COOLANT-PHOTO-DETAIL1",
+          "gap": "Exact inverter drain drawing and 9 mm hose; two-drain photograph not accessible."
+        },
+        {
+          "requirement_id": "T-INVERTER-COOLANT-PHOTO-DETAIL2",
+          "gap": "Partial context available; complete installed component, access or action photographic coverage remains unverified."
+        },
+        {
+          "requirement_id": "T-INVERTER-COOLANT-PHOTO-DETAIL3",
+          "gap": "DIY candidate located; actual refill and purge observation unverified."
+        },
+        {
+          "requirement_id": "H-BRAKE-FLUID-PHOTO-LOC",
+          "gap": "Partial context available; complete installed component, access or action photographic coverage remains unverified."
+        },
+        {
+          "requirement_id": "H-BRAKE-FLUID-PHOTO-ACCESS",
+          "gap": "Partial context available; complete installed component, access or action photographic coverage remains unverified."
+        },
+        {
+          "requirement_id": "H-BRAKE-FLUID-PHOTO-DETAIL1",
+          "gap": "Universal bleeder attachment photographed, but front/rear installed caliper distinction remains unresolved."
+        },
+        {
+          "requirement_id": "H-BRAKE-FLUID-PHOTO-DETAIL3",
+          "gap": "Honda bleeding order source GHH422983 identified in service text; diagram not visually retrieved. Follow vehicle-specific mechanical record, not generic farthest-first order."
+        }
+      ]
+    },
+    {
+      "id": "PB036",
+      "title": "Drivetrain fluid service and condition checks — TRANS-FLUID, CVT-LEVEL",
+      "mechanical_batch_id": "B12",
+      "requirement_ids": [
+        "T-TRANS-FLUID-PHOTO-LOC",
+        "T-TRANS-FLUID-PHOTO-ACCESS",
+        "T-TRANS-FLUID-PHOTO-ACTION",
+        "T-TRANS-FLUID-PHOTO-DRAIN",
+        "T-TRANS-FLUID-PHOTO-FILL",
+        "T-TRANS-FLUID-PHOTO-DETAIL1",
+        "T-TRANS-FLUID-PHOTO-DETAIL2",
+        "T-TRANS-FLUID-PHOTO-DETAIL3",
+        "H-TRANS-FLUID-PHOTO-LOC",
+        "H-TRANS-FLUID-PHOTO-ACCESS",
+        "H-TRANS-FLUID-PHOTO-ACTION",
+        "H-TRANS-FLUID-PHOTO-DRAIN",
+        "H-TRANS-FLUID-PHOTO-FILL",
+        "H-TRANS-FLUID-PHOTO-CHECK-PORT",
+        "H-TRANS-FLUID-PHOTO-HDS-BLEED",
+        "H-TRANS-FLUID-PHOTO-DETAIL1",
+        "H-CVT-LEVEL-PHOTO-LOC",
+        "H-CVT-LEVEL-PHOTO-ACTION",
+        "H-CVT-LEVEL-PHOTO-CHECK",
+        "H-CVT-LEVEL-PHOTO-FILL"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-CVT-LEVEL",
+        "H-TRANS-FLUID",
+        "T-TRANS-FLUID"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-TRANS-FLUID-PHOTO-LOC",
+        "T-TRANS-FLUID-PHOTO-ACCESS",
+        "T-TRANS-FLUID-PHOTO-ACTION",
+        "T-TRANS-FLUID-PHOTO-DRAIN",
+        "T-TRANS-FLUID-PHOTO-FILL",
+        "T-TRANS-FLUID-PHOTO-DETAIL1",
+        "T-TRANS-FLUID-PHOTO-DETAIL2",
+        "T-TRANS-FLUID-PHOTO-DETAIL3",
+        "H-TRANS-FLUID-PHOTO-LOC",
+        "H-TRANS-FLUID-PHOTO-ACCESS",
+        "H-TRANS-FLUID-PHOTO-ACTION",
+        "H-TRANS-FLUID-PHOTO-DRAIN",
+        "H-TRANS-FLUID-PHOTO-FILL",
+        "H-TRANS-FLUID-PHOTO-CHECK-PORT",
+        "H-TRANS-FLUID-PHOTO-HDS-BLEED",
+        "H-TRANS-FLUID-PHOTO-DETAIL1",
+        "H-CVT-LEVEL-PHOTO-LOC",
+        "H-CVT-LEVEL-PHOTO-ACTION",
+        "H-CVT-LEVEL-PHOTO-CHECK",
+        "H-CVT-LEVEL-PHOTO-FILL"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-TRANS-FLUID-PHOTO-LOC",
+          "gap": "Relevant photo or drawing available; complete installed location, access or port distinction not verified."
+        },
+        {
+          "requirement_id": "T-TRANS-FLUID-PHOTO-ACCESS",
+          "gap": "Same-generation service video candidate located; corresponding frames not verified."
+        },
+        {
+          "requirement_id": "T-TRANS-FLUID-PHOTO-DRAIN",
+          "gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+        },
+        {
+          "requirement_id": "T-TRANS-FLUID-PHOTO-FILL",
+          "gap": "Relevant photo or drawing available; complete installed location, access or port distinction not verified."
+        },
+        {
+          "requirement_id": "T-TRANS-FLUID-PHOTO-DETAIL1",
+          "gap": "Relevant photo or drawing available; complete installed location, access or port distinction not verified."
+        },
+        {
+          "requirement_id": "T-TRANS-FLUID-PHOTO-DETAIL2",
+          "gap": "Same-generation service video candidate located; corresponding frames not verified."
+        },
+        {
+          "requirement_id": "T-TRANS-FLUID-PHOTO-DETAIL3",
+          "gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+        },
+        {
+          "requirement_id": "H-TRANS-FLUID-PHOTO-LOC",
+          "gap": "Relevant photo or drawing available; complete installed location, access or port distinction not verified."
+        },
+        {
+          "requirement_id": "H-TRANS-FLUID-PHOTO-ACCESS",
+          "gap": "Same-generation service video candidate located; corresponding frames not verified."
+        },
+        {
+          "requirement_id": "H-TRANS-FLUID-PHOTO-ACTION",
+          "gap": "Same-generation service video candidate located; corresponding frames not verified."
+        },
+        {
+          "requirement_id": "H-TRANS-FLUID-PHOTO-DRAIN",
+          "gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+        },
+        {
+          "requirement_id": "H-TRANS-FLUID-PHOTO-FILL",
+          "gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+        },
+        {
+          "requirement_id": "H-TRANS-FLUID-PHOTO-CHECK-PORT",
+          "gap": "Relevant photo or drawing available; complete installed location, access or port distinction not verified."
+        },
+        {
+          "requirement_id": "H-TRANS-FLUID-PHOTO-HDS-BLEED",
+          "gap": "Exact 2021 Honda factory bulletin p54 confirms auxiliary pump function test; actual HDS interface screenshot unavailable. Bulletin describes replacement, not a routine-drain authority."
+        },
+        {
+          "requirement_id": "H-CVT-LEVEL-PHOTO-LOC",
+          "gap": "Relevant photo or drawing available; complete installed location, access or port distinction not verified."
+        },
+        {
+          "requirement_id": "H-CVT-LEVEL-PHOTO-ACTION",
+          "gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+        },
+        {
+          "requirement_id": "H-CVT-LEVEL-PHOTO-CHECK",
+          "gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+        },
+        {
+          "requirement_id": "H-CVT-LEVEL-PHOTO-FILL",
+          "gap": "Exact service diagram visually inspected; corresponding real installed photograph not verified."
+        }
+      ]
+    },
+    {
+      "id": "PB037",
+      "title": "Drivetrain fluid service and condition checks — DIFF-FLUID, DIFF-LEVEL",
+      "mechanical_batch_id": "B12",
+      "requirement_ids": [
+        "H-DIFF-FLUID-PHOTO-LOC",
+        "H-DIFF-FLUID-PHOTO-ACCESS",
+        "H-DIFF-FLUID-PHOTO-ACTION",
+        "H-DIFF-FLUID-PHOTO-DRAIN",
+        "H-DIFF-FLUID-PHOTO-FILL",
+        "H-DIFF-FLUID-PHOTO-MAGNET",
+        "H-DIFF-FLUID-PHOTO-LEVEL",
+        "H-DIFF-FLUID-PHOTO-DETAIL1",
+        "H-DIFF-FLUID-PHOTO-DETAIL3",
+        "H-DIFF-LEVEL-PHOTO-LOC",
+        "H-DIFF-LEVEL-PHOTO-ACTION",
+        "H-DIFF-LEVEL-PHOTO-FILL"
+      ],
+      "vehicle_ids": [
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-DIFF-FLUID",
+        "H-DIFF-LEVEL"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "H-DIFF-FLUID-PHOTO-LOC",
+        "H-DIFF-FLUID-PHOTO-ACCESS",
+        "H-DIFF-FLUID-PHOTO-ACTION",
+        "H-DIFF-FLUID-PHOTO-DRAIN",
+        "H-DIFF-FLUID-PHOTO-FILL",
+        "H-DIFF-FLUID-PHOTO-MAGNET",
+        "H-DIFF-FLUID-PHOTO-LEVEL",
+        "H-DIFF-FLUID-PHOTO-DETAIL1",
+        "H-DIFF-FLUID-PHOTO-DETAIL3",
+        "H-DIFF-LEVEL-PHOTO-LOC",
+        "H-DIFF-LEVEL-PHOTO-ACTION",
+        "H-DIFF-LEVEL-PHOTO-FILL"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "H-DIFF-FLUID-PHOTO-LOC",
+          "gap": "Reference available; exact installed landmark and service-port identification remain incomplete."
+        },
+        {
+          "requirement_id": "H-DIFF-FLUID-PHOTO-ACCESS",
+          "gap": "Same-generation DIY video frames not inspected; factory removal diagram not routine access view."
+        },
+        {
+          "requirement_id": "H-DIFF-FLUID-PHOTO-DRAIN",
+          "gap": "Exact OEM parts drawing verified; installed drain/tool contact and washer positioning photo still needed."
+        },
+        {
+          "requirement_id": "H-DIFF-FLUID-PHOTO-FILL",
+          "gap": "Reference available; exact installed landmark and service-port identification remain incomplete."
+        },
+        {
+          "requirement_id": "H-DIFF-FLUID-PHOTO-LEVEL",
+          "gap": "Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified."
+        },
+        {
+          "requirement_id": "H-DIFF-FLUID-PHOTO-DETAIL1",
+          "gap": "Reference available; exact installed landmark and service-port identification remain incomplete."
+        },
+        {
+          "requirement_id": "H-DIFF-FLUID-PHOTO-DETAIL3",
+          "gap": "Exact OEM parts drawing verified; installed drain/tool contact and washer positioning photo still needed."
+        },
+        {
+          "requirement_id": "H-DIFF-LEVEL-PHOTO-LOC",
+          "gap": "Reference available; exact installed landmark and service-port identification remain incomplete."
+        },
+        {
+          "requirement_id": "H-DIFF-LEVEL-PHOTO-ACTION",
+          "gap": "Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified."
+        },
+        {
+          "requirement_id": "H-DIFF-LEVEL-PHOTO-FILL",
+          "gap": "Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified."
+        }
+      ]
+    },
+    {
+      "id": "PB038",
+      "title": "Engine ignition, idle and valve maintenance — PLUGS",
+      "mechanical_batch_id": "B13",
+      "requirement_ids": [
+        "T-PLUGS-PHOTO-LOC",
+        "T-PLUGS-PHOTO-ACCESS",
+        "T-PLUGS-PHOTO-OK",
+        "T-PLUGS-PHOTO-WARN",
+        "T-PLUGS-PHOTO-BAD",
+        "T-PLUGS-PHOTO-ACTION",
+        "T-PLUGS-PHOTO-DETAIL1",
+        "T-PLUGS-PHOTO-DETAIL2",
+        "T-PLUGS-PHOTO-DETAIL3",
+        "H-PLUGS-PHOTO-LOC",
+        "H-PLUGS-PHOTO-ACCESS",
+        "H-PLUGS-PHOTO-OK",
+        "H-PLUGS-PHOTO-WARN",
+        "H-PLUGS-PHOTO-BAD",
+        "H-PLUGS-PHOTO-ACTION",
+        "H-PLUGS-PHOTO-DETAIL1",
+        "H-PLUGS-PHOTO-DETAIL2",
+        "H-PLUGS-PHOTO-DETAIL3"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-PLUGS",
+        "T-PLUGS"
+      ],
+      "priority": "P2",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-PLUGS-PHOTO-LOC",
+        "T-PLUGS-PHOTO-ACCESS",
+        "T-PLUGS-PHOTO-OK",
+        "T-PLUGS-PHOTO-WARN",
+        "T-PLUGS-PHOTO-BAD",
+        "T-PLUGS-PHOTO-ACTION",
+        "T-PLUGS-PHOTO-DETAIL1",
+        "T-PLUGS-PHOTO-DETAIL2",
+        "T-PLUGS-PHOTO-DETAIL3",
+        "H-PLUGS-PHOTO-LOC",
+        "H-PLUGS-PHOTO-ACCESS",
+        "H-PLUGS-PHOTO-OK",
+        "H-PLUGS-PHOTO-WARN",
+        "H-PLUGS-PHOTO-BAD",
+        "H-PLUGS-PHOTO-ACTION",
+        "H-PLUGS-PHOTO-DETAIL1",
+        "H-PLUGS-PHOTO-DETAIL2",
+        "H-PLUGS-PHOTO-DETAIL3"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-PLUGS-PHOTO-LOC",
+          "gap": "Installed exact-engine context or complete technique not confirmed."
+        },
+        {
+          "requirement_id": "T-PLUGS-PHOTO-ACCESS",
+          "gap": "Installed exact-engine context or complete technique not confirmed."
+        },
+        {
+          "requirement_id": "T-PLUGS-PHOTO-ACTION",
+          "gap": "Installed exact-engine context or complete technique not confirmed."
+        },
+        {
+          "requirement_id": "T-PLUGS-PHOTO-DETAIL1",
+          "gap": "Installed exact-engine context or complete technique not confirmed."
+        },
+        {
+          "requirement_id": "T-PLUGS-PHOTO-DETAIL3",
+          "gap": "Exact part catalog rendering available; authentic real plug close-up still needed."
+        },
+        {
+          "requirement_id": "H-PLUGS-PHOTO-LOC",
+          "gap": "Installed exact-engine context or complete technique not confirmed."
+        },
+        {
+          "requirement_id": "H-PLUGS-PHOTO-ACCESS",
+          "gap": "Installed exact-engine context or complete technique not confirmed."
+        },
+        {
+          "requirement_id": "H-PLUGS-PHOTO-ACTION",
+          "gap": "Installed exact-engine context or complete technique not confirmed."
+        },
+        {
+          "requirement_id": "H-PLUGS-PHOTO-DETAIL1",
+          "gap": "Installed exact-engine context or complete technique not confirmed."
+        },
+        {
+          "requirement_id": "H-PLUGS-PHOTO-DETAIL3",
+          "gap": "Installed exact-engine context or complete technique not confirmed."
+        }
+      ]
+    },
+    {
+      "id": "PB039",
+      "title": "Engine ignition, idle and valve maintenance — IDLE, VALVE-CLEARANCE, VALVE-ADJUST",
+      "mechanical_batch_id": "B13",
+      "requirement_ids": [
+        "H-IDLE-PHOTO-LOC",
+        "H-IDLE-PHOTO-ACCESS",
+        "H-IDLE-PHOTO-DETAIL1",
+        "H-IDLE-PHOTO-DETAIL2",
+        "H-VALVE-CLEARANCE-PHOTO-LOC",
+        "H-VALVE-CLEARANCE-PHOTO-ACCESS",
+        "H-VALVE-CLEARANCE-PHOTO-OK",
+        "H-VALVE-CLEARANCE-PHOTO-WARN",
+        "H-VALVE-CLEARANCE-PHOTO-BAD",
+        "H-VALVE-CLEARANCE-PHOTO-FEELER",
+        "H-VALVE-CLEARANCE-PHOTO-TDC",
+        "H-VALVE-CLEARANCE-PHOTO-COVER",
+        "H-VALVE-CLEARANCE-PHOTO-SEAL",
+        "H-VALVE-CLEARANCE-PHOTO-PIPE",
+        "H-VALVE-ADJUST-PHOTO-ACTION",
+        "H-VALVE-ADJUST-PHOTO-FEELER",
+        "H-VALVE-ADJUST-PHOTO-TDC",
+        "H-VALVE-ADJUST-PHOTO-COVER",
+        "H-VALVE-ADJUST-PHOTO-SEAL",
+        "H-VALVE-ADJUST-PHOTO-PIPE"
+      ],
+      "vehicle_ids": [
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-IDLE",
+        "H-VALVE-ADJUST",
+        "H-VALVE-CLEARANCE"
+      ],
+      "priority": "P1",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "H-IDLE-PHOTO-LOC",
+        "H-IDLE-PHOTO-ACCESS",
+        "H-IDLE-PHOTO-DETAIL1",
+        "H-IDLE-PHOTO-DETAIL2",
+        "H-VALVE-CLEARANCE-PHOTO-LOC",
+        "H-VALVE-CLEARANCE-PHOTO-ACCESS",
+        "H-VALVE-CLEARANCE-PHOTO-OK",
+        "H-VALVE-CLEARANCE-PHOTO-WARN",
+        "H-VALVE-CLEARANCE-PHOTO-BAD",
+        "H-VALVE-CLEARANCE-PHOTO-FEELER",
+        "H-VALVE-CLEARANCE-PHOTO-TDC",
+        "H-VALVE-CLEARANCE-PHOTO-COVER",
+        "H-VALVE-CLEARANCE-PHOTO-SEAL",
+        "H-VALVE-CLEARANCE-PHOTO-PIPE",
+        "H-VALVE-ADJUST-PHOTO-ACTION",
+        "H-VALVE-ADJUST-PHOTO-FEELER",
+        "H-VALVE-ADJUST-PHOTO-TDC",
+        "H-VALVE-ADJUST-PHOTO-COVER",
+        "H-VALVE-ADJUST-PHOTO-SEAL",
+        "H-VALVE-ADJUST-PHOTO-PIPE"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "H-IDLE-PHOTO-LOC",
+          "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+        },
+        {
+          "requirement_id": "H-IDLE-PHOTO-ACCESS",
+          "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+        },
+        {
+          "requirement_id": "H-IDLE-PHOTO-DETAIL1",
+          "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+        },
+        {
+          "requirement_id": "H-IDLE-PHOTO-DETAIL2",
+          "gap": "No photograph simultaneously establishes gear P/N and all required load-off conditions; capture actual vehicle when performing scan."
+        },
+        {
+          "requirement_id": "H-VALVE-CLEARANCE-PHOTO-LOC",
+          "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+        },
+        {
+          "requirement_id": "H-VALVE-CLEARANCE-PHOTO-ACCESS",
+          "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+        },
+        {
+          "requirement_id": "H-VALVE-CLEARANCE-PHOTO-OK",
+          "gap": "Feeler blade technique shown; acceptable versus out-of-spec actual measured drag/clearance and before/after log cannot be proven from these images."
+        },
+        {
+          "requirement_id": "H-VALVE-CLEARANCE-PHOTO-WARN",
+          "gap": "Feeler blade technique shown; acceptable versus out-of-spec actual measured drag/clearance and before/after log cannot be proven from these images."
+        },
+        {
+          "requirement_id": "H-VALVE-CLEARANCE-PHOTO-FEELER",
+          "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+        },
+        {
+          "requirement_id": "H-VALVE-CLEARANCE-PHOTO-TDC",
+          "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+        },
+        {
+          "requirement_id": "H-VALVE-CLEARANCE-PHOTO-COVER",
+          "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+        },
+        {
+          "requirement_id": "H-VALVE-CLEARANCE-PHOTO-SEAL",
+          "gap": "Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found."
+        },
+        {
+          "requirement_id": "H-VALVE-CLEARANCE-PHOTO-PIPE",
+          "gap": "Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found."
+        },
+        {
+          "requirement_id": "H-VALVE-ADJUST-PHOTO-ACTION",
+          "gap": "Feeler blade technique shown; acceptable versus out-of-spec actual measured drag/clearance and before/after log cannot be proven from these images."
+        },
+        {
+          "requirement_id": "H-VALVE-ADJUST-PHOTO-FEELER",
+          "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+        },
+        {
+          "requirement_id": "H-VALVE-ADJUST-PHOTO-TDC",
+          "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+        },
+        {
+          "requirement_id": "H-VALVE-ADJUST-PHOTO-COVER",
+          "gap": "Supplemental reference exists but not a verified exact-engine instructional view."
+        },
+        {
+          "requirement_id": "H-VALVE-ADJUST-PHOTO-SEAL",
+          "gap": "Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found."
+        },
+        {
+          "requirement_id": "H-VALVE-ADJUST-PHOTO-PIPE",
+          "gap": "Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found."
+        }
+      ]
+    },
+    {
+      "id": "PB040",
+      "title": "Grounded exterior and electrical owner checks — WASHER",
+      "mechanical_batch_id": "B14",
+      "requirement_ids": [
+        "T-WASHER-PHOTO-LOC",
+        "T-WASHER-PHOTO-ACCESS",
+        "T-WASHER-PHOTO-OK",
+        "T-WASHER-PHOTO-WARN",
+        "T-WASHER-PHOTO-BAD",
+        "T-WASHER-PHOTO-DETAIL1",
+        "H-WASHER-PHOTO-LOC",
+        "H-WASHER-PHOTO-ACCESS",
+        "H-WASHER-PHOTO-OK",
+        "H-WASHER-PHOTO-WARN",
+        "H-WASHER-PHOTO-BAD",
+        "H-WASHER-PHOTO-DETAIL1"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-WASHER",
+        "T-WASHER"
+      ],
+      "priority": "P2",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-WASHER-PHOTO-LOC",
+        "T-WASHER-PHOTO-ACCESS",
+        "T-WASHER-PHOTO-OK",
+        "T-WASHER-PHOTO-WARN",
+        "T-WASHER-PHOTO-BAD",
+        "T-WASHER-PHOTO-DETAIL1",
+        "H-WASHER-PHOTO-LOC",
+        "H-WASHER-PHOTO-ACCESS",
+        "H-WASHER-PHOTO-OK",
+        "H-WASHER-PHOTO-WARN",
+        "H-WASHER-PHOTO-BAD",
+        "H-WASHER-PHOTO-DETAIL1"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-WASHER-PHOTO-LOC",
+          "gap": "Reference available but complete instructional context not confirmed."
+        },
+        {
+          "requirement_id": "T-WASHER-PHOTO-ACCESS",
+          "gap": "Reference available but complete instructional context not confirmed."
+        },
+        {
+          "requirement_id": "T-WASHER-PHOTO-OK",
+          "gap": "Broad spray example visible; durable primary source showing full windshield coverage and no leaks still preferred."
+        },
+        {
+          "requirement_id": "T-WASHER-PHOTO-BAD",
+          "gap": "No still photograph establishes loss of spray under actuation and impaired visibility; owner observation or verified video needed. Avoid staged unsafe driving."
+        },
+        {
+          "requirement_id": "T-WASHER-PHOTO-DETAIL1",
+          "gap": "Reference available but complete instructional context not confirmed."
+        },
+        {
+          "requirement_id": "H-WASHER-PHOTO-LOC",
+          "gap": "Generation-correct video and exact owner manual located; installed cap photo not independently verified."
+        },
+        {
+          "requirement_id": "H-WASHER-PHOTO-ACCESS",
+          "gap": "Reference available but complete instructional context not confirmed."
+        },
+        {
+          "requirement_id": "H-WASHER-PHOTO-OK",
+          "gap": "Broad spray example visible; durable primary source showing full windshield coverage and no leaks still preferred."
+        },
+        {
+          "requirement_id": "H-WASHER-PHOTO-BAD",
+          "gap": "No still photograph establishes loss of spray under actuation and impaired visibility; owner observation or verified video needed. Avoid staged unsafe driving."
+        },
+        {
+          "requirement_id": "H-WASHER-PHOTO-DETAIL1",
+          "gap": "Reference available but complete instructional context not confirmed."
+        }
+      ]
+    },
+    {
+      "id": "PB041",
+      "title": "Grounded exterior and electrical owner checks — WIPERS",
+      "mechanical_batch_id": "B14",
+      "requirement_ids": [
+        "T-WIPERS-PHOTO-LOC",
+        "T-WIPERS-PHOTO-ACCESS",
+        "T-WIPERS-PHOTO-OK",
+        "T-WIPERS-PHOTO-WARN",
+        "T-WIPERS-PHOTO-BAD",
+        "T-WIPERS-PHOTO-DETAIL1",
+        "H-WIPERS-PHOTO-LOC",
+        "H-WIPERS-PHOTO-ACCESS",
+        "H-WIPERS-PHOTO-OK",
+        "H-WIPERS-PHOTO-WARN",
+        "H-WIPERS-PHOTO-BAD",
+        "H-WIPERS-PHOTO-DETAIL1"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-WIPERS",
+        "T-WIPERS"
+      ],
+      "priority": "P2",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-WIPERS-PHOTO-LOC",
+        "T-WIPERS-PHOTO-ACCESS",
+        "T-WIPERS-PHOTO-OK",
+        "T-WIPERS-PHOTO-WARN",
+        "T-WIPERS-PHOTO-BAD",
+        "T-WIPERS-PHOTO-DETAIL1",
+        "H-WIPERS-PHOTO-LOC",
+        "H-WIPERS-PHOTO-ACCESS",
+        "H-WIPERS-PHOTO-OK",
+        "H-WIPERS-PHOTO-WARN",
+        "H-WIPERS-PHOTO-BAD",
+        "H-WIPERS-PHOTO-DETAIL1"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-WIPERS-PHOTO-LOC",
+          "gap": "Reference available; full required view or fitted holder detail not established."
+        },
+        {
+          "requirement_id": "T-WIPERS-PHOTO-ACCESS",
+          "gap": "Reference available; full required view or fitted holder detail not established."
+        },
+        {
+          "requirement_id": "T-WIPERS-PHOTO-OK",
+          "gap": "Intact rubber shown, actual clear wet-glass wipe and flexibility must be checked."
+        },
+        {
+          "requirement_id": "T-WIPERS-PHOTO-DETAIL1",
+          "gap": "Reference available; full required view or fitted holder detail not established."
+        },
+        {
+          "requirement_id": "H-WIPERS-PHOTO-ACCESS",
+          "gap": "Reference available; full required view or fitted holder detail not established."
+        },
+        {
+          "requirement_id": "H-WIPERS-PHOTO-OK",
+          "gap": "Intact rubber shown, actual clear wet-glass wipe and flexibility must be checked."
+        },
+        {
+          "requirement_id": "H-WIPERS-PHOTO-DETAIL1",
+          "gap": "Reference available; full required view or fitted holder detail not established."
+        }
+      ]
+    },
+    {
+      "id": "PB042",
+      "title": "Grounded exterior and electrical owner checks — BATTERY, LAMPS, LEAK-GROUND",
+      "mechanical_batch_id": "B14",
+      "requirement_ids": [
+        "T-BATTERY-PHOTO-LOC",
+        "T-BATTERY-PHOTO-ACCESS",
+        "T-BATTERY-PHOTO-OK",
+        "T-BATTERY-PHOTO-WARN",
+        "T-BATTERY-PHOTO-BAD",
+        "T-BATTERY-PHOTO-DETAIL1",
+        "H-BATTERY-PHOTO-LOC",
+        "H-BATTERY-PHOTO-ACCESS",
+        "H-BATTERY-PHOTO-OK",
+        "H-BATTERY-PHOTO-WARN",
+        "H-BATTERY-PHOTO-BAD",
+        "H-BATTERY-PHOTO-DETAIL1",
+        "T-LAMPS-PHOTO-LOC",
+        "T-LAMPS-PHOTO-ACCESS",
+        "T-LAMPS-PHOTO-DETAIL1",
+        "H-LAMPS-PHOTO-LOC",
+        "H-LAMPS-PHOTO-ACCESS",
+        "H-LAMPS-PHOTO-DETAIL1",
+        "T-LEAK-GROUND-PHOTO-LOC",
+        "T-LEAK-GROUND-PHOTO-ACTION"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-BATTERY",
+        "H-LAMPS",
+        "T-BATTERY",
+        "T-LAMPS",
+        "T-LEAK-GROUND"
+      ],
+      "priority": "P2",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-BATTERY-PHOTO-LOC",
+        "T-BATTERY-PHOTO-ACCESS",
+        "T-BATTERY-PHOTO-OK",
+        "T-BATTERY-PHOTO-WARN",
+        "T-BATTERY-PHOTO-BAD",
+        "T-BATTERY-PHOTO-DETAIL1",
+        "H-BATTERY-PHOTO-LOC",
+        "H-BATTERY-PHOTO-ACCESS",
+        "H-BATTERY-PHOTO-OK",
+        "H-BATTERY-PHOTO-WARN",
+        "H-BATTERY-PHOTO-BAD",
+        "H-BATTERY-PHOTO-DETAIL1",
+        "T-LAMPS-PHOTO-LOC",
+        "T-LAMPS-PHOTO-ACCESS",
+        "T-LAMPS-PHOTO-DETAIL1",
+        "H-LAMPS-PHOTO-LOC",
+        "H-LAMPS-PHOTO-ACCESS",
+        "H-LAMPS-PHOTO-DETAIL1",
+        "T-LEAK-GROUND-PHOTO-LOC",
+        "T-LEAK-GROUND-PHOTO-ACTION"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-BATTERY-PHOTO-ACCESS",
+          "gap": "Required view, function or fitted equipment detail not fully demonstrated."
+        },
+        {
+          "requirement_id": "T-BATTERY-PHOTO-OK",
+          "gap": "Installed battery pictured; tester pass and secure terminals not demonstrated."
+        },
+        {
+          "requirement_id": "T-BATTERY-PHOTO-BAD",
+          "gap": "No independently inspected case-damage image; stop on actual swelling, leak or crack."
+        },
+        {
+          "requirement_id": "T-BATTERY-PHOTO-DETAIL1",
+          "gap": "Required view, function or fitted equipment detail not fully demonstrated."
+        },
+        {
+          "requirement_id": "H-BATTERY-PHOTO-ACCESS",
+          "gap": "Required view, function or fitted equipment detail not fully demonstrated."
+        },
+        {
+          "requirement_id": "H-BATTERY-PHOTO-OK",
+          "gap": "Installed battery pictured; tester pass and secure terminals not demonstrated."
+        },
+        {
+          "requirement_id": "H-BATTERY-PHOTO-BAD",
+          "gap": "No independently inspected case-damage image; stop on actual swelling, leak or crack."
+        },
+        {
+          "requirement_id": "H-BATTERY-PHOTO-DETAIL1",
+          "gap": "Required view, function or fitted equipment detail not fully demonstrated."
+        },
+        {
+          "requirement_id": "T-LAMPS-PHOTO-LOC",
+          "gap": "Required view, function or fitted equipment detail not fully demonstrated."
+        },
+        {
+          "requirement_id": "T-LAMPS-PHOTO-ACCESS",
+          "gap": "Required view, function or fitted equipment detail not fully demonstrated."
+        },
+        {
+          "requirement_id": "T-LAMPS-PHOTO-DETAIL1",
+          "gap": "Required view, function or fitted equipment detail not fully demonstrated."
+        },
+        {
+          "requirement_id": "H-LAMPS-PHOTO-LOC",
+          "gap": "Required view, function or fitted equipment detail not fully demonstrated."
+        },
+        {
+          "requirement_id": "H-LAMPS-PHOTO-ACCESS",
+          "gap": "Required view, function or fitted equipment detail not fully demonstrated."
+        },
+        {
+          "requirement_id": "H-LAMPS-PHOTO-DETAIL1",
+          "gap": "Required view, function or fitted equipment detail not fully demonstrated."
+        },
+        {
+          "requirement_id": "T-LEAK-GROUND-PHOTO-LOC",
+          "gap": "Front ground observation pictured; midbody/rear mapping not shown."
+        }
+      ]
+    },
+    {
+      "id": "PB043",
+      "title": "Cabin and body safety checks — MAT, ACCEL-PEDAL, PARK-MECH, HEADREST, WARNINGS, SEAT-BELT, SEAT, DOORS",
+      "mechanical_batch_id": "B15",
+      "requirement_ids": [
+        "T-MAT-PHOTO-LOC",
+        "T-MAT-PHOTO-ACCESS",
+        "T-MAT-PHOTO-OK",
+        "T-MAT-PHOTO-WARN",
+        "T-MAT-PHOTO-BAD",
+        "T-MAT-PHOTO-DETAIL1",
+        "T-ACCEL-PEDAL-PHOTO-LOC",
+        "T-ACCEL-PEDAL-PHOTO-ACTION",
+        "T-PARK-MECH-PHOTO-LOC",
+        "T-PARK-MECH-PHOTO-ACTION",
+        "T-HEADREST-PHOTO-LOC",
+        "T-HEADREST-PHOTO-ACTION",
+        "T-WARNINGS-PHOTO-LOC",
+        "T-WARNINGS-PHOTO-ACTION",
+        "T-SEAT-BELT-PHOTO-LOC",
+        "T-SEAT-BELT-PHOTO-ACTION",
+        "T-SEAT-PHOTO-LOC",
+        "T-SEAT-PHOTO-ACTION",
+        "T-DOORS-PHOTO-LOC",
+        "T-DOORS-PHOTO-ACTION"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid"
+      ],
+      "operation_ids": [
+        "T-ACCEL-PEDAL",
+        "T-DOORS",
+        "T-HEADREST",
+        "T-MAT",
+        "T-PARK-MECH",
+        "T-SEAT",
+        "T-SEAT-BELT",
+        "T-WARNINGS"
+      ],
+      "priority": "P2",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-MAT-PHOTO-LOC",
+        "T-MAT-PHOTO-ACCESS",
+        "T-MAT-PHOTO-OK",
+        "T-MAT-PHOTO-WARN",
+        "T-MAT-PHOTO-BAD",
+        "T-MAT-PHOTO-DETAIL1",
+        "T-ACCEL-PEDAL-PHOTO-LOC",
+        "T-ACCEL-PEDAL-PHOTO-ACTION",
+        "T-PARK-MECH-PHOTO-LOC",
+        "T-PARK-MECH-PHOTO-ACTION",
+        "T-HEADREST-PHOTO-LOC",
+        "T-HEADREST-PHOTO-ACTION",
+        "T-WARNINGS-PHOTO-LOC",
+        "T-WARNINGS-PHOTO-ACTION",
+        "T-SEAT-BELT-PHOTO-LOC",
+        "T-SEAT-BELT-PHOTO-ACTION",
+        "T-SEAT-PHOTO-LOC",
+        "T-SEAT-PHOTO-ACTION",
+        "T-DOORS-PHOTO-LOC",
+        "T-DOORS-PHOTO-ACTION"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-MAT-PHOTO-LOC",
+          "gap": "Paper obscures mat anchors; rear seat controls and pedal sweep not shown."
+        },
+        {
+          "requirement_id": "T-MAT-PHOTO-ACCESS",
+          "gap": "Paper obscures mat anchors; rear seat controls and pedal sweep not shown."
+        },
+        {
+          "requirement_id": "T-MAT-PHOTO-OK",
+          "gap": "Retainer locking close-up not independently inspected."
+        },
+        {
+          "requirement_id": "T-MAT-PHOTO-WARN",
+          "gap": "No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary."
+        },
+        {
+          "requirement_id": "T-MAT-PHOTO-BAD",
+          "gap": "No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary."
+        },
+        {
+          "requirement_id": "T-MAT-PHOTO-DETAIL1",
+          "gap": "Retainer locking close-up not independently inspected."
+        },
+        {
+          "requirement_id": "T-ACCEL-PEDAL-PHOTO-LOC",
+          "gap": "Paper obscures mat anchors; rear seat controls and pedal sweep not shown."
+        },
+        {
+          "requirement_id": "T-ACCEL-PEDAL-PHOTO-ACTION",
+          "gap": "No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary."
+        },
+        {
+          "requirement_id": "T-PARK-MECH-PHOTO-LOC",
+          "gap": "Not a holding function test; trim controls may differ."
+        },
+        {
+          "requirement_id": "T-PARK-MECH-PHOTO-ACTION",
+          "gap": "No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary."
+        },
+        {
+          "requirement_id": "T-HEADREST-PHOTO-LOC",
+          "gap": "Front restraints, individual adjustment buttons and all anchors not visible."
+        },
+        {
+          "requirement_id": "T-HEADREST-PHOTO-ACTION",
+          "gap": "No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary."
+        },
+        {
+          "requirement_id": "T-WARNINGS-PHOTO-ACTION",
+          "gap": "No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary."
+        },
+        {
+          "requirement_id": "T-SEAT-BELT-PHOTO-LOC",
+          "gap": "Front restraints, individual adjustment buttons and all anchors not visible."
+        },
+        {
+          "requirement_id": "T-SEAT-BELT-PHOTO-ACTION",
+          "gap": "Not complete buckle or retractor function inspection; donor not Toyota."
+        },
+        {
+          "requirement_id": "T-SEAT-PHOTO-LOC",
+          "gap": "Front restraints, individual adjustment buttons and all anchors not visible."
+        },
+        {
+          "requirement_id": "T-SEAT-PHOTO-ACTION",
+          "gap": "No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary."
+        },
+        {
+          "requirement_id": "T-DOORS-PHOTO-LOC",
+          "gap": "No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary."
+        },
+        {
+          "requirement_id": "T-DOORS-PHOTO-ACTION",
+          "gap": "No sufficiently complete inspected photographic view; owner observation or factory procedure remains necessary."
+        }
+      ]
+    },
+    {
+      "id": "PB044",
+      "title": "Cabin and body safety checks — HOOD",
+      "mechanical_batch_id": "B15",
+      "requirement_ids": [
+        "T-HOOD-PHOTO-LOC",
+        "T-HOOD-PHOTO-ACTION"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid"
+      ],
+      "operation_ids": [
+        "T-HOOD"
+      ],
+      "priority": "P2",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-HOOD-PHOTO-LOC",
+        "T-HOOD-PHOTO-ACTION"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-HOOD-PHOTO-LOC",
+          "gap": "Close-up of latch and cabin release available; wide front-center landmark and exact hybrid donor absent."
+        },
+        {
+          "requirement_id": "T-HOOD-PHOTO-ACTION",
+          "gap": "Secondary release action shown; primary and secondary retention checks not shown."
+        }
+      ]
+    },
+    {
+      "id": "PB045",
+      "title": "Maintenance reminder and regional exception — RESET",
+      "mechanical_batch_id": "B16",
+      "requirement_ids": [
+        "T-RESET-PHOTO-LOC",
+        "T-RESET-PHOTO-ACCESS",
+        "T-RESET-PHOTO-ACTION",
+        "T-RESET-PHOTO-DETAIL1",
+        "T-RESET-PHOTO-DETAIL2",
+        "H-RESET-PHOTO-LOC",
+        "H-RESET-PHOTO-ACCESS",
+        "H-RESET-PHOTO-ACTION",
+        "H-RESET-PHOTO-DETAIL1",
+        "H-RESET-PHOTO-DETAIL2"
+      ],
+      "vehicle_ids": [
+        "camry-hybrid",
+        "crv-awd"
+      ],
+      "operation_ids": [
+        "H-RESET",
+        "T-RESET"
+      ],
+      "priority": "P2",
+      "status": "Research complete — coverage gaps documented",
+      "completed_requirements": [
+        "T-RESET-PHOTO-LOC",
+        "T-RESET-PHOTO-ACCESS",
+        "T-RESET-PHOTO-ACTION",
+        "T-RESET-PHOTO-DETAIL1",
+        "T-RESET-PHOTO-DETAIL2",
+        "H-RESET-PHOTO-LOC",
+        "H-RESET-PHOTO-ACCESS",
+        "H-RESET-PHOTO-ACTION",
+        "H-RESET-PHOTO-DETAIL1",
+        "H-RESET-PHOTO-DETAIL2"
+      ],
+      "remaining_requirements": [],
+      "unresolved_issues": [
+        {
+          "requirement_id": "T-RESET-PHOTO-LOC",
+          "gap": "Only a subset of the reset sequence shown; actual menu variant and confirmation not established."
+        },
+        {
+          "requirement_id": "T-RESET-PHOTO-ACCESS",
+          "gap": "Only a subset of the reset sequence shown; actual menu variant and confirmation not established."
+        },
+        {
+          "requirement_id": "T-RESET-PHOTO-ACTION",
+          "gap": "Only a subset of the reset sequence shown; actual menu variant and confirmation not established."
+        },
+        {
+          "requirement_id": "T-RESET-PHOTO-DETAIL1",
+          "gap": "Only a subset of the reset sequence shown; actual menu variant and confirmation not established."
+        },
+        {
+          "requirement_id": "T-RESET-PHOTO-DETAIL2",
+          "gap": "No verified reset confirmation photograph."
+        },
+        {
+          "requirement_id": "H-RESET-PHOTO-ACCESS",
+          "gap": "Only a subset of the reset sequence shown; actual menu variant and confirmation not established."
+        },
+        {
+          "requirement_id": "H-RESET-PHOTO-ACTION",
+          "gap": "No inspected reset button action."
+        },
+        {
+          "requirement_id": "H-RESET-PHOTO-DETAIL1",
+          "gap": "No inspected exact individual item and All Due Items screen sequence."
+        },
+        {
+          "requirement_id": "H-RESET-PHOTO-DETAIL2",
+          "gap": "Only a subset of the reset sequence shown; actual menu variant and confirmation not established."
+        }
+      ]
+    }
+  ],
+  "next_batch_id": null,
+  "next_requirement_id": null,
+  "applicability_policy": "Owner clarification 2026-12-01: non-exact vehicle photographs are permitted for genuinely universal technique/component-condition examples, including tread depth and pad lining thickness; no implied fitment or model-specific access. Original baseline remains unchanged.",
+  "secondary_queue": "coverage/secondary-photographic-work-queue.json",
+  "initial_queue_complete": true,
+  "secondary_next_batch_id": null,
+  "secondary_next_requirement_id": null
+}

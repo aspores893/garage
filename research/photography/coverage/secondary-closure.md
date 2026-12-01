@@ -1,0 +1,146 @@
+# Final bounded photographic research closure
+
+All 45 initial and 21 secondary batches processed. No next batch. 163 targeted secondary requirements reviewed; 37 promoted to full, 126 retain residual gaps. Four excluded requirements: two adequate rotation diagrams and two owner tire placards.
+
+66 of 196 essential requirements are fully photographically covered; 130 are not (including the two adequate diagrams). 223 of 637 total are fully covered. 439 accepted references including diagrams, 119 unverified candidates.
+
+## Residual essential coverage
+- Partially covered: 92
+- Manufacturer diagram only: 30
+- Unverified candidate only: 5
+- Blocked by unavailable reference material: 1
+- Requires actual vehicle photography: 2
+
+## Remaining evidence handoff (not an active research queue)
+- **T-AIR-FILTER-PHOTO-LOC** — Partially covered: Airbox partly cropped, clamps/guides and seating not shown; find closer exact view before marking full location/access coverage.
+- **T-AIR-FILTER-PHOTO-ACCESS** — Partially covered: A25A-FKS gasoline engine, not A25A-FXS. Generic clip technique only; do not use to identify exact location or all clips.
+- **T-BALL-JOINT-PHOTO-LOC** — Partially covered: Compatible OEM close-up and factory location reference available; exact installed wheel-well access remains unverified.
+- **T-BALL-JOINT-PHOTO-ACCESS** — Partially covered: Compatible OEM close-up and factory location reference available; exact installed wheel-well access remains unverified.
+- **T-BRAKE-HOSE-PHOTO-LOC** — Partially covered: Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.
+- **T-BRAKE-HOSE-PHOTO-ACCESS** — Partially covered: Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.
+- **T-BRAKE-LINE-PHOTO-LOC** — Partially covered: Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.
+- **T-BRAKE-LINE-PHOTO-ACCESS** — Partially covered: Generic actual installed views teach hose or tube recognition; Hybrid-specific catalog figures identified but not visually inspected; exact installed routing/access unavailable. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.
+- **T-BRAKE-MEASURE-PHOTO-LOC** — Partially covered: Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient.
+- **T-BRAKE-MEASURE-PHOTO-ACCESS** — Partially covered: Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient.
+- **T-CALIPER-PHOTO-LOC** — Partially covered: Installed stock front and rear hardware including rear EPB actuator and access not fully demonstrated.
+- **T-CALIPER-PHOTO-ACCESS** — Partially covered: Installed stock front and rear hardware including rear EPB actuator and access not fully demonstrated.
+- **T-CALIPER-PHOTO-INNER** — Partially covered: Installed inboard pad friction lining and safe model-specific access still not visually demonstrated.
+- **T-CV-BOOT-PHOTO-LOC** — Partially covered: Generic both-end distinction and hybrid factory figures available; exact installed hybrid axle layout/access still missing.
+- **T-CV-BOOT-PHOTO-ACCESS** — Partially covered: Generic both-end distinction and hybrid factory figures available; exact installed hybrid axle layout/access still missing.
+- **T-ENGINE-COOLANT-PHOTO-DRAIN** — Manufacturer diagram only: Exact service diagram establishes engine drain and 8.3 mm hose; adjacent two-cock DIY photo candidate not inspected.
+- **T-ENGINE-COOLANT-PHOTO-FILL** — Partially covered: Close-up of separate tanks plus factory fill and mark figures available; no legible complete cold reference-mark pair or verified engine radiator filler image.
+- **T-HV-CLEAN-PHOTO-LOC** — Manufacturer diagram only: Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it.
+- **T-HV-CLEAN-PHOTO-ACCESS** — Partially covered: Removed intake filter photo and OEM cover/clip diagrams; actual installed grille and cover removal photo not inspected.
+- **T-HV-CLEAN-PHOTO-ACTION** — Manufacturer diagram only: Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it.
+- **T-INVERTER-COOLANT-PHOTO-DRAIN** — Manufacturer diagram only: Exact inverter drain drawing and 9 mm hose; two-drain photograph not accessible.
+- **T-INVERTER-COOLANT-PHOTO-FILL** — Partially covered: Close-up of separate tanks plus factory fill and mark figures available; no legible complete cold reference-mark pair or verified engine radiator filler image.
+- **T-OIL-PHOTO-LOC** — Partially covered: Compatible engine-side fill and installed filter landmarks now available; installed engine drain versus P710 still unresolved.
+- **T-OIL-PHOTO-ACTION** — Partially covered: Generic draining technique shown; correct installed bolt/tool contact still unverified.
+- **T-OIL-FILTER-PHOTO-ACCESS** — Partially covered: Compatible installed filter visible after access; US service lid and fasteners not shown.
+- **T-OIL-FILTER-PHOTO-ACTION** — Partially covered: Compatible installed filter photo and generic tool engagement available; installed wrench contact/clearance missing.
+- **T-OIL-LEVEL-PHOTO-LOC** — Partially covered: Underhood dipstick and cap available, technician pan seam photo supplemental; exact installed lower pan/filter context still incomplete.
+- **T-OIL-LEVEL-PHOTO-ACCESS** — Partially covered: Underhood dipstick and cap available, technician pan seam photo supplemental; exact installed lower pan/filter context still incomplete.
+- **T-PADS-PHOTO-LOC** — Partially covered: Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient.
+- **T-PADS-PHOTO-ACCESS** — Partially covered: Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient.
+- **T-PADS-PHOTO-INNER** — Partially covered: Installed inboard pad friction lining and safe model-specific access still not visually demonstrated.
+- **T-RACK-BOOT-PHOTO-LOC** — Partially covered: Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle.
+- **T-RACK-BOOT-PHOTO-ACCESS** — Partially covered: Installed two-end exact vehicle overview/access not located. Removed rack or diagram and generic installed photographs show bellows and tie rod, but not verified access landmarks on target vehicle.
+- **T-ROTORS-PHOTO-LOC** — Partially covered: Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient.
+- **T-ROTORS-PHOTO-ACCESS** — Partially covered: Installed front/rear location and inboard access sequence remain incomplete; existing front view and rear video candidate insufficient.
+- **T-TIE-ROD-PHOTO-LOC** — Partially covered: OEM outer joint photograph verified; installed tie rod, locknut and inner linkage routing still lack matching photographs.
+- **T-TIE-ROD-PHOTO-ACCESS** — Partially covered: OEM outer joint photograph verified; installed tie rod, locknut and inner linkage routing still lack matching photographs.
+- **T-TPMS-PHOTO-ACTION** — Manufacturer diagram only: Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed.
+- **T-TRANS-FLUID-PHOTO-DRAIN** — Manufacturer diagram only: Exact service diagram visually inspected; corresponding real installed photograph not verified.
+- **T-TRANS-FLUID-PHOTO-FILL** — Partially covered: Relevant photo or drawing available; complete installed location, access or port distinction not verified.
+- **T-LIFT-PHOTO-LOC** — Manufacturer diagram only: Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points. AXVH70 DIY gallery and/or relevant video candidate located; images not inspected. Factory diagram remains controlling.
+- **T-LIFT-PHOTO-ACCESS** — Manufacturer diagram only: Diagram only; factory legend controls. Do not treat rear plate-lift marks as jack stand points. AXVH70 DIY gallery and/or relevant video candidate located; images not inspected. Factory diagram remains controlling.
+- **T-LIFT-PHOTO-ACTION** — Manufacturer diagram only: Manufacturer diagram, not actual underbody photo. AXVH70 DIY gallery and/or relevant video candidate located; images not inspected. Factory diagram remains controlling.
+- **T-LIFT-PHOTO-FRONT** — Manufacturer diagram only: Manufacturer diagram, not actual underbody photo. AXVH70 DIY gallery and/or relevant video candidate located; images not inspected. Factory diagram remains controlling.
+- **T-LIFT-PHOTO-REAR** — Manufacturer diagram only: Manufacturer diagram, not actual underbody photo. AXVH70 DIY gallery and/or relevant video candidate located; images not inspected. Factory diagram remains controlling.
+- **T-LIFT-PHOTO-STAND** — Manufacturer diagram only: No real stand or chock placement photo; use rated attachment and factory positions on level ground. AXVH70 DIY gallery and/or relevant video candidate located; images not inspected. Factory diagram remains controlling.
+- **H-AIR-FILTER-PHOTO-ACCESS** — Partially covered: No all-four-fasteners view or complete perimeter view. Confirm exact engine against mechanical record.
+- **H-BALL-JOINT-PHOTO-LOC** — Partially covered: Compatible OEM close-up and factory location reference available; exact installed wheel-well access remains unverified.
+- **H-BALL-JOINT-PHOTO-ACCESS** — Partially covered: Compatible OEM close-up and factory location reference available; exact installed wheel-well access remains unverified.
+- **H-BRAKE-HOSE-PHOTO-LOC** — Partially covered: Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.
+- **H-BRAKE-HOSE-PHOTO-ACCESS** — Partially covered: Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.
+- **H-BRAKE-LINE-PHOTO-LOC** — Partially covered: Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.
+- **H-BRAKE-LINE-PHOTO-ACCESS** — Partially covered: Generic actual installed views teach hose or tube recognition; 2021 AWD EX diagram supplements but exact trim/build and installed location remain unverified. No intrusive owner hydraulic work; technician can document visible route during scheduled inspection.
+- **H-CALIPER-PHOTO-LOC** — Partially covered: Installed stock front and rear hardware including rear EPB actuator and access not fully demonstrated.
+- **H-CALIPER-PHOTO-ACCESS** — Partially covered: Installed stock front and rear hardware including rear EPB actuator and access not fully demonstrated.
+- **H-CALIPER-PHOTO-INNER** — Partially covered: Removed inboard pad orientation available; installed inboard lining not clearly shown.
+- **H-CV-BOOT-PHOTO-LOC** — Partially covered: Compatible removed front axle and supplemental rear axle photographs available; mounted front/rear access and all four actual shafts not shown.
+- **H-CV-BOOT-PHOTO-ACCESS** — Partially covered: Compatible removed front axle and supplemental rear axle photographs available; mounted front/rear access and all four actual shafts not shown.
+- **H-DIFF-FLUID-PHOTO-DRAIN** — Manufacturer diagram only: Exact OEM parts drawing verified; installed drain/tool contact and washer positioning photo still needed.
+- **H-DIFF-FLUID-PHOTO-FILL** — Partially covered: Reference available; exact installed landmark and service-port identification remain incomplete.
+- **H-ENGINE-COOLANT-PHOTO-DRAIN** — Partially covered: Removed plug photo; installed location and adjacent lookalikes unresolved.
+- **H-ENGINE-COOLANT-PHOTO-FILL** — Partially covered: Compatible installed expansion tank photographed; MIN/MAX markings illegible.
+- **H-OIL-PHOTO-LOC** — Partially covered: Underhood cap/dipstick shown; exact installed engine drain context not photographically established.
+- **H-OIL-PHOTO-ACTION** — Partially covered: Generic draining technique shown; correct installed bolt/tool contact still unverified.
+- **H-OIL-FILTER-PHOTO-LOC** — Manufacturer diagram only: Honda factory filter drawing shows lower location; exact real photo unavailable.
+- **H-OIL-FILTER-PHOTO-ACCESS** — Manufacturer diagram only: 1.5T factory under-cover diagram; actual installed access photo not verified.
+- **H-OIL-FILTER-PHOTO-ACTION** — Partially covered: Rotation reference and generic cup engagement are visible, but not actual installed tool contact with vehicle clearance.
+- **H-OIL-LEVEL-PHOTO-LOC** — Partially covered: Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access.
+- **H-OIL-LEVEL-PHOTO-ACCESS** — Partially covered: Underhood dipstick and cap photographs verified; lower pan/filter landmarks still generic or diagram-only; use factory diagram for underbody access.
+- **H-PADS-PHOTO-LOC** — Partially covered: Stock front/rear access and actual inboard face not fully shown; modified front example cannot establish stock rear assembly.
+- **H-PADS-PHOTO-ACCESS** — Partially covered: Stock front/rear access and actual inboard face not fully shown; modified front example cannot establish stock rear assembly.
+- **H-PADS-PHOTO-INNER** — Partially covered: Removed inboard pad orientation available; installed inboard lining not clearly shown.
+- **H-RACK-BOOT-PHOTO-LOC** — Partially covered: One rack end visible on removed same-generation assembly; no verified installed access.
+- **H-RACK-BOOT-PHOTO-ACCESS** — Partially covered: One rack end visible on removed same-generation assembly; no verified installed access.
+- **H-ROTORS-PHOTO-LOC** — Partially covered: Stock front/rear access and actual inboard face not fully shown; modified front example cannot establish stock rear assembly.
+- **H-ROTORS-PHOTO-ACCESS** — Partially covered: Stock front/rear access and actual inboard face not fully shown; modified front example cannot establish stock rear assembly.
+- **H-TIE-ROD-PHOTO-LOC** — Partially covered: Factory drawings establish geometry; exact installed tie rod and inner linkage photograph still missing.
+- **H-TIE-ROD-PHOTO-ACCESS** — Partially covered: Factory drawings establish geometry; exact installed tie rod and inner linkage photograph still missing.
+- **H-TPMS-PHOTO-ACTION** — Manufacturer diagram only: Manufacturer screen illustrations; no actual initiation confirmation shown; return to menu is not proof that drive-cycle calibration has finished.
+- **H-TRANS-FLUID-PHOTO-DRAIN** — Manufacturer diagram only: Exact service diagram visually inspected; corresponding real installed photograph not verified.
+- **H-TRANS-FLUID-PHOTO-FILL** — Manufacturer diagram only: Exact service diagram visually inspected; corresponding real installed photograph not verified.
+- **H-LIFT-PHOTO-LOC** — Manufacturer diagram only: Professional lift illustration; not an actual stand saddle or central jack photo. Bulletin lists AWD EX/EX-L/SE/Touring; owner trim unknown. Target-generation AWD video and/or photo candidates located; actual approved saddle contact not inspected. Factory diagram remains controlling.
+- **H-LIFT-PHOTO-ACCESS** — Manufacturer diagram only: Professional lift illustration; not an actual stand saddle or central jack photo. Bulletin lists AWD EX/EX-L/SE/Touring; owner trim unknown. Target-generation AWD video and/or photo candidates located; actual approved saddle contact not inspected. Factory diagram remains controlling.
+- **H-LIFT-PHOTO-ACTION** — Partially covered: Generic chock placement only; not an approved jack stand attachment or proof ground is level. Target-generation AWD video and/or photo candidates located; actual approved saddle contact not inspected. Factory diagram remains controlling.
+- **H-LIFT-PHOTO-FRONT** — Unverified candidate only: Relevant generation video, frames not inspected. Factory GHH428400 and GHH428399 remain controlling; do not infer central jacking point from differential. Target-generation AWD video and/or photo candidates located; actual approved saddle contact not inspected. Factory diagram remains controlling.
+- **H-LIFT-PHOTO-REAR** — Unverified candidate only: Relevant generation video, frames not inspected. Factory GHH428400 and GHH428399 remain controlling; do not infer central jacking point from differential. Target-generation AWD video and/or photo candidates located; actual approved saddle contact not inspected. Factory diagram remains controlling.
+- **H-LIFT-PHOTO-STAND** — Manufacturer diagram only: Professional lift illustration; not an actual stand saddle or central jack photo. Bulletin lists AWD EX/EX-L/SE/Touring; owner trim unknown. Target-generation AWD video and/or photo candidates located; actual approved saddle contact not inspected. Factory diagram remains controlling.
+- **H-TRANS-FLUID-PHOTO-CHECK-PORT** — Partially covered: Relevant photo or drawing available; complete installed location, access or port distinction not verified.
+- **H-DIFF-FLUID-PHOTO-LEVEL** — Partially covered: Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified.
+- **H-ENGINE-COOLANT-PHOTO-BLOCK-DRAIN** — Blocked by unavailable reference material: Exact Honda 1.5L block drain GHH426654 or cooler valve/purge point photograph unavailable; do not infer from similar bolts or generic cooling systems.
+- **T-LIFT-PHOTO-FRONT-CENTER** — Manufacturer diagram only: Factory diagram and AXVH70 gallery caption; actual front view unavailable. E-Four under-cover photo excluded as not verified compatible.
+- **T-LIFT-PHOTO-REAR-CENTER** — Manufacturer diagram only: Factory diagram and AXVH70 gallery caption; actual rear view unavailable.
+- **T-LIFT-PHOTO-SIDE-STANDS** — Partially covered: Same-platform rear quarter photograph provides orientation; stand saddle, rubber attachment and actual reinforced contact obscured.
+- **T-HV-CLEAN-PHOTO-KEEP-OUT** — Manufacturer diagram only: Manufacturer warning diagram, not a photograph. Do not touch or access service plug; do not request owner photos with cover removed.
+- **T-FASTENERS-PHOTO-FRONT-MEMBER** — Manufacturer diagram only: XV70 assembly diagram not exact C/E map; exact installed photo unavailable, use GTY760674 with professional confirmation.
+- **T-FASTENERS-PHOTO-REAR-MEMBER** — Partially covered: Exact US Hybrid LE installed seat-rail and/or structural fastener identity, access and sequence not shown; use exact factory figures and qualified shop for members.
+- **H-VALVE-CLEARANCE-PHOTO-TDC** — Partially covered: Supplemental reference exists but not a verified exact-engine instructional view.
+- **H-VALVE-CLEARANCE-PHOTO-SEAL** — Unverified candidate only: Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found.
+- **H-VALVE-ADJUST-PHOTO-TDC** — Partially covered: Supplemental reference exists but not a verified exact-engine instructional view.
+- **H-VALVE-ADJUST-PHOTO-SEAL** — Unverified candidate only: Factory figure locator confirmed against mechanical baseline; real exact-assembly sealant placement/return pipe image not yet found.
+- **T-COOL-LEVEL-PHOTO-RESERVOIR-MARK** — Partially covered: Close-up of separate tanks plus factory fill and mark figures available; no legible complete cold reference-mark pair or verified engine radiator filler image.
+- **T-INV-LEVEL-PHOTO-RESERVOIR-MARK** — Partially covered: Close-up of separate tanks plus factory fill and mark figures available; no legible complete cold reference-mark pair or verified engine radiator filler image.
+- **H-CVT-LEVEL-PHOTO-CHECK** — Manufacturer diagram only: Exact service diagram visually inspected; corresponding real installed photograph not verified.
+- **H-CVT-LEVEL-PHOTO-FILL** — Manufacturer diagram only: Exact service diagram visually inspected; corresponding real installed photograph not verified.
+- **H-DIFF-LEVEL-PHOTO-FILL** — Partially covered: Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified.
+- **T-OIL-PHOTO-DETAIL1** — Partially covered: FKS pan photo is orientation only; no exact hybrid engine drain versus P710 plug comparison. Confirm factory and actual pan before loosening.
+- **H-OIL-PHOTO-DETAIL1** — Partially covered: Genuine TLA lid part photo and catalog fitment plus supplemental installed seller orientation and exact manual figure; owner production variant and actual installed fastener removal view still unverified.
+- **T-OIL-FILTER-PHOTO-DETAIL1** — Partially covered: Exact genuine SST packaging photo, bench cup placement and compatible installed filter photo available; actual tool engagement in target filter clearance still unverified.
+- **H-OIL-FILTER-PHOTO-DETAIL1** — Partially covered: Generic cup placement and factory installed filter drawing available; video candidate uninspected, actual Honda installed wrench contact still missing.
+- **T-CV-BOOT-PHOTO-DETAIL1** — Partially covered: Generic both-end distinction and hybrid factory figures available; exact installed hybrid axle layout/access still missing.
+- **H-CV-BOOT-PHOTO-DETAIL1** — Partially covered: Compatible removed front axle and supplemental rear axle photographs available; mounted front/rear access and all four actual shafts not shown.
+- **T-HV-CLEAN-PHOTO-DETAIL1** — Partially covered: Actual removed filter supplemental; installed grille under right rear seat still lacks verified photo.
+- **T-ROTATE-PHOTO-DETAIL1** — Manufacturer diagram only: Diagram only, exactly the specified rotation pattern; no photo needed to demonstrate arrows.
+- **H-ROTATE-PHOTO-DETAIL1** — Manufacturer diagram only: Source page does not establish exact manual edition; corroborated by baseline and 2021 gas manual printed p603, https://www.manualslib.com/manual/3105665/Honda-Cr-V-2021.html?page=605. Diagram only.
+- **T-LIFT-PHOTO-DETAIL1** — Partially covered: Same-platform side stand orientation photograph plus factory diagram; front and rear candidate images inaccessible and actual contact unverified.
+- **H-LIFT-PHOTO-DETAIL1** — Unverified candidate only: AWD-specific video and 03:49 stand chapter candidate; frames not inspected. Factory figures remain controlling.
+- **T-TPMS-PHOTO-DETAIL1** — Manufacturer diagram only: Manufacturer drawings, not actual screen photographs; do not copy pictured pressures. No photo of final confirmation or actual menu selection. Exact owner configuration and display branch must be confirmed.
+- **H-TPMS-PHOTO-DETAIL1** — Partially covered: 2019 Canadian example; matches menu shown in US 2021 guide, but exact market/configuration and full initiation sequence not established; supplement only.
+- **H-AIR-FILTER-PHOTO-DETAIL1** — Partially covered: Hands obscure socket contact and remaining screw positions; paired with screw close-up. Guide specifies 8 mm; confirm retainer fit.
+- **T-AIR-FILTER-PHOTO-DETAIL1** — Partially covered: A25A-FKS gasoline engine, not A25A-FXS. Generic clip technique only; do not use to identify exact location or all clips.
+- **T-AIR-FILTER-INSPECT-PHOTO-DETAIL1** — Partially covered: Generic clean/dust, collapsed and moisture-damaged examples plus removed seal photograph; actual oil-contaminated media and clean-side debris still not shown.
+- **T-PRESSURE-PHOTO-DETAIL1** — Requires actual vehicle photography: SE trim example, not LE; do not copy tire size or PSI. Actual owner placard needed to confirm targets.
+- **H-PRESSURE-PHOTO-DETAIL1** — Requires actual vehicle photography: Gauge portion is generic; still need actual door placard photo. Gauge in bar; use correct units and verified cold targets; cold status not visually established.
+- **T-BRAKE-HOSE-PHOTO-DETAIL1** — Partially covered: Hose/fitting identity photographs and target-layout references available; actual front/rear wheel routing and all corners not photographed.
+- **H-BRAKE-HOSE-PHOTO-DETAIL1** — Partially covered: Hose/fitting identity photographs and target-layout references available; actual front/rear wheel routing and all corners not photographed.
+- **T-BRAKE-LINE-PHOTO-DETAIL1** — Partially covered: Real union and clip close-ups improve recognition; entire exact-vehicle rigid pipe routing not verified.
+- **H-BRAKE-LINE-PHOTO-DETAIL1** — Partially covered: Real union and clip close-ups improve recognition; entire exact-vehicle rigid pipe routing not verified.
+- **T-TIE-ROD-PHOTO-DETAIL1** — Partially covered: OEM outer joint photograph verified; installed tie rod, locknut and inner linkage routing still lack matching photographs.
+- **H-TIE-ROD-PHOTO-DETAIL1** — Partially covered: Factory drawings establish geometry; exact installed tie rod and inner linkage photograph still missing.
+- **T-CALIPER-PHOTO-DETAIL1** — Partially covered: Removed compatible assembly and universal boot/junction photographs available; stock installed EPB housing, pad abutments and junction context remain unverified.
+
+No additional broad audit authorized or initiated. Do not represent diagrams or uninspected candidates as actual verified photos. Safety-critical locations and qualified-service-only actions must retain factory procedure constraints. Original image binaries generally not independently tested.

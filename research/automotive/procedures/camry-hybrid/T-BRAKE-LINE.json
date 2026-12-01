@@ -1,0 +1,320 @@
+{
+  "title": "Rigid brake lines and ABS/VSA plumbing",
+  "group": 1,
+  "location": "Small rigid hydraulic pipes from brake hydraulic unit/reservoir area along body/underbody to the four flexible wheel hoses; clips and grommets at body penetrations.",
+  "tools": "Light, mirror",
+  "steps": [
+    "Identify narrow rigid brake pipes by tracing from brake hydraulic unit/master cylinder to wheel-hose connections; do not confuse with fuel or coolant lines.",
+    "On level ground set steering for access before beginning (front wheels fully right or left per Toyota factory) Shut hybrid system OFF, secure against rolling, avoid ECB pinch zones; never inspect while steering is moving. Never enter under a jack-only vehicle; use verified T-LIFT or shop if below access required.",
+    "Use light and mirror to inspect full visible length and circumference of rigid lines and joints. Look for rust scale/pitting, cracks, crushed or bent sections, chafing, kinks, leakage, loose clips, misplaced grommets and proximity to moving parts, sharp edges or exhaust.",
+    "Record each corner/line segment, connection and clamp/grommet condition. Any fluid leak, bulge, exposed reinforcement, severe corrosion or damaged hydraulic pipe: do not drive; arrange tow/evaluation. Cracked/chafed material, suspected corrosion or looseness merits prompt professional inspection. No pressure testing or flexing a questionable hose.",
+    "Factory requires check clamps for tightness, grommets centered and connections leak-free; qualified technician performs needed follow-up. Do not loosen hydraulic fittings or apply unknown torque. If wheel access used, verify wheel torque and brake operation after restoration."
+  ],
+  "acceptable": "Secure dry lines, superficial discoloration only",
+  "developing": "Corrosion at brackets or coating loss",
+  "stop": "Wet brake fluid, deep pitting or damaged line; tow",
+  "measurement": "Visual examination of entire circumference/length and connections; no numerical crack/corrosion threshold. Qualified inspection per Toyota guide.",
+  "unresolved": "Actual safe access, installed component and required qualified inspection of hidden sections and any needed hydraulic fitting evaluation.",
+  "kind": "inspection",
+  "suitability": "beginner visual",
+  "consumables": "No routine replacement parts for inspection; damaged/leaking component professionally evaluated.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "T-BRAKE-LINE-P01",
+  "operation_id": "T-BRAKE-LINE",
+  "component_id": "T-BRAKE-LINE-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OFFLINE-24606"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: T-OFFLINE-24606. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B05_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+  "schedule": {
+    "fixed_milestones_miles": [
+      15000,
+      30000,
+      45000,
+      60000,
+      75000,
+      90000,
+      105000,
+      120000
+    ],
+    "conditional_branches": [],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "15,000 miles/18 months through 120,000/144 months, whichever first; qualified inspection of brake lines and hoses; linked decomposition."
+  },
+  "purpose": "Rigid brake lines and ABS/VSA plumbing to maintain intended function and document condition or completed service.",
+  "preparation": "Locate rigid brake lines and abs/vsa plumbing from the linked vehicle-specific diagram; cool/OFF and safely secure before inspection.",
+  "final_checks": [
+    "Full applicable length/circumference, clamps/grommets and unions inspected; all hidden portions recorded separately.",
+    "Any unsafe hydraulic defect referred; wheels and normal brake function verified after access."
+  ],
+  "common_mistakes": [
+    "Do not assume every metal tube is a brake line",
+    "Treating unobserved areas as satisfactory",
+    "Performing removal or tightening not required for inspection"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-BRAKE-LINE-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "In good light, turn front wheels fully left/right for access, shut vehicle OFF. Use mirror to follow full length/circumference of hoses/lines, checking damage, wear, deformation, cracks, kinks, corrosion, leaks and twists.",
+    "Check clamps secure, connections dry; ensure no contact with sharp edges, moving parts or exhaust, and routing centered in grommets. No hydraulic disconnection during inspection."
+  ],
+  "guided_steps": [
+    {
+      "action": "Identify narrow rigid brake pipes by tracing from brake hydraulic unit/master cylinder to wheel-hose connections; do not confuse with fuel or coolant lines.",
+      "phase": "inspection",
+      "tool": "Light; mirror",
+      "id": "T-BRAKE-LINE-P01-STEP-01",
+      "component_id": "T-BRAKE-LINE-C01",
+      "location": "Small rigid hydraulic pipes from brake hydraulic unit/reservoir area along body/underbody to the four flexible wheel hoses; clips and grommets at body penetrations.",
+      "source_ids": [
+        "T-OFFLINE-24606",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-BRAKE-LINE-PHOTO-LOC"
+      ],
+      "completion_check": "Correct component and connections identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24606",
+          "section": "Inspect brake line pipes and hoses; GTY380315",
+          "finding": "Turn front wheels fully right or left before inspection; light/mirror entire circumference and length, damage/wear/deformation/cracks/kinks/corrosion/leaks/twists; clamps and connections; clearance sharp edges, moving parts, exhaust; grommets centered."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    },
+    {
+      "action": "On level ground set steering for access before beginning (front wheels fully right or left per Toyota factory) Shut hybrid system OFF, secure against rolling, avoid ECB pinch zones; never inspect while steering is moving. Never enter under a jack-only vehicle; use verified T-LIFT or shop if below access required.",
+      "phase": "preparation",
+      "prerequisites": [
+        "T-LIFT"
+      ],
+      "id": "T-BRAKE-LINE-P01-STEP-02",
+      "component_id": "T-BRAKE-LINE-C01",
+      "location": "Small rigid hydraulic pipes from brake hydraulic unit/reservoir area along body/underbody to the four flexible wheel hoses; clips and grommets at body penetrations.",
+      "source_ids": [
+        "T-OFFLINE-24606",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Wheel chocks; approved access",
+      "completion_check": "Vehicle stationary and secured; steering adjusted before access.",
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24606",
+          "section": "Inspect brake line pipes and hoses; GTY380315",
+          "finding": "Turn front wheels fully right or left before inspection; light/mirror entire circumference and length, damage/wear/deformation/cracks/kinks/corrosion/leaks/twists; clamps and connections; clearance sharp edges, moving parts, exhaust; grommets centered."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    },
+    {
+      "action": "Use light and mirror to inspect full visible length and circumference of rigid lines and joints. Look for rust scale/pitting, cracks, crushed or bent sections, chafing, kinks, leakage, loose clips, misplaced grommets and proximity to moving parts, sharp edges or exhaust.",
+      "phase": "inspection",
+      "tool": "Flashlight; inspection mirror",
+      "record_fields": [
+        "component_position",
+        "condition",
+        "observed_area"
+      ],
+      "id": "T-BRAKE-LINE-P01-STEP-03",
+      "component_id": "T-BRAKE-LINE-C01",
+      "location": "Small rigid hydraulic pipes from brake hydraulic unit/reservoir area along body/underbody to the four flexible wheel hoses; clips and grommets at body penetrations.",
+      "source_ids": [
+        "T-OFFLINE-24606",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-BRAKE-LINE-PHOTO-ACCESS",
+        "T-BRAKE-LINE-PHOTO-BAD",
+        "T-BRAKE-LINE-PHOTO-WARN"
+      ],
+      "completion_check": "Full required coverage and defects recorded, unobserved sections flagged.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24606",
+          "section": "Inspect brake line pipes and hoses; GTY380315",
+          "finding": "Turn front wheels fully right or left before inspection; light/mirror entire circumference and length, damage/wear/deformation/cracks/kinks/corrosion/leaks/twists; clamps and connections; clearance sharp edges, moving parts, exhaust; grommets centered."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    },
+    {
+      "action": "Record each corner/line segment, connection and clamp/grommet condition. Any fluid leak, bulge, exposed reinforcement, severe corrosion or damaged hydraulic pipe: do not drive; arrange tow/evaluation. Cracked/chafed material, suspected corrosion or looseness merits prompt professional inspection. No pressure testing or flexing a questionable hose.",
+      "phase": "decision",
+      "record_fields": [
+        "unobserved_reason",
+        "disposition"
+      ],
+      "id": "T-BRAKE-LINE-P01-STEP-04",
+      "component_id": "T-BRAKE-LINE-C01",
+      "location": "Small rigid hydraulic pipes from brake hydraulic unit/reservoir area along body/underbody to the four flexible wheel hoses; clips and grommets at body penetrations.",
+      "source_ids": [
+        "T-OFFLINE-24606",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "No unsafe defect treated satisfactory; all unobserved sections pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24606",
+          "section": "Inspect brake line pipes and hoses; GTY380315",
+          "finding": "Turn front wheels fully right or left before inspection; light/mirror entire circumference and length, damage/wear/deformation/cracks/kinks/corrosion/leaks/twists; clamps and connections; clearance sharp edges, moving parts, exhaust; grommets centered."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    },
+    {
+      "action": "Factory requires check clamps for tightness, grommets centered and connections leak-free; qualified technician performs needed follow-up. Do not loosen hydraulic fittings or apply unknown torque. If wheel access used, verify wheel torque and brake operation after restoration.",
+      "phase": "verification",
+      "id": "T-BRAKE-LINE-P01-STEP-05",
+      "component_id": "T-BRAKE-LINE-C01",
+      "location": "Small rigid hydraulic pipes from brake hydraulic unit/reservoir area along body/underbody to the four flexible wheel hoses; clips and grommets at body penetrations.",
+      "source_ids": [
+        "T-OFFLINE-24606",
+        "T-GUIDE",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Qualified tools for exact connection only; no routine wrenching",
+      "completion_check": "All components/required hidden sections inspected or professional work pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24606",
+          "section": "Inspect brake line pipes and hoses; GTY380315",
+          "finding": "Turn front wheels fully right or left before inspection; light/mirror entire circumference and length, damage/wear/deformation/cracks/kinks/corrosion/leaks/twists; clamps and connections; clearance sharp edges, moving parts, exhaust; grommets centered."
+        },
+        {
+          "source_id": "T-GUIDE",
+          "section": "pp40–55 maintenance log and p56 explanation; footnote 1",
+          "finding": "Brake lines/hoses at 15k/18mo multiples; fluid level and condition at 5k/6mo entries; guide qualified technician for lines/hoses."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Light",
+      "Inspection mirror",
+      "Verified support/chocks if required"
+    ],
+    "optional": [
+      "camera"
+    ],
+    "formal_measurement_only": [
+      "Qualified full access and exact hydraulic fitting tools/torque if necessary; no routine pressure test."
+    ],
+    "verify_on_vehicle": [
+      "Actual safe access, installed component and required qualified inspection of hidden sections and any needed hydraulic fitting evaluation."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "component_position",
+    "observed_area",
+    "condition",
+    "unobserved_reason",
+    "disposition"
+  ],
+  "service_paths": {
+    "owner": "Accessible visual preview, without hydraulic manipulation.",
+    "professional": "Full required inspection/hidden access and defect evaluation; Toyota guide directs qualified technician."
+  },
+  "condition_assessment": {
+    "normal": "Dry secure lines",
+    "acceptable_wear": "Light surface discoloration",
+    "developing_or_attention": "Coating loss or scaling near clips",
+    "prompt_professional": "Significant corrosion or suspected damaged line",
+    "do_not_drive": "Active fluid leak, perforation or damaged line; tow",
+    "misleading_appearances": "Do not assume every metal tube is a brake line",
+    "inspection_limitations": "No pressure integrity inferred; hidden portions remain unobserved; full manufacturer check may require professional access."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "T-BRAKE-LINE-PHOTO-ACCESS",
+    "T-BRAKE-LINE-PHOTO-BAD",
+    "T-BRAKE-LINE-PHOTO-DETAIL1",
+    "T-BRAKE-LINE-PHOTO-LOC",
+    "T-BRAKE-LINE-PHOTO-OK",
+    "T-BRAKE-LINE-PHOTO-WARN"
+  ],
+  "completion_pass_status": "B05 criterion-level evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "component_position",
+      "observed_area",
+      "condition",
+      "unobserved_reason",
+      "disposition"
+    ],
+    "required_outcome": "Actual applicable checks and final results recorded; unobserved/unmeasured required checks not passed.",
+    "final_checks": [
+      "Full applicable length/circumference, clamps/grommets and unions inspected; all hidden portions recorded separately.",
+      "Any unsafe hydraulic defect referred; wheels and normal brake function verified after access."
+    ],
+    "if_unobserved": "Record unobserved or pending required professional check, not satisfactory.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

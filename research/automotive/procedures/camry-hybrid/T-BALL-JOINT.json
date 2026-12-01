@@ -1,0 +1,368 @@
+{
+  "title": "Ball joint and dust cover inspection",
+  "group": 3,
+  "location": "Both front lower control arm-to-knuckle ball joints and small rubber dust boots; distinguish steering tie-rod end. GTY745014 and GTY773451.",
+  "tools": "Light, mirror; play test needs correct support",
+  "steps": [
+    "Identify both front lower ball joints where lower arm meets knuckle and small boot at stud; use exact diagram, not rear suspension arm or steering rod.",
+    "Engine/hybrid fully OFF and secured. Use verified support per T-LIFT for underside/wheel-off access; do not move steering or rotate drivetrain under power while anyone near components. Formal 24607 chassis method uses partially loaded suspension and stands, not an ordinary wheel-off preview; shop only unless separately validated.",
+    "Inspect each boot for damage/cracks, grease leakage, deterioration, shifted seating and joint attachment. Check dust cover and linkage for damage. Record hidden areas.",
+    "Qualified 24607 test: front tires on specified 180–200 mm blocks, lower to about half ordinary front spring load, safety stands, straight front wheels and all four chocked; lever lower arm end, max vertical play 0 mm. Separate 27133 lifted check moves lower arm by hand >=294 N, no looseness. Do not combine methods or improvise supports. Record method and actual result.",
+    "Abnormal play or damaged boot requires qualified correction; Toyota directs replacement for any play. Loose/separating joint or unsafe handling: do not drive. Restore wheel if removed per T-ROTATE; do not mark unobserved or formal checks passed."
+  ],
+  "acceptable": "Intact sealed boot, no abnormal movement established",
+  "developing": "Cracks or grease seepage",
+  "stop": "Separation, obvious looseness or steering instability; tow/evaluate",
+  "measurement": "0 mm maximum vertical play in specified partially loaded method (180–200 mm blocks); separate lifted hand test >=294 N with no looseness.",
+  "unresolved": "Qualified safely supported loaded/strong movement test; actual jack/stands setup not approved for strong shaking or partly loaded test.",
+  "kind": "inspection",
+  "suitability": "Accessible owner visual preview only; qualified service for required hidden, movement or fastener checks.",
+  "consumables": "None for routine inspection; repairs and replacement outside scope.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "T-BALL-JOINT-P01",
+  "operation_id": "T-BALL-JOINT",
+  "component_id": "T-BALL-JOINT-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OFFLINE-24607",
+    "T-OFFLINE-27133",
+    "T-OFFLINE-27132"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: T-OFFLINE-24607. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B08_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_professional_for_loaded_test",
+  "schedule": {
+    "fixed_milestones_miles": [
+      15000,
+      30000,
+      45000,
+      60000,
+      75000,
+      90000,
+      105000,
+      120000
+    ],
+    "conditional_branches": [
+      "dirt_dust"
+    ],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "Toyota 15k/18mo multiples plus 5k/6mo dusty-road branch; qualified inspection per guide."
+  },
+  "purpose": "Ball joint and dust cover inspection to maintain intended function and document condition or completed service.",
+  "preparation": "Locate ball joint and dust cover inspection from the linked vehicle-specific diagram; cool/OFF and safely secure before inspection.",
+  "final_checks": [
+    "Actual findings/required referral and wheel restoration recorded."
+  ],
+  "common_mistakes": [
+    "Molded seams are not necessarily cuts",
+    "Treating unobserved areas as satisfactory",
+    "Performing removal or tightening not required for inspection"
+  ],
+  "specification_ids": [
+    "T-BALL-JOINT-SPEC-1",
+    "T-BALL-JOINT-SPEC-2",
+    "T-BALL-JOINT-SPEC-3"
+  ],
+  "inspection_criteria_id": "T-BALL-JOINT-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Visually inspect boot for damage/grease leakage. Factory play test is a loaded suspension procedure: with secure support, front tires on 180–200 mm specified blocks, lower until spring has about half normal load, safety stands placed and all four wheels chocked, wheels straight.",
+    "Qualified technician pries upward at end of lower arm and checks vertical play; any detected play exceeds 0 mm factory limit. Do not improvise blocks or perform without professional safe setup."
+  ],
+  "guided_steps": [
+    {
+      "action": "Identify both front lower ball joints where lower arm meets knuckle and small boot at stud; use exact diagram, not rear suspension arm or steering rod.",
+      "phase": "inspection",
+      "tool": "Light; diagram",
+      "id": "T-BALL-JOINT-P01-STEP-01",
+      "component_id": "T-BALL-JOINT-C01",
+      "location": "Both front lower control arm-to-knuckle ball joints and small rubber dust boots; distinguish steering tie-rod end. GTY745014 and GTY773451.",
+      "source_ids": [
+        "T-OFFLINE-24607",
+        "T-OFFLINE-27133",
+        "T-OFFLINE-27132"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-BALL-JOINT-PHOTO-LOC"
+      ],
+      "completion_check": "Left/right front joints identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: ball joints/dust covers; drive shaft boots",
+          "finding": "Front tires on 180–200 mm wooden blocks, lower until coil spring approximately half ordinary load, safety stands, straight wheels/chock all four; lever lower arm end, max vertical play 0 mm; inspect covers. CV boots loose clamps, cracks, grease leaks, kinks, damage."
+        },
+        {
+          "source_id": "T-OFFLINE-27133",
+          "section": "On-vehicle front lower ball joint inspection; GTY773451",
+          "finding": "Separate lifted on-vehicle check: move lower No.1 suspension arm up/down by hand with force >=294 N, no looseness. Not equivalent to arbitrary wheel wiggle or the loaded chassis method."
+        },
+        {
+          "source_id": "T-OFFLINE-27132",
+          "section": "GTY745014",
+          "finding": "Front lower ball joint assembly at front axle/knuckle, cotter pin; diagram used only for identification."
+        }
+      ]
+    },
+    {
+      "action": "Engine/hybrid fully OFF and secured. Use verified support per T-LIFT for underside/wheel-off access; do not move steering or rotate drivetrain under power while anyone near components. Formal 24607 chassis method uses partially loaded suspension and stands, not an ordinary wheel-off preview; shop only unless separately validated.",
+      "phase": "safety_gate",
+      "prerequisites": [
+        "T-LIFT"
+      ],
+      "id": "T-BALL-JOINT-P01-STEP-02",
+      "component_id": "T-BALL-JOINT-C01",
+      "location": "Both front lower control arm-to-knuckle ball joints and small rubber dust boots; distinguish steering tie-rod end. GTY745014 and GTY773451.",
+      "source_ids": [
+        "T-OFFLINE-24607",
+        "T-OFFLINE-27133",
+        "T-OFFLINE-27132"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Qualified support",
+      "completion_check": "Suitable qualified setup selected; no unsupported work.",
+      "precaution": "Engine/hybrid fully OFF and secured. Use verified support per T-LIFT for underside/wheel-off access; do not move steering or rotate drivetrain under power while anyone near components. Formal 24607 chassis method uses partially loaded suspension and stands, not an ordinary wheel-off preview; shop only unless separately validated.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: ball joints/dust covers; drive shaft boots",
+          "finding": "Front tires on 180–200 mm wooden blocks, lower until coil spring approximately half ordinary load, safety stands, straight wheels/chock all four; lever lower arm end, max vertical play 0 mm; inspect covers. CV boots loose clamps, cracks, grease leaks, kinks, damage."
+        },
+        {
+          "source_id": "T-OFFLINE-27133",
+          "section": "On-vehicle front lower ball joint inspection; GTY773451",
+          "finding": "Separate lifted on-vehicle check: move lower No.1 suspension arm up/down by hand with force >=294 N, no looseness. Not equivalent to arbitrary wheel wiggle or the loaded chassis method."
+        },
+        {
+          "source_id": "T-OFFLINE-27132",
+          "section": "GTY745014",
+          "finding": "Front lower ball joint assembly at front axle/knuckle, cotter pin; diagram used only for identification."
+        }
+      ]
+    },
+    {
+      "action": "Inspect each boot for damage/cracks, grease leakage, deterioration, shifted seating and joint attachment. Check dust cover and linkage for damage. Record hidden areas.",
+      "phase": "inspection",
+      "tool": "Light; mirror",
+      "record_fields": [
+        "component_position",
+        "condition",
+        "observed_area"
+      ],
+      "id": "T-BALL-JOINT-P01-STEP-03",
+      "component_id": "T-BALL-JOINT-C01",
+      "location": "Both front lower control arm-to-knuckle ball joints and small rubber dust boots; distinguish steering tie-rod end. GTY745014 and GTY773451.",
+      "source_ids": [
+        "T-OFFLINE-24607",
+        "T-OFFLINE-27133",
+        "T-OFFLINE-27132"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-BALL-JOINT-PHOTO-ACCESS",
+        "T-BALL-JOINT-PHOTO-BAD",
+        "T-BALL-JOINT-PHOTO-WARN"
+      ],
+      "completion_check": "Both covers and accessible hardware assessed or marked pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: ball joints/dust covers; drive shaft boots",
+          "finding": "Front tires on 180–200 mm wooden blocks, lower until coil spring approximately half ordinary load, safety stands, straight wheels/chock all four; lever lower arm end, max vertical play 0 mm; inspect covers. CV boots loose clamps, cracks, grease leaks, kinks, damage."
+        },
+        {
+          "source_id": "T-OFFLINE-27133",
+          "section": "On-vehicle front lower ball joint inspection; GTY773451",
+          "finding": "Separate lifted on-vehicle check: move lower No.1 suspension arm up/down by hand with force >=294 N, no looseness. Not equivalent to arbitrary wheel wiggle or the loaded chassis method."
+        },
+        {
+          "source_id": "T-OFFLINE-27132",
+          "section": "GTY745014",
+          "finding": "Front lower ball joint assembly at front axle/knuckle, cotter pin; diagram used only for identification."
+        }
+      ]
+    },
+    {
+      "action": "Qualified 24607 test: front tires on specified 180–200 mm blocks, lower to about half ordinary front spring load, safety stands, straight front wheels and all four chocked; lever lower arm end, max vertical play 0 mm. Separate 27133 lifted check moves lower arm by hand >=294 N, no looseness. Do not combine methods or improvise supports. Record method and actual result.",
+      "phase": "measurement",
+      "record_fields": [
+        "unobserved_reason",
+        "disposition"
+      ],
+      "id": "T-BALL-JOINT-P01-STEP-04",
+      "component_id": "T-BALL-JOINT-C01",
+      "location": "Both front lower control arm-to-knuckle ball joints and small rubber dust boots; distinguish steering tie-rod end. GTY745014 and GTY773451.",
+      "source_ids": [
+        "T-OFFLINE-24607",
+        "T-OFFLINE-27133",
+        "T-OFFLINE-27132"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [
+        "T-BALL-JOINT-SPEC-1",
+        "T-BALL-JOINT-SPEC-2",
+        "T-BALL-JOINT-SPEC-3"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Qualified inspection equipment",
+      "completion_check": "Required joint movement result recorded or pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: ball joints/dust covers; drive shaft boots",
+          "finding": "Front tires on 180–200 mm wooden blocks, lower until coil spring approximately half ordinary load, safety stands, straight wheels/chock all four; lever lower arm end, max vertical play 0 mm; inspect covers. CV boots loose clamps, cracks, grease leaks, kinks, damage."
+        },
+        {
+          "source_id": "T-OFFLINE-27133",
+          "section": "On-vehicle front lower ball joint inspection; GTY773451",
+          "finding": "Separate lifted on-vehicle check: move lower No.1 suspension arm up/down by hand with force >=294 N, no looseness. Not equivalent to arbitrary wheel wiggle or the loaded chassis method."
+        },
+        {
+          "source_id": "T-OFFLINE-27132",
+          "section": "GTY745014",
+          "finding": "Front lower ball joint assembly at front axle/knuckle, cotter pin; diagram used only for identification."
+        }
+      ]
+    },
+    {
+      "action": "Abnormal play or damaged boot requires qualified correction; Toyota directs replacement for any play. Loose/separating joint or unsafe handling: do not drive. Restore wheel if removed per T-ROTATE; do not mark unobserved or formal checks passed.",
+      "phase": "verification",
+      "id": "T-BALL-JOINT-P01-STEP-05",
+      "component_id": "T-BALL-JOINT-C01",
+      "location": "Both front lower control arm-to-knuckle ball joints and small rubber dust boots; distinguish steering tie-rod end. GTY745014 and GTY773451.",
+      "source_ids": [
+        "T-OFFLINE-24607",
+        "T-OFFLINE-27133",
+        "T-OFFLINE-27132"
+      ],
+      "source_granularity": "B08 exact routine article and illustrated identification; workflow and qualitative educational cues editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record; wheel torque if removed",
+      "completion_check": "Actual findings/required referral and wheel restoration recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: ball joints/dust covers; drive shaft boots",
+          "finding": "Front tires on 180–200 mm wooden blocks, lower until coil spring approximately half ordinary load, safety stands, straight wheels/chock all four; lever lower arm end, max vertical play 0 mm; inspect covers. CV boots loose clamps, cracks, grease leaks, kinks, damage."
+        },
+        {
+          "source_id": "T-OFFLINE-27133",
+          "section": "On-vehicle front lower ball joint inspection; GTY773451",
+          "finding": "Separate lifted on-vehicle check: move lower No.1 suspension arm up/down by hand with force >=294 N, no looseness. Not equivalent to arbitrary wheel wiggle or the loaded chassis method."
+        },
+        {
+          "source_id": "T-OFFLINE-27132",
+          "section": "GTY745014",
+          "finding": "Front lower ball joint assembly at front axle/knuckle, cotter pin; diagram used only for identification."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Light; inspection mirror",
+      "Approved access/support; factory diagrams",
+      "Qualified fixture/support, lever and applicable measurement method; no improvised blocks."
+    ],
+    "optional": [
+      "camera"
+    ],
+    "formal_measurement_only": [
+      "Qualified safely supported loaded/strong movement test; actual jack/stands setup not approved for strong shaking or partly loaded test."
+    ],
+    "verify_on_vehicle": [
+      "Actual component/access and approved support equipment."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "component_position",
+    "observed_area",
+    "condition",
+    "unobserved_reason",
+    "disposition"
+  ],
+  "service_paths": {
+    "owner": "Accessible visual condition only.",
+    "professional": "Original factory technique, including any formal play measurement, retained in prior_source_reviewed_steps."
+  },
+  "condition_assessment": {
+    "normal": "Seated joint and intact boot",
+    "acceptable_wear": "Dry surface dust",
+    "developing_or_attention": "Cracks or grease trace",
+    "prompt_professional": "Torn boot or suspected play; formal test",
+    "do_not_drive": "Loose/separating joint or steering instability",
+    "misleading_appearances": "Molded seams are not necessarily cuts",
+    "inspection_limitations": "Qualified safely supported loaded/strong movement test; actual jack/stands setup not approved for strong shaking or partly loaded test.",
+    "status": "B08 qualitative educational cues distinguished from explicit factory inspection and limits."
+  },
+  "formal_path_reference": {
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OFFLINE-24607"
+    ],
+    "instructions": [
+      "Visually inspect boot for damage/grease leakage. Factory play test is a loaded suspension procedure: with secure support, front tires on 180–200 mm specified blocks, lower until spring has about half normal load, safety stands placed and all four wheels chocked, wheels straight.",
+      "Qualified technician pries upward at end of lower arm and checks vertical play; any detected play exceeds 0 mm factory limit. Do not improvise blocks or perform without professional safe setup."
+    ],
+    "required_if": "manufacturer requires formal measurement or accessible visual inspection cannot establish specified criterion"
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "T-BALL-JOINT-PHOTO-ACCESS",
+    "T-BALL-JOINT-PHOTO-BAD",
+    "T-BALL-JOINT-PHOTO-DETAIL1",
+    "T-BALL-JOINT-PHOTO-DETAIL2",
+    "T-BALL-JOINT-PHOTO-LOC",
+    "T-BALL-JOINT-PHOTO-OK",
+    "T-BALL-JOINT-PHOTO-WARN"
+  ],
+  "completion_pass_status": "B08 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "component_position",
+      "observed_area",
+      "condition",
+      "unobserved_reason",
+      "disposition"
+    ],
+    "required_outcome": "All required positions, formal movement and hardware checks as applicable recorded; incomplete access not satisfactory.",
+    "final_checks": [
+      "Actual findings/required referral and wheel restoration recorded."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

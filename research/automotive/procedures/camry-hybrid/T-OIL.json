@@ -1,0 +1,683 @@
+{
+  "title": "Engine oil replacement",
+  "group": 2,
+  "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. OM p443 and GTY753717; confirm pan/plug physical identity before loosening.",
+  "tools": "Drain pan, gloves, funnel, torque wrench, correct socket",
+  "steps": [
+    "Confirm the actual scheduled items and recorded oil history. Select 0W-16 (API SN/RC per earlier article/OM; ILSAC GF-6B per 08/2021 onward article). Obtain new drain washer and filter when required; confirm filler cap opens and parts match before draining. Both oil and filter are required together on scheduled oil-change milestones; confirm production date and applicable certification.",
+    "Warm on level ground outdoors, then shut down fully. Warm engine; fully switch hybrid system OFF (not READY); keep key away to prevent restart. Allow safe handling temperature.",
+    "Use approved support per T-LIFT. Remove four screws and center No.4 engine undercover (GTY753717). No jack-only work.",
+    "Identify the engine oil pan drain positively before loosening. Match engine pan and service access, not a hybrid transaxle plug. Stop if uncertain.",
+    "Position pan clear of splash path; remove filler cap. Loosen engine drain bolt with correctly fitting six-point socket and finish carefully from outside oil stream.",
+    "Drain oil; clean plug and inspect threads/seat. Remove old washer, fit a new correct washer, hand-start plug. Stop for damaged threads or incorrect drain.",
+    "Tighten drain bolt once to 40 N·m (30 lbf·ft) using calibrated torque wrench. Do not overtighten.",
+    "Perform T-OIL-FILTER before refill when scheduled. Scheduled Toyota oil change includes filter; do not mark scheduled work complete without it.",
+    "Refill through engine oil filler with approved oil. Reference 4.5 L with filter / 4.2 L without; 5.4 L dry only. Start slightly below relevant drain/refill amount, check level and install cap; never fill by overhaul capacity.",
+    "Factory leak test uses Techstream Hybrid Control > Utility > Inspection Mode to run engine. Qualified person/setup only; do not improvise READY or go underneath a running unsupported vehicle. Check drain/filter, exit mode and turn hybrid fully OFF. Stop immediately for warning/leak.",
+    "Return to level ground and follow T-OIL-LEVEL warm-off method; wait more than 5 minutes, hybrid system fully OFF. Top up incrementally only if needed.",
+    "Restore service lid and hardware after leak check; safely lower if access required, clear tools, verify cap and dipstick seated. Collect and recycle used oil/filter; clean spills.",
+    "Record actual grade, quantity, filter/washer, torque, final level and leak result. Reset 5k maintenance reminder only when represented maintenance completed; see T-RESET."
+  ],
+  "acceptable": "Correct level, dry drain and filter",
+  "developing": "Seepage or unexpected drained amount",
+  "stop": "Wrong drain identified, cross-threading, stripped threads, oil warning or major leak",
+  "measurement": "4.5 L with filter / 4.2 L without; 5.4 L dry only; 40 N·m new washer; final warm-off level governs.",
+  "unresolved": "Verified safe support, access and running leak-check capability; Techstream inspection-mode capability.; Actual VIN-compatible drain washer and filter and matching tools; production date and applicable oil certification",
+  "kind": "replacement",
+  "suitability": "Intermediate only with verified support and factory leak-check capability; otherwise qualified shop",
+  "consumables": "0W-16 (API SN/RC per earlier article/OM; ILSAC GF-6B per 08/2021 onward article); new VIN-compatible drain washer; new compatible filter for required filter service.",
+  "access": "Verify underside access and safe support before draining",
+  "id": "T-OIL-P01",
+  "operation_id": "T-OIL",
+  "component_id": "T-OIL-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "T-OIL",
+    "GEN",
+    "T-OFFLINE-24633",
+    "T-OFFLINE-24635",
+    "T-OM",
+    "T-OFFLINE-26989"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: T-OFFLINE-24633, T-OFFLINE-24635. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B06_completed_with_external_dependencies",
+  "execution_readiness": "conditional_on_verified_support_and_engine_run_check",
+  "schedule": {
+    "fixed_milestones_miles": [
+      10000,
+      20000,
+      30000,
+      40000,
+      50000,
+      60000,
+      70000,
+      80000,
+      90000,
+      100000,
+      110000,
+      120000
+    ],
+    "conditional_branches": [
+      "dirt_dust",
+      "extensive_idling_or_low_speed",
+      "heavy_load",
+      "previous_oil_not_0W16",
+      "short_trips_under_5mi_below_32F"
+    ],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "Oil AND filter at 10k/12mo multiples; 5k/6mo additional replacement per guide primary listed severe conditions or prior oil not 0W-16. Temporary 0W-20 if unavailable; replace with 0W-16 next change. Reset every completed 5k maintenance per guide, not only oil changes."
+  },
+  "purpose": "Engine oil replacement to maintain intended function and document condition or completed service.",
+  "preparation": "Correct oil/washer/filter, capacity to catch entire drain, exact drain identity, safe level support, confirmed factory leak-test path.",
+  "final_checks": [
+    "Actual running leak check passed, no warning, engine OFF; defer if unsafe.",
+    "Cover/caps installed, tools cleared, vehicle grounded, waste retained for recycling.",
+    "Actual work recorded; reset eligibility respected."
+  ],
+  "common_mistakes": [
+    "Wrong drain plug",
+    "Reusing crushed washer",
+    "Overfilling using dry-fill amount",
+    "Starting before refill",
+    "Leaving filter double-gasketed",
+    "Resetting incomplete service"
+  ],
+  "specification_ids": [
+    "T-OIL-SPEC-1",
+    "T-OIL-SPEC-2",
+    "T-OIL-SPEC-3",
+    "T-OIL-SPEC-4",
+    "T-OIL-SPEC-5"
+  ],
+  "inspection_criteria_id": "T-OIL-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Confirm build-date branch and 0W-16 grade from owner manual; vehicle OFF, safe level support. Remove four screws and center No.4 undercover. Remove filler cap, drain oil, clean plug, fit new gasket and torque 40 N·m.",
+    "If replacing filter, use SST 09228-06502 or confirmed equivalent; verify old gasket removed, clean mounting surface and oil new gasket. Hand-thread until contact, torque 17.5 N·m or 3/4 turn if torque wrench space insufficient.",
+    "Refill reference 4.5 L with filter or 4.2 L without; 5.4 L dry fill not a service amount. Fit cap. Factory leak test uses Techstream Hybrid Control inspection mode, engine running, then dipstick check; never work near active rotating parts.",
+    "Shut vehicle OFF; verify dipstick and leak-free condition; fit cover with four screws; reset maintenance reminder only after represented work complete."
+  ],
+  "guided_steps": [
+    {
+      "action": "Confirm the actual scheduled items and recorded oil history. Select 0W-16 (API SN/RC per earlier article/OM; ILSAC GF-6B per 08/2021 onward article). Obtain new drain washer and filter when required; confirm filler cap opens and parts match before draining. Both oil and filter are required together on scheduled oil-change milestones; confirm production date and applicable certification.",
+      "phase": "preparation",
+      "tool": "Oil and parts labels; manual; service record",
+      "id": "T-OIL-P01-STEP-01",
+      "component_id": "T-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. OM p443 and GTY753717; confirm pan/plug physical identity before loosening.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "T-OFFLINE-24633"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [
+        "T-OIL-SPEC-1"
+      ],
+      "photo_requirement_ids": [
+        "T-OIL-PHOTO-DETAIL1",
+        "T-OIL-PHOTO-FILL"
+      ],
+      "completion_check": "Applicable grade, schedule, parts and service path confirmed.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp39–55, footnotes 1–3",
+          "finding": "Oil and filter together at 10k/12mo milestones; additional 5k/6mo services for listed primary severe conditions and non-0W-16 prior fill; fluid level at every 5k/6mo; reminder reset every 5k maintenance, not only oil replacement."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp443–446,559",
+          "finding": "Engine compartment diagram, warm engine hybrid OFF on level ground >5 min, dipstick and cap; low-to-full 1.5 L; 0W-16 API SN/RC, temporary 0W-20 if unavailable then 0W-16 at next change; 4.5/4.2 L with/without filter; no overfill; recycle safely."
+        },
+        {
+          "source_id": "T-OFFLINE-24633",
+          "section": "10/2020–08/2021 replacement; GTY753717",
+          "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+        }
+      ]
+    },
+    {
+      "action": "Warm on level ground outdoors, then shut down fully. Warm engine; fully switch hybrid system OFF (not READY); keep key away to prevent restart. Allow safe handling temperature.",
+      "phase": "safety_gate",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-24633",
+        "T-OFFLINE-26989"
+      ],
+      "id": "T-OIL-P01-STEP-02",
+      "component_id": "T-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. OM p443 and GTY753717; confirm pan/plug physical identity before loosening.",
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Engine fully OFF, hot surfaces managed.",
+      "prerequisites": [],
+      "precaution": "Warm on level ground outdoors, then shut down fully. Warm engine; fully switch hybrid system OFF (not READY); keep key away to prevent restart. Allow safe handling temperature.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp443–446,559",
+          "finding": "Engine compartment diagram, warm engine hybrid OFF on level ground >5 min, dipstick and cap; low-to-full 1.5 L; 0W-16 API SN/RC, temporary 0W-20 if unavailable then 0W-16 at next change; 4.5/4.2 L with/without filter; no overfill; recycle safely."
+        },
+        {
+          "source_id": "T-OFFLINE-24633",
+          "section": "10/2020–08/2021 replacement; GTY753717",
+          "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+        },
+        {
+          "source_id": "T-OFFLINE-26989",
+          "section": "On-vehicle inspection, oil level and quality steps 1–2",
+          "finding": "Factory inspection mode, warm/stop wait five minutes; low–full; low investigate leakage; deterioration/water/discoloration/thinning; no above full."
+        }
+      ]
+    },
+    {
+      "action": "Use approved support per T-LIFT. Remove four screws and center No.4 engine undercover (GTY753717). No jack-only work.",
+      "phase": "preparation",
+      "tool": "Approved lift/support; matching cover tools",
+      "prerequisites": [
+        "T-LIFT"
+      ],
+      "id": "T-OIL-P01-STEP-03",
+      "component_id": "T-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. OM p443 and GTY753717; confirm pan/plug physical identity before loosening.",
+      "source_ids": [
+        "T-OFFLINE-24633",
+        "T-OM"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-OIL-PHOTO-DETAIL2"
+      ],
+      "completion_check": "Correct service lid removed, hardware retained.",
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24633",
+          "section": "10/2020–08/2021 replacement; GTY753717",
+          "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp443–446,559",
+          "finding": "Engine compartment diagram, warm engine hybrid OFF on level ground >5 min, dipstick and cap; low-to-full 1.5 L; 0W-16 API SN/RC, temporary 0W-20 if unavailable then 0W-16 at next change; 4.5/4.2 L with/without filter; no overfill; recycle safely."
+        }
+      ]
+    },
+    {
+      "action": "Identify the engine oil pan drain positively before loosening. Match engine pan and service access, not a hybrid transaxle plug. Stop if uncertain.",
+      "phase": "inspection",
+      "tool": "Light; factory/owner diagram",
+      "id": "T-OIL-P01-STEP-04",
+      "component_id": "T-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. OM p443 and GTY753717; confirm pan/plug physical identity before loosening.",
+      "source_ids": [
+        "T-OFFLINE-24633",
+        "T-OM"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-OIL-PHOTO-DETAIL1"
+      ],
+      "completion_check": "Engine drain positively identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24633",
+          "section": "10/2020–08/2021 replacement; GTY753717",
+          "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp443–446,559",
+          "finding": "Engine compartment diagram, warm engine hybrid OFF on level ground >5 min, dipstick and cap; low-to-full 1.5 L; 0W-16 API SN/RC, temporary 0W-20 if unavailable then 0W-16 at next change; 4.5/4.2 L with/without filter; no overfill; recycle safely."
+        }
+      ]
+    },
+    {
+      "action": "Position pan clear of splash path; remove filler cap. Loosen engine drain bolt with correctly fitting six-point socket and finish carefully from outside oil stream.",
+      "phase": "action",
+      "tool": "Drain pan; matched socket; gloves",
+      "id": "T-OIL-P01-STEP-05",
+      "component_id": "T-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. OM p443 and GTY753717; confirm pan/plug physical identity before loosening.",
+      "source_ids": [
+        "T-OFFLINE-24633",
+        "T-OM"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-OIL-PHOTO-DETAIL1"
+      ],
+      "completion_check": "Engine oil drains into pan; no hot-oil exposure.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24633",
+          "section": "10/2020–08/2021 replacement; GTY753717",
+          "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp443–446,559",
+          "finding": "Engine compartment diagram, warm engine hybrid OFF on level ground >5 min, dipstick and cap; low-to-full 1.5 L; 0W-16 API SN/RC, temporary 0W-20 if unavailable then 0W-16 at next change; 4.5/4.2 L with/without filter; no overfill; recycle safely."
+        }
+      ]
+    },
+    {
+      "action": "Drain oil; clean plug and inspect threads/seat. Remove old washer, fit a new correct washer, hand-start plug. Stop for damaged threads or incorrect drain.",
+      "phase": "action",
+      "tool": "New washer; lint-free cloth",
+      "id": "T-OIL-P01-STEP-06",
+      "component_id": "T-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. OM p443 and GTY753717; confirm pan/plug physical identity before loosening.",
+      "source_ids": [
+        "T-OFFLINE-24633",
+        "T-OM"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-OIL-PHOTO-DETAIL1"
+      ],
+      "completion_check": "One correct new washer; bolt hand-started without binding.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24633",
+          "section": "10/2020–08/2021 replacement; GTY753717",
+          "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp443–446,559",
+          "finding": "Engine compartment diagram, warm engine hybrid OFF on level ground >5 min, dipstick and cap; low-to-full 1.5 L; 0W-16 API SN/RC, temporary 0W-20 if unavailable then 0W-16 at next change; 4.5/4.2 L with/without filter; no overfill; recycle safely."
+        }
+      ]
+    },
+    {
+      "action": "Tighten drain bolt once to 40 N·m (30 lbf·ft) using calibrated torque wrench. Do not overtighten.",
+      "phase": "measurement",
+      "tool": "Torque wrench; socket",
+      "specification_ids": [
+        "T-OIL-SPEC-5"
+      ],
+      "source_ids": [
+        "T-OFFLINE-24633",
+        "T-OM"
+      ],
+      "id": "T-OIL-P01-STEP-07",
+      "component_id": "T-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. OM p443 and GTY753717; confirm pan/plug physical identity before loosening.",
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "photo_requirement_ids": [],
+      "completion_check": "40 N·m achieved without thread damage.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24633",
+          "section": "10/2020–08/2021 replacement; GTY753717",
+          "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp443–446,559",
+          "finding": "Engine compartment diagram, warm engine hybrid OFF on level ground >5 min, dipstick and cap; low-to-full 1.5 L; 0W-16 API SN/RC, temporary 0W-20 if unavailable then 0W-16 at next change; 4.5/4.2 L with/without filter; no overfill; recycle safely."
+        }
+      ]
+    },
+    {
+      "action": "Perform T-OIL-FILTER before refill when scheduled. Scheduled Toyota oil change includes filter; do not mark scheduled work complete without it.",
+      "phase": "action",
+      "prerequisites": [
+        "T-OIL-FILTER"
+      ],
+      "id": "T-OIL-P01-STEP-08",
+      "component_id": "T-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. OM p443 and GTY753717; confirm pan/plug physical identity before loosening.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24633",
+        "T-OFFLINE-24635"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [
+        "T-OIL-FILTER-SPEC-1"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Filter wrench; new filter",
+      "completion_check": "Required filter replaced and tightening recorded.",
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp39–55, footnotes 1–3",
+          "finding": "Oil and filter together at 10k/12mo milestones; additional 5k/6mo services for listed primary severe conditions and non-0W-16 prior fill; fluid level at every 5k/6mo; reminder reset every 5k maintenance, not only oil replacement."
+        },
+        {
+          "source_id": "T-OFFLINE-24633",
+          "section": "10/2020–08/2021 replacement; GTY753717",
+          "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+        },
+        {
+          "source_id": "T-OFFLINE-24635",
+          "section": "08/2021–08/2023 replacement; GTY753717",
+          "finding": "Same procedure, torques and volumes; 0W-16 ILSAC GF-6B for later production. Confirm build-date applicability."
+        }
+      ]
+    },
+    {
+      "action": "Refill through engine oil filler with approved oil. Reference 4.5 L with filter / 4.2 L without; 5.4 L dry only. Start slightly below relevant drain/refill amount, check level and install cap; never fill by overhaul capacity.",
+      "phase": "action",
+      "tool": "Funnel; graduated jug; dipstick",
+      "specification_ids": [
+        "T-OIL-SPEC-2",
+        "T-OIL-SPEC-3",
+        "T-OIL-SPEC-4"
+      ],
+      "record_fields": [
+        "oil_grade",
+        "quantity_added_l"
+      ],
+      "id": "T-OIL-P01-STEP-09",
+      "component_id": "T-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. OM p443 and GTY753717; confirm pan/plug physical identity before loosening.",
+      "source_ids": [
+        "T-OFFLINE-24633",
+        "T-OM"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "photo_requirement_ids": [
+        "T-OIL-PHOTO-FILL"
+      ],
+      "completion_check": "Correct oil added; cap fitted; no gross overfill.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24633",
+          "section": "10/2020–08/2021 replacement; GTY753717",
+          "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp443–446,559",
+          "finding": "Engine compartment diagram, warm engine hybrid OFF on level ground >5 min, dipstick and cap; low-to-full 1.5 L; 0W-16 API SN/RC, temporary 0W-20 if unavailable then 0W-16 at next change; 4.5/4.2 L with/without filter; no overfill; recycle safely."
+        }
+      ]
+    },
+    {
+      "action": "Factory leak test uses Techstream Hybrid Control > Utility > Inspection Mode to run engine. Qualified person/setup only; do not improvise READY or go underneath a running unsupported vehicle. Check drain/filter, exit mode and turn hybrid fully OFF. Stop immediately for warning/leak.",
+      "phase": "verification",
+      "source_ids": [
+        "T-OFFLINE-24633",
+        "T-OM"
+      ],
+      "id": "T-OIL-P01-STEP-10",
+      "component_id": "T-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. OM p443 and GTY753717; confirm pan/plug physical identity before loosening.",
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Qualified lift/access; Techstream",
+      "completion_check": "Actual running leak check passed, no warning, engine OFF; defer if unsafe.",
+      "prerequisites": [],
+      "precaution": "No body beneath vehicle while engine running or hybrid READY.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24633",
+          "section": "10/2020–08/2021 replacement; GTY753717",
+          "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp443–446,559",
+          "finding": "Engine compartment diagram, warm engine hybrid OFF on level ground >5 min, dipstick and cap; low-to-full 1.5 L; 0W-16 API SN/RC, temporary 0W-20 if unavailable then 0W-16 at next change; 4.5/4.2 L with/without filter; no overfill; recycle safely."
+        }
+      ]
+    },
+    {
+      "action": "Return to level ground and follow T-OIL-LEVEL warm-off method; wait more than 5 minutes, hybrid system fully OFF. Top up incrementally only if needed.",
+      "phase": "measurement",
+      "prerequisites": [
+        "T-OIL-LEVEL"
+      ],
+      "id": "T-OIL-P01-STEP-11",
+      "component_id": "T-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. OM p443 and GTY753717; confirm pan/plug physical identity before loosening.",
+      "source_ids": [
+        "T-OFFLINE-26989",
+        "T-OM"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [
+        "T-OIL-LEVEL-SPEC-1"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Dipstick; rag; funnel",
+      "completion_check": "Final reproducible level between marks, not above full.",
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-26989",
+          "section": "On-vehicle inspection, oil level and quality steps 1–2",
+          "finding": "Factory inspection mode, warm/stop wait five minutes; low–full; low investigate leakage; deterioration/water/discoloration/thinning; no above full."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp443–446,559",
+          "finding": "Engine compartment diagram, warm engine hybrid OFF on level ground >5 min, dipstick and cap; low-to-full 1.5 L; 0W-16 API SN/RC, temporary 0W-20 if unavailable then 0W-16 at next change; 4.5/4.2 L with/without filter; no overfill; recycle safely."
+        }
+      ]
+    },
+    {
+      "action": "Restore service lid and hardware after leak check; safely lower if access required, clear tools, verify cap and dipstick seated. Collect and recycle used oil/filter; clean spills.",
+      "phase": "verification",
+      "record_fields": [
+        "quantity_added_l",
+        "filter_part",
+        "drain_torque_nm",
+        "leak_check",
+        "level_check"
+      ],
+      "id": "T-OIL-P01-STEP-12",
+      "component_id": "T-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. OM p443 and GTY753717; confirm pan/plug physical identity before loosening.",
+      "source_ids": [
+        "T-OFFLINE-24633",
+        "T-OM"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Cover tools; used-oil container",
+      "completion_check": "Cover/caps installed, tools cleared, vehicle grounded, waste retained for recycling.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24633",
+          "section": "10/2020–08/2021 replacement; GTY753717",
+          "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp443–446,559",
+          "finding": "Engine compartment diagram, warm engine hybrid OFF on level ground >5 min, dipstick and cap; low-to-full 1.5 L; 0W-16 API SN/RC, temporary 0W-20 if unavailable then 0W-16 at next change; 4.5/4.2 L with/without filter; no overfill; recycle safely."
+        }
+      ]
+    },
+    {
+      "action": "Record actual grade, quantity, filter/washer, torque, final level and leak result. Reset 5k maintenance reminder only when represented maintenance completed; see T-RESET.",
+      "phase": "recordkeeping",
+      "prerequisites": [
+        "T-RESET"
+      ],
+      "id": "T-OIL-P01-STEP-13",
+      "component_id": "T-OIL-C01",
+      "location": "Engine oil filler and dipstick in engine compartment; engine oil pan drain below identified service lid; do not confuse CVT/transaxle drain. OM p443 and GTY753717; confirm pan/plug physical identity before loosening.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OFFLINE-24633",
+        "T-OM"
+      ],
+      "source_granularity": "B06 exact source sections/figures; safe implementation and recordkeeping editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service log; correct reset method",
+      "completion_check": "Actual work recorded; reset eligibility respected.",
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "printed pp39–55, footnotes 1–3",
+          "finding": "Oil and filter together at 10k/12mo milestones; additional 5k/6mo services for listed primary severe conditions and non-0W-16 prior fill; fluid level at every 5k/6mo; reminder reset every 5k maintenance, not only oil replacement."
+        },
+        {
+          "source_id": "T-OFFLINE-24633",
+          "section": "10/2020–08/2021 replacement; GTY753717",
+          "finding": "Four screws center no.4 cover; new drain gasket 40 N·m; SST 09228-06502 spin-on filter 17.5 N·m or 3/4 turn; 0W-16 API SN/RC; 4.5/4.2/5.4 L; Techstream Inspection Mode leak test."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp443–446,559",
+          "finding": "Engine compartment diagram, warm engine hybrid OFF on level ground >5 min, dipstick and cap; low-to-full 1.5 L; 0W-16 API SN/RC, temporary 0W-20 if unavailable then 0W-16 at next change; 4.5/4.2 L with/without filter; no overfill; recycle safely."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Approved support; matching cover fasteners tool",
+      "Drain pan, gloves/eye protection, matching six-point drain socket",
+      "Calibrated torque wrench covering 40 N·m",
+      "Correct new washer; approved oil; funnel; rag",
+      "Filter wrench when required"
+    ],
+    "optional": [
+      "graduated jug",
+      "absorbent pads"
+    ],
+    "formal_measurement_only": [
+      "Qualified lift/work setup; Techstream Inspection Mode for factory leak check"
+    ],
+    "verify_on_vehicle": [
+      "Actual drain plug hex, washer and filter fitment; cover drive, support and leak-check access."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "oil_grade",
+    "quantity_added_l",
+    "filter_replaced",
+    "washer_replaced",
+    "drain_torque_nm",
+    "final_level",
+    "leak_status",
+    "reset_status",
+    "drained_l",
+    "added_l",
+    "plug_torque",
+    "washer",
+    "dipstick",
+    "leak"
+  ],
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY",
+    "SHARED-WASTE"
+  ],
+  "active_photo_requirement_ids": [
+    "T-OIL-PHOTO-ACTION",
+    "T-OIL-PHOTO-DETAIL1",
+    "T-OIL-PHOTO-DETAIL2",
+    "T-OIL-PHOTO-DETAIL3",
+    "T-OIL-PHOTO-DETAIL4",
+    "T-OIL-PHOTO-FILL",
+    "T-OIL-PHOTO-LOC"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Correct grade and measured level, drain/filter dry, cap installed, no warning.",
+    "developing_or_attention": "Unexpected drained amount, light seepage or damaged washer seat: investigate before release.",
+    "stop_or_professional": "Wrong drain, stripped plug, major leak or oil-pressure warning: stop engine, no driving.",
+    "misleading_appearances": "Dark oil not proof of failure; reference refill not guaranteed actual quantity.",
+    "inspection_limitations": "Warm-off level per exact vehicle; no dry-capacity fill.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "oil_grade",
+      "drained_l",
+      "added_l",
+      "plug_torque",
+      "washer",
+      "dipstick",
+      "leak"
+    ]
+  },
+  "completion_pass_status": "B06 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "oil_grade",
+      "drained_l",
+      "added_l",
+      "plug_torque",
+      "washer",
+      "dipstick",
+      "leak",
+      "quantity_added_l",
+      "filter_replaced",
+      "washer_replaced",
+      "drain_torque_nm",
+      "final_level",
+      "leak_status",
+      "reset_status"
+    ],
+    "required_outcome": "Actual required steps and measured final checks recorded; required leak/level test cannot be assumed.",
+    "final_checks": [
+      "Actual running leak check passed, no warning, engine OFF; defer if unsafe.",
+      "Cover/caps installed, tools cleared, vehicle grounded, waste retained for recycling.",
+      "Actual work recorded; reset eligibility respected."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "T-OIL-P01-STEP-07",
+      "T-OIL-P01-STEP-09",
+      "T-OIL-P01-STEP-10"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

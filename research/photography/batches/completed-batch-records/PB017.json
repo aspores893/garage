@@ -1,0 +1,85 @@
+{
+  "batch_id": "PB017",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-OIL-PHOTO-LOC",
+    "T-OIL-PHOTO-ACTION",
+    "T-OIL-PHOTO-FILL",
+    "T-OIL-PHOTO-DETAIL1",
+    "T-OIL-PHOTO-DETAIL2",
+    "T-OIL-PHOTO-DETAIL3",
+    "T-OIL-PHOTO-DETAIL4",
+    "H-OIL-PHOTO-LOC",
+    "H-OIL-PHOTO-ACTION",
+    "H-OIL-PHOTO-DETAIL1",
+    "H-OIL-PHOTO-DETAIL2",
+    "H-OIL-PHOTO-DETAIL3",
+    "H-OIL-PHOTO-DETAIL4"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0031",
+    "PR0132",
+    "PR0133",
+    "PR0134",
+    "PR0135",
+    "PR0136",
+    "PR0137",
+    "PR0138",
+    "PR0139",
+    "PR0140",
+    "PR0141"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-OIL-PHOTO-LOC",
+      "gap": "Underhood cap/dipstick shown; exact installed engine drain context not photographically established."
+    },
+    {
+      "requirement_id": "T-OIL-PHOTO-ACTION",
+      "gap": "Generic draining technique shown; correct installed bolt/tool contact still unverified."
+    },
+    {
+      "requirement_id": "T-OIL-PHOTO-FILL",
+      "gap": "Exact vehicle cap and dipstick locations visible plus factory dipstick diagram; actual close-up of both correct fill opening and markings missing."
+    },
+    {
+      "requirement_id": "T-OIL-PHOTO-DETAIL1",
+      "gap": "FKS pan photo is orientation only; no exact hybrid engine drain versus P710 plug comparison. Confirm factory and actual pan before loosening."
+    },
+    {
+      "requirement_id": "T-OIL-PHOTO-DETAIL2",
+      "gap": "Exact factory diagram shows four-screw panel; exact installed photo unavailable; nonhybrid guide photo requests returned 429."
+    },
+    {
+      "requirement_id": "T-OIL-PHOTO-DETAIL3",
+      "gap": "Accepted material is supplementary; exact vehicle action or location not established."
+    },
+    {
+      "requirement_id": "H-OIL-PHOTO-LOC",
+      "gap": "Underhood cap/dipstick shown; exact installed engine drain context not photographically established."
+    },
+    {
+      "requirement_id": "H-OIL-PHOTO-ACTION",
+      "gap": "Generic draining technique shown; correct installed bolt/tool contact still unverified."
+    },
+    {
+      "requirement_id": "H-OIL-PHOTO-DETAIL1",
+      "gap": "Verified relevant owner-manual illustration; installed service lid exact photograph not found. 2017 removed cover seller photo is not verified trim/fitment."
+    },
+    {
+      "requirement_id": "H-OIL-PHOTO-DETAIL2",
+      "gap": "Illustration identifies drain and washer; new washer photo supports identification, but actual correct installed plug not verified."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

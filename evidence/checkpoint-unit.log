@@ -1,0 +1,18 @@
+$ node --import tsx --test tests/*.test.ts
+✔ US Honda A/B interpretation, canonical order, and invalid input (13.983623ms)
+✔ Honda conditions are independent and 36-month reset calculation is calendar-based (0.637742ms)
+✔ Toyota printed schedule baseline and independent conditions (5.198278ms)
+✔ Unknown and deferred Toyota work remain visible; coolant recurrence follows documented replacement (66.066245ms)
+✔ Future-dated records do not satisfy an earlier plan and physical dependencies stay in workshop order (12.328177ms)
+✔ preparation aggregates consumables and subtracts compatible recorded stock (0.886436ms)
+✔ JPEG auto-orients, outputs three WebPs, and strips input metadata (192.42852ms)
+✔ Letter PDF has multiple pages for long text and remains syntactically readable (3414.754461ms)
+✔ owner diagrams, incompatible sets, physical tire continuity and support/torque invariants (2.412547ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5171.426657

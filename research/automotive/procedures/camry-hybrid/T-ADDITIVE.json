@@ -1,0 +1,183 @@
+{
+  "title": "Regional EFI tank additive",
+  "group": 6,
+  "location": "Fuel filler only in conditional regional branch; no action for normal Indiana use.",
+  "tools": "Manufacturer-approved additive only when regional condition applies",
+  "steps": [
+    "Record regional applicability. Normal Indiana use: mark not applicable, not due or overdue; do not add a product for this requirement.",
+    "If vehicle use later changes to Hawaii/Puerto Rico, applicable guide requires Toyota EFI Tank Additive or equivalent at printed milestones. Verify exact approved product and label instructions for dose and fuel level before using; do not guess dose or substitute unknown additive."
+  ],
+  "acceptable": "Correct regional use",
+  "developing": "Unknown product or dose",
+  "stop": "Wrong substance; do not add",
+  "measurement": "Product dose from label/manual",
+  "unresolved": "Actual operating region; exact additive product label if regional condition changes.",
+  "kind": "service",
+  "suitability": "not applicable to current Indiana use",
+  "consumables": "None for Indiana use; approved additive only if regional condition applies.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "T-ADDITIVE-P01",
+  "operation_id": "T-ADDITIVE",
+  "component_id": "T-ADDITIVE-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN"
+  ],
+  "vehicle_specific_evidence": "T-GUIDE, pp40–55: manufacturer text/illustration reviewed; educational handling and safety guidance identified separately.",
+  "verification": "systematic_batch_B16_completed_with_external_dependencies",
+  "execution_readiness": "regional_condition_only",
+  "schedule": {
+    "fixed_milestones_miles": [],
+    "conditional_branches": [
+      "regional_HI_PR"
+    ],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "Hawaii and Puerto Rico only at each published 5k/6mo milestone; not applicable to normal Indiana operation."
+  },
+  "purpose": "Regional EFI tank additive to maintain intended function and document condition or completed service.",
+  "preparation": "Only Hawaii/Puerto Rico branch; verify approved product and label.",
+  "final_checks": [
+    "Normal Indiana use: record regional exception not applicable. Reevaluate if use changes."
+  ],
+  "common_mistakes": [
+    "Applying regional additive universally or guessing dose."
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-ADDITIVE-I01",
+  "scope_class": "manufacturer_conditional_region_not_applicable_to_current_Indiana_use",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "guided_steps": [
+    {
+      "action": "Record regional applicability. Normal Indiana use: mark not applicable, not due or overdue; do not add a product for this requirement.",
+      "phase": "action",
+      "id": "T-ADDITIVE-P01-STEP-01",
+      "component_id": "T-ADDITIVE-C01",
+      "location": "Fuel filler only in conditional regional branch; no action for normal Indiana use.",
+      "source_ids": [
+        "T-GUIDE"
+      ],
+      "source_granularity": "B16 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Record actual action or observation; do not claim unobserved components satisfactory.",
+      "prerequisites": [],
+      "precaution": "No additive required in Indiana. If conditions change, use manufacturer-approved exact product and label, safe fuel handling.",
+      "record_fields": [],
+      "legacy_step_id": "T-ADDITIVE-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "All 24 printed milestones: regional line",
+          "finding": "Add Toyota EFI Tank Additive or equivalent (Hawaii and Puerto Rico only). Indiana operation is excluded."
+        }
+      ]
+    },
+    {
+      "action": "If vehicle use later changes to Hawaii/Puerto Rico, applicable guide requires Toyota EFI Tank Additive or equivalent at printed milestones. Verify exact approved product and label instructions for dose and fuel level before using; do not guess dose or substitute unknown additive.",
+      "phase": "decision",
+      "id": "T-ADDITIVE-P01-STEP-01-02",
+      "component_id": "T-ADDITIVE-C01",
+      "location": "Fuel filler only in conditional regional branch; no action for normal Indiana use.",
+      "source_ids": [
+        "T-GUIDE"
+      ],
+      "source_granularity": "B16 applicable owner/manual sections checked.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Verify actual final outcome; record abnormality and any unresolved access.",
+      "prerequisites": [],
+      "precaution": "No additive required in Indiana. If conditions change, use manufacturer-approved exact product and label, safe fuel handling.",
+      "record_fields": [],
+      "legacy_step_id": "T-ADDITIVE-P01-STEP-01",
+      "photo_link_scope": "parent action group; not every linked image depicts this individual action",
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "All 24 printed milestones: regional line",
+          "finding": "Add Toyota EFI Tank Additive or equivalent (Hawaii and Puerto Rico only). Indiana operation is excluded."
+        }
+      ]
+    }
+  ],
+  "refinement_depth": "operation-specific expanded actions; prior source-reviewed instructions and original step IDs preserved; granular source review varies by action",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "tool_plan": {
+    "required": [
+      "Manufacturer-approved additive only when regional condition applies"
+    ],
+    "optional": [],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [
+      "Actual operating region; exact additive product label if regional condition changes."
+    ],
+    "note": "Tool selection guidance unless cited as factory specification. A torque wrench must have the target in its calibrated working range; do not extrapolate."
+  },
+  "active_photo_requirement_ids": [],
+  "condition_assessment": {
+    "normal_or_acceptable": "Normal Indiana use: not applicable. If applicable, correct approved product/dose.",
+    "developing_or_attention": "Uncertain region or label.",
+    "stop_or_professional": "Do not add unknown product or quantity.",
+    "misleading_appearances": "Ordinary detergent additives are not automatically equivalent.",
+    "inspection_limitations": "Actual operating region; exact additive product label if regional condition changes. Dose controlled by product instructions, not guessed.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "region",
+      "product",
+      "dose"
+    ]
+  },
+  "prior_guided_steps_before_completion": [
+    {
+      "action": "Apply only if the Hawaii/Puerto Rico schedule condition applies. Toyota EFI Tank Additive or verified equivalent is named in each published milestone. Follow the actual approved product directions for dose, fuel quantity and timing. Do not substitute an unrelated additive or impose this requirement on Indiana operation.",
+      "phase": "action",
+      "id": "T-ADDITIVE-P01-STEP-01",
+      "component_id": "T-ADDITIVE-C01",
+      "location": "Toyota fuel filler",
+      "source_ids": [
+        "T-GUIDE",
+        "GEN"
+      ],
+      "source_granularity": "step-specific where expressly assigned; otherwise operation-level inherited references",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": []
+    }
+  ],
+  "observation_fields": [
+    "region",
+    "product",
+    "dose"
+  ],
+  "completion_pass_status": "B16 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "region",
+      "product",
+      "dose"
+    ],
+    "required_outcome": "Perform actual applicable operation and all required observations/checks; record omissions, abnormalities and legitimate nonapplicability rather than claiming satisfactory.",
+    "final_checks": [
+      "Normal Indiana use: record regional exception not applicable. Reevaluate if use changes."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

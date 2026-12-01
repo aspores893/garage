@@ -1,0 +1,79 @@
+{
+  "batch_id": "PB026",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "H-SUSPENSION-SPRING-PHOTO-LOC",
+    "H-SUSPENSION-SPRING-PHOTO-ACCESS",
+    "H-SUSPENSION-SPRING-PHOTO-OK",
+    "H-SUSPENSION-SPRING-PHOTO-WARN",
+    "H-SUSPENSION-SPRING-PHOTO-BAD",
+    "H-SUSPENSION-SPRING-PHOTO-DETAIL1",
+    "H-SUSPENSION-STRUT-PHOTO-LOC",
+    "H-SUSPENSION-STRUT-PHOTO-ACCESS",
+    "H-SUSPENSION-STRUT-PHOTO-OK",
+    "H-SUSPENSION-STRUT-PHOTO-WARN",
+    "H-SUSPENSION-STRUT-PHOTO-BAD",
+    "H-SUSPENSION-STRUT-PHOTO-DETAIL1"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0201",
+    "PR0202",
+    "PR0203",
+    "PR0211",
+    "PR0212",
+    "PR0213",
+    "PR0214",
+    "PR0215",
+    "PR0216",
+    "PR0217",
+    "PR0218",
+    "PR0219",
+    "PR0220",
+    "PR0221"
+  ],
+  "issues": [
+    {
+      "requirement_id": "H-SUSPENSION-SPRING-PHOTO-LOC",
+      "gap": "OEM diagrams and generation-specific photographs support identification but full installed access, seats and mounts at all corners remain incomplete."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-SPRING-PHOTO-ACCESS",
+      "gap": "OEM diagrams and generation-specific photographs support identification but full installed access, seats and mounts at all corners remain incomplete."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-SPRING-PHOTO-OK",
+      "gap": "New spring coating is visible but complete installed spring seat and rubber insulator condition not demonstrated."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-SPRING-PHOTO-DETAIL1",
+      "gap": "OEM diagrams and generation-specific photographs support identification but full installed access, seats and mounts at all corners remain incomplete."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-STRUT-PHOTO-LOC",
+      "gap": "OEM diagrams and generation-specific photographs support identification but full installed access, seats and mounts at all corners remain incomplete."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-STRUT-PHOTO-ACCESS",
+      "gap": "OEM diagrams and generation-specific photographs support identification but full installed access, seats and mounts at all corners remain incomplete."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-STRUT-PHOTO-WARN",
+      "gap": "Leakage and minor non-leak oil film documented; intermediate actual deterioration or loss of damping cannot be quantified from static photos."
+    },
+    {
+      "requirement_id": "H-SUSPENSION-STRUT-PHOTO-DETAIL1",
+      "gap": "OEM diagrams and generation-specific photographs support identification but full installed access, seats and mounts at all corners remain incomplete."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

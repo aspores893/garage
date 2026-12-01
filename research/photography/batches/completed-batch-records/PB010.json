@@ -1,0 +1,87 @@
+{
+  "batch_id": "PB010",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-PADS-PHOTO-LOC",
+    "T-PADS-PHOTO-ACCESS",
+    "T-PADS-PHOTO-OK",
+    "T-PADS-PHOTO-WARN",
+    "T-PADS-PHOTO-BAD",
+    "T-PADS-PHOTO-ACTION",
+    "T-PADS-PHOTO-INNER",
+    "T-PADS-PHOTO-OUTER",
+    "T-PADS-PHOTO-TAPER",
+    "H-PADS-PHOTO-LOC",
+    "H-PADS-PHOTO-ACCESS",
+    "H-PADS-PHOTO-OK",
+    "H-PADS-PHOTO-WARN",
+    "H-PADS-PHOTO-BAD",
+    "H-PADS-PHOTO-ACTION",
+    "H-PADS-PHOTO-INNER",
+    "H-PADS-PHOTO-OUTER",
+    "H-PADS-PHOTO-TAPER"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0013",
+    "PR0014",
+    "PR0015",
+    "PR0016",
+    "PR0017",
+    "PR0018",
+    "PR0078",
+    "PR0079",
+    "PR0080",
+    "PR0084",
+    "PR0085",
+    "PR0086",
+    "PR0087",
+    "PR0088",
+    "PR0089"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-PADS-PHOTO-LOC",
+      "gap": "Front orientation shown, exact donor caliper/market and rear wheel-off access not verified; owner photographs at routine rotation."
+    },
+    {
+      "requirement_id": "T-PADS-PHOTO-ACCESS",
+      "gap": "Front orientation shown, exact donor caliper/market and rear wheel-off access not verified; owner photographs at routine rotation."
+    },
+    {
+      "requirement_id": "T-PADS-PHOTO-INNER",
+      "gap": "Inboard pad orientation shown by removed-pad photo, but installed inboard lining contact not clearly visible; do not infer hidden pad reading."
+    },
+    {
+      "requirement_id": "T-PADS-PHOTO-OUTER",
+      "gap": "Generic wheel-side gauge technique shown, but tip contact partly obscured and exact caliper inspection opening not confirmed. User permits generic measurement; retain as partial until clear contact or actual vehicle photo."
+    },
+    {
+      "requirement_id": "H-PADS-PHOTO-LOC",
+      "gap": "Front orientation shown, exact donor caliper/market and rear wheel-off access not verified; owner photographs at routine rotation."
+    },
+    {
+      "requirement_id": "H-PADS-PHOTO-ACCESS",
+      "gap": "Front orientation shown, exact donor caliper/market and rear wheel-off access not verified; owner photographs at routine rotation."
+    },
+    {
+      "requirement_id": "H-PADS-PHOTO-INNER",
+      "gap": "Inboard pad orientation shown by removed-pad photo, but installed inboard lining contact not clearly visible; do not infer hidden pad reading."
+    },
+    {
+      "requirement_id": "H-PADS-PHOTO-OUTER",
+      "gap": "Generic wheel-side gauge technique shown, but tip contact partly obscured and exact caliper inspection opening not confirmed. User permits generic measurement; retain as partial until clear contact or actual vehicle photo."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "prior_references_reviewed_from_persisted_visual_evidence_not_independently_reinspected": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

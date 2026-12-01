@@ -1,0 +1,311 @@
+{
+  "title": "Steering rack bellows",
+  "group": 3,
+  "location": "Stationary accordion bellows on both ends of steering gearbox, inner tie rods passing through; not rotating CV boots. GTY774416: left/right boots, clamps and clips.",
+  "tools": "Light, mirror",
+  "steps": [
+    "Follow each tie rod inward to stationary bellows on gear ends; identify left/right boot, inboard/outboard attachment; distinguish from axle boots.",
+    "Engine/hybrid OFF and secure, use appropriate verified support per T-LIFT if underside needed. Set wheel positions safely before reaching; no powered steering while person near joints or underneath.",
+    "Inspect all accessible folds and both ends with light/mirror for splits, deterioration, chafing, grease escape, water-entry evidence and loose/displaced clamps or clips. Toyota specifically requires no damage and no loose boot clamps. Do not remove or squeeze aggressively.",
+    "Record left/right separately, including grease leak, damaged folds and clamp security. Dust/mold seams alone are not splits; open boot or leakage warrants qualified evaluation.",
+    "Refer hidden areas or abnormality for qualified inspection; no boot replacement or alignment work in routine check. Unsafe steering or separation: do not drive."
+  ],
+  "acceptable": "Intact folds and clamps",
+  "developing": "Weathered rubber, small splits",
+  "stop": "Torn boot with contamination, steering looseness or abnormal control; prompt evaluation",
+  "measurement": "Qualitative damage/deterioration, grease leakage and clamp condition; no arbitrary quantitative crack size or routine removal.",
+  "unresolved": "Safe access to hidden steering components and qualified movement/looseness assessment where required.",
+  "kind": "inspection",
+  "suitability": "Owner visual preview where accessible; qualified technician for required hidden or movement/looseness inspection.",
+  "consumables": "None for routine inspection; repair parts outside scope.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "T-RACK-BOOT-P01",
+  "operation_id": "T-RACK-BOOT",
+  "component_id": "T-RACK-BOOT-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OFFLINE-24607",
+    "T-OFFLINE-35646",
+    "T-OFFLINE-27154",
+    "T-OM"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: T-OFFLINE-24607. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B07_completed_with_external_dependencies",
+  "execution_readiness": "visual_only_or_simple_owner_check; not a safety certification",
+  "schedule": {
+    "fixed_milestones_miles": [
+      15000,
+      30000,
+      45000,
+      60000,
+      75000,
+      90000,
+      105000,
+      120000
+    ],
+    "conditional_branches": [
+      "dirt_dust"
+    ],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "15k/18mo multiples, plus 5k/6mo dusty-road branch for linkage/boots."
+  },
+  "purpose": "Steering rack bellows to maintain intended function and document condition or completed service.",
+  "preparation": "Locate steering rack bellows from the linked vehicle-specific diagram; cool/OFF and safely secure before inspection.",
+  "final_checks": [
+    "All required checks resolved or explicitly pending."
+  ],
+  "common_mistakes": [
+    "Rack boot not an axle boot; surface dust alone is not failure",
+    "Treating unobserved areas as satisfactory",
+    "Performing removal or tightening not required for inspection"
+  ],
+  "specification_ids": [],
+  "inspection_criteria_id": "T-RACK-BOOT-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Check dust seals, boots and clamps for damage, looseness or grease/fluid escape.",
+    "Record both sides or all accessible areas and any inaccessible component. If leakage, loose linkage or damage is found, arrange diagnosis before continued use as appropriate.",
+    "For stationary steering wheel free-play check see T-STEERING-WHEEL: factory maximum 30 mm, owner p561 less than 30 mm. No disassembly or repair in routine inspection."
+  ],
+  "guided_steps": [
+    {
+      "action": "Follow each tie rod inward to stationary bellows on gear ends; identify left/right boot, inboard/outboard attachment; distinguish from axle boots.",
+      "phase": "inspection",
+      "tool": "Light; diagram",
+      "id": "T-RACK-BOOT-P01-STEP-01",
+      "component_id": "T-RACK-BOOT-C01",
+      "location": "Stationary accordion bellows on both ends of steering gearbox, inner tie rods passing through; not rotating CV boots. GTY774416: left/right boots, clamps and clips.",
+      "source_ids": [
+        "T-OFFLINE-27154"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-RACK-BOOT-PHOTO-LOC"
+      ],
+      "completion_check": "Both bellows positively identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-27154",
+          "section": "Components figures 2–4, GTY764043/GTY742420/GTY774416",
+          "finding": "Rack on front frame, gear heat insulator and harness, left/right tie rods, distinct boots, clamps and clips."
+        }
+      ]
+    },
+    {
+      "action": "Engine/hybrid OFF and secure, use appropriate verified support per T-LIFT if underside needed. Set wheel positions safely before reaching; no powered steering while person near joints or underneath.",
+      "phase": "safety_gate",
+      "prerequisites": [
+        "T-LIFT"
+      ],
+      "id": "T-RACK-BOOT-P01-STEP-02",
+      "component_id": "T-RACK-BOOT-C01",
+      "location": "Stationary accordion bellows on both ends of steering gearbox, inner tie rods passing through; not rotating CV boots. GTY774416: left/right boots, clamps and clips.",
+      "source_ids": [
+        "T-OFFLINE-24607",
+        "T-OFFLINE-27154"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Verified support; mirror",
+      "completion_check": "Safe viewing without moving steering near hands.",
+      "precaution": "Engine/hybrid OFF and secure, use appropriate verified support per T-LIFT if underside needed. Set wheel positions safely before reaching; no powered steering while person near joints or underneath.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: inspect steering linkage and gear housing",
+          "finding": "Wheel free play, linkage looseness/damage, no tie rod end play, dust seals and boots intact, boot clamps secure, gear housing undamaged."
+        },
+        {
+          "source_id": "T-OFFLINE-27154",
+          "section": "Components figures 2–4, GTY764043/GTY742420/GTY774416",
+          "finding": "Rack on front frame, gear heat insulator and harness, left/right tie rods, distinct boots, clamps and clips."
+        }
+      ]
+    },
+    {
+      "action": "Inspect all accessible folds and both ends with light/mirror for splits, deterioration, chafing, grease escape, water-entry evidence and loose/displaced clamps or clips. Toyota specifically requires no damage and no loose boot clamps. Do not remove or squeeze aggressively.",
+      "phase": "inspection",
+      "tool": "Light; mirror",
+      "record_fields": [
+        "component_position",
+        "condition",
+        "observed_area"
+      ],
+      "id": "T-RACK-BOOT-P01-STEP-03",
+      "component_id": "T-RACK-BOOT-C01",
+      "location": "Stationary accordion bellows on both ends of steering gearbox, inner tie rods passing through; not rotating CV boots. GTY774416: left/right boots, clamps and clips.",
+      "source_ids": [
+        "T-OFFLINE-24607",
+        "T-OFFLINE-27154"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-RACK-BOOT-PHOTO-ACCESS",
+        "T-RACK-BOOT-PHOTO-BAD",
+        "T-RACK-BOOT-PHOTO-WARN"
+      ],
+      "completion_check": "Both sides and ends inspected or marked unobserved.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: inspect steering linkage and gear housing",
+          "finding": "Wheel free play, linkage looseness/damage, no tie rod end play, dust seals and boots intact, boot clamps secure, gear housing undamaged."
+        },
+        {
+          "source_id": "T-OFFLINE-27154",
+          "section": "Components figures 2–4, GTY764043/GTY742420/GTY774416",
+          "finding": "Rack on front frame, gear heat insulator and harness, left/right tie rods, distinct boots, clamps and clips."
+        }
+      ]
+    },
+    {
+      "action": "Record left/right separately, including grease leak, damaged folds and clamp security. Dust/mold seams alone are not splits; open boot or leakage warrants qualified evaluation.",
+      "phase": "recordkeeping",
+      "record_fields": [
+        "unobserved_reason",
+        "disposition"
+      ],
+      "id": "T-RACK-BOOT-P01-STEP-04",
+      "component_id": "T-RACK-BOOT-C01",
+      "location": "Stationary accordion bellows on both ends of steering gearbox, inner tie rods passing through; not rotating CV boots. GTY774416: left/right boots, clamps and clips.",
+      "source_ids": [
+        "T-OFFLINE-24607",
+        "T-OFFLINE-27154"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "Actual observed findings distinct from hidden areas.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: inspect steering linkage and gear housing",
+          "finding": "Wheel free play, linkage looseness/damage, no tie rod end play, dust seals and boots intact, boot clamps secure, gear housing undamaged."
+        },
+        {
+          "source_id": "T-OFFLINE-27154",
+          "section": "Components figures 2–4, GTY764043/GTY742420/GTY774416",
+          "finding": "Rack on front frame, gear heat insulator and harness, left/right tie rods, distinct boots, clamps and clips."
+        }
+      ]
+    },
+    {
+      "action": "Refer hidden areas or abnormality for qualified inspection; no boot replacement or alignment work in routine check. Unsafe steering or separation: do not drive.",
+      "phase": "verification",
+      "id": "T-RACK-BOOT-P01-STEP-05",
+      "component_id": "T-RACK-BOOT-C01",
+      "location": "Stationary accordion bellows on both ends of steering gearbox, inner tie rods passing through; not rotating CV boots. GTY774416: left/right boots, clamps and clips.",
+      "source_ids": [
+        "T-OFFLINE-24607",
+        "T-OFFLINE-27154"
+      ],
+      "source_granularity": "B07 exact factory maintenance article and illustrated identification; safe workflow editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Service record",
+      "completion_check": "All required checks resolved or explicitly pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OFFLINE-24607",
+          "section": "Chassis: inspect steering linkage and gear housing",
+          "finding": "Wheel free play, linkage looseness/damage, no tie rod end play, dust seals and boots intact, boot clamps secure, gear housing undamaged."
+        },
+        {
+          "source_id": "T-OFFLINE-27154",
+          "section": "Components figures 2–4, GTY764043/GTY742420/GTY774416",
+          "finding": "Rack on front frame, gear heat insulator and harness, left/right tie rods, distinct boots, clamps and clips."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Flashlight; inspection mirror; verified safe access",
+      "Factory diagram to identify components"
+    ],
+    "optional": [
+      "camera"
+    ],
+    "formal_measurement_only": [
+      "Qualified lift and safe linkage movement/looseness checks; no repair/retorque as part of inspection."
+    ],
+    "verify_on_vehicle": [
+      "Actual access and component configuration."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "component_position",
+    "observed_area",
+    "condition",
+    "unobserved_reason",
+    "disposition"
+  ],
+  "service_paths": {
+    "owner": "Accessible visual condition only.",
+    "professional": "Original factory technique, including any formal play measurement, retained in prior_source_reviewed_steps."
+  },
+  "condition_assessment": {
+    "normal": "Both ends sealed, no torn folds",
+    "acceptable_wear": "Dust and molded seams",
+    "developing_or_attention": "Fine splits or loose band",
+    "prompt_professional": "Open bellows or evidence of water entry; shop checks rack",
+    "do_not_drive": "Unsafe steering or separated linkage; do not drive",
+    "misleading_appearances": "Rack boot not an axle boot; surface dust alone is not failure",
+    "inspection_limitations": "Visual check alone cannot prove required joint movement/mount security; no guessed torque, boot removal or steering repair. Record hidden checks pending."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "T-RACK-BOOT-PHOTO-ACCESS",
+    "T-RACK-BOOT-PHOTO-BAD",
+    "T-RACK-BOOT-PHOTO-DETAIL1",
+    "T-RACK-BOOT-PHOTO-LOC",
+    "T-RACK-BOOT-PHOTO-OK",
+    "T-RACK-BOOT-PHOTO-WARN"
+  ],
+  "completion_pass_status": "B07 criterion evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "component_position",
+      "observed_area",
+      "condition",
+      "unobserved_reason",
+      "disposition"
+    ],
+    "required_outcome": "All required observed and movement/looseness checks recorded; unobserved components cannot pass.",
+    "final_checks": [
+      "All required checks resolved or explicitly pending."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  }
+}

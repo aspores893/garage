@@ -1,0 +1,669 @@
+{
+  "title": "Tire rotation",
+  "group": 1,
+  "location": "Four road wheels; tire sidewalls and hub mounting faces",
+  "tools": "Fitting six-point lug socket; breaker bar; calibrated torque wrench; pressure/tread gauges; approved support; wheel-lock key if fitted.",
+  "steps": [
+    "Record tire identity and original wheel position. Read size, rotation arrow, OUTSIDE/INSIDE, wheel and nut compatibility; exclude temporary spare.",
+    "Measure tread and cold pressures at original positions using H-TREAD and H-PRESSURE. Record abnormalities before moving tires.",
+    "For nondirectional tires of compatible fitment, LF→LR, RF→RR, LR→RF, RR→LF. Directional tires: same-side front/rear swap, direction arrow points forward at top. If size/fitment or damage prevents approved move, stop and consult tire professional.",
+    "Before loosening nuts establish verified support plan using H-LIFT; use qualified tire shop if all-wheel movement cannot be supported safely.",
+    "While fully grounded and secured, use fitting six-point socket/breaker bar to loosen nuts slightly, not remove. Use wheel-lock key if fitted.",
+    "Lift and support using the verified plan. Confirm each designated contact bears correctly before approaching wheel; never jack-only.",
+    "Remove nuts, support wheel weight and pull straight off hub. Place wheel securely on floor and retain its identity.",
+    "If doing scheduled inspection, inspect accessible pad/rotor/hose, suspension and CV boot while wheel is off; log unobserved areas. Do not operate brake pedal, EPB or dismantle brake system in this rotation step.",
+    "Clean wheel and brake-disc/hub mating faces; inspect nut/stud threads and seating surfaces. Clean mating surfaces before installation. Do not apply grease/anti-seize to OEM fasteners; stop for incompatible or damaged hardware.",
+    "Center wheel on assigned hub; hand-start all five correct nuts, with seats matched to wheel. Do not force binding threads.",
+    "Temporarily snug progressively in a star pattern, following the factory five-nut sequence; not final impact torque.",
+    "Lower with verified support sequence until all tires grounded and equipment clear.",
+    "Use calibrated torque wrench to tighten all five nuts per wheel in star sequence to 108 N·m (80 lbf·ft). Owner emergency wheel guidance specifies two to three passes in order. Pull smoothly at handle, stop at indicated torque; record all wheels.",
+    "Set cold pressures for actual axle placard targets; if warmed, recheck cold instead of bleeding hot tires to cold target.",
+    "Initiate the correct vehicle-specific TPMS calibration after rotation and pressures per H-TPMS. Record driving-learning requirement separately from successful wheel mounting.",
+    "Commit actual tire positions only after installation verified. Once safe, check for unusual vibration, wheel noise or warnings during ordinary driving; stop safely if present. Use indicated Maintenance Minder reset only for completed work."
+  ],
+  "acceptable": "All wheels secure and appropriate direction; no warnings",
+  "developing": "Uneven wear, corroded mounting face, damaged nut or stud",
+  "stop": "Unverified support points, instability, incompatible wheels, cross-threading, damaged studs or tire damage",
+  "measurement": "108 N·m (80 lbf·ft) OEM wheel torque using calibrated wrench after lowering; all five nuts per wheel. Actual placard cold pressures, tread readings at original positions.",
+  "unresolved": "Actual fitted tire size/direction and wheel/nut seat, socket/lock key fit, support configuration and placard targets; verify before starting. If incompatible or no safe all-wheel support, use qualified tire shop.",
+  "kind": "service",
+  "suitability": "intermediate; blocked without support",
+  "consumables": "No routine replacement parts. Clean cloth and non-residue cleaner as needed; correct replacement nuts/studs only if damaged (refer out).",
+  "access": "Verified lifting and wheel removal support; do not work under jack alone",
+  "id": "H-ROTATE-P01",
+  "operation_id": "H-ROTATE",
+  "component_id": "H-ROTATE-C01",
+  "vehicle_id": "crv-awd",
+  "source_ids": [
+    "H-MM",
+    "BASE",
+    "GEN",
+    "H-OFFLINE-18231",
+    "H-OM",
+    "H-OFFLINE-17610",
+    "H-OFFLINE-17608",
+    "H-OFFLINE-17609"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: H-OFFLINE-18231. See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B03_completed_with_external_dependencies",
+  "execution_readiness": "conditional_equipment",
+  "schedule": {
+    "codes": [
+      "1"
+    ],
+    "has_exception": false,
+    "source_id": "H-MM",
+    "status": "verified main table; decomposition where applicable",
+    "systematic_verification_note": "Maintenance Minder subcode 1, not fixed mileage; no separate time exception for rotation."
+  },
+  "purpose": "Tire rotation to maintain intended function and document condition or completed service.",
+  "preparation": "Record tire identity and original wheel position. Read size, rotation arrow, OUTSIDE/INSIDE, wheel and nut compatibility; exclude temporary spare. Before loosening nuts establish verified support plan using H-LIFT; use qualified tire shop if all-wheel movement cannot be supported safely.",
+  "final_checks": [
+    "All four correct wheels in approved positions, all 20 nuts torqued, pressures verified, TPMS/TPWS initiated and learning tracked.",
+    "Any unsafe or unobserved inspection logged separately; no false completion."
+  ],
+  "common_mistakes": [
+    "Using wrong rotation pattern or directional orientation",
+    "Reusing incompatible nut seats or forcing threads",
+    "Leaving corrosion between mating faces",
+    "Using impact tool as final torque; failing to initialize pressure system"
+  ],
+  "specification_ids": [
+    "H-ROTATE-SPEC-1"
+  ],
+  "inspection_criteria_id": "H-ROTATE-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Verify actual tire size, directional arrows, wheel/nut compatibility; owner p603 diagram nondirectional fronts straight to rear, rears cross to front. Directional tires same-side front/rear; maintain asymmetric OUTSIDE marking.",
+    "Loosen nuts slightly on ground; use H-LIFT with verified equipment and level support. Remove wheel(s), inspect tires/brakes and clean mating surfaces; do not apply lubricant to nuts/studs.",
+    "Hand-start all nuts, snug star pattern, lower and torque 108 N·m; set cold placard pressure. Perform H-TPMS calibration. Record each tire move; do not include temporary spare."
+  ],
+  "guided_steps": [
+    {
+      "action": "Record tire identity and original wheel position. Read size, rotation arrow, OUTSIDE/INSIDE, wheel and nut compatibility; exclude temporary spare.",
+      "phase": "preparation",
+      "tool": "Light; tire record",
+      "record_fields": [
+        "tire_id",
+        "original_corner",
+        "size",
+        "directional",
+        "asymmetric"
+      ],
+      "id": "H-ROTATE-P01-STEP-01",
+      "component_id": "H-ROTATE-C01",
+      "location": "Four road wheels; tire sidewalls and hub mounting faces",
+      "source_ids": [
+        "H-OM"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-ROTATE-PHOTO-DETAIL1"
+      ],
+      "completion_check": "All four tire identities and fitted compatibility recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "printed p603 (PDF p605)",
+          "finding": "Rotation diagrams, directional restrictions as applicable, TPMS after rotation."
+        }
+      ]
+    },
+    {
+      "action": "Measure tread and cold pressures at original positions using H-TREAD and H-PRESSURE. Record abnormalities before moving tires.",
+      "phase": "measurement",
+      "tool": "Tread gauge; pressure gauge",
+      "record_fields": [
+        "tire_id",
+        "original_corner",
+        "tread_readings",
+        "cold_pressure"
+      ],
+      "id": "H-ROTATE-P01-STEP-02",
+      "component_id": "H-ROTATE-C01",
+      "location": "Four road wheels; tire sidewalls and hub mounting faces",
+      "source_ids": [
+        "H-OM"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "completion_check": "Original position measurements recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "printed p603 (PDF p605)",
+          "finding": "Rotation diagrams, directional restrictions as applicable, TPMS after rotation."
+        }
+      ]
+    },
+    {
+      "action": "For nondirectional tires of compatible fitment, LF→LR, RF→RR, LR→RF, RR→LF. Directional tires: same-side front/rear swap, direction arrow points forward at top. If size/fitment or damage prevents approved move, stop and consult tire professional.",
+      "phase": "decision",
+      "completion_check": "Approved destination mapping for all four tires.",
+      "source_ids": [
+        "H-OM"
+      ],
+      "id": "H-ROTATE-P01-STEP-03",
+      "component_id": "H-ROTATE-C01",
+      "location": "Four road wheels; tire sidewalls and hub mounting faces",
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-ROTATE-PHOTO-DETAIL1"
+      ],
+      "tool": null,
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "printed p603 (PDF p605)",
+          "finding": "Rotation diagrams, directional restrictions as applicable, TPMS after rotation."
+        }
+      ]
+    },
+    {
+      "action": "Before loosening nuts establish verified support plan using H-LIFT; use qualified tire shop if all-wheel movement cannot be supported safely.",
+      "phase": "safety_gate",
+      "prerequisites": [
+        "H-LIFT"
+      ],
+      "id": "H-ROTATE-P01-STEP-04",
+      "component_id": "H-ROTATE-C01",
+      "location": "Four road wheels; tire sidewalls and hub mounting faces",
+      "source_ids": [
+        "H-OFFLINE-17610",
+        "H-OFFLINE-17608"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Verified support plan or shop path.",
+      "precaution": "Before loosening nuts establish verified support plan using H-LIFT; use qualified tire shop if all-wheel movement cannot be supported safely.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17610",
+          "section": "Floor Jack steps 1–5; GHH428400",
+          "finding": "Correct central lifting points, side supports, securing state, chocking and stand placement."
+        },
+        {
+          "source_id": "H-OFFLINE-17608",
+          "section": "GHH428399; lift pad support positions (same points per 17609)",
+          "finding": "Distinct supported contact points confirmed visually."
+        }
+      ]
+    },
+    {
+      "action": "While fully grounded and secured, use fitting six-point socket/breaker bar to loosen nuts slightly, not remove. Use wheel-lock key if fitted.",
+      "phase": "action",
+      "tool": "Fitting six-point socket; breaker bar; lock key if fitted",
+      "id": "H-ROTATE-P01-STEP-05",
+      "component_id": "H-ROTATE-C01",
+      "location": "Four road wheels; tire sidewalls and hub mounting faces",
+      "source_ids": [
+        "H-OFFLINE-18231",
+        "H-OM"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "completion_check": "All nuts loosened without removing.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18231",
+          "section": "GHH431634 (torque diagram), clean disc/wheel mating surfaces",
+          "finding": "Wheel attachment, clean surfaces, compatible nuts and 108 N·m (80 lbf·ft)."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed p623 (PDF p625)",
+          "finding": "Owner instructions confirm wheel torque and repeated star tightening."
+        }
+      ]
+    },
+    {
+      "action": "Lift and support using the verified plan. Confirm each designated contact bears correctly before approaching wheel; never jack-only.",
+      "phase": "safety_gate",
+      "prerequisites": [
+        "H-LIFT"
+      ],
+      "id": "H-ROTATE-P01-STEP-06",
+      "component_id": "H-ROTATE-C01",
+      "location": "Four road wheels; tire sidewalls and hub mounting faces",
+      "source_ids": [
+        "H-OFFLINE-17610",
+        "H-OFFLINE-17608"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Approved lift/support; chocks",
+      "completion_check": "Safe support confirmed.",
+      "precaution": "Lift and support using the verified plan. Confirm each designated contact bears correctly before approaching wheel; never jack-only.",
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17610",
+          "section": "Floor Jack steps 1–5; GHH428400",
+          "finding": "Correct central lifting points, side supports, securing state, chocking and stand placement."
+        },
+        {
+          "source_id": "H-OFFLINE-17608",
+          "section": "GHH428399; lift pad support positions (same points per 17609)",
+          "finding": "Distinct supported contact points confirmed visually."
+        }
+      ]
+    },
+    {
+      "action": "Remove nuts, support wheel weight and pull straight off hub. Place wheel securely on floor and retain its identity.",
+      "phase": "action",
+      "tool": "Fitting socket",
+      "id": "H-ROTATE-P01-STEP-07",
+      "component_id": "H-ROTATE-C01",
+      "location": "Four road wheels; tire sidewalls and hub mounting faces",
+      "source_ids": [
+        "H-OFFLINE-18231"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "completion_check": "Wheel safely off and identity retained.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18231",
+          "section": "GHH431634 (torque diagram), clean disc/wheel mating surfaces",
+          "finding": "Wheel attachment, clean surfaces, compatible nuts and 108 N·m (80 lbf·ft)."
+        }
+      ]
+    },
+    {
+      "action": "If doing scheduled inspection, inspect accessible pad/rotor/hose, suspension and CV boot while wheel is off; log unobserved areas. Do not operate brake pedal, EPB or dismantle brake system in this rotation step.",
+      "phase": "inspection",
+      "tool": "Light; mirror",
+      "prerequisites": [
+        "H-LIFT"
+      ],
+      "id": "H-ROTATE-P01-STEP-08",
+      "component_id": "H-ROTATE-C01",
+      "location": "Four road wheels; tire sidewalls and hub mounting faces",
+      "source_ids": [
+        "H-OFFLINE-18231"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "completion_check": "Accessible inspections recorded separately; no implied full brake service.",
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18231",
+          "section": "GHH431634 (torque diagram), clean disc/wheel mating surfaces",
+          "finding": "Wheel attachment, clean surfaces, compatible nuts and 108 N·m (80 lbf·ft)."
+        }
+      ],
+      "optional_related_operations": [
+        "H-PADS",
+        "H-ROTORS",
+        "H-CV-BOOT"
+      ]
+    },
+    {
+      "action": "Clean wheel and brake-disc/hub mating faces; inspect nut/stud threads and seating surfaces. Clean mating surfaces before installation. Do not apply grease/anti-seize to OEM fasteners; stop for incompatible or damaged hardware.",
+      "phase": "inspection",
+      "tool": "Clean cloth; compatible non-residue cleaner as needed",
+      "precaution": "No grease or anti-seize on OEM studs/nuts; stop for damage.",
+      "id": "H-ROTATE-P01-STEP-09",
+      "component_id": "H-ROTATE-C01",
+      "location": "Four road wheels; tire sidewalls and hub mounting faces",
+      "source_ids": [
+        "H-OFFLINE-18231"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "completion_check": "Mating faces clean, nuts compatible, no thread damage.",
+      "prerequisites": [],
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18231",
+          "section": "GHH431634 (torque diagram), clean disc/wheel mating surfaces",
+          "finding": "Wheel attachment, clean surfaces, compatible nuts and 108 N·m (80 lbf·ft)."
+        }
+      ]
+    },
+    {
+      "action": "Center wheel on assigned hub; hand-start all five correct nuts, with seats matched to wheel. Do not force binding threads.",
+      "phase": "action",
+      "tool": "Hands; socket without powered drive",
+      "id": "H-ROTATE-P01-STEP-10",
+      "component_id": "H-ROTATE-C01",
+      "location": "Four road wheels; tire sidewalls and hub mounting faces",
+      "source_ids": [
+        "H-OFFLINE-18231"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "completion_check": "Five nuts hand-start smoothly and correct wheel seated.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18231",
+          "section": "GHH431634 (torque diagram), clean disc/wheel mating surfaces",
+          "finding": "Wheel attachment, clean surfaces, compatible nuts and 108 N·m (80 lbf·ft)."
+        }
+      ]
+    },
+    {
+      "action": "Temporarily snug progressively in a star pattern, following the factory five-nut sequence; not final impact torque.",
+      "phase": "action",
+      "tool": "Hand socket",
+      "id": "H-ROTATE-P01-STEP-11",
+      "component_id": "H-ROTATE-C01",
+      "location": "Four road wheels; tire sidewalls and hub mounting faces",
+      "source_ids": [
+        "H-OFFLINE-18231",
+        "H-OM"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "H-ROTATE-PHOTO-ACTION"
+      ],
+      "completion_check": "Evenly snugged all five nuts.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18231",
+          "section": "GHH431634 (torque diagram), clean disc/wheel mating surfaces",
+          "finding": "Wheel attachment, clean surfaces, compatible nuts and 108 N·m (80 lbf·ft)."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed p623 (PDF p625)",
+          "finding": "Owner instructions confirm wheel torque and repeated star tightening."
+        }
+      ]
+    },
+    {
+      "action": "Lower with verified support sequence until all tires grounded and equipment clear.",
+      "phase": "action",
+      "prerequisites": [
+        "H-LIFT"
+      ],
+      "id": "H-ROTATE-P01-STEP-12",
+      "component_id": "H-ROTATE-C01",
+      "location": "Four road wheels; tire sidewalls and hub mounting faces",
+      "source_ids": [
+        "H-OFFLINE-17610",
+        "H-OFFLINE-18231"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Approved lift equipment",
+      "completion_check": "Grounded and secured for final torque.",
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-17610",
+          "section": "Floor Jack steps 1–5; GHH428400",
+          "finding": "Correct central lifting points, side supports, securing state, chocking and stand placement."
+        },
+        {
+          "source_id": "H-OFFLINE-18231",
+          "section": "GHH431634 (torque diagram), clean disc/wheel mating surfaces",
+          "finding": "Wheel attachment, clean surfaces, compatible nuts and 108 N·m (80 lbf·ft)."
+        }
+      ]
+    },
+    {
+      "action": "Use calibrated torque wrench to tighten all five nuts per wheel in star sequence to 108 N·m (80 lbf·ft). Owner emergency wheel guidance specifies two to three passes in order. Pull smoothly at handle, stop at indicated torque; record all wheels.",
+      "phase": "measurement",
+      "tool": "Calibrated torque wrench with target within rated range",
+      "completion_check": "All five nuts per wheel verified to specified torque.",
+      "specification_ids": [
+        "H-ROTATE-SPEC-1"
+      ],
+      "source_ids": [
+        "H-OFFLINE-18231",
+        "H-OM"
+      ],
+      "record_fields": [
+        "corner",
+        "torque_nm",
+        "completed_nut_count"
+      ],
+      "id": "H-ROTATE-P01-STEP-13",
+      "component_id": "H-ROTATE-C01",
+      "location": "Four road wheels; tire sidewalls and hub mounting faces",
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "photo_requirement_ids": [
+        "H-ROTATE-PHOTO-ACTION"
+      ],
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OFFLINE-18231",
+          "section": "GHH431634 (torque diagram), clean disc/wheel mating surfaces",
+          "finding": "Wheel attachment, clean surfaces, compatible nuts and 108 N·m (80 lbf·ft)."
+        },
+        {
+          "source_id": "H-OM",
+          "section": "printed p623 (PDF p625)",
+          "finding": "Owner instructions confirm wheel torque and repeated star tightening."
+        }
+      ]
+    },
+    {
+      "action": "Set cold pressures for actual axle placard targets; if warmed, recheck cold instead of bleeding hot tires to cold target.",
+      "phase": "measurement",
+      "tool": "Pressure gauge; inflator",
+      "prerequisites": [
+        "H-PRESSURE"
+      ],
+      "id": "H-ROTATE-P01-STEP-14",
+      "component_id": "H-ROTATE-C01",
+      "location": "Four road wheels; tire sidewalls and hub mounting faces",
+      "source_ids": [
+        "H-OM"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "completion_check": "All four pressures verified or cold recheck pending.",
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "printed p603 (PDF p605)",
+          "finding": "Rotation diagrams, directional restrictions as applicable, TPMS after rotation."
+        }
+      ]
+    },
+    {
+      "action": "Initiate the correct vehicle-specific TPMS calibration after rotation and pressures per H-TPMS. Record driving-learning requirement separately from successful wheel mounting.",
+      "phase": "calibration",
+      "prerequisites": [
+        "H-TPMS"
+      ],
+      "id": "H-ROTATE-P01-STEP-15",
+      "component_id": "H-ROTATE-C01",
+      "location": "Four road wheels; tire sidewalls and hub mounting faces",
+      "source_ids": [
+        "H-OM"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Vehicle controls",
+      "completion_check": "Correct initialization/calibration initiated; learning status recorded.",
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "printed p603 (PDF p605)",
+          "finding": "Rotation diagrams, directional restrictions as applicable, TPMS after rotation."
+        }
+      ]
+    },
+    {
+      "action": "Commit actual tire positions only after installation verified. Once safe, check for unusual vibration, wheel noise or warnings during ordinary driving; stop safely if present. Use indicated Maintenance Minder reset only for completed work.",
+      "phase": "verification",
+      "record_fields": [
+        "tire_id",
+        "new_corner",
+        "torque_verified",
+        "tpms_status"
+      ],
+      "id": "H-ROTATE-P01-STEP-16",
+      "component_id": "H-ROTATE-C01",
+      "location": "Four road wheels; tire sidewalls and hub mounting faces",
+      "source_ids": [
+        "H-OM",
+        "H-OFFLINE-18231"
+      ],
+      "source_granularity": "B03 specific source/diagram reopened; safe implementation and recordkeeping elaboration editorial.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Positions committed; follow-up and any pending calibration or abnormality recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "H-OM",
+          "section": "printed p603 (PDF p605)",
+          "finding": "Rotation diagrams, directional restrictions as applicable, TPMS after rotation."
+        },
+        {
+          "source_id": "H-OFFLINE-18231",
+          "section": "GHH431634 (torque diagram), clean disc/wheel mating surfaces",
+          "finding": "Wheel attachment, clean surfaces, compatible nuts and 108 N·m (80 lbf·ft)."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Fitting six-point lug socket; breaker bar; wheel-lock key if equipped",
+      "Calibrated torque wrench covering 108 N·m (80 lbf·ft)",
+      "Tread and pressure gauges; inflator as needed",
+      "Verified lifting/support setup; chocks",
+      "Clean cloth; compatible non-residue cleaner as needed"
+    ],
+    "optional": [
+      "wheel hanger if compatible",
+      "kneeling pad"
+    ],
+    "formal_measurement_only": [],
+    "verify_on_vehicle": [
+      "Actual fitted tire size/direction and wheel/nut seat, socket/lock key fit, support configuration and placard targets; verify before starting. If incompatible or no safe all-wheel support, use qualified tire shop."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "tire_id",
+    "original_corner",
+    "destination_corner",
+    "cold_pressure",
+    "tread_minimum",
+    "wheel_torque_nm",
+    "tpms_status",
+    "destination",
+    "torque_nm",
+    "tpms"
+  ],
+  "service_paths": {
+    "owner": "Only with a verified level support plan; otherwise shop.",
+    "professional": "Record actual pattern, final torque, pressures, calibration and any inspections completed."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "H-ROTATE-PHOTO-ACTION",
+    "H-ROTATE-PHOTO-DETAIL1",
+    "H-ROTATE-PHOTO-DETAIL2"
+  ],
+  "condition_assessment": {
+    "normal_or_acceptable": "Compatible tires relocated in verified pattern, all nuts torqued, pressures set, TPMS addressed.",
+    "developing_or_attention": "Uneven wear, hub corrosion or questionable nut fit: assess before moving.",
+    "stop_or_professional": "Unsupported lift, damaged stud, tire bulge/cord or incompatible directional fit: stop.",
+    "misleading_appearances": "Asymmetric OUTSIDE marking alone does not establish directionality.",
+    "inspection_limitations": "No assumed safe all-wheel support; separate wheel-off observations from complete factory brake/suspension checks.",
+    "status": "expanded practical assessment; qualitative educational guidance unless a linked factory limit applies",
+    "record_fields": [
+      "tire_id",
+      "original_corner",
+      "destination",
+      "torque_nm",
+      "cold_pressure",
+      "tpms"
+    ]
+  },
+  "completion_pass_status": "B03 criterion-level evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "tire_id",
+      "original_corner",
+      "destination",
+      "torque_nm",
+      "cold_pressure",
+      "tpms",
+      "destination_corner",
+      "tread_minimum",
+      "wheel_torque_nm",
+      "tpms_status"
+    ],
+    "required_outcome": "All applicable actions performed and final checks verified; unsafe or unknown configuration means defer/professional, not completed.",
+    "final_checks": [
+      "All four correct wheels in approved positions, all 20 nuts torqued, pressures verified, TPMS/TPWS initiated and learning tracked.",
+      "Any unsafe or unobserved inspection logged separately; no false completion."
+    ],
+    "if_unobserved": "Mark not inspected/not measured; do not count toward required manufacturer coverage. Arrange professional access if necessary.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "focused_accuracy_audit": {
+    "reviewed_action_ids": [
+      "H-ROTATE-P01-STEP-03",
+      "H-ROTATE-P01-STEP-04",
+      "H-ROTATE-P01-STEP-13",
+      "H-ROTATE-P01-STEP-15"
+    ],
+    "status": "Targeted action-level review; remaining actions not independently recertified."
+  }
+}

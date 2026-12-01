@@ -1,0 +1,76 @@
+{
+  "batch_id": "PB007",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "T-HV-CLEAN-PHOTO-LOC",
+    "T-HV-CLEAN-PHOTO-ACCESS",
+    "T-HV-CLEAN-PHOTO-OK",
+    "T-HV-CLEAN-PHOTO-WARN",
+    "T-HV-CLEAN-PHOTO-BAD",
+    "T-HV-CLEAN-PHOTO-ACTION",
+    "T-HV-CLEAN-PHOTO-CLIP",
+    "T-HV-CLEAN-PHOTO-CLAWS",
+    "T-HV-CLEAN-PHOTO-REINSTALL",
+    "T-HV-CLEAN-PHOTO-KEEP-OUT",
+    "T-HV-CLEAN-PHOTO-DETAIL1",
+    "T-HV-CLEAN-PHOTO-DETAIL2",
+    "T-HV-CLEAN-PHOTO-DETAIL3"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0061",
+    "PR0062",
+    "PR0063",
+    "PR0064",
+    "PR0065",
+    "PR0066",
+    "PR0068"
+  ],
+  "issues": [
+    {
+      "requirement_id": "T-HV-CLEAN-PHOTO-LOC",
+      "gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it."
+    },
+    {
+      "requirement_id": "T-HV-CLEAN-PHOTO-ACCESS",
+      "gap": "No real photograph of tabs or actual cover. Owner procedure only; no access to HV components."
+    },
+    {
+      "requirement_id": "T-HV-CLEAN-PHOTO-BAD",
+      "gap": "Different filter shape; generic clogging condition only, does not prove permanent restriction after cleaning."
+    },
+    {
+      "requirement_id": "T-HV-CLEAN-PHOTO-ACTION",
+      "gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it."
+    },
+    {
+      "requirement_id": "T-HV-CLEAN-PHOTO-CLIP",
+      "gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it."
+    },
+    {
+      "requirement_id": "T-HV-CLEAN-PHOTO-CLAWS",
+      "gap": "No real photograph of tabs or actual cover. Owner procedure only; no access to HV components."
+    },
+    {
+      "requirement_id": "T-HV-CLEAN-PHOTO-REINSTALL",
+      "gap": "Factory diagram only. No real photo of installed filter."
+    },
+    {
+      "requirement_id": "T-HV-CLEAN-PHOTO-KEEP-OUT",
+      "gap": "Manufacturer warning diagram, not a photograph. Do not touch or access service plug; do not request owner photos with cover removed."
+    },
+    {
+      "requirement_id": "T-HV-CLEAN-PHOTO-DETAIL1",
+      "gap": "Diagram only; no actual installed grille or vacuum photo. Never insert tools into vent or blow compressed air into it."
+    },
+    {
+      "requirement_id": "T-HV-CLEAN-PHOTO-DETAIL2",
+      "gap": "Factory diagram only. No real photo of installed filter."
+    },
+    {
+      "requirement_id": "T-HV-CLEAN-PHOTO-DETAIL3",
+      "gap": "Other Toyota hybrid, different media and geometry; do not use color as sole criterion. No Camry-specific fitment."
+    }
+  ]
+}

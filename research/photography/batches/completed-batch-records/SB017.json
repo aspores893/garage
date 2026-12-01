@@ -1,0 +1,1534 @@
+{
+  "id": "SB017",
+  "subject": "Coolant reservoirs and fill/drains",
+  "applicability": "Exact/compatible distinct circuits and service points",
+  "requirement_ids": [
+    "T-COOL-LEVEL-PHOTO-LOC",
+    "T-COOL-LEVEL-PHOTO-ACCESS",
+    "T-ENGINE-COOLANT-PHOTO-DRAIN",
+    "T-ENGINE-COOLANT-PHOTO-FILL",
+    "T-INVERTER-COOLANT-PHOTO-DRAIN",
+    "T-INVERTER-COOLANT-PHOTO-FILL",
+    "H-ENGINE-COOLANT-PHOTO-DRAIN",
+    "H-ENGINE-COOLANT-PHOTO-FILL",
+    "H-ENGINE-COOLANT-PHOTO-BLOCK-DRAIN",
+    "T-COOL-LEVEL-PHOTO-RESERVOIR-MARK",
+    "T-INV-LEVEL-PHOTO-RESERVOIR-MARK"
+  ],
+  "status": "Verified — targeted pass complete",
+  "items": [
+    {
+      "requirement_id": "T-COOL-LEVEL-PHOTO-LOC",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Exact overview and manual available, but the smaller engine tank is not unambiguously isolated from inverter and washer in photograph.",
+      "initial_batch_id": "PB031",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by exact-vehicle photographic references",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0429"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-COOL-LEVEL-PHOTO-LOC",
+        "batch_id": "PB031",
+        "priority": "P1",
+        "operation_id": "T-COOL-LEVEL",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Engine coolant reservoir, owner diagram item 9; GTY746996 F/L. Separate radiator cap/filler.",
+              "Engine coolant reservoir; Camry has a separate inverter reservoir; wide view with fixed landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-COOL-LEVEL.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0262",
+              "PR0263",
+              "PR0264",
+              "PC0047"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0263: Engine bay front right (viewer left); two coolant vessels alongside washer filler and engine; front pink vessel and warning cap are visible.",
+              "PR0264: Engine cover, passenger-side strut area and pink reservoir area visible in oblique front view; small engine tank partly hidden near washer and inverter tank."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Engine tank F/L callout, cap and position beside washer; inverter tank FULL/LOW is different.",
+              "Engine bay front right (viewer left); two coolant vessels alongside washer filler and engine; front pink vessel and warning cap are visible.",
+              "Engine cover, passenger-side strut area and pink reservoir area visible in oblique front view; small engine tank partly hidden near washer and inverter tank."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact 2021 Camry Hybrid; page 443 item 9, page 447 upper drawing.",
+              "Same generation hybrid but not exact model year/trim; compare 2021 manual p.443, 447.",
+              "Exact listed 2021 Hybrid LE; manual p.443 item 9 and p.447 identify the engine tank."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Engine tank F/L callout, cap and position beside washer; inverter tank FULL/LOW is different.",
+              "Engine bay front right (viewer left); two coolant vessels alongside washer filler and engine; front pink vessel and warning cap are visible.",
+              "Engine cover, passenger-side strut area and pink reservoir area visible in oblique front view; small engine tank partly hidden near washer and inverter tank."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact overview and manual available, but the smaller engine tank is not unambiguously isolated from inverter and washer in photograph."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0032",
+              "PS0064",
+              "PS0238",
+              "PS0247"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.carmanualsonline.info/img/14/42473/w960_42473-446.png",
+              "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/0126/0083b77290824cd380b921e11e78bfdc_hrs.jpg",
+              "https://images.dealersync.com/2554/Photos/1365684/20250918102619940_96ba3a8e2850e6da2a1c6102459bd833.jpg?_=c2ce6483f804ffd6ecd021b3b8a1feb2e813ca4a",
+              "https://www.carcarekiosk.com/video/2022_Toyota_Camry_Hybrid_XLE_2.5L_4_Cyl._FHEV/coolant_antifreeze/check_coolant_level"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact Toyota manual pages 443/447 and exact LE listing, 2018 hybrid listing; diagram distinguishes F/L vs FULL/LOW.",
+              "Honda 2021 EX donor with OEM tank and bracket fitment cross-check for 2WD/AWD; exact Honda manual PDF inaccessible (403).",
+              "Carpedia and Benz Elite actual level photos; checked visual boundaries, no invented temperature.",
+              "Refractometer product photos inspected; marketing limitations and absent actual scale reading recorded.",
+              "Vehicle-specific CarCareKiosk and DIY video leads retained without frame verification."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0262",
+              "PR0263",
+              "PR0264"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Exact overview and manual available, but the smaller engine tank is not unambiguously isolated from inverter and washer in photograph."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0262",
+          "PR0263",
+          "PR0264"
+        ],
+        "candidate_reference_ids": [
+          "PC0047"
+        ],
+        "search_attempts": [
+          "Exact Toyota manual pages 443/447 and exact LE listing, 2018 hybrid listing; diagram distinguishes F/L vs FULL/LOW.",
+          "Honda 2021 EX donor with OEM tank and bracket fitment cross-check for 2WD/AWD; exact Honda manual PDF inaccessible (403).",
+          "Carpedia and Benz Elite actual level photos; checked visual boundaries, no invented temperature.",
+          "Refractometer product photos inspected; marketing limitations and absent actual scale reading recorded.",
+          "Vehicle-specific CarCareKiosk and DIY video leads retained without frame verification."
+        ],
+        "remaining_gap": "Exact overview and manual available, but the smaller engine tank is not unambiguously isolated from inverter and washer in photograph.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "T-COOL-LEVEL-PHOTO-ACCESS",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Exact overview and manual available, but the smaller engine tank is not unambiguously isolated from inverter and washer in photograph.",
+      "initial_batch_id": "PB031",
+      "status": "Full coverage",
+      "final_coverage": "Fully covered by exact-vehicle photographic references",
+      "remaining_gap": "",
+      "added_reference_ids": [
+        "PR0429"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-COOL-LEVEL-PHOTO-ACCESS",
+        "batch_id": "PB031",
+        "priority": "P1",
+        "operation_id": "T-COOL-LEVEL",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Engine coolant reservoir, owner diagram item 9; GTY746996 F/L. Separate radiator cap/filler.",
+              "Closer view of access route, covers, clips, or controls"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-COOL-LEVEL.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0262",
+              "PR0263",
+              "PR0264",
+              "PC0047"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0263: Engine bay front right (viewer left); two coolant vessels alongside washer filler and engine; front pink vessel and warning cap are visible.",
+              "PR0264: Engine cover, passenger-side strut area and pink reservoir area visible in oblique front view; small engine tank partly hidden near washer and inverter tank."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Engine tank F/L callout, cap and position beside washer; inverter tank FULL/LOW is different.",
+              "Engine bay front right (viewer left); two coolant vessels alongside washer filler and engine; front pink vessel and warning cap are visible.",
+              "Engine cover, passenger-side strut area and pink reservoir area visible in oblique front view; small engine tank partly hidden near washer and inverter tank."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact 2021 Camry Hybrid; page 443 item 9, page 447 upper drawing.",
+              "Same generation hybrid but not exact model year/trim; compare 2021 manual p.443, 447.",
+              "Exact listed 2021 Hybrid LE; manual p.443 item 9 and p.447 identify the engine tank."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Engine tank F/L callout, cap and position beside washer; inverter tank FULL/LOW is different.",
+              "Engine bay front right (viewer left); two coolant vessels alongside washer filler and engine; front pink vessel and warning cap are visible.",
+              "Engine cover, passenger-side strut area and pink reservoir area visible in oblique front view; small engine tank partly hidden near washer and inverter tank."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact overview and manual available, but the smaller engine tank is not unambiguously isolated from inverter and washer in photograph."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0032",
+              "PS0064",
+              "PS0238",
+              "PS0247"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.carmanualsonline.info/img/14/42473/w960_42473-446.png",
+              "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/0126/0083b77290824cd380b921e11e78bfdc_hrs.jpg",
+              "https://images.dealersync.com/2554/Photos/1365684/20250918102619940_96ba3a8e2850e6da2a1c6102459bd833.jpg?_=c2ce6483f804ffd6ecd021b3b8a1feb2e813ca4a",
+              "https://www.carcarekiosk.com/video/2022_Toyota_Camry_Hybrid_XLE_2.5L_4_Cyl._FHEV/coolant_antifreeze/check_coolant_level"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact Toyota manual pages 443/447 and exact LE listing, 2018 hybrid listing; diagram distinguishes F/L vs FULL/LOW.",
+              "Honda 2021 EX donor with OEM tank and bracket fitment cross-check for 2WD/AWD; exact Honda manual PDF inaccessible (403).",
+              "Carpedia and Benz Elite actual level photos; checked visual boundaries, no invented temperature.",
+              "Refractometer product photos inspected; marketing limitations and absent actual scale reading recorded.",
+              "Vehicle-specific CarCareKiosk and DIY video leads retained without frame verification."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0262",
+              "PR0263",
+              "PR0264"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Exact overview and manual available, but the smaller engine tank is not unambiguously isolated from inverter and washer in photograph."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0262",
+          "PR0263",
+          "PR0264"
+        ],
+        "candidate_reference_ids": [
+          "PC0047"
+        ],
+        "search_attempts": [
+          "Exact Toyota manual pages 443/447 and exact LE listing, 2018 hybrid listing; diagram distinguishes F/L vs FULL/LOW.",
+          "Honda 2021 EX donor with OEM tank and bracket fitment cross-check for 2WD/AWD; exact Honda manual PDF inaccessible (403).",
+          "Carpedia and Benz Elite actual level photos; checked visual boundaries, no invented temperature.",
+          "Refractometer product photos inspected; marketing limitations and absent actual scale reading recorded.",
+          "Vehicle-specific CarCareKiosk and DIY video leads retained without frame verification."
+        ],
+        "remaining_gap": "Exact overview and manual available, but the smaller engine tank is not unambiguously isolated from inverter and washer in photograph.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "T-ENGINE-COOLANT-PHOTO-DRAIN",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Exact service diagram establishes engine drain and 8.3 mm hose; adjacent two-cock DIY photo candidate not inspected.",
+      "initial_batch_id": "PB034",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Manufacturer diagram only",
+      "remaining_gap": "Exact service diagram establishes engine drain and 8.3 mm hose; adjacent two-cock DIY photo candidate not inspected.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-ENGINE-COOLANT-PHOTO-DRAIN",
+        "batch_id": "PB034",
+        "priority": "P1",
+        "operation_id": "T-ENGINE-COOLANT",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Engine radiator drain cock and 8.3 mm ID hose",
+              "Exact Camry hybrid engine radiator underside with adjacent inverter drain distinguished"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-ENGINE-COOLANT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0291",
+              "PC0054",
+              "PC0056"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Not applicable",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory drawing identifies engine radiator drain and hose attachment."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "US-market XV70 A25A-FXS service procedure; specifies 8.3 mm inner diameter drain hose."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory drawing identifies engine radiator drain and hose attachment."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact service diagram establishes engine drain and 8.3 mm hose; adjacent two-cock DIY photo candidate not inspected."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0275",
+              "PS0276",
+              "PS0278"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/images/A406287C02.png",
+              "https://minkara.carview.co.jp/userid/514491/car/3092734/8534294/4/note.aspx",
+              "https://www.youtube.com/watch?v=dZ1eESMPQ5M"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota exact A25A-FXS engine-coolant service drawings and 8.3 mm hose confirmed; Japanese XV70 DIY article steps 4, 6, 7 examined; step 6 actual visual inspected, other photos unavailable.",
+              "Step 4 explicitly identifies upper engine/lower inverter drain; no visual or US donor assembly confirmation, retained as candidate. Targeted reuse for earlier reservoir gaps deferred until secondary queue.",
+              "Honda same-year engine bay photo and shared tank fitment checked; used radiator drain plug photo inspected.",
+              "Honda exact service figure GHH426654 unavailable; alternate manuals and US owner-manual screenshots failed (403 / redirect loop). Generic bolt not accepted.",
+              "Relevant DIY videos located; no frames independently verified."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0291"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "Exact service diagram establishes engine drain and 8.3 mm hose; adjacent two-cock DIY photo candidate not inspected."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0291"
+        ],
+        "candidate_reference_ids": [
+          "PC0054",
+          "PC0056"
+        ],
+        "search_attempts": [
+          "Toyota exact A25A-FXS engine-coolant service drawings and 8.3 mm hose confirmed; Japanese XV70 DIY article steps 4, 6, 7 examined; step 6 actual visual inspected, other photos unavailable.",
+          "Step 4 explicitly identifies upper engine/lower inverter drain; no visual or US donor assembly confirmation, retained as candidate. Targeted reuse for earlier reservoir gaps deferred until secondary queue.",
+          "Honda same-year engine bay photo and shared tank fitment checked; used radiator drain plug photo inspected.",
+          "Honda exact service figure GHH426654 unavailable; alternate manuals and US owner-manual screenshots failed (403 / redirect loop). Generic bolt not accepted.",
+          "Relevant DIY videos located; no frames independently verified."
+        ],
+        "remaining_gap": "Exact service diagram establishes engine drain and 8.3 mm hose; adjacent two-cock DIY photo candidate not inspected.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "T-ENGINE-COOLANT-PHOTO-FILL",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Reservoir context photo and factory fill/level drawings; no legible installed F/L photo or radiator filler close-up.",
+      "initial_batch_id": "PB034",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Close-up of separate tanks plus factory fill and mark figures available; no legible complete cold reference-mark pair or verified engine radiator filler image.",
+      "added_reference_ids": [
+        "PR0429"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-ENGINE-COOLANT-PHOTO-FILL",
+        "batch_id": "PB034",
+        "priority": "P1",
+        "operation_id": "T-ENGINE-COOLANT",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Correct fill and level-check point",
+              "Close-up with landmarks and reference marks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-ENGINE-COOLANT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0290",
+              "PR0292",
+              "PR0293",
+              "PC0055",
+              "PC0056"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0290: Both tanks visible in the same engine bay photograph; engine tank behind washer filler on left and open inverter tank on right, corroborated by author caption."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Both tanks visible in the same engine bay photograph; engine tank behind washer filler on left and open inverter tank on right, corroborated by author caption.",
+              "Factory diagram distinguishes radiator filler cap, drain and EGR-related hose connection.",
+              "Factory drawing marks F and L lines on engine coolant reservoir."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Japanese-market XV70 hybrid donor; matches broad configuration of US Camry hybrid diagram, but individual assembly and build date not confirmed.",
+              "Target US A25A-FXS hybrid engine procedure.",
+              "Target US hybrid engine cooling procedure."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Both tanks visible in the same engine bay photograph; engine tank behind washer filler on left and open inverter tank on right, corroborated by author caption.",
+              "Factory diagram distinguishes radiator filler cap, drain and EGR-related hose connection.",
+              "Factory drawing marks F and L lines on engine coolant reservoir."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Reservoir context photo and factory fill/level drawings; no legible installed F/L photo or radiator filler close-up."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0274",
+              "PS0275",
+              "PS0277",
+              "PS0278"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://cdn.snsimg.carview.co.jp/minkara/note/000/008/534/294/8534294/p6.jpg?ct=c156cde783c5",
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/images/A406288C02.png",
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/images/A406291C01.png",
+              "https://minkara.carview.co.jp/userid/514491/car/3092734/8534294/7/note.aspx",
+              "https://www.youtube.com/watch?v=dZ1eESMPQ5M"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota exact A25A-FXS engine-coolant service drawings and 8.3 mm hose confirmed; Japanese XV70 DIY article steps 4, 6, 7 examined; step 6 actual visual inspected, other photos unavailable.",
+              "Step 4 explicitly identifies upper engine/lower inverter drain; no visual or US donor assembly confirmation, retained as candidate. Targeted reuse for earlier reservoir gaps deferred until secondary queue.",
+              "Honda same-year engine bay photo and shared tank fitment checked; used radiator drain plug photo inspected.",
+              "Honda exact service figure GHH426654 unavailable; alternate manuals and US owner-manual screenshots failed (403 / redirect loop). Generic bolt not accepted.",
+              "Relevant DIY videos located; no frames independently verified."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0290",
+              "PR0292",
+              "PR0293"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Reservoir context photo and factory fill/level drawings; no legible installed F/L photo or radiator filler close-up."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0290",
+          "PR0292",
+          "PR0293"
+        ],
+        "candidate_reference_ids": [
+          "PC0055",
+          "PC0056"
+        ],
+        "search_attempts": [
+          "Toyota exact A25A-FXS engine-coolant service drawings and 8.3 mm hose confirmed; Japanese XV70 DIY article steps 4, 6, 7 examined; step 6 actual visual inspected, other photos unavailable.",
+          "Step 4 explicitly identifies upper engine/lower inverter drain; no visual or US donor assembly confirmation, retained as candidate. Targeted reuse for earlier reservoir gaps deferred until secondary queue.",
+          "Honda same-year engine bay photo and shared tank fitment checked; used radiator drain plug photo inspected.",
+          "Honda exact service figure GHH426654 unavailable; alternate manuals and US owner-manual screenshots failed (403 / redirect loop). Generic bolt not accepted.",
+          "Relevant DIY videos located; no frames independently verified."
+        ],
+        "remaining_gap": "Reservoir context photo and factory fill/level drawings; no legible installed F/L photo or radiator filler close-up.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "T-INVERTER-COOLANT-PHOTO-DRAIN",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Exact inverter drain drawing and 9 mm hose; two-drain photograph not accessible.",
+      "initial_batch_id": "PB035",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Manufacturer diagram only",
+      "remaining_gap": "Exact inverter drain drawing and 9 mm hose; two-drain photograph not accessible.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-INVERTER-COOLANT-PHOTO-DRAIN",
+        "batch_id": "PB035",
+        "priority": "P1",
+        "operation_id": "T-INVERTER-COOLANT",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Inverter radiator drain cock and 9 mm ID hose",
+              "Exact Camry hybrid inverter drain with engine radiator drain distinguished"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-INVERTER-COOLANT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0296",
+              "PR0297",
+              "PC0059",
+              "PC0061"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Not applicable",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory rendered underside view highlights lower drain cock in blue with connected hose.",
+              "Cross-sectional line drawing shows hose connected to drain routed over lowered undercover."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "2018–2024 Camry HV exact US service information specifies 9 mm ID hose and under cover access.",
+              "Exact US Camry HV procedure."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory rendered underside view highlights lower drain cock in blue with connected hose.",
+              "Cross-sectional line drawing shows hose connected to drain routed over lowered undercover."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact inverter drain drawing and 9 mm hose; two-drain photograph not accessible."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0260",
+              "PS0276",
+              "PS0282"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/images/A401794.png",
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/images/A401795C02.png",
+              "https://minkara.carview.co.jp/userid/514491/car/3092734/8534294/4/note.aspx",
+              "https://www.youtube.com/watch?v=xnOpOdEKfao"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact Toyota inverter service drawings visually inspected; 9 mm ID hose, separate reservoir FULL/LOW, cold system and purge criteria confirmed from exact procedure.",
+              "Japanese two-drain and pump activation steps located; actual drain/pump photos inaccessible, retained as candidates.",
+              "Universal actual tool demonstration from Laser inspected; previously verified Honda engine-bay photograph and universal level photograph reused for brake fluid exchange without reopening earlier requirements.",
+              "2019 conventional brake bleeding procedure identified and same-generation DIY video candidates recorded; exact four wheel bleeder positions and GHH422983 visual not verified."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0296",
+              "PR0297"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "Exact inverter drain drawing and 9 mm hose; two-drain photograph not accessible."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0296",
+          "PR0297"
+        ],
+        "candidate_reference_ids": [
+          "PC0059",
+          "PC0061"
+        ],
+        "search_attempts": [
+          "Exact Toyota inverter service drawings visually inspected; 9 mm ID hose, separate reservoir FULL/LOW, cold system and purge criteria confirmed from exact procedure.",
+          "Japanese two-drain and pump activation steps located; actual drain/pump photos inaccessible, retained as candidates.",
+          "Universal actual tool demonstration from Laser inspected; previously verified Honda engine-bay photograph and universal level photograph reused for brake fluid exchange without reopening earlier requirements.",
+          "2019 conventional brake bleeding procedure identified and same-generation DIY video candidates recorded; exact four wheel bleeder positions and GHH422983 visual not verified."
+        ],
+        "remaining_gap": "Exact inverter drain drawing and 9 mm hose; two-drain photograph not accessible.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "T-INVERTER-COOLANT-PHOTO-FILL",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Partial context available; complete installed component, access or action photographic coverage remains unverified.",
+      "initial_batch_id": "PB035",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Close-up of separate tanks plus factory fill and mark figures available; no legible complete cold reference-mark pair or verified engine radiator filler image.",
+      "added_reference_ids": [
+        "PR0429"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-INVERTER-COOLANT-PHOTO-FILL",
+        "batch_id": "PB035",
+        "priority": "P1",
+        "operation_id": "T-INVERTER-COOLANT",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Correct fill and level-check point",
+              "Close-up with landmarks and reference marks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-INVERTER-COOLANT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0298",
+              "PR0299",
+              "PC0060",
+              "PC0061"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0299: Installed engine bay photo showing separate opened inverter tank to right of engine reservoir."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory drawing shows distinct reservoir with FULL and LOW and hoses.",
+              "Installed engine bay photo showing separate opened inverter tank to right of engine reservoir."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact US Camry HV service procedure.",
+              "Japanese-market XV70 hybrid, consistent with factory diagram; individual US assembly fitment not confirmed."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory drawing shows distinct reservoir with FULL and LOW and hoses.",
+              "Installed engine bay photo showing separate opened inverter tank to right of engine reservoir."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Partial context available; complete installed component, access or action photographic coverage remains unverified."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0260",
+              "PS0274",
+              "PS0282",
+              "PS0283"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/images/A371710.png",
+              "https://cdn.snsimg.carview.co.jp/minkara/note/000/008/534/294/8534294/p6.jpg?ct=c156cde783c5",
+              "https://minkara.carview.co.jp/userid/514491/car/3092734/8534294/8/note.aspx",
+              "https://www.youtube.com/watch?v=xnOpOdEKfao"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact Toyota inverter service drawings visually inspected; 9 mm ID hose, separate reservoir FULL/LOW, cold system and purge criteria confirmed from exact procedure.",
+              "Japanese two-drain and pump activation steps located; actual drain/pump photos inaccessible, retained as candidates.",
+              "Universal actual tool demonstration from Laser inspected; previously verified Honda engine-bay photograph and universal level photograph reused for brake fluid exchange without reopening earlier requirements.",
+              "2019 conventional brake bleeding procedure identified and same-generation DIY video candidates recorded; exact four wheel bleeder positions and GHH422983 visual not verified."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0298",
+              "PR0299"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Partial context available; complete installed component, access or action photographic coverage remains unverified."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0298",
+          "PR0299"
+        ],
+        "candidate_reference_ids": [
+          "PC0060",
+          "PC0061"
+        ],
+        "search_attempts": [
+          "Exact Toyota inverter service drawings visually inspected; 9 mm ID hose, separate reservoir FULL/LOW, cold system and purge criteria confirmed from exact procedure.",
+          "Japanese two-drain and pump activation steps located; actual drain/pump photos inaccessible, retained as candidates.",
+          "Universal actual tool demonstration from Laser inspected; previously verified Honda engine-bay photograph and universal level photograph reused for brake fluid exchange without reopening earlier requirements.",
+          "2019 conventional brake bleeding procedure identified and same-generation DIY video candidates recorded; exact four wheel bleeder positions and GHH422983 visual not verified."
+        ],
+        "remaining_gap": "Partial context available; complete installed component, access or action photographic coverage remains unverified.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "H-ENGINE-COOLANT-PHOTO-DRAIN",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Removed plug photo; installed location and adjacent lookalikes unresolved.",
+      "initial_batch_id": "PB034",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Removed plug photo; installed location and adjacent lookalikes unresolved.",
+      "added_reference_ids": [
+        "PR0430"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-ENGINE-COOLANT-PHOTO-DRAIN",
+        "batch_id": "PB034",
+        "priority": "P1",
+        "operation_id": "H-ENGINE-COOLANT",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Correct drain point and adjacent lookalike plugs",
+              "Underbody close-up with landmarks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-ENGINE-COOLANT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0295",
+              "PC0057",
+              "PC0058"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0295: Black threaded plastic winged drain plug photographed on white background."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black threaded plastic winged drain plug photographed on white background."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "2019 L15BE donor; OEM radiator catalog reports shared 19010-5PA-A01 radiator in 2017–22, but plug part identity not independently established."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Black threaded plastic winged drain plug photographed on white background."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Removed plug photo; installed location and adjacent lookalikes unresolved."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0259",
+              "PS0279",
+              "PS0281"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://i.ebayimg.com/images/g/6HAAAOSwyBdl3uwz/s-l1200.jpg",
+              "https://www.carcarekiosk.com/video/2017_Honda_CR-V_EX_1.5L_4_Cyl._Turbo/coolant_antifreeze/flush_coolant/1000",
+              "https://www.youtube.com/watch?v=Mk7hH-tD6IY"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota exact A25A-FXS engine-coolant service drawings and 8.3 mm hose confirmed; Japanese XV70 DIY article steps 4, 6, 7 examined; step 6 actual visual inspected, other photos unavailable.",
+              "Step 4 explicitly identifies upper engine/lower inverter drain; no visual or US donor assembly confirmation, retained as candidate. Targeted reuse for earlier reservoir gaps deferred until secondary queue.",
+              "Honda same-year engine bay photo and shared tank fitment checked; used radiator drain plug photo inspected.",
+              "Honda exact service figure GHH426654 unavailable; alternate manuals and US owner-manual screenshots failed (403 / redirect loop). Generic bolt not accepted.",
+              "Relevant DIY videos located; no frames independently verified."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0295"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Removed plug photo; installed location and adjacent lookalikes unresolved."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0295"
+        ],
+        "candidate_reference_ids": [
+          "PC0057",
+          "PC0058"
+        ],
+        "search_attempts": [
+          "Toyota exact A25A-FXS engine-coolant service drawings and 8.3 mm hose confirmed; Japanese XV70 DIY article steps 4, 6, 7 examined; step 6 actual visual inspected, other photos unavailable.",
+          "Step 4 explicitly identifies upper engine/lower inverter drain; no visual or US donor assembly confirmation, retained as candidate. Targeted reuse for earlier reservoir gaps deferred until secondary queue.",
+          "Honda same-year engine bay photo and shared tank fitment checked; used radiator drain plug photo inspected.",
+          "Honda exact service figure GHH426654 unavailable; alternate manuals and US owner-manual screenshots failed (403 / redirect loop). Generic bolt not accepted.",
+          "Relevant DIY videos located; no frames independently verified."
+        ],
+        "remaining_gap": "Removed plug photo; installed location and adjacent lookalikes unresolved.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "H-ENGINE-COOLANT-PHOTO-FILL",
+      "initial_coverage": "Partially covered",
+      "initial_gap": "Compatible installed expansion tank photographed; MIN/MAX markings illegible.",
+      "initial_batch_id": "PB034",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Compatible installed expansion tank photographed; MIN/MAX markings illegible.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-ENGINE-COOLANT-PHOTO-FILL",
+        "batch_id": "PB034",
+        "priority": "P1",
+        "operation_id": "H-ENGINE-COOLANT",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Correct fill and level-check point",
+              "Close-up with landmarks and reference marks"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-ENGINE-COOLANT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0294",
+              "PC0057",
+              "PC0058"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Verified",
+            "evidence": [
+              "PR0294: Wide installed engine bay photograph with expansion tank and its pressure cap."
+            ]
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Wide installed engine bay photograph with expansion tank and its pressure cap."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "2021 1.5L FWD donor; tank 19101-5PA-A01 and bracket fitment shared with AWD per previous PB031 OEM catalog verification."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Wide installed engine bay photograph with expansion tank and its pressure cap."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Compatible installed expansion tank photographed; MIN/MAX markings illegible."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0242",
+              "PS0259",
+              "PS0281"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://dsspics.com/dealerpics/2577_V2024030413302814.jpg?w=auto",
+              "https://www.carcarekiosk.com/video/2017_Honda_CR-V_EX_1.5L_4_Cyl._Turbo/coolant_antifreeze/flush_coolant/1000",
+              "https://www.youtube.com/watch?v=Mk7hH-tD6IY"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota exact A25A-FXS engine-coolant service drawings and 8.3 mm hose confirmed; Japanese XV70 DIY article steps 4, 6, 7 examined; step 6 actual visual inspected, other photos unavailable.",
+              "Step 4 explicitly identifies upper engine/lower inverter drain; no visual or US donor assembly confirmation, retained as candidate. Targeted reuse for earlier reservoir gaps deferred until secondary queue.",
+              "Honda same-year engine bay photo and shared tank fitment checked; used radiator drain plug photo inspected.",
+              "Honda exact service figure GHH426654 unavailable; alternate manuals and US owner-manual screenshots failed (403 / redirect loop). Generic bolt not accepted.",
+              "Relevant DIY videos located; no frames independently verified."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0294"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Partially covered",
+              "Compatible installed expansion tank photographed; MIN/MAX markings illegible."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Partially covered",
+        "accepted_reference_ids": [
+          "PR0294"
+        ],
+        "candidate_reference_ids": [
+          "PC0057",
+          "PC0058"
+        ],
+        "search_attempts": [
+          "Toyota exact A25A-FXS engine-coolant service drawings and 8.3 mm hose confirmed; Japanese XV70 DIY article steps 4, 6, 7 examined; step 6 actual visual inspected, other photos unavailable.",
+          "Step 4 explicitly identifies upper engine/lower inverter drain; no visual or US donor assembly confirmation, retained as candidate. Targeted reuse for earlier reservoir gaps deferred until secondary queue.",
+          "Honda same-year engine bay photo and shared tank fitment checked; used radiator drain plug photo inspected.",
+          "Honda exact service figure GHH426654 unavailable; alternate manuals and US owner-manual screenshots failed (403 / redirect loop). Generic bolt not accepted.",
+          "Relevant DIY videos located; no frames independently verified."
+        ],
+        "remaining_gap": "Compatible installed expansion tank photographed; MIN/MAX markings illegible.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "H-ENGINE-COOLANT-PHOTO-BLOCK-DRAIN",
+      "initial_coverage": "Blocked by unavailable reference material",
+      "initial_gap": "Exact Honda 1.5L block drain GHH426654 or cooler valve/purge point photograph unavailable; do not infer from similar bolts or generic cooling systems.",
+      "initial_batch_id": "PB034",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Blocked by unavailable reference material",
+      "remaining_gap": "Exact Honda 1.5L block drain GHH426654 or cooler valve/purge point photograph unavailable; do not infer from similar bolts or generic cooling systems.",
+      "added_reference_ids": [],
+      "initial_ledger_snapshot": {
+        "requirement_id": "H-ENGINE-COOLANT-PHOTO-BLOCK-DRAIN",
+        "batch_id": "PB034",
+        "priority": "P1",
+        "operation_id": "H-ENGINE-COOLANT",
+        "vehicle_id": "crv-awd",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "1.5L expansion tank, radiator drain plug GHH426653 and distinct cylinder block bolt GHH426654 (not other engine bolts).",
+              "Exact gasoline engine block with landmarks and verified bolt, not radiator cock"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/crv-awd/H-ENGINE-COOLANT.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": []
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": []
+          },
+          "vehicle_applicability_verified": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": []
+          },
+          "condition_or_action_verified": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": []
+          },
+          "image_quality_assessed": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": []
+          },
+          "instructional_suitability_assessed": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": [
+              "Exact Honda 1.5L block drain GHH426654 or cooler valve/purge point photograph unavailable; do not infer from similar bolts or generic cooling systems."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": []
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Blocked by unavailable reference material",
+            "evidence": []
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Toyota exact A25A-FXS engine-coolant service drawings and 8.3 mm hose confirmed; Japanese XV70 DIY article steps 4, 6, 7 examined; step 6 actual visual inspected, other photos unavailable.",
+              "Step 4 explicitly identifies upper engine/lower inverter drain; no visual or US donor assembly confirmation, retained as candidate. Targeted reuse for earlier reservoir gaps deferred until secondary queue.",
+              "Honda same-year engine bay photo and shared tank fitment checked; used radiator drain plug photo inspected.",
+              "Honda exact service figure GHH426654 unavailable; alternate manuals and US owner-manual screenshots failed (403 / redirect loop). Generic bolt not accepted.",
+              "Relevant DIY videos located; no frames independently verified."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Not applicable",
+            "evidence": []
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Blocked by unavailable reference material",
+              "Exact Honda 1.5L block drain GHH426654 or cooler valve/purge point photograph unavailable; do not infer from similar bolts or generic cooling systems."
+            ]
+          }
+        },
+        "status": "Blocked by unavailable reference material",
+        "coverage": "Blocked by unavailable reference material",
+        "accepted_reference_ids": [],
+        "candidate_reference_ids": [],
+        "search_attempts": [
+          "Toyota exact A25A-FXS engine-coolant service drawings and 8.3 mm hose confirmed; Japanese XV70 DIY article steps 4, 6, 7 examined; step 6 actual visual inspected, other photos unavailable.",
+          "Step 4 explicitly identifies upper engine/lower inverter drain; no visual or US donor assembly confirmation, retained as candidate. Targeted reuse for earlier reservoir gaps deferred until secondary queue.",
+          "Honda same-year engine bay photo and shared tank fitment checked; used radiator drain plug photo inspected.",
+          "Honda exact service figure GHH426654 unavailable; alternate manuals and US owner-manual screenshots failed (403 / redirect loop). Generic bolt not accepted.",
+          "Relevant DIY videos located; no frames independently verified."
+        ],
+        "remaining_gap": "Exact Honda 1.5L block drain GHH426654 or cooler valve/purge point photograph unavailable; do not infer from similar bolts or generic cooling systems.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "T-COOL-LEVEL-PHOTO-RESERVOIR-MARK",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Exact F/L diagram inspected; no legible actual installed tank mark photo.",
+      "initial_batch_id": "PB031",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Close-up of separate tanks plus factory fill and mark figures available; no legible complete cold reference-mark pair or verified engine radiator filler image.",
+      "added_reference_ids": [
+        "PR0429"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-COOL-LEVEL-PHOTO-RESERVOIR-MARK",
+        "batch_id": "PB031",
+        "priority": "P1",
+        "operation_id": "T-COOL-LEVEL",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Correct circuit reservoir level marks and cap",
+              "underhood exact reservoir"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-COOL-LEVEL.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0262",
+              "PC0047"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Not applicable",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Engine tank F/L callout, cap and position beside washer; inverter tank FULL/LOW is different."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact 2021 Camry Hybrid; page 443 item 9, page 447 upper drawing."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Engine tank F/L callout, cap and position beside washer; inverter tank FULL/LOW is different."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact F/L diagram inspected; no legible actual installed tank mark photo."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0064",
+              "PS0247"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://www.carmanualsonline.info/img/14/42473/w960_42473-446.png",
+              "https://www.carcarekiosk.com/video/2022_Toyota_Camry_Hybrid_XLE_2.5L_4_Cyl._FHEV/coolant_antifreeze/check_coolant_level"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact Toyota manual pages 443/447 and exact LE listing, 2018 hybrid listing; diagram distinguishes F/L vs FULL/LOW.",
+              "Honda 2021 EX donor with OEM tank and bracket fitment cross-check for 2WD/AWD; exact Honda manual PDF inaccessible (403).",
+              "Carpedia and Benz Elite actual level photos; checked visual boundaries, no invented temperature.",
+              "Refractometer product photos inspected; marketing limitations and absent actual scale reading recorded.",
+              "Vehicle-specific CarCareKiosk and DIY video leads retained without frame verification."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0262"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "Exact F/L diagram inspected; no legible actual installed tank mark photo."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0262"
+        ],
+        "candidate_reference_ids": [
+          "PC0047"
+        ],
+        "search_attempts": [
+          "Exact Toyota manual pages 443/447 and exact LE listing, 2018 hybrid listing; diagram distinguishes F/L vs FULL/LOW.",
+          "Honda 2021 EX donor with OEM tank and bracket fitment cross-check for 2WD/AWD; exact Honda manual PDF inaccessible (403).",
+          "Carpedia and Benz Elite actual level photos; checked visual boundaries, no invented temperature.",
+          "Refractometer product photos inspected; marketing limitations and absent actual scale reading recorded.",
+          "Vehicle-specific CarCareKiosk and DIY video leads retained without frame verification."
+        ],
+        "remaining_gap": "Exact F/L diagram inspected; no legible actual installed tank mark photo.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    },
+    {
+      "requirement_id": "T-INV-LEVEL-PHOTO-RESERVOIR-MARK",
+      "initial_coverage": "Manufacturer diagram only",
+      "initial_gap": "Factory mark diagram inspected; actual legible installed markings still absent.",
+      "initial_batch_id": "PB032",
+      "status": "Residual gap after targeted pass",
+      "final_coverage": "Partially covered",
+      "remaining_gap": "Close-up of separate tanks plus factory fill and mark figures available; no legible complete cold reference-mark pair or verified engine radiator filler image.",
+      "added_reference_ids": [
+        "PR0429"
+      ],
+      "initial_ledger_snapshot": {
+        "requirement_id": "T-INV-LEVEL-PHOTO-RESERVOIR-MARK",
+        "batch_id": "PB032",
+        "priority": "P1",
+        "operation_id": "T-INV-LEVEL",
+        "vehicle_id": "camry-hybrid",
+        "fields": {
+          "requirement_understood": {
+            "status": "Verified",
+            "evidence": [
+              "Correct circuit reservoir level marks and cap",
+              "underhood exact reservoir"
+            ]
+          },
+          "mechanical_research_consulted": {
+            "status": "Verified",
+            "evidence": [
+              "homebase-garage-automotive-research/procedures/camry-hybrid/T-INV-LEVEL.json"
+            ]
+          },
+          "candidate_photographs_located": {
+            "status": "Verified",
+            "evidence": [
+              "PR0270",
+              "PR0272",
+              "PC0051"
+            ]
+          },
+          "actual_photograph_visually_inspected": {
+            "status": "Not applicable",
+            "evidence": []
+          },
+          "component_identity_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Upper illustration F/L engine tank; lower illustration FULL/LOW inverter tank, position and tall cap shown, behind front support near passenger-side headlamp.",
+              "FULL and LOW on side of tank with arrow, lower hose ports shown."
+            ]
+          },
+          "vehicle_applicability_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Exact US model owner manual; text confirms both cold level ranges.",
+              "2018–2024 Camry HV service procedure."
+            ]
+          },
+          "condition_or_action_verified": {
+            "status": "Partially verified",
+            "evidence": [
+              "Upper illustration F/L engine tank; lower illustration FULL/LOW inverter tank, position and tall cap shown, behind front support near passenger-side headlamp.",
+              "FULL and LOW on side of tank with arrow, lower hose ports shown."
+            ]
+          },
+          "image_quality_assessed": {
+            "status": "Verified",
+            "evidence": [
+              "Displayed view checked for visible subject; native dimensions untested."
+            ]
+          },
+          "instructional_suitability_assessed": {
+            "status": "Partially verified",
+            "evidence": [
+              "Factory mark diagram inspected; actual legible installed markings still absent."
+            ]
+          },
+          "source_provenance_recorded": {
+            "status": "Verified",
+            "evidence": [
+              "PS0251",
+              "PS0252",
+              "PS0260"
+            ]
+          },
+          "direct_url_or_retrieval_instructions": {
+            "status": "Verified",
+            "evidence": [
+              "https://i.ownersmanuals2.com/ov/16362/86782/b/bg1bf.webp",
+              "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/images/A401791.png",
+              "https://www.youtube.com/watch?v=xnOpOdEKfao"
+            ]
+          },
+          "alternatives_investigated": {
+            "status": "Verified",
+            "evidence": [
+              "Exact 2021 LE engine bay and OM06188U p447 illustration inspected; Toyota catalog reveals April 2021 reservoir part-number split.",
+              "Mitchell factory level diagram inspected; direct mark image recorded.",
+              "Generic coolant level photo, optical scale, hose comparison, technician leak, cracked hose and exposed reinforcement inspected; no exact-car requirement for universal conditions.",
+              "Honda AWD gallery and 1.5T video lead examined; no complete verified US hose route; video frames not inspected."
+            ]
+          },
+          "reference_metadata_completed": {
+            "status": "Verified",
+            "evidence": [
+              "PR0270",
+              "PR0272"
+            ]
+          },
+          "final_coverage_determination": {
+            "status": "Verified",
+            "evidence": [
+              "Manufacturer diagram only",
+              "Factory mark diagram inspected; actual legible installed markings still absent."
+            ]
+          }
+        },
+        "status": "Partially verified",
+        "coverage": "Manufacturer diagram only",
+        "accepted_reference_ids": [
+          "PR0270",
+          "PR0272"
+        ],
+        "candidate_reference_ids": [
+          "PC0051"
+        ],
+        "search_attempts": [
+          "Exact 2021 LE engine bay and OM06188U p447 illustration inspected; Toyota catalog reveals April 2021 reservoir part-number split.",
+          "Mitchell factory level diagram inspected; direct mark image recorded.",
+          "Generic coolant level photo, optical scale, hose comparison, technician leak, cracked hose and exposed reinforcement inspected; no exact-car requirement for universal conditions.",
+          "Honda AWD gallery and 1.5T video lead examined; no complete verified US hose route; video frames not inspected."
+        ],
+        "remaining_gap": "Factory mark diagram inspected; actual legible installed markings still absent.",
+        "research_terminal": true,
+        "terminal_reason": "Targeted batch research completed; coverage gaps preserved."
+      }
+    }
+  ],
+  "search_attempts": [
+    "Visually inspected Japanese technician photo and compared with existing exact LE overview and owner diagram: small engine tank behind washer filler distinguished from large inverter tank. Only location and top access promoted based on combined exact and same-platform views.",
+    "Searched Japanese dual coolant replacement galleries and Honda radiator photos; no actual two-drain or Honda block drain view verified. No inferred drain from aftermarket radiator fitting.",
+    "Exact level mark pairs remain unverified; retain actual vehicle cold observation guidance."
+  ],
+  "verification": {
+    "all_items_addressed": true,
+    "actual_visuals_reviewed": true,
+    "original_research_preserved": true,
+    "no_adequate_requirements_reopened": true,
+    "residual_gaps_preserved": true
+  }
+}

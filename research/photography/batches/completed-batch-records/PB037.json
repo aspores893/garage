@@ -1,0 +1,82 @@
+{
+  "batch_id": "PB037",
+  "status": "Research complete — coverage gaps documented",
+  "date": "2026-12-01",
+  "completed_requirements": [
+    "H-DIFF-FLUID-PHOTO-LOC",
+    "H-DIFF-FLUID-PHOTO-ACCESS",
+    "H-DIFF-FLUID-PHOTO-ACTION",
+    "H-DIFF-FLUID-PHOTO-DRAIN",
+    "H-DIFF-FLUID-PHOTO-FILL",
+    "H-DIFF-FLUID-PHOTO-MAGNET",
+    "H-DIFF-FLUID-PHOTO-LEVEL",
+    "H-DIFF-FLUID-PHOTO-DETAIL1",
+    "H-DIFF-FLUID-PHOTO-DETAIL3",
+    "H-DIFF-LEVEL-PHOTO-LOC",
+    "H-DIFF-LEVEL-PHOTO-ACTION",
+    "H-DIFF-LEVEL-PHOTO-FILL"
+  ],
+  "remaining_requirements": [],
+  "reference_ids": [
+    "PR0313",
+    "PR0314",
+    "PR0315",
+    "PR0316",
+    "PR0317",
+    "PR0318",
+    "PR0319",
+    "PR0320",
+    "PR0321"
+  ],
+  "issues": [
+    {
+      "requirement_id": "H-DIFF-FLUID-PHOTO-LOC",
+      "gap": "Reference available; exact installed landmark and service-port identification remain incomplete."
+    },
+    {
+      "requirement_id": "H-DIFF-FLUID-PHOTO-ACCESS",
+      "gap": "Same-generation DIY video frames not inspected; factory removal diagram not routine access view."
+    },
+    {
+      "requirement_id": "H-DIFF-FLUID-PHOTO-DRAIN",
+      "gap": "Exact OEM parts drawing verified; installed drain/tool contact and washer positioning photo still needed."
+    },
+    {
+      "requirement_id": "H-DIFF-FLUID-PHOTO-FILL",
+      "gap": "Reference available; exact installed landmark and service-port identification remain incomplete."
+    },
+    {
+      "requirement_id": "H-DIFF-FLUID-PHOTO-LEVEL",
+      "gap": "Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified."
+    },
+    {
+      "requirement_id": "H-DIFF-FLUID-PHOTO-DETAIL1",
+      "gap": "Reference available; exact installed landmark and service-port identification remain incomplete."
+    },
+    {
+      "requirement_id": "H-DIFF-FLUID-PHOTO-DETAIL3",
+      "gap": "Exact OEM parts drawing verified; installed drain/tool contact and washer positioning photo still needed."
+    },
+    {
+      "requirement_id": "H-DIFF-LEVEL-PHOTO-LOC",
+      "gap": "Reference available; exact installed landmark and service-port identification remain incomplete."
+    },
+    {
+      "requirement_id": "H-DIFF-LEVEL-PHOTO-ACTION",
+      "gap": "Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified."
+    },
+    {
+      "requirement_id": "H-DIFF-LEVEL-PHOTO-FILL",
+      "gap": "Factory lower-lip drawing and real generic finger technique available, but clearly visible fluid level at lower lip or Honda installed context remains unverified."
+    }
+  ],
+  "batch_exit_verification": {
+    "mechanical_records_consulted": true,
+    "every_requirement_reviewed": true,
+    "alternative_search_evidence_recorded": true,
+    "reference_mapping_and_provenance_checked": true,
+    "actual_visual_evidence_reviewed_for_new_references": true,
+    "coverage_gaps_are_not_full_coverage": true,
+    "original_image_downloads_not_required": true
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "title": "Brake fluid level and condition",
+  "group": 2,
+  "location": "Translucent brake-fluid reservoir at rear of engine compartment near firewall/strut area (T-OM p443; GTY751057 and GTY751056); distinguish separate engine and inverter coolant reservoirs.",
+  "tools": "Light; clean exterior rag",
+  "steps": [
+    "Park level, select P, apply parking brake. Engine/hybrid system OFF for ordinary visual observation. Do not open reservoir merely to inspect.",
+    "Identify Translucent brake-fluid reservoir at rear of engine compartment near firewall/strut area (T-OM p443; GTY751057 and GTY751056); distinguish separate engine and inverter coolant reservoirs. Read molded MIN/MAX and clean outside only if markings obscured.",
+    "Owner manual p449 calls for MIN–MAX visual observation; slight changes may occur as pads wear or accumulator fluid level changes. Record state; factory 24604 says near upper line, but formal adjustment requires controlled accumulator state per 26936.",
+    "Inspect tank, visible hoses, seams and connections for leakage. Color or appearance alone cannot establish water content/condition; required fluid condition needs suitable professional evaluation if uncertain. Do not open or contaminate fluid for an unnecessary test.",
+    "If low/declining, warning, abnormal pedal or leak, stop and arrange evaluation before driving. Toyota owner addition specifies newly opened DOT3/J1703 (p449); specs p561/factory permit DOT3/J1703 or DOT4/J1704. Qualified adjustment: with Techstream P/EPB applied, IG, ECB Zero Down, wait 10 seconds after Next, after pump stops read MIN/MAX and adjust to MAX if necessary; without Techstream, IG check above MIN and adjust between MIN and fluid-level support line (GTY751056), not blindly to MAX. Do not improvise accumulator operation or top-up.",
+    "If cap opened in qualified service, ensure closed, contamination avoided and fluid spills cleaned; record level/condition, actual fluid added and reason, referral or no addition. No fluid replacement implied by level check."
+  ],
+  "acceptable": "Between marks, no leak",
+  "developing": "Declining level may reflect pad wear or leak; discoloration not conclusive",
+  "stop": "Below MIN or brake warning/soft pedal/leak: no driving until evaluated",
+  "measurement": "MIN–MAX on tank for owner observation; factory controlled IG/Zero Down or IG/support-line adjustment, not OFF/MAX fill. No invented moisture condemnation threshold.",
+  "unresolved": "Actual safe access, installed component and required qualified condition/controlled level adjustment if needed.",
+  "kind": "inspection",
+  "suitability": "beginner visual",
+  "consumables": "None for visual observation; specified newly opened brake fluid only if qualified addition required; clean dedicated funnel and eye protection.",
+  "access": "Engine off, parked on hard level surface; access only from a safe position.",
+  "id": "T-BRAKE-LEVEL-P01",
+  "operation_id": "T-BRAKE-LEVEL",
+  "component_id": "T-BRAKE-LEVEL-C01",
+  "vehicle_id": "camry-hybrid",
+  "source_ids": [
+    "T-GUIDE",
+    "GEN",
+    "T-OM",
+    "T-OFFLINE-24604",
+    "T-OFFLINE-26936"
+  ],
+  "vehicle_specific_evidence": "Offline factory-derived articles reviewed: . See source register for exact archive members. Not a blanket DIY safety certification.",
+  "verification": "systematic_batch_B05_completed_with_external_dependencies",
+  "execution_readiness": "owner_visual",
+  "schedule": {
+    "fixed_milestones_miles": [
+      5000,
+      10000,
+      15000,
+      20000,
+      25000,
+      30000,
+      35000,
+      40000,
+      45000,
+      50000,
+      55000,
+      60000,
+      65000,
+      70000,
+      75000,
+      80000,
+      85000,
+      90000,
+      95000,
+      100000,
+      105000,
+      110000,
+      115000,
+      120000
+    ],
+    "conditional_branches": [],
+    "explicit_long_term": false,
+    "source_id": "T-GUIDE",
+    "status": "manufacturer log verified; grouped lines expanded where appropriate",
+    "systematic_verification_note": "Fluid level and condition at every 5,000-mile/6-month milestone, whichever first; no fixed Toyota brake fluid replacement interval. Separate observation from factory accumulator-state level adjustment."
+  },
+  "purpose": "Brake fluid level and condition to maintain intended function and document condition or completed service.",
+  "preparation": "Level ground, correct reservoir diagram, vehicle OFF.",
+  "final_checks": [
+    "Actual state and level recorded; condition assessment separately recorded.",
+    "No topping up to hide loss; correct fluid/level method if professional adjustment, and cap secure."
+  ],
+  "common_mistakes": [
+    "Confusing reservoirs",
+    "Topping off low brake fluid without finding cause",
+    "Reading from angled viewpoint",
+    "Judging fluid condition solely by color"
+  ],
+  "specification_ids": [
+    "T-BRAKE-LEVEL-SPEC-1"
+  ],
+  "inspection_criteria_id": "T-BRAKE-LEVEL-I01",
+  "scope_class": "manufacturer_scheduled",
+  "research_boundary": "Scheduled maintenance or stated prerequisite only; component repair/replacement beyond scheduled operation excluded. Qualified shop path does not make an unobserved measurement pass.",
+  "owner_configuration_required": true,
+  "prior_source_reviewed_steps": [
+    "Power OFF, level surface, view brake reservoir near upper line without contaminating fluid. Compare to MIN/MAX and owner p449; check leaks, consider pad wear. Do not automatically top up low reservoir or mix unknown fluid.",
+    "If below MIN, warning lamp, falling level or pedal abnormality, stop and have brake system checked. Scheduled inspection includes fluid condition; color alone cannot establish moisture or boiling point.",
+    "If qualified to add fluid after resolving the cause of low level, use the fluid specified for the installed system (owner manual p561: FMVSS No.116 DOT 3 or SAE J1703; DOT 4 or SAE J1704). Use a newly opened container and clean dedicated equipment; do not mix unknown fluid, contaminate paint or overfill."
+  ],
+  "guided_steps": [
+    {
+      "action": "Park level, select P, apply parking brake. Engine/hybrid system OFF for ordinary visual observation. Do not open reservoir merely to inspect.",
+      "phase": "preparation",
+      "id": "T-BRAKE-LEVEL-P01-STEP-01",
+      "component_id": "T-BRAKE-LEVEL-C01",
+      "location": "Translucent brake-fluid reservoir at rear of engine compartment near firewall/strut area (T-OM p443; GTY751057 and GTY751056); distinguish separate engine and inverter coolant reservoirs.",
+      "source_ids": [
+        "T-OM",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Secured vehicle; ordinary visual observation distinguished from actual service adjustment.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp433–435, 449, 561",
+          "finding": "General maintenance and fluid/pedal checks; reservoir MIN/MAX, DOT3 owner addition; DOT3 or DOT4 specification p561; level can vary with accumulator and pad wear."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    },
+    {
+      "action": "Identify Translucent brake-fluid reservoir at rear of engine compartment near firewall/strut area (T-OM p443; GTY751057 and GTY751056); distinguish separate engine and inverter coolant reservoirs. Read molded MIN/MAX and clean outside only if markings obscured.",
+      "phase": "inspection",
+      "tool": "Light; clean exterior cloth",
+      "id": "T-BRAKE-LEVEL-P01-STEP-02",
+      "component_id": "T-BRAKE-LEVEL-C01",
+      "location": "Translucent brake-fluid reservoir at rear of engine compartment near firewall/strut area (T-OM p443; GTY751057 and GTY751056); distinguish separate engine and inverter coolant reservoirs.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-26936"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [
+        "T-BRAKE-LEVEL-PHOTO-LOC",
+        "T-BRAKE-LEVEL-PHOTO-DETAIL1"
+      ],
+      "completion_check": "Correct tank and markings identified.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp433–435, 449, 561",
+          "finding": "General maintenance and fluid/pedal checks; reservoir MIN/MAX, DOT3 owner addition; DOT3 or DOT4 specification p561; level can vary with accumulator and pad wear."
+        },
+        {
+          "source_id": "T-OFFLINE-26936",
+          "section": "On-vehicle inspection 09/2018 onward; GTY751057, GTY751056",
+          "finding": "Techstream P/EPB applied, IG, ECB Zero Down, wait 10 s after Next, after pump stops MIN/MAX, adjust MAX; without Techstream IG and MIN to support line. DOT3 or DOT4."
+        }
+      ]
+    },
+    {
+      "action": "Owner manual p449 calls for MIN–MAX visual observation; slight changes may occur as pads wear or accumulator fluid level changes. Record state; factory 24604 says near upper line, but formal adjustment requires controlled accumulator state per 26936.",
+      "phase": "measurement",
+      "tool": "Light",
+      "record_fields": [
+        "circuit",
+        "level_state",
+        "temperature_condition"
+      ],
+      "id": "T-BRAKE-LEVEL-P01-STEP-03",
+      "component_id": "T-BRAKE-LEVEL-C01",
+      "location": "Translucent brake-fluid reservoir at rear of engine compartment near firewall/strut area (T-OM p443; GTY751057 and GTY751056); distinguish separate engine and inverter coolant reservoirs.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-26936"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [
+        "T-BRAKE-LEVEL-SPEC-1"
+      ],
+      "photo_requirement_ids": [
+        "T-BRAKE-LEVEL-PHOTO-ACTION"
+      ],
+      "completion_check": "Actual observed level and state recorded; not assumed fill target.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp433–435, 449, 561",
+          "finding": "General maintenance and fluid/pedal checks; reservoir MIN/MAX, DOT3 owner addition; DOT3 or DOT4 specification p561; level can vary with accumulator and pad wear."
+        },
+        {
+          "source_id": "T-OFFLINE-26936",
+          "section": "On-vehicle inspection 09/2018 onward; GTY751057, GTY751056",
+          "finding": "Techstream P/EPB applied, IG, ECB Zero Down, wait 10 s after Next, after pump stops MIN/MAX, adjust MAX; without Techstream IG and MIN to support line. DOT3 or DOT4."
+        }
+      ]
+    },
+    {
+      "action": "Inspect tank, visible hoses, seams and connections for leakage. Color or appearance alone cannot establish water content/condition; required fluid condition needs suitable professional evaluation if uncertain. Do not open or contaminate fluid for an unnecessary test.",
+      "phase": "inspection",
+      "id": "T-BRAKE-LEVEL-P01-STEP-04",
+      "component_id": "T-BRAKE-LEVEL-C01",
+      "location": "Translucent brake-fluid reservoir at rear of engine compartment near firewall/strut area (T-OM p443; GTY751057 and GTY751056); distinguish separate engine and inverter coolant reservoirs.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": "Light",
+      "completion_check": "Level, visible defects and actual condition evidence recorded.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "pp40–55 maintenance log and p56 explanation; footnote 1",
+          "finding": "Brake lines/hoses at 15k/18mo multiples; fluid level and condition at 5k/6mo entries; guide qualified technician for lines/hoses."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp433–435, 449, 561",
+          "finding": "General maintenance and fluid/pedal checks; reservoir MIN/MAX, DOT3 owner addition; DOT3 or DOT4 specification p561; level can vary with accumulator and pad wear."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    },
+    {
+      "action": "If low/declining, warning, abnormal pedal or leak, stop and arrange evaluation before driving. Toyota owner addition specifies newly opened DOT3/J1703 (p449); specs p561/factory permit DOT3/J1703 or DOT4/J1704. Qualified adjustment: with Techstream P/EPB applied, IG, ECB Zero Down, wait 10 seconds after Next, after pump stops read MIN/MAX and adjust to MAX if necessary; without Techstream, IG check above MIN and adjust between MIN and fluid-level support line (GTY751056), not blindly to MAX. Do not improvise accumulator operation or top-up.",
+      "phase": "decision",
+      "id": "T-BRAKE-LEVEL-P01-STEP-05",
+      "component_id": "T-BRAKE-LEVEL-C01",
+      "location": "Translucent brake-fluid reservoir at rear of engine compartment near firewall/strut area (T-OM p443; GTY751057 and GTY751056); distinguish separate engine and inverter coolant reservoirs.",
+      "source_ids": [
+        "T-OM",
+        "T-OFFLINE-26936",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [
+        "T-BRAKE-LEVEL-SPEC-1"
+      ],
+      "photo_requirement_ids": [],
+      "tool": "Qualified service tools if adjustment required",
+      "completion_check": "No low/unsafe condition passed; applicable fluid and adjustment branch documented.",
+      "prerequisites": [],
+      "precaution": null,
+      "record_fields": [],
+      "source_evidence": [
+        {
+          "source_id": "T-OM",
+          "section": "pp433–435, 449, 561",
+          "finding": "General maintenance and fluid/pedal checks; reservoir MIN/MAX, DOT3 owner addition; DOT3 or DOT4 specification p561; level can vary with accumulator and pad wear."
+        },
+        {
+          "source_id": "T-OFFLINE-26936",
+          "section": "On-vehicle inspection 09/2018 onward; GTY751057, GTY751056",
+          "finding": "Techstream P/EPB applied, IG, ECB Zero Down, wait 10 s after Next, after pump stops MIN/MAX, adjust MAX; without Techstream IG and MIN to support line. DOT3 or DOT4."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    },
+    {
+      "action": "If cap opened in qualified service, ensure closed, contamination avoided and fluid spills cleaned; record level/condition, actual fluid added and reason, referral or no addition. No fluid replacement implied by level check.",
+      "phase": "verification",
+      "record_fields": [
+        "fluid_product",
+        "amount_added",
+        "disposition"
+      ],
+      "id": "T-BRAKE-LEVEL-P01-STEP-06",
+      "component_id": "T-BRAKE-LEVEL-C01",
+      "location": "Translucent brake-fluid reservoir at rear of engine compartment near firewall/strut area (T-OM p443; GTY751057 and GTY751056); distinguish separate engine and inverter coolant reservoirs.",
+      "source_ids": [
+        "T-GUIDE",
+        "T-OM",
+        "GEN"
+      ],
+      "source_granularity": "B05 exact source sections/figures and explicitly editorial implementation.",
+      "specification_ids": [],
+      "photo_requirement_ids": [],
+      "tool": null,
+      "completion_check": "Level/condition recorded; any required professional evaluation remains pending.",
+      "prerequisites": [],
+      "precaution": null,
+      "source_evidence": [
+        {
+          "source_id": "T-GUIDE",
+          "section": "pp40–55 maintenance log and p56 explanation; footnote 1",
+          "finding": "Brake lines/hoses at 15k/18mo multiples; fluid level and condition at 5k/6mo entries; guide qualified technician for lines/hoses."
+        },
+        {
+          "source_id": "T-OM",
+          "section": "pp433–435, 449, 561",
+          "finding": "General maintenance and fluid/pedal checks; reservoir MIN/MAX, DOT3 owner addition; DOT3 or DOT4 specification p561; level can vary with accumulator and pad wear."
+        },
+        {
+          "source_id": "GEN",
+          "section": "Practical condition and safety triage",
+          "finding": "Editorial guidance and recordkeeping, not OEM interval or numerical limit."
+        }
+      ]
+    }
+  ],
+  "tool_plan": {
+    "required": [
+      "Light; clean exterior cloth"
+    ],
+    "optional": [
+      "dedicated funnel only if approved refill required"
+    ],
+    "formal_measurement_only": [
+      "Qualified fluid condition evaluation and leak/level diagnosis",
+      "Techstream ECB Utility Zero Down or documented no-Techstream IG/support-line method; dedicated clean funnel if adjustment."
+    ],
+    "verify_on_vehicle": [
+      "Actual safe access, installed component and required qualified condition/controlled level adjustment if needed."
+    ],
+    "note": "Tool range recommendations are selection guidance, not OEM specifications. Verify calibration, fit and equipment instructions."
+  },
+  "observation_fields": [
+    "circuit",
+    "level_state",
+    "temperature_condition",
+    "fluid_added",
+    "leak_observation",
+    "disposition"
+  ],
+  "condition_assessment": {
+    "normal": "Stable appropriate level, no leakage, no warning.",
+    "acceptable_wear": "Small decline with pad wear or accumulator state changes; assess trend rather than topping off.",
+    "developing_or_attention": "Declining level, residue or uncertain condition; qualified evaluation.",
+    "prompt_professional": "Low or high level, recurring loss or unknown fluid condition.",
+    "do_not_drive": "Active leak, abnormal brake pedal or brake warning/unsafe low level; arrange safe evaluation.",
+    "misleading_appearances": "Color alone cannot determine moisture; OFF level can differ from controlled accumulator-state level; do not fill to MAX blindly.",
+    "inspection_limitations": "Visual observation cannot certify fluid condition, hydraulic integrity or cause of low level."
+  },
+  "refinement_depth": "expanded guided actions; original source-reviewed instructions retained for exact prerequisites and formal paths",
+  "shared_requirements_ids": [
+    "SHARED-SESSION",
+    "SHARED-OBSERVATION",
+    "SHARED-SAFETY"
+  ],
+  "active_photo_requirement_ids": [
+    "T-BRAKE-LEVEL-PHOTO-ACCESS",
+    "T-BRAKE-LEVEL-PHOTO-ACTION",
+    "T-BRAKE-LEVEL-PHOTO-BAD",
+    "T-BRAKE-LEVEL-PHOTO-DETAIL1",
+    "T-BRAKE-LEVEL-PHOTO-LOC",
+    "T-BRAKE-LEVEL-PHOTO-OK",
+    "T-BRAKE-LEVEL-PHOTO-WARN"
+  ],
+  "measurement_plan": {
+    "instrument": "Visual reservoir marks; light if needed",
+    "setup": "Level parked vehicle, power/engine OFF. Coolant fully cold. Do not open hot cooling cap or brake reservoir for ordinary visual check.",
+    "placement_and_technique": "View at reservoir mark height, distinguish actual liquid boundary from stained plastic. Identify exact circuit and reservoir using linked component diagram.",
+    "record_individually": "Circuit, actual mark/level, temperature state, visible contamination or loss",
+    "interpretation": "MIN–MAX level; Toyota owner p561 permits DOT 3/J1703 or DOT 4/J1704. No manufacturer fixed brake-fluid replacement interval or used-fluid moisture condemnation limit in guide.; unexplained low level requires cause evaluation, not merely topping up.",
+    "measurement_errors": "Wrong reservoir, parallax, staining mistaken for level, hot coolant level compared to cold marks",
+    "source_ids": [
+      "T-GUIDE",
+      "GEN",
+      "T-OM",
+      "T-OFFLINE-24604"
+    ],
+    "owner_path": "Basic visual check; formal pressure or leak testing by qualified service."
+  },
+  "completion_pass_status": "B05 criterion-level evidence in ledger",
+  "completion_contract": {
+    "policy_source": "Application recordkeeping recommendation; not an additional manufacturer interval or service operation.",
+    "evidence_fields": [
+      "circuit",
+      "level_state",
+      "temperature_condition",
+      "fluid_added",
+      "leak_observation",
+      "disposition"
+    ],
+    "required_outcome": "Actual applicable checks and final results recorded; unobserved/unmeasured required checks not passed.",
+    "final_checks": [
+      "Actual state and level recorded; condition assessment separately recorded.",
+      "No topping up to hide loss; correct fluid/level method if professional adjustment, and cap secure."
+    ],
+    "if_unobserved": "Record unobserved or pending required professional check, not satisfactory.",
+    "if_abnormal": "Record measured/observed outcome and follow operation-specific stop or referral guidance; never convert to satisfactory.",
+    "if_not_applicable": "Record reason and supporting vehicle/condition evidence; no invented readings.",
+    "reset_gate": "Reset separate from mechanical completion. Use vehicle-specific reset and indicated-item eligibility."
+  },
+  "service_paths": {
+    "owner": "External visual check only, no automatic top-up.",
+    "professional": "Required for low level, cause, unknown condition, or adjustment requiring factory method."
+  }
+}
