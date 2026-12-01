@@ -163,7 +163,7 @@ export function TirePhotoHistory({sessions,refresh,open}:{
   }
   const instance=identities.has(selected)?selected:identities.keys().next().value;
   const tire=instance?identities.get(instance):undefined;
-  if(!tire)return <Typography color="text.secondary">Photos appear here after you record a tire inspection.</Typography>;
+  if(!tire)return <Typography color="text.secondary">No tire history yet.</Typography>;
   return <Stack gap={1.5}>
     <TextField select label="Tire last recorded at" value={instance} onChange={e=>setSelected(e.target.value)}>
       {[...identities].map(([id,{row,position}])=><MenuItem key={id} value={id}>{position}, {row.work.date}</MenuItem>)}

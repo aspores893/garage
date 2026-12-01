@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import {rotationRecord} from './rotation';
-import {inspectionSet,tireCoverage} from './tire-inspection';
+import {inspectionSet,tireCoverage,tirePhase} from './tire-inspection';
 
 export const profiles = {
   camry: {name:'2021 Toyota Camry Hybrid LE', short:'Camry Hybrid', details:'2.5L A25A-FXS hybrid / FWD / eCVT', approximate:80000},
@@ -51,6 +51,7 @@ export const taskState = z.enum(['pending','done','deferred','skipped']);
 export const work = z.object({
   rotation:rotationRecord.optional(),
   inspectionSet:inspectionSet.optional(),
+  tirePhase:tirePhase.optional(),
   date:z.iso.date(), odometer:mileage.nullable(), performedBy:z.enum(['DIY','Dealership','Independent shop','Other']),
   code:z.string().max(50).default(''), oilLife:z.number().int().min(0).max(100).nullable().default(null),
   notes:z.string().max(10000).default(''), cents:z.number().int().min(0).max(1e8).nullable().default(null),

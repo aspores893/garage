@@ -2,7 +2,7 @@
 
 ## Milestone 1 review
 
-Open [Homebase Garage](http://127.0.0.1:3030) from the development host. From Garage choose **Inspect tires** and start a session. Choose a corner, open **Compare wear and damage**, or open **Tire history and photos** to take or add a photo. Choose **Rotate tires**, then **Open rotation practice** to review the synthetic workflow. Switch vehicles from the header. On a manual or professional service record, open **Service photos**. In History, choose **Tire photos** to find photos by the tire's last recorded position.
+Open [Homebase Garage](http://127.0.0.1:3030) from the development host. From Garage choose **Inspect tires** or **Resume session**. Each corner moves through tread depth, cold pressure and condition. Open **Compare wear and damage**, or open **Tire history and photos** to take or add a photo. Choose **Rotate tires**, then **Open rotation practice** to review the synthetic workflow. Switch vehicles from the header. On a manual or professional service record, open **Service photos**. In History, choose **Tire photos** to find photos by the tire's last recorded position.
 
 The local stack uses the `homebase-garage-dev` Compose project, PostgreSQL 17.12 on loopback port 55432 and `private-media/dev`. The app uses Node 24.22.3 and pnpm 11.25.0 with the frozen lockfile. Run `scripts/dev-local.sh` after installing dependencies. This host's Node executable was unpacked under `/tmp/homebase-garage-tools/node/bin`. The dev script migrates and enables practice on loopback port 3030. No Homebase deployment was performed.
 
@@ -26,3 +26,9 @@ The local stack uses the `homebase-garage-dev` Compose project, PostgreSQL 17.12
 - Ran the focused Playwright rotation spec against the loopback app. Its blocked actual rotation and persisted CR-V physical-corner torque test passed.
 - Inspected Chromium at 390 px and 1440 px. Fixed a comparison-panel overflow and moved the mobile save action into reach. Rechecked a real reference image, optional before-photo upload, Camry movement and undo, and CR-V dark-mode torque at the physical destination. [Phone inspection](../evidence/local-milestone-1/inspection-mobile.png) and [desktop practice](../evidence/local-milestone-1/torque-desktop.png) show the running app.
 - Deferred the full lint, build, E2E and release verification suites and the physical-device and backup/restore checks.
+
+## Review follow-up
+
+Removed redundant prompts from Garage, the service planner, rotation, setup, history and photo views. Added the permanent UX writing rule to `AGENTS.md`. Tire inspection now opens directly from Garage, shows one physical action at a time and resumes the saved stage within the corner. Reference images, photo capture and safety guidance remain in the workflow.
+
+Checked the live app in Chromium at 390 px and 1440 px, including direct start, stage navigation, pause and resume with readings, comparison and photo controls, uninspected coverage, and rotation safety copy. The six focused wheel and rotation tests and targeted TypeScript diagnostics also passed.

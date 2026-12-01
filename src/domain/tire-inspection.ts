@@ -4,6 +4,9 @@ import { cornerNames, corners, type Corner } from './rotation';
 import { wheelGuide } from '../content/wheels';
 
 export const tireStep='grounded-tire';
+export const tirePhases=['tread','pressure','condition'] as const;
+export const tirePhase=z.enum(tirePhases);
+export type TirePhase=z.infer<typeof tirePhase>;
 export const tireSurfaces={
   tread:'Visible tread', outer:'Outer sidewall', inner:'Inner sidewall', valve:'Valve stem',
 } as const;

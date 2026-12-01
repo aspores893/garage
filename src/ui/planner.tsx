@@ -77,12 +77,11 @@ export function Planner({data,open,refresh,historical=false,cancel,intent='sched
   const [taskId,setTaskId]=useState('');
   const [custom,setCustom]=useState('');
   const currentMilestone=Math.max(5000,Math.floor((vehicle.odometer??profiles.camry.approximate)/5000)*5000);
-  const quick=intent==='oil'||intent==='rotate'||intent==='tires';
+  const quick=intent==='oil'||intent==='rotate';
   const initialSource=intent==='inspection'?'inspection':intent==='milestone'?'milestone':'recommended';
   const initialTasks=()=>{
     if(intent==='inspection')return arrange(draftTasks(multipoint(vehicle.id),vehicle.id,'Owner multipoint inspection'));
     if(intent==='oil')return arrange(draftTasks(['oil-filter'],vehicle.id,'Routine oil and filter service'));
-    if(intent==='tires')return draftTasks(['tires'],vehicle.id,'Owner-selected grounded tire inspection');
     if(intent==='rotate')return draftTasks(['rotate'],vehicle.id,'Owner selected tire rotation');
     if(intent==='milestone'&&vehicle.id==='camry'){
       const row=toyotaMilestone(currentMilestone,vehicle.flags);
@@ -146,7 +145,7 @@ export function Planner({data,open,refresh,historical=false,cancel,intent='sched
     catch{setChoice(null);}
   };
   return <>
-    <PageTitle title={historical?'Log past work':intent==='oil'?'Oil change':intent==='rotate'?'Tire rotation':intent==='tires'?'Inspect tires':'Plan service'}
+    <PageTitle title={historical?'Log past work':intent==='oil'?'Oil change':intent==='rotate'?'Tire rotation':'Plan service'}
       action={cancel&&<Button onClick={cancel}>Back to history</Button>}/>
     <Stack gap={2.5}>
       {!historical&&!quick&&sessions.filter(row=>row.status==='draft').map(row=>{
@@ -188,8 +187,7 @@ export function Planner({data,open,refresh,historical=false,cancel,intent='sched
         {source==='milestone'&&<Typography variant="body2" color="text.secondary">{toyotaMilestone(milestone,vehicle.flags).months} months if reached before this mileage.{!toyotaMilestone(milestone,vehicle.flags).page?' Projected beyond Toyota’s printed schedule.':''}</Typography>}
       </Stack></Panel>}
       <Panel><Stack gap={1.35}>
-        <Stack direction="row" justifyContent="space-between" gap={1} alignItems="baseline"><Typography component="h2" variant="h5">Planned work</Typography>{time[1]>0&&<Typography variant="body2" color="text.secondary">{time[0]}–{time[1]} min{estimatedTasks<selected.length?' for '+estimatedTasks+' timed tasks':''}</Typography>}</Stack>
-        {selected.length===0&&<Typography color="text.secondary">Choose scheduled work or add a task below.</Typography>}
+        {selected.length>0&&<Stack direction="row" justifyContent="space-between" gap={1} alignItems="baseline"><Typography component="h2" variant="h5">Planned work</Typography>{time[1]>0&&<Typography variant="body2" color="text.secondary">{time[0]}–{time[1]} min{estimatedTasks<selected.length?' for '+estimatedTasks+' timed tasks':''}</Typography>}</Stack>}
         {[...groups.entries()].map(([name,rows],groupIndex)=><Box key={name} sx={{borderTop:groupIndex?1:0,borderColor:'divider',pt:groupIndex?1.5:0}}>
           {groups.size>1&&<Typography component="h3" variant="subtitle2" color="text.secondary">{name}</Typography>}
           {rows.map(item=><Stack key={item.procedure.id} direction="row" alignItems="center" gap={1.3} py={.55}>

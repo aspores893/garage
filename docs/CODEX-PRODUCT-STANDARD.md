@@ -20,6 +20,8 @@ For each applicable procedure establish actual physical phases and dependencies 
 
 Use direct natural language and consistent terms. No decorative middle dots, repeated vehicle/task names, stacked status captions, internal jargon (fixture, persisted state, task instance), generic AI voice or text that simply narrates the UI. Prefer “Rotate tires”, “Lug nut torque”, “Mark as moved” when context establishes destination, and “Confirm torque” with visible corner. Do not repeat the route in header, diagram, description, footer and button. A button should communicate a meaningful action, not restate the whole screen. Keep detailed automotive guidance where it actually teaches safe work. Edit at screen level after rendering.
 
+Skip the introductory sentence when the heading and controls already establish the purpose. Put the physical action and the information needed to perform it in the current step. Use helper text for meaningful conditions, consequences and recovery.
+
 ## Visual quality
 
 Use MUI with a deliberate visual system: coherent typography, spacing, icons, color, emphasis and interaction states. Avoid card soup, decorative borders, repeated progress bars, redundant headings and excessive whitespace. Use compact but readable information hierarchy and accessible tap targets. Respect light/dark, focus, safe areas and keyboard. Show one meaningful state at a time, offer details when needed, and make error recovery understandable. Use source links unobtrusively rather than intrusive citation narration. A polished interface is not measured solely by reduced clicks or word counts. Evaluate whether someone can follow the physical task without mental translation.

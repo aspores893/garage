@@ -44,8 +44,7 @@ export function VehicleSettings({data,refresh}:{data:Overview;refresh:()=>Promis
         </Stack>
         <Stack direction={{xs:'column',sm:'row'}} gap={1.5}><TextField label="VIN (optional)" value={car.vin} onChange={e=>field('vin',e.target.value.toUpperCase())} slotProps={{htmlInput:{maxLength:17}}}/>
           <TextField label="Trim (optional)" value={car.trim} onChange={e=>field('trim',e.target.value)} slotProps={{htmlInput:{maxLength:80}}}/></Stack>
-        <Divider/><Typography component="h2" variant="h6">Driving conditions</Typography>
-        <Typography variant="body2" color="text.secondary">These conditions can change the service interval.</Typography>
+        <Divider/><Typography component="h2" variant="h6">Driving conditions that affect service</Typography>
         <Stack>{applicable.map(key=><FormControlLabel key={key} label={flagNames[key]} control={<Checkbox checked={car.flags.includes(key)} onChange={e=>field('flags',e.target.checked?[...car.flags,key]:car.flags.filter(flag=>flag!==key))}/>}/>)}</Stack>
         <Button variant="contained" type="submit" disabled={save.isPending} sx={{alignSelf:'start'}}>Save vehicle</Button>
       </Stack></Panel>
@@ -204,7 +203,7 @@ export function HistoryView({data,open,refresh,initialFilter='service',initialHi
           <IconButton aria-label={'Open session from '+row.work.date} onClick={()=>open(row)}><ArrowForward/></IconButton>
         </Stack></Panel>)}
         {sessions.length>pageSize&&<Stack direction="row" justifyContent="space-between" alignItems="center"><Button disabled={page===0} onClick={()=>setPage(value=>Math.max(0,value-1))}>Newer</Button><Typography variant="body2" color="text.secondary">{page*pageSize+1}–{Math.min(sessions.length,(page+1)*pageSize)} of {sessions.length}</Typography><Button disabled={(page+1)*pageSize>=sessions.length} onClick={()=>setPage(value=>value+1)}>Older</Button></Stack>}
-      </Stack>:<Empty title={query?'No matches':'No service history yet'} description={query?undefined:'Have a receipt? Use its date and mileage to log past work.'} action={query&&<Button onClick={()=>setQuery('')}>Clear search</Button>}/>):
+      </Stack>:<Empty title={query?'No matches':'No service history yet'} action={query&&<Button onClick={()=>setQuery('')}>Clear search</Button>}/>):
       records.length?<EntryList key={filter+'-'+query} data={data} open={open} records={records} edit={(row,resolve=false)=>{setResolving(resolve);setRecord(row);window.scrollTo({top:0});}} refresh={refresh}/>:<Empty title={query?'No matches':filter==='issue'?'No findings yet':`No ${kinds[filter as EntryKind].title.toLowerCase()} entries yet`} action={query&&<Button onClick={()=>setQuery('')}>Clear search</Button>}/>)}
     </Stack>
   </>;

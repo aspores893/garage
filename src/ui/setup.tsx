@@ -17,7 +17,7 @@ export function TireSetup({id,data,refresh,compact=false}:{compact?:boolean}&Pro
     onSuccess:async row=>{setRevision(row.revision);setChangeSet(false);await refresh();}});
   const field=<K extends keyof InstalledSetup>(k:K,v:InstalledSetup[K])=>{set(f=>({...f,[k]:v}));save.reset();};
   const text=(k:keyof InstalledSetup,label:string)=><TextField label={label} value={form[k]??''} onChange={e=>field(k,e.target.value)} slotProps={{htmlInput:{maxLength:160}}}/>;
-  return <Stack gap={1.6}><Typography variant="h6">Tires and wheels</Typography>
+  return <Stack gap={1.6}>{!compact&&<Typography variant="h6">Tires and wheels</Typography>}
     <Typography variant="body2">Read the size and any rotation arrow from the tire sidewall.</Typography>
     <Box sx={grid}>{text('frontSize','Front tire size')}<Stack gap={.5}>{text('rearSize','Rear tire size')}
       {!!form.frontSize&&form.frontSize!==form.rearSize&&<Button onClick={()=>field('rearSize',form.frontSize)}>Rear matches front</Button>}</Stack>
@@ -38,7 +38,7 @@ export function TireSetup({id,data,refresh,compact=false}:{compact?:boolean}&Pro
       {text('oil','Preferred engine oil')}{text('oilFilter','Oil filter part number')}{text('battery','Installed 12 V battery and rating')}{text('fluids','Preferred fluids')}{text('preferences','Other preferences')}
     </Box></AccordionDetails></Accordion>}
     <Message error={save.error}/>{save.isSuccess&&<Alert severity="success">Vehicle setup saved.</Alert>}
-    {changeSet&&<Alert severity="info">Enter the new tire sizes. Previous rotations stay with the old set.</Alert>}
+    {changeSet&&<Alert severity="info">Previous rotations stay with the old set.</Alert>}
     <Stack direction="row" gap={1} flexWrap="wrap"><Button variant="contained" disabled={save.isPending} onClick={()=>save.mutate()}>Save vehicle setup</Button>
     {data.setup&&!changeSet&&!compact&&<Button onClick={()=>{set(f=>({...blankSetup(),oil:f.oil,oilFilter:f.oilFilter,battery:f.battery,fluids:f.fluids,preferences:f.preferences,frontPsi:f.frontPsi,rearPsi:f.rearPsi}));setChangeSet(true);}}>Add replacement tires</Button>}</Stack>
   </Stack>;

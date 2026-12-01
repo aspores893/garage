@@ -38,6 +38,10 @@ Use existing Next.js/TypeScript/MUI/PostgreSQL/Drizzle/pnpm/Docker foundation. R
 
 Design around actual physical actions and decisions, not generic forms. Follow `docs/CODEX-PRODUCT-STANDARD.md`: visually guided spatial and measurement interactions, concise natural copy, no decorative middle dots, no redundant narration, no card soup, useful condition comparisons and accessible touch controls. Show the right instruction, image, tools, spec and stop conditions in context. Use MUI thoughtfully, support light/dark and phone/desktop. The owner reviews usability, not automotive accuracy.
 
+## UX writing
+
+Make the current maintenance step and next action apparent through the layout, labels and controls. Remove introductory paragraphs, subtitles, helper text and other copy that repeats a visible heading, control, navigation choice or obvious action. Keep feedback that explains a problem, a consequence or a required decision. Preserve the detail needed to identify components, work safely, take measurements, assess condition and perform each mechanical step. Apply this rule to new work and to existing screens when editing them.
+
 ## Execution
 
 Use a disposable local database/media store, Git baseline and hot reload. Preserve owner edits. Do not expose the app or touch live Homebase data. Never commit credentials, personal records, local uploads or full manual archives. Complete coherent implementation slices end to end. Prioritize working code, necessary targeted checks and the rendered interface. Write and run focused regression tests for modified safety/data invariants and targeted diagnostics as needed; do not run full lint/build/E2E/Docker/restore audits on every slice. Full release verification is a separate milestone, not waived. Track progress briefly in `docs/LOCAL-STATUS.md`; continue the next planned slice when instructed. Do not claim unrun checks passed. Stop at the first coherent visual review boundary for the initial assignment; after approval, continue the finite roadmap without repeated broad audits. If resource limits approach, preserve files and exact next task.

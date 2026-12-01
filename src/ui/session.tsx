@@ -121,7 +121,8 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
   }
   function goStep(to:number){
     const cursor=Math.max(0,Math.min(steps.length-1,to));
-    if(viewOnly)setReadCursor(cursor);else change('cursor',cursor);
+    if(viewOnly)setReadCursor(cursor);
+    else if(cursor!==index)edit(work=>({...work,cursor,tirePhase:undefined}));
     showStep();
   }
   function advance(){
@@ -134,7 +135,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
       edit(work=>{
         const value=work.results[selectedKey]??emptyResult();
         const result={...value,status:tireCondition(model.vehicleId,value,tireTarget(model,tireCorner))};
-        return recordStep(model,{...work,results:{...work.results,[selectedKey]:result}},current,steps,Math.min(index+1,steps.length-1));
+        return recordStep(model,{...work,tirePhase:undefined,results:{...work.results,[selectedKey]:result}},current,steps,Math.min(index+1,steps.length-1));
       });
       if(index===steps.length-1)showReview();else showStep();
       return;
@@ -268,7 +269,8 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
       </Stack></Panel>}
       </>:<>
       {spatial?<RotationWorkspace session={model} data={data} refresh={refresh} defer={()=>setDefer(true)}/>:
-        tireCorner?<><TireInspectionWorkspace session={model} data={data} corner={tireCorner} result={found} photos={photos}
+        tireCorner?<><TireInspectionWorkspace key={tireCorner} session={model} data={data} corner={tireCorner} result={found} photos={photos}
+          phase={model.work.tirePhase??'tread'} setPhase={phase=>change('tirePhase',phase)}
           finding={!existingFinding&&!findingCreated&&['yellow','red'].includes(found.status)?()=>createFinding.mutate():undefined} findingPending={createFinding.isPending} findingError={createFinding.error}
           go={corner=>goStep(steps.findIndex(s=>s.step.id===tireStep&&s.position===cornerNames[corner]))} readOnly={model.status==='finished'}
           update={patch=>edit(work=>{
