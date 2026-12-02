@@ -14,6 +14,7 @@ import { resumeStep } from '../domain/walkthrough';
 import { arrange,parseMinder,planHonda,planToyota,scheduledToyotaPages,toyotaMilestone } from '../domain/schedule';
 import { type Overview,request } from './api';
 import { Empty,Message,NumberField,PageTitle,Panel } from './common';
+import {cornerNames,corners,documentedTireMove,type Corner} from '../domain/rotation';
 import type { Intent } from './dashboard';
 
 export function GuideVisuals({vehicle,item,compact=false,scope='all'}:{vehicle:VehicleId;item:Procedure;compact?:boolean;scope?:'all'|'figure'|'photos'}){
@@ -77,9 +78,16 @@ export function Planner({data,open,refresh,historical=false,cancel,intent='sched
   const [taskId,setTaskId]=useState('');
   const [custom,setCustom]=useState('');
   const currentMilestone=Math.max(5000,Math.floor((vehicle.odometer??profiles.camry.approximate)/5000)*5000);
-  const quick=intent==='oil'||intent==='rotate';
+  const wheelArea=intent==='wheel-area'&&!historical;
+  const quick=intent==='oil'||intent==='rotate'||wheelArea;
+  const [shopReport,setShopReport]=useState(false);
+  const [reportReference,setReportReference]=useState('');
+  const [documentMoves,setDocumentMoves]=useState(false);
+  const [destinations,setDestinations]=useState<Partial<Record<Corner,Corner>>>({});
+  const [moveReference,setMoveReference]=useState('');
   const initialSource=intent==='inspection'?'inspection':intent==='milestone'?'milestone':'recommended';
   const initialTasks=()=>{
+    if(wheelArea)return arrange(draftTasks(['tires','brake-visual'],vehicle.id,'Wheel-area inspection'));
     if(intent==='inspection')return arrange(draftTasks(multipoint(vehicle.id),vehicle.id,'Owner multipoint inspection'));
     if(intent==='oil')return arrange(draftTasks(['oil-filter'],vehicle.id,'Routine oil and filter service'));
     if(intent==='rotate')return draftTasks(['rotate'],vehicle.id,'Owner selected tire rotation');
@@ -100,8 +108,12 @@ export function Planner({data,open,refresh,historical=false,cancel,intent='sched
   const parsedMinder=validCode?parseMinder(validCode):[];
   const deferred=[...new Map(sessions.flatMap(row=>row.tasks.filter(task=>row.work.taskStates[task.procedure.id]==='deferred').map(task=>[task.procedure.id,task.procedure.title] as const))).values()];
   const selected=useMemo(()=>choice??[],[choice]);
+  const canDocument=historical&&selected.some(row=>row.procedure.id==='rotate');
+  const tireMove=canDocument&&documentMoves?documentedTireMove.safeParse({destinations,reference:moveReference}):null;
   const create=useMutation({mutationFn:async()=>{
-    const record=work.parse({date,odometer:miles,performedBy,code:code.trim(),oilLife:oil});
+    const record=work.parse({date,odometer:miles,performedBy:shopReport&&performedBy!=='Dealership'?'Independent shop':performedBy,
+      code:code.trim(),oilLife:oil,...(shopReport&&{wheelAccess:'shop-report',wheelReport:reportReference}),
+      ...(tireMove?.success&&{tireMove:tireMove.data})});
     return request<Session>(`vehicle/${vehicle.id}/sessions`,'POST',{id:startId,historical,work:record,
       tasks:selected.map(({procedure,reason,milestone})=>({id:procedure.id,title:procedure.title,reason,milestone}))});
   },onSuccess:row=>{void refresh();open(row);}});
@@ -145,7 +157,7 @@ export function Planner({data,open,refresh,historical=false,cancel,intent='sched
     catch{setChoice(null);}
   };
   return <>
-    <PageTitle title={historical?'Log past work':intent==='oil'?'Oil change':intent==='rotate'?'Tire rotation':'Plan service'}
+    <PageTitle title={historical?'Log past work':intent==='oil'?'Oil change':intent==='rotate'?'Tire rotation':wheelArea?'Inspect wheel area':'Plan service'}
       action={cancel&&<Button onClick={cancel}>Back to history</Button>}/>
     <Stack gap={2.5}>
       {!historical&&!quick&&sessions.filter(row=>row.status==='draft').map(row=>{
@@ -156,6 +168,30 @@ export function Planner({data,open,refresh,historical=false,cancel,intent='sched
         </Alert>;
       })}
       <Message error={error??create.error}/>
+      {wheelArea&&<Stack gap={1.5}>
+        <Stack direction="row" gap={1} role="group" aria-label="Wheel inspection access">
+          <Button aria-pressed={!shopReport} variant={!shopReport?'contained':'outlined'} onClick={()=>{
+            if(shopReport)setChoice(current=>arrange((current??[]).map(task=>task.procedure.id==='brakes'?draftTasks(['brake-visual'],vehicle.id,'Wheel-area inspection')[0]:task)));
+            setShopReport(false);
+          }}>Grounded check</Button>
+          <Button aria-pressed={shopReport} variant={shopReport?'contained':'outlined'} onClick={()=>{
+            if(!shopReport)setChoice(current=>arrange((current??[]).map(task=>task.procedure.id==='brake-visual'?draftTasks(['brakes'],vehicle.id,'Documented shop measurements')[0]:task)));
+            setShopReport(true);
+          }}>Shop report</Button>
+        </Stack>
+        {shopReport&&<Stack gap={1.25}>
+          <TextField label="Shop or report reference" required value={reportReference} onChange={e=>setReportReference(e.target.value)}
+            slotProps={{htmlInput:{maxLength:500}}}/>
+          <Stack direction={{xs:'column',sm:'row'}} gap={1.25}>
+            <TextField label="Inspection date" type="date" value={date} onChange={e=>setDate(e.target.value)} slotProps={{inputLabel:{shrink:true}}}/>
+            <NumberField label="Inspection odometer" unit="mi" value={miles} set={setMiles}/>
+            <TextField select label="Performed by" value={performedBy==='Dealership'?'Dealership':'Independent shop'}
+              onChange={e=>setPerformedBy(e.target.value as 'Dealership'|'Independent shop')}>
+              <MenuItem value="Independent shop">Independent shop</MenuItem><MenuItem value="Dealership">Dealership</MenuItem>
+            </TextField>
+          </Stack>
+        </Stack>}
+      </Stack>}
       {(!quick||historical)&&<Panel><Stack gap={2}>
         {!historical&&!quick&&<Stack direction="row" flexWrap="wrap" gap={1} role="group" aria-label="Planning method">
           <Button aria-pressed={source==='recommended'} variant={source==='recommended'?'contained':'outlined'} onClick={()=>{setSource('recommended');setChoice(null);}}>
@@ -196,6 +232,31 @@ export function Planner({data,open,refresh,historical=false,cancel,intent='sched
             <Checkbox checked onChange={()=>mutate(item)} slotProps={{input:{'aria-label':'Include '+item.procedure.title}}}/>
           </Stack>)}
         </Box>)}
+        {wheelArea&&<Stack direction="row" gap={.5} flexWrap="wrap">
+          {['hoses','cv',...(vehicle.id==='crv'?['suspension']:['ball','steering'])].map(task=>{
+            const included=selected.some(row=>row.procedure.id===task);
+            const labels:Record<string,string>={hoses:'Brake hoses and lines',cv:'CV boots',suspension:'Suspension',ball:'Ball joints',steering:'Steering linkage'};
+            return <Button key={task} aria-pressed={included} variant={included?'contained':'outlined'} onClick={()=>mutate(draftTasks([task],vehicle.id,'Wheel-area inspection')[0])}>
+              {labels[task]}
+            </Button>;
+          })}
+        </Stack>}
+        {canDocument&&<Accordion disableGutters elevation={0}>
+          <AccordionSummary expandIcon={<ExpandMore/>}>Documented tire positions</AccordionSummary>
+          <AccordionDetails><Stack gap={1.25}>
+            <Button variant={documentMoves?'contained':'outlined'} aria-pressed={documentMoves} sx={{alignSelf:'start'}} onClick={()=>setDocumentMoves(!documentMoves)}>Record known moves</Button>
+            {documentMoves&&<>
+              <Typography variant="body2" color="text.secondary">Use the actual positions from the rotation record. A rotation with unknown positions starts a new tire history.</Typography>
+              {corners.map(corner=><TextField key={corner} select label={`Tire from ${cornerNames[corner].toLowerCase()}`}
+                value={destinations[corner]??''} onChange={event=>setDestinations({...destinations,[corner]:event.target.value as Corner})}>
+                <MenuItem value="">Installed corner</MenuItem>
+                {corners.map(at=><MenuItem key={at} value={at} disabled={corners.some(other=>other!==corner&&destinations[other]===at)}>{cornerNames[at]}</MenuItem>)}
+              </TextField>)}
+              <TextField label="Source of actual positions" required value={moveReference} onChange={event=>setMoveReference(event.target.value)}
+                slotProps={{htmlInput:{maxLength:500}}}/>
+            </>}
+          </Stack></AccordionDetails>
+        </Accordion>}
         {intent==='rotate'&&!selected.some(row=>row.procedure.id==='tires')&&<Button sx={{alignSelf:'start',minHeight:44}}
           onClick={()=>mutate(draftTasks(['tires'],vehicle.id,'Grounded tire check before rotation')[0])}>Add grounded tire inspection</Button>}
         <Accordion disableGutters elevation={0} defaultExpanded={historical}><AccordionSummary expandIcon={<ExpandMore/>}>Add other work</AccordionSummary><AccordionDetails><Stack gap={1.5}>
@@ -232,7 +293,7 @@ export function Planner({data,open,refresh,historical=false,cancel,intent='sched
       {selected.length>0&&<Paper variant="outlined" sx={{position:'sticky',bottom:{xs:'calc(68px + env(safe-area-inset-bottom, 0px))',md:12},zIndex:10,p:1.2}}>
         <Stack direction="row" justifyContent="space-between" alignItems="center" gap={1.3}>
           <Typography variant="body2" fontWeight={750}>{selected.length} {selected.length===1?'task':'tasks'} selected</Typography>
-          <Button variant="contained" endIcon={<ArrowForward/>} disabled={create.isPending||!date||!!code.trim()&&!validCode} onClick={()=>create.mutate()}>{historical?'Log past work':'Start session'}</Button>
+          <Button variant="contained" endIcon={<ArrowForward/>} disabled={create.isPending||!date||!!code.trim()&&!validCode||shopReport&&!reportReference.trim()||tireMove!==null&&!tireMove.success} onClick={()=>create.mutate()}>{historical?'Log past work':'Start session'}</Button>
         </Stack>
       </Paper>}
     </Stack>

@@ -1,5 +1,6 @@
+import {componentInstances,wheelAccess,wheelCoverage} from './wheel-area';
 import { z } from 'zod';
-import {rotationRecord} from './rotation';
+import {documentedTireMove,rotationRecord} from './rotation';
 import {inspectionSet,tireCoverage,tirePhase} from './tire-inspection';
 
 export const profiles = {
@@ -45,13 +46,17 @@ export type Step = z.infer<typeof step>;
 export const result = z.object({done:z.boolean().default(false), status:condition.default('gray'),
   notes:z.string().max(5000).default(''), followUp:z.string().max(500).default(''),
   tireCoverage:tireCoverage.optional(),
+  wheelCoverage:wheelCoverage.optional(),originalBrakeFit:z.boolean().optional(),
   readings:z.record(z.string(),z.number().finite()).default({})});
 export type Result = z.infer<typeof result>;
 export const taskState = z.enum(['pending','done','deferred','skipped']);
 export const work = z.object({
   rotation:rotationRecord.optional(),
+  tireMove:documentedTireMove.optional(),tireMoveSet:uuid.optional(),rotationLoggedAt:z.iso.datetime().optional(),
   inspectionSet:inspectionSet.optional(),
   tirePhase:tirePhase.optional(),
+  wheelAccess:wheelAccess.optional(),wheelReport:z.string().trim().min(1).max(500).optional(),
+  componentInstances:componentInstances.optional(),
   date:z.iso.date(), odometer:mileage.nullable(), performedBy:z.enum(['DIY','Dealership','Independent shop','Other']),
   code:z.string().max(50).default(''), oilLife:z.number().int().min(0).max(100).nullable().default(null),
   notes:z.string().max(10000).default(''), cents:z.number().int().min(0).max(1e8).nullable().default(null),
@@ -71,7 +76,7 @@ export type Session = z.infer<typeof session>;
 export const photoMoment=z.enum(['progress','before','after','finding']);
 export const photoMoments={progress:'During work',before:'Before',after:'After',finding:'Finding'} as const;
 export const servicePhotoStep='service-photo';
-export const photo = z.object({id:uuid,vehicleId,sessionId:uuid,task:z.string(),step:z.string(),position:z.string(),instance:z.string(),
+export const photo = z.object({id:uuid,vehicleId,sessionId:uuid,task:z.string(),step:z.string(),position:z.string(),instance:z.string(),component:z.string().optional(),
   date:z.iso.date(),odometer:mileage.nullable(),notes:z.string(),
   evidence:z.object({moment:photoMoment,resultKey:z.string().nullable(),status:condition.nullable(),
     readings:z.record(z.string(),z.number().finite()),findingId:uuid.nullable(),attachedAt:z.iso.datetime().optional()}).optional(),
@@ -85,6 +90,7 @@ export const entry = z.object({
   component:z.string().max(100), position:z.string().max(80), quantity:z.number().min(0).max(1e7).nullable(),
   unit:z.string().max(35), cents:z.number().int().min(0).max(1e8).nullable(), sku:z.string().max(80),
   vendor:z.string().max(120), link:z.url({protocol:/^https?$/}).or(z.literal('')), revision:z.number().int().min(0),
+  tireSetId:uuid.optional(),recordedAt:z.iso.datetime().optional(),
   linkedSessionId:uuid.or(z.literal('')).default(''), resolutionSessionId:uuid.optional(), resolvedOn:z.iso.date().or(z.literal('')).default(''),
 });
 export type Entry = z.infer<typeof entry>;

@@ -21,7 +21,7 @@ export const media=pgTable('media',{
   id:uuid().primaryKey(), vehicleId:text('vehicle_id').references(()=>vehicles.id).notNull(), sessionId:uuid('session_id').references(()=>sessions.id).notNull(),
   task:text().notNull(), step:text().notNull(), position:text().notNull(), instance:text().notNull(),
   data:jsonb().$type<Photo>().notNull(), sha256:text().notNull(), size:integer().notNull(),
-},t=>[index('media_lookup').on(t.vehicleId,t.task,t.step,t.position),index('media_session').on(t.sessionId)]);
+},t=>[index('media_lookup').on(t.vehicleId,t.task,t.step,t.position),index('media_session').on(t.sessionId),index('media_vehicle_instance').on(t.vehicleId,t.instance)]);
 export const entries=pgTable('entries',{
   id:uuid().primaryKey(), vehicleId:text('vehicle_id').references(()=>vehicles.id).notNull(), kind:text().$type<Entry['kind']>().notNull(),
   revision:integer().default(0).notNull(), data:jsonb().$type<Entry>().notNull(),

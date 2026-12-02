@@ -1,0 +1,460 @@
+{
+  "camry": {
+    "pads": {
+      "operation": "T-PADS",
+      "procedure": "T-PADS-P01",
+      "criterion": "T-PADS-I01",
+      "limitation": "Actual assembly/fitment and safe access on vehicle; qualified technician for manufacturer scheduled brake inspection per guide; ECB/EPB-safe measured access where required.",
+      "access": "owner_noninvasive_visual_or_accessible_measurement; qualified_technician_for_hidden_pad_and_runout",
+      "stop": "Pad at/below minimum, metal-to-metal, cracked disc, fluid leak, abnormal brake warning or pedal, severe vibration or poor braking: do not continue routine driving until evaluated.",
+      "primary": [
+        "PR0080",
+        "PR0086",
+        "PR0085",
+        "PR0013",
+        "PR0078",
+        "PR0383",
+        "PR0440",
+        "PR0015",
+        "PR0016",
+        "PR0017",
+        "PR0018"
+      ],
+      "manual": {
+        "id": "T-OM",
+        "url": "https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/"
+      },
+      "specification": [
+        {
+          "id": "T-PADS-SPEC-2",
+          "value": 1,
+          "unit": "mm",
+          "context": "rear only; not planning target",
+          "source_id": "T-OFFLINE-27362"
+        },
+        {
+          "id": "T-PADS-SPEC-3",
+          "value": 1,
+          "unit": "mm",
+          "context": "US hybrid factory service data",
+          "source_id": "T-OFFLINE-39844"
+        }
+      ]
+    },
+    "rotor": {
+      "operation": "T-ROTORS",
+      "procedure": "T-ROTORS-P01",
+      "criterion": "T-ROTORS-I01",
+      "limitation": "Actual assembly/fitment and safe access on vehicle; qualified technician for manufacturer scheduled brake inspection per guide; ECB/EPB-safe measured access where required.",
+      "access": "owner_noninvasive_visual_or_accessible_measurement; qualified_technician_for_hidden_pad_and_runout",
+      "stop": "Pad at/below minimum, metal-to-metal, cracked disc, fluid leak, abnormal brake warning or pedal, severe vibration or poor braking: do not continue routine driving until evaluated.",
+      "primary": [
+        "PR0080",
+        "PR0090",
+        "PR0091",
+        "PR0092",
+        "PR0093",
+        "PR0020",
+        "PR0094",
+        "PR0081",
+        "PR0385"
+      ],
+      "manual": {
+        "id": "T-OM",
+        "url": "https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/"
+      },
+      "specification": []
+    },
+    "caliper": {
+      "operation": "T-CALIPER",
+      "procedure": "T-CALIPER-P01",
+      "criterion": "T-CALIPER-I01",
+      "limitation": "Actual assembly/fitment and safe access on vehicle; qualified technician for manufacturer scheduled brake inspection per guide; ECB/EPB-safe measured access where required.",
+      "access": "external_visual_only",
+      "stop": "Wet brake fluid, displaced hardware, binding or compromised brake function",
+      "primary": [
+        "PR0080",
+        "PR0105",
+        "PR0099",
+        "PR0100",
+        "PR0101",
+        "PR0102",
+        "PR0103"
+      ],
+      "manual": {
+        "id": "T-OM",
+        "url": "https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/"
+      },
+      "specification": []
+    },
+    "hose": {
+      "operation": "T-BRAKE-HOSE",
+      "procedure": "T-BRAKE-HOSE-P01",
+      "criterion": "T-BRAKE-HOSE-I01",
+      "limitation": "Actual safe access, installed component and required qualified inspection of hidden sections and any needed hydraulic fitting evaluation.",
+      "access": "visual_only_or_simple_owner_check; not a safety certification",
+      "stop": "Bulging, wet brake fluid, exposed reinforcement or damaged fitting; tow",
+      "primary": [
+        "PR0424",
+        "PR0107",
+        "PR0108",
+        "PR0109",
+        "PR0110",
+        "PR0111"
+      ],
+      "manual": {
+        "id": "T-OM",
+        "url": "https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/"
+      },
+      "specification": []
+    },
+    "line": {
+      "operation": "T-BRAKE-LINE",
+      "procedure": "T-BRAKE-LINE-P01",
+      "criterion": "T-BRAKE-LINE-I01",
+      "limitation": "Actual safe access, installed component and required qualified inspection of hidden sections and any needed hydraulic fitting evaluation.",
+      "access": "visual_only_or_simple_owner_check; not a safety certification",
+      "stop": "Wet brake fluid, deep pitting or damaged line; tow",
+      "primary": [],
+      "manual": {
+        "id": "T-OM",
+        "url": "https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/"
+      },
+      "specification": []
+    },
+    "cv-outer": {
+      "operation": "T-CV-BOOT",
+      "procedure": "T-CV-BOOT-P01",
+      "criterion": "T-CV-BOOT-I01",
+      "limitation": "Safe access to entire boot circumference including concealed inner surfaces.",
+      "access": "visual_only_or_simple_owner_check; not a safety certification",
+      "stop": "Torn boot, grease sling, clicking or vibration; prompt repair; stop if severe vibration/looseness",
+      "primary": [
+        "PR0418",
+        "PR0191",
+        "PR0192",
+        "PR0022",
+        "PR0195",
+        "PR0196"
+      ],
+      "manual": {
+        "id": "T-OM",
+        "url": "https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/"
+      },
+      "specification": []
+    },
+    "cv-inner": {
+      "operation": "T-CV-BOOT",
+      "procedure": "T-CV-BOOT-P01",
+      "criterion": "T-CV-BOOT-I01",
+      "limitation": "Safe access to entire boot circumference including concealed inner surfaces.",
+      "access": "visual_only_or_simple_owner_check; not a safety certification",
+      "stop": "Torn boot, grease sling, clicking or vibration; prompt repair; stop if severe vibration/looseness",
+      "primary": [
+        "PR0418",
+        "PR0191",
+        "PR0192",
+        "PR0022",
+        "PR0195",
+        "PR0196"
+      ],
+      "manual": {
+        "id": "T-OM",
+        "url": "https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/"
+      },
+      "specification": []
+    },
+    "ball": {
+      "operation": "T-BALL-JOINT",
+      "procedure": "T-BALL-JOINT-P01",
+      "criterion": "T-BALL-JOINT-I01",
+      "limitation": "Qualified safely supported loaded/strong movement test; actual jack/stands setup not approved for strong shaking or partly loaded test.",
+      "access": "visual_only_professional_for_loaded_test",
+      "stop": "Separation, obvious looseness or steering instability; tow/evaluate",
+      "primary": [
+        "PR0413",
+        "PR0185",
+        "PR0186",
+        "PR0187",
+        "PR0188"
+      ],
+      "manual": {
+        "id": "T-OM",
+        "url": "https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/"
+      },
+      "specification": []
+    },
+    "tie": {
+      "operation": "T-TIE-ROD",
+      "procedure": "T-TIE-ROD-P01",
+      "criterion": "T-TIE-ROD-I01",
+      "limitation": "Safe access to hidden steering components and qualified movement/looseness assessment where required.",
+      "access": "visual_only_or_simple_owner_check; not a safety certification",
+      "stop": "Loose joint, bent rod or steering instability; tow",
+      "primary": [
+        "PR0176",
+        "PR0177",
+        "PR0415",
+        "PR0178",
+        "PR0179",
+        "PR0182"
+      ],
+      "manual": {
+        "id": "T-OM",
+        "url": "https://www.carmanualsonline.info/toyota-camry-hybrid-2021-owners-manual-in-english/"
+      },
+      "specification": []
+    }
+  },
+  "crv": {
+    "pads": {
+      "operation": "H-PADS",
+      "procedure": "H-PADS-P01",
+      "criterion": "H-PADS-I01",
+      "limitation": "Actual assembly/fitment and safe access on vehicle; qualified technician for required inaccessible readings and formal brake measurement or mounting-bolt tightness check.",
+      "access": "visual_only_or_simple_owner_check; not a safety certification",
+      "stop": "Below service limit, metal contact, leaks or unsafe braking: do not drive until evaluated.",
+      "primary": [
+        "PR0389",
+        "PR0086",
+        "PR0085",
+        "PR0013",
+        "PR0078",
+        "PR0383",
+        "PR0440",
+        "PR0015",
+        "PR0016",
+        "PR0017",
+        "PR0018",
+        "PR0453"
+      ],
+      "manual": {
+        "id": "H-OM",
+        "url": "https://content.services.honda.com/rjanisis/pubs/OM/AH/ATLA2121OM/enu/ATLA2121OM.PDF"
+      },
+      "specification": [
+        {
+          "id": "H-PADS-SPEC-2",
+          "value": 1.6,
+          "unit": "mm",
+          "context": "friction material only",
+          "source_id": "H-OFFLINE-17537"
+        },
+        {
+          "id": "H-PADS-SPEC-4",
+          "value": 1.6,
+          "unit": "mm",
+          "context": "friction material only",
+          "source_id": "H-OFFLINE-17543"
+        }
+      ]
+    },
+    "rotor": {
+      "operation": "H-ROTORS",
+      "procedure": "H-ROTORS-P01",
+      "criterion": "H-ROTORS-I01",
+      "limitation": "Actual assembly/fitment and safe access on vehicle; qualified technician for required inaccessible readings and formal brake measurement or mounting-bolt tightness check.",
+      "access": "professional_for_pad_removal_and_runout",
+      "stop": "Cracks, severe loss of material, thickness below limit or braking vibration requiring evaluation",
+      "primary": [
+        "PR0389",
+        "PR0090",
+        "PR0091",
+        "PR0092",
+        "PR0093",
+        "PR0020",
+        "PR0094",
+        "PR0081",
+        "PR0385"
+      ],
+      "manual": {
+        "id": "H-OM",
+        "url": "https://content.services.honda.com/rjanisis/pubs/OM/AH/ATLA2121OM/enu/ATLA2121OM.PDF"
+      },
+      "specification": []
+    },
+    "caliper": {
+      "operation": "H-CALIPER",
+      "procedure": "H-CALIPER-P01",
+      "criterion": "H-CALIPER-I01",
+      "limitation": "Actual assembly/fitment and safe access on vehicle; qualified technician for required inaccessible readings and formal brake measurement or mounting-bolt tightness check.",
+      "access": "owner_external_visual; technician_if_abnormal",
+      "stop": "Brake fluid leakage, loose caliper, obvious mechanical damage or loss of braking: stop driving until evaluated.",
+      "primary": [
+        "PR0389",
+        "PR0104",
+        "PR0099",
+        "PR0100",
+        "PR0101",
+        "PR0102",
+        "PR0103",
+        "PR0453"
+      ],
+      "manual": {
+        "id": "H-OM",
+        "url": "https://content.services.honda.com/rjanisis/pubs/OM/AH/ATLA2121OM/enu/ATLA2121OM.PDF"
+      },
+      "specification": []
+    },
+    "hose": {
+      "operation": "H-BRAKE-HOSE",
+      "procedure": "H-BRAKE-HOSE-P01",
+      "criterion": "H-BRAKE-HOSE-I01",
+      "limitation": "Actual safe access, installed component and required qualified inspection of hidden sections and any needed hydraulic fitting evaluation.",
+      "access": "visual_only_or_simple_owner_check; not a safety certification",
+      "stop": "Bulging, wet brake fluid, exposed reinforcement or damaged fitting; tow",
+      "primary": [
+        "PR0423",
+        "PR0107",
+        "PR0108",
+        "PR0109",
+        "PR0110",
+        "PR0111"
+      ],
+      "manual": {
+        "id": "H-OM",
+        "url": "https://content.services.honda.com/rjanisis/pubs/OM/AH/ATLA2121OM/enu/ATLA2121OM.PDF"
+      },
+      "specification": []
+    },
+    "line": {
+      "operation": "H-BRAKE-LINE",
+      "procedure": "H-BRAKE-LINE-P01",
+      "criterion": "H-BRAKE-LINE-I01",
+      "limitation": "Actual safe access, installed component and required qualified inspection of hidden sections and any needed hydraulic fitting evaluation.",
+      "access": "visual_only_or_simple_owner_check; not a safety certification",
+      "stop": "Wet brake fluid, deep pitting or damaged line; tow",
+      "primary": [],
+      "manual": {
+        "id": "H-OM",
+        "url": "https://content.services.honda.com/rjanisis/pubs/OM/AH/ATLA2121OM/enu/ATLA2121OM.PDF"
+      },
+      "specification": []
+    },
+    "cv-outer": {
+      "operation": "H-CV-BOOT",
+      "procedure": "H-CV-BOOT-P01",
+      "criterion": "H-CV-BOOT-I01",
+      "limitation": "Safe access to entire boot circumference including concealed inner surfaces; qualified front joint manual movement check where needed.",
+      "access": "visual_only_professional_play_test",
+      "stop": "Torn boot, grease sling, clicking or vibration; prompt repair; stop if severe vibration/looseness",
+      "primary": [
+        "PR0419",
+        "PR0420",
+        "PR0452",
+        "PR0191",
+        "PR0192",
+        "PR0022",
+        "PR0195",
+        "PR0196"
+      ],
+      "manual": {
+        "id": "H-OM",
+        "url": "https://content.services.honda.com/rjanisis/pubs/OM/AH/ATLA2121OM/enu/ATLA2121OM.PDF"
+      },
+      "specification": []
+    },
+    "cv-inner": {
+      "operation": "H-CV-BOOT",
+      "procedure": "H-CV-BOOT-P01",
+      "criterion": "H-CV-BOOT-I01",
+      "limitation": "Safe access to entire boot circumference including concealed inner surfaces; qualified front joint manual movement check where needed.",
+      "access": "visual_only_professional_play_test",
+      "stop": "Torn boot, grease sling, clicking or vibration; prompt repair; stop if severe vibration/looseness",
+      "primary": [
+        "PR0419",
+        "PR0420",
+        "PR0452",
+        "PR0191",
+        "PR0192",
+        "PR0022",
+        "PR0195",
+        "PR0196"
+      ],
+      "manual": {
+        "id": "H-OM",
+        "url": "https://content.services.honda.com/rjanisis/pubs/OM/AH/ATLA2121OM/enu/ATLA2121OM.PDF"
+      },
+      "specification": []
+    },
+    "damper": {
+      "operation": "H-SUSPENSION-STRUT",
+      "procedure": "H-SUSPENSION-STRUT-P01",
+      "criterion": "H-SUSPENSION-STRUT-I01",
+      "limitation": "Safe access to all required mounts/fasteners/bushings and qualified tightness verification; formal diagnosis if abnormal. Removed-unit damper diagnostic only if fault suspected, not part of routine B.",
+      "access": "visual_only_professional_for_play",
+      "stop": "Broken spring near tire, bent arm, detached link or unsafe instability; stop/evaluate",
+      "primary": [
+        "PR0201",
+        "PR0202",
+        "PR0454",
+        "PR0219",
+        "PR0217",
+        "PR0218",
+        "PR0221"
+      ],
+      "manual": {
+        "id": "H-OM",
+        "url": "https://content.services.honda.com/rjanisis/pubs/OM/AH/ATLA2121OM/enu/ATLA2121OM.PDF"
+      },
+      "specification": []
+    },
+    "spring": {
+      "operation": "H-SUSPENSION-SPRING",
+      "procedure": "H-SUSPENSION-SPRING-P01",
+      "criterion": "H-SUSPENSION-SPRING-I01",
+      "limitation": "Safe access to all required mounts/fasteners/bushings and qualified tightness verification; formal diagnosis if abnormal.",
+      "access": "visual_only_professional_for_play",
+      "stop": "Broken or displaced spring near tire; no driving",
+      "primary": [],
+      "manual": {
+        "id": "H-OM",
+        "url": "https://content.services.honda.com/rjanisis/pubs/OM/AH/ATLA2121OM/enu/ATLA2121OM.PDF"
+      },
+      "specification": []
+    },
+    "arm": {
+      "operation": "H-SUSPENSION-ARM",
+      "procedure": "H-SUSPENSION-ARM-P01",
+      "criterion": "H-SUSPENSION-ARM-I01",
+      "limitation": "Safe access to all required mounts/fasteners/bushings and qualified tightness verification; formal diagnosis if abnormal.",
+      "access": "visual_only_professional_for_play",
+      "stop": "Broken spring near tire, bent arm, detached link or unsafe instability; stop/evaluate",
+      "primary": [
+        "PR0417",
+        "PR0202",
+        "PR0452",
+        "PR0204",
+        "PR0205",
+        "PR0206",
+        "PR0207"
+      ],
+      "manual": {
+        "id": "H-OM",
+        "url": "https://content.services.honda.com/rjanisis/pubs/OM/AH/ATLA2121OM/enu/ATLA2121OM.PDF"
+      },
+      "specification": []
+    },
+    "link": {
+      "operation": "H-SUSPENSION-LINK",
+      "procedure": "H-SUSPENSION-LINK-P01",
+      "criterion": "H-SUSPENSION-LINK-I01",
+      "limitation": "Safe access to all required mounts/fasteners/bushings and qualified tightness verification; formal diagnosis if abnormal.",
+      "access": "visual_only_professional_for_play",
+      "stop": "Broken spring near tire, bent arm, detached link or unsafe instability; stop/evaluate",
+      "primary": [
+        "PR0201",
+        "PR0202",
+        "PR0200",
+        "PR0210",
+        "PR0208",
+        "PR0209"
+      ],
+      "manual": {
+        "id": "H-OM",
+        "url": "https://content.services.honda.com/rjanisis/pubs/OM/AH/ATLA2121OM/enu/ATLA2121OM.PDF"
+      },
+      "specification": []
+    }
+  }
+}

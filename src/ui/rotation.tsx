@@ -101,7 +101,7 @@ export function RotationWorkspace({session,data,refresh,defer}:{session:Session;
   const history=session.work.rotation;
   const [demo,setDemo]=useState(false),[showSetup,setShowSetup]=useState(false);
   const guide=wheelGuide(id);
-  const plan=history?.plan??(data.setup?makePlan(id,data.setup,data.sessions):null);
+  const plan=history?.plan??(data.setup?makePlan(id,data.setup,data.sessions,data.entries):null);
   const route=plan&&pattern(id,plan.setup);
   const finished=session.status==='finished';
   const tools=['Floor jack','Jack stands','Wheel chocks','Torque wrench','Wheel nut socket','Tire pressure gauge'] as const;

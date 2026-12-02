@@ -11,7 +11,7 @@ import {request,type Overview,formatMiles} from './api';
 import {NumberField,Message} from './common';
 
 export type Screen='Garage'|'Service'|'History'|'Library'|'Inventory'|'Settings';
-export type Intent='schedule'|'milestone'|'oil'|'rotate'|'inspection'|'issues'|'specifications'|'shopping'|'past';
+export type Intent='schedule'|'milestone'|'oil'|'rotate'|'wheel-area'|'inspection'|'issues'|'specifications'|'shopping'|'past';
 type VehicleSummary={id:VehicleId;miles:number|null;drafts:number;findings:number;due:number;historyNeeded:number};
 function vehicleStatus(summary?:VehicleSummary){
   if(!summary)return null;
@@ -52,6 +52,7 @@ export function Dashboard({data,go,open,pick,refresh}:{data:Overview;go:(screen:
   const quick=[{name:'Oil change',icon:LocalGasStationOutlined,run:()=>go('Service','oil')},{name:'Inspect vehicle',icon:ChecklistOutlined,run:()=>go('Service','inspection'),hidden:action==='Start inspection'},
     {name:'Fluid specifications',icon:BuildOutlined,run:()=>go('Library','specifications')},{name:'Shopping list',icon:Inventory2Outlined,run:()=>go('Inventory','shopping')},
     {name:tireDraft?'Resume tire inspection':'Inspect tires',icon:ChecklistOutlined,disabled:startTires.isPending,hidden:!!tireDraft&&tireDraft.id===draft?.id,run:()=>tireDraft?open(tireDraft):startTires.mutate(undefined,{onSuccess:open})},
+    {name:'Inspect wheel area',icon:ChecklistOutlined,run:()=>go('Service','wheel-area')},
     {name:'Rotate tires',icon:DirectionsCarFilledOutlined,run:()=>go('Service','rotate')}];
   return <Box className="vehicle-home">
     <Typography component="h1" variant="h5" mb={1.5}>Garage</Typography>

@@ -7,11 +7,11 @@ import { cornerNames, corners, type Corner } from '../domain/rotation';
 
 type Props={
   vehicle:VehicleId; active?:Corner; onPick?:(c:Corner)=>void;
-  statuses?:Partial<Record<Corner,string>>; route?:Record<Corner,Corner>|null; movement?:Corner;
+  statuses?:Partial<Record<Corner,string>>; route?:Record<Corner,Corner>|null; movement?:Corner;disabledCorners?:Corner[];
 };
 const points:Record<Corner,readonly [number,number]>={LF:[49,67],RF:[271,67],LR:[49,164],RR:[271,164]};
 
-export function WheelMap({vehicle,active,onPick,statuses,route,movement}:Props){
+export function WheelMap({vehicle,active,onPick,statuses,route,movement,disabledCorners}:Props){
   const marker=useId();
   const sedan=vehicle==='camry';
   const routes=route?(movement?[movement]:corners):[];
@@ -47,7 +47,7 @@ export function WheelMap({vehicle,active,onPick,statuses,route,movement}:Props){
       const [x,y]=points[c], status=statuses?.[c];
       const position={position:'absolute' as const,left:x/3.2+'%',top:y/2.05+'%',transform:'translate(-50%, -50%)',width:{xs:84,sm:105},height:48,
         display:'flex',flexDirection:'column' as const,justifyContent:'center',gap:.25,px:.25,lineHeight:1.12,whiteSpace:'nowrap' as const,fontWeight:750,textAlign:'center' as const};
-      return onPick?<Button key={c} onClick={()=>onPick(c)} aria-label={cornerNames[c]+(status?', '+status:'')} aria-pressed={c===active}
+      return onPick?<Button key={c} disabled={disabledCorners?.includes(c)} onClick={()=>onPick(c)} aria-label={cornerNames[c]+(status?', '+status:'')} aria-pressed={c===active}
         variant={c===active?'contained':'outlined'} sx={{...position,bgcolor:c===active?'primary.main':'background.paper',borderColor:'primary.main',fontSize:13}}>
         <span>{cornerNames[c]}</span>{status&&<Typography component="span" sx={{fontSize:10,lineHeight:1,fontWeight:650}}>{status}</Typography>}
       </Button>:<Box key={c} sx={{...position,backgroundColor:'background.paper',border:1,borderColor:'divider',borderRadius:1.5,fontSize:13}}>{cornerNames[c]}</Box>;

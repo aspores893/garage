@@ -1,3 +1,4 @@
+import {wheelPart} from '@/domain/wheel-area';
 import {inputError} from '../../../domain/input-errors';
 import { NextResponse, type NextRequest } from 'next/server';
 import { and,eq,sql } from 'drizzle-orm';
@@ -77,7 +78,7 @@ async function dispatch(request:NextRequest,{params}:Context){
     const limit=z.coerce.number().int().min(1).max(50).default(50).parse(request.nextUrl.searchParams.get('limit')??undefined);
     const task=values('task');
     const step=values('step');
-    const instance=(task==='rotate'&&step==='rotation-map'||task==='tires'&&step==='grounded-tire')?z.string().min(1).max(90).optional().parse(request.nextUrl.searchParams.get('instance')??undefined):undefined;
+    const instance=(task==='rotate'&&step==='rotation-map'||task==='tires'&&step==='grounded-tire'||wheelPart(step))?z.string().min(1).max(90).optional().parse(request.nextUrl.searchParams.get('instance')??undefined):undefined;
     return json(await priorPhotos(vid,task,step,values('position'),offset,limit,instance));
   }
   if(kind==='sessions' && !sub && method==='POST'){

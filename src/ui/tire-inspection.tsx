@@ -85,9 +85,9 @@ type Props={
   go:(pos:Corner)=>void; readOnly:boolean; update:(patch:Partial<Result>)=>void; save:()=>void;
   phase:TirePhase;setPhase:(phase:TirePhase)=>void;
   finding?:()=>void;findingPending:boolean;findingError:unknown;
-  isLast:boolean; flush:()=>Promise<boolean>; refresh:()=>Promise<unknown>;
+  isLast:boolean;nextAtSameCorner:boolean; flush:()=>Promise<boolean>; refresh:()=>Promise<unknown>;
 };
-export function TireInspectionWorkspace({session,data,corner,result,photos,go,readOnly,update,save,isLast,flush,refresh,phase,setPhase,finding,findingPending,findingError}:Props){
+export function TireInspectionWorkspace({session,data,corner,result,photos,go,readOnly,update,save,isLast,nextAtSameCorner,flush,refresh,phase,setPhase,finding,findingPending,findingError}:Props){
   const id=session.vehicleId, guide=wheelGuide(id), target=tireTarget(session,corner);
   const phaseId=useId();
   const stepContent=useRef<HTMLDivElement>(null);
@@ -115,7 +115,7 @@ export function TireInspectionWorkspace({session,data,corner,result,photos,go,re
       .map(c=>({row,corner:c,result:row.work.results[key(c)]}))).at(0);
   const tool=active==='tread'?'Tread-depth gauge':active==='pressure'?'Tire pressure gauge':null;
   const missingTool=tool&&data.equipment.length>0&&!data.equipment.some(item=>item.name===tool);
-  const actionLabel=nextPhase?'Next':isLast?'Save and review':'Save corner';
+  const actionLabel=nextPhase?'Next':isLast?'Save and review':nextAtSameCorner?'Save and next':'Save corner';
   const comparison=<TireComparisons session={session} corner={corner} instance={currentInstance}/>;
   function reading(name:string,value:number|null){
     const readings={...result.readings};

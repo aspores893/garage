@@ -1,9 +1,10 @@
 import { and,eq,sql } from 'drizzle-orm';
 import { db } from './db';
 import { entries,media,sessions,stockMovements } from './schema';
-import { RequestError } from './store';
+import { currentTireSet,lockWheelSetup,RequestError } from './store';
 import { catalog } from '../content/catalog';
 import { parseMinder } from '../domain/schedule';
+import {roadPositions,wheelPart,wheelPartPositions,wheelResearch} from '../domain/wheel-area';
 import { entry,type Entry,type VehicleId } from '../domain/model';
 
 export async function saveEntry(input:Entry){
@@ -11,25 +12,45 @@ export async function saveEntry(input:Entry){
     if(input.vehicleId!=='crv'||(input.quantity!==null&&(!Number.isInteger(input.quantity)||input.quantity>100)))throw new RequestError('Enter a valid Honda observation.');
     parseMinder(input.title);
   }
-  if(input.kind==='replacement' && !catalog[input.vehicleId][input.component]?.steps.some(step=>step.positions.includes(input.position)))throw new RequestError('Choose a valid replacement component and position.');
+  const part=wheelPart(input.component);
+  const wheelReplacement=input.kind==='replacement'&&(!!part||input.component==='tires');
   return db().transaction(async tx=>{
     for(const id of [...new Set([input.linkedSessionId,input.resolutionSessionId].filter((id):id is string=>!!id))].sort()){
       const [linked]=await tx.select({status:sessions.status}).from(sessions).where(and(eq(sessions.id,id),eq(sessions.vehicleId,input.vehicleId))).for('update');
       if(!linked||id===input.resolutionSessionId&&linked.status!=='finished')throw new RequestError('Choose a service record belonging to this vehicle. Resolution requires finished service.');
     }
+    if(wheelReplacement)await lockWheelSetup(tx,input.vehicleId);
     const [existing]=await tx.select().from(entries).where(eq(entries.id,input.id)).for('update');
     if(existing){
       if(existing.vehicleId!==input.vehicleId || existing.kind!==input.kind || existing.revision!==input.revision)throw new RequestError('This record changed. Reload and try again.',409);
+      if(existing.kind==='replacement'&&(existing.data.component!==input.component||existing.data.position!==input.position||existing.data.date!==input.date||
+        existing.data.tireSetId!==input.tireSetId||existing.data.recordedAt!==input.recordedAt))
+        throw new RequestError('The component, position and date are fixed for a replacement record.');
       const revised={...input,revision:input.revision+1};
       await tx.update(entries).set({data:revised,revision:revised.revision}).where(eq(entries.id,input.id));
       return revised;
     }
+    if(input.kind==='replacement'){
+      const validPart=part&&wheelResearch(input.vehicleId,part)&&wheelPartPositions(input.vehicleId,part).includes(input.position);
+      if(!validPart&&!catalog[input.vehicleId][input.component]?.steps.some(step=>step.positions.includes(input.position)))
+        throw new RequestError('Choose a valid replacement component and position.');
+    }
     if(input.revision!==0)throw new RequestError('Record no longer exists.',409);
+    if(input.tireSetId||input.recordedAt)throw new RequestError('The server assigns replacement identity.');
+    if(wheelReplacement){
+      input={...input,recordedAt:new Date().toISOString()};
+      if(input.component==='tires'){
+        if(!roadPositions.includes(input.position))throw new RequestError('Use a physical road wheel position.');
+        const setup=await currentTireSet(tx,input.vehicleId);
+        if(setup.installedDate&&input.date<setup.installedDate)throw new RequestError('This replacement predates the current tire set.');
+        input={...input,tireSetId:setup.setId};
+      }
+    }
     await tx.insert(entries).values({id:input.id,vehicleId:input.vehicleId,kind:input.kind,data:input});
     if(input.kind==='issue'&&input.linkedSessionId){
       await tx.update(media).set({data:sql`jsonb_set(${media.data}, '{evidence,findingId}', to_jsonb(${input.id}::text))`})
         .where(and(eq(media.sessionId,input.linkedSessionId),eq(media.vehicleId,input.vehicleId),
-          eq(media.task,input.component),eq(media.position,input.position),sql`${media.data}->'evidence'->>'resultKey' is not null`,
+          part?sql`${media.data}->>'component'=${input.component}`:eq(media.task,input.component),eq(media.position,input.position),sql`${media.data}->'evidence'->>'resultKey' is not null`,
           sql`${media.data}->'evidence'->>'findingId' is null`));
     }
     return input;

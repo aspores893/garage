@@ -23,6 +23,11 @@ export const equipment=z.array(z.object({name:z.enum(equipmentNames),quantity:z.
 export type Equipment=z.infer<typeof equipment>;
 export type SettingsBundle={setup:InstalledSetup|null;setupRevision:number;equipment:Equipment;equipmentRevision:number};
 const cornersSchema=z.enum(corners);
+export const documentedTireMove=z.object({
+  destinations:z.record(cornersSchema,cornersSchema),reference:z.string().trim().min(1).max(500),
+}).refine(move=>new Set(Object.values(move.destinations)).size===4&&corners.some(corner=>move.destinations[corner]!==corner),
+  'Enter a different set of starting and installed positions with one tire at every corner.');
+
 export const rotationPlan=z.object({setup:installedSetup,vehicle:z.enum(['camry','crv']),tires:z.record(cornersSchema,z.string().max(90)),previous:z.uuid().nullable(),baseline:z.uuid().optional()});
 export type RotationPlan=z.infer<typeof rotationPlan>;
 export const rotationRecord=z.object({plan:rotationPlan,stages:z.record(cornersSchema,z.number().int().min(0).max(4)),grounded:z.boolean(),tpms:z.boolean(),
@@ -39,8 +44,10 @@ export function rotationReady(kit:Equipment){
   const owns=(name:Equipment[number]['name'],quantity:number)=>kit.some(item=>item.name===name&&item.quantity>=quantity);
   return owns('Floor jack',1)&&owns('Jack stands',4)&&owns('Torque wrench',1)&&owns('Wheel nut socket',1)&&owns('Wheel chocks',2);
 }
-type RotationHistory={id:string;status:string;work:{date:string;rotation?:RotationRecord;taskStates:Record<string,string>}};
-export function makePlan(vehicle:'camry'|'crv',setup:InstalledSetup,history:RotationHistory[]):RotationPlan{
+type RotationHistory={id:string;status:string;updatedAt?:string;work:{date:string;rotation?:RotationRecord;
+  tireMove?:z.infer<typeof documentedTireMove>;tireMoveSet?:string;rotationLoggedAt?:string;taskStates:Record<string,string>}};
+type TireReplacement={id:string;component:string;position:string;date:string;tireSetId?:string;recordedAt?:string};
+function legacyPlan(vehicle:'camry'|'crv',setup:InstalledSetup,history:RotationHistory[]):RotationPlan{
   const completedWork=history.filter(row=>row.status==='finished'&&row.work.taskStates.rotate==='done'&&row.work.date>=setup.installedDate);
   const untracked=completedWork.filter(row=>!row.work.rotation)
     .sort((a,b)=>b.work.date.localeCompare(a.work.date)||b.id.localeCompare(a.id))[0];
@@ -56,6 +63,37 @@ export function makePlan(vehicle:'camry'|'crv',setup:InstalledSetup,history:Rota
   }
   if(corners.some(c=>!tires[c]))for(const origin of corners)tires[origin]=[setup.setId,untracked?.id,origin].filter(Boolean).join('/');
   return {vehicle,setup,tires,previous:prior?.id??null,...untracked&&{baseline:untracked.id}};
+}
+export function makePlan(vehicle:'camry'|'crv',setup:InstalledSetup,history:RotationHistory[],changes:TireReplacement[]=[],asOf='9999-12-31'):RotationPlan{
+  const rotations=history.filter(row=>row.status==='finished'&&row.work.taskStates.rotate==='done'&&row.work.date>=setup.installedDate&&row.work.date<=asOf&&
+    (!row.work.tireMove||row.work.tireMoveSet===setup.setId));
+  const changesForSet=changes.filter(row=>row.component==='tires'&&row.tireSetId===setup.setId&&row.date>=setup.installedDate&&row.date<=asOf);
+  if(!changesForSet.length&&!rotations.some(row=>row.work.tireMove))return legacyPlan(vehicle,setup,rotations);
+  const events=[
+    ...rotations.map(row=>({key:[row.work.date,row.work.rotationLoggedAt??row.updatedAt??'',row.id].join('/'),row,change:undefined})),
+    ...changesForSet.map(change=>({key:[change.date,change.recordedAt??'',change.id].join('/'),row:undefined,change})),
+  ].sort((a,b)=>a.key.localeCompare(b.key));
+  const first=events.findIndex(event=>event.change||event.row?.work.tireMove);
+  const plan=legacyPlan(vehicle,setup,events.slice(0,first).flatMap(event=>event.row?[event.row]:[]));
+  for(const {row,change} of events.slice(first)){
+    if(change){
+      const corner=corners.find(at=>cornerNames[at]===change.position);
+      if(corner)plan.tires[corner]=change.id;
+    }else if(row?.work.tireMove){
+      const before={...plan.tires};
+      for(const corner of corners)plan.tires[row.work.tireMove.destinations[corner]]=before[corner];
+      plan.previous=row.id;
+    }else if(row?.work.rotation?.plan.setup.setId===setup.setId){
+      const route=pattern(vehicle,row.work.rotation.plan.setup);
+      if(route)for(const corner of corners)plan.tires[route[corner]]=row.work.rotation.plan.tires[corner];
+      plan.previous=row.id;
+    }else if(row&&!row.work.rotation){
+      for(const corner of corners)plan.tires[corner]=[setup.setId,row.id,corner].join('/');
+      plan.previous=null;
+      plan.baseline=row.id;
+    }
+  }
+  return plan;
 }
 export function rotationComplete(record:RotationRecord){return corners.every(c=>record.stages[c]===4)&&record.grounded&&record.tpms;}
 export function rotationError(record:RotationRecord):string|null{

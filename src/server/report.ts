@@ -68,6 +68,13 @@ export async function renderReport(input:Report){
   para(profiles[vehicle.id].name,15,bold);
   if(vehicle.vin)para(`VIN ${vehicle.vin}`);
   para(`${session.work.date}    |    ${session.work.odometer===null?'Odometer not recorded':session.work.odometer.toLocaleString('en-US')+' mi'}    |    ${session.work.performedBy}${session.work.code?'    |    Code '+session.work.code:''}`,11,regular,inks.muted);
+  if(session.work.wheelReport)para('Shop report '+session.work.wheelReport,9);
+  if(session.work.tireMove){
+    heading('Documented tire positions');
+    for(const [from,to] of Object.entries(session.work.tireMove.destinations))
+      para(`${positionLabel(from)} to ${positionLabel(to)}`,9);
+    para(session.work.tireMove.reference,9,regular,inks.muted);
+  }
   if(session.status==='draft')para('In progress',10,bold,inks.muted);
   if(rows.length){
     y-=10;

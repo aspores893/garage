@@ -1,3 +1,4 @@
+import {areaSteps,groundedPrep,wheelPart,wheelParts} from '../domain/wheel-area';
 import {wheelGuide,supportBlock} from './wheels';
 import {tireStep} from '../domain/tire-inspection';
 import { procedure, type Procedure, type Step, type VehicleId } from '../domain/model';
@@ -114,6 +115,18 @@ function tailor(def:Def, id:VehicleId):Procedure {
     ];
   }
   if (id==='camry' && def.id==='brakes') shaped.specs=[{text:'Pad wear limit 1.0 mm (0.04 in); use actual friction material thickness.',section:'p. 561 / Brakes',source:'O'}];
+  const area=areaSteps(id,def.id);
+  if(area){
+    shaped.steps=area;
+    shaped.prep=[groundedPrep];
+    shaped.tools=['Flashlight'];
+    shaped.minutes=null;
+    shaped.stop=[...new Set(area.flatMap(step=>{
+      const component=wheelPart(step.id);
+      const stop=component&&wheelParts[component].stop;
+      return stop?[stop]:[];
+    }))].join(' ')||base.stop;
+  }
   const {operations,torque,torqueLbFt,treadLimit}=wheelGuide(id);
   const ownerSource=id==='camry'?'O':'H';
   if (def.id==='tires') {

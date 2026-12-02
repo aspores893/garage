@@ -13,6 +13,8 @@ import {cornerAt,tireCondition,tireStep} from '../domain/tire-inspection';
 import {incompleteInspection} from '../domain/walkthrough';
 import {wheelDemoEnabled} from './wheel-demo';
 import {settings} from './schema';
+import {wheelPart,wheelResultError} from '../domain/wheel-area';
+import {componentSnapshot,replacements,wheelObservationDate} from './component-history';
 import { entries, media, reports, sessionAudit, sessions, stockMovements, vehicles } from './schema';
 
 export class RequestError extends Error {
@@ -57,7 +59,7 @@ export async function getFleet(){
 }
 export const createTask=z.object({id:z.string().min(1).max(100),title:z.string().trim().min(1).max(160).optional(),reason:z.string().max(1000),milestone:z.number().int().positive().nullable()});
 export async function createSession(id:string,vehicleId:VehicleId,tasks:z.infer<typeof createTask>[],work:Work,historical:boolean){
-  if(work.rotation||work.inspectionSet||Object.keys(work.results).length||Object.keys(work.taskStates).length||work.resets.length)throw new RequestError('Start with an empty work record.');
+  if(work.rotation||work.inspectionSet||work.componentInstances||work.tireMoveSet||work.rotationLoggedAt||Object.keys(work.results).length||Object.keys(work.taskStates).length||work.resets.length)throw new RequestError('Start with an empty work record.');
   if(new Set(tasks.map(task=>task.id)).size!==tasks.length)throw new RequestError('Duplicate service task.');
   const selected=arrange(tasks.map(item=>{
     const standard=catalog[vehicleId][item.id];
@@ -67,19 +69,34 @@ export async function createSession(id:string,vehicleId:VehicleId,tasks:z.infer<
     if(historical&&procedure.id==='rotate')procedure={...procedure,steps:procedure.steps.map(step=>({...step,id:'historical-rotation',label:'Previously performed rotation'}))};
     return {procedure,reason:item.reason,milestone:item.milestone};
   }));
+  const hasArea=selected.some(row=>row.procedure.steps.some(step=>wheelPart(step.id)));
+  const logsRotation=historical&&selected.some(({procedure})=>procedure.id==='rotate');
+  if(work.tireMove&&!logsRotation)throw new RequestError('Record documented movements with a completed historical rotation.');
+  if(work.wheelAccess==='shop-report'&&(!hasArea||historical||!work.wheelReport||!['Dealership','Independent shop'].includes(work.performedBy)))
+    throw new RequestError('Enter a shop and report reference for the documented inspection.');
+  if(work.wheelReport&&work.wheelAccess!=='shop-report')throw new RequestError('A report reference belongs to a shop inspection.');
   const fresh = session.parse({id,vehicleId,revision:0,status:historical?'finished':'draft',version:contentVersion,tasks:selected,work,updatedAt:new Date().toISOString()});
   if(historical){
     for(const {procedure} of selected)if(procedure.action!=='inspect' && procedure.action!=='reset')fresh.work.taskStates[procedure.id]='done';
   }
   validateWork(fresh,fresh.work);
   return db().transaction(async tx=>{
-    if(historical&&selected.some(({procedure})=>procedure.id==='rotate'))await lockWheelSetup(tx,vehicleId);
-    if(selected.some(({procedure})=>procedure.steps.some(step=>step.id===tireStep))){
-      await lockWheelSetup(tx,vehicleId);
-      const configuration=await getSetup(vehicleId,tx);
-      const setup=configuration.setup??blankSetup();
-      if(!configuration.setup)await tx.insert(settings).values({scope:vehicleId,revision:1,data:setup});
-      fresh.work.inspectionSet=await inspectionSnapshot(tx,vehicleId,setup);
+    const hasTires=selected.some(({procedure})=>procedure.steps.some(step=>step.id===tireStep));
+    if(logsRotation||hasTires||hasArea)await lockWheelSetup(tx,vehicleId);
+    if(hasTires||work.tireMove){
+      const setup=await currentTireSet(tx,vehicleId);
+      if(work.tireMove){
+        if(setup.installedDate&&work.date<setup.installedDate)throw new RequestError('The documented rotation predates the current tire set.');
+        fresh.work.tireMoveSet=setup.setId;
+      }
+      if(hasTires&&setup.installedDate&&work.date<setup.installedDate)
+        throw new RequestError('This inspection predates the saved tire set. Remove tires to record fixed components from that date.');
+      if(hasTires)fresh.work.inspectionSet=await inspectionSnapshot(tx,vehicleId,setup,work.date);
+    }
+    if(logsRotation)fresh.work.rotationLoggedAt=new Date().toISOString();
+    if(hasArea){
+      fresh.work.componentInstances=await componentSnapshot(tx,vehicleId,selected,work.date);
+      fresh.work.wheelAccess=work.wheelAccess??'grounded';
     }
     const [row]=await tx.insert(sessions).values(fresh).onConflictDoNothing().returning();
     if(row){
@@ -99,12 +116,12 @@ function validateWork(existing:Session,work:Work){
   const allowed=existing.vehicleId==='crv'?resettable(work.code,work.taskStates):work.taskStates.reset==='done'?['scheduled']:[];
   if(work.resets.some(value=>!allowed.includes(value)))throw new RequestError('Finish the service for a reminder before recording its reset.');
   const fields=new Map(existing.tasks.flatMap(({procedure})=>procedure.steps.flatMap(step=>step.positions.map(position=>[resultKey(procedure.id,step.id,position),{step,position}] as const))));
-  const tires=known.get('tires');
-  const tireState=work.taskStates.tires;
-  if(tires&&tires.steps.some(step=>step.id===tireStep)&&(tireState==='done'||tireState==='skipped')){
-    const results=tires.steps.flatMap(step=>step.positions.map(position=>work.results[resultKey(tires.id,step.id,position)]));
-    if(results.some(result=>!result?.done)||results.some(result=>incompleteInspection(tireStep,result))!==(tireState==='skipped'))
-      throw new RequestError('Record every corner and leave missing tire checks uninspected.');
+  for(const item of known.values()){
+    const state=work.taskStates[item.id];
+    if(!item.steps.some(step=>step.id===tireStep||wheelPart(step.id))||(state!=='done'&&state!=='skipped'))continue;
+    const checks=item.steps.flatMap(step=>step.positions.map(position=>({step,result:work.results[resultKey(item.id,step.id,position)]})));
+    if(checks.some(({result})=>!result?.done)||checks.some(({step,result})=>incompleteInspection(step,result))!==(state==='skipped'))
+      throw new RequestError(item.id==='tires'?'Record every corner and leave missing tire checks uninspected.':'Record every position and leave missing wheel checks uninspected.');
   }
   for(const [key,value] of Object.entries(work.results)){
     const fieldAt=fields.get(key);
@@ -122,19 +139,28 @@ function validateWork(existing:Session,work:Work){
       if(value.status!==tireCondition(existing.vehicleId,value,target))throw new RequestError('Tire condition must match the observations and readings.');
       if(value.readings.after!==undefined&&value.readings.psi===undefined)throw new RequestError('Enter the initial cold pressure before recording an adjustment.');
     }else if(value.tireCoverage)throw new RequestError('Tire coverage belongs to a grounded tire inspection.');
-    if(value.done && value.status!=='gray' && value.status!=='na'){
+    const wheelError=wheelResultError(existing.vehicleId,step,position,value,work.wheelAccess??'grounded');
+    if(wheelError)throw new RequestError(wheelError);
+    if(!wheelPart(step.id)&&value.done && value.status!=='gray' && value.status!=='na'){
       const missing=step.measures.filter(field=>field.required&&!Object.hasOwn(value.readings,field.id));
       if(missing.length)throw new RequestError(`Record ${missing.map(field=>field.label).join(', ')} before completing this inspection location.`);
     }
   }
 }
 type Transaction=Parameters<Parameters<ReturnType<typeof db>['transaction']>[0]>[0];
-async function lockWheelSetup(tx:Transaction,id:VehicleId){
+export async function lockWheelSetup(tx:Transaction,id:VehicleId){
   await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${'setup/'+id}))`);
 }
-async function inspectionSnapshot(tx:Transaction,id:VehicleId,setup:NonNullable<Awaited<ReturnType<typeof getSetup>>['setup']>){
+export async function currentTireSet(tx:Transaction,id:VehicleId){
+  const {setup}=await getSetup(id,tx);
+  if(setup)return setup;
+  const initial=blankSetup();
+  await tx.insert(settings).values({scope:id,revision:1,data:initial});
+  return initial;
+}
+export async function inspectionSnapshot(tx:Transaction,id:VehicleId,setup:NonNullable<Awaited<ReturnType<typeof getSetup>>['setup']>,date:string){
   const history=await tx.select().from(sessions).where(eq(sessions.vehicleId,id));
-  const {tires,previous,baseline}=makePlan(id,setup,history);
+  const {tires,previous,baseline}=makePlan(id,setup,history,await replacements(tx,id,date),date);
   return {setId:setup.setId,frontPsi:setup.frontPsi,rearPsi:setup.rearPsi,tires,previous,...baseline&&{baseline}};
 }
 async function updateMileage(tx:Transaction,id:VehicleId,work:Work){
@@ -151,6 +177,14 @@ export async function saveSession(id:string,vehicleId:VehicleId,revision:number,
     if(revision!==current.revision)throw new RequestError('This session changed in another tab. Review the saved version before replacing it.',409);
     if(current.status==='finished' && !correct)throw new RequestError('Open this service record and choose Correct record to make a change.',409);
     if(!isDeepStrictEqual(current.work.inspectionSet,work.inspectionSet))throw new RequestError('The starting tire set is fixed for this inspection.');
+    if(!isDeepStrictEqual(current.work.componentInstances,work.componentInstances)||current.work.wheelAccess!==work.wheelAccess||
+      current.work.wheelReport!==work.wheelReport||!isDeepStrictEqual(current.work.tireMove,work.tireMove)||
+      current.work.tireMoveSet!==work.tireMoveSet||current.work.rotationLoggedAt!==work.rotationLoggedAt)
+      throw new RequestError('The wheel access, component identities and documented moves are fixed for this record.');
+    if(work.wheelAccess==='shop-report'&&work.performedBy!==current.work.performedBy)
+      throw new RequestError('The performing shop is fixed for this inspection.');
+    if(current.status==='finished'&&(current.work.rotationLoggedAt||current.work.componentInstances)&&work.date!==current.work.date)
+      throw new RequestError('The date is fixed for completed wheel records.');
     validateWork(current,work);
     const spatial=current.tasks.some(t=>t.procedure.steps.some(s=>s.id==='rotation-map'));
     if(!isDeepStrictEqual(current.work.rotation,work.rotation)||
@@ -160,11 +194,20 @@ export async function saveSession(id:string,vehicleId:VehicleId,revision:number,
     if(spatial&&current.status==='finished'&&work.taskStates.rotate!==current.work.taskStates.rotate)throw new RequestError('Wheel positions are fixed after a rotation is finished.');
     const tireResults=(value:Work)=>Object.fromEntries(Object.entries(value.results).filter(([key])=>key.startsWith('tires/'+tireStep+'/')));
     if(current.status==='finished'&&!isDeepStrictEqual(tireResults(current.work),tireResults(work)))throw new RequestError('Completed tire observations are archived. Start a new inspection to record new observations.');
+    const areaResults=(value:Work)=>Object.fromEntries(Object.entries(value.results).filter(([key])=>wheelPart(key.split('/')[1])));
+    const changedArea=!isDeepStrictEqual(areaResults(current.work),areaResults(work));
+    if(current.status==='finished'&&changedArea)throw new RequestError('Completed wheel observations are archived.');
+    if(work.componentInstances&&current.status==='draft'&&(changedArea||finish&&current.tasks.some(({procedure})=>
+      procedure.steps.some(step=>wheelPart(step.id))&&work.taskStates[procedure.id]!=='deferred'))){
+      await lockWheelSetup(tx,vehicleId);
+      const currentComponents=await componentSnapshot(tx,vehicleId,current.tasks,wheelObservationDate(work));
+      if(!isDeepStrictEqual(currentComponents,work.componentInstances))throw new RequestError('A component was replaced since this inspection began. Defer the affected work and start a new inspection.',409);
+    }
     if(work.inspectionSet&&current.status==='draft'&&
       (!isDeepStrictEqual(tireResults(current.work),tireResults(work))||finish&&work.taskStates.tires!=='deferred')){
       await lockWheelSetup(tx,vehicleId);
       const {setup}=await getSetup(vehicleId,tx);
-      const latest=setup&&await inspectionSnapshot(tx,vehicleId,setup);
+      const latest=setup&&await inspectionSnapshot(tx,vehicleId,setup,wheelObservationDate(work));
       if(!latest||latest.setId!==work.inspectionSet.setId||!isDeepStrictEqual(latest.tires,work.inspectionSet.tires))throw new RequestError('Tire positions changed since this inspection began. Defer this task and open a new inspection.',409);
     }
     if((finish||current.status==='finished'&&current.work.odometer!==null)&&work.odometer===null)throw new RequestError('Enter the actual mileage before finishing.');
@@ -175,7 +218,7 @@ export async function saveSession(id:string,vehicleId:VehicleId,revision:number,
       if(state!=='done'&&state!=='skipped')continue;
       const results=procedure.steps.flatMap(step=>step.positions.map(position=>({step,result:work.results[resultKey(procedure.id,step.id,position)]})));
       if(results.some(({result})=>!result?.done))throw new RequestError(`Record every required step for ${procedure.title} before finishing.`);
-      const incomplete=results.some(({step,result})=>result&&incompleteInspection(step.id,result));
+      const incomplete=results.some(({step,result})=>result&&incompleteInspection(step,result));
       if(state==='done'&&procedure.action==='inspect'&&incomplete)throw new RequestError(`Record or explicitly leave inaccessible positions uninspected for ${procedure.title}.`);
       if(state==='skipped'&&(procedure.action!=='inspect'||!incomplete))throw new RequestError('Skipped work must include an explicitly uninspected or inapplicable position. Use Defer for work left for later.');
     }

@@ -16,7 +16,9 @@ import { GuideVisuals,ProcedureDetails } from './planner';
 import { reportRows } from '../server/report-rows';
 import {RotationWorkspace} from './rotation';
 import {TireInspectionWorkspace} from './tire-inspection';
-import {cornerAt,tireCondition,tireStep,tireTarget} from '../domain/tire-inspection';
+import {WheelAreaWorkspace} from './wheel-area';
+import {wheelCondition,wheelInstance,wheelPart} from '../domain/wheel-area';
+import {cornerAt,tireCondition,tireInstance,tireStep,tireTarget} from '../domain/tire-inspection';
 import {positionLabel,workStatus} from '../domain/labels';
 import {corners,cornerNames,pattern} from '../domain/rotation';
 
@@ -83,6 +85,10 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
   const selectedKey=current.key;
   const spatial=current.step.id==='rotation-map';
   const tireCorner=current.step.id===tireStep?cornerAt(current.position):undefined;
+  const component=wheelPart(current.step.id);
+  const findingComponent=component?current.step.id:current.procedure.id;
+  const following=steps.findIndex((item,i)=>i>index&&model.work.taskStates[item.procedure.id]!=='deferred');
+  const destination=following<0?index:following;
   const found=model.work.results[selectedKey]??emptyResult();
   const guide=fieldGuide(model.vehicleId,current.procedure);
   const resolved=model.tasks.filter(({procedure})=>['done','skipped','deferred'].includes(model.work.taskStates[procedure.id])).length;
@@ -94,7 +100,14 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
   const conditionSelected=Object.hasOwn(model.work.results,selectedKey) && (found.status!=='gray'||found.done);
   const hasWheelMap=['Left front','Right front','Left rear','Right rear'].includes(current.position);
   const requiredMeasurementsComplete=current.step.measures.filter(metric=>metric.required).every(metric=>Object.hasOwn(found.readings,metric.id));
-  const existingFinding=entries.some(row=>row.kind==='issue'&&row.state!=='Resolved'&&row.component===current.procedure.id&&row.position===current.position);
+  const instance=component?wheelInstance(model,component,current.position):tireCorner?tireInstance(model,current.position):undefined;
+  const existingFinding=entries.some(row=>{
+    if(row.kind!=='issue'||row.state==='Resolved'||row.component!==findingComponent)return false;
+    if(!instance)return row.position===current.position;
+    const observed=row.linkedSessionId===model.id?model:history.find(item=>item.id===row.linkedSessionId);
+    if(!observed)return false;
+    return instance===(component?wheelInstance(observed,component,row.position):tireInstance(observed,row.position));
+  });
   const repeatedPosition=steps.slice(0,index).some(row=>row.procedure.id===current.procedure.id&&row.step.id===current.step.id);
   const concerningReading=current.step.measures.some(metric=>{
     const value=found.readings[metric.id];
@@ -106,8 +119,8 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
   const previousResult=previous?.work.results[selectedKey];
   const createFinding=useMutation({mutationFn:async()=>{
     if(!await flush())throw new Error('Save this inspection before adding a finding.');
-    const row=entry.parse({id:crypto.randomUUID(),vehicleId:model.vehicleId,kind:'issue',title:[current.procedure.id==='cv'?'CV boot':current.procedure.id==='tires'?'Tire':current.procedure.id==='brakes'?'Brake inspection':current.step.label,positionLabel(current.position)].filter(Boolean).join(' — '),date:model.work.date,
-      odometer:model.work.odometer,notes:[found.notes,found.followUp].filter(Boolean).join('\n'),state:found.status==='red'?'Open':'Monitor',component:current.procedure.id,
+    const row=entry.parse({id:crypto.randomUUID(),vehicleId:model.vehicleId,kind:'issue',title:[component?current.step.label:current.procedure.id==='cv'?'CV boot':current.procedure.id==='tires'?'Tire':current.procedure.id==='brakes'?'Brake inspection':current.step.label,positionLabel(current.position)].filter(Boolean).join(' — '),date:model.work.date,
+      odometer:model.work.odometer,notes:[found.notes,found.followUp].filter(Boolean).join('\n'),state:found.status==='red'?'Open':'Monitor',component:findingComponent,
       position:current.position,quantity:null,unit:'',cents:null,sku:'',vendor:'',link:'',revision:0,linkedSessionId:model.id,resolvedOn:''});
     return request(`vehicle/${model.vehicleId}/entries`,'PUT',row);
   },onSuccess:async()=>{setFindingCreated(true);await refresh();}});
@@ -131,13 +144,14 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
       return;
     }
     if(spatial)return;
-    if(tireCorner){
+    if(tireCorner||component){
       edit(work=>{
         const value=work.results[selectedKey]??emptyResult();
-        const result={...value,status:tireCondition(model.vehicleId,value,tireTarget(model,tireCorner))};
-        return recordStep(model,{...work,tirePhase:undefined,results:{...work.results,[selectedKey]:result}},current,steps,Math.min(index+1,steps.length-1));
+        const status=component?wheelCondition(model.vehicleId,current.step,component,current.position,value):tireCondition(model.vehicleId,value,tireTarget(model,tireCorner!));
+        const result={...value,status};
+        return recordStep(model,{...work,tirePhase:undefined,results:{...work.results,[selectedKey]:result}},current,steps,destination);
       });
-      if(index===steps.length-1)showReview();else showStep();
+      if(following<0)showReview();else showStep();
       return;
     }
     if(isInspection && !conditionSelected){
@@ -147,8 +161,8 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
     if(isInspection&&!['gray','na'].includes(found.status)&&missing.length){
       setValidationMessage(`Enter ${missing.map(metric=>metric.label.toLowerCase()).join(', ')} or choose Not inspected.`);return;
     }
-    edit(work=>recordStep(model,work,current,steps,Math.min(index+1,steps.length-1)));
-    if(index===steps.length-1)showReview();else showStep();
+    edit(work=>recordStep(model,work,current,steps,destination));
+    if(following<0)showReview();else showStep();
   }
   function chooseCondition(value:Condition){
     setValidationMessage('');
@@ -156,16 +170,16 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
     edit(work=>{
       const old=work.results[selectedKey]??emptyResult();
       const next={...work,results:{...work.results,[selectedKey]:{...old,status:value,done:value==='gray'||old.done}}};
-      if(quickAdvance)return recordStep(model,next,current,steps,Math.min(index+1,steps.length-1));
+      if(quickAdvance)return recordStep(model,next,current,steps,destination);
       const task=work.taskStates[current.procedure.id];
       return old.done&&(task==='done'||task==='skipped')?recordStep(model,next,current,steps,work.cursor):next;
     });
     if(quickAdvance){
-      if(index===steps.length-1)showReview();else showStep();
+      if(following<0)showReview();else showStep();
     }
   }
   function moveDeferred(){
-    const next=steps.findIndex((step,position)=>position>index && step.procedure.id!==current.procedure.id);
+    const next=steps.findIndex((step,position)=>position>index && step.procedure.id!==current.procedure.id&&model.work.taskStates[step.procedure.id]!=='deferred');
     edit(work=>withTaskState(model,{...work,cursor:next<0?index:next,
       reasons:{...work.reasons,[current.procedure.id]:reason.trim()}},current.procedure.id,'deferred'));
     setDefer(false);setReason('');
@@ -182,7 +196,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
   const route=rotation&&pattern(model.vehicleId,rotation.plan.setup);
   return <>
     {review&&<PageTitle title={viewOnly?'Service record':'Session review'}/>}
-    <Stack gap={1.25} sx={{maxWidth:!review&&spatial?640:!review&&tireCorner?850:undefined,mx:'auto'}}>
+    <Stack gap={1.25} sx={{maxWidth:!review&&spatial?640:!review&&(tireCorner||component)?850:undefined,mx:'auto'}}>
       <Box>
         <Stack direction="row" alignItems="center" flexWrap="wrap" columnGap={.4}>
           {(model.tasks.length>1||review)&&<Button aria-expanded={outline} onClick={()=>setOutline(!outline)}>Task list{model.tasks.length>1?` (${resolved}/${model.tasks.length})`:''}</Button>}
@@ -200,7 +214,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
       </Box>
       <Message error={(!draft.conflict&&!status.startsWith('Offline')?draft.error:null)??remove.error??makeReport.error}/>
       {draft.conflict?<Alert severity="warning"><Typography>This session was edited in another tab. Which edits do you want to keep?</Typography>
-        <Button onClick={()=>void draft.reconcile(false)}>Use the other edits</Button>{!model.work.inspectionSet&&<Button onClick={()=>void draft.reconcile(true)}>Keep my edits</Button>}</Alert>:
+        <Button onClick={()=>void draft.reconcile(false)}>Use the other edits</Button>{!model.work.inspectionSet&&!model.work.componentInstances&&<Button onClick={()=>void draft.reconcile(true)}>Keep my edits</Button>}</Alert>:
         status==='Save failed'||status.startsWith('Offline')||status==='Device storage unavailable'?<Button onClick={()=>void flush()}>Retry save</Button>:null}
       {review?<><Panel><Stack gap={2}>
         {model.status==='draft'&&resolved!==model.tasks.length&&<Alert severity="info" action={<Button onClick={()=>{
@@ -210,14 +224,20 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
         {viewOnly?<><Typography component="h2" variant="h6">{model.work.code?`Maintenance Minder ${model.work.code}`:model.tasks.length===1?model.tasks[0].procedure.title:'Completed service'}</Typography>
           <Typography>{[model.work.date,formatMiles(model.work.odometer),model.work.performedBy].join(' / ')}</Typography>
           {model.work.cents!==null&&<Typography>Service cost ${(model.work.cents/100).toFixed(2)}</Typography>}
+          {model.work.wheelReport&&<Typography>Shop report {model.work.wheelReport}</Typography>}
+          {model.work.tireMove&&<Box>
+            <Typography variant="subtitle2">Documented tire positions</Typography>
+            {corners.map(corner=><Typography key={corner} variant="body2">{cornerNames[corner]} to {cornerNames[model.work.tireMove!.destinations[corner]].toLowerCase()}</Typography>)}
+            <Typography variant="body2" color="text.secondary">{model.work.tireMove.reference}</Typography>
+          </Box>}
           {model.work.notes&&<Typography sx={{whiteSpace:'pre-wrap'}}>{model.work.notes}</Typography>}
           <Button onClick={()=>setEditing(true)} sx={{alignSelf:'start'}}>Correct record</Button>
         </>:<>
           {editing&&<Alert severity="info">Generate a new PDF to include these corrections.</Alert>}
           <Stack direction={{xs:'column',sm:'row'}} gap={1.5}>
-            <TextField label="Service date" type="date" value={model.work.date} onChange={e=>change('date',e.target.value)} slotProps={{inputLabel:{shrink:true}}}/>
+            <TextField label="Service date" type="date" disabled={model.status==='finished'&&!!(model.work.componentInstances||model.work.rotationLoggedAt)} value={model.work.date} onChange={e=>change('date',e.target.value)} slotProps={{inputLabel:{shrink:true}}}/>
             <NumberField label="Odometer" unit="mi" value={model.work.odometer} set={value=>change('odometer',value)}/>
-            <TextField select label="Performed by" value={model.work.performedBy} onChange={e=>change('performedBy',e.target.value as Work['performedBy'])} sx={{minWidth:145}}>
+            <TextField select label="Performed by" disabled={model.work.wheelAccess==='shop-report'} value={model.work.performedBy} onChange={e=>change('performedBy',e.target.value as Work['performedBy'])} sx={{minWidth:145}}>
               {['DIY','Dealership','Independent shop','Other'].map(name=><MenuItem value={name} key={name}>{name}</MenuItem>)}
             </TextField>
             <NumberField label="Actual cost" unit="USD" decimal max={1000000} value={model.work.cents===null?null:model.work.cents/100} set={value=>change('cents',value===null?null:Math.round(value*100))}/>
@@ -279,8 +299,21 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
             result.status=tireCondition(model.vehicleId,result,tireTarget(model,tireCorner));
             const next={...work,results:{...work.results,[selectedKey]:result}};
             return value.done&&work.taskStates.tires!=='deferred'?recordStep(model,next,current,steps,work.cursor):next;
-          })} save={advance} isLast={index===steps.length-1} flush={flush} refresh={refresh}/>
-          {model.status==='draft'&&<Button sx={{alignSelf:'center',minHeight:44}} onClick={()=>setDefer(true)}>Defer tire inspection</Button>}</>:<Panel><Stack gap={1.4}>
+          })} save={advance} isLast={following<0} nextAtSameCorner={following>=0&&steps[following].position===current.position} flush={flush} refresh={refresh}/>
+          {model.status==='draft'&&<Button sx={{alignSelf:'center',minHeight:44}} onClick={()=>setDefer(true)}>Defer tire inspection</Button>}</>:
+        component?<><WheelAreaWorkspace key={selectedKey} session={model} current={current} steps={steps} component={component}
+          result={found} photos={photos} readOnly={model.status==='finished'} last={following<0} go={goStep}
+          update={patch=>edit(work=>{
+            const value=work.results[selectedKey]??emptyResult();
+            const result={...value,...patch};
+            result.status=wheelCondition(model.vehicleId,current.step,component,current.position,result);
+            const next={...work,results:{...work.results,[selectedKey]:result}};
+            return value.done&&work.taskStates[current.procedure.id]!=='deferred'?recordStep(model,next,current,steps,work.cursor):next;
+          })} save={advance} flush={flush} refresh={refresh}
+          finding={!existingFinding&&!findingCreated&&['yellow','red'].includes(found.status)?()=>createFinding.mutate():undefined}
+          findingPending={createFinding.isPending} findingError={createFinding.error}/>
+          {model.status==='draft'&&<Button sx={{alignSelf:'center'}} onClick={()=>setDefer(true)}>Defer {current.procedure.title.toLowerCase()}</Button>}</>:
+        <Panel><Stack gap={1.4}>
         <Box>
           {(model.tasks.length>1||current.procedure.steps.length>1)&&<Typography variant="caption" color="text.secondary">{current.procedure.title}{steps.length>1?` / Step ${index+1} of ${steps.length}`:''}</Typography>}
           <Typography component="h1" ref={stepHeading} tabIndex={-1} variant="h4" sx={{scrollMarginTop:90,fontSize:{xs:'1.55rem',sm:'2rem'}}}>{current.step.label}</Typography>
@@ -359,11 +392,11 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
           <AccordionDetails><ProcedureDetails working item={current.procedure} vehicle={model.vehicleId}/></AccordionDetails>
         </Accordion>
       </Stack></Panel>}
-      {(!spatial&&!tireCorner||viewOnly)&&<Paper variant="outlined" sx={{position:'sticky',bottom:'env(safe-area-inset-bottom, 0px)',p:1,zIndex:10}}>
+      {(!spatial&&!tireCorner&&!component||viewOnly)&&<Paper variant="outlined" sx={{position:'sticky',bottom:'env(safe-area-inset-bottom, 0px)',p:1,zIndex:10}}>
         <Stack direction="row" justifyContent="space-between" alignItems="center" gap={1}>
           <Button startIcon={<ArrowBack/>} disabled={index===0} onClick={()=>goStep(index-1)} sx={{minHeight:50,visibility:index===0?'hidden':undefined}}>Previous</Button>
-          <Button variant="contained" endIcon={index===steps.length-1?<CheckCircleOutline/>:<ArrowForward/>} onClick={advance} sx={{minHeight:50}}>
-            {viewOnly?(index===steps.length-1?'Review session':'Next step'):index===steps.length-1?'Save and review':'Save and next'}
+          <Button variant="contained" endIcon={(viewOnly?index===steps.length-1:following<0)?<CheckCircleOutline/>:<ArrowForward/>} onClick={advance} sx={{minHeight:50}}>
+            {viewOnly?(index===steps.length-1?'Review session':'Next step'):following<0?'Save and review':'Save and next'}
           </Button>
         </Stack>
       </Paper>}

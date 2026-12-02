@@ -3,12 +3,13 @@ import { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { Add,ArrowForward,CloudDownloadOutlined,DeleteOutline,EditOutlined } from '@mui/icons-material';
 import { Alert,Box,Button,Chip,Divider,FormControlLabel,Checkbox,IconButton,MenuItem,Stack,TextField,Typography } from '@mui/material';
+import {wheelPart,wheelParts,wheelPartPositions,wheelResearch,type WheelPart} from '../domain/wheel-area';
 import {positionLabel} from '../domain/labels';
 import { catalog } from '../content/catalog';
 import { flagNames,localDate,profiles,entry,type Entry,type EntryKind,type Flag,type Session,type Vehicle } from '../domain/model';
 import { formatMiles,request,type Overview,usd } from './api';
 import { Confirm,Empty,Message,NumberField,PageTitle,Panel } from './common';
-import {TirePhotoHistory} from './photos';
+import {TirePhotoHistory,WheelComponentHistory} from './photos';
 import { Planner } from './planner';
 import { Trends } from './trends';
 import {TireSetup,GarageEquipment} from './setup';
@@ -69,7 +70,11 @@ function EntryForm({record,cancel,done,sessions=[],resolving=false}:{record:Entr
   const save=useMutation({mutationFn:()=>request(`vehicle/${record.vehicleId}/entries`,'PUT',entry.parse(resolving&&repair.trim()?{...input,notes:[input.notes,'Repair: '+repair.trim()].filter(Boolean).join('\n')}:input)),onSuccess:done});
   const item=kinds[record.kind];
   const component=catalog[record.vehicleId][input.component];
-  const positions=[...new Set(component?.steps.flatMap(step=>step.positions)??[])];
+  const part=wheelPart(input.component);
+  const replacementSaved=input.kind==='replacement'&&!!record.component;
+  const positions=replacementSaved?[record.position]:part?wheelPartPositions(record.vehicleId,part):
+    [...new Set(component?.steps.flatMap(step=>step.positions)??[])];
+  const fixedParts=(Object.keys(wheelParts) as WheelPart[]).filter(part=>wheelResearch(record.vehicleId,part));
   const stock=input.kind==='inventory'||input.kind==='shopping';
   return <Panel><Stack gap={1.6} component="form" onSubmit={e=>{e.preventDefault();save.mutate();}}>
     <Typography component="h2" variant="h5">{resolving?record.title:item.title}</Typography><Message error={save.error}/>
@@ -81,16 +86,18 @@ function EntryForm({record,cancel,done,sessions=[],resolving=false}:{record:Entr
       </TextField>
     </Stack>
     <Stack direction={{xs:'column',sm:'row'}} gap={1.3}>
-      <TextField required type="date" label="Date" value={input.date} slotProps={{inputLabel:{shrink:true}}} onChange={e=>field('date',e.target.value)}/>
+      <TextField required type="date" label="Date" disabled={replacementSaved} value={input.date} slotProps={{inputLabel:{shrink:true}}} onChange={e=>field('date',e.target.value)}/>
       {input.kind==='minder'?<NumberField label="Observed oil life" unit="%" max={100} value={input.quantity} set={value=>field('quantity',value)}/>:null}
       {!stock&&<NumberField label="Odometer" unit="mi" value={input.odometer} set={value=>field('odometer',value)}/>}
       {['expense','inventory','shopping'].includes(input.kind)&&<NumberField label="Amount" unit="USD" decimal max={1e6} value={input.cents===null?null:input.cents/100} set={value=>field('cents',value===null?null:Math.round(value*100))}/>}
     </Stack>
     {(input.kind==='replacement'||input.kind==='issue')&&<Stack direction={{xs:'column',sm:'row'}} gap={1.3}>
-      <TextField select label="Component" required={input.kind==='replacement'} value={input.component} onChange={e=>set(previous=>({...previous,component:e.target.value,position:''}))} sx={{flex:1}}>
-        <MenuItem value="">Choose a component</MenuItem>{Object.values(catalog[input.vehicleId]).filter(p=>p.action==='inspect').map(p=><MenuItem value={p.id} key={p.id}>{p.title}</MenuItem>)}
+      <TextField select label="Component" disabled={replacementSaved} required={input.kind==='replacement'} value={input.component} onChange={e=>set(previous=>({...previous,component:e.target.value,position:''}))} sx={{flex:1}}>
+        <MenuItem value="">Choose a component</MenuItem>
+        {fixedParts.map(part=><MenuItem key={part} value={'area-'+part}>{wheelParts[part].label}</MenuItem>)}
+        {Object.values(catalog[input.vehicleId]).filter(p=>p.action==='inspect'&&(p.id===record.component||!p.steps.some(step=>wheelPart(step.id)))).map(p=><MenuItem value={p.id} key={p.id}>{p.title}</MenuItem>)}
       </TextField>
-      {positions.length>0&&<TextField select label="Position" required={input.kind==='replacement'} value={input.position} onChange={e=>field('position',e.target.value)} sx={{flex:1}}>
+      {positions.length>0&&<TextField select label="Position" disabled={replacementSaved} required={input.kind==='replacement'} value={input.position} onChange={e=>field('position',e.target.value)} sx={{flex:1}}>
         <MenuItem value="">Choose a position</MenuItem>{positions.map(position=><MenuItem value={position} key={position}>{position}</MenuItem>)}
       </TextField>}
     </Stack>}
@@ -184,17 +191,17 @@ export function HistoryView({data,open,refresh,initialFilter='service',initialHi
   const records=data.entries.filter(row=>row.kind===filter&&[row.title,row.notes,row.date,row.state,row.position].join(' ').toLowerCase().includes(search));
   return <>
     <PageTitle title={resolving&&record?'Resolve finding':'Service history'}
-      action={!record&&filter!=='tire-photos'&&<Button variant="contained" startIcon={<Add/>} onClick={()=>{setResolving(false);if(filter==='service')setHistorical(true);else setRecord(fresh(filter as EntryKind,data.vehicle.id));}}>{filter==='service'?'Log past work':'Add '+kinds[filter as EntryKind].title.toLowerCase()}</Button>}/>
+      action={!record&&filter!=='tire-photos'&&filter!=='wheel-components'&&<Button variant="contained" startIcon={<Add/>} onClick={()=>{setResolving(false);if(filter==='service')setHistorical(true);else setRecord(fresh(filter as EntryKind,data.vehicle.id));}}>{filter==='service'?'Log past work':'Add '+kinds[filter as EntryKind].title.toLowerCase()}</Button>}/>
     <Stack gap={2.2}>
       {!record&&<Stack direction={{xs:'column',sm:'row'}} gap={1.25}>
         {(query||(filter==='service'?data.sessions.some(row=>row.status==='finished'):data.entries.some(row=>row.kind===filter)))&&<TextField label="Search history" value={query} onChange={e=>{setQuery(e.target.value);setPage(0);}} sx={{flex:1}}/>}
         <TextField select label="Record type" value={filter} onChange={e=>{setFilter(e.target.value);setRecord(null);setQuery('');setPage(0);}} sx={{minWidth:190}}>
-          {[['service','Maintenance'],['tire-photos','Tire photos'],['issue','Findings'],['diagnostic','Diagnostics'],['replacement','Replacements'],['odometer','Odometer'],...(data.vehicle.id==='crv'?[['minder','Maintenance Minder']]:[])].map(([key,title])=><MenuItem key={key} value={key}>{title}</MenuItem>)}
+          {[['service','Maintenance'],['tire-photos','Tire photos'],['wheel-components','Wheel component history'],['issue','Findings'],['diagnostic','Diagnostics'],['replacement','Replacements'],['odometer','Odometer'],...(data.vehicle.id==='crv'?[['minder','Maintenance Minder']]:[])].map(([key,title])=><MenuItem key={key} value={key}>{title}</MenuItem>)}
         </TextField>
       </Stack>}
       {record&&<EntryForm resolving={resolving} record={record} sessions={data.sessions} key={record.id} cancel={()=>setRecord(null)} done={async()=>{await refresh();setRecord(null);}}/>}
       {!record&&(data.sessions.some(row=>row.status==='finished')||data.entries.some(row=>row.kind==='odometer'))&&(filter==='service'||filter==='odometer')&&<Trends data={data}/>}
-      {!record&&(filter==='tire-photos'?<Panel><TirePhotoHistory sessions={data.sessions} refresh={refresh} open={open}/></Panel>:filter==='service'?(sessions.length?<Stack gap={1}>
+      {!record&&(filter==='tire-photos'?<Panel><TirePhotoHistory sessions={data.sessions} refresh={refresh} open={open}/></Panel>:filter==='wheel-components'?<Panel><WheelComponentHistory sessions={data.sessions} refresh={refresh} open={open}/></Panel>:filter==='service'?(sessions.length?<Stack gap={1}>
         {sessions.slice(page*pageSize,(page+1)*pageSize).map(row=><Panel key={row.id} padding={2}><Stack direction="row" gap={1.3} alignItems="center">
           <Box flex={1} minWidth={0}><Typography fontWeight={780}>{row.work.code?`${row.work.code} service`:row.tasks.length===1?row.tasks[0].procedure.title:'Maintenance session'}</Typography>
             <Typography variant="body2" color="text.secondary">{row.work.date} / {formatMiles(row.work.odometer)} / {row.work.performedBy}</Typography>
