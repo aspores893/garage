@@ -10,4 +10,4 @@ export const sources = {
 } as const;
 export type SourceId = keyof typeof sources;
 export const accessedOn = '2026-11-30';
-export const contentVersion = '2026.12.02-1';
+export const contentVersion = '2026.12.02-2';

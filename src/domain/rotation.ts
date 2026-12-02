@@ -1,24 +1,31 @@
+import {verifiedSupplies} from './supplies';
 import {z} from 'zod';
 
 export const corners=['LF','RF','LR','RR'] as const;
 export type Corner=typeof corners[number];
 export const cornerNames:Record<Corner,string>={LF:'Left front',RF:'Right front',LR:'Left rear',RR:'Right rear'};
 const notes=z.string().trim().max(160);
-const pressure=z.number().positive().max(100).nullable();
+export const pressure=z.number().positive().max(100).nullable();
 export const installedSetup=z.object({
   setId:z.uuid(), frontSize:notes, rearSize:notes, tireModel:notes,
   direction:z.enum(['unknown','directional','unmarked']),
   fit:z.enum(['unknown','original-interchangeable','other']),
   installedDate:z.iso.date().or(z.literal('')), installedMiles:z.number().int().nonnegative().max(2000000).nullable(),
-  frontPsi:pressure,rearPsi:pressure,oil:notes,oilFilter:notes,battery:notes,fluids:notes,preferences:notes,
+  frontPsi:pressure,rearPsi:pressure,pressureSource:z.enum(['door-placard','fitment-spec']).optional(),pressureReference:notes.optional(),
+  verifiedSupplies:verifiedSupplies.optional(),oil:notes,oilFilter:notes,battery:notes,fluids:notes,preferences:notes,
 });
 export type InstalledSetup=z.infer<typeof installedSetup>;
 export function blankSetup():InstalledSetup{
   return {setId:crypto.randomUUID(),frontSize:'',rearSize:'',tireModel:'',direction:'unknown',fit:'unknown',
     installedDate:'',installedMiles:null,frontPsi:null,rearPsi:null,oil:'',oilFilter:'',battery:'',fluids:'',preferences:''};
 }
-export const equipmentNames=['Floor jack','Jack stands','Wheel chocks','Torque wrench','Wheel nut socket','Tire pressure gauge','Diagnostic scan tool','Tread-depth gauge','Brake pad gauge','Drain pan','Other tools and supplies'] as const;
-export const equipment=z.array(z.object({name:z.enum(equipmentNames),quantity:z.number().int().min(1).max(99),details:notes})).max(equipmentNames.length)
+export const equipmentNames=['Flashlight','Phillips screwdriver','Flat-blade screwdriver','Filter wrench','Under-cover fastener tools','Floor jack','Jack stands','Wheel chocks','Torque wrench','Wheel nut socket','Tire pressure gauge','Diagnostic scan tool','Tread-depth gauge','Brake pad gauge','Drain pan','Other tools and supplies'] as const;
+export const equipment=z.array(z.object({name:z.enum(equipmentNames),quantity:z.number().int().min(1).max(99),details:notes,
+  condition:z.enum(['unknown','ready','service-due','unavailable']).optional(),
+  torqueRange:z.object({min:z.number().nonnegative().max(2000),max:z.number().positive().max(2000)})
+    .refine(range=>range.min<range.max,'Maximum torque must exceed minimum.').optional(),
+  checkedOn:z.iso.date().optional(),
+})).max(equipmentNames.length)
   .refine(rows=>new Set(rows.map(row=>row.name)).size===rows.length,'Duplicate equipment item');
 export type Equipment=z.infer<typeof equipment>;
 export type SettingsBundle={setup:InstalledSetup|null;setupRevision:number;equipment:Equipment;equipmentRevision:number};

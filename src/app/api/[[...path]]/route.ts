@@ -10,9 +10,9 @@ import {saveSetup} from '@/server/setup';
 import { createReport,deleteMedia,priorPhotos,reportOptions,upload,viewMedia,viewReport } from '@/server/files';
 import { readLimited } from '@/server/media';
 import { csv } from '@/server/csv';
-import { consume,deleteEntry,receivePurchase,saveEntry } from '@/server/records';
+import { addPreparationShopping,consume,deleteEntry,receivePurchase,saveEntry } from '@/server/records';
 import { sessions } from '@/server/schema';
-import { createSession,createTask,getFleet,getOverview,RequestError,saveSession,saveVehicle,sessionDetails,wholeExport } from '@/server/store';
+import { createSession,createTask,getFleet,getOverview,placardSave,RequestError,saveInspectionPlacard,saveSession,saveVehicle,sessionDetails,wholeExport } from '@/server/store';
 import { entry,uuid,vehicle,vehicleId,work } from '@/domain/model';
 
 export const runtime='nodejs';
@@ -62,6 +62,10 @@ async function dispatch(request:NextRequest,{params}:Context){
     const value=z.object({id:uuid,inventory:uuid,amount:z.number().min(.000001).max(1e7)}).parse(await body());
     return json(await consume(vid,value.id,value.inventory,value.amount));
   }
+  if(kind==='preparation-shopping'&&method==='POST'){
+    const input=z.object({tasks:z.array(z.string().min(1).max(100)).min(1).max(80)}).parse(await body());
+    return json(await addPreparationShopping(vid,input.tasks));
+  }
   if(kind==='entries' && method==='PUT'){
     const record=entry.parse(await body());
     if(record.vehicleId!==vid)throw new RequestError('Record vehicle does not match.');
@@ -100,6 +104,7 @@ async function dispatch(request:NextRequest,{params}:Context){
       if(!removed.length)throw new RequestError('Only drafts without attachments or reports can be removed.',409);
       return json({ok:true});
     }
+    if(action==='placard' && method==='PUT')return json(await saveInspectionPlacard(id,vid,placardSave.parse(await body())));
     if(action==='media' && method==='POST')return json(await upload(request,vid,id),201);
     if(action==='media' && method==='DELETE'){await deleteMedia(uuid.parse(path[5]),vid,id);return json({ok:true});}
     if(action==='report' && method==='POST')return json(await createReport(vid,id,reportOptions.parse(await body())),201);

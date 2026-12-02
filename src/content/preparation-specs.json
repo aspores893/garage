@@ -1,0 +1,118 @@
+{
+  "camry": {
+    "oilGrade": {
+      "id": "T-OIL-SPEC-1",
+      "operation": "T-OIL",
+      "source": "T-OFFLINE-24633",
+      "value": "0W-16",
+      "unit": "SAE",
+      "context": "US 0W-16 API SN/RC per OM and 10/2020–08/2021 article; 08/2021 onward article specifies ILSAC GF-6B; check date, use compatible current certified 0W-16. Temporary 0W-20 only when unavailable; replace at next oil change per owner and guide."
+    },
+    "withFilter": {
+      "id": "T-OIL-SPEC-2",
+      "operation": "T-OIL",
+      "source": "T-OFFLINE-24633",
+      "value": 4.8,
+      "unit": "US qt",
+      "context": "drain/refill reference"
+    },
+    "withoutFilter": {
+      "id": "T-OIL-SPEC-3",
+      "operation": "T-OIL",
+      "source": "T-OFFLINE-24633",
+      "value": 4.4,
+      "unit": "US qt",
+      "context": "drain/refill reference"
+    },
+    "drainTorque": {
+      "id": "T-OIL-SPEC-5",
+      "operation": "T-OIL",
+      "source": "T-OFFLINE-24633",
+      "value": 40,
+      "unit": "N·m",
+      "context": "new gasket"
+    },
+    "coolant": {
+      "id": "T-ENGINE-COOLANT-SPEC-3",
+      "operation": "T-ENGINE-COOLANT",
+      "source": "T-COOL",
+      "value": "Toyota SLLC",
+      "unit": null,
+      "context": "engine circuit"
+    },
+    "transaxle": {
+      "id": "T-TRANS-FLUID-SPEC-1",
+      "operation": "T-TRANS-FLUID",
+      "source": "T-AT",
+      "value": "Toyota ATF WS",
+      "unit": null,
+      "context": "P710"
+    }
+  },
+  "crv": {
+    "oilGrade": {
+      "id": "H-OIL-SPEC-1",
+      "operation": "H-OIL",
+      "source": "H-OFFLINE-17436",
+      "value": "0W-20",
+      "unit": "SAE",
+      "context": "US gas API-certified 0W-20; no additives."
+    },
+    "withFilter": {
+      "id": "H-OIL-SPEC-2",
+      "operation": "H-OIL",
+      "source": "H-OFFLINE-18176",
+      "value": 3.7,
+      "unit": "US qt",
+      "context": "change reference"
+    },
+    "withoutFilter": {
+      "id": "H-OIL-SPEC-3",
+      "operation": "H-OIL",
+      "source": "H-OFFLINE-18176",
+      "value": 3.4,
+      "unit": "US qt",
+      "context": "change reference"
+    },
+    "drainTorque": {
+      "id": "H-OIL-SPEC-4",
+      "operation": "H-OIL",
+      "source": "H-OFFLINE-18176",
+      "value": 40,
+      "unit": "N·m",
+      "context": "new washer; do not overtighten"
+    },
+    "coolant": {
+      "id": "H-ENGINE-COOLANT-SPEC-1",
+      "operation": "H-ENGINE-COOLANT",
+      "source": "H-OM",
+      "value": "Honda Type 2 premix",
+      "unit": null,
+      "context": "engine coolant"
+    },
+    "cvt": {
+      "id": "H-TRANS-FLUID-SPEC-1",
+      "operation": "H-TRANS-FLUID",
+      "source": "H-SPEC",
+      "value": "Honda HCF-2",
+      "unit": null,
+      "context": "CVT AWD"
+    },
+    "differential": {
+      "id": "H-DIFF-FLUID-SPEC-1",
+      "operation": "H-DIFF-FLUID",
+      "source": "H-SPEC",
+      "value": "Honda DPSF-II",
+      "unit": null,
+      "context": "rear differential"
+    },
+    "brakeFluid": {
+      "id": "H-BRAKE-FLUID-SPEC-1",
+      "operation": "H-BRAKE-FLUID",
+      "source": "H-SPEC",
+      "value": "Honda Heavy Duty DOT 3",
+      "unit": null,
+      "context": "brake hydraulic fluid"
+    }
+  }
+}

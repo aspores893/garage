@@ -4,6 +4,7 @@ import { useMutation } from '@tanstack/react-query';
 import { Add,ArrowForward,CloudDownloadOutlined,DeleteOutline,EditOutlined } from '@mui/icons-material';
 import { Alert,Box,Button,Chip,Divider,FormControlLabel,Checkbox,IconButton,MenuItem,Stack,TextField,Typography } from '@mui/material';
 import {wheelPart,wheelParts,wheelPartPositions,wheelResearch,type WheelPart} from '../domain/wheel-area';
+import {applicableSupply,fluidGrades,supplyNames,supplyType,type SupplyKey} from '../domain/supplies';
 import {positionLabel} from '../domain/labels';
 import { catalog } from '../content/catalog';
 import { flagNames,localDate,profiles,entry,type Entry,type EntryKind,type Flag,type Session,type Vehicle } from '../domain/model';
@@ -12,7 +13,7 @@ import { Confirm,Empty,Message,NumberField,PageTitle,Panel } from './common';
 import {TirePhotoHistory,WheelComponentHistory} from './photos';
 import { Planner } from './planner';
 import { Trends } from './trends';
-import {TireSetup,GarageEquipment} from './setup';
+import {TireSetup,GarageEquipment,ServiceFitments} from './setup';
 
 const kinds={
   issue:{title:'Finding',states:['Open','Monitor','Scheduled','Resolved']},
@@ -50,6 +51,8 @@ export function VehicleSettings({data,refresh}:{data:Overview;refresh:()=>Promis
         <Button variant="contained" type="submit" disabled={save.isPending} sx={{alignSelf:'start'}}>Save vehicle</Button>
       </Stack></Panel>
       <Panel><TireSetup id={car.id} data={data} refresh={refresh}/></Panel>
+      <Panel><Stack gap={1.4}><Typography component="h2" variant="h6">Service parts and fluids</Typography>
+        <ServiceFitments id={car.id} data={data} refresh={refresh}/></Stack></Panel>
       <Panel><GarageEquipment id={car.id} data={data} refresh={refresh}/></Panel>
       <Panel><Stack gap={1.4}><Typography component="h2" variant="h5">Export records</Typography>
         <Typography color="text.secondary" variant="body2">The JSON file covers both vehicles. Include the media folder in your backup to keep photos and PDFs.</Typography>
@@ -76,12 +79,16 @@ function EntryForm({record,cancel,done,sessions=[],resolving=false}:{record:Entr
     [...new Set(component?.steps.flatMap(step=>step.positions)??[])];
   const fixedParts=(Object.keys(wheelParts) as WheelPart[]).filter(part=>wheelResearch(record.vehicleId,part));
   const stock=input.kind==='inventory'||input.kind==='shopping';
+  const canMatch=input.kind==='shopping'||input.kind==='inventory'&&['Part','Fluid'].includes(input.state);
+  const matching=(Object.keys(supplyNames) as SupplyKey[]).filter(key=>applicableSupply(input.vehicleId,key)&&
+    (input.kind==='shopping'||supplyType(key)===input.state));
+  const matchGrades=input.stockFitment?fluidGrades(input.vehicleId,input.stockFitment.key):[];
   return <Panel><Stack gap={1.6} component="form" onSubmit={e=>{e.preventDefault();save.mutate();}}>
     <Typography component="h2" variant="h5">{resolving?record.title:item.title}</Typography><Message error={save.error}/>
     {!resolving&&<>
     <Stack direction={{xs:'column',sm:'row'}} gap={1.3}>
       <TextField required label={input.kind==='diagnostic'?'Diagnostic trouble code':input.kind==='minder'?'Dashboard code':stock?'Item name':input.kind==='expense'?'Expense name':input.kind==='issue'?'Finding':'Title'} value={input.title} onChange={e=>field('title',e.target.value)} sx={{flex:1}} slotProps={{htmlInput:{maxLength:160}}}/>
-      <TextField select label={input.kind==='inventory'?'Type':'Status'} value={input.state} onChange={e=>field('state',e.target.value)} sx={{minWidth:140}}>
+      <TextField select label={input.kind==='inventory'?'Type':'Status'} value={input.state} onChange={e=>set(previous=>({...previous,state:e.target.value,stockFitment:previous.kind==='inventory'?undefined:previous.stockFitment}))} sx={{minWidth:140}}>
         {item.states.map(state=><MenuItem value={state} key={state}>{state}</MenuItem>)}
       </TextField>
     </Stack>
@@ -109,6 +116,20 @@ function EntryForm({record,cancel,done,sessions=[],resolving=false}:{record:Entr
       </TextField>
     </Stack>}
     {stock&&<>
+      {canMatch&&<Stack direction={{xs:'column',sm:'row'}} gap={1.3}>
+        <TextField select fullWidth label="Stock for" value={input.stockFitment?.key??''} onChange={event=>{
+          const key=event.target.value as SupplyKey|'';
+          set(previous=>({...previous,stockFitment:key?{key}:undefined,unit:key?(supplyType(key)==='Part'?'each':previous.unit||'qt'):previous.unit}));
+        }}>
+          <MenuItem value="">Unassigned</MenuItem>
+          {matching.map(key=><MenuItem key={key} value={key}>{supplyNames[key]}</MenuItem>)}
+        </TextField>
+        {!!matchGrades.length&&<TextField select fullWidth label="Specification on product" value={input.stockFitment?.grade??''}
+          onChange={event=>field('stockFitment',{key:input.stockFitment!.key,grade:event.target.value})}>
+          <MenuItem value="">Unconfirmed</MenuItem>
+          {matchGrades.map(grade=><MenuItem key={grade.id} value={grade.id}>{grade.label}</MenuItem>)}
+        </TextField>}
+      </Stack>}
       <Stack direction={{xs:'column',sm:'row'}} gap={1.3}><NumberField label="Quantity" decimal value={input.quantity} set={value=>field('quantity',value)} max={1e7}/>
         <TextField label="Units" value={input.unit} onChange={e=>field('unit',e.target.value)}/><TextField label="SKU or part number" value={input.sku} onChange={e=>field('sku',e.target.value)}/></Stack>
       <Stack direction={{xs:'column',sm:'row'}} gap={1.3}><TextField label="Vendor" value={input.vendor} onChange={e=>field('vendor',e.target.value)}/><TextField label="Product URL" type="url" value={input.link} onChange={e=>field('link',e.target.value)} sx={{flex:1}}/></Stack>
@@ -146,7 +167,7 @@ function EntryList({data,records,refresh,edit,open}:{data:Overview;records:Entry
       {row.kind==='issue'&&open&&data.sessions.some(session=>session.id===row.linkedSessionId)&&<Button sx={{alignSelf:'start'}}
         onClick={()=>{const item=data.sessions.find(session=>session.id===row.linkedSessionId);if(item)open(item);}}>Open inspection and photos</Button>}
       {row.kind==='issue'&&row.state!=='Resolved'&&<Button sx={{alignSelf:'start'}} onClick={()=>edit({...row,state:'Resolved',resolvedOn:localDate()},true)}>Resolve finding</Button>}
-      {row.kind==='shopping'&&row.state!=='Received'&&<><Button sx={{alignSelf:'start'}} onClick={()=>{setReceiving(row);setReceiveType('Part');setReceiveOperation(crypto.randomUUID());receive.reset();}}>Receive purchase</Button>
+      {row.kind==='shopping'&&row.state!=='Received'&&<><Button sx={{alignSelf:'start'}} onClick={()=>{setReceiving(row);setReceiveType(row.stockFitment?supplyType(row.stockFitment.key):'Part');setReceiveOperation(crypto.randomUUID());receive.reset();}}>Receive purchase</Button>
         {receiving?.id===row.id&&<Stack direction={{xs:'column',sm:'row'}} gap={1} alignItems={{sm:'center'}}><TextField select label="Inventory type" value={receiveType} onChange={e=>setReceiveType(e.target.value as typeof receiveType)} sx={{minWidth:160}}>
           {['Tool','Part','Fluid','Consumable'].map(type=><MenuItem value={type} key={type}>{type}</MenuItem>)}</TextField>
           <Button variant="contained" disabled={receive.isPending} onClick={()=>receive.mutate()}>Confirm receipt</Button><Button onClick={()=>setReceiving(null)}>Cancel</Button></Stack>}

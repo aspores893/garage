@@ -1,5 +1,6 @@
 import {desc,eq,sql} from 'drizzle-orm';
 import {equipment,installedSetup,type SettingsBundle} from '../domain/rotation';
+import {supplyFitmentError,type SupplyKey} from '../domain/supplies';
 import type {VehicleId} from '../domain/model';
 import {db} from './db';
 import {settings} from './schema';
@@ -11,6 +12,14 @@ export async function getSetup(id:VehicleId,connection:Pick<ReturnType<typeof db
 }
 export async function saveSetup(scope:VehicleId|'equipment',revision:number,input:unknown){
   const data=scope==='equipment'?equipment.parse(input):installedSetup.parse(input);
+  if(scope!=='equipment'&&!Array.isArray(data)){
+    if(data.pressureSource==='fitment-spec'&&(data.frontPsi!==null||data.rearPsi!==null)&&!data.pressureReference)
+      throw new RequestError('Enter the source of the approved cold pressures.');
+    for(const [key,fitment] of Object.entries(data.verifiedSupplies??{})){
+      const error=supplyFitmentError(scope,key as SupplyKey,fitment.grade);
+      if(error)throw new RequestError(error);
+    }
+  }
   return db().transaction(async tx=>{
     await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${'setup/'+scope}))`);
     const [prior]=await tx.select().from(settings).where(eq(settings.scope,scope)).orderBy(desc(settings.revision)).limit(1);

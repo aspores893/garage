@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useMutation,useQuery } from '@tanstack/react-query';
 import { Alert,Box,Button,Collapse,Divider,Link,Stack,Typography } from '@mui/material';
 import { ArrowBack,ArrowForward,Replay } from '@mui/icons-material';
+import {toolStatus} from '../domain/preparation';
 import { wheelGuide,supportBlock } from '../content/wheels';
 import { cornerNames,corners,makePlan,pattern,type Corner } from '../domain/rotation';
 import { wheelProgress,type Demo,type WheelAction } from '../domain/wheel-demo';
@@ -105,7 +106,8 @@ export function RotationWorkspace({session,data,refresh,defer}:{session:Session;
   const route=plan&&pattern(id,plan.setup);
   const finished=session.status==='finished';
   const tools=['Floor jack','Jack stands','Wheel chocks','Torque wrench','Wheel nut socket','Tire pressure gauge'] as const;
-  const missing=tools.filter(tool=>!data.equipment.some(item=>item.name===tool));
+  const missing=tools.filter(tool=>toolStatus(tool,data.equipment,data.entries)==='Missing');
+  const torqueTool=toolStatus('Torque wrench',data.equipment,data.entries,guide.torque);
   return <Box sx={{maxWidth:640,mx:'auto',width:'100%',p:{xs:1.5,sm:3},borderRadius:3,bgcolor:'background.paper',border:1,borderColor:'divider'}}>
     {demo?<RotationDemo vehicle={id} onLeave={()=>setDemo(false)}/>:<Stack gap={1.65}>
       <Typography component="h1" variant="h4" sx={{fontSize:{xs:'1.65rem',sm:'2rem'}}}>Rotate tires</Typography>
@@ -125,6 +127,7 @@ export function RotationWorkspace({session,data,refresh,defer}:{session:Session;
           {data.equipment.length>0&&missing.length>0&&<Typography variant="body2" color="text.secondary">
             Missing from your equipment list: {missing.join(', ').toLowerCase()}.
           </Typography>}
+          {route&&data.equipment.some(item=>item.name==='Torque wrench')&&torqueTool!=='Ready'&&<Typography variant="body2" color="warning.main">Torque wrench / {torqueTool}</Typography>}
           <Link href={guide.ownerManual.url} target="_blank" rel="noreferrer" variant="body2" sx={{alignSelf:'start'}}>Owner’s manual</Link>
           {data.wheelDemo&&<Button variant="outlined" onClick={()=>setDemo(true)} sx={{minHeight:48}}>Open rotation practice</Button>}
           {!finished&&<Button onClick={defer} sx={{minHeight:44,alignSelf:'center'}}>Defer rotation</Button>}

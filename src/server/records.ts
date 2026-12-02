@@ -3,11 +3,16 @@ import { db } from './db';
 import { entries,media,sessions,stockMovements } from './schema';
 import { currentTireSet,lockWheelSetup,RequestError } from './store';
 import { catalog } from '../content/catalog';
+import {preparation} from '../domain/preparation';
+import {stockFitmentError} from '../domain/supplies';
+import {getSetup} from './setup';
 import { parseMinder } from '../domain/schedule';
 import {roadPositions,wheelPart,wheelPartPositions,wheelResearch} from '../domain/wheel-area';
-import { entry,type Entry,type VehicleId } from '../domain/model';
+import { entry,localDate,type Entry,type VehicleId } from '../domain/model';
 
 export async function saveEntry(input:Entry){
+  const fitmentError=stockFitmentError(input);
+  if(fitmentError)throw new RequestError(fitmentError);
   if(input.kind==='minder'){
     if(input.vehicleId!=='crv'||(input.quantity!==null&&(!Number.isInteger(input.quantity)||input.quantity>100)))throw new RequestError('Enter a valid Honda observation.');
     parseMinder(input.title);
@@ -19,6 +24,7 @@ export async function saveEntry(input:Entry){
       const [linked]=await tx.select({status:sessions.status}).from(sessions).where(and(eq(sessions.id,id),eq(sessions.vehicleId,input.vehicleId))).for('update');
       if(!linked||id===input.resolutionSessionId&&linked.status!=='finished')throw new RequestError('Choose a service record belonging to this vehicle. Resolution requires finished service.');
     }
+    if(input.kind==='shopping')await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${'shopping/'+input.vehicleId}))`);
     if(wheelReplacement)await lockWheelSetup(tx,input.vehicleId);
     const [existing]=await tx.select().from(entries).where(eq(entries.id,input.id)).for('update');
     if(existing){
@@ -71,6 +77,8 @@ export async function consume(vid:VehicleId, id:string, inventory:string, amount
     const [row]=await tx.select().from(entries).where(and(eq(entries.id,inventory),eq(entries.vehicleId,vid),eq(entries.kind,'inventory'))).for('update');
     if(!row || row.data.state==='Tool' || row.data.quantity===null || row.data.quantity<amount)throw new RequestError('The requested quantity is not available.');
     const revised={...row.data,quantity:Math.round((row.data.quantity-amount)*1e6)/1e6,revision:row.revision+1};
+    const fitmentError=stockFitmentError(revised);
+    if(fitmentError)throw new RequestError(fitmentError);
     await tx.update(entries).set({data:revised,revision:revised.revision}).where(eq(entries.id,inventory));
     await tx.insert(stockMovements).values({id,vehicleId:vid,inventoryId:inventory,amount:String(amount)});
     return {ok:true};
@@ -90,9 +98,31 @@ export async function receivePurchase(vid:VehicleId,shoppingId:string,inventoryI
     const source=entry.parse(shopping.data);
     const stock=entry.parse({...source,id:inventoryId,kind:'inventory',state,quantity:source.quantity??1,revision:0,
       notes:[source.notes,`Received from shopping list ${source.date}.`].filter(Boolean).join('\n')});
+    const fitmentError=stockFitmentError(stock);
+    if(fitmentError)throw new RequestError(fitmentError);
     await tx.insert(entries).values({id:stock.id,vehicleId:vid,kind:'inventory',data:stock});
     const received=entry.parse({...source,state:'Received',revision:source.revision+1});
     await tx.update(entries).set({data:received,revision:received.revision}).where(eq(entries.id,shoppingId));
     return stock;
+  });
+}
+
+export async function addPreparationShopping(vid:VehicleId,ids:string[]){
+  const tasks=[...new Set(ids)].map(id=>{
+    const procedure=catalog[vid][id];
+    if(!procedure)throw new RequestError('A selected task does not apply to this vehicle.');
+    return {procedure,reason:'',milestone:null};
+  });
+  return db().transaction(async tx=>{
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${'shopping/'+vid}))`);
+    const [rows,configuration]=await Promise.all([tx.select({data:entries.data}).from(entries).where(eq(entries.vehicleId,vid)),getSetup(vid,tx)]);
+    const items=preparation(vid,tasks,rows.map(row=>row.data),configuration.equipment,configuration.setup).filter(item=>item.toBuy>0);
+    for(const item of items){
+      const data=entry.parse({id:crypto.randomUUID(),vehicleId:vid,kind:'shopping',title:item.title,date:localDate(),notes:item.detail??'',
+        state:'Needed',component:'',position:'',quantity:item.toBuy,unit:item.unit,cents:null,sku:item.sku??'',vendor:'',link:'',revision:0,
+        odometer:null,stockFitment:item.stockFitment});
+      await tx.insert(entries).values({id:data.id,vehicleId:vid,kind:'shopping',data});
+    }
+    return {added:items.length};
   });
 }

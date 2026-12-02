@@ -18,7 +18,7 @@ import {RotationWorkspace} from './rotation';
 import {TireInspectionWorkspace} from './tire-inspection';
 import {WheelAreaWorkspace} from './wheel-area';
 import {wheelCondition,wheelInstance,wheelPart} from '../domain/wheel-area';
-import {cornerAt,tireCondition,tireInstance,tireStep,tireTarget} from '../domain/tire-inspection';
+import {applicablePressures,cornerAt,tireCondition,tireInstance,tireStep,tireTarget} from '../domain/tire-inspection';
 import {positionLabel,workStatus} from '../domain/labels';
 import {corners,cornerNames,pattern} from '../domain/rotation';
 
@@ -90,6 +90,11 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
   const following=steps.findIndex((item,i)=>i>index&&model.work.taskStates[item.procedure.id]!=='deferred');
   const destination=following<0?index:following;
   const found=model.work.results[selectedKey]??emptyResult();
+  const consumables=data.setup?.verifiedSupplies;
+  const oilSelection=consumables?.['engine-oil']?.identifier;
+  const filterSelection=consumables?.['oil-filter']?.identifier;
+  const legacyPressure=data.setup?applicablePressures(data.setup):null;
+  const storedPressure=(current.position.toLowerCase().includes('front')?legacyPressure?.frontPsi:legacyPressure?.rearPsi)??null;
   const guide=fieldGuide(model.vehicleId,current.procedure);
   const resolved=model.tasks.filter(({procedure})=>['done','skipped','deferred'].includes(model.work.taskStates[procedure.id])).length;
   const change=<K extends keyof Work>(key:K,value:Work[K])=>edit(work=>({...work,[key]:value}));
@@ -290,6 +295,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
       </>:<>
       {spatial?<RotationWorkspace session={model} data={data} refresh={refresh} defer={()=>setDefer(true)}/>:
         tireCorner?<><TireInspectionWorkspace key={tireCorner} session={model} data={data} corner={tireCorner} result={found} photos={photos}
+          savePlacard={async values=>{await draft.savePlacard(data.setupRevision,values);await refresh();}}
           phase={model.work.tirePhase??'tread'} setPhase={phase=>change('tirePhase',phase)}
           finding={!existingFinding&&!findingCreated&&['yellow','red'].includes(found.status)?()=>createFinding.mutate():undefined} findingPending={createFinding.isPending} findingError={createFinding.error}
           go={corner=>goStep(steps.findIndex(s=>s.step.id===tireStep&&s.position===cornerNames[corner]))} readOnly={model.status==='finished'}
@@ -325,9 +331,14 @@ function Workspace({initial,data,history,entries,photos,reports,close,refresh}:{
           <Button href={model.vehicleId==='camry'?sources.F.url:guide.url??sources.H.url} target="_blank" rel="noreferrer">Oil change procedure</Button>
           <Button href={model.vehicleId==='camry'?sources.L.url:sources.HT.url} target="_blank" rel="noreferrer">Lift and support points</Button>
         </Stack>}
-        {data.setup&&<>{current.procedure.id==='tires'&&<Typography variant="body2" fontWeight={700}>{(current.position.toLowerCase().includes('front')?data.setup.frontPsi:data.setup.rearPsi)===null?'Cold pressure: see the driver’s door label':`Cold pressure target: ${current.position.toLowerCase().includes('front')?data.setup.frontPsi:data.setup.rearPsi} psi`}</Typography>}
-          {['oil','oil-filter'].includes(current.procedure.id)&&current.step.id==='prepare'&&[data.setup.oil,data.setup.oilFilter].some(Boolean)&&<Typography variant="body2">Your oil and filter: {[data.setup.oil,data.setup.oilFilter].filter(Boolean).join(', ')}</Typography>}
-          {current.procedure.id==='battery'&&data.setup.battery&&<Typography variant="body2">Installed battery: {data.setup.battery}</Typography>}</>}
+        {data.setup&&<>{current.procedure.id==='tires'&&<Typography variant="body2" fontWeight={700}>{storedPressure===null?'Check the applicable cold pressure for the fitted tires':`Cold pressure target ${storedPressure} psi`}</Typography>}
+          {['oil','oil-filter'].includes(current.procedure.id)&&current.step.id==='prepare'&&(oilSelection||filterSelection)&&
+            <Typography variant="body2">Saved for this vehicle {[
+              oilSelection,current.procedure.id==='oil-filter'?filterSelection:undefined,
+            ].filter(Boolean).join(' / ')}</Typography>}
+          {current.procedure.id==='battery'&&(consumables?.['battery-12v']||data.setup.battery)&&<Typography variant="body2">
+            {consumables?.['battery-12v']?`Verified battery fitment ${consumables['battery-12v'].identifier}`:`Battery label on file ${data.setup.battery}`}
+          </Typography>}</>}
         {repeatedPosition&&!showReference?<Button onClick={()=>setShowReference(true)} sx={{alignSelf:'start'}}>Inspection guide</Button>:
           (!['oil','oil-filter'].includes(current.procedure.id)||current.step.id==='fill'||model.vehicleId==='crv'&&current.step.id==='prepare')&&<GuideVisuals vehicle={model.vehicleId} item={current.procedure} compact scope={guide.figure?'figure':'all'}/>}
         {guide.cues&&isInspection&&(!repeatedPosition||showReference)&&<Box sx={{borderLeft:2,borderColor:'divider',pl:1.25}}>

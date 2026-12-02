@@ -1,16 +1,17 @@
 'use client';
 import { useId,useRef,useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation,useQuery } from '@tanstack/react-query';
 import { ArrowBack, ArrowForward, ExpandMore, PhotoLibraryOutlined, Straighten } from '@mui/icons-material';
 import {
-  Accordion, AccordionDetails, AccordionSummary, Alert, Box, Button, Dialog, DialogContent, DialogTitle, Link, MenuItem, Stack,
+  Accordion, AccordionDetails, AccordionSummary, Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Link, MenuItem, Stack,
   Tab, Tabs, TextField, Typography,
 } from '@mui/material';
 import { wheelGuide } from '../content/wheels';
 import references from '../content/wheel-photo-assets.json';
+import {toolStatus} from '../domain/preparation';
 import { conditions, resultKey, type Photo, type Result, type Session } from '../domain/model';
 import { cornerNames, corners, type Corner } from '../domain/rotation';
-import { blankCoverage, missingTireChecks, tireInstance, tirePhases, tireStep, tireSurfaces, tireTarget, treadZones, type TireCoverage, type TirePhase } from '../domain/tire-inspection';
+import { blankCoverage, missingTireChecks, tireInstance, tirePhases, tireStep, tireSurfaces, tireTarget, treadZones, type TireCoverage, type TirePhase,type PlacardValues } from '../domain/tire-inspection';
 import { request,type Overview } from './api';
 import { Message,NumberField } from './common';
 import { PhotoPanel } from './photos';
@@ -83,12 +84,15 @@ const phaseTitles:Record<TirePhase,string>={tread:'Tread',pressure:'Pressure',co
 type Props={
   session:Session; data:Overview; corner:Corner; result:Result; photos:Photo[];
   go:(pos:Corner)=>void; readOnly:boolean; update:(patch:Partial<Result>)=>void; save:()=>void;
-  phase:TirePhase;setPhase:(phase:TirePhase)=>void;
+  phase:TirePhase;setPhase:(phase:TirePhase)=>void;savePlacard:(values:PlacardValues)=>Promise<void>;
   finding?:()=>void;findingPending:boolean;findingError:unknown;
   isLast:boolean;nextAtSameCorner:boolean; flush:()=>Promise<boolean>; refresh:()=>Promise<unknown>;
 };
-export function TireInspectionWorkspace({session,data,corner,result,photos,go,readOnly,update,save,isLast,nextAtSameCorner,flush,refresh,phase,setPhase,finding,findingPending,findingError}:Props){
+export function TireInspectionWorkspace({session,data,corner,result,photos,go,readOnly,update,save,isLast,nextAtSameCorner,flush,refresh,phase,setPhase,savePlacard,finding,findingPending,findingError}:Props){
   const id=session.vehicleId, guide=wheelGuide(id), target=tireTarget(session,corner);
+  const [placardOpen,setPlacardOpen]=useState(false);
+  const placardAllowed=!readOnly&&session.work.performedBy==='DIY'&&session.work.wheelAccess!=='shop-report'&&
+    data.setup?.fit!=='other'&&data.setup?.pressureSource!=='fitment-spec';
   const phaseId=useId();
   const stepContent=useRef<HTMLDivElement>(null);
   const [readPhase,setReadPhase]=useState<TirePhase>('tread');
@@ -114,7 +118,7 @@ export function TireInspectionWorkspace({session,data,corner,result,photos,go,re
     .flatMap(row=>corners.filter(c=>tireInstance(row,cornerNames[c])===currentInstance&&row.work.results[key(c)]?.done)
       .map(c=>({row,corner:c,result:row.work.results[key(c)]}))).at(0);
   const tool=active==='tread'?'Tread-depth gauge':active==='pressure'?'Tire pressure gauge':null;
-  const missingTool=tool&&data.equipment.length>0&&!data.equipment.some(item=>item.name===tool);
+  const readiness=tool&&data.equipment.length>0?toolStatus(tool,data.equipment,data.entries):null;
   const actionLabel=nextPhase?'Next':isLast?'Save and review':nextAtSameCorner?'Save and next':'Save corner';
   const comparison=<TireComparisons session={session} corner={corner} instance={currentInstance}/>;
   function reading(name:string,value:number|null){
@@ -152,7 +156,7 @@ export function TireInspectionWorkspace({session,data,corner,result,photos,go,re
           </Tabs>
           <Stack gap={1.35} role="tabpanel" ref={stepContent} tabIndex={-1} id={`${phaseId}-panel`}
             aria-labelledby={`${phaseId}-${active}`} sx={{scrollMarginTop:{xs:73,sm:81}}}>
-            {missingTool&&<Typography variant="caption" color="text.secondary">{tool} missing from your equipment list.</Typography>}
+            {readiness&&readiness!=='Ready'&&<Typography variant="caption" color="text.secondary">{tool} / {readiness}</Typography>}
             {active==='tread'&&<Box>
               <Typography component="h3" variant="subtitle1" fontWeight={800}>Measure tread depth</Typography>
               <Typography variant="body2" color="text.secondary">Rest a tread-depth gauge flat across two tread blocks and press the pin into a main groove. Avoid the raised wear bars. Keep the lowest reading you can safely measure in each zone.</Typography>
@@ -172,8 +176,10 @@ export function TireInspectionWorkspace({session,data,corner,result,photos,go,re
             {active==='pressure'&&<Box>
               <Stack direction="row" justifyContent="space-between" gap={1} alignItems="baseline" flexWrap="wrap">
                 <Typography component="h3" variant="subtitle1" fontWeight={800}>Check cold pressure</Typography>
-                <Typography variant="body2" fontWeight={700}>{target===null?'Use the driver’s door label':`Target ${target} psi`}</Typography>
+                <Typography variant="body2" fontWeight={700}>{target!==null?`Target ${target} psi`:data.setup?.fit==='other'?'Approved fitment pressure needed':'Use the driver’s door label'}</Typography>
               </Stack>
+              {target===null&&placardAllowed&&<Button onClick={()=>setPlacardOpen(true)} sx={{minHeight:44,my:.25}}>Save door placard pressure</Button>}
+              {placardOpen&&<PlacardDialog targets={session.work.inspectionSet} save={savePlacard} close={()=>setPlacardOpen(false)}/>}
               <Typography variant="body2" color="text.secondary">After parking at least three hours or driving less than one mile, seat a pressure gauge straight on the valve. Wait for warm tires to cool before adjusting. Refit the cap after checking.</Typography>
               <Stack direction="row" gap={1} mt={.75}>
                 <NumberField label="Gauge reading" unit="psi" compact decimal disabled={readOnly} value={result.readings.psi??null} max={100} set={v=>reading('psi',v)}/>
@@ -225,4 +231,23 @@ export function TireInspectionWorkspace({session,data,corner,result,photos,go,re
       <Button variant="contained" endIcon={<ArrowForward/>} sx={{minHeight:48}} onClick={()=>nextPhase?selectPhase(nextPhase,true):save()}>{actionLabel}</Button>
     </Stack>}
   </Stack>;
+}
+
+function PlacardDialog({targets,save,close}:{targets?:PlacardValues;save:(value:PlacardValues)=>Promise<void>;close:()=>void}){
+  const [values,setValues]=useState<PlacardValues>({frontPsi:targets?.frontPsi??null,rearPsi:targets?.rearPsi??null});
+  const mutation=useMutation({mutationFn:()=>save(values),onSuccess:close});
+  const fields=[['frontPsi','Front cold pressure'],['rearPsi','Rear cold pressure']] as const;
+  const canSave=fields.some(([key])=>targets?.[key]==null&&values[key]!==null&&values[key]>0);
+  return <Dialog open fullWidth maxWidth="xs" onClose={mutation.isPending?undefined:close}>
+    <DialogTitle>Driver’s door placard</DialogTitle>
+    <DialogContent><Stack gap={1.6} pt={.5}>
+      <Typography variant="body2">Use the cold pressures printed on the door label. The maximum pressure on the tire sidewall is a different value.</Typography>
+      {fields.map(([key,label])=><NumberField key={key} label={label} unit="psi" decimal min={1} max={100}
+        value={values[key]} disabled={mutation.isPending||targets?.[key]!=null} set={value=>setValues(previous=>({...previous,[key]:value}))}/>)}
+      <Message error={mutation.error}/>
+    </Stack></DialogContent>
+    <DialogActions><Button disabled={mutation.isPending} onClick={close}>Cancel</Button>
+      <Button variant="contained" disabled={mutation.isPending||!canSave} onClick={()=>mutation.mutate()}>Save pressures</Button>
+    </DialogActions>
+  </Dialog>;
 }

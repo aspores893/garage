@@ -8,8 +8,10 @@ import { catalog,customProcedure,multipoint } from '../content/catalog';
 import { sources } from '../content/sources';
 import photoCredits from '../content/photo-credits.json';
 import { fieldGuide } from '../content/field-guide';
+import {ServiceFitments} from './setup';
+import {supplyKey} from '../domain/supplies';
 import { preparation,phase } from '../domain/preparation';
-import { entry,localDate,profiles,type Procedure,type Session,type TaskSnapshot,type VehicleId,work } from '../domain/model';
+import { localDate,profiles,type Procedure,type Session,type TaskSnapshot,type VehicleId,work } from '../domain/model';
 import { resumeStep } from '../domain/walkthrough';
 import { arrange,parseMinder,planHonda,planToyota,scheduledToyotaPages,toyotaMilestone } from '../domain/schedule';
 import { type Overview,request } from './api';
@@ -117,22 +119,21 @@ export function Planner({data,open,refresh,historical=false,cancel,intent='sched
     return request<Session>(`vehicle/${vehicle.id}/sessions`,'POST',{id:startId,historical,work:record,
       tasks:selected.map(({procedure,reason,milestone})=>({id:procedure.id,title:procedure.title,reason,milestone}))});
   },onSuccess:row=>{void refresh();open(row);}});
-  const materials=useMemo(()=>preparation(vehicle.id,selected,entries,data.equipment),[vehicle.id,selected,entries,data.equipment]);
+  const materials=useMemo(()=>shopReport?[]:preparation(vehicle.id,selected,entries,data.equipment,data.setup),
+    [vehicle.id,selected,entries,data.equipment,data.setup,shopReport]);
   const groups=useMemo(()=>selected.reduce((map,row)=>{
     const key=phase(row.procedure);map.set(key,[...(map.get(key)??[]),row]);return map;
   },new Map<string,PlannedTask[]>()),[selected]);
   const estimatedTasks=selected.filter(row=>row.procedure.minutes).length;
   const time=selected.reduce((sum,{procedure})=>procedure.minutes?[sum[0]+procedure.minutes[0],sum[1]+procedure.minutes[1]]:sum,[0,0]);
-  const missing=materials.filter(item=>item.needed>0&&!entries.some(row=>row.kind==='shopping'&&row.state!=='Received'&&row.title.toLowerCase()===item.title.toLowerCase()));
-  const shop=useMutation({mutationFn:async()=>{
-    for(const item of missing){
-      const exists=entries.some(row=>row.kind==='shopping'&&row.state!=='Received'&&row.title.toLowerCase()===item.title.toLowerCase());
-      if(exists)continue;
-      const record=entry.parse({id:crypto.randomUUID(),vehicleId:vehicle.id,kind:'shopping',title:item.title,date:localDate(),odometer:vehicle.odometer,
-        notes:item.fit,state:'Needed',component:'',position:'',quantity:item.needed,unit:item.unit,cents:null,sku:'',vendor:'',link:'',revision:0});
-      await request(`vehicle/${vehicle.id}/entries`,'PUT',record);
-    }
-  },onSuccess:refresh});
+  const fitmentChoices=materials.flatMap(item=>{
+    const key=supplyKey.safeParse(item.key);
+    return key.success&&(item.kind==='part'||item.kind==='fluid'&&!!item.stockFitment)?[key.data]:[];
+  });
+  const [fitmentOpen,setFitmentOpen]=useState(false);
+  const missing=materials.some(item=>item.toBuy>0);
+  const shop=useMutation({mutationFn:()=>request<{added:number}>(`vehicle/${vehicle.id}/preparation-shopping`,'POST',
+    {tasks:selected.map(row=>row.procedure.id).filter(id=>!!catalog[vehicle.id][id])}),onSuccess:refresh});
   const mutate=(row:PlannedTask)=>setChoice(previous=>previous?.some(item=>item.procedure.id===row.procedure.id)?previous.filter(item=>item.procedure.id!==row.procedure.id):arrange([...(previous??[]),row]));
   const selectInterval=(miles:number)=>{
     setSource('milestone');setMilestone(miles);
@@ -272,14 +273,29 @@ export function Planner({data,open,refresh,historical=false,cancel,intent='sched
         </Stack>
         </Stack></AccordionDetails></Accordion>
       </Stack></Panel>
-      {!!materials.length&&<Accordion variant="outlined" disableGutters>
+      {!historical&&!!materials.length&&<Accordion variant="outlined" disableGutters defaultExpanded={quick&&!wheelArea}>
         <AccordionSummary expandIcon={<ExpandMore/>}>Tools and parts</AccordionSummary><AccordionDetails><Stack gap={1.4}>
         <Stack direction="row" gap={1} flexWrap="wrap"><Button startIcon={<PrintOutlined/>} onClick={()=>window.print()}>Print list</Button>
-          {!!missing.length&&<Button startIcon={<ShoppingCartOutlined/>} disabled={shop.isPending} onClick={()=>shop.mutate()}>Add to shopping list</Button>}</Stack>
-        <Message error={shop.error}/>{shop.isSuccess&&<Typography role="status" variant="body2">Added to shopping list.</Typography>}
-        {materials.map(item=><Stack direction="row" key={`${item.title}-${item.unit}`} alignItems="center" gap={1} justifyContent="space-between">
-          <Box><Typography>{item.title}</Typography><Typography variant="caption" color="text.secondary">{item.quantity} {item.unit} planned{item.available>0?', '+item.available+' on hand':''}{item.fit?' / '+item.fit:''}</Typography></Box>
-          <Chip size="small" color={item.needed===0?'success':'default'} label={item.needed===0?'Ready':`Need ${item.needed} ${item.unit}`} variant="outlined"/>
+          {missing&&<Button startIcon={<ShoppingCartOutlined/>} disabled={shop.isPending} onClick={()=>shop.mutate()}>Add shortages to shopping list</Button>}
+          {!!fitmentChoices.length&&<Button aria-expanded={fitmentOpen} onClick={()=>setFitmentOpen(!fitmentOpen)}>
+            {fitmentOpen?'Close fitment':'Service fitment'}
+          </Button>}
+        </Stack>
+        {fitmentOpen&&!!fitmentChoices.length&&<ServiceFitments id={vehicle.id} data={data} refresh={refresh} choices={fitmentChoices}/>}
+        <Message error={shop.error}/>{shop.isSuccess&&<Typography role="status" variant="body2">
+          {shop.data.added?`Added ${shop.data.added} ${shop.data.added===1?'item':'items'}.`:'Shopping list is current.'}
+        </Typography>}
+        {materials.map(item=><Stack direction="row" key={item.key} alignItems="start" gap={1} justifyContent="space-between">
+          <Box minWidth={0}><Typography fontWeight={700}>{item.title}{item.sku?' / '+item.sku:''}</Typography>
+            <Typography variant="caption" color="text.secondary" display="block">
+              {[item.kind!=='tool'&&item.quantity!==null?`${item.quantity} ${item.unit} planned`:'',
+                item.kind!=='tool'&&item.available>0?`${item.available} ${item.unit} on hand`:'',
+                item.pending>0?`${item.pending} ${item.unit} on shopping list`:'',
+                item.torqueNm!==undefined?`Drain fastener ${item.torqueNm} N·m`:''].filter(Boolean).join(' / ')}
+            </Typography>
+            {item.detail&&<Typography variant="caption" color="text.secondary">{item.detail}</Typography>}
+          </Box>
+          <Chip size="small" color={item.status==='Ready'?'success':'default'} label={item.status} variant="outlined"/>
         </Stack>)}
       </Stack></AccordionDetails></Accordion>}
       {!historical&&!quick&&source==='recommended'&&(plan.length>0||deferred.length>0)&&<Accordion variant="outlined" disableGutters>

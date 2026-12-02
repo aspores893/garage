@@ -1,5 +1,6 @@
 'use client';
 import { useCallback,useEffect,useRef,useState } from 'react';
+import type {PlacardValues} from '../domain/tire-inspection';
 import type { Session,Work } from '../domain/model';
 import { work } from '../domain/model';
 import { ApiError,request } from './api';
@@ -82,6 +83,12 @@ export function useDraft(initial:Session){
       }else{queued.current=null;persist(null);setModel(latest);setStatus('Saved');}
     }catch(error){setError(error);}
   }
+  async function savePlacard(setupRevision:number,values:PlacardValues){
+    if(conflict||!await flush())throw new Error('Save the current inspection first.');
+    const latest=await request<Session>(path+'/placard','PUT',{revision:committed.current.revision,setupRevision,values});
+    committed.current=latest;
+    setModel(latest);
+  }
   async function finish(){
     if(conflict||!await flush())return false;
     try{
@@ -89,5 +96,5 @@ export function useDraft(initial:Session){
       committed.current=row;setModel(row);return true;
     }catch(error){setError(error);return false;}
   }
-  return {model,status,error,conflict,edit,flush,finish,reconcile,path};
+  return {model,status,error,conflict,edit,flush,finish,reconcile,path,savePlacard};
 }

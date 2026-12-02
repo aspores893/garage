@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { Result, Session, VehicleId } from './model';
-import { cornerNames, corners, type Corner } from './rotation';
+import { cornerNames, corners, pressure, type Corner,type InstalledSetup } from './rotation';
 import { wheelGuide } from '../content/wheels';
 
 export const tireStep='grounded-tire';
@@ -19,8 +19,15 @@ export const blankCoverage:TireCoverage={tread:'unseen',outer:'unseen',inner:'un
 export const inspectionSet=z.object({
   setId:z.uuid(), previous:z.uuid().nullable(), baseline:z.uuid().optional(),
   tires:z.record(z.enum(corners),z.string().min(1).max(90)),
-  frontPsi:z.number().positive().max(100).nullable(),rearPsi:z.number().positive().max(100).nullable(),
+  frontPsi:pressure,rearPsi:pressure,
 });
+export const placardValues=z.object({frontPsi:pressure,rearPsi:pressure}).refine(
+  row=>row.frontPsi!==null||row.rearPsi!==null,'Enter at least one pressure from the door placard.');
+export type PlacardValues=z.infer<typeof placardValues>;
+export function applicablePressures(setup:InstalledSetup){
+  const approved=setup.pressureSource==='fitment-spec'&&!!setup.pressureReference;
+  return setup.fit==='other'&&!approved?{frontPsi:null,rearPsi:null}:{frontPsi:setup.frontPsi,rearPsi:setup.rearPsi};
+}
 export const treadZones=['inner','center','outer'] as const;
 export function cornerAt(position:string):Corner|undefined {
   return corners.find(corner=>cornerNames[corner]===position);

@@ -9,7 +9,7 @@ import { db } from './db';
 import {isDeepStrictEqual} from 'node:util';
 import {getSetup} from './setup';
 import {blankSetup,makePlan} from '../domain/rotation';
-import {cornerAt,tireCondition,tireStep} from '../domain/tire-inspection';
+import {applicablePressures,cornerAt,placardValues,tireCondition,tireStep} from '../domain/tire-inspection';
 import {incompleteInspection} from '../domain/walkthrough';
 import {wheelDemoEnabled} from './wheel-demo';
 import {settings} from './schema';
@@ -161,8 +161,46 @@ export async function currentTireSet(tx:Transaction,id:VehicleId){
 export async function inspectionSnapshot(tx:Transaction,id:VehicleId,setup:NonNullable<Awaited<ReturnType<typeof getSetup>>['setup']>,date:string){
   const history=await tx.select().from(sessions).where(eq(sessions.vehicleId,id));
   const {tires,previous,baseline}=makePlan(id,setup,history,await replacements(tx,id,date),date);
-  return {setId:setup.setId,frontPsi:setup.frontPsi,rearPsi:setup.rearPsi,tires,previous,...baseline&&{baseline}};
+  return {setId:setup.setId,...applicablePressures(setup),tires,previous,...baseline&&{baseline}};
 }
+export const placardSave=z.object({revision:z.number().int().nonnegative(),setupRevision:z.number().int().nonnegative(),values:placardValues});
+export async function saveInspectionPlacard(id:string,vehicleId:VehicleId,input:z.infer<typeof placardSave>){
+  return db().transaction(async tx=>{
+    const [row]=await tx.select().from(sessions).where(and(eq(sessions.id,id),eq(sessions.vehicleId,vehicleId))).for('update');
+    const before=row?.work.inspectionSet;
+    if(!row||!before||row.status!=='draft'||row.work.wheelAccess==='shop-report'||row.work.performedBy!=='DIY')
+      throw new RequestError('Open an active DIY tire inspection to save the door placard.');
+    if(row.revision!==input.revision)throw new RequestError('This inspection changed. Reload it before saving the placard.',409);
+    await lockWheelSetup(tx,vehicleId);
+    const {setup,setupRevision}=await getSetup(vehicleId,tx);
+    if(!setup||setupRevision!==input.setupRevision||setup.setId!==before.setId)
+      throw new RequestError('The saved tire setup changed. Reload it before saving the placard.',409);
+    if(setup.fit==='other'||setup.pressureSource==='fitment-spec')throw new RequestError('Save the approved pressure for the installed fitment in vehicle settings.');
+    const current=await inspectionSnapshot(tx,vehicleId,setup,wheelObservationDate(row.work));
+    if(!isDeepStrictEqual(current.tires,before.tires))throw new RequestError('Tire positions changed. Start a new inspection before saving pressures.',409);
+    const targets={...applicablePressures(setup)};
+    for(const key of ['frontPsi','rearPsi'] as const){
+      const reading=input.values[key];
+      if(reading!==null&&(targets[key]!==null&&targets[key]!==reading||before[key]!==null&&before[key]!==reading))
+        throw new RequestError('A pressure is already on file. Update it in vehicle settings for future inspections.');
+      targets[key]??=reading;
+    }
+    const snapshot={...before,frontPsi:before.frontPsi??targets.frontPsi,rearPsi:before.rearPsi??targets.rearPsi};
+    const results={...row.work.results};
+    for(const [key,result] of Object.entries(results)){
+      if(!key.startsWith('tires/'+tireStep+'/'))continue;
+      const corner=cornerAt(key.split('/')[2]);
+      if(corner)results[key]={...result,status:tireCondition(vehicleId,result,corner.endsWith('F')?snapshot.frontPsi:snapshot.rearPsi)};
+    }
+    if(!isDeepStrictEqual(targets,applicablePressures(setup)))await tx.insert(settings).values({
+      scope:vehicleId,revision:setupRevision+1,data:{...setup,...targets,pressureSource:'door-placard'},
+    });
+    const [updated]=await tx.update(sessions).set({work:{...row.work,inspectionSet:snapshot,results},revision:row.revision+1,
+      updatedAt:new Date().toISOString()}).where(eq(sessions.id,id)).returning();
+    return session.parse(updated);
+  });
+}
+
 async function updateMileage(tx:Transaction,id:VehicleId,work:Work){
   if(work.odometer===null)return;
   const [current]=await tx.select().from(vehicles).where(eq(vehicles.id,id)).for('update');

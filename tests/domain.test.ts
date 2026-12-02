@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { catalog } from '../src/content/catalog';
 import { vehicle,session,work } from '../src/domain/model';
 import { addMonths,planToyota,planHonda,parseMinder,resettable,toyotaMilestone,scheduledToyotaPages } from '../src/domain/schedule';
-import { physicalOrder,preparation } from '../src/domain/preparation';
+import { physicalOrder,preparation,toolStatus } from '../src/domain/preparation';
 
 const camry=vehicle.parse({id:'camry',vin:'',trim:'LE',asOf:'2026-11-30',inService:null,odometer:80000,flags:[]});
 const crv=vehicle.parse({...camry,id:'crv',trim:'',odometer:60100,inService:'2021-01-30'});
@@ -66,10 +66,27 @@ test('Future-dated records do not satisfy an earlier plan and physical dependenc
   const ordered=physicalOrder(['rotate','brakes','tires'].map(id=>({procedure:catalog.camry[id],reason:'Test',milestone:null})));
   assert.deepEqual(ordered.map(row=>row.procedure.id),['tires','brakes','rotate']);
 });
-test('preparation aggregates consumables and subtracts compatible recorded stock',()=>{
+test('preparation subtracts verified compatible stock and converts supported units',()=>{
   const stock={id:'810ee70f-681a-47e8-9061-dbc2bf476994',vehicleId:'camry',kind:'inventory',title:'0W-16 engine oil',date:'2026-11-30',odometer:null,notes:'',state:'Fluid',component:'',position:'',quantity:2,unit:'qt',cents:null,sku:'',vendor:'',link:'',revision:0,linkedSessionId:'',resolvedOn:''} as const;
-  const rows=preparation('camry',[{procedure:catalog.camry['oil-filter'],reason:'Test',milestone:null}],[stock]);
-  assert.equal(rows.find(row=>row.title==='0W-16 engine oil')?.quantity,4.8);
-  assert.equal(rows.find(row=>row.title==='0W-16 engine oil')?.needed,2.8);
-  assert.ok(rows.some(row=>row.title==='Engine oil filter'));
+  const tasks=[{procedure:catalog.camry['oil-filter'],reason:'Test',milestone:null}];
+  assert.equal(preparation('camry',tasks,[stock]).find(row=>row.key==='engine-oil')?.needed,4.8);
+  const matched={...stock,stockFitment:{key:'engine-oil' as const,grade:'camry-engine-oil'}};
+  const wrong={...stock,stockFitment:{key:'engine-oil' as const,grade:'crv-engine-oil'}};
+  const rows=preparation('camry',tasks,[matched,wrong,{...matched,unit:'L',quantity:1}]);
+  assert.equal(rows.find(row=>row.key==='engine-oil')?.quantity,4.8);
+  assert.equal(rows.find(row=>row.key==='engine-oil')?.available,3.057);
+  assert.equal(rows.find(row=>row.key==='engine-oil')?.needed,1.743);
+  assert.equal(rows.find(row=>row.key==='oil-filter')?.status,'Confirm part');
+  assert.equal(rows.find(row=>row.key==='oil-filter')?.toBuy,0);
+});
+
+test('tool readiness needs the recorded condition and applicable range',()=>{
+  const tool={name:'Torque wrench' as const,quantity:1,details:'Reported wrench'};
+  assert.equal(toolStatus(tool.name,[tool],[],40),'Check condition');
+  assert.equal(toolStatus(tool.name,[{...tool,condition:'ready',torqueRange:{min:55,max:200}}],[],40),'Check torque range');
+  assert.equal(toolStatus(tool.name,[{...tool,condition:'ready',torqueRange:{min:20,max:100}}],[],40),'Ready');
+  const tasks=[{procedure:catalog.crv.cvt,reason:'Test',milestone:null}];
+  const fluid=preparation('crv',tasks,[]).find(row=>row.key==='cvt-fluid');
+  assert.equal(fluid?.quantity,null);
+  assert.equal(fluid?.toBuy,0);
 });

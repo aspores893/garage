@@ -1,3 +1,4 @@
+import {stockFitment} from './supplies';
 import {componentInstances,wheelAccess,wheelCoverage} from './wheel-area';
 import { z } from 'zod';
 import {documentedTireMove,rotationRecord} from './rotation';
@@ -90,6 +91,7 @@ export const entry = z.object({
   component:z.string().max(100), position:z.string().max(80), quantity:z.number().min(0).max(1e7).nullable(),
   unit:z.string().max(35), cents:z.number().int().min(0).max(1e8).nullable(), sku:z.string().max(80),
   vendor:z.string().max(120), link:z.url({protocol:/^https?$/}).or(z.literal('')), revision:z.number().int().min(0),
+  stockFitment:stockFitment.optional(),
   tireSetId:uuid.optional(),recordedAt:z.iso.datetime().optional(),
   linkedSessionId:uuid.or(z.literal('')).default(''), resolutionSessionId:uuid.optional(), resolvedOn:z.iso.date().or(z.literal('')).default(''),
 });
