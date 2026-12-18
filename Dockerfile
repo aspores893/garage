@@ -1,3 +1,4 @@
+# Production build (compose.yaml service `app`). Development uses Dockerfile.dev.
 FROM node:24.22.3-bookworm-slim AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1

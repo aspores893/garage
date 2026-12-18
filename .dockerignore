@@ -12,3 +12,24 @@ backups
 docs
 
 public/guide/local-wheel/
+
+research for garage.zip
+transmission.zip
+differential.zip
+transmission-crv.zip
+differential-crv.zip
+hybrid coolant set (both).zip
+local-videos
+local-manuals
+private-data
+media
+reports
+research_notes
+.claude
+*.zip
+SCAN*.PDF
+Dockerfile.dev
+# Private caches: bind-mounted read-only into production by compose.yaml
+public/guide/local-guided/
+public/guide/local-manuals/
+public/guide/local-video/

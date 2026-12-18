@@ -1,3 +1,9 @@
+# Garage stack.
+#   docker compose up -d --build              production build on ${GARAGE_PORT:-8030} (garage.home.arpa proxies here)
+#   scripts/dev-local.sh                      dev server (next dev, hot reload) on ${GARAGE_DEV_PORT:-8031}
+# The dev server has its own database (garage_dev, copied from production by scripts/dev-db.sh) and media volume.
+# The locally cached reference photos, manual pages and video clips are bind-mounted read-only into production
+# (gitignored, never baked into the image); restart `app` after adding new ones.
 services:
   db:
     image: postgres:17.12-bookworm
@@ -6,6 +12,9 @@ services:
       POSTGRES_USER: garage
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
       POSTGRES_DB: garage
+    ports:
+      # Loopback only: scripts/test-db.sh (disposable integration-test databases) and scripts/dev-db.sh.
+      - "127.0.0.1:${GARAGE_DB_PORT:-55432}:5432"
     volumes:
       - database:/var/lib/postgresql/data
     healthcheck:
@@ -15,6 +24,7 @@ services:
       retries: 20
   app:
     build: .
+    image: garage-app
     restart: unless-stopped
     init: true
     depends_on:
@@ -26,6 +36,10 @@ services:
       - "${GARAGE_BIND:-127.0.0.1}:${GARAGE_PORT:-8030}:3000"
     volumes:
       - media:/app/media
+      - ./public/guide/local-guided:/app/public/guide/local-guided:ro
+      - ./public/guide/local-manuals:/app/public/guide/local-manuals:ro
+      - ./public/guide/local-video:/app/public/guide/local-video:ro
+      - ./public/guide/local-wheel:/app/public/guide/local-wheel:ro
     healthcheck:
       test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/api/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 15s
@@ -34,6 +48,34 @@ services:
       start_period: 30s
     security_opt:
       - no-new-privileges:true
+  dev:
+    profiles: ["dev"]
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: garage-app-dev
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://garage:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/garage_dev
+      GARAGE_WHEEL_DEMO: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+    ports:
+      - "${GARAGE_BIND:-127.0.0.1}:${GARAGE_DEV_PORT:-8031}:3000"
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+      - media_dev:/app/media
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/api/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
 volumes:
   media:
+  media_dev:
   database:
+  node_modules:
