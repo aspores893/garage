@@ -2258,5 +2258,85 @@
     "figures": [
       "GTY760674.png"
     ]
+  },
+  {
+    "id": "T-RM-GAS-XV70",
+    "title": "Toyota Camry Repair Manual XV70 (2018–2024), brake caliper and pad pages",
+    "organization": "Toyota (reproduction at tocamry.com)",
+    "url": "https://www.tocamry.com/installation-2495.html",
+    "section": "Front brake installation (2495), front pad installation (2102), rear brake w/ EPB installation (2513), rear pad w/ EPB removal/installation (2125, 2126), rear brake pad replacement mode (2816)",
+    "status": "Gasoline XV70 manual; the site cuts torque lines after N·m. The 2021 Camry HV installation pages were not reached; T-SB-0088-22 lists the same front caliper and fitting kit part numbers for Camry and Camry HV.",
+    "vehicle_id": "camry-hybrid",
+    "review_date": "2026-12-14"
+  },
+  {
+    "id": "T-RM-HV-PAD",
+    "title": "Maintenance: front disc brake pad: removal, 2021–2024 MY Camry HV",
+    "organization": "Toyota service information via Mitchell",
+    "url": "https://estimate.mymitchell.com/t3Portal/document/rm/RM33B0U/xhtml/RM100000001TF56.html",
+    "section": "Doc RM100000001TF56; disable brake control (front brake removal RM100000001TF5E step 2); after-work notes (C1214, pedal, steering sensor zero point)",
+    "status": "Exact model page read directly (docs/video-research/brakes.md section 4b).",
+    "vehicle_id": "camry-hybrid",
+    "review_date": "2026-12-14"
+  },
+  {
+    "id": "T-SB-0088-22",
+    "title": "Front brake squeal/squeak noise, 2018–2022 Camry and Camry HV",
+    "organization": "Toyota technical service bulletin (NHTSA copy)",
+    "url": "https://static.nhtsa.gov/odi/tsbs/2022/MC-10224176-9999.pdf",
+    "section": "Parts list: front caliper 47750-06321 / 47730-06321, fitting kits 04947-0E031 and 04947-06130 for Camry and Camry HV",
+    "status": "Manufacturer bulletin; supports applying the XV70 caliper values to the hybrid.",
+    "vehicle_id": "camry-hybrid",
+    "review_date": "2026-12-14"
+  },
+  {
+    "id": "H-HRV-EPB",
+    "title": "Rear brake pad removal and installation (electric parking brake), Honda HR-V 2015–2021",
+    "organization": "Honda service information (reproduction at hohrv2.com)",
+    "url": "https://www.hohrv2.com/rear_brake_pad_removal_and_installation-1507.html",
+    "section": "Without HDS: remove the actuator, turn the worm shaft 360° clockwise with a T45 Torx; Parking Brake - Adjust after installation",
+    "status": "Sibling Honda model, same EPB generation; three 2017–2019 CR-V videos use the same method. CR-V page not reached.",
+    "vehicle_id": "crv-awd",
+    "review_date": "2026-12-14"
+  },
+  {
+    "id": "V-CCN-BRAKES",
+    "title": "How To Replace Your Brakes on Your Toyota and Lexus Like a Pro",
+    "organization": "The Car Care Nut (YouTube)",
+    "url": "https://www.youtube.com/watch?v=qcGPRntO2Ws",
+    "section": "2015 Lexus ES350, front 0:41–30:15, rear 30:15–43:45",
+    "status": "Owner-approved video (2026-12-14): method only; numbers he says are for the ES350.",
+    "vehicle_id": "camry-hybrid",
+    "review_date": "2026-12-14"
+  },
+  {
+    "id": "V-CCN-EPB",
+    "title": "How to replace Rear Brakes with Electronic Parking Brake for Toyota",
+    "organization": "The Car Care Nut (YouTube)",
+    "url": "https://www.youtube.com/watch?v=-Y1U8Iw88iA",
+    "section": "Pad replacement mode demonstration 2:15–3:00, exit 3:00–3:30",
+    "status": "Method video; he keeps his foot on the brake, Toyota says the pedal stays up.",
+    "vehicle_id": "camry-hybrid",
+    "review_date": "2026-12-14"
+  },
+  {
+    "id": "V-SG-CRV-FRONT",
+    "title": "2017-2022 Honda CR-V | Front Brake Job - Pads/Rotors",
+    "organization": "Spencer's Garage (YouTube)",
+    "url": "https://www.youtube.com/watch?v=IKz70RWweg8",
+    "section": "2017 CR-V on jack stands, 1:30–32:55",
+    "status": "Owner-approved video (2026-12-14): method only.",
+    "vehicle_id": "crv-awd",
+    "review_date": "2026-12-14"
+  },
+  {
+    "id": "V-SG-CRV-REAR",
+    "title": "2017-2022 Honda CR-V | Rear Brake Pads/Rotors | Electric Parking Brake",
+    "organization": "Spencer's Garage (YouTube)",
+    "url": "https://www.youtube.com/watch?v=4TEQzGaFc0Q",
+    "section": "2017 CR-V on jack stands, 1:30–27:25",
+    "status": "Owner-approved video (2026-12-14): method only; reuses the rear bracket bolts, Honda marks them replace-if-removed.",
+    "vehicle_id": "crv-awd",
+    "review_date": "2026-12-14"
   }
 ]

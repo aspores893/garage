@@ -1,0 +1,18 @@
+step	seq	source	start	end	audio	covers	evidence	notes
+brake-reservoir	1	crv-brake-bleed	474.25	481	original	Open the reservoir	The hand turns and lifts the reservoir cap. A towel protects the surrounding area.	2017 CR-V reservoir.
+brake-reservoir	2	crv-brake-bleed	509.5	523	original	Lift out the strainer	Close overhead view shows the strainer lifting from the reservoir neck.	Honda specifies refitting the clean strainer before filling.
+brake-reservoir	3	crv-brake-bleed	576	590	original	Draw out old reservoir fluid	He inserts the extractor tube and amber fluid appears in the barrel as he pulls the plunger.	Keep the reservoir feed submerged.
+brake-reservoir	4	crv-brake-bleed	759.75	771	original	Fill to MAX	The camera shows fresh brake fluid going into the reservoir.	The donor discusses a bottle seal. The guide uses Honda's strainer and level instructions.
+brake-connect	1	crv-brake-bleed	175.75	191.75	original	Follow the wheel order	He names the corners in order while pointing around the car.	Honda's 2021 AWD procedure uses the same order.
+brake-connect	2	crv-brake-bleed	912	929	original	Remove the dust cap	He pulls the black rubber cap off the right-front bleed screw and holds the cap toward the camera.	Right front is filmed after the left front.
+brake-connect	3	crv-brake-bleed	963	970.5	original	Seat the wrench	The wrench is visible across the screw flats and he points to the opening direction.	Right-front caliper.
+brake-connect	4	crv-brake-bleed	974	983	original	Push the hose onto the screw	Close view shows him pressing the clear hose fully onto the bleed screw.	The demonstration uses a one-way bottle. With plain hose, Honda immerses the end in fluid.
+brake-bleed	1	crv-brake-bleed	1008.75	1025.5	original	Pump and hold the pedal	He calls for his helper to pump the pedal. The camera stays on the caliper.	Pedal movement is off camera. Follow Honda's pump-and-hold instructions.
+brake-bleed	2	crv-brake-bleed	1263	1279.75	original	Open the screw and watch the hose	Close view of wrench turns and fluid moving through the clear hose at the rear caliper.	The pedal is off camera.
+brake-bleed	3	crv-brake-bleed	1078.5	1095.75	original	Close the screw before releasing the pedal	He explains the call-and-response: the helper says the pedal is down, then he closes the screw and calls closed.	Spoken pedal coordination. Close before the helper releases.
+brake-bleed	4	crv-brake-bleed	1166	1183.5	original	Top up after each wheel	The camera returns to the reservoir and shows him topping up.	Honda checks and tops up the reservoir after each wheel.
+brake-close-bleeder	1	crv-brake-bleed	1310	1329.5	original	Remove the hose	He pinches the hose, lifts the end away from the rear bleed screw and raises it to drain into the bottle.	Tightening to the specified torque is in the guide.
+brake-close-bleeder	2	crv-brake-bleed	1339	1349.25	original	Wipe the caliper	He pulls the wrench away and wipes the caliper with a yellow rag.	Rear caliper.
+brake-close-bleeder	3	crv-brake-bleed	1352.5	1359	original	Refit the dust cap	He pushes the rubber cap back onto the rear bleed screw.	Rear caliper.
+brake-final-check	1	crv-brake-bleed	1422.75	1439.5	original	Set the level and secure the cap	The camera shows the strainer being seated, then the cap being secured after he describes the final level.	Use the installed reservoir marks. The pedal and leak checks stay off camera.
+lower-car	1	generic-lowering	327.50	350.50	original	Raise the jack a little, pull the stand out, lower the car, jack out	"raise the jack a little bit so that you can get the axle stand out … lower the car … move the jack out of the way" 5:28–5:50; frames 5:28–5:49	Revive My Ride fLMSeSBiTNg, another car jacked at the side sill. The step names this car’s jack point.

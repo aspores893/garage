@@ -2181,5 +2181,49 @@
     "context": "Qualified approved setup, half ordinary spring load, stands and all four wheels chocked.",
     "source_id": "T-OFFLINE-24607",
     "status": "B08 exact factory reference, professional test only"
+  },
+  {
+    "id": "T-CALIPER-SPEC-1",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-PADS-FRONT",
+    "name": "front caliper bracket (disc brake cylinder mounting) bolts",
+    "value": 107,
+    "unit": "N·m",
+    "context": "Two bolts to the steering knuckle; tocamry.com installation-2495",
+    "source_id": "T-RM-GAS-XV70",
+    "status": "Gasoline XV70 manual (T-RM-GAS-XV70); the 2021 Camry HV installation page was not read. T-SB-0088-22 lists the same front caliper and fitting kit part numbers for Camry and Camry HV."
+  },
+  {
+    "id": "T-CALIPER-SPEC-2",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-PADS-FRONT",
+    "name": "front caliper slide bolts",
+    "value": 34.3,
+    "unit": "N·m",
+    "context": "Cylinder to mounting, slide pin held; tocamry.com installation-2102",
+    "source_id": "T-RM-GAS-XV70",
+    "status": "Gasoline XV70 manual (T-RM-GAS-XV70); the 2021 Camry HV installation page was not read. T-SB-0088-22 lists the same front caliper and fitting kit part numbers for Camry and Camry HV."
+  },
+  {
+    "id": "T-CALIPER-SPEC-3",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-PADS-REAR",
+    "name": "rear caliper bracket bolts",
+    "value": 107,
+    "unit": "N·m",
+    "context": "Two bolts to the rear axle carrier, with EPB; tocamry.com installation-2513",
+    "source_id": "T-RM-GAS-XV70",
+    "status": "Gasoline XV70 manual (T-RM-GAS-XV70); the 2021 Camry HV installation page was not read. T-SB-0088-22 lists the same front caliper and fitting kit part numbers for Camry and Camry HV."
+  },
+  {
+    "id": "T-CALIPER-SPEC-4",
+    "vehicle_id": "camry-hybrid",
+    "operation_id": "T-PADS-REAR",
+    "name": "rear caliper slide bolt, new bolt",
+    "value": 34.3,
+    "unit": "N·m",
+    "context": "With EPB, installed with a new bolt; tocamry.com installation-2126",
+    "source_id": "T-RM-GAS-XV70",
+    "status": "Gasoline XV70 manual (T-RM-GAS-XV70); the 2021 Camry HV installation page was not read. T-SB-0088-22 lists the same front caliper and fitting kit part numbers for Camry and Camry HV."
   }
 ]

@@ -1,0 +1,280 @@
+{
+  "operation_id": "H-PADS-FRONT",
+  "vehicle_id": "crv-awd",
+  "crosswalk": "crv:pads-front",
+  "title": "Front brake pad and rotor replacement video guide",
+  "source": "https://www.youtube.com/watch?v=IKz70RWweg8",
+  "source_ids": [
+    "V-SG-CRV-FRONT",
+    "H-OFFLINE-19968"
+  ],
+  "scope": "Spencer’s Garage demonstrates on his 2017 CR-V on jack stands. Method from the video; torque from Honda (H-CALIPER specifications).",
+  "completion_contract": {
+    "evidence_fields": [
+      "part",
+      "pedal",
+      "final_level",
+      "wheel_torque_nm"
+    ]
+  },
+  "guided_steps": [
+    {
+      "id": "H-PADS-FRONT-P01-STEP-01",
+      "key": "wheels-off",
+      "label": "Raise the front and take off the wheels",
+      "instruction": "Loosen the wheel nuts with the tires on the ground.",
+      "checklist": [
+        {
+          "label": "Loosen the front wheel nuts",
+          "detail": "Loosen each nut a little while the tires are on the ground.",
+          "views": [],
+          "state": "ground",
+          "from": [
+            "wheels-off"
+          ]
+        },
+        {
+          "label": "Raise and support the front",
+          "detail": "",
+          "views": [],
+          "state": "raise",
+          "from": [
+            "wheels-off"
+          ]
+        },
+        {
+          "label": "Take off the front wheels",
+          "detail": "Take the nuts off and pull each wheel straight off.",
+          "views": [],
+          "state": "raised",
+          "from": [
+            "wheels-off"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H-PADS-FRONT-P01-STEP-02",
+      "key": "caliper-off",
+      "label": "Remove the caliper, bracket and pads",
+      "instruction": "Do one side at a time. The other side shows how the parts go back.",
+      "stop": "If the caliper leaks brake fluid, leave the car parked.",
+      "checklist": [
+        {
+          "label": "Remove the caliper bolts",
+          "detail": "Take out the two 14 mm bolts at the back of the caliper.",
+          "views": [],
+          "from": [
+            "caliper-off"
+          ]
+        },
+        {
+          "label": "Hang the caliper",
+          "detail": "Hang the caliper from the spring with a hook or wire. Don’t let it hang by the brake hose.",
+          "views": [],
+          "from": [
+            "caliper-off"
+          ]
+        },
+        {
+          "label": "Note the wear indicator",
+          "detail": "One pad on each side has a wear indicator clip at the top back of the bracket. Note which pad it’s on.",
+          "views": [],
+          "from": [
+            "caliper-off"
+          ]
+        },
+        {
+          "label": "Remove the bracket",
+          "detail": "Take out the two 19 mm bolts behind the knuckle and lift the bracket off with the pads.",
+          "views": [],
+          "from": [
+            "caliper-off"
+          ]
+        },
+        {
+          "label": "Remove the pads and retainers",
+          "detail": "Take the pads out. Pry the pad retainers off with a flat screwdriver.",
+          "views": [],
+          "from": [
+            "caliper-off"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H-PADS-FRONT-P01-STEP-03",
+      "key": "slide-pins",
+      "label": "Clean the bracket and slide pins",
+      "instruction": "",
+      "checklist": [
+        {
+          "label": "Grease the slide pins",
+          "detail": "Pull each pin out, wipe it and check it for pitting or rust. Coat it with silicone grease and push it back in. Pinch the boot to let trapped air out. The two pins differ, so keep each in its own hole.",
+          "views": [],
+          "from": [
+            "slide-pins"
+          ]
+        },
+        {
+          "label": "Clean the retainer seats",
+          "detail": "Wire-brush the rust off the seats on the bracket, then spray them with brake cleaner.",
+          "views": [],
+          "from": [
+            "slide-pins"
+          ]
+        },
+        {
+          "label": "Fit the new retainers",
+          "detail": "Put a thin layer of brake lube in the seats and snap the new retainers on.",
+          "views": [],
+          "from": [
+            "slide-pins"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H-PADS-FRONT-P01-STEP-04",
+      "key": "rotor-off",
+      "label": "Remove the rotor and push back the piston",
+      "instruction": "",
+      "stop": "If the piston won’t go back, leave the car parked.",
+      "checklist": [
+        {
+          "label": "Remove the rotor screw",
+          "detail": "The rotor screw is often stuck. Use an impact screwdriver and a hammer, and have new screws ready.",
+          "views": [],
+          "from": [
+            "rotor-off"
+          ]
+        },
+        {
+          "label": "Pull off the rotor",
+          "detail": "Tap the rotor face with a hammer, or thread two bolts into the threaded holes in its face.",
+          "views": [],
+          "from": [
+            "rotor-off"
+          ]
+        },
+        {
+          "label": "Clean the hub face",
+          "detail": "Wire-brush the hub face and around the studs, then clean it with brake cleaner.",
+          "views": [],
+          "from": [
+            "rotor-off"
+          ]
+        },
+        {
+          "label": "Push the piston back",
+          "detail": "Clean the piston face. Press the piston back with the piston tool and an old pad. Watch the brake fluid reservoir. If the level nears the top, draw some fluid out.",
+          "views": [],
+          "from": [
+            "rotor-off"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H-PADS-FRONT-P01-STEP-05",
+      "key": "fit-brake",
+      "label": "Fit the rotor, bracket, pads and caliper",
+      "instruction": "",
+      "checklist": [
+        {
+          "label": "Fit the new rotor",
+          "detail": "Wipe the new rotor with brake cleaner. Line up the screw hole and fit a new rotor screw.",
+          "views": [],
+          "from": [
+            "fit-brake"
+          ]
+        },
+        {
+          "label": "Prepare the pads",
+          "detail": "Put a thin layer of brake lube on the retainers and the pad ears. Fit the wear indicator clip and shims to the new pads.",
+          "views": [],
+          "from": [
+            "fit-brake"
+          ]
+        },
+        {
+          "label": "Torque the bracket bolts",
+          "detail": "Fit the bracket. Start the bolts by hand, then tighten them to 137 N·m.",
+          "views": [],
+          "from": [
+            "fit-brake"
+          ]
+        },
+        {
+          "label": "Fit the pads and caliper",
+          "detail": "Put the pads in with the wear indicator at the top back corner. Put a thin layer of lube on the caliper contact points. Fit the caliper over the pads and tighten the bolts to 50 N·m.",
+          "views": [],
+          "from": [
+            "fit-brake"
+          ]
+        },
+        {
+          "label": "Do the other side",
+          "detail": "Repeat the job on the other front wheel.",
+          "views": [],
+          "from": [
+            "fit-brake"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H-PADS-FRONT-P01-STEP-06",
+      "key": "lower-car",
+      "label": "Refit the wheels and lower the car",
+      "instruction": "",
+      "checklist": [
+        {
+          "label": "Pump the brake pedal",
+          "detail": "Switch to ON without starting the engine. Press the pedal slowly until it’s firm.",
+          "views": [],
+          "state": "raised",
+          "from": [
+            "lower-car"
+          ]
+        },
+        {
+          "label": "Refit the front wheels",
+          "detail": "Put each wheel on flat against the hub. Start the nuts by hand and snug them in a star pattern.",
+          "views": [],
+          "state": "raised",
+          "from": [
+            "lower-car"
+          ]
+        },
+        {
+          "label": "Lower the car",
+          "detail": "",
+          "views": [],
+          "state": "lower",
+          "from": [
+            "lower-car"
+          ]
+        },
+        {
+          "label": "Torque the wheel nuts",
+          "detail": "Torque the nuts in a star pattern to 108 N·m.",
+          "views": [],
+          "state": "ground",
+          "from": [
+            "lower-car"
+          ]
+        },
+        {
+          "label": "Check the fluid level",
+          "detail": "The brake fluid should be between MIN and MAX. If you drew fluid out earlier, add Honda DOT 3 to bring it back up. Don’t go over MAX.",
+          "views": [],
+          "state": "ground",
+          "from": [
+            "lower-car"
+          ]
+        }
+      ]
+    }
+  ]
+}

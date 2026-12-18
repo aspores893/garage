@@ -1,0 +1,22 @@
+step	seq	source	start	end	audio	covers	evidence	notes
+check-fluid	1	camry-brake-fluid	253.25	267.25	original	Read the tester	The camera cuts close to the tester and reservoir. He shows its green power light, dips the tip, then reads the yellow lights.	Corolla demonstration.
+check-fluid	2	camry-brake-fluid	315.75	324.75	original	Compare with fresh fluid	He unscrews the fluid bottle, dips the same tester and reads the fresh-fluid result.	Corolla demonstration.
+prepare-pump	1	camry-brake-fluid	546.75	557.5	original	Check that the pump holds vacuum	Overhead shot shows his fingers covering the pump inlet, the gauge face, and his hand at the release valve.	Tool demonstration.
+prepare-pump	2	camry-brake-fluid	560.5	568.5	original	Fit the collection bottle lid	He picks up the clear collection bottle and presses its lid into place.	Tool demonstration.
+prepare-pump	3	camry-brake-fluid	581.5	592.5	original	Fit the bleeder tip	His hands fit the rubber tip into the clear hose and hold up the assembly.	Tool demonstration.
+prepare-pump	4	camry-brake-fluid	592.75	620.5	original	Connect the collection bottle	He lifts the collection bottle to point out the pump port, fits both hoses and shows the final connection at the pump.	Tool demonstration.
+hybrid-precautions	1	camry-brake-fluid	691.75	712.25	original	Keep the pump from waking	The presenter explains the power, key and driver’s door precautions. The camera stays on him.	Spoken hybrid guidance.
+hybrid-precautions	2	camry-brake-fluid	712.25	722.75	original	Leave the stroke simulator bleeder closed	He describes the stroke simulator bleeder on the hydraulic unit and says to leave it closed. The unit stays off camera.	Spoken hybrid guidance.
+reservoir	1	camry-brake-fluid	818.5	829.5	original	Place the suction hose	He holds the bare clear hose in view after removing the tip, then feeds it into the reservoir.	Corolla demonstration.
+reservoir	2	camry-brake-fluid	830.25	853.5	original	Draw out the old fluid	The bottle stays upright and fluid rises after he squeezes the pump. He shows the pump’s vacuum release before the bottle fills.	Corolla demonstration.
+reservoir	3	camry-brake-fluid	874	880.5	original	Fill to MAX	He points toward the reservoir and describes removing the hose and adding fluid. The video cuts to the wheel before showing a pour.	Spoken refill instruction.
+wheel-bleeder	1	camry-brake-fluid	900.75	912.75	original	Remove the dust cap	He pulls the dust cap off the bleeder, then holds it up against his glove for the camera.	Corolla front caliper.
+wheel-bleeder	2	camry-brake-fluid	961.25	967	original	Connect the bleeder hose	He raises the clear hose and seats the rubber tip on the caliper bleeder.	Corolla front caliper.
+wheel-bleeder	3	camry-brake-fluid	967	977.25	original	Open the bleeder	He shows the wrench and turns the bleeder with the hose attached.	Corolla front caliper.
+wheel-bleeder	4	camry-brake-fluid	977.25	988.5	original	Draw fluid into the bottle	He picks up the bottle and squeezes the hand pump with the clear hose in view.	Corolla front caliper.
+wheel-bleeder	5	camry-brake-fluid	1046	1053.25	original	Remove the bleeder hose	He places the towel below the caliper, pulls the tip off the bleeder and lowers the hose.	Corolla front caliper.
+wheel-bleeder	6	camry-brake-fluid	1060.5	1064	original	Close the bleeder	He brings the wrench up to the bleeder, tightens it and pulls the wrench away.	The overlaid torque values belong to the demonstration vehicle.
+wheel-bleeder	7	camry-brake-fluid	1066	1075	original	Wipe the caliper	The red towel makes the wiping motion visible from the bleeder down around the caliper.	Corolla front caliper.
+wheel-bleeder	8	camry-brake-fluid	1078.25	1081.75	original	Refit the dust cap	His hand goes back to the bleeder to refit the rubber cap.	Corolla front caliper.
+finish-check	1	camry-brake-fluid	1087.5	1105.75	original	Pump the brake pedal	The presenter explains pumping the pedal after all wheels and describes the first long pedal stroke. The camera stays on him.	Spoken pedal check.
+finish-check	2	camry-brake-fluid	1139	1159	original	Set the reservoir level	He calls for a final check, then explains the starting level and pad wear. The camera stays on him.	Spoken reservoir check.

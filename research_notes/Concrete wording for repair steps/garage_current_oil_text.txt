@@ -1,0 +1,172 @@
+
+##### camry:oil-filter
+
+== Raise the front 
+  ⚠ If the car moves or a stand isn’t carrying weight, lower the car and start over. Never go under a car on the jack alone.
+ - Chock the wheels and shift to N 
+    1. Take anything heavy out of the car. 
+    2. Put a chock in front of and behind each rear wheel. 
+    3. Shift to N and release the parking brake, leaving READY off and the shift-lock override alone. 
+ - Jack up the front 
+    1. Center the jack saddle on the front center jack point. 
+        (Front center jack point: the metal crossbar with a small round hole, seen through the slot in the front under cover. The oil pan sits just behind it.)
+    2. Raise the car just high enough to fit the stands. 
+ - Put the car on stands 
+    1. Put a stand under each support point, rubber pad up. 
+        (Support points: just behind the front tires, closer to the tires than on most cars.)
+    2. Lower the car slowly onto the stands. 
+
+== Open the service cover 
+  ⚠ Loosen only the drain plug on the ribbed silver oil pan.
+ - Remove the center under cover 
+    1. Remove the four screws from the center under cover, holding the panel as the last screw comes out. 
+        (Center under cover (No. 4 engine under cover): the small panel in the middle of the large plastic cover under the engine.)
+    2. Set the panel and screws aside. 
+ - Find the drain plug and filter 
+    1. Look up through the opening for the silver engine oil pan with ribs across its bottom. 
+    2. Find the drain plug, the one silver bolt pointing down near the edge of the pan. 
+    3. Find the black oil filter just beside the pan. 
+
+== Drain the oil 
+ - Set the drain pan 
+      Place the pan a little to the side the plug faces, where the first stream lands.
+ - Take off the filler cap 
+ - Remove the plug and let it drain 
+    1. Loosen the drain plug a few turns with a six-point socket. 
+    2. Unscrew the last turns by hand, pulling your hand away quickly as the oil comes out. 
+    3. Let the oil drain until it only drips. 
+    4. Wipe the drain plug and the hole clean. 
+
+== Change the oil filter and refit the drain plug 
+  ⚠ Keep your face out from under the oil filter.
+ - Remove the old filter 
+    1. Fit the filter wrench on the oil filter. 
+        (Toyota tool 09228-06502, or any wrench that fits.)
+    2. Turn the filter counterclockwise with the wrench to break it loose. 
+    3. Unscrew the filter the rest of the way by hand, catching the oil that runs out. 
+ - Check the old gasket came off 
+    1. Check that the old filter’s rubber gasket came off with the filter. 
+    2. Peel the gasket off the engine if it stayed behind. 
+    3. Wipe the flat sealing face clean without scratching it. 
+ - Fit the new filter 
+    1. Wipe a thin film of clean engine oil on the new filter’s gasket, leaving the filter itself empty. 
+    2. Screw the filter on by hand until the gasket just touches. 
+    3. Tighten the filter 3/4 turn more by hand. 
+        (Or tighten to 17.5 N·m with a torque wrench.)
+ - Refit the drain plug with a new washer 
+    1. Peel off the old washer if it stuck to the oil pan. 
+    2. Thread the drain plug in by hand with a new washer, backing it out and starting again if it gets hard to turn early. 
+    3. Tighten the drain plug to 40 N·m (30 lbf·ft) with a torque wrench. 
+
+== Refill and check for oil leaks 
+  ⚠ Switch the hybrid system off right away if a warning light comes on or the drain plug or filter drips.
+ - Pour in 0W-16, cap on 
+    1. Pour in a little less than 4.8 US qt (4.5 L) of 0W-16. 
+    2. Put the filler cap back on. 
+ - Run the engine in Inspection Mode 
+    1. Start the engine in Techstream Inspection Mode, under Hybrid Control > Utility > Inspection Mode, not with READY. 
+    2. Let the engine run, staying out from under the car. 
+    3. Exit Inspection Mode and switch the hybrid system fully off. 
+ - Check the plug and filter for drips 
+    1. Look for drips at the drain plug and filter. 
+    2. Without Techstream, look for drips with the car fully off, then again after your first short drive. 
+
+== Close up and check the oil level 
+ - Refit the under cover, tools out 
+    1. Refit the center under cover with its four screws. 
+    2. Take all tools out from under the car. 
+ - Lower the car 
+    1. Get people and tools out from under the car. 
+    2. Check that the chocks are still at the rear wheels. 
+    3. Jack at the front center jack point just enough to pull the stands out. 
+    4. Pull each stand out by its side, keeping your hands out from under the car. 
+    5. Lower the car slowly until all four tires are on the ground. 
+    6. Shift to P and set the parking brake. 
+    7. Take away the chocks and put the gear away. 
+ - Read the dipstick 
+    1. Wait more than 5 minutes with the hybrid system fully off. 
+    2. Pull the dipstick and wipe it clean. 
+    3. Push the dipstick all the way back in, then pull it again to read the level. 
+    4. Tilt the dipstick toward a light to see the fresh oil. 
+    5. Add a little oil if the level is low, then check again. 
+ - Cap on, oil to recycling 
+    1. Check that the filler cap is tight and the dipstick is all the way in. 
+    2. Pour the used oil into a sealed container and bag the old filter for recycling. 
+    3. Wipe up any spills. 
+    4. Reset the maintenance reminder once everything due is done. 
+
+##### crv:oil-filter
+
+== Raise the front 
+  ⚠ If the car moves or a stand saddle isn’t fully seated, lower the car and start over. Never go under a car on the jack alone.
+ - Set the parking brake, chock the rear wheels 
+    1. Set the parking brake and switch the engine off. 
+    2. Put a chock in front of and behind each rear wheel. 
+ - Jack at the front bracket, set both stands 
+    1. Center the jack on the front jacking bracket, keeping it off the plastic undertray, oil pan, differential, exhaust and floor panel. 
+        (Front jacking bracket: the steel bracket seen through the round opening in the undertray.)
+    2. Raise the car just high enough to fit the stands. 
+    3. Put a stand under each side support point, both stands at the same height. 
+        (Side support points: just behind the front wheels.)
+    4. Lower the car slowly onto the stands until both saddles are fully seated. 
+
+== Open the service cover 
+  ⚠ Loosen only the drain bolt next to the ENGINE OIL lettering.
+ - Remove the under cover lid 
+    1. Remove the Phillips screws around the edge of the under cover lid. 
+        (Under cover lid: the ribbed metal panel set into the black plastic under cover, under the front of the engine.)
+    2. Turn each slotted fastener 90° counterclockwise. 
+    3. Lower the lid away, keeping the screws and fasteners together. 
+ - Find the drain bolt and filter 
+    1. Look up through the opening for the woven-metal section of the exhaust pipe. 
+    2. Find the engine oil drain bolt, the silver hex bolt on the pan right beside it, above the cast ENGINE OIL lettering. 
+    3. Find the oil filter, the round canister up inside the same opening. 
+    4. Leave the CVT drain bolt alone, the one with a square hole further toward the driver’s side. 
+
+== Drain the oil 
+ - Loosen the drain bolt 
+      Use a six-point socket, leaving the bolt threaded in until the pan is under it.
+ - Set the drain pan, remove the bolt 
+    1. Put the drain pan under the drain bolt 
+        (Place the pan a little to the side the bolt faces, where the first stream lands.)
+    2. Unscrew the bolt by hand, pulling your hand away quickly as the oil comes out. 
+ - Take off the filler cap, let it drain 
+    1. Take off the oil filler cap. 
+    2. Let the oil drain until it only drips. 
+    3. Wipe the drain bolt and the hole clean. 
+
+== Change the oil filter and refit the drain bolt 
+  ⚠ Keep your face out from under the oil filter.
+ - Remove the old filter 
+    1. Turn the oil filter counterclockwise with a filter wrench to break it loose. 
+    2. Unscrew the filter the rest of the way by hand, catching the oil that runs out. 
+    3. Leave the threaded pipe the filter screws onto in place. 
+ - Check the old gasket came off 
+    1. Check that the old filter’s rubber gasket came off with the filter. 
+    2. Peel the gasket off the engine if it stayed behind. 
+    3. Wipe the flat sealing face clean without scratching it. 
+ - Fit the new filter 
+    1. Peel off the plastic seal over the filter’s center hole, if it has one, without punching through it. 
+    2. Wipe a thin film of clean engine oil on the new filter’s gasket. 
+    3. Screw the filter on by hand until the gasket just touches. 
+    4. Tighten the filter 3/4 turn more by hand, using the turn marks on the filter if it has them. 
+        (Or tighten to 12 N·m with a torque wrench.)
+ - Refit the drain bolt with a new washer 
+    1. Peel off the old washer if it stuck to the oil pan. 
+    2. Thread the drain bolt in by hand with a new washer, backing it out and starting again if it gets hard to turn early. 
+    3. Tighten the drain bolt to 40 N·m (30 lbf·ft) with a torque wrench. 
+
+== Refill and check for oil leaks 
+  ⚠ Switch the engine off right away if the oil pressure light stays on, another warning comes on or oil drips.
+ - Pour in 0W-20, cap on 
+    1. Pour in a little less than 3.7 US qt (3.5 L) of 0W-20. 
+    2. Put the filler cap back on. 
+ - Start, watch the oil light go out, run 
+    1. Start the engine, staying out from under the car. 
+    2. Switch the engine off if the low oil pressure light is still on after 5 seconds. 
+    3. Let the engine run for more than 3 minutes, then switch it off. 
+ - Check the bolt and filter for drips 
+
+== Close up and check the oil level 
+ - Refit the under cover lid, tools out 
+    1. Refit the under cover lid with its screws and fasteners. 

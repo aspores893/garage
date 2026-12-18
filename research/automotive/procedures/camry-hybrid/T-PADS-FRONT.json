@@ -1,0 +1,361 @@
+{
+  "operation_id": "T-PADS-FRONT",
+  "vehicle_id": "camry-hybrid",
+  "crosswalk": "camry:pads-front",
+  "title": "Front brake pad and rotor replacement video guide",
+  "source": "https://www.youtube.com/watch?v=qcGPRntO2Ws",
+  "source_ids": [
+    "V-CCN-BRAKES",
+    "T-RM-HV-PAD",
+    "T-RM-GAS-XV70",
+    "T-SB-0088-22"
+  ],
+  "scope": "The Car Care Nut demonstrates on a 2015 Lexus ES350 with the same caliper layout (cylinder mounting, two slide pins, support plates, shims, wear indicator). Method from the video; brake control disable, after-work notes and pad orientation from Toyota (T-RM-HV-PAD, T-RM-GAS-XV70); torque from the gasoline XV70 manual, hybrid installation page not read.",
+  "completion_contract": {
+    "evidence_fields": [
+      "part",
+      "pedal",
+      "final_level",
+      "wheel_torque_nm"
+    ]
+  },
+  "guided_steps": [
+    {
+      "id": "T-PADS-FRONT-P01-STEP-01",
+      "key": "wheels-off",
+      "label": "Raise the front and take off the wheels",
+      "instruction": "Loosen the wheel nuts with the tires on the ground.",
+      "checklist": [
+        {
+          "label": "Loosen the front wheel nuts",
+          "detail": "Loosen each nut a little while the tires are on the ground.",
+          "views": [],
+          "state": "ground",
+          "from": [
+            "wheels-off"
+          ]
+        },
+        {
+          "label": "Raise and support the front",
+          "detail": "",
+          "views": [],
+          "state": "raise",
+          "from": [
+            "wheels-off"
+          ]
+        },
+        {
+          "label": "Take off the front wheels",
+          "detail": "Take the nuts off and pull each wheel straight off. If a wheel sticks to the hub, thump the tire from behind.",
+          "views": [],
+          "state": "raised",
+          "from": [
+            "wheels-off"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-PADS-FRONT-P01-STEP-02",
+      "key": "brake-control",
+      "label": "Switch off the brake control",
+      "instruction": "With the 12 V battery connected, pressing the brake pedal or opening a door wakes the brake system, even with the power off.",
+      "checklist": [
+        {
+          "label": "Switch off and wait 2 minutes",
+          "detail": "Open the hood and the trunk first. Switch the power off, get out and close the door. Wait at least 2 minutes. Don’t press the brake pedal or open a door until the reservoir connector is unplugged.",
+          "views": [],
+          "from": [
+            "brake-control"
+          ]
+        },
+        {
+          "label": "Unplug the reservoir level switch connector",
+          "detail": "Unplug the wiring connector on the brake fluid reservoir.",
+          "views": [],
+          "from": [
+            "brake-control"
+          ]
+        },
+        {
+          "label": "Disconnect the 12 V battery",
+          "detail": "The battery is under the cover in the right side of the trunk. Take the cable off the negative (−) terminal and keep the clamp away from the terminal.",
+          "views": [],
+          "from": [
+            "brake-control"
+          ]
+        },
+        {
+          "label": "Press the brake pedal 40 times",
+          "detail": "Now the doors can open. Press the pedal 40 times or more, until it won’t go down any further.",
+          "views": [],
+          "from": [
+            "brake-control"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-PADS-FRONT-P01-STEP-03",
+      "key": "caliper-off",
+      "label": "Remove the caliper and pads",
+      "instruction": "Do one side at a time. The other side shows how the parts go back.",
+      "stop": "If the caliper leaks brake fluid or the piston won’t go back, leave the car parked.",
+      "checklist": [
+        {
+          "label": "Remove the caliper bolts",
+          "detail": "Take out the two bolts at the back of the caliper.",
+          "views": [],
+          "from": [
+            "caliper-off"
+          ]
+        },
+        {
+          "label": "Check the caliper",
+          "detail": "Look for brake fluid around the piston and for a torn rubber boot.",
+          "views": [],
+          "from": [
+            "caliper-off"
+          ]
+        },
+        {
+          "label": "Hang the caliper",
+          "detail": "Hang the caliper from the spring with a hook or wire. Don’t let it hang by the brake hose.",
+          "views": [],
+          "from": [
+            "caliper-off"
+          ]
+        },
+        {
+          "label": "Take out the old pads",
+          "detail": "Pull the pads and clips out of the bracket. Note where the shims and wear indicator sit. Uneven wear between the two pads points to a sticking slide pin.",
+          "views": [],
+          "from": [
+            "caliper-off"
+          ]
+        },
+        {
+          "label": "Push the piston back",
+          "detail": "Press the piston all the way back with the piston tool and an old pad. It should go back with little effort. Don’t force it. Watch the brake fluid reservoir. If the level nears the top, draw some fluid out.",
+          "views": [],
+          "from": [
+            "caliper-off"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-PADS-FRONT-P01-STEP-04",
+      "key": "rotor-off",
+      "label": "Remove the bracket and rotor",
+      "instruction": "",
+      "checklist": [
+        {
+          "label": "Remove the bracket bolts",
+          "detail": "Take out the two bolts that hold the caliper bracket to the knuckle, behind the rotor. Lift the bracket off.",
+          "views": [],
+          "from": [
+            "rotor-off"
+          ]
+        },
+        {
+          "label": "Pull off the rotor",
+          "detail": "If the rotor is stuck, thread two M8 × 1.25 bolts into the threaded holes in its face and tighten them in turn. Don’t hammer near the hub.",
+          "views": [],
+          "from": [
+            "rotor-off"
+          ]
+        },
+        {
+          "label": "Clean the hub face",
+          "detail": "Clean the rust off the hub face and centering ring with a hand wire brush. Don’t use a grinder.",
+          "views": [],
+          "from": [
+            "rotor-off"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-PADS-FRONT-P01-STEP-05",
+      "key": "prep-bracket",
+      "label": "Prepare the bracket and pads",
+      "instruction": "",
+      "checklist": [
+        {
+          "label": "Clean the clip seats",
+          "detail": "Unclip the four pad support plates. Brush the rust out of their seats with a wire brush. Don’t grind. A deeper seat makes noise.",
+          "views": [],
+          "from": [
+            "prep-bracket"
+          ]
+        },
+        {
+          "label": "Grease the slide pins",
+          "detail": "Check that each pin slides freely. Pull it, wipe it clean and coat it with a thin film of grease. Too much grease pushes the pin back out. The lower pin has a rubber bushing.",
+          "views": [],
+          "from": [
+            "prep-bracket"
+          ]
+        },
+        {
+          "label": "Refit the clips",
+          "detail": "Snap the support plates back into their seats, tabs facing out and clear of the rotor.",
+          "views": [],
+          "from": [
+            "prep-bracket"
+          ]
+        },
+        {
+          "label": "Fit the shims and wear indicator",
+          "detail": "Use the new shims and wear indicator. Lay the old pads next to the new ones and copy where each goes. The front wear indicator goes at the top. Spread shim grease thinly between each pad and its shims.",
+          "views": [],
+          "from": [
+            "prep-bracket"
+          ]
+        },
+        {
+          "label": "Test-fit the pads",
+          "detail": "Slide the pads into the clips. They should move freely without rattling. Take them back out.",
+          "views": [],
+          "from": [
+            "prep-bracket"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-PADS-FRONT-P01-STEP-06",
+      "key": "fit-brake",
+      "label": "Fit the rotor, bracket, pads and caliper",
+      "instruction": "",
+      "checklist": [
+        {
+          "label": "Fit the new rotor",
+          "detail": "Put the rotor on the hub and hold it with a wheel nut.",
+          "views": [],
+          "from": [
+            "fit-brake"
+          ]
+        },
+        {
+          "label": "Torque the bracket bolts",
+          "detail": "Fit the bracket and tighten its two bolts to 107 N·m.",
+          "views": [],
+          "from": [
+            "fit-brake"
+          ]
+        },
+        {
+          "label": "Fit the pads",
+          "detail": "Put the pads in the bracket with the wear indicator at the top.",
+          "views": [],
+          "from": [
+            "fit-brake"
+          ]
+        },
+        {
+          "label": "Fit the caliper",
+          "detail": "Check that the brake hose isn’t twisted. Swing the caliper over the pads. Hold the slide pin with a wrench and tighten each slide bolt to 34.3 N·m.",
+          "views": [],
+          "from": [
+            "fit-brake"
+          ]
+        },
+        {
+          "label": "Do the other side",
+          "detail": "Repeat the job on the other front wheel.",
+          "views": [],
+          "from": [
+            "fit-brake"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-PADS-FRONT-P01-STEP-07",
+      "key": "restore",
+      "label": "Switch the brake control back on",
+      "instruction": "",
+      "trouble": "Code C1214 may be stored after the first pedal press with new pads. Toyota says it isn’t a fault, and a scan tool clears it. Toyota also calls for a steering sensor zero point calibration after the 12 V cable goes back on.",
+      "checklist": [
+        {
+          "label": "Reconnect the level switch connector",
+          "detail": "Push the connector onto the reservoir until it clicks.",
+          "views": [],
+          "from": [
+            "restore"
+          ]
+        },
+        {
+          "label": "Reconnect the 12 V battery",
+          "detail": "Refit the negative cable and tighten the clamp.",
+          "views": [],
+          "from": [
+            "restore"
+          ]
+        },
+        {
+          "label": "Pump the brake pedal",
+          "detail": "Press the pedal several times until it’s firm. It feels soft at first while the pistons move out to the new pads.",
+          "views": [],
+          "from": [
+            "restore"
+          ]
+        },
+        {
+          "label": "Set the fluid level",
+          "detail": "The brake fluid should be between MIN and MAX. If you drew fluid out earlier, add fresh fluid to bring it back up. Don’t go over MAX.",
+          "views": [],
+          "from": [
+            "restore"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-PADS-FRONT-P01-STEP-08",
+      "key": "lower-car",
+      "label": "Refit the wheels and lower the car",
+      "instruction": "",
+      "checklist": [
+        {
+          "label": "Refit the front wheels",
+          "detail": "Put each wheel on flat against the hub. Start the nuts by hand and snug them in a star pattern.",
+          "views": [],
+          "state": "raised",
+          "from": [
+            "lower-car"
+          ]
+        },
+        {
+          "label": "Lower the car",
+          "detail": "",
+          "views": [],
+          "state": "lower",
+          "from": [
+            "lower-car"
+          ]
+        },
+        {
+          "label": "Torque the wheel nuts",
+          "detail": "Torque the nuts in a star pattern to 103 N·m.",
+          "views": [],
+          "state": "ground",
+          "from": [
+            "lower-car"
+          ]
+        },
+        {
+          "label": "Test drive",
+          "detail": "Drive slowly at first. The brakes should work normally with no vibration.",
+          "views": [],
+          "state": "ground",
+          "from": [
+            "lower-car"
+          ]
+        }
+      ]
+    }
+  ]
+}

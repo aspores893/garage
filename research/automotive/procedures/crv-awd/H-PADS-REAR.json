@@ -1,0 +1,296 @@
+{
+  "operation_id": "H-PADS-REAR",
+  "vehicle_id": "crv-awd",
+  "crosswalk": "crv:pads-rear",
+  "title": "Rear brake pad and rotor replacement video guide",
+  "source": "https://www.youtube.com/watch?v=4TEQzGaFc0Q",
+  "source_ids": [
+    "V-SG-CRV-REAR",
+    "H-HRV-EPB",
+    "H-OFFLINE-19969"
+  ],
+  "scope": "Spencer’s Garage demonstrates on his 2017 CR-V on jack stands. Method from the video; torque from Honda (H-CALIPER specifications). Parking brake wind-back without HDS from Honda’s HR-V procedure (H-HRV-EPB); Honda marks the rear bracket bolts replace-if-removed, the video reuses them. Actuator bolt torque not known.",
+  "completion_contract": {
+    "evidence_fields": [
+      "part",
+      "pedal",
+      "final_level",
+      "wheel_torque_nm"
+    ]
+  },
+  "guided_steps": [
+    {
+      "id": "H-PADS-REAR-P01-STEP-01",
+      "key": "wheels-off",
+      "label": "Raise the car and take off the rear wheels",
+      "instruction": "Loosen the wheel nuts with the tires on the ground.",
+      "checklist": [
+        {
+          "label": "Loosen the rear wheel nuts",
+          "detail": "Loosen each nut a little while the tires are on the ground.",
+          "views": [],
+          "state": "ground",
+          "from": [
+            "wheels-off"
+          ]
+        },
+        {
+          "label": "Raise and support all four corners",
+          "detail": "",
+          "views": [],
+          "state": "raise",
+          "from": [
+            "wheels-off"
+          ]
+        },
+        {
+          "label": "Take off the rear wheels",
+          "detail": "Take the nuts off and pull each wheel straight off.",
+          "views": [],
+          "state": "raised",
+          "from": [
+            "wheels-off"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H-PADS-REAR-P01-STEP-02",
+      "key": "caliper-off",
+      "label": "Remove the caliper and wind back the parking brake",
+      "instruction": "Do one side at a time. The other side shows how the parts go back.",
+      "checklist": [
+        {
+          "label": "Unplug the actuator connector",
+          "detail": "With the engine off, unclip the connector from the parking brake actuator on the back of the caliper. A small flat screwdriver releases the latch.",
+          "views": [],
+          "from": [
+            "caliper-off"
+          ]
+        },
+        {
+          "label": "Remove the caliper",
+          "detail": "Unbolt the brake hose bracket (12 mm) for slack. Take out the two 12 mm caliper bolts and lift the caliper off.",
+          "views": [],
+          "from": [
+            "caliper-off"
+          ]
+        },
+        {
+          "label": "Remove the actuator",
+          "detail": "Take out its two 5 mm hex bolts. A hex key fits better than a socket. Pull the actuator off gently.",
+          "views": [],
+          "from": [
+            "caliper-off"
+          ]
+        },
+        {
+          "label": "Turn the shaft 360° clockwise",
+          "detail": "Turn the shaft behind the actuator 360° clockwise by hand with a T45 Torx bit. If the parking brake hasn’t released, turn it another 360° clockwise. Never turn it counterclockwise.",
+          "views": [],
+          "from": [
+            "caliper-off"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H-PADS-REAR-P01-STEP-03",
+      "key": "rotor-off",
+      "label": "Push back the piston and remove the rotor",
+      "instruction": "",
+      "stop": "If the caliper leaks brake fluid or the piston won’t go back, leave the car parked.",
+      "checklist": [
+        {
+          "label": "Push the piston back",
+          "detail": "Clean the piston face with brake cleaner. Draw some fluid out of the reservoir first. Press the piston back with the piston tool.",
+          "views": [],
+          "from": [
+            "rotor-off"
+          ]
+        },
+        {
+          "label": "Remove the bracket",
+          "detail": "Take out the two 17 mm bolts and lift the bracket off. Fit new bracket bolts when it goes back.",
+          "views": [],
+          "from": [
+            "rotor-off"
+          ]
+        },
+        {
+          "label": "Remove the rotor",
+          "detail": "Take out the rotor screw with an impact screwdriver. Tap the rotor off with a hammer, or thread two bolts into the threaded holes in its face.",
+          "views": [],
+          "from": [
+            "rotor-off"
+          ]
+        },
+        {
+          "label": "Clean the hub face",
+          "detail": "Wire-brush the hub face, then clean it with brake cleaner.",
+          "views": [],
+          "from": [
+            "rotor-off"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H-PADS-REAR-P01-STEP-04",
+      "key": "slide-pins",
+      "label": "Clean the bracket and slide pins",
+      "instruction": "",
+      "checklist": [
+        {
+          "label": "Grease the slide pins",
+          "detail": "Do one pin at a time, because they differ. Pull it, wipe it, coat it with silicone grease and push it back in.",
+          "views": [],
+          "from": [
+            "slide-pins"
+          ]
+        },
+        {
+          "label": "Take out the pads and retainers",
+          "detail": "Note which pad has the wear indicator. Pry the retainers off.",
+          "views": [],
+          "from": [
+            "slide-pins"
+          ]
+        },
+        {
+          "label": "Fit the new retainers",
+          "detail": "Wire-brush and clean the seats. Put a thin layer of brake lube in them and snap the new retainers on.",
+          "views": [],
+          "from": [
+            "slide-pins"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H-PADS-REAR-P01-STEP-05",
+      "key": "fit-rotor",
+      "label": "Fit the rotor, bracket and pads",
+      "instruction": "",
+      "checklist": [
+        {
+          "label": "Fit the new rotor",
+          "detail": "Wipe the new rotor with brake cleaner. Line up the screw hole and fit a new rotor screw.",
+          "views": [],
+          "from": [
+            "fit-rotor"
+          ]
+        },
+        {
+          "label": "Torque the new bracket bolts",
+          "detail": "Fit the bracket with new bolts. Start them by hand, then tighten them to 108 N·m.",
+          "views": [],
+          "from": [
+            "fit-rotor"
+          ]
+        },
+        {
+          "label": "Fit the pads",
+          "detail": "Put a thin layer of brake lube on the pad ears. Fit the pads with the wear indicator where it was on the old pad.",
+          "views": [],
+          "from": [
+            "fit-rotor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H-PADS-REAR-P01-STEP-06",
+      "key": "fit-caliper",
+      "label": "Refit the actuator and caliper",
+      "instruction": "",
+      "checklist": [
+        {
+          "label": "Refit the actuator",
+          "detail": "Coat its O-ring with silicone grease. Turn the actuator until it engages the Torx shaft and sits flat. Put blue thread locker on the bolts and tighten them evenly by hand with the hex key. The actuator housing is plastic.",
+          "views": [],
+          "from": [
+            "fit-caliper"
+          ]
+        },
+        {
+          "label": "Fit the caliper",
+          "detail": "Put a thin layer of lube on the caliper contact points. Press the pads toward the rotor as you slide the caliper over them. Tighten the bolts to 23 N·m.",
+          "views": [],
+          "from": [
+            "fit-caliper"
+          ]
+        },
+        {
+          "label": "Reconnect the actuator",
+          "detail": "Push the connector on until it clicks. Refit the brake hose bracket bolt.",
+          "views": [],
+          "from": [
+            "fit-caliper"
+          ]
+        },
+        {
+          "label": "Do the other side",
+          "detail": "Repeat the job on the other rear wheel.",
+          "views": [],
+          "from": [
+            "fit-caliper"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H-PADS-REAR-P01-STEP-07",
+      "key": "lower-car",
+      "label": "Refit the wheels and lower the car",
+      "instruction": "",
+      "checklist": [
+        {
+          "label": "Pump the pedal and set the parking brake",
+          "detail": "Switch to ON without starting the engine. Press the brake pedal slowly until it’s firm. Pull the parking brake switch up to apply it. Then press the brake pedal and push the switch down to release it.",
+          "views": [],
+          "state": "raised",
+          "from": [
+            "lower-car"
+          ]
+        },
+        {
+          "label": "Refit the rear wheels",
+          "detail": "Put each wheel on flat against the hub. Start the nuts by hand and snug them in a star pattern.",
+          "views": [],
+          "state": "raised",
+          "from": [
+            "lower-car"
+          ]
+        },
+        {
+          "label": "Lower the car",
+          "detail": "",
+          "views": [],
+          "state": "lower",
+          "from": [
+            "lower-car"
+          ]
+        },
+        {
+          "label": "Torque the wheel nuts",
+          "detail": "Torque the nuts in a star pattern to 108 N·m.",
+          "views": [],
+          "state": "ground",
+          "from": [
+            "lower-car"
+          ]
+        },
+        {
+          "label": "Check the fluid level",
+          "detail": "The brake fluid should be between MIN and MAX. If you drew fluid out earlier, add Honda DOT 3 to bring it back up. Don’t go over MAX.",
+          "views": [],
+          "state": "ground",
+          "from": [
+            "lower-car"
+          ]
+        }
+      ]
+    }
+  ]
+}

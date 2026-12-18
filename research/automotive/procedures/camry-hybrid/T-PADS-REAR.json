@@ -1,0 +1,409 @@
+{
+  "operation_id": "T-PADS-REAR",
+  "vehicle_id": "camry-hybrid",
+  "crosswalk": "camry:pads-rear",
+  "title": "Rear brake pad and rotor replacement video guide",
+  "source": "https://www.youtube.com/watch?v=qcGPRntO2Ws",
+  "source_ids": [
+    "V-CCN-BRAKES",
+    "V-CCN-EPB",
+    "T-RM-HV-PAD",
+    "T-RM-GAS-XV70"
+  ],
+  "scope": "The Car Care Nut demonstrates on a 2015 Lexus ES350 with the same caliper layout (cylinder mounting, two slide pins, support plates, shims, wear indicator). Method from the video; brake control disable, after-work notes and pad orientation from Toyota (T-RM-HV-PAD, T-RM-GAS-XV70); torque from the gasoline XV70 manual, hybrid installation page not read. The ES350 rear has a drum parking brake inside the rotor, not shown; the Camry rear uses electric parking brake motors on the calipers, wound back in pad replacement mode (T-RM-GAS-XV70 rear brake pad replacement mode; The Car Care Nut -Y1U8Iw88iA, who keeps his foot on the brake where Toyota says the pedal stays up).",
+  "completion_contract": {
+    "evidence_fields": [
+      "part",
+      "pedal",
+      "final_level",
+      "wheel_torque_nm"
+    ]
+  },
+  "guided_steps": [
+    {
+      "id": "T-PADS-REAR-P01-STEP-01",
+      "key": "wheels-off",
+      "label": "Raise the car and take off the rear wheels",
+      "instruction": "Loosen the wheel nuts with the tires on the ground.",
+      "checklist": [
+        {
+          "label": "Loosen the rear wheel nuts",
+          "detail": "Loosen each nut a little while the tires are on the ground.",
+          "views": [],
+          "state": "ground",
+          "from": [
+            "wheels-off"
+          ]
+        },
+        {
+          "label": "Raise and support all four corners",
+          "detail": "",
+          "views": [],
+          "state": "raise",
+          "from": [
+            "wheels-off"
+          ]
+        },
+        {
+          "label": "Take off the rear wheels",
+          "detail": "Take the nuts off and pull each wheel straight off. If a wheel sticks to the hub, thump the tire from behind.",
+          "views": [],
+          "state": "raised",
+          "from": [
+            "wheels-off"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-PADS-REAR-P01-STEP-02",
+      "key": "epb-mode",
+      "label": "Wind back the parking brake",
+      "instruction": "The rear pistons can’t be pushed back until the parking brake motors wind back.",
+      "checklist": [
+        {
+          "label": "Switch the power off, then on",
+          "detail": "The parking brake must be released. Switch the power off. Then press the power switch twice without touching the brake pedal. Keep your foot off the brake pedal from here on.",
+          "views": [],
+          "from": [
+            "epb-mode"
+          ]
+        },
+        {
+          "label": "Pull up 3 times, push down 3 times",
+          "detail": "Within 8 seconds, pull the parking brake switch up 3 times, then push it down 3 times. If you go too fast, the system may not respond. Start again more slowly.",
+          "views": [],
+          "from": [
+            "epb-mode"
+          ]
+        },
+        {
+          "label": "Hold the switch down for 5 seconds",
+          "detail": "Push and hold the switch down for 5 seconds or more. The motors run. When they stop, the parking brake light flashes slowly.",
+          "views": [],
+          "from": [
+            "epb-mode"
+          ]
+        },
+        {
+          "label": "Switch the power off",
+          "detail": "Don’t touch the parking brake switch or move the shift lever until the job is done.",
+          "views": [],
+          "from": [
+            "epb-mode"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-PADS-REAR-P01-STEP-03",
+      "key": "brake-control",
+      "label": "Switch off the brake control",
+      "instruction": "With the 12 V battery connected, pressing the brake pedal or opening a door wakes the brake system, even with the power off.",
+      "checklist": [
+        {
+          "label": "Switch off and wait 2 minutes",
+          "detail": "Get out and close the door. Wait at least 2 minutes after switching off. Don’t press the brake pedal or open a door until the reservoir connector is unplugged.",
+          "views": [],
+          "from": [
+            "brake-control"
+          ]
+        },
+        {
+          "label": "Unplug the reservoir level switch connector",
+          "detail": "Unplug the wiring connector on the brake fluid reservoir.",
+          "views": [],
+          "from": [
+            "brake-control"
+          ]
+        },
+        {
+          "label": "Disconnect the 12 V battery",
+          "detail": "The battery is under the cover in the right side of the trunk. Take the cable off the negative (−) terminal and keep the clamp away from the terminal.",
+          "views": [],
+          "from": [
+            "brake-control"
+          ]
+        },
+        {
+          "label": "Press the brake pedal 40 times",
+          "detail": "Now the doors can open. Press the pedal 40 times or more, until it won’t go down any further.",
+          "views": [],
+          "from": [
+            "brake-control"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-PADS-REAR-P01-STEP-04",
+      "key": "caliper-off",
+      "label": "Remove the caliper and pads",
+      "instruction": "Do one side at a time. The other side shows how the parts go back.",
+      "stop": "If the caliper leaks brake fluid or the piston won’t go back, leave the car parked.",
+      "checklist": [
+        {
+          "label": "Remove the caliper bolts",
+          "detail": "Take out the two bolts at the back of the caliper.",
+          "views": [],
+          "from": [
+            "caliper-off"
+          ]
+        },
+        {
+          "label": "Check the caliper",
+          "detail": "Look for brake fluid around the piston and for a torn rubber boot.",
+          "views": [],
+          "from": [
+            "caliper-off"
+          ]
+        },
+        {
+          "label": "Hang the caliper",
+          "detail": "Hang the caliper from the spring with a hook or wire. Don’t let it hang by the brake hose.",
+          "views": [],
+          "from": [
+            "caliper-off"
+          ]
+        },
+        {
+          "label": "Take out the old pads",
+          "detail": "Pull the pads and clips out of the bracket. Note where the shims and wear indicator sit. Uneven wear between the two pads points to a sticking slide pin.",
+          "views": [],
+          "from": [
+            "caliper-off"
+          ]
+        },
+        {
+          "label": "Push the piston back",
+          "detail": "Squeeze the piston back with large channel-lock pliers over an old pad. It should go back with little effort. Don’t force it. Watch the brake fluid reservoir. If the level nears the top, draw some fluid out.",
+          "views": [],
+          "from": [
+            "caliper-off"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-PADS-REAR-P01-STEP-05",
+      "key": "rotor-off",
+      "label": "Remove the bracket and rotor",
+      "instruction": "",
+      "checklist": [
+        {
+          "label": "Remove the bracket bolts",
+          "detail": "Take out the two bolts that hold the caliper bracket, behind the rotor. Lift the bracket off.",
+          "views": [],
+          "from": [
+            "rotor-off"
+          ]
+        },
+        {
+          "label": "Pull off the rotor",
+          "detail": "If the rotor is stuck and has threaded holes in its face, thread two M8 × 1.25 bolts in and tighten them in turn. Don’t hammer near the hub.",
+          "views": [],
+          "from": [
+            "rotor-off"
+          ]
+        },
+        {
+          "label": "Clean the hub face",
+          "detail": "Clean the rust off the hub face with a hand wire brush. Don’t use a grinder.",
+          "views": [],
+          "from": [
+            "rotor-off"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-PADS-REAR-P01-STEP-06",
+      "key": "prep-bracket",
+      "label": "Prepare the bracket and pads",
+      "instruction": "",
+      "checklist": [
+        {
+          "label": "Clean the clip seats",
+          "detail": "Unclip the pad support plates. Pads stick in rear brackets, so brush the rust out of the seats well. Don’t grind.",
+          "views": [],
+          "from": [
+            "prep-bracket"
+          ]
+        },
+        {
+          "label": "Check the slide pins",
+          "detail": "If both pins slide freely and the grease looks clean, leave them in. Otherwise pull, wipe and regrease them with a thin film.",
+          "views": [],
+          "from": [
+            "prep-bracket"
+          ]
+        },
+        {
+          "label": "Refit the clips",
+          "detail": "Snap the support plates back into their seats. On the rear, the tabs face down.",
+          "views": [],
+          "from": [
+            "prep-bracket"
+          ]
+        },
+        {
+          "label": "Fit the shims and wear indicator",
+          "detail": "Use the new shims and wear indicator. Lay the old pads next to the new ones and copy where each goes. The rear wear indicator goes at the bottom. Spread shim grease thinly between each pad and its shims.",
+          "views": [],
+          "from": [
+            "prep-bracket"
+          ]
+        },
+        {
+          "label": "Test-fit the pads",
+          "detail": "Slide the pads into the clips. They should move freely without rattling. Take them back out.",
+          "views": [],
+          "from": [
+            "prep-bracket"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-PADS-REAR-P01-STEP-07",
+      "key": "fit-brake",
+      "label": "Fit the rotor, bracket, pads and caliper",
+      "instruction": "",
+      "checklist": [
+        {
+          "label": "Fit the new rotor",
+          "detail": "Put the rotor on the hub and hold it with a wheel nut.",
+          "views": [],
+          "from": [
+            "fit-brake"
+          ]
+        },
+        {
+          "label": "Torque the bracket bolts",
+          "detail": "Fit the bracket and tighten its two bolts to 107 N·m.",
+          "views": [],
+          "from": [
+            "fit-brake"
+          ]
+        },
+        {
+          "label": "Fit the pads",
+          "detail": "Put the pads in the bracket with the wear indicator at the bottom. Push them against the rotor.",
+          "views": [],
+          "from": [
+            "fit-brake"
+          ]
+        },
+        {
+          "label": "Fit the caliper with new slide bolts",
+          "detail": "Check that the brake hose isn’t twisted. Swing the caliper over the pads. Fit new slide bolts and tighten them to 34.3 N·m.",
+          "views": [],
+          "from": [
+            "fit-brake"
+          ]
+        },
+        {
+          "label": "Do the other side",
+          "detail": "Repeat the job on the other rear wheel.",
+          "views": [],
+          "from": [
+            "fit-brake"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-PADS-REAR-P01-STEP-08",
+      "key": "restore",
+      "label": "Switch the brake control back on",
+      "instruction": "",
+      "trouble": "Code C1214 may be stored after the first pedal press with new pads. Toyota says it isn’t a fault, and a scan tool clears it. Toyota also calls for a steering sensor zero point calibration after the 12 V cable goes back on.",
+      "checklist": [
+        {
+          "label": "Reconnect the level switch connector",
+          "detail": "Push the connector onto the reservoir until it clicks.",
+          "views": [],
+          "from": [
+            "restore"
+          ]
+        },
+        {
+          "label": "Reconnect the 12 V battery",
+          "detail": "Refit the negative cable and tighten the clamp.",
+          "views": [],
+          "from": [
+            "restore"
+          ]
+        },
+        {
+          "label": "Return the parking brake to normal",
+          "detail": "Press the power switch twice without touching the brake pedal. Pull and hold the parking brake switch up for 5 seconds or more. The motors run and stop.",
+          "views": [],
+          "from": [
+            "restore"
+          ]
+        },
+        {
+          "label": "Pump the brake pedal",
+          "detail": "Press the pedal several times until it’s firm. It feels soft at first while the pistons move out to the new pads.",
+          "views": [],
+          "from": [
+            "restore"
+          ]
+        },
+        {
+          "label": "Set the fluid level",
+          "detail": "The brake fluid should be between MIN and MAX. If you drew fluid out earlier, add fresh fluid to bring it back up. Don’t go over MAX.",
+          "views": [],
+          "from": [
+            "restore"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-PADS-REAR-P01-STEP-09",
+      "key": "lower-car",
+      "label": "Refit the wheels and lower the car",
+      "instruction": "",
+      "checklist": [
+        {
+          "label": "Refit the rear wheels",
+          "detail": "Put each wheel on flat against the hub. Start the nuts by hand and snug them in a star pattern.",
+          "views": [],
+          "state": "raised",
+          "from": [
+            "lower-car"
+          ]
+        },
+        {
+          "label": "Lower the car",
+          "detail": "",
+          "views": [],
+          "state": "lower",
+          "from": [
+            "lower-car"
+          ]
+        },
+        {
+          "label": "Torque the wheel nuts",
+          "detail": "Torque the nuts in a star pattern to 103 N·m.",
+          "views": [],
+          "state": "ground",
+          "from": [
+            "lower-car"
+          ]
+        },
+        {
+          "label": "Test drive",
+          "detail": "Drive slowly at first. The brakes should work normally with no vibration.",
+          "views": [],
+          "state": "ground",
+          "from": [
+            "lower-car"
+          ]
+        }
+      ]
+    }
+  ]
+}

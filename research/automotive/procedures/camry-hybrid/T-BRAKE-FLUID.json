@@ -1,0 +1,233 @@
+{
+  "operation_id": "T-BRAKE-FLUID",
+  "vehicle_id": "camry-hybrid",
+  "crosswalk": "camry:brake-fluid",
+  "title": "Brake fluid replacement video guide",
+  "source": "https://www.youtube.com/watch?v=jpiXOBRkZs4",
+  "scope": "The Car Care Nut demonstrates on a 2013 Corolla; hybrid discussion starts at 11:04. Routine exchange only. The walkthrough describes the demonstration, not a verified Camry ECB sequence.",
+  "completion_contract": {
+    "evidence_fields": [
+      "fluid_added",
+      "final_level",
+      "leak_status"
+    ]
+  },
+  "guided_steps": [
+    {
+      "id": "T-BRAKE-FLUID-P01-STEP-01",
+      "key": "check-fluid",
+      "label": "Check the brake fluid",
+      "instruction": "At the reservoir, the presenter compares a pen tester reading with fresh fluid. Color alone cannot tell you how much moisture the fluid contains.",
+      "checklist": [
+        {
+          "label": "Read the tester",
+          "detail": "He turns on the tester, immerses the tip and reads the lights. Treat the reading as an estimate.",
+          "views": [],
+          "from": [
+            "check-fluid"
+          ]
+        },
+        {
+          "label": "Compare with fresh fluid",
+          "detail": "He dips the same tester into fresh fluid and compares the lights.",
+          "views": [],
+          "from": [
+            "check-fluid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-BRAKE-FLUID-P01-STEP-02",
+      "key": "prepare-pump",
+      "label": "Assemble the vacuum bleeder",
+      "instruction": "Use fresh brake fluid from a sealed bottle. Protect painted surfaces from spills. The presenter uses a hand vacuum pump, a collection bottle and clear tubing.",
+      "checklist": [
+        {
+          "label": "Check that the pump holds vacuum",
+          "detail": "Cover the pump inlet and squeeze the handle. Watch the gauge, then release the vacuum.",
+          "views": [],
+          "from": [
+            "prepare-pump"
+          ]
+        },
+        {
+          "label": "Fit the collection bottle lid",
+          "detail": "Seat the lid on the collection bottle before attaching the hoses.",
+          "views": [],
+          "from": [
+            "prepare-pump"
+          ]
+        },
+        {
+          "label": "Fit the bleeder tip",
+          "detail": "Push the rubber bleeder tip into one of the clear hoses.",
+          "views": [],
+          "from": [
+            "prepare-pump"
+          ]
+        },
+        {
+          "label": "Connect the collection bottle",
+          "detail": "Run one hose from the marked port to the pump. Connect the hose with the bleeder tip to the other port.",
+          "views": [],
+          "from": [
+            "prepare-pump"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-BRAKE-FLUID-P01-STEP-03",
+      "key": "hybrid-precautions",
+      "label": "Listen to the hybrid precautions",
+      "instruction": "The wheel demonstration is on a 2013 Corolla. The presenter explains hybrid precautions separately. Toyota’s replacement procedure for the Camry Hybrid uses electronically controlled brake service functions. The video does not demonstrate that mode.",
+      "checklist": [
+        {
+          "label": "Keep the pump from waking",
+          "detail": "For his vacuum method, the presenter calls for the hybrid system to be off, the key away and the driver’s door kept closed while a bleeder is open. He gives this advice separately from the Corolla footage. The Camry Hybrid has a model-specific brake-control service mode.",
+          "views": [],
+          "from": [
+            "hybrid-precautions"
+          ]
+        },
+        {
+          "label": "Leave the stroke simulator bleeder closed",
+          "detail": "He describes the stroke simulator bleeder on the hydraulic unit. The camera stays on the presenter.",
+          "views": [],
+          "from": [
+            "hybrid-precautions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-BRAKE-FLUID-P01-STEP-04",
+      "key": "reservoir",
+      "label": "Refresh the reservoir fluid",
+      "instruction": "On the Corolla, he removes old fluid from the reservoir into the collection bottle, then adds fresh fluid before moving to a wheel. Reservoir markings and the final level check depend on the vehicle.",
+      "checklist": [
+        {
+          "label": "Place the suction hose",
+          "detail": "He removes the bleeder tip and feeds the clear hose into the reservoir.",
+          "views": [],
+          "from": [
+            "reservoir"
+          ]
+        },
+        {
+          "label": "Keep the catch bottle upright",
+          "detail": "He draws fluid into the bottle and releases vacuum before it fills. Brake fluid must stay out of the pump.",
+          "views": [],
+          "from": [
+            "reservoir"
+          ]
+        },
+        {
+          "label": "Refill before the wheel exchange",
+          "detail": "He explains when to refill while the hose is still in the reservoir. The pour happens off camera. Keep the new fluid capped between fills.",
+          "views": [],
+          "from": [
+            "reservoir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-BRAKE-FLUID-P01-STEP-05",
+      "key": "wheel-bleeder",
+      "label": "Draw fluid at the wheel",
+      "instruction": "The vacuum demonstration shows one Corolla front wheel. Keep the reservoir above MIN during the exchange. Use the Camry’s specified wheel order and bleeder torque for Camry service.",
+      "checklist": [
+        {
+          "label": "Remove the dust cap",
+          "detail": "He pulls the rubber dust cap off the bleeder and shows it in his hand. Replace a damaged or missing cap.",
+          "views": [],
+          "from": [
+            "wheel-bleeder"
+          ]
+        },
+        {
+          "label": "Connect the bleeder hose",
+          "detail": "He presses the rubber tip onto the bleeder at the back of the caliper.",
+          "views": [],
+          "from": [
+            "wheel-bleeder"
+          ]
+        },
+        {
+          "label": "Open the bleeder",
+          "detail": "With the hose attached, he turns the bleeder with a wrench.",
+          "views": [],
+          "from": [
+            "wheel-bleeder"
+          ]
+        },
+        {
+          "label": "Draw fluid into the collection bottle",
+          "detail": "He squeezes the pump. Watch for fluid moving through the clear hose.",
+          "views": [],
+          "from": [
+            "wheel-bleeder"
+          ]
+        },
+        {
+          "label": "Remove the bleeder hose",
+          "detail": "He puts a towel beneath the caliper before pulling the rubber hose tip off the bleeder.",
+          "views": [],
+          "from": [
+            "wheel-bleeder"
+          ]
+        },
+        {
+          "label": "Close the bleeder",
+          "detail": "He closes the bleeder with a wrench. The tightening values shown apply to the Corolla.",
+          "views": [],
+          "from": [
+            "wheel-bleeder"
+          ]
+        },
+        {
+          "label": "Wipe the caliper",
+          "detail": "He wipes spilled fluid from around the bleeder and caliper.",
+          "views": [],
+          "from": [
+            "wheel-bleeder"
+          ]
+        },
+        {
+          "label": "Refit the dust cap",
+          "detail": "He presses the dust cap back onto the bleeder before moving on to the other wheels.",
+          "views": [],
+          "from": [
+            "wheel-bleeder"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-BRAKE-FLUID-P01-STEP-06",
+      "key": "finish-check",
+      "label": "Check the pedal and reservoir",
+      "instruction": "The presenter explains the pedal and reservoir checks after the wheel exchange. A falling pedal, a fluid leak or a persistent brake warning needs attention before driving.",
+      "checklist": [
+        {
+          "label": "Check pedal response",
+          "detail": "He explains why to pump the pedal before moving the car. If the pedal stays soft or sinks, or a warning persists, leave the car parked.",
+          "views": [],
+          "from": [
+            "finish-check"
+          ]
+        },
+        {
+          "label": "Recheck the reservoir",
+          "detail": "He explains how the final level relates to the starting level and pad wear. Use the Camry reservoir’s specified check condition for its final reading.",
+          "views": [],
+          "from": [
+            "finish-check"
+          ]
+        }
+      ]
+    }
+  ]
+}

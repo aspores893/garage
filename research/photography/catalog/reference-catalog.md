@@ -3835,7 +3835,7 @@ Locator: https://i.ebayimg.com/images/g/6HAAAOSwyBdl3uwz/s-l1200.jpg
 
 Limitations: Removed part only; cannot identify installed drain or distinguish nearby fasteners.
 
-## PR0296 — Inverter drain cockpit and hose
+## PR0296 — Inverter drain cock and hose
 manufacturer diagram; Manufacturer diagram; camry-hybrid.
 
 Factory rendered underside view highlights lower drain cock in blue with connected hose.
