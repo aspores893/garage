@@ -13,27 +13,36 @@ export const installedSetup=z.object({
   installedDate:z.iso.date().or(z.literal('')), installedMiles:z.number().int().nonnegative().max(2000000).nullable(),
   frontPsi:pressure,rearPsi:pressure,pressureSource:z.enum(['door-placard','fitment-spec']).optional(),pressureReference:notes.optional(),
   verifiedSupplies:verifiedSupplies.optional(),oil:notes,oilFilter:notes,battery:notes,fluids:notes,preferences:notes,
+  /** Build month from the manufacturer label (research vehicle-records owner_fields.build_date). Decides the Camry oil certification. */
+  buildMonth:z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/,'Enter the build month.').or(z.literal('')).optional(),
 });
 export type InstalledSetup=z.infer<typeof installedSetup>;
 export function blankSetup():InstalledSetup{
-  return {setId:crypto.randomUUID(),frontSize:'',rearSize:'',tireModel:'',direction:'unknown',fit:'unknown',
+  return {setId:crypto.randomUUID(),frontSize:'',rearSize:'',tireModel:'',direction:'unknown',fit:'original-interchangeable',
     installedDate:'',installedMiles:null,frontPsi:null,rearPsi:null,oil:'',oilFilter:'',battery:'',fluids:'',preferences:''};
 }
-export const equipmentNames=['Flashlight','Phillips screwdriver','Flat-blade screwdriver','Filter wrench','Under-cover fastener tools','Floor jack','Jack stands','Wheel chocks','Torque wrench','Wheel nut socket','Tire pressure gauge','Diagnostic scan tool','Tread-depth gauge','Brake pad gauge','Drain pan','Other tools and supplies'] as const;
+// Append only: saved equipment rows reference these names. The later names are the hand tools named by the research
+// tool_plan for the grounded under-hood, filter, battery and hybrid-intake tasks, the oil service (T-OIL / H-OIL
+// "matching six-point drain socket"), spark plugs (T-PLUGS / H-PLUGS "14 mm thin-wall spark plug retaining socket") and the
+// dipstick check (T-OIL-LEVEL / H-OIL-LEVEL "Rag, light, funnel").
+export const equipmentNames=['Flashlight','Phillips screwdriver','Flat-blade screwdriver','Filter wrench','Under-cover fastener tools','Floor jack','Jack stands','Wheel chocks','Torque wrench','Wheel nut socket','Tire pressure gauge','Diagnostic scan tool','Tread-depth gauge','Brake pad gauge','Drain pan','Other tools and supplies',
+  '8 mm socket and ratchet','Vacuum with nozzle','Compatible 12V battery tester','Safety glasses','Face shield','Gloves','Funnel',
+  'Six-point drain plug socket','14 mm spark plug socket','Rag'] as const;
+export type EquipmentName=typeof equipmentNames[number];
 export const equipment=z.array(z.object({name:z.enum(equipmentNames),quantity:z.number().int().min(1).max(99),details:notes,
   condition:z.enum(['unknown','ready','service-due','unavailable']).optional(),
   torqueRange:z.object({min:z.number().nonnegative().max(2000),max:z.number().positive().max(2000)})
-    .refine(range=>range.min<range.max,'Maximum torque must exceed minimum.').optional(),
+    .refine(range=>range.min<range.max,'The maximum torque has to be higher than the minimum.').optional(),
   checkedOn:z.iso.date().optional(),
 })).max(equipmentNames.length)
-  .refine(rows=>new Set(rows.map(row=>row.name)).size===rows.length,'Duplicate equipment item');
+  .refine(rows=>new Set(rows.map(row=>row.name)).size===rows.length,'This item is already on the list.');
 export type Equipment=z.infer<typeof equipment>;
 export type SettingsBundle={setup:InstalledSetup|null;setupRevision:number;equipment:Equipment;equipmentRevision:number};
 const cornersSchema=z.enum(corners);
 export const documentedTireMove=z.object({
   destinations:z.record(cornersSchema,cornersSchema),reference:z.string().trim().min(1).max(500),
 }).refine(move=>new Set(Object.values(move.destinations)).size===4&&corners.some(corner=>move.destinations[corner]!==corner),
-  'Enter a different set of starting and installed positions with one tire at every corner.');
+  'Put one tire at every corner, and move at least one.');
 
 export const rotationPlan=z.object({setup:installedSetup,vehicle:z.enum(['camry','crv']),tires:z.record(cornersSchema,z.string().max(90)),previous:z.uuid().nullable(),baseline:z.uuid().optional()});
 export type RotationPlan=z.infer<typeof rotationPlan>;
@@ -41,10 +50,27 @@ export const rotationRecord=z.object({plan:rotationPlan,stages:z.record(cornersS
   focus:cornersSchema.optional(),observations:z.partialRecord(cornersSchema,z.object({psi:pressure,tread:z.number().min(0).max(40).nullable(),note:z.string().max(1000)})).optional()});
 export type RotationRecord=z.infer<typeof rotationRecord>;
 export const emptyStages=():RotationRecord['stages']=>({LF:0,RF:0,LR:0,RR:0});
+/** The size part of a sidewall reading ("235/65R17 104H", "235 65 r17"): width/aspect R rim, plus whatever followed it. */
+export function tireSize(text:string):{size:string;rest:string}|null{
+  const match=/^\s*(P)?\s*(\d{3})\s*[\/\s]\s*(\d{2})\s*(?:Z?R\s*)?(\d{2})(?!\d)\s*(.*)$/i.exec(text);
+  return match?{size:`${match[1]?'P':''}${match[2]}/${match[3]}R${match[4]}`,rest:match[5].trim().toUpperCase()}:null;
+}
+/** Tidy a typed tire size into sidewall form; anything unrecognised is kept as typed. */
+export function formatTireSize(text:string){
+  const read=tireSize(text);
+  return read?[read.size,read.rest].filter(Boolean).join(' '):text.trim();
+}
+/**
+ * What the rotation pattern still needs. Owner decision 2026-12-03: the tires are always the right (OEM) size on matching
+ * original wheels, never staggered, so size and fitment are assumed. Only the CR-V's pattern depends on the tires:
+ * Honda (H-ROTATE, owner p603) crosses the rears forward for non-directional tires and swaps same-side for directional
+ * ones, so its sidewall arrow is asked. Toyota (T-ROTATE, owner p455) swaps front and rear on the same side either way.
+ */
+export function setupGaps(vehicle:'camry'|'crv',setup:InstalledSetup){
+  return vehicle==='crv'&&setup.direction==='unknown'?['sidewall arrow']:[];
+}
 export function pattern(vehicle:'camry'|'crv',setup:InstalledSetup):Record<Corner,Corner>|null{
-  const size=(s:string)=>s.toUpperCase().replace(/\s/g,'');
-  const front=size(setup.frontSize);
-  if(!/^P?\d{3}\/\d{2}R\d{2}$/.test(front)||front!==size(setup.rearSize)||setup.direction==='unknown'||setup.fit!=='original-interchangeable')return null;
+  if(setupGaps(vehicle,setup).length)return null;
   return vehicle==='crv'&&setup.direction==='unmarked'?{LF:'LR',RF:'RR',LR:'RF',RR:'LF'}:{LF:'LR',RF:'RR',LR:'LF',RR:'RF'};
 }
 export function rotationReady(kit:Equipment){
@@ -102,15 +128,28 @@ export function makePlan(vehicle:'camry'|'crv',setup:InstalledSetup,history:Rota
   }
   return plan;
 }
+// A saved cursor is not evidence of a physical action. Older visits can combine several actions.
+export function rotationActionsRecorded(steps:string[],record?:RotationRecord|null){
+  return steps.every(id=>{
+    switch(id){
+      case 'remove-wheels':return record&&corners.every(c=>record.stages[c]>=1);
+      case 'mount-wheels':return record&&corners.every(c=>record.stages[c]>=3);
+      case 'lower-car':return record?.grounded;
+      case 'torque-nuts':return record?.grounded&&corners.every(c=>record.stages[c]===4);
+      case 'tpms':return record?.tpms;
+      default:return true;
+    }
+  });
+}
 export function rotationComplete(record:RotationRecord){return corners.every(c=>record.stages[c]===4)&&record.grounded&&record.tpms;}
 export function rotationError(record:RotationRecord):string|null{
   const route=pattern(record.plan.vehicle,record.plan.setup);
-  if(!route)return 'Verify the installed tire sizes, wheel compatibility and direction marks.';
+  if(!route)return 'Check the tire sizes, wheels and rotation arrows in Settings.';
   for(const c of corners){
-    if(record.stages[c]>=3&&record.stages[route[c]]===0)return 'Remove the original wheel at the destination before confirming installation.';
-    if(record.stages[c]===4&&!record.grounded)return 'Confirm the installed wheels are on the ground before final torque.';
+    if(record.stages[c]>=3&&record.stages[route[c]]===0)return 'Take off the wheel at that corner before you mark this one installed.';
+    if(record.stages[c]===4&&!record.grounded)return 'Lower the car before the final torque.';
   }
-  if(record.grounded&&corners.some(c=>record.stages[c]<3))return 'Install all four wheels before confirming the vehicle is on the ground.';
-  if(record.tpms&&corners.some(c=>record.stages[c]<4))return 'Confirm final torque at every wheel before completing the final checks.';
+  if(record.grounded&&corners.some(c=>record.stages[c]<3))return 'Put all four wheels on before you lower the car.';
+  if(record.tpms&&corners.some(c=>record.stages[c]<4))return 'Torque every wheel before the final checks.';
   return null;
 }

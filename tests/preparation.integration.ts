@@ -3,10 +3,11 @@ import test from 'node:test';
 import {db} from '../src/server/db';
 import {getSetup,saveSetup} from '../src/server/setup';
 import {addPreparationShopping,receivePurchase,saveEntry} from '../src/server/records';
-import {createSession,getOverview,saveInspectionPlacard,saveSession} from '../src/server/store';
+import {createSession,deleteDraft,getOverview,getSession,saveSession} from '../src/server/store';
 import {blankSetup} from '../src/domain/rotation';
 import {entry,emptyResult,resultKey,work} from '../src/domain/model';
 import {tireStep} from '../src/domain/tire-inspection';
+import {catalog} from '../src/content/catalog';
 
 assert.equal(new URL(process.env.DATABASE_URL??'http://local/').pathname,'/garage_prep_test','Use the disposable garage_prep_test database.');
 const date='2026-12-02';
@@ -20,11 +21,11 @@ test('typed fitment and current stock drive idempotent shopping across concurren
   const setup=blankSetup();
   await assert.rejects(saveSetup('crv',0,{...setup,verifiedSupplies:{'engine-oil':{
     identifier:'Synthetic product',source:'vehicle-label',reference:'Synthetic incompatible label',grade:'camry-engine-oil',
-  }}}),/verified specification/);
+  }}}),/spec printed on the product label/);
   await saveSetup('crv',0,{...setup,verifiedSupplies:{'oil-filter':{
     identifier:'TEST-FILTER-01',source:'vin-catalog',reference:'Synthetic fitment record',
   }}});
-  await assert.rejects(saveEntry(entry.parse({...spare(),stockFitment:{key:'engine-oil',grade:'camry-engine-oil'}})),/verified specification/);
+  await assert.rejects(saveEntry(entry.parse({...spare(),stockFitment:{key:'engine-oil',grade:'camry-engine-oil'}})),/spec printed on the product label/);
   await saveEntry(entry.parse({...spare(),stockFitment:{key:'engine-oil',grade:'crv-engine-oil'}}));
   await saveEntry(entry.parse({...spare(),title:'Engine oil',state:'Fluid',quantity:2,unit:'qt'}));
   await Promise.all([addPreparationShopping('crv',['oil-filter','cvt']),addPreparationShopping('crv',['oil-filter','cvt'])]);
@@ -44,28 +45,54 @@ test('typed fitment and current stock drive idempotent shopping across concurren
   assert.equal((await addPreparationShopping('crv',['oil-filter','cvt'])).added,0);
 });
 
-test('an actual placard fills missing targets in the active snapshot and future inspections',async()=>{
+test('vehicle pressure settings apply to new inspections without changing earlier readings',async()=>{
   const id=crypto.randomUUID(),vehicle='camry';
   const draft=await createSession(id,vehicle,job,newWork(),false);
   const key=resultKey('tires',tireStep,'Left front');
   const material={...emptyResult(),notes:'Synthetic observed pressure',readings:{psi:30}};
   const observed=await saveSession(id,vehicle,draft.revision,{...draft.work,results:{[key]:material}},false,false);
-  const {setupRevision}=await getSetup(vehicle);
-  const values={frontPsi:34,rearPsi:33};
-  await assert.rejects(saveInspectionPlacard(id,vehicle,{revision:draft.revision,setupRevision,values}),/inspection changed/);
-  const updated=await saveInspectionPlacard(id,vehicle,{revision:observed.revision,setupRevision,values});
-  assert.equal(updated.work.inspectionSet?.frontPsi,34);
-  assert.equal(updated.work.results[key].readings.psi,30);
-  assert.equal(updated.work.results[key].status,'yellow');
-  assert.equal(updated.work.results[key].notes,'Synthetic observed pressure');
+  const {setupRevision,setup}=await getSetup(vehicle);
+  const values={...setup,frontPsi:34,rearPsi:33,pressureSource:'door-placard'};
+  await saveSetup(vehicle,setupRevision,values);
+  await assert.rejects(saveSetup(vehicle,setupRevision,values),/Settings changed/);
+  const unchanged=await getSession(id,vehicle);
+  assert.deepEqual(unchanged.work,observed.work);
+  assert.equal(unchanged.work.inspectionSet?.frontPsi,null);
   const installed=await getSetup(vehicle);
-  assert.equal(installed.setup?.pressureSource,'door-placard');
+  // One service in progress per vehicle: each later inspection starts after the earlier draft is cleared.
+  await deleteDraft(id,vehicle);
   const next=await createSession(crypto.randomUUID(),vehicle,job,newWork(),false);
+  assert.equal(next.work.inspectionSet?.frontPsi,34);
   assert.equal(next.work.inspectionSet?.rearPsi,33);
-  await assert.rejects(saveInspectionPlacard(id,vehicle,{revision:updated.revision,setupRevision:installed.setupRevision,values:{...values,frontPsi:35}}),/already on file/);
+  await deleteDraft(next.id,vehicle);
   await saveSetup(vehicle,installed.setupRevision,{...installed.setup,fit:'other'});
   const other=await createSession(crypto.randomUUID(),vehicle,job,newWork(),false);
   assert.equal(other.work.inspectionSet?.frontPsi,null);
-  const latest=await getSetup(vehicle);
-  await assert.rejects(saveInspectionPlacard(other.id,vehicle,{revision:0,setupRevision:latest.setupRevision,values}),/installed fitment/);
+
+});
+
+test('saved blade, battery and build-month configuration is kept; optional branch items never reach the shopping list',async()=>{
+  const vehicle='camry';
+  const current=await getSetup(vehicle);
+  const setup={...(current.setup??blankSetup()),buildMonth:'2021-03'};
+  await assert.rejects(saveSetup(vehicle,current.setupRevision,{...setup,verifiedSupplies:{'wiper-rear':{
+    identifier:'TEST-REAR',source:'vehicle-label',reference:'Synthetic label'}}}),/is for the other car/);
+  await assert.rejects(saveSetup(vehicle,current.setupRevision,{...setup,buildMonth:'March 2021'}));
+  await saveSetup(vehicle,current.setupRevision,{...setup,verifiedSupplies:{
+    'wiper-driver':{identifier:'TEST-BLADE-D',source:'vehicle-label',reference:'Synthetic label',detail:'Synthetic length'},
+    'battery-12v':{identifier:'TEST-BATTERY',source:'vehicle-label',reference:'Synthetic label',detail:'Synthetic rating'},
+    'engine-filter':{identifier:'TEST-AIR-02',source:'vin-catalog',reference:'Synthetic fitment record'},
+  }});
+  const saved=await getSetup(vehicle);
+  assert.equal(saved.setup?.buildMonth,'2021-03');
+  assert.equal(saved.setup?.verifiedSupplies?.['wiper-driver']?.detail,'Synthetic length');
+  const {added}=await addPreparationShopping(vehicle,['wipers','fluids','battery','engine-filter']);
+  const shopping=(await getOverview(vehicle)).entries.filter(row=>row.kind==='shopping');
+  assert.equal(shopping.find(row=>row.stockFitment?.key==='engine-filter')?.sku,'TEST-AIR-02');
+  assert(!shopping.some(row=>row.stockFitment?.key?.startsWith('wiper-')),'Blades are bought only when found worn.');
+  assert(!shopping.some(row=>row.stockFitment?.key==='engine-oil'||row.stockFitment?.key==='engine-coolant'),'A top-up if low is never a purchase.');
+  // Research T-BATTERY lists no tester in tool_plan.required: a tester the catalog marks optional is never a purchase.
+  const testerRequired=catalog.camry.battery.tools.some(line=>/tester/i.test(line)&&!/\((optional|if needed)\)\s*$/i.test(line));
+  assert.equal(shopping.some(row=>/tester/i.test(row.title)),testerRequired,'Only a required tester is a purchase.');
+  assert.ok(added>=1);
 });

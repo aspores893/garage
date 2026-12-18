@@ -1,19 +1,31 @@
 'use client';
-import { useState } from 'react';
-import { useMutation } from '@tanstack/react-query';
-import { Add,ArrowForward,CloudDownloadOutlined,DeleteOutline,EditOutlined } from '@mui/icons-material';
-import { Alert,Box,Button,Chip,Divider,FormControlLabel,Checkbox,IconButton,MenuItem,Stack,TextField,Typography } from '@mui/material';
+import { useState,useEffect,useRef,type ReactNode } from 'react';
+import {carOptions,genericTypes,StockList,stockCar,typeOptions,typeValue,type StockCar,type StockTypeValue} from './stock';
+import {ImportOrder} from './stock-order';
+import { useMutation,useQuery } from '@tanstack/react-query';
+import { Add,Close,CloudDownloadOutlined,DeleteOutline,EditOutlined,ExpandMore,Search } from '@mui/icons-material';
+import { Alert,Box,Button,ButtonBase,Collapse,Divider,Fab,FormControlLabel,Checkbox,IconButton,InputAdornment,MenuItem,Stack,TextField,Typography } from '@mui/material';
 import {wheelPart,wheelParts,wheelPartPositions,wheelResearch,type WheelPart} from '../domain/wheel-area';
-import {applicableSupply,fluidGrades,supplyNames,supplyType,type SupplyKey} from '../domain/supplies';
+import {supplyNames,supplyType,type SupplyKey} from '../domain/supplies';
+import {shortDate} from './needs';
+import {canShareStock} from '../domain/rockauto';
+import {lastUsed} from '../domain/stock';
 import {positionLabel} from '../domain/labels';
 import { catalog } from '../content/catalog';
+import { serviceIntervals } from '../domain/needs';
 import { flagNames,localDate,profiles,entry,type Entry,type EntryKind,type Flag,type Session,type Vehicle } from '../domain/model';
-import { formatMiles,request,type Overview,usd } from './api';
-import { Confirm,Empty,Message,NumberField,PageTitle,Panel } from './common';
+import { formatMiles,request,type Overview } from './api';
+import { Confirm,Empty,Message,NumberField,Panel,Segmented } from './common';
+import { useColorScheme } from '@mui/material/styles';
+import { ChromeActions,useChrome } from './task-page';
+import { Sheet } from './sheet';
 import {TirePhotoHistory,WheelComponentHistory} from './photos';
-import { Planner } from './planner';
+import {DashboardPhotos,RemovedVisits} from './visit-actions';
+import { AdministrativeHistory,HistoryVisit,opensAsVisit,VisitTimeline,visitSummary } from './history-visit';
+import { LogWorkSheet } from './planner';
 import { Trends } from './trends';
-import {TireSetup,GarageEquipment,ServiceFitments} from './setup';
+import {TireSetup,GarageEquipment,BuildMonth} from './setup';
+import {soft} from './theme';
 
 const kinds={
   issue:{title:'Finding',states:['Open','Monitor','Scheduled','Resolved']},
@@ -26,51 +38,119 @@ const kinds={
   minder:{title:'Maintenance Minder code',states:['Observed']},
 } satisfies Record<EntryKind,{title:string;states:string[]}>;
 
-export function VehicleSettings({data,refresh}:{data:Overview;refresh:()=>Promise<unknown>}){
+/** Light, dark or the device setting; kept on this device. */
+function Appearance(){
+  const {mode,setMode}=useColorScheme();
+  const choices=[{value:'light',label:'Light'},{value:'dark',label:'Dark'},{value:'system',label:'System'}] as const;
+  return <Box>
+    <Typography component="h2" sx={{fontSize:15,fontWeight:650}}>Appearance</Typography>
+    <Segmented label="Appearance" value={mode??null} options={choices} set={value=>{if(value)setMode(value);}}/>
+  </Box>;
+}
+export function VehicleSettings({data,refresh,section}:{section?:string;data:Overview;refresh:()=>Promise<unknown>}){
   const [car,setCar]=useState(data.vehicle);
   const [feedback,setFeedback]=useState(false);
   const field=<K extends keyof Vehicle>(key:K,value:Vehicle[K])=>{setCar(previous=>({...previous,[key]:value}));setFeedback(false);};
-  const save=useMutation({mutationFn:()=>request<Vehicle>('vehicle/'+car.id,'PUT',car),onSuccess:async()=>{setFeedback(true);await refresh();}});
-  const applicable:Flag[]=car.id==='camry'?['dust','heavy','cold','idle','otherOil','islands']:['dust','soot','mountain'];
+  // Intervals are saved in their own section; keep the saved ones here.
+  const save=useMutation({mutationFn:()=>request<Vehicle>('vehicle/'+car.id,'PUT',{...car,intervals:data.vehicle.intervals}),onSuccess:async()=>{setFeedback(true);await refresh();}});
+  const applicable:Flag[]=car.id==='camry'?['dust','heavy','cold','idle','otherOil']:['dust','soot','mountain'];
+  const stockTools=data.entries.filter(item=>item.kind==='inventory'&&item.state==='Tool');
+  const garageItems=data.equipment.length+stockTools.length;
   return <>
-    <PageTitle title="Vehicle settings"/>
-    <Stack gap={2.5}>
-      <Panel><Stack gap={2} component="form" onSubmit={e=>{e.preventDefault();save.mutate();}}>
-        <Typography component="h2" variant="h5">Mileage and identification</Typography>
-        <Message error={save.error}/>{feedback&&<Alert severity="success">Vehicle details saved.</Alert>}
-        {car.odometer===null&&<Typography color="text.secondary">Estimated mileage: {profiles[car.id].approximate.toLocaleString('en-US')} mi. Confirm it from the odometer.</Typography>}
-        <Stack direction={{xs:'column',sm:'row'}} gap={1.5}>
+    <Stack gap={1}>
+      <Appearance/>
+      <Box sx={{mt:2}}>
+      <SettingsSection title="Odometer and identification" detail={[car.odometer!==null?formatMiles(car.odometer):'',car.trim].filter(Boolean).join(', ')}>
+      <Stack gap={2} component="form" onSubmit={e=>{e.preventDefault();save.mutate();}}>
+        <Message error={save.error}/>{feedback&&<Alert severity="success">Vehicle settings saved.</Alert>}
+        {car.odometer===null&&<Typography color="text.secondary">Estimated mileage: {profiles[car.id].approximate.toLocaleString('en-US')} mi.</Typography>}
+        <Box sx={{display:'grid',gap:1.5,gridTemplateColumns:{xs:'minmax(0,1fr)',md:'repeat(3,minmax(0,1fr))'}}}>
           <NumberField label="Current odometer" unit="mi" value={car.odometer} set={value=>setCar(previous=>({...previous,odometer:value,asOf:value===null?null:previous.asOf??localDate()}))}/>
           <TextField label="Reading date" type="date" value={car.asOf??''} onChange={e=>field('asOf',e.target.value||null)} slotProps={{inputLabel:{shrink:true}}}/>
           <TextField label="In-service date (optional)" type="date" value={car.inService??''} onChange={e=>field('inService',e.target.value||null)} slotProps={{inputLabel:{shrink:true}}}/>
-        </Stack>
+        </Box>
         <Stack direction={{xs:'column',sm:'row'}} gap={1.5}><TextField label="VIN (optional)" value={car.vin} onChange={e=>field('vin',e.target.value.toUpperCase())} slotProps={{htmlInput:{maxLength:17}}}/>
           <TextField label="Trim (optional)" value={car.trim} onChange={e=>field('trim',e.target.value)} slotProps={{htmlInput:{maxLength:80}}}/></Stack>
-        <Divider/><Typography component="h2" variant="h6">Driving conditions that affect service</Typography>
+        <Divider/><Typography component="h2" variant="h6">Driving conditions</Typography>
         <Stack>{applicable.map(key=><FormControlLabel key={key} label={flagNames[key]} control={<Checkbox checked={car.flags.includes(key)} onChange={e=>field('flags',e.target.checked?[...car.flags,key]:car.flags.filter(flag=>flag!==key))}/>}/>)}</Stack>
         <Button variant="contained" type="submit" disabled={save.isPending} sx={{alignSelf:'start'}}>Save vehicle</Button>
-      </Stack></Panel>
-      <Panel><TireSetup id={car.id} data={data} refresh={refresh}/></Panel>
-      <Panel><Stack gap={1.4}><Typography component="h2" variant="h6">Service parts and fluids</Typography>
-        <ServiceFitments id={car.id} data={data} refresh={refresh}/></Stack></Panel>
-      <Panel><GarageEquipment id={car.id} data={data} refresh={refresh}/></Panel>
-      <Panel><Stack gap={1.4}><Typography component="h2" variant="h5">Export records</Typography>
-        <Typography color="text.secondary" variant="body2">The JSON file covers both vehicles. Include the media folder in your backup to keep photos and PDFs.</Typography>
+      </Stack></SettingsSection>
+      <SettingsSection title="Service intervals" detail={`Oil every ${formatMiles(serviceIntervals(data.vehicle)[0].miles)}`}>
+        <ServiceIntervals data={data} refresh={refresh}/></SettingsSection>
+      <SettingsSection linked={section==='setup-tires'} title="Tires and wheels" detail={data.setup?.frontSize}><TireSetup id={car.id} data={data} refresh={refresh} compact/></SettingsSection>
+      {car.id==='camry'&&<SettingsSection linked={section==='setup-oil'} title="Build month" detail={data.setup?.buildMonth}><BuildMonth data={data} refresh={refresh}/></SettingsSection>}
+      <SettingsSection title="Garage equipment" detail={garageItems?`${garageItems} item${garageItems===1?'':'s'}, shared by both cars`:'Shared by both cars'}>
+        {!!stockTools.length&&<StockList data={data} rows={stockTools} both={false} refresh={refresh}/>}
+        <GarageEquipment id={car.id} data={data} refresh={refresh}/></SettingsSection>
+      <SettingsSection title="Export" detail="JSON backup and CSV files">
+        <Stack gap={1.4}><Typography color="text.secondary" variant="body2">The JSON file has both cars. Photos and PDFs are in the media folder, so back that up too.</Typography>
         <Stack direction="row" gap={1} flexWrap="wrap"><Button href="/api/export" startIcon={<CloudDownloadOutlined/>}>Download JSON</Button>
           <Button href={`/api/vehicle/${car.id}/csv/history`}>Service CSV</Button><Button href={`/api/vehicle/${car.id}/csv/measurements`}>Measurements CSV</Button>
-          <Button href={`/api/vehicle/${car.id}/csv/inventory`}>Inventory CSV</Button><Button href={`/api/vehicle/${car.id}/csv/expense`}>Expense CSV</Button></Stack>
-      </Stack></Panel>
+          <Button href={`/api/vehicle/${car.id}/csv/inventory`}>Inventory CSV</Button></Stack>
+      </Stack></SettingsSection>
+      </Box>
     </Stack>
   </>;
+}
+/** The owner's mileage intervals (owner, 2026-12-12). A blank or default value follows the default schedule. */
+function ServiceIntervals({data,refresh}:{data:Overview;refresh:()=>Promise<unknown>}){
+  const rows=serviceIntervals(data.vehicle);
+  const [miles,setMiles]=useState<Record<string,number|null>>(()=>Object.fromEntries(rows.map(row=>[row.id,row.miles])));
+  const [saved,setSaved]=useState(false);
+  const save=useMutation({mutationFn:()=>{
+    const intervals=Object.fromEntries(rows.flatMap(row=>{const value=miles[row.id];return value!==null&&value!==row.standard?[[row.id,value]]:[];}));
+    return request<Vehicle>('vehicle/'+data.vehicle.id,'PUT',{...data.vehicle,intervals});
+  },onSuccess:async()=>{setSaved(true);await refresh();}});
+  return <Stack gap={2} component="form" onSubmit={e=>{e.preventDefault();save.mutate();}}>
+    <Message error={save.error}/>{saved&&<Alert severity="success">Intervals saved.</Alert>}
+    {rows.map(row=><NumberField key={row.id} label={row.title} unit="mi" min={500} max={200_000} value={miles[row.id]}
+      helperText={miles[row.id]!==row.standard?`Default ${formatMiles(row.standard)}`:undefined}
+      set={value=>{setMiles(current=>({...current,[row.id]:value}));setSaved(false);}}/>)}
+    <Button variant="contained" type="submit" disabled={save.isPending} sx={{alignSelf:'start'}}>Save intervals</Button>
+  </Stack>;
+}
+/** One settings group as a row that opens in place (UI overhaul §4.10): the page stays a short list. */
+function SettingsSection({title,detail,children,linked=false}:{linked?:boolean;title:string;detail?:string;children:ReactNode}){
+  const [open,setOpen]=useState(linked);
+  const section=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    if(!linked)return;
+    const frame=requestAnimationFrame(()=>section.current?.scrollIntoView({block:'start'}));
+    return ()=>cancelAnimationFrame(frame);
+  },[linked]);
+  return <Box ref={section} sx={{scrollMarginTop:72,borderBottom:1,borderColor:'divider','&:first-of-type':{borderTop:1,borderTopColor:'divider'}}}>
+    <ButtonBase aria-expanded={open} onClick={()=>setOpen(!open)} sx={{width:'100%',minHeight:64,gap:1,justifyContent:'flex-start',textAlign:'left',py:1}}>
+      <Box sx={{flex:1,minWidth:0}}>
+        <Typography component="h2" sx={{fontSize:17,fontWeight:600}}>{title}</Typography>
+        {detail&&<Typography sx={{fontSize:14,color:'text.secondary'}}>{detail}</Typography>}
+      </Box>
+      <ExpandMore sx={{color:'text.secondary',transform:open?'rotate(180deg)':undefined,transition:'transform .2s'}}/>
+    </ButtonBase>
+    <Collapse in={open} unmountOnExit><Box sx={{pb:2.5}}>{children}</Box></Collapse>
+  </Box>;
 }
 function fresh(kind:EntryKind,vid:Vehicle['id']):Entry{
   return {id:crypto.randomUUID(),vehicleId:vid,kind,title:'',date:localDate(),odometer:null,notes:'',state:kinds[kind].states[0],component:'',position:'',quantity:null,unit:'',cents:null,sku:'',vendor:'',link:'',revision:0,linkedSessionId:'',resolvedOn:''};
 }
-function EntryForm({record,cancel,done,sessions=[],resolving=false}:{record:Entry;resolving?:boolean;cancel:()=>void;done:()=>Promise<void>;sessions?:Session[]}){
+function EntryForm({record,cancel,done,sessions=[],resolving=false,heading}:{record:Entry;resolving?:boolean;cancel:()=>void;done:()=>Promise<void>;sessions?:Session[];
+  /** Inventory and shopping: "Add part" for a new item; an existing item is headed by its name. */heading?:string}){
   const [input,set]=useState(record);
+  const [car,setCar]=useState<StockCar>(()=>stockCar(record));
   const [repair,setRepair]=useState('');
   const field=<K extends keyof Entry>(key:K,value:Entry[K])=>set(row=>({...row,[key]:value}));
-  const save=useMutation({mutationFn:()=>request(`vehicle/${record.vehicleId}/entries`,'PUT',entry.parse(resolving&&repair.trim()?{...input,notes:[input.notes,'Repair: '+repair.trim()].filter(Boolean).join('\n')}:input)),onSuccess:done});
+  const save=useMutation({mutationFn:async()=>{
+    let row=resolving&&repair.trim()?{...input,notes:[input.notes,'Repair: '+repair.trim()].filter(Boolean).join('\n')}:input;
+    // A saved item changes car through the move route; a new one is saved under its car.
+    if(row.kind==='shopping'&&heading&&car!=='shared'&&car!=='unassigned')row={...row,vehicleId:car};
+    if(row.kind==='inventory'&&car!==stockCar(record)){
+      if(heading)row={...row,vehicleId:car==='shared'||car==='unassigned'?row.vehicleId:car,shared:car==='shared'?true:undefined};
+      else {
+        const moved=await request<Entry>(`vehicle/${record.vehicleId}/entries/${record.id}/assign`,'POST',{revision:record.revision,to:car});
+        row={...row,vehicleId:moved.vehicleId,revision:moved.revision,shared:moved.shared,purchase:moved.purchase};
+      }
+    }
+    return request(`vehicle/${row.vehicleId}/entries`,'PUT',entry.parse(row));
+  },onSuccess:done});
   const item=kinds[record.kind];
   const component=catalog[record.vehicleId][input.component];
   const part=wheelPart(input.component);
@@ -79,25 +159,27 @@ function EntryForm({record,cancel,done,sessions=[],resolving=false}:{record:Entr
     [...new Set(component?.steps.flatMap(step=>step.positions)??[])];
   const fixedParts=(Object.keys(wheelParts) as WheelPart[]).filter(part=>wheelResearch(record.vehicleId,part));
   const stock=input.kind==='inventory'||input.kind==='shopping';
-  const canMatch=input.kind==='shopping'||input.kind==='inventory'&&['Part','Fluid'].includes(input.state);
-  const matching=(Object.keys(supplyNames) as SupplyKey[]).filter(key=>applicableSupply(input.vehicleId,key)&&
-    (input.kind==='shopping'||supplyType(key)===input.state));
-  const matchGrades=input.stockFitment?fluidGrades(input.vehicleId,input.stockFitment.key):[];
+  const chooseType=(value:StockTypeValue)=>set(previous=>{
+    if(previous.kind==='shopping')return {...previous,stockFitment:value in genericTypes?undefined:{key:value as SupplyKey}};
+    const state=value in genericTypes?value:supplyType(value as SupplyKey);
+    const unit=previous.purchase?previous.unit:state==='Part'||state==='Tool'?'each':state==='Fluid'&&(!previous.unit||previous.unit==='each')?'qt':previous.unit;
+    if(car==='shared'&&!canShareStock(state))setCar(previous.vehicleId);
+    return {...previous,state,unit,stockFitment:value in genericTypes?undefined:{key:value as SupplyKey}};
+  });
   return <Panel><Stack gap={1.6} component="form" onSubmit={e=>{e.preventDefault();save.mutate();}}>
-    <Typography component="h2" variant="h5">{resolving?record.title:item.title}</Typography><Message error={save.error}/>
+    <Typography component="h2" variant="h5">{resolving?record.title:stock?heading??record.title:item.title}</Typography><Message error={save.error}/>
     {!resolving&&<>
     <Stack direction={{xs:'column',sm:'row'}} gap={1.3}>
-      <TextField required label={input.kind==='diagnostic'?'Diagnostic trouble code':input.kind==='minder'?'Dashboard code':stock?'Item name':input.kind==='expense'?'Expense name':input.kind==='issue'?'Finding':'Title'} value={input.title} onChange={e=>field('title',e.target.value)} sx={{flex:1}} slotProps={{htmlInput:{maxLength:160}}}/>
-      <TextField select label={input.kind==='inventory'?'Type':'Status'} value={input.state} onChange={e=>set(previous=>({...previous,state:e.target.value,stockFitment:previous.kind==='inventory'?undefined:previous.stockFitment}))} sx={{minWidth:140}}>
+      <TextField required label={input.kind==='diagnostic'?'Diagnostic trouble code':input.kind==='minder'?'Dashboard code':stock?'Name':input.kind==='expense'?'Expense name':input.kind==='issue'?'Finding':'Title'} value={input.title} onChange={e=>field('title',e.target.value)} sx={{flex:1}} slotProps={{htmlInput:{maxLength:160}}}/>
+      {input.kind!=='inventory'&&<TextField select label="Status" value={input.state} onChange={e=>field('state',e.target.value)} sx={{minWidth:140}}>
         {item.states.map(state=><MenuItem value={state} key={state}>{state}</MenuItem>)}
-      </TextField>
+      </TextField>}
     </Stack>
-    <Stack direction={{xs:'column',sm:'row'}} gap={1.3}>
+    {!stock&&<Stack direction={{xs:'column',sm:'row'}} gap={1.3}>
       <TextField required type="date" label="Date" disabled={replacementSaved} value={input.date} slotProps={{inputLabel:{shrink:true}}} onChange={e=>field('date',e.target.value)}/>
       {input.kind==='minder'?<NumberField label="Observed oil life" unit="%" max={100} value={input.quantity} set={value=>field('quantity',value)}/>:null}
-      {!stock&&<NumberField label="Odometer" unit="mi" value={input.odometer} set={value=>field('odometer',value)}/>}
-      {['expense','inventory','shopping'].includes(input.kind)&&<NumberField label="Amount" unit="USD" decimal max={1e6} value={input.cents===null?null:input.cents/100} set={value=>field('cents',value===null?null:Math.round(value*100))}/>}
-    </Stack>
+      <NumberField label="Odometer" unit="mi" value={input.odometer} set={value=>field('odometer',value)}/>
+    </Stack>}
     {(input.kind==='replacement'||input.kind==='issue')&&<Stack direction={{xs:'column',sm:'row'}} gap={1.3}>
       <TextField select label="Component" disabled={replacementSaved} required={input.kind==='replacement'} value={input.component} onChange={e=>set(previous=>({...previous,component:e.target.value,position:''}))} sx={{flex:1}}>
         <MenuItem value="">Choose a component</MenuItem>
@@ -116,123 +198,165 @@ function EntryForm({record,cancel,done,sessions=[],resolving=false}:{record:Entr
       </TextField>
     </Stack>}
     {stock&&<>
-      {canMatch&&<Stack direction={{xs:'column',sm:'row'}} gap={1.3}>
-        <TextField select fullWidth label="Stock for" value={input.stockFitment?.key??''} onChange={event=>{
-          const key=event.target.value as SupplyKey|'';
-          set(previous=>({...previous,stockFitment:key?{key}:undefined,unit:key?(supplyType(key)==='Part'?'each':previous.unit||'qt'):previous.unit}));
-        }}>
-          <MenuItem value="">Unassigned</MenuItem>
-          {matching.map(key=><MenuItem key={key} value={key}>{supplyNames[key]}</MenuItem>)}
-        </TextField>
-        {!!matchGrades.length&&<TextField select fullWidth label="Specification on product" value={input.stockFitment?.grade??''}
-          onChange={event=>field('stockFitment',{key:input.stockFitment!.key,grade:event.target.value})}>
-          <MenuItem value="">Unconfirmed</MenuItem>
-          {matchGrades.map(grade=><MenuItem key={grade.id} value={grade.id}>{grade.label}</MenuItem>)}
-        </TextField>}
-      </Stack>}
-      <Stack direction={{xs:'column',sm:'row'}} gap={1.3}><NumberField label="Quantity" decimal value={input.quantity} set={value=>field('quantity',value)} max={1e7}/>
-        <TextField label="Units" value={input.unit} onChange={e=>field('unit',e.target.value)}/><TextField label="SKU or part number" value={input.sku} onChange={e=>field('sku',e.target.value)}/></Stack>
-      <Stack direction={{xs:'column',sm:'row'}} gap={1.3}><TextField label="Vendor" value={input.vendor} onChange={e=>field('vendor',e.target.value)}/><TextField label="Product URL" type="url" value={input.link} onChange={e=>field('link',e.target.value)} sx={{flex:1}}/></Stack>
+      <Stack direction={{xs:'column',sm:'row'}} gap={1.3}>
+        <TextField select fullWidth label="Type" value={input.kind==='shopping'?input.stockFitment?.key??'Part':typeValue(input)}
+          onChange={event=>chooseType(event.target.value as StockTypeValue)}>{typeOptions(car,input)}</TextField>
+        <TextField select fullWidth label="Car" value={car} disabled={input.kind==='shopping'&&!heading}
+          onChange={event=>setCar(event.target.value as StockCar)}>{carOptions(input.kind==='shopping'?'Part':input.state,car)}</TextField>
+      </Stack>
+      <Stack direction="row" gap={1.3}><NumberField label="Quantity" decimal value={input.quantity} set={value=>field('quantity',value)} max={1e7}/>
+        <TextField disabled={!!input.purchase} label="Unit" value={input.unit} onChange={e=>field('unit',e.target.value)} sx={{maxWidth:160}}/></Stack>
+      <TextField label="Part number" value={input.sku} onChange={e=>field('sku',e.target.value)}/>
+      {input.state==='Fluid'&&!input.purchase&&<NumberField label="Container size" decimal value={input.capacity??null} set={value=>field('capacity',value??undefined)} unit={input.unit}/>}
+      <TextField label="Product link" type="url" value={input.link} onChange={e=>field('link',e.target.value)}/>
     </>}
     {resolving?<TextField label="Repair note (optional)" value={repair} onChange={e=>setRepair(e.target.value)} multiline minRows={2} slotProps={{htmlInput:{maxLength:Math.max(0,5990-input.notes.length)}}}/>:<TextField label={input.kind==='diagnostic'?'Scan tool, freeze frame and observations':'Notes'} value={input.notes} onChange={e=>field('notes',e.target.value)} multiline minRows={2}/>}
     <Stack direction="row" gap={1}><Button type="submit" variant="contained" disabled={save.isPending}>{input.kind==='issue'&&input.state==='Resolved'?'Save resolution':'Save'}</Button><Button onClick={cancel}>Cancel</Button></Stack>
   </Stack></Panel>;
 }
-function EntryList({data,records,refresh,edit,open}:{data:Overview;records:Entry[];refresh:()=>Promise<unknown>;edit:(record:Entry,resolve?:boolean)=>void;open?:(session:Session)=>void}){
+function EntryList({data,records,refresh,edit,open,sessions=data.sessions}:{data:Overview;records:Entry[];refresh:()=>Promise<unknown>;edit:(record:Entry,resolve?:boolean)=>void;open?:(session:Session)=>void;
+  /** Both cars' services, for each shopping item's last used. */sessions?:Session[]}){
   const [page,setPage]=useState(0);
-  const pageSize=10;
-  const [selected,setSelected]=useState<Entry|null>(null);
-  const [quantity,setQuantity]=useState<number|null>(null);
-  const [operation,setOperation]=useState<string|null>(null);
+  const pageSize=records[0]?.kind==='shopping'?records.length:10;
   const [receiving,setReceiving]=useState<Entry|null>(null);
   const [receiveType,setReceiveType]=useState<'Tool'|'Part'|'Fluid'|'Consumable'>('Part');
   const [receiveOperation,setReceiveOperation]=useState<string|null>(null);
   const [remove,setRemove]=useState<Entry|null>(null);
   const deletion=useMutation({mutationFn:(record:Entry)=>request(`vehicle/${record.vehicleId}/entries/${record.id}`,'DELETE'),onSuccess:async()=>{setRemove(null);await refresh();}});
-  const consume=useMutation({mutationFn:()=>request(`vehicle/${data.vehicle.id}/stock`,'POST',{id:operation,inventory:selected?.id,amount:quantity}),onSuccess:async()=>{setSelected(null);await refresh();}});
-  const receive=useMutation({mutationFn:()=>request(`vehicle/${data.vehicle.id}/entries/${receiving?.id}/receive`,'POST',{id:receiveOperation,state:receiveType}),onSuccess:async()=>{setReceiving(null);setReceiveOperation(null);await refresh();}});
+  const receive=useMutation({mutationFn:({row,state,operation}:{row:Entry;state:typeof receiveType;operation:string})=>request(`vehicle/${row.vehicleId}/entries/${row.id}/receive`,'POST',{id:operation,state}),onSuccess:async()=>{setReceiving(null);setReceiveOperation(null);await refresh();}});
+  // A typed item goes straight into Parts; an untyped one asks for its type first.
+  const bought=(row:Entry)=>{
+    receive.reset();
+    const operation=crypto.randomUUID();
+    setReceiveOperation(operation);
+    if(row.stockFitment)receive.mutate({row,state:supplyType(row.stockFitment.key),operation});
+    else {setReceiving(row);setReceiveType('Part');}
+  };
   return <Stack gap={1.1}>
-    <Message error={deletion.error??consume.error??receive.error}/>
+    <Message error={deletion.error??receive.error}/>
     {[...records].sort((a,b)=>b.date.localeCompare(a.date)).slice(page*pageSize,(page+1)*pageSize).map(row=><Panel key={row.id} padding={2}><Stack gap={.7}>
       <Stack direction="row" alignItems="center" gap={1}>
         <Box flex={1} minWidth={0}><Typography fontWeight={760} sx={{overflowWrap:'anywhere'}}>{row.title}</Typography>
-          <Typography variant="body2" color="text.secondary">{row.state} / {row.date}{row.odometer!==null?' / '+formatMiles(row.odometer):''}{row.quantity!==null?` / ${row.quantity} ${row.kind==='minder'?'% oil life':row.unit}`:''}{row.cents!==null?' / '+usd(row.cents):''}</Typography></Box>
+          {row.kind==='shopping'?<Typography variant="body2" color="text.secondary">{[row.stockFitment?supplyNames[row.stockFitment.key]:undefined,
+            row.quantity!==null?(row.unit==='each'?'×'+row.quantity:row.quantity+' '+row.unit):undefined,profiles[row.vehicleId].short,row.state==='Ordered'?'Ordered':undefined].filter(Boolean).join(', ')}</Typography>:
+          <Typography variant="body2" color="text.secondary">{row.state} / {row.date}{row.odometer!==null?' / '+formatMiles(row.odometer):''}{row.quantity!==null?` / ${row.quantity} ${row.kind==='minder'?'% oil life':row.unit}`:''}</Typography>}</Box>
         <IconButton aria-label={'Edit '+row.title} onClick={()=>edit(row)}><EditOutlined/></IconButton>
         {row.kind!=='replacement'&&<IconButton aria-label={'Remove '+row.title} onClick={()=>setRemove(row)}><DeleteOutline/></IconButton>}
       </Stack>
-      {positionLabel(row.position)&&!row.title.toLowerCase().endsWith(positionLabel(row.position).toLowerCase())&&!row.title.endsWith('/ '+row.position)&&<Typography variant="body2">{positionLabel(row.position)}</Typography>}{row.sku&&<Typography variant="body2">Part number {row.sku}</Typography>}
+      {positionLabel(row.position)&&!row.title.toLowerCase().endsWith(positionLabel(row.position).toLowerCase())&&!row.title.endsWith('/ '+row.position)&&<Typography variant="body2">{positionLabel(row.position)}</Typography>}{!row.purchase&&row.sku&&<Typography variant="body2">Part number {row.sku}</Typography>}
       {row.kind==='issue'&&row.linkedSessionId&&data.sessions.some(session=>session.id===row.linkedSessionId&&session.work.date!==row.date)&&<Typography variant="body2">Found during service on {data.sessions.find(session=>session.id===row.linkedSessionId)?.work.date}</Typography>}
       {row.kind==='issue'&&row.resolutionSessionId&&<Typography variant="body2">Resolved by service on {data.sessions.find(session=>session.id===row.resolutionSessionId)?.work.date??row.resolvedOn}</Typography>}
+      {row.kind==='shopping'&&row.stockFitment&&(used=>used&&<Typography variant="body2">Last used: {used.item.name}, {shortDate(used.date)}</Typography>)(lastUsed(sessions,row.vehicleId,row.stockFitment.key))}
       {row.notes&&<Typography variant="body2" sx={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{row.notes}</Typography>}
       {row.kind==='issue'&&open&&data.sessions.some(session=>session.id===row.linkedSessionId)&&<Button sx={{alignSelf:'start'}}
         onClick={()=>{const item=data.sessions.find(session=>session.id===row.linkedSessionId);if(item)open(item);}}>Open inspection and photos</Button>}
       {row.kind==='issue'&&row.state!=='Resolved'&&<Button sx={{alignSelf:'start'}} onClick={()=>edit({...row,state:'Resolved',resolvedOn:localDate()},true)}>Resolve finding</Button>}
-      {row.kind==='shopping'&&row.state!=='Received'&&<><Button sx={{alignSelf:'start'}} onClick={()=>{setReceiving(row);setReceiveType(row.stockFitment?supplyType(row.stockFitment.key):'Part');setReceiveOperation(crypto.randomUUID());receive.reset();}}>Receive purchase</Button>
-        {receiving?.id===row.id&&<Stack direction={{xs:'column',sm:'row'}} gap={1} alignItems={{sm:'center'}}><TextField select label="Inventory type" value={receiveType} onChange={e=>setReceiveType(e.target.value as typeof receiveType)} sx={{minWidth:160}}>
-          {['Tool','Part','Fluid','Consumable'].map(type=><MenuItem value={type} key={type}>{type}</MenuItem>)}</TextField>
-          <Button variant="contained" disabled={receive.isPending} onClick={()=>receive.mutate()}>Confirm receipt</Button><Button onClick={()=>setReceiving(null)}>Cancel</Button></Stack>}
-      </>}
-      {row.kind==='inventory'&&row.state!=='Tool'&&(row.quantity??0)>0&&<><Button sx={{alignSelf:'start'}} onClick={()=>{setSelected(row);setQuantity(null);setOperation(crypto.randomUUID());consume.reset();}}>Use stock</Button>
-        {selected?.id===row.id&&<Stack direction={{xs:'column',sm:'row'}} gap={1}><NumberField label="Quantity used" unit={row.unit} decimal value={quantity} set={setQuantity} max={row.quantity??0}/>
-          <Button variant="contained" disabled={!quantity||consume.isPending} onClick={()=>consume.mutate()}>Confirm use</Button><Button onClick={()=>setSelected(null)}>Cancel</Button></Stack>}
+      {row.kind==='shopping'&&row.state!=='Received'&&<><Button sx={{alignSelf:'start'}} disabled={receive.isPending} onClick={()=>bought(row)}>Bought</Button>
+        {receiving?.id===row.id&&<Stack direction={{xs:'column',sm:'row'}} gap={1} alignItems={{sm:'center'}}><TextField select label="Type" value={receiveType} onChange={e=>setReceiveType(e.target.value as typeof receiveType)} sx={{minWidth:160}}>
+          {(['Part','Fluid','Consumable','Tool'] as const).map(type=><MenuItem value={type} key={type}>{genericTypes[type]}</MenuItem>)}</TextField>
+          <Button variant="contained" disabled={receive.isPending||!receiveOperation} onClick={()=>receiveOperation&&receive.mutate({row,state:receiveType,operation:receiveOperation})}>Save</Button><Button onClick={()=>setReceiving(null)}>Cancel</Button></Stack>}
       </>}
     </Stack></Panel>)}
     {records.length>pageSize&&<Stack direction="row" justifyContent="space-between" alignItems="center"><Button disabled={page===0} onClick={()=>setPage(value=>Math.max(0,value-1))}>Newer</Button><Typography variant="body2" color="text.secondary">{page*pageSize+1}–{Math.min(records.length,(page+1)*pageSize)} of {records.length}</Typography><Button disabled={(page+1)*pageSize>=records.length} onClick={()=>setPage(value=>value+1)}>Older</Button></Stack>}
-    <Confirm open={!!remove} title="Remove this record?" text={remove?.title??''} close={()=>setRemove(null)} confirm={()=>remove&&deletion.mutate(remove)} busy={deletion.isPending}/>
+    <Confirm open={!!remove} title={remove?.kind==='shopping'?'Remove '+remove.title+'?':'Delete this record?'} text={remove?remove.kind==='shopping'?'This item will be removed from the shopping list. This cannot be undone.':`“${remove.title}” will be deleted. This cannot be undone.`:''}
+      action={remove?.kind==='shopping'?'Remove':'Delete'} dismiss={remove?.kind==='shopping'?'Keep':'Cancel'} close={()=>setRemove(null)} confirm={()=>remove&&deletion.mutate(remove)} busy={deletion.isPending}/>
   </Stack>;
 }
 export function Inventory({data,refresh,initialTab='inventory'}:{data:Overview;refresh:()=>Promise<unknown>;initialTab?:'inventory'|'shopping'|'expense'}){
+  const [imported,setImported]=useState('');
+  const updateStock=refresh;
   const [current,setCurrent]=useState<Entry|null>(null);
-  const [tab,setTab]=useState<EntryKind>(initialTab);
-  const records=data.entries.filter(row=>row.kind===tab);
-  const actual=data.entries.filter(row=>row.kind==='expense'&&row.state==='Actual').reduce((sum,row)=>sum+(row.cents??0),0);
-  const quote=data.entries.filter(row=>row.kind==='expense'&&row.state==='Shop quote').reduce((sum,row)=>sum+(row.cents??0),0);
+  const closeEditor=()=>{setCurrent(null);setAdding(false);};
+  const [adding,setAdding]=useState(false);
+  useChrome(current?{kind:'task',title:'Inventory',back:closeEditor}:null);
+  const [tab,setTab]=useState<'inventory'|'shopping'|'tools'>(initialTab==='expense'?'inventory':initialTab);
+  const [car,choose]=useState<Vehicle['id']|'both'>(data.vehicle.id);
+  const other=data.vehicle.id==='crv'?'camry':'crv';
+  const second=useQuery({queryKey:['overview',other],queryFn:()=>request<Overview>('vehicle/'+other),enabled:car!==data.vehicle.id});
+  const active=car===other?second.data:data;
+  const rows=car==='both'?[...new Map([...data.entries,...second.data?.entries??[]].map(row=>[row.id,row])).values()]:active?.entries??[];
+  const records=rows.filter(row=>tab==='shopping'?row.kind==='shopping':row.kind==='inventory'&&(row.state==='Tool')===(tab==='tools'));
+  const addLabel=tab==='tools'?'Add tool':tab==='inventory'?'Add part':'Add item';
   return <>
-    <PageTitle title="Inventory and costs"
-      action={!current&&<Button variant="contained" startIcon={<Add/>} onClick={()=>setCurrent(fresh(tab,data.vehicle.id))}>Add {tab==='inventory'?'inventory item':tab==='shopping'?'shopping item':'expense'}</Button>}/>
-    <Stack gap={2.2}>
-      <Stack direction="row" flexWrap="wrap" gap={.7}>{[['inventory','Stock'],['shopping','Shopping'],['expense','Expenses']].map(([id,label])=><Button key={id} aria-pressed={tab===id} variant={tab===id?'contained':'outlined'} onClick={()=>{setTab(id as EntryKind);setCurrent(null);}}>{label}</Button>)}</Stack>
-      {tab==='expense'&&(actual>0||quote>0)&&<Panel padding={2}><Stack direction={{xs:'column',sm:'row'}} gap={2} justifyContent="space-between"><Box><Typography variant="overline" color="text.secondary">Spent</Typography><Typography variant="h6">{usd(actual)}</Typography></Box><Box><Typography variant="overline" color="text.secondary">Shop quotes</Typography><Typography variant="h6">{usd(quote)}</Typography></Box>{quote>0&&actual>0&&<Box><Typography variant="overline" color="text.secondary">Estimated savings</Typography><Typography variant="h6" color={quote-actual>=0?'success.main':'warning.main'}>{usd(quote-actual)}</Typography></Box>}</Stack></Panel>}
-      {current&&<EntryForm key={current.id} record={current} sessions={data.sessions} cancel={()=>setCurrent(null)} done={async()=>{await refresh();setCurrent(null);}}/>}
-      {!current&&(records.length?<EntryList key={tab} data={data} records={records} edit={setCurrent} refresh={refresh}/>:<Empty title={tab==='inventory'?'No stock on hand':tab==='shopping'?'Shopping list is empty':'No expenses yet'}/>)}
+    {!current&&tab==='inventory'&&<ImportOrder complete={setImported}/>}
+    <Stack gap={1.4} sx={{pb:2}}>
+      {!current&&tab==='inventory'&&imported&&<Alert severity="success" onClose={()=>setImported('')}>{imported}</Alert>}
+      {!current&&<>
+        <Stack direction="row" alignItems="center" gap={1}>
+          <TextField select size="small" value={car} slotProps={{select:{inputProps:{'aria-label':'Filter by car'}}}} onChange={e=>choose(e.target.value as typeof car)} sx={{minWidth:150}}>
+            <MenuItem value="crv">CR-V</MenuItem><MenuItem value="camry">Camry Hybrid</MenuItem><MenuItem value="both">Both cars</MenuItem>
+          </TextField>
+          <Button sx={{ml:'auto'}} startIcon={<Add/>} disabled={!active} onClick={()=>{setAdding(true);setCurrent({...fresh(tab==='shopping'?'shopping':'inventory',active!.vehicle.id),
+            ...tab!=='shopping'&&{state:tab==='tools'?'Tool':'Part',quantity:1,unit:'each'}});}}>
+            {addLabel}</Button>
+        </Stack>
+        <Segmented label="Show" value={tab} options={[{value:'inventory',label:'Parts'},{value:'tools',label:'Tools'},{value:'shopping',label:'Shopping list'}]} set={value=>{if(value)setTab(value);}}/>
+        {car!==data.vehicle.id&&<Message error={second.error}/>}
+      </>}
+      {current&&<EntryForm key={current.id} record={current} heading={adding?addLabel:undefined} sessions={data.sessions} cancel={closeEditor} done={async()=>{await updateStock();closeEditor();}}/>}
+      {!current&&active&&(tab==='shopping'?(records.length?<EntryList key={tab+car} data={active} sessions={[...data.sessions,...second.data?.sessions??[]]} records={records} edit={row=>{setAdding(false);setCurrent(row);}} refresh={updateStock}/>:<Empty title="Nothing to buy"/>):
+        <StockList key={tab+car} rows={records} data={data} other={second.data} both={car==='both'} edit={row=>{setAdding(false);setCurrent(row);}} refresh={updateStock} empty={tab==='tools'?'No tools':'No parts'}/>)}
     </Stack>
   </>;
 }
-export function HistoryView({data,open,refresh,initialFilter='service',initialHistorical=false}:{initialHistorical?:boolean;data:Overview;open:(row:Session)=>void;refresh:()=>Promise<unknown>;initialFilter?:string}){
+export function HistoryView({data,open,refresh,initialFilter='service',initialHistorical=false,visit,openVisit:show,closeVisit,editVisit}:{initialHistorical?:boolean;data:Overview;open:(row:Session)=>void;refresh:()=>Promise<unknown>;initialFilter?:string;
+  visit:string|null;openVisit:(id:string)=>void;closeVisit:()=>void;editVisit:(id:string)=>void}){
   const [historical,setHistorical]=useState(initialHistorical);
   const [record,setRecord]=useState<Entry|null>(null);
   const [resolving,setResolving]=useState(false);
   const [filter,setFilter]=useState(initialFilter);
   const [query,setQuery]=useState('');
-  const [page,setPage]=useState(0);
-  const pageSize=10;
-  if(historical)return <Planner data={data} open={open} refresh={refresh} historical cancel={()=>setHistorical(false)}/>;
+  const [shown,setShown]=useState(40);
+  const [searching,setSearching]=useState(false);
+  const [moreOpen,setMoreOpen]=useState(false);
+  const car=profiles[data.vehicle.id].short;
+  useChrome(record?{kind:'task',title:resolving?'Resolve finding':kinds[record.kind].title,subtitle:car,back:()=>setRecord(null)}:null);
+  const openVisit=(row:Session)=>{if(opensAsVisit(row))show(row.id);else open(row);};
+  // A record saved from Log work opens here, in the same visit view as imported visits.
+  if(visit)return <HistoryVisit data={data} id={visit} close={closeVisit} refresh={refresh} editRecord={()=>editVisit(visit)}/>;
   const search=query.trim().toLowerCase();
-  const sessions=data.sessions.filter(row=>row.status==='finished' && [row.work.date,row.work.code,row.work.notes,row.work.performedBy,...row.tasks.map(task=>task.procedure.title)].join(' ').toLowerCase().includes(search)).sort((a,b)=>b.work.date.localeCompare(a.work.date));
+  const matches=(...text:(string|null|undefined)[])=>!search||text.join(' ').toLowerCase().includes(search);
+  const sessions=data.sessions.filter(row=>row.status==='finished'&&matches(row.work.date,row.work.code,row.work.notes,row.work.performedBy,row.work.provider,...Object.values(row.work.taskProviders??{}),
+    visitSummary(row),...row.tasks.map(task=>task.procedure.title),...(row.work.provenance?.items.map(item=>item.text)??[])))
+    .sort((a,b)=>b.work.date.localeCompare(a.work.date)||b.updatedAt.localeCompare(a.updatedAt));
+  const administrative=data.imports.filter(row=>row.kind==='administrative'&&matches(row.eventDate,row.provider,...row.descriptions))
+    .sort((a,b)=>b.eventDate.localeCompare(a.eventDate));
   const records=data.entries.filter(row=>row.kind===filter&&[row.title,row.notes,row.date,row.state,row.position].join(' ').toLowerCase().includes(search));
+  const main=[['service','Visits'],['issue','Findings'],['tire-photos','Tire photos'],['wheel-components','Wheel parts']] as const;
+  const more:(readonly [EntryKind,string])[]=[['diagnostic','Diagnostics'],['replacement','Replacements'],['odometer','Odometer'],...(data.vehicle.id==='crv'?[['minder','Minder'] as const]:[])];
+  const moreChosen=more.find(([key])=>key===filter);
+  const pick=(key:string)=>{setFilter(key);setRecord(null);setQuery('');setShown(40);setMoreOpen(false);};
+  const fab=filter==='tire-photos'||filter==='wheel-components'?null:filter==='service'?'Log work':'Add '+kinds[filter as EntryKind].title.toLowerCase();
+  const chip=(key:string,label:string,on:boolean,onClick:()=>void,icon?:ReactNode)=><ButtonBase key={key} aria-pressed={on} onClick={onClick}
+    sx={theme=>({height:40,px:2,borderRadius:'20px',flex:'none',fontSize:15,fontWeight:on?650:550,border:1,gap:.5,
+      borderColor:on?'transparent':'divider',...(on?soft('primarySoft')(theme):{bgcolor:'background.paper'}),color:'text.primary'})}>{label}{icon}</ButtonBase>;
   return <>
-    <PageTitle title={resolving&&record?'Resolve finding':'Service history'}
-      action={!record&&filter!=='tire-photos'&&filter!=='wheel-components'&&<Button variant="contained" startIcon={<Add/>} onClick={()=>{setResolving(false);if(filter==='service')setHistorical(true);else setRecord(fresh(filter as EntryKind,data.vehicle.id));}}>{filter==='service'?'Log past work':'Add '+kinds[filter as EntryKind].title.toLowerCase()}</Button>}/>
-    <Stack gap={2.2}>
-      {!record&&<Stack direction={{xs:'column',sm:'row'}} gap={1.25}>
-        {(query||(filter==='service'?data.sessions.some(row=>row.status==='finished'):data.entries.some(row=>row.kind===filter)))&&<TextField label="Search history" value={query} onChange={e=>{setQuery(e.target.value);setPage(0);}} sx={{flex:1}}/>}
-        <TextField select label="Record type" value={filter} onChange={e=>{setFilter(e.target.value);setRecord(null);setQuery('');setPage(0);}} sx={{minWidth:190}}>
-          {[['service','Maintenance'],['tire-photos','Tire photos'],['wheel-components','Wheel component history'],['issue','Findings'],['diagnostic','Diagnostics'],['replacement','Replacements'],['odometer','Odometer'],...(data.vehicle.id==='crv'?[['minder','Maintenance Minder']]:[])].map(([key,title])=><MenuItem key={key} value={key}>{title}</MenuItem>)}
-        </TextField>
+    <ChromeActions><IconButton aria-label="Search history" aria-pressed={searching} onClick={()=>{if(searching)setQuery('');setSearching(!searching);}}>{searching?<Close/>:<Search/>}</IconButton></ChromeActions>
+    <Stack gap={1.5} sx={{pb:fab?10:2}}>
+      {!record&&<Stack direction="row" gap={1} role="group" aria-label="Show" sx={{overflowX:'auto',mx:{xs:-2,sm:0},px:{xs:2,sm:0},py:.5,scrollbarWidth:'none'}}>
+        {main.map(([key,label])=>chip(key,label,filter===key,()=>pick(key)))}
+        {chip('more',moreChosen?.[1]??'More',!!moreChosen,()=>setMoreOpen(true),<ExpandMore sx={{fontSize:18}}/>)}
       </Stack>}
+      {!record&&searching&&<TextField autoFocus label="Search history" value={query} onChange={e=>{setQuery(e.target.value);setShown(40);}}
+        slotProps={{input:{startAdornment:<InputAdornment position="start"><Search/></InputAdornment>}}}/>}
       {record&&<EntryForm resolving={resolving} record={record} sessions={data.sessions} key={record.id} cancel={()=>setRecord(null)} done={async()=>{await refresh();setRecord(null);}}/>}
-      {!record&&(data.sessions.some(row=>row.status==='finished')||data.entries.some(row=>row.kind==='odometer'))&&(filter==='service'||filter==='odometer')&&<Trends data={data}/>}
-      {!record&&(filter==='tire-photos'?<Panel><TirePhotoHistory sessions={data.sessions} refresh={refresh} open={open}/></Panel>:filter==='wheel-components'?<Panel><WheelComponentHistory sessions={data.sessions} refresh={refresh} open={open}/></Panel>:filter==='service'?(sessions.length?<Stack gap={1}>
-        {sessions.slice(page*pageSize,(page+1)*pageSize).map(row=><Panel key={row.id} padding={2}><Stack direction="row" gap={1.3} alignItems="center">
-          <Box flex={1} minWidth={0}><Typography fontWeight={780}>{row.work.code?`${row.work.code} service`:row.tasks.length===1?row.tasks[0].procedure.title:'Maintenance session'}</Typography>
-            <Typography variant="body2" color="text.secondary">{row.work.date} / {formatMiles(row.work.odometer)} / {row.work.performedBy}</Typography>
-          </Box>
-          <Chip size="small" label={`${row.tasks.length} task${row.tasks.length===1?'':'s'}`} variant="outlined" sx={{display:{xs:'none',sm:'inline-flex'}}}/>
-          <IconButton aria-label={'Open session from '+row.work.date} onClick={()=>open(row)}><ArrowForward/></IconButton>
-        </Stack></Panel>)}
-        {sessions.length>pageSize&&<Stack direction="row" justifyContent="space-between" alignItems="center"><Button disabled={page===0} onClick={()=>setPage(value=>Math.max(0,value-1))}>Newer</Button><Typography variant="body2" color="text.secondary">{page*pageSize+1}–{Math.min(sessions.length,(page+1)*pageSize)} of {sessions.length}</Typography><Button disabled={(page+1)*pageSize>=sessions.length} onClick={()=>setPage(value=>value+1)}>Older</Button></Stack>}
-      </Stack>:<Empty title={query?'No matches':'No service history yet'} action={query&&<Button onClick={()=>setQuery('')}>Clear search</Button>}/>):
+      {!record&&(filter==='tire-photos'?<TirePhotoHistory sessions={data.sessions} refresh={refresh} open={open}/>:filter==='wheel-components'?<WheelComponentHistory sessions={data.sessions} refresh={refresh} open={open}/>:filter==='service'?<>
+        <DashboardPhotos data={data}/>
+        {sessions.length?<VisitTimeline rows={sessions.slice(0,shown)} onOpen={openVisit}/>:!administrative.length&&<Empty title={query?'No matches':'No service history yet'} action={query&&<Button onClick={()=>setQuery('')}>Clear search</Button>}/>}
+        {sessions.length>shown&&<Button onClick={()=>setShown(value=>value+40)} sx={{alignSelf:'center'}}>Show older visits</Button>}
+        <RemovedVisits data={data} refresh={refresh}/>
+        <AdministrativeHistory key={search?'search':'all'} rows={administrative} defaultExpanded={!!search}/>
+      </>:
       records.length?<EntryList key={filter+'-'+query} data={data} open={open} records={records} edit={(row,resolve=false)=>{setResolving(resolve);setRecord(row);window.scrollTo({top:0});}} refresh={refresh}/>:<Empty title={query?'No matches':filter==='issue'?'No findings yet':`No ${kinds[filter as EntryKind].title.toLowerCase()} entries yet`} action={query&&<Button onClick={()=>setQuery('')}>Clear search</Button>}/>)}
+      {!record&&!search&&(data.sessions.some(row=>row.status==='finished')||data.entries.some(row=>row.kind==='odometer'))&&(filter==='service'||filter==='odometer')&&<Trends data={data}/>}
     </Stack>
+    {!record&&fab&&<Fab variant="extended" color="primary" onClick={()=>{setResolving(false);if(filter==='service')setHistorical(true);else setRecord(fresh(filter as EntryKind,data.vehicle.id));}}
+      sx={{position:'fixed',right:{xs:16,md:32},bottom:'calc(var(--garage-slot, 72px) + 16px)',height:56,px:2.5,borderRadius:'16px',textTransform:'none',fontSize:16,fontWeight:650,gap:1,zIndex:6}}>
+      <Add/>{fab}</Fab>}
+    <LogWorkSheet open={historical} close={()=>setHistorical(false)} data={data} refresh={refresh} saved={openVisit}/>
+    <Sheet name="history-more" open={moreOpen} close={()=>setMoreOpen(false)} title="Show">
+      <Stack>{more.map(([key,label])=><ButtonBase key={key} onClick={()=>pick(key)} aria-pressed={filter===key}
+        sx={{minHeight:52,justifyContent:'flex-start',fontSize:17,fontWeight:filter===key?700:500,borderBottom:1,borderColor:'divider'}}>{label}</ButtonBase>)}</Stack>
+    </Sheet>
   </>;
 }

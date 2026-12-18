@@ -1,9 +1,10 @@
 'use client';
 import { useId } from 'react';
-import { Box, Button, Typography } from '@mui/material';
+import { Box, Button, ButtonBase, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import type { VehicleId } from '../domain/model';
 import { cornerNames, corners, type Corner } from '../domain/rotation';
+import {soft} from './theme';
 
 type Props={
   vehicle:VehicleId; active?:Corner; onPick?:(c:Corner)=>void;
@@ -15,7 +16,9 @@ export function WheelMap({vehicle,active,onPick,statuses,route,movement,disabled
   const marker=useId();
   const sedan=vehicle==='camry';
   const routes=route?(movement?[movement]:corners):[];
-  return <Box sx={theme=>({position:'relative',aspectRatio:'320 / 205',mx:'auto',width:'100%',maxWidth:466,
+  const mapDescription=routes.map(from=>`${cornerNames[from]} to ${cornerNames[route![from]].toLowerCase()}`).join(', ');
+  return <Box role="group" aria-label={routes.length?'Rotation pattern':'Wheel positions'} aria-description={mapDescription||undefined}
+    sx={theme=>({position:'relative',aspectRatio:'320 / 205',mx:'auto',width:'100%',maxWidth:466,
     borderRadius:3,overflow:'hidden',bgcolor:alpha(theme.palette.primary.main,.055),
     backgroundImage:`radial-gradient(${alpha(theme.palette.primary.main,.18)} 1px, transparent 1px)`,backgroundSize:'13px 13px'})}>
     <Typography variant="caption" aria-hidden sx={{position:'absolute',top:5,left:'50%',transform:'translateX(-50%)',fontWeight:800,letterSpacing:1.7,color:'text.secondary'}}>FRONT</Typography>
@@ -47,10 +50,41 @@ export function WheelMap({vehicle,active,onPick,statuses,route,movement,disabled
       const [x,y]=points[c], status=statuses?.[c];
       const position={position:'absolute' as const,left:x/3.2+'%',top:y/2.05+'%',transform:'translate(-50%, -50%)',width:{xs:84,sm:105},height:48,
         display:'flex',flexDirection:'column' as const,justifyContent:'center',gap:.25,px:.25,lineHeight:1.12,whiteSpace:'nowrap' as const,fontWeight:750,textAlign:'center' as const};
+      const label=<><span>{cornerNames[c]}</span>{status&&<Typography component="span" sx={{fontSize:10,lineHeight:1,fontWeight:650,whiteSpace:'normal'}}>{status}</Typography>}</>;
       return onPick?<Button key={c} disabled={disabledCorners?.includes(c)} onClick={()=>onPick(c)} aria-label={cornerNames[c]+(status?', '+status:'')} aria-pressed={c===active}
         variant={c===active?'contained':'outlined'} sx={{...position,bgcolor:c===active?'primary.main':'background.paper',borderColor:'primary.main',fontSize:13}}>
-        <span>{cornerNames[c]}</span>{status&&<Typography component="span" sx={{fontSize:10,lineHeight:1,fontWeight:650}}>{status}</Typography>}
-      </Button>:<Box key={c} sx={{...position,backgroundColor:'background.paper',border:1,borderColor:'divider',borderRadius:1.5,fontSize:13}}>{cornerNames[c]}</Box>;
+        {label}
+      </Button>:<Box key={c} sx={{...position,backgroundColor:'background.paper',border:1,borderColor:'divider',borderRadius:1.5,fontSize:13}}>{label}</Box>;
+    })}
+  </Box>;
+}
+
+export type CornerTone='ok'|'warn'|'error'|'muted';
+/**
+ * The phone corner strip (UI overhaul §4.6, mockup frame 10): four tappable corners around a car outline. Each shows the
+ * corner's result once recorded, "—" while untouched, and the corner being worked on is highlighted.
+ */
+export function CornerStrip({active,onPick,states,disabledCorners}:{active?:Corner;onPick?:(corner:Corner)=>void;
+  states:Partial<Record<Corner,{text:string;tone:CornerTone}>>;disabledCorners?:Corner[]}){
+  const place:Record<Corner,{gridColumn:number;gridRow:number}>={LF:{gridColumn:1,gridRow:1},RF:{gridColumn:3,gridRow:1},LR:{gridColumn:1,gridRow:2},RR:{gridColumn:3,gridRow:2}};
+  const color={ok:'primary.main',warn:'warning.main',error:'error.main',muted:'text.secondary'} as const;
+  return <Box role="group" aria-label="Wheel positions" sx={{display:'grid',gridTemplateColumns:'1fr 64px 1fr',gridTemplateRows:'48px 48px',gap:'6px',pt:1.5}}>
+    <Box aria-hidden sx={theme=>({gridColumn:2,gridRow:'1 / 3',border:'1.5px solid',...soft('fieldLine','borderColor')(theme),
+      borderRadius:'22px 22px 14px 14px',display:'flex',justifyContent:'center',pt:.75})}>
+      <Typography component="span" sx={{fontSize:10,fontWeight:700,letterSpacing:'.08em',color:'text.secondary'}}>FRONT</Typography>
+    </Box>
+    {corners.map(corner=>{
+      const now=corner===active,state=states[corner];
+      const text=now?'Now':state?.text??'—';
+      return <ButtonBase key={corner} disabled={disabledCorners?.includes(corner)||!onPick} onClick={()=>onPick?.(corner)}
+        aria-pressed={now} aria-label={`${cornerNames[corner]}, ${now?'current':state?.text??'not recorded'}`}
+        sx={theme=>({...place[corner],borderRadius:'12px',px:1.5,flexDirection:'column',alignItems:'flex-start',justifyContent:'center',textAlign:'left',
+          border:now?2:1,borderColor:now?'primary.main':'divider',...(now?soft('primarySoft')(theme):{bgcolor:'background.paper'}),
+          '&.Mui-disabled':{opacity:.45}})}>
+        <Typography component="span" sx={{fontSize:14,fontWeight:650,lineHeight:1.25}}>{cornerNames[corner]}</Typography>
+        <Typography component="span" sx={{fontSize:12.5,lineHeight:1.25,fontWeight:now||state&&state.tone!=='muted'?700:400,
+          color:now?'primary.main':state?color[state.tone]:'text.secondary'}}>{text}</Typography>
+      </ButtonBase>;
     })}
   </Box>;
 }

@@ -1,0 +1,135 @@
+{
+  "label": "Recommended",
+  "note": "Owner-requested app policy for routine care checks between scheduled services. These are not manufacturer intervals. Edit freely. A task counts as done when any finished record completed it (guided, recorded, shop or imported).",
+  "decidedBy": "owner request 2026-12-02 (care checks; intervals chosen by the lead agent); owner schedule 2026-12-12 (serviceRoutine)",
+  "serviceRoutine": {
+    "note": "The owner's own replacement schedule for both cars (2026-12-12). It replaces the factory schedule for these tasks; Honda Maintenance Minder reminders still apply.",
+    "oilMiles": 3000,
+    "intervals": [
+      {
+        "id": "cabin-filter",
+      "title": "Cabin air filter",
+        "tasks": {
+          "camry": [
+            "cabin-filter"
+          ],
+          "crv": [
+            "cabin-filter"
+          ]
+        },
+        "miles": 10000
+      },
+      {
+        "id": "engine-filter",
+      "title": "Engine air filter",
+        "tasks": {
+          "camry": [
+            "engine-filter"
+          ],
+          "crv": [
+            "engine-filter"
+          ]
+        },
+        "miles": 15000
+      },
+      {
+        "id": "coolant",
+      "title": "Engine coolant",
+        "tasks": {
+          "camry": [
+            "engine-coolant"
+          ],
+          "crv": [
+            "coolant-drain-fill",
+            "engine-coolant"
+          ]
+        },
+        "miles": 30000
+      },
+      {
+        "id": "brake-fluid",
+      "title": "Brake fluid",
+        "tasks": {
+          "camry": [
+            "brake-fluid"
+          ],
+          "crv": [
+            "brake-fluid"
+          ]
+        },
+        "miles": 30000
+      },
+      {
+        "id": "transmission",
+      "title": "Transmission fluid",
+        "tasks": {
+          "camry": [
+            "transaxle"
+          ],
+          "crv": [
+            "cvt"
+          ]
+        },
+        "miles": 30000
+      }
+    ]
+  },
+  "items": [
+    {
+      "task": "air-check",
+      "title": "Check engine air filter",
+      "everyMiles": 3000,
+      "everyMonths": 0,
+      "why": "Check the filter between replacements.",
+      "research": "Owner inspection interval, 2026-12-18."
+    },
+    {
+      "task": "cabin-check",
+      "title": "Check cabin air filter",
+      "everyMiles": 3000,
+      "everyMonths": 0,
+      "why": "Check the filter between replacements.",
+      "research": "Owner inspection interval, 2026-12-18."
+    },
+    {
+      "task": "tires",
+      "title": "Check tire pressure and tread",
+      "everyMiles": 1500,
+      "everyMonths": 1,
+      "why": "Pressure drifts with temperature; low pressure wears tires and hurts handling.",
+      "research": "Honda owner's manual: gauge pressure monthly (H-OM p596). Toyota owner guidance lists tire pressure as ongoing owner care."
+    },
+    {
+      "task": "fluids",
+      "title": "Check fluid levels",
+      "everyMiles": 3000,
+      "everyMonths": 3,
+      "why": "Catches a leak or low oil early, before it becomes a repair.",
+      "research": "Honda: check oil at every refuel (H-OM p578). Toyota: fluid levels are ongoing owner care (guide p39)."
+    },
+    {
+      "task": "wipers",
+      "title": "Inspect wipers and washer fluid",
+      "everyMiles": 6000,
+      "everyMonths": 6,
+      "why": "Worn blades streak and chatter; washer fluid runs out.",
+      "research": "Honda: inspect wipers at least every six months (H-OM p566)."
+    },
+    {
+      "task": "lights",
+      "title": "Check exterior lights",
+      "everyMiles": 6000,
+      "everyMonths": 6,
+      "why": "A failed brake or turn lamp is easy to miss from the driver's seat.",
+      "research": "Honda: check exterior lights monthly (H-OM p566)."
+    },
+    {
+      "task": "battery",
+      "title": "Inspect and test the 12 V battery",
+      "everyMiles": 10000,
+      "everyMonths": 12,
+      "why": "Corroded terminals and an aging battery cause no-start problems; a yearly test spots decline.",
+      "research": "Honda: check terminal corrosion monthly (H-OM p605)."
+    }
+  ]
+}

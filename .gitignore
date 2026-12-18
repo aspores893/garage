@@ -15,3 +15,40 @@ local-manuals/
 
 # References cached locally for private review
 public/guide/local-wheel/
+
+# Private owner history import files (real personal records)
+private-data/
+.next-*/
+
+# Guided-maintenance reference photos cached locally for private review (iFixit CC BY-NC-SA; see src/content/guided-photo-assets.json)
+public/guide/local-guided/
+
+# Owner-supplied private research archive; selected derivatives live in the guided cache
+/research for garage.zip
+/transmission.zip
+/differential.zip
+/transmission-crv.zip
+/differential-crv.zip
+/hybrid coolant set (both).zip
+/Photos-1-001.zip
+
+# UI mockup renders embed locally cached reference photos (never committed); font cache for the renderer
+docs/ui-mockups/renders/
+docs/ui-mockups/renders-r2/
+docs/ui-mockups/renders-r3/
+docs/ui-mockups/.cache/
+# Manufacturer manual PDFs cached for private use (never committed or redistributed)
+public/guide/local-manuals/
+# Owner-supplied full videos and the step clips cut from them (private, never committed)
+local-videos/
+public/guide/local-video/
+
+# UI baseline screenshots include cached reference photos
+evidence/ui-baseline/
+evidence/ui-progress/
+
+# Owner-supplied dealer paperwork (personal data)
+/SCAN*.PDF
+
+# Python bytecode from skill scripts
+__pycache__/

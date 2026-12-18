@@ -1,351 +1,248 @@
 'use client';
-import { Fragment,useMemo,useState } from 'react';
+import { useEffect,useMemo,useState,type ReactNode } from 'react';
 import { useMutation } from '@tanstack/react-query';
-import { Add,ArrowForward,OpenInNew,PrintOutlined,ShoppingCartOutlined } from '@mui/icons-material';
-import { Accordion,AccordionDetails,AccordionSummary,Alert,Box,Button,Checkbox,Chip,MenuItem,Paper,Stack,TextField,Typography } from '@mui/material';
-import { ExpandMore } from '@mui/icons-material';
-import { catalog,customProcedure,multipoint } from '../content/catalog';
+import { Add,CheckCircle,ChevronRight,Close,EditNoteOutlined,ExpandMore,OpenInNew,PhotoCameraOutlined,RadioButtonUnchecked,Search } from '@mui/icons-material';
+import { Accordion,AccordionDetails,AccordionSummary,Autocomplete,Box,Button,ButtonBase,Dialog,DialogActions,DialogContent,DialogTitle,IconButton,InputAdornment,MenuItem,Stack,TextField,Typography,useMediaQuery } from '@mui/material';
+import { useTheme } from '@mui/material/styles';
+import { catalog,customProcedure,pickable } from '../content/catalog';
 import { sources } from '../content/sources';
-import photoCredits from '../content/photo-credits.json';
+import { owner,rendered } from '../content/manual-pages';
+import { SourceRow } from './manual-page';
 import { fieldGuide } from '../content/field-guide';
-import {ServiceFitments} from './setup';
-import {supplyKey} from '../domain/supplies';
-import { preparation,phase } from '../domain/preparation';
-import { localDate,profiles,type Procedure,type Session,type TaskSnapshot,type VehicleId,work } from '../domain/model';
-import { resumeStep } from '../domain/walkthrough';
-import { arrange,parseMinder,planHonda,planToyota,scheduledToyotaPages,toyotaMilestone } from '../domain/schedule';
+import { localDate,servicePhotoStep,type Photo,type Procedure,type Session,type VehicleId,work } from '../domain/model';
 import { type Overview,request } from './api';
-import { Empty,Message,NumberField,PageTitle,Panel } from './common';
-import {cornerNames,corners,documentedTireMove,type Corner} from '../domain/rotation';
-import type { Intent } from './dashboard';
+import { DateBox,Empty,LinkRow,Message,ReadingField } from './common';
+import { CaptureInput } from './photos';
+import { Sheet,SheetActions } from './sheet';
+import { soft } from './theme';
+import { cornerNames,corners,documentedTireMove,type Corner,type InstalledSetup } from '../domain/rotation';
+import { QuickReferenceSheet } from './quick-reference';
+import { groupNeeds,shortDate,useNeeds,useRefreshPlanning } from './needs';
+import { ProcedureSteps } from './maintenance-visuals';
 
-export function GuideVisuals({vehicle,item,compact=false,scope='all'}:{vehicle:VehicleId;item:Procedure;compact?:boolean;scope?:'all'|'figure'|'photos'}){
+/** Owner-facing wording of a procedure's skill level: shop work is a suggestion, never a requirement. */
+export function GuideManual({vehicle,item}:{vehicle:VehicleId;item:Procedure}){
   const guide=fieldGuide(vehicle,item);
-  const photos=guide.photos.map(([id,caption])=>({caption,credit:photoCredits.find(row=>row.id===id)})).filter(row=>row.credit);
-  const showFigure=scope!=='photos'&&!!guide.figure;
-  const showPhotos=scope!=='figure'&&photos.length>0;
-  if(!showFigure&&!showPhotos&&!(scope==='all'&&guide.url))return null;
-  const vehicleFigure=['crv-bay','camry-bay','rear-intake','battery-trunk'].includes(guide.figure??'');
-  return <Stack gap={1}>
-    {showFigure&&<Box component="figure" sx={{m:0}}>
-      <Box component="img" src={`/guide/${guide.figure}.svg`} alt={guide.figure==='tread'?'Measure the inner, center and outer main grooves with a tread gauge.':guide.figure==='pad'?'Measure pad lining separately from the backing plate.':guide.figure==='boot'?'Rubber folds and clamps at each end of the CV boot.':`${vehicleFigure?profiles[vehicle].short+' ':''}${item.title}. ${vehicleFigure?'Component location':'Component diagram'}.`} sx={{display:'block',width:'100%',maxHeight:compact?182:265,objectFit:'contain',bgcolor:'#edf4f2',borderRadius:1}}/>
-      <Typography component="figcaption" variant="caption" color="text.secondary" mt={.35}>{vehicleFigure?'Original vehicle diagram':'Original component diagram'}</Typography>
-    </Box>}
-    {showPhotos&&<Box>
-      <Typography variant="body2" fontWeight={700}>Reference photos <Typography component="span" variant="caption" color="text.secondary">from other vehicles</Typography></Typography>
-      <Box sx={{display:'grid',gridTemplateColumns:photos.length===1?'1fr':'repeat(2,minmax(0,1fr))',gap:1,mt:.5}}>
-        {photos.map(({caption,credit})=><Box component="figure" key={credit!.id} sx={{minWidth:0,m:0}}>
-          <Box component="img" src={`/guide/${credit!.id}.webp`} alt="" loading="lazy" sx={{display:'block',width:'100%',height:compact?112:150,objectFit:'contain',bgcolor:'action.hover',borderRadius:1}}/>
-          <Typography component="figcaption" variant="caption" display="block" mt={.4}>{caption}</Typography>
-        </Box>)}
-      </Box>
-      <Box component="details" sx={{mt:.5,fontSize:13,'& summary':{cursor:'pointer',py:1,color:'text.secondary'}}}><summary>Photo credits</summary>
-        {photos.map(({credit})=><Typography key={credit!.id} component="p" variant="caption" mb={1}><a href={credit!.source} target="_blank" rel="noreferrer">{credit!.title}</a> by {credit!.author}. {credit!.licenseUrl?<a href={credit!.licenseUrl} target="_blank" rel="noreferrer">{credit!.license}</a>:credit!.license}. {credit!.changes}.</Typography>)}
-      </Box>
-    </Box>}
-    {scope==='all'&&guide.url&&<Button href={guide.url} target="_blank" rel="noreferrer" size="small" endIcon={<OpenInNew/>} sx={{alignSelf:'start'}}>Owner’s manual, p. {guide.page}</Button>}
-  </Stack>;
+  const citation=guide.page?{doc:owner(vehicle),page:guide.page}:null;
+  if(citation&&rendered(citation))return <SourceRow citation={citation}/>;
+  return guide.url?<Button href={guide.url} target="_blank" rel="noreferrer" size="small" endIcon={<OpenInNew/>} sx={{alignSelf:'start'}}>Owner’s manual, p. {guide.page}</Button>:null;
 }
 export function ProcedureDetails({item,vehicle,working=false,includeSpecs=true}:{item:Procedure;vehicle:VehicleId;working?:boolean;includeSpecs?:boolean}){
   const guide=fieldGuide(vehicle,item);
   const description=item.description!==item.title&&!item.steps.some(step=>step.instruction===item.description);
-  return <Stack gap={1.4}>
-    {!working&&<>
-      {guide.cues?<Typography>{guide.cues[0]}</Typography>:description&&<Typography>{item.description}</Typography>}
-      <GuideVisuals vehicle={vehicle} item={item}/>
-      {guide.cues&&<Box><Typography variant="body2"><strong>Normal </strong>{guide.cues[1]}</Typography><Typography variant="body2" mt={.5}><strong>Watch for </strong>{guide.cues[2]}</Typography></Box>}
-    </>}
-    {item.skill==='Factory procedure needed'&&<Typography variant="body2" color="warning.main">Confirm the factory procedure for your vehicle before starting.</Typography>}
-    {!!item.prep.length&&<Box><Typography fontWeight={750}>Before you start</Typography>{item.prep.map(text=><Typography variant="body2" key={text}>{text}</Typography>)}</Box>}
+  const stepConditions=item.steps.some(step=>step.guide?.normal||step.guide?.trouble);
+  const prep=<Stack gap={.5}>
+    {!!item.prep.length&&<Stack gap={.45}>{item.prep.map(text=><Typography variant="body2" key={text}>{text}</Typography>)}</Stack>}
     {!!item.tools.length&&<Typography variant="body2"><strong>Tools </strong>{item.tools.join(', ')}</Typography>}
     {!!item.supplies.length&&<Typography variant="body2"><strong>Supplies </strong>{item.supplies.join(', ')}</Typography>}
-    {!working&&<Box component="ol" sx={{m:0,pl:2.5}}>{item.steps.map(step=><Box key={step.id} component="li" mb={.75}><Typography variant="body2" fontWeight={700}>{step.label}</Typography><Typography variant="body2">{step.instruction}</Typography></Box>)}</Box>}
+  </Stack>;
+  const hasPrep=item.prep.length+item.tools.length+item.supplies.length>0;
+  return <Stack gap={1.4}>
+    {!working&&description&&!guide.cues&&<Typography>{item.description}</Typography>}
+    {hasPrep&&(working?prep:<Box component="details" sx={{'& summary':{minHeight:48,py:1.25,fontWeight:700,cursor:'pointer'}}}>
+      <summary>Before you start</summary>{prep}
+    </Box>)}
+    {!working&&<ProcedureSteps item={item} vehicle={vehicle}/>}
+    {!working&&guide.cues&&!stepConditions&&<Box>
+      <Typography variant="body2">{guide.cues[0]}</Typography>
+      <Typography variant="body2" mt={.5}><strong>Normal </strong>{guide.cues[1]}</Typography>
+      <Typography variant="body2" mt={.5}><strong>Watch for </strong>{guide.cues[2]}</Typography>
+    </Box>}
+    {!working&&<GuideManual vehicle={vehicle} item={item}/>}
     {includeSpecs&&item.specs.map(spec=><Box key={spec.text}><Typography variant="body2">{spec.text}</Typography><Typography component="a" href={sources[spec.source].url} target="_blank" rel="noreferrer" color="primary.main" variant="caption">{spec.section}</Typography></Box>)}
     <Typography variant="body2"><strong>When to stop </strong>{item.stop}</Typography>
     {item.final!=='Record what you observed, any inaccessible areas, and the follow-up you plan.'&&<Typography variant="body2"><strong>Final check </strong>{item.final}</Typography>}
     {item.disposal!=='No consumables expected.'&&<Typography variant="body2"><strong>Disposal </strong>{item.disposal}</Typography>}
-    {!!item.sources.length&&<Box component="details" sx={{'& summary':{py:1,cursor:'pointer'}}}><summary>Service references</summary>{item.sources.map(key=><Typography key={key} component="a" display="block" href={sources[key].url} target="_blank" rel="noreferrer" color="primary.main" variant="body2">{sources[key].title}</Typography>)}</Box>}
+    {!!item.sources.length&&<Box component="details" sx={{'& summary':{py:1,cursor:'pointer'}}}><summary>Manuals</summary>{item.sources.map(key=><Typography key={key} component="a" display="block" href={sources[key].url} target="_blank" rel="noreferrer" color="primary.main" variant="body2">{sources[key].title}</Typography>)}</Box>}
   </Stack>;
 }
-const draftTasks=(ids:string[],vehicle:VehicleId,reason:string,milestone:number|null=null)=>ids.map(id=>({procedure:catalog[vehicle][id],reason,milestone}));
-const minderMeaning:Record<string,string>={A:'engine oil',B:'Oil and filter change, plus inspections','1':'Tire rotation','2':'air filters and drive belt','3':'CVT fluid','4':'spark plugs and valve clearance','5':'engine coolant','6':'AWD rear differential fluid','7':'Brake fluid'};
-type PlannedTask=TaskSnapshot & {status?:string;date?:string|null};
-export function Planner({data,open,refresh,historical=false,cancel,intent='schedule'}:{data:Overview;open:(session:Session)=>void;refresh:()=>Promise<unknown>;historical?:boolean;cancel?:()=>void;intent?:Intent}){
-  const {vehicle,sessions,entries}=data;
-  const [code,setCode]=useState('');
-  const [oil,setOil]=useState<number|null>(null);
+/** Search the vehicle's task catalog; Enter on text with no match adds it as the owner's own task. */
+export function TaskSearch({vid,label,pick}:{vid:VehicleId;label:string;pick:(procedure:Procedure)=>void}){
+  const [input,setInput]=useState('');
+  const options=useMemo(()=>pickable(vid).sort((a,b)=>a.title.localeCompare(b.title)),[vid]);
+  const own=input.trim().slice(0,160);
+  const commit=(choice:Procedure|string|null)=>{
+    if(!choice)return;
+    if(typeof choice==='string'){if(own)pick(customProcedure('custom-'+crypto.randomUUID(),own));}
+    else pick(choice);
+    setInput('');
+  };
+  const matches=(option:Procedure,text:string)=>{
+    const terms=text.toLowerCase().split(/\s+/).filter(Boolean);
+    return terms.every(term=>(option.title+' '+option.description).toLowerCase().includes(term));
+  };
+  return <Box>
+    <Autocomplete freeSolo options={options} value={null} inputValue={input} onInputChange={(_,text,reason)=>{if(reason!=='reset')setInput(text);}} blurOnSelect
+      getOptionLabel={option=>typeof option==='string'?option:option.title} onChange={(_,choice)=>commit(choice)}
+      filterOptions={(list,state)=>list.filter(option=>matches(option,state.inputValue))}
+      renderInput={params=><TextField {...params} label={label} placeholder="Spark plugs, wiper blades…"/>}/>
+    {own&&!options.some(option=>matches(option,own))&&<Button size="small" onClick={()=>commit(own)} sx={{mt:.5}}>Add “{own}” as your own task</Button>}
+  </Box>;
+}
+/** Log work (mockup r2 10), a sheet over Home or History. */
+export function LogWorkSheet({open,close,data,refresh,saved}:{open:boolean;close:()=>void;data:Overview;refresh:()=>Promise<unknown>;
+  /** After saving: open the new record (History), or nothing (Home). */saved?:(row:Session)=>void}){
+  return <Sheet name="log-work" open={open} close={close} title="Log work">
+    {open&&<LogWork data={data} refresh={refresh} done={row=>{close();saved?.(row);}}/>}
+  </Sheet>;
+}
+const services=['replace','service','clean'];
+/**
+ * Work that is already done (DIY or shop): one finished record, no walkthrough. Every checked task counts as performed;
+ * inspection results stay "not documented" (the record never establishes a condition).
+ */
+function LogWork({data,refresh,done}:{data:Overview;refresh:()=>Promise<unknown>;done:(row:Session)=>void}){
+  const {vehicle}=data,vid=vehicle.id;
+  const needs=useNeeds(vid);
+  const refreshPlanning=useRefreshPlanning(vid);
   const [date,setDate]=useState(localDate());
-  const [miles,setMiles]=useState<number|null>(historical?null:vehicle.odometer);
-  const [performedBy,setPerformedBy]=useState<'DIY'|'Dealership'|'Independent shop'|'Other'>('DIY');
-  const [taskId,setTaskId]=useState('');
-  const [custom,setCustom]=useState('');
-  const currentMilestone=Math.max(5000,Math.floor((vehicle.odometer??profiles.camry.approximate)/5000)*5000);
-  const wheelArea=intent==='wheel-area'&&!historical;
-  const quick=intent==='oil'||intent==='rotate'||wheelArea;
-  const [shopReport,setShopReport]=useState(false);
-  const [reportReference,setReportReference]=useState('');
+  const [miles,setMiles]=useState<number|null>(null);
+  const [notes,setNotes]=useState('');
+  const [noting,setNoting]=useState(false);
+  const [tasks,setTasks]=useState<Procedure[]>([]);
+  const [more,setMore]=useState(false);
+  const [photos,setPhotos]=useState<{id:string;file:File;url:string}[]>([]);
   const [documentMoves,setDocumentMoves]=useState(false);
   const [destinations,setDestinations]=useState<Partial<Record<Corner,Corner>>>({});
   const [moveReference,setMoveReference]=useState('');
-  const initialSource=intent==='inspection'?'inspection':intent==='milestone'?'milestone':'recommended';
-  const initialTasks=()=>{
-    if(wheelArea)return arrange(draftTasks(['tires','brake-visual'],vehicle.id,'Wheel-area inspection'));
-    if(intent==='inspection')return arrange(draftTasks(multipoint(vehicle.id),vehicle.id,'Owner multipoint inspection'));
-    if(intent==='oil')return arrange(draftTasks(['oil-filter'],vehicle.id,'Routine oil and filter service'));
-    if(intent==='rotate')return draftTasks(['rotate'],vehicle.id,'Owner selected tire rotation');
-    if(intent==='milestone'&&vehicle.id==='camry'){
-      const row=toyotaMilestone(currentMilestone,vehicle.flags);
-      return arrange(draftTasks(row.tasks,'camry',`Toyota ${currentMilestone.toLocaleString('en-US')} mi / ${row.months} months`,currentMilestone));
-    }
-    return null;
-  };
-  const [choice,setChoice]=useState<PlannedTask[]|null>(initialTasks);
-  const [error,setError]=useState<unknown>();
-  const [startId]=useState(()=>crypto.randomUUID());
-  const [source,setSource]=useState<'recommended'|'inspection'|'milestone'>(initialSource);
-  const [milestone,setMilestone]=useState(currentMilestone);
-  const recentMinder=entries.filter(row=>row.kind==='minder').sort((a,b)=>b.date.localeCompare(a.date))[0];
-  const validCode=(()=>{try{parseMinder(code);return code;}catch{return '';}})();
-  const plan=historical?[]:vehicle.id==='camry'?planToyota(vehicle,sessions,date):planHonda(vehicle,sessions,date,validCode);
-  const parsedMinder=validCode?parseMinder(validCode):[];
-  const deferred=[...new Map(sessions.flatMap(row=>row.tasks.filter(task=>row.work.taskStates[task.procedure.id]==='deferred').map(task=>[task.procedure.id,task.procedure.title] as const))).values()];
-  const selected=useMemo(()=>choice??[],[choice]);
-  const canDocument=historical&&selected.some(row=>row.procedure.id==='rotate');
-  const tireMove=canDocument&&documentMoves?documentedTireMove.safeParse({destinations,reference:moveReference}):null;
+  const [id]=useState(()=>crypto.randomUUID());
+  const [created,setCreated]=useState<Session|null>(null);
+  useEffect(()=>()=>{for(const photo of photos)URL.revokeObjectURL(photo.url);},[photos]);
+  const last=data.readings[0];
+  // What is due now, services first: the first four as rows, the rest one tap away with search.
+  const due=useMemo(()=>{
+    const ids=[...new Set(groupNeeds(needs.data?.items??[]).doNow.flatMap(item=>item.taskId?[item.taskId]:[]))];
+    const rows=ids.map(task=>catalog[vid][task]).filter((item):item is Procedure=>!!item);
+    return [...rows.filter(item=>services.includes(item.action)),...rows.filter(item=>!services.includes(item.action))];
+  },[needs.data,vid]);
+  const has=(task:string)=>tasks.some(item=>item.id===task);
+  const toggle=(item:Procedure)=>setTasks(current=>current.some(row=>row.id===item.id)?current.filter(row=>row.id!==item.id):[...current,item]);
+  const shown=more?due:due.slice(0,4);
+  const picked=tasks.filter(item=>!shown.includes(item));
+  const tireMove=has('rotate')&&documentMoves?documentedTireMove.safeParse({destinations,reference:moveReference}):null;
   const create=useMutation({mutationFn:async()=>{
-    const record=work.parse({date,odometer:miles,performedBy:shopReport&&performedBy!=='Dealership'?'Independent shop':performedBy,
-      code:code.trim(),oilLife:oil,...(shopReport&&{wheelAccess:'shop-report',wheelReport:reportReference}),
-      ...(tireMove?.success&&{tireMove:tireMove.data})});
-    return request<Session>(`vehicle/${vehicle.id}/sessions`,'POST',{id:startId,historical,work:record,
-      tasks:selected.map(({procedure,reason,milestone})=>({id:procedure.id,title:procedure.title,reason,milestone}))});
-  },onSuccess:row=>{void refresh();open(row);}});
-  const materials=useMemo(()=>shopReport?[]:preparation(vehicle.id,selected,entries,data.equipment,data.setup),
-    [vehicle.id,selected,entries,data.equipment,data.setup,shopReport]);
-  const groups=useMemo(()=>selected.reduce((map,row)=>{
-    const key=phase(row.procedure);map.set(key,[...(map.get(key)??[]),row]);return map;
-  },new Map<string,PlannedTask[]>()),[selected]);
-  const estimatedTasks=selected.filter(row=>row.procedure.minutes).length;
-  const time=selected.reduce((sum,{procedure})=>procedure.minutes?[sum[0]+procedure.minutes[0],sum[1]+procedure.minutes[1]]:sum,[0,0]);
-  const fitmentChoices=materials.flatMap(item=>{
-    const key=supplyKey.safeParse(item.key);
-    return key.success&&(item.kind==='part'||item.kind==='fluid'&&!!item.stockFitment)?[key.data]:[];
-  });
-  const [fitmentOpen,setFitmentOpen]=useState(false);
-  const missing=materials.some(item=>item.toBuy>0);
-  const shop=useMutation({mutationFn:()=>request<{added:number}>(`vehicle/${vehicle.id}/preparation-shopping`,'POST',
-    {tasks:selected.map(row=>row.procedure.id).filter(id=>!!catalog[vehicle.id][id])}),onSuccess:refresh});
-  const mutate=(row:PlannedTask)=>setChoice(previous=>previous?.some(item=>item.procedure.id===row.procedure.id)?previous.filter(item=>item.procedure.id!==row.procedure.id):arrange([...(previous??[]),row]));
-  const selectInterval=(miles:number)=>{
-    setSource('milestone');setMilestone(miles);
-    const row=toyotaMilestone(miles,vehicle.flags);
-    setChoice(arrange(draftTasks(row.tasks,'camry',`Toyota ${miles.toLocaleString('en-US')} mi / ${row.months} months`,miles)));
-  };
-  const selectRecommended=()=>{
-    try {
-      setError(null);
-      if(source==='inspection')setChoice(arrange(draftTasks(multipoint(vehicle.id),vehicle.id,'Owner multipoint inspection')));
-      else if(source==='milestone')selectInterval(milestone);
-      else if(vehicle.id==='crv'&&code.trim()){
-        parseMinder(code);
-        setChoice(arrange(planHonda(vehicle,sessions,date,code).filter(item=>item.status==='Observed'||item.status==='Due'||item.status==='Overdue')));
-      }else setChoice(arrange(plan.filter(item=>item.status==='Due'||item.status==='Overdue'||item.status==='History needed')));
-    }catch(error){setError(error);}
-  };
-  const setMinder=(value:string)=>{
-    setCode(value.toUpperCase());setError(null);
-    if(!value.trim()){setChoice(null);return;}
-    try{parseMinder(value);setChoice(arrange(planHonda(vehicle,sessions,date,value).filter(item=>['Observed','Due','Overdue'].includes(item.status))));}
-    catch{setChoice(null);}
-  };
+    const row=created??await request<Session>(`vehicle/${vid}/sessions`,'POST',{id,historical:true,
+      work:work.parse({date,odometer:miles,performedBy:'DIY',provider:'',notes:notes.trim(),cents:null,...(tireMove?.success&&{tireMove:tireMove.data})}),
+      tasks:tasks.map(item=>({id:item.id,...(item.id.startsWith('custom-')&&{title:item.title}),reason:'Owner record',milestone:null}))});
+    setCreated(row);
+    // Photos go on the record's first task (any can hold a service photo); a retry sends only what is left.
+    for(const photo of photos){
+      const form=new FormData();
+      for(const [name,value] of Object.entries({id:photo.id,kind:'photo',task:row.tasks[0].procedure.id,step:servicePhotoStep,position:'Vehicle',notes:'',moment:'progress'}))form.set(name,value);
+      form.set('file',photo.file);
+      await request<Photo>(`vehicle/${vid}/sessions/${row.id}/media`,'POST',form);
+      setPhotos(list=>list.filter(item=>item.id!==photo.id));
+    }
+    return row;
+  },onSuccess:async row=>{await Promise.all([refresh(),refreshPlanning()]);done(row);}});
+  const check=(item:Procedure)=><ButtonBase key={item.id} role="checkbox" aria-checked={has(item.id)} onClick={()=>toggle(item)}
+    sx={{width:'100%',minHeight:52,justifyContent:'flex-start',gap:2,textAlign:'left',borderBottom:1,borderColor:'divider',fontSize:17}}>
+    {has(item.id)?<CheckCircle sx={{color:'primary.main',fontSize:30}}/>:<RadioButtonUnchecked sx={{color:'text.secondary',fontSize:30}}/>}
+    <span>{item.title}</span>
+  </ButtonBase>;
+  const chip=(icon:ReactNode,label:string,extra?:ReactNode,onClick?:()=>void)=><ButtonBase component={onClick?'button':'label'} onClick={onClick}
+    {...!onClick&&{role:'presentation',tabIndex:-1}} aria-pressed={onClick?noting:undefined}
+    sx={theme=>({minHeight:44,gap:1,pl:1.5,pr:1.75,borderRadius:'22px',border:1,...soft('fieldLine','borderColor')(theme),bgcolor:'background.paper',fontSize:15,fontWeight:600,
+      '&:has(input:focus-visible)':{outline:'2px solid',outlineColor:'primary.main'}})}>{icon}{label}{extra}</ButtonBase>;
   return <>
-    <PageTitle title={historical?'Log past work':intent==='oil'?'Oil change':intent==='rotate'?'Tire rotation':wheelArea?'Inspect wheel area':'Plan service'}
-      action={cancel&&<Button onClick={cancel}>Back to history</Button>}/>
-    <Stack gap={2.5}>
-      {!historical&&!quick&&sessions.filter(row=>row.status==='draft').map(row=>{
-        const step=resumeStep(row);
-        return <Alert key={row.id} severity="info" action={<Button onClick={()=>open(row)}>Resume</Button>}>
-          <Typography fontWeight={750}>{step?.procedure.title??'Draft service'}</Typography>
-          <Typography variant="body2">{step?.position!=='Vehicle'&&step?.position?step.position+' / ':''}{row.work.date}</Typography>
-        </Alert>;
-      })}
-      <Message error={error??create.error}/>
-      {wheelArea&&<Stack gap={1.5}>
-        <Stack direction="row" gap={1} role="group" aria-label="Wheel inspection access">
-          <Button aria-pressed={!shopReport} variant={!shopReport?'contained':'outlined'} onClick={()=>{
-            if(shopReport)setChoice(current=>arrange((current??[]).map(task=>task.procedure.id==='brakes'?draftTasks(['brake-visual'],vehicle.id,'Wheel-area inspection')[0]:task)));
-            setShopReport(false);
-          }}>Grounded check</Button>
-          <Button aria-pressed={shopReport} variant={shopReport?'contained':'outlined'} onClick={()=>{
-            if(!shopReport)setChoice(current=>arrange((current??[]).map(task=>task.procedure.id==='brake-visual'?draftTasks(['brakes'],vehicle.id,'Documented shop measurements')[0]:task)));
-            setShopReport(true);
-          }}>Shop report</Button>
-        </Stack>
-        {shopReport&&<Stack gap={1.25}>
-          <TextField label="Shop or report reference" required value={reportReference} onChange={e=>setReportReference(e.target.value)}
-            slotProps={{htmlInput:{maxLength:500}}}/>
-          <Stack direction={{xs:'column',sm:'row'}} gap={1.25}>
-            <TextField label="Inspection date" type="date" value={date} onChange={e=>setDate(e.target.value)} slotProps={{inputLabel:{shrink:true}}}/>
-            <NumberField label="Inspection odometer" unit="mi" value={miles} set={setMiles}/>
-            <TextField select label="Performed by" value={performedBy==='Dealership'?'Dealership':'Independent shop'}
-              onChange={e=>setPerformedBy(e.target.value as 'Dealership'|'Independent shop')}>
-              <MenuItem value="Independent shop">Independent shop</MenuItem><MenuItem value="Dealership">Dealership</MenuItem>
-            </TextField>
-          </Stack>
-        </Stack>}
-      </Stack>}
-      {(!quick||historical)&&<Panel><Stack gap={2}>
-        {!historical&&!quick&&<Stack direction="row" flexWrap="wrap" gap={1} role="group" aria-label="Planning method">
-          <Button aria-pressed={source==='recommended'} variant={source==='recommended'?'contained':'outlined'} onClick={()=>{setSource('recommended');setChoice(null);}}>
-            {vehicle.id==='camry'?'Scheduled service':'Maintenance Minder'}
-          </Button>
-          <Button aria-pressed={source==='inspection'} variant={source==='inspection'?'contained':'outlined'} onClick={()=>{setSource('inspection');setChoice(arrange(draftTasks(multipoint(vehicle.id),vehicle.id,'Owner multipoint inspection')));setCode('');}}>
-            Inspection
-          </Button>
-          {vehicle.id==='camry'&&<Button aria-pressed={source==='milestone'} variant={source==='milestone'?'contained':'outlined'} onClick={()=>selectInterval(milestone)}>By mileage</Button>}
-        </Stack>}
-        {source==='milestone'&&<TextField select label="Service interval" value={milestone} onChange={e=>selectInterval(Number(e.target.value))}>
-          {[...scheduledToyotaPages.map(item=>item.miles),...[125000,130000,135000,140000,145000,150000,155000,160000,200000,250000,300000]].map(miles=><MenuItem key={miles} value={miles}>{miles.toLocaleString('en-US')} mi</MenuItem>)}
-        </TextField>}
-        {vehicle.id==='crv'&&!quick&&(historical||source==='recommended')&&<Stack direction={{xs:'column',sm:'row'}} gap={1.5}>
-          <TextField autoFocus={intent==='schedule'} label="Dashboard code" value={code} placeholder="B167" onChange={e=>setMinder(e.target.value)} onKeyDown={e=>{if(!historical&&e.key==='Enter')selectRecommended();}} error={!!code.trim()&&!validCode} helperText={code.trim()&&!validCode?'Use the letters and numbers beside the wrench, such as B167.':recentMinder?`Last code: ${recentMinder.title} on ${recentMinder.date}`:undefined}/>
-        </Stack>}
-        {!historical&&parsedMinder.length>0&&<Box component="dl" aria-label="Code meanings" sx={{display:'grid',gridTemplateColumns:'2ch 1fr',columnGap:1.4,rowGap:.4,m:0,pl:1.5,borderLeft:2,borderColor:'primary.main'}}>
-          {parsedMinder.map(key=><Fragment key={key}><Box component="dt" fontWeight={800}>{key}</Box><Box component="dd" m={0}>{minderMeaning[key]}</Box></Fragment>)}
-        </Box>}
-        <Stack direction={historical||source==='milestone'?{xs:'column',sm:'row'}:'row'} gap={1.2}>
-          {vehicle.id==='crv'&&!quick&&(historical||source==='recommended')&&<NumberField label="Oil life" value={oil} set={setOil} unit="%" max={100}/>}
-          {(historical||source==='milestone')&&<TextField label="Service date" type="date" value={date} onChange={e=>setDate(e.target.value)} slotProps={{inputLabel:{shrink:true}}}/>}
-          <NumberField label="Odometer" value={miles} set={setMiles} unit="mi"/>
-          {historical&&<TextField select label="Performed by" value={performedBy} onChange={e=>setPerformedBy(e.target.value as typeof performedBy)} sx={{minWidth:170}}>
-            {['DIY','Dealership','Independent shop','Other'].map(name=><MenuItem key={name} value={name}>{name}</MenuItem>)}
-          </TextField>}
-        </Stack>
-        {!historical&&!quick&&source==='recommended'&&!validCode&&!code.trim()&&choice===null&&<Box><Button variant="outlined" onClick={selectRecommended}>Review scheduled work</Button></Box>}
-        {source==='milestone'&&<Typography variant="body2" color="text.secondary">{toyotaMilestone(milestone,vehicle.flags).months} months if reached before this mileage.{!toyotaMilestone(milestone,vehicle.flags).page?' Projected beyond Toyota’s printed schedule.':''}</Typography>}
-      </Stack></Panel>}
-      <Panel><Stack gap={1.35}>
-        {selected.length>0&&<Stack direction="row" justifyContent="space-between" gap={1} alignItems="baseline"><Typography component="h2" variant="h5">Planned work</Typography>{time[1]>0&&<Typography variant="body2" color="text.secondary">{time[0]}–{time[1]} min{estimatedTasks<selected.length?' for '+estimatedTasks+' timed tasks':''}</Typography>}</Stack>}
-        {[...groups.entries()].map(([name,rows],groupIndex)=><Box key={name} sx={{borderTop:groupIndex?1:0,borderColor:'divider',pt:groupIndex?1.5:0}}>
-          {groups.size>1&&<Typography component="h3" variant="subtitle2" color="text.secondary">{name}</Typography>}
-          {rows.map(item=><Stack key={item.procedure.id} direction="row" alignItems="center" gap={1.3} py={.55}>
-            <Box flex={1} minWidth={0}><Typography fontWeight={680}>{item.procedure.title}</Typography>
-              {item.status&&item.status!=='Observed'&&<Typography variant="caption" color="text.secondary">{item.status}. {item.reason}</Typography>}</Box>
-            <Checkbox checked onChange={()=>mutate(item)} slotProps={{input:{'aria-label':'Include '+item.procedure.title}}}/>
-          </Stack>)}
-        </Box>)}
-        {wheelArea&&<Stack direction="row" gap={.5} flexWrap="wrap">
-          {['hoses','cv',...(vehicle.id==='crv'?['suspension']:['ball','steering'])].map(task=>{
-            const included=selected.some(row=>row.procedure.id===task);
-            const labels:Record<string,string>={hoses:'Brake hoses and lines',cv:'CV boots',suspension:'Suspension',ball:'Ball joints',steering:'Steering linkage'};
-            return <Button key={task} aria-pressed={included} variant={included?'contained':'outlined'} onClick={()=>mutate(draftTasks([task],vehicle.id,'Wheel-area inspection')[0])}>
-              {labels[task]}
-            </Button>;
-          })}
-        </Stack>}
-        {canDocument&&<Accordion disableGutters elevation={0}>
-          <AccordionSummary expandIcon={<ExpandMore/>}>Documented tire positions</AccordionSummary>
-          <AccordionDetails><Stack gap={1.25}>
-            <Button variant={documentMoves?'contained':'outlined'} aria-pressed={documentMoves} sx={{alignSelf:'start'}} onClick={()=>setDocumentMoves(!documentMoves)}>Record known moves</Button>
-            {documentMoves&&<>
-              <Typography variant="body2" color="text.secondary">Use the actual positions from the rotation record. A rotation with unknown positions starts a new tire history.</Typography>
-              {corners.map(corner=><TextField key={corner} select label={`Tire from ${cornerNames[corner].toLowerCase()}`}
-                value={destinations[corner]??''} onChange={event=>setDestinations({...destinations,[corner]:event.target.value as Corner})}>
-                <MenuItem value="">Installed corner</MenuItem>
-                {corners.map(at=><MenuItem key={at} value={at} disabled={corners.some(other=>other!==corner&&destinations[other]===at)}>{cornerNames[at]}</MenuItem>)}
-              </TextField>)}
-              <TextField label="Source of actual positions" required value={moveReference} onChange={event=>setMoveReference(event.target.value)}
-                slotProps={{htmlInput:{maxLength:500}}}/>
-            </>}
-          </Stack></AccordionDetails>
-        </Accordion>}
-        {intent==='rotate'&&!selected.some(row=>row.procedure.id==='tires')&&<Button sx={{alignSelf:'start',minHeight:44}}
-          onClick={()=>mutate(draftTasks(['tires'],vehicle.id,'Grounded tire check before rotation')[0])}>Add grounded tire inspection</Button>}
-        <Accordion disableGutters elevation={0} defaultExpanded={historical}><AccordionSummary expandIcon={<ExpandMore/>}>Add other work</AccordionSummary><AccordionDetails><Stack gap={1.5}>
-        <Stack direction={{xs:'column',sm:'row'}} gap={1.5}>
-          <TextField select label="Maintenance task" value={taskId} onChange={e=>setTaskId(e.target.value)} sx={{flex:1}}>
-            <MenuItem value="">Choose a task</MenuItem>{Object.values(catalog[vehicle.id]).map(item=><MenuItem key={item.id} value={item.id}>{item.title}</MenuItem>)}
-          </TextField>
-          <Button startIcon={<Add/>} disabled={!taskId||selected.some(item=>item.procedure.id===taskId)} onClick={()=>{mutate(draftTasks([taskId],vehicle.id,'Manually selected')[0]);setTaskId('');}}>Add task</Button>
-        </Stack>
-        <Stack direction={{xs:'column',sm:'row'}} gap={1.5}>
-          <TextField label="Custom task name" value={custom} onChange={event=>setCustom(event.target.value)} sx={{flex:1}}/>
-          <Button startIcon={<Add/>} disabled={!custom.trim()} onClick={()=>{mutate({procedure:customProcedure('custom-'+crypto.randomUUID(),custom.trim().slice(0,160)),reason:'Owner-defined',milestone:null});setCustom('');}}>Add custom task</Button>
-        </Stack>
-        </Stack></AccordionDetails></Accordion>
-      </Stack></Panel>
-      {!historical&&!!materials.length&&<Accordion variant="outlined" disableGutters defaultExpanded={quick&&!wheelArea}>
-        <AccordionSummary expandIcon={<ExpandMore/>}>Tools and parts</AccordionSummary><AccordionDetails><Stack gap={1.4}>
-        <Stack direction="row" gap={1} flexWrap="wrap"><Button startIcon={<PrintOutlined/>} onClick={()=>window.print()}>Print list</Button>
-          {missing&&<Button startIcon={<ShoppingCartOutlined/>} disabled={shop.isPending} onClick={()=>shop.mutate()}>Add shortages to shopping list</Button>}
-          {!!fitmentChoices.length&&<Button aria-expanded={fitmentOpen} onClick={()=>setFitmentOpen(!fitmentOpen)}>
-            {fitmentOpen?'Close fitment':'Service fitment'}
-          </Button>}
-        </Stack>
-        {fitmentOpen&&!!fitmentChoices.length&&<ServiceFitments id={vehicle.id} data={data} refresh={refresh} choices={fitmentChoices}/>}
-        <Message error={shop.error}/>{shop.isSuccess&&<Typography role="status" variant="body2">
-          {shop.data.added?`Added ${shop.data.added} ${shop.data.added===1?'item':'items'}.`:'Shopping list is current.'}
-        </Typography>}
-        {materials.map(item=><Stack direction="row" key={item.key} alignItems="start" gap={1} justifyContent="space-between">
-          <Box minWidth={0}><Typography fontWeight={700}>{item.title}{item.sku?' / '+item.sku:''}</Typography>
-            <Typography variant="caption" color="text.secondary" display="block">
-              {[item.kind!=='tool'&&item.quantity!==null?`${item.quantity} ${item.unit} planned`:'',
-                item.kind!=='tool'&&item.available>0?`${item.available} ${item.unit} on hand`:'',
-                item.pending>0?`${item.pending} ${item.unit} on shopping list`:'',
-                item.torqueNm!==undefined?`Drain fastener ${item.torqueNm} N·m`:''].filter(Boolean).join(' / ')}
-            </Typography>
-            {item.detail&&<Typography variant="caption" color="text.secondary">{item.detail}</Typography>}
-          </Box>
-          <Chip size="small" color={item.status==='Ready'?'success':'default'} label={item.status} variant="outlined"/>
-        </Stack>)}
-      </Stack></AccordionDetails></Accordion>}
-      {!historical&&!quick&&source==='recommended'&&(plan.length>0||deferred.length>0)&&<Accordion variant="outlined" disableGutters>
-        <AccordionSummary expandIcon={<ExpandMore/>}><Typography fontWeight={750}>Schedule and service history</Typography></AccordionSummary>
-        <AccordionDetails><Stack gap={1.5}>
-          {deferred.length>0&&<Typography variant="body2">Previously deferred: {deferred.join(', ')}</Typography>}
-          {plan.map(item=><Stack key={item.procedure.id} direction="row" alignItems="center" gap={1}><Checkbox checked={selected.some(row=>row.procedure.id===item.procedure.id)} onChange={()=>mutate(item)} slotProps={{input:{'aria-label':item.procedure.title}}}/>
-            <Box><Typography fontWeight={700}>{item.procedure.title}</Typography><Typography variant="body2" color="text.secondary">{item.status==='Observed'?item.reason.replace('Observed Honda code ','Minder code ').split(' / ')[0]:item.status+' / '+item.reason}{item.date?' / '+item.date:''}</Typography></Box></Stack>)}
-        </Stack></AccordionDetails>
-      </Accordion>}
-      {selected.length>0&&<Paper variant="outlined" sx={{position:'sticky',bottom:{xs:'calc(68px + env(safe-area-inset-bottom, 0px))',md:12},zIndex:10,p:1.2}}>
-        <Stack direction="row" justifyContent="space-between" alignItems="center" gap={1.3}>
-          <Typography variant="body2" fontWeight={750}>{selected.length} {selected.length===1?'task':'tasks'} selected</Typography>
-          <Button variant="contained" endIcon={<ArrowForward/>} disabled={create.isPending||!date||!!code.trim()&&!validCode||shopReport&&!reportReference.trim()||tireMove!==null&&!tireMove.success} onClick={()=>create.mutate()}>{historical?'Log past work':'Start session'}</Button>
-        </Stack>
-      </Paper>}
+    <Stack>
+      {shown.map(check)}
+      {picked.map(check)}
+      {!more&&<ButtonBase onClick={()=>setMore(true)} sx={{width:'100%',minHeight:52,justifyContent:'flex-start',gap:2,borderBottom:1,borderColor:'divider',color:'primary.main',fontSize:17,fontWeight:700}}>
+        <Search sx={{fontSize:26}}/><span>Other work</span>
+        {due.length>4&&<Box component="span" sx={{ml:'auto',fontSize:15,fontWeight:600,color:'text.secondary'}}>+{due.length-4} due</Box>}
+      </ButtonBase>}
+      {more&&<Box sx={{pt:1.5}}><TaskSearch vid={vid} label="Find other work" pick={item=>{if(!has(item.id))setTasks(current=>[...current,item]);}}/></Box>}
     </Stack>
+    <Box sx={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:1.25,mt:2}}>
+      <DateBox value={date} display={date===localDate()?'Today':shortDate(date)} set={setDate} max={localDate()}/>
+      <ReadingField label="Odometer" unit="mi" decimal={false} grouped value={miles} set={setMiles}
+        last={last?`Last ${last.miles.toLocaleString('en-US')} mi, ${shortDate(last.observedOn)}`:undefined}/>
+    </Box>
+    <Stack direction="row" gap={1} flexWrap="wrap" sx={{mt:1.5}}>
+      {chip(<PhotoCameraOutlined sx={{fontSize:20}}/>,'Photo',<CaptureInput label="Photo" multiple onFiles={files=>setPhotos(list=>[...list,...files.map(file=>({id:crypto.randomUUID(),file,url:URL.createObjectURL(file)}))])}/>)}
+      {chip(<EditNoteOutlined sx={{fontSize:20}}/>,'Note',undefined,()=>setNoting(!noting))}
+    </Stack>
+    {photos.length>0&&<Stack direction="row" gap={1} flexWrap="wrap" sx={{mt:1.25}}>
+      {photos.map(photo=><Box key={photo.id} sx={{position:'relative'}}>
+        <Box component="img" src={photo.url} alt="" sx={{width:64,height:64,borderRadius:'10px',objectFit:'cover',display:'block'}}/>
+        <IconButton aria-label="Remove photo" onClick={()=>setPhotos(list=>list.filter(item=>item.id!==photo.id))}
+          sx={{position:'absolute',top:-10,right:-10,width:28,height:28,bgcolor:'background.paper',boxShadow:1,'&:hover':{bgcolor:'background.paper'}}}><Close sx={{fontSize:16}}/></IconButton>
+      </Box>)}
+    </Stack>}
+    {(noting||notes)&&<TextField label="Note" multiline minRows={2} autoFocus={noting&&!notes} value={notes} onChange={event=>setNotes(event.target.value)}
+      slotProps={{htmlInput:{maxLength:10000}}} sx={{mt:1.5}} fullWidth/>}
+    {has('rotate')&&<Accordion disableGutters variant="outlined" sx={{mt:1.5}}>
+      <AccordionSummary expandIcon={<ExpandMore/>}>Tire positions</AccordionSummary>
+      <AccordionDetails><Stack gap={1.25}>
+        <Button variant={documentMoves?'contained':'outlined'} aria-pressed={documentMoves} sx={{alignSelf:'start'}} onClick={()=>setDocumentMoves(!documentMoves)}>Enter tire moves</Button>
+        {documentMoves&&<>
+          <Typography variant="body2" color="text.secondary">Enter where each tire went, from the receipt or your notes. Without them, the tires start a new history.</Typography>
+          {corners.map(corner=><TextField key={corner} select label={`Tire from ${cornerNames[corner].toLowerCase()}`}
+            value={destinations[corner]??''} onChange={event=>setDestinations({...destinations,[corner]:event.target.value as Corner})}>
+            <MenuItem value="">Choose a position</MenuItem>
+            {corners.map(at=><MenuItem key={at} value={at} disabled={corners.some(other=>other!==corner&&destinations[other]===at)}>{cornerNames[at]}</MenuItem>)}
+          </TextField>)}
+          <TextField label="Source (receipt or notes)" required value={moveReference} onChange={event=>setMoveReference(event.target.value)} slotProps={{htmlInput:{maxLength:500}}}/>
+        </>}
+      </Stack></AccordionDetails>
+    </Accordion>}
+    <Message error={create.error}/>
+    <SheetActions><Button variant="contained" size="large" sx={{flex:1}} disabled={!tasks.length||!date||create.isPending||tireMove!==null&&!tireMove.success} onClick={()=>create.mutate()}>
+      {tasks.length?`Save ${tasks.length} ${tasks.length===1?'task':'tasks'}`:'Save'}
+    </Button></SheetActions>
   </>;
 }
-export function LibraryView({id,showSpecs=false}:{id:VehicleId;showSpecs?:boolean}){
+/** A procedure as a full-screen guide on phones (UI overhaul §4.9), with an optional action such as Add to service. */
+export function GuideDialog({vehicle,item,close,action}:{vehicle:VehicleId;item:Procedure|null;close:()=>void;action?:{label:string;run:(item:Procedure)=>void}}){
+  const theme=useTheme();
+  const phone=useMediaQuery(theme.breakpoints.down('sm'));
+  return <Dialog open={!!item} onClose={close} fullScreen={phone} fullWidth maxWidth="sm" scroll="paper" aria-labelledby="guide-title">
+    {item&&<><DialogTitle id="guide-title">{item.title}</DialogTitle>
+      <DialogContent dividers><ProcedureDetails item={item} vehicle={vehicle}/></DialogContent>
+      <DialogActions><Button onClick={close}>Close</Button>
+        {action&&<Button variant="contained" startIcon={<Add/>} onClick={()=>{action.run(item);close();}}>{action.label}</Button>}</DialogActions></>}
+  </Dialog>;
+}
+const libraryChips=[['all','All'],['Cabin','Cabin'],['Under hood','Under hood'],['Wheels','Wheels'],['Underbody','Underbody'],['Finalize','Final checks'],['specs','Specifications']] as const;
+export function LibraryView({id,showSpecs=false,add,setup}:{id:VehicleId;showSpecs?:boolean;add?:(taskId:string)=>void;setup?:InstalledSetup|null}){
+  const [quick,setQuick]=useState(false);
   const [query,setQuery]=useState('');
-  const [scope,setScope]=useState('All categories');
+  const [scope,setScope]=useState<string>(showSpecs?'specs':'all');
+  const [guide,setGuide]=useState<Procedure|null>(null);
+  const specs=scope==='specs';
   const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const procedures=Object.values(catalog[id]).filter(item=>{
+  const procedures=pickable(id).filter(item=>{
     const text=[item.title,item.description,item.action,...item.specs.map(spec=>spec.text)].join(' ').toLowerCase();
-    return (scope==='All categories'||scope===item.category)&&(!showSpecs||item.specs.length>0)&&terms.every(term=>text.includes(term));
+    return (scope==='all'||specs||scope===item.category)&&(!specs||item.specs.length>0)&&terms.every(term=>text.includes(term));
   });
   return <>
-    <PageTitle title={showSpecs?'Specifications':'Service library'}/>
-    <Stack direction={{xs:'column',sm:'row'}} gap={1.5} mb={2}>
-      <TextField label={showSpecs?'Search specifications':'Search procedures'} value={query} onChange={e=>setQuery(e.target.value)} sx={{flex:1}}/>
-      <TextField select label="Category" value={scope} onChange={e=>setScope(e.target.value)} sx={{minWidth:170}}>
-        {['All categories','Cabin','Under hood','Wheels','Underbody','Finalize'].map(item=><MenuItem value={item} key={item}>{item==='Finalize'?'Final checks':item}</MenuItem>)}
-      </TextField>
+    <LinkRow title="Quick reference" detail="Torque, fluids and tire pressure" onClick={()=>setQuick(true)}/>
+    <QuickReferenceSheet open={quick} close={()=>setQuick(false)} vehicle={id} setup={setup}/>
+    <Box sx={{height:12}}/>
+    <TextField label={specs?'Search specifications':'Search guides'} value={query} onChange={e=>setQuery(e.target.value)} fullWidth
+      slotProps={{input:{startAdornment:<InputAdornment position="start"><Search/></InputAdornment>}}}/>
+    <Stack direction="row" gap={1} role="group" aria-label="Category" sx={{overflowX:'auto',mx:{xs:-2,sm:0},px:{xs:2,sm:0},py:1.25,scrollbarWidth:'none'}}>
+      {libraryChips.map(([key,label])=>{const on=scope===key;return <ButtonBase key={key} aria-pressed={on} onClick={()=>setScope(key)}
+        sx={theme=>({height:40,px:2,borderRadius:'20px',flex:'none',fontSize:15,fontWeight:on?650:550,border:1,
+          borderColor:on?'transparent':'divider',...(on?soft('primarySoft')(theme):{bgcolor:'background.paper'}),color:'text.primary'})}>{label}</ButtonBase>;})}
     </Stack>
-    {!procedures.length&&<Empty title="No matches" action={<Button onClick={()=>{setQuery('');setScope('All categories');}}>Clear filters</Button>}/>}
-    {procedures.map(item=>showSpecs?<Box component="section" key={item.id} sx={{py:1.5,borderTop:1,borderColor:'divider'}}>
-      <Typography component="h2" variant="h6">{item.title}</Typography>
+    {!procedures.length&&<Empty title="No matches" action={<Button onClick={()=>{setQuery('');setScope('all');}}>Clear filters</Button>}/>}
+    {procedures.map(item=>specs?<Box component="section" key={item.id} sx={{py:1.5,borderBottom:1,borderColor:'divider'}}>
+      <Typography component="h2" sx={{fontSize:17,fontWeight:650}}>{item.title}</Typography>
       <Box component="ul" sx={{pl:2.3,my:.8}}>{item.specs.map(spec=><li key={spec.text}><Typography variant="body2">{spec.text}</Typography></li>)}</Box>
-      {[...new Set(item.specs.map(spec=>spec.source))].map(source=><Typography component="a" variant="caption" color="primary.main" display="block" mb={1} key={source} href={sources[source].url} target="_blank" rel="noreferrer">{sources[source].title}</Typography>)}
-      <Accordion variant="outlined" disableGutters><AccordionSummary aria-label={`Service instructions for ${item.title}`} expandIcon={<ExpandMore/>}>Service instructions</AccordionSummary>
-        <AccordionDetails><ProcedureDetails item={item} vehicle={id} includeSpecs={false}/></AccordionDetails>
-      </Accordion>
-    </Box>:<Accordion key={item.id} disableGutters variant="outlined" sx={{mb:1,'&::before':{display:'none'}}}>
-      <AccordionSummary expandIcon={<ExpandMore/>}><Box><Typography fontWeight={750}>{item.title}</Typography>
-        <Typography variant="caption" color="text.secondary">{item.skill}{item.minutes?` / ${item.minutes.join('–')} min`:''}</Typography>
-      </Box></AccordionSummary><AccordionDetails><ProcedureDetails item={item} vehicle={id}/></AccordionDetails>
-    </Accordion>)}
+      <Stack direction="row" gap={1} flexWrap="wrap" alignItems="center">
+        {[...new Set(item.specs.map(spec=>spec.source))].map(source=><Typography component="a" variant="caption" color="primary.main" key={source} href={sources[source].url} target="_blank" rel="noreferrer">{sources[source].title}</Typography>)}
+        <Button size="small" onClick={()=>setGuide(item)} sx={{ml:'auto'}}>Guide</Button>
+      </Stack>
+    </Box>:<ButtonBase key={item.id} onClick={()=>setGuide(item)} sx={{width:'100%',minHeight:56,justifyContent:'flex-start',textAlign:'left',gap:1,py:1,borderBottom:1,borderColor:'divider'}}>
+      {/* The title alone: skill level and minutes repeated on every row were noise (audit 2026-12-14). */}
+      <Typography sx={{flex:1,minWidth:0,fontSize:16,fontWeight:600}}>{item.title}</Typography>
+      <ChevronRight sx={{color:'text.secondary'}}/>
+    </ButtonBase>)}
     <Box component="details" mt={2} sx={{'& summary':{py:1,cursor:'pointer',fontWeight:700}}}><summary>Manuals and service information</summary>
-      {Object.values(sources).filter(item=>id==='camry'?!/Honda/.test(item.publisher):/Honda/.test(item.publisher)).map(item=><Typography key={item.url} display="block" component="a" href={item.url} target="_blank" rel="noreferrer" color="primary.main" variant="body2" my={1}>{item.title}</Typography>)}
+      {Object.values(sources).filter(item=>id==='camry'?!/Honda/.test(item.publisher):/Honda/.test(item.publisher)).map(item=><Typography key={item.url} component="a" href={item.url} target="_blank" rel="noreferrer" color="primary.main" variant="body2" sx={{display:'flex',alignItems:'center',minHeight:48}}>{item.title}</Typography>)}
     </Box>
+    <GuideDialog vehicle={id} item={guide} close={()=>setGuide(null)} action={add?{label:'Add to service',run:item=>add(item.id)}:undefined}/>
   </>;
 }

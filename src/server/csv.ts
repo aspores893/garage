@@ -1,7 +1,8 @@
+import {serviceNotes} from '../domain/job-decisions';
 import { eq } from 'drizzle-orm';
 import { db } from './db';
 import { entries,sessions } from './schema';
-import { reportRows } from './report-rows';
+import { reportRows, serviceDetails } from './report-rows';
 import type { VehicleId } from '../domain/model';
 
 function quote(value:unknown){
@@ -12,9 +13,18 @@ function quote(value:unknown){
 export async function csv(vid:VehicleId,kind:string){
   let records:unknown[][];
   if(kind==='history'||kind==='measurements'){
-    const history=(await db().select().from(sessions).where(eq(sessions.vehicleId,vid))).filter(row=>row.status==='finished');
-    if(kind==='history') records=[['Date','Mileage','Code','Performed by','Tasks','Notes','Cost cents'],...history.map(row=>[row.work.date,row.work.odometer,row.work.code,row.work.performedBy,row.tasks.map(item=>item.procedure.title+' ('+(row.work.taskStates[item.procedure.id]??'pending')+')').join(' | '),row.work.notes,row.work.cents])];
-    else records=[['Date','Mileage','Category','Item','Position','Condition','Measurements','Notes'],...history.flatMap(row=>reportRows({...row,vehicleId:vid}).filter(row=>row.readings.length||row.result.status!=='gray').map(item=>[row.work.date,row.work.odometer,item.category,item.label,item.position,item.result.status,item.readings.join(' | '),item.result.notes]))];
+    const history=(await db().select().from(sessions).where(eq(sessions.vehicleId,vid))).filter(row=>row.status==='finished'&&!row.work.removedAt);
+    // Recorded values and measurements of each completed service task, e.g. "Change oil and filter: Amount added: 3.5 L, ...".
+    const details=(row:typeof history[number])=>row.tasks.filter(({procedure})=>procedure.action!=='inspect').flatMap(({procedure})=>{
+      const values=serviceDetails(row,procedure);
+      return values.length?[{procedure,values}]:[];
+    });
+    if(kind==='history') records=[['Date','Mileage','Code','Performed by','Tasks','Recorded values','Notes','Cost cents'],...history.map(row=>[row.work.date,row.work.odometer,row.work.code,row.work.performedBy,row.tasks.map(item=>item.procedure.title+' ('+(row.work.jobDecisions?.[item.procedure.id]??row.work.taskStates[item.procedure.id]??'pending')+')').join(' | '),
+      details(row).map(({procedure,values})=>`${procedure.title}: ${values.join(', ')}`).join(' | '),serviceNotes(row).join('\n'),row.work.cents])];
+    else records=[['Date','Mileage','Category','Item','Position','Condition','Measurements','Notes'],...history.flatMap(row=>[
+      ...reportRows({...row,vehicleId:vid}).filter(row=>row.readings.length||row.result.status!=='gray'||row.statusLabel).map(item=>[row.work.date,row.work.odometer,item.category,item.label,item.position,item.statusLabel??item.result.status,item.readings.join(' | '),item.result.notes]),
+      ...details(row).map(({procedure,values})=>[row.work.date,row.work.odometer,procedure.category,procedure.title,'','done',values.join(' | '),'']),
+    ])];
   }else{
     const rows=(await db().select().from(entries).where(eq(entries.vehicleId,vid))).filter(row=>row.kind===kind);
     records=[['Date','Title','State','Quantity','Unit','Cost cents','Part code','Notes'],...rows.map(({data:r})=>[r.date,r.title,r.state,r.quantity,r.unit,r.cents,r.sku,r.notes])];

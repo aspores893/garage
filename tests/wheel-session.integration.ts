@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import sharp from 'sharp';
 import { db } from '../src/server/db';
-import { createSession,getOverview,getSession,saveSession,sessionDetails,wholeExport } from '../src/server/store';
+import { createSession,deleteDraft,getOverview,getSession,saveSession,sessionDetails,wholeExport } from '../src/server/store';
 import { saveSetup } from '../src/server/setup';
 import { saveEntry } from '../src/server/records';
 import { createReport,deleteMedia,priorPhotos,upload,viewMedia,viewReport } from '../src/server/files';
@@ -32,10 +32,10 @@ test('tire observations and photographs persist with their measured corner and t
   const snapshot=draft.work.inspectionSet!;
   assert.equal(new Set(Object.values(snapshot.tires)).size,4);
   const position='Left front', key=resultKey('tires',tireStep,position);
-  const observation={...emptyResult(),done:true,tireCoverage:{...blankCoverage,outer:'stop' as const},status:'red' as const,readings:{inner:6,center:7,outer:5,psi:31}};
+  // The inner sidewall is recorded too (owner, 2026-12-14: with the wheel off for a rotation it can be seen).
+  const observation={...emptyResult(),done:true,tireCoverage:{...blankCoverage,outer:'stop' as const,inner:'clear' as const},status:'red' as const,readings:{inner:6,center:7,outer:5,psi:31}};
   await assert.rejects(saveSession(draft.id,vid,0,{...draft.work,taskStates:{tires:'done'}},false,false),/every corner/);
-  await assert.rejects(saveSession(draft.id,vid,0,{...draft.work,results:{[key]:{...observation,status:'green'}}},false,false),/match the observations/);
-  await assert.rejects(saveSession(draft.id,vid,0,{...draft.work,results:{[key]:{...observation,tireCoverage:{...observation.tireCoverage,inner:'clear'}}}},false,false),/inner sidewall/);
+  await assert.rejects(saveSession(draft.id,vid,0,{...draft.work,results:{[key]:{...observation,status:'green'}}},false,false),/doesn’t match/);
   const saved=await saveSession(draft.id,vid,0,{...draft.work,results:{[key]:observation}},false,false);
   await assert.rejects(saveSession(draft.id,vid,0,draft.work,false,false),/changed in another tab/);
   assert.deepEqual((await getSession(draft.id,vid)).work.results[key].readings,observation.readings);
@@ -67,9 +67,9 @@ test('tire observations and photographs persist with their measured corner and t
   const finished=await saveSession(draft.id,vid,1,{...saved.work,odometer:61234,taskStates:{tires:'skipped'},results},true,false);
   assert.equal(finished.status,'finished');
   assert((await sessionDetails(draft.id,vid)).photos.every(photo=>photo.odometer===61234));
-  await assert.rejects(saveSession(draft.id,vid,2,{...finished.work,results:{...results,[key]:emptyResult()}},false,true),/every corner|archived/);
-  await assert.rejects(deleteMedia(first.id,vid,draft.id),/archived/);
-  await assert.rejects(addPhoto(draft.id,'tires',tireStep,position,'after'),/archived/);
+  await assert.rejects(saveSession(draft.id,vid,2,{...finished.work,results:{...results,[key]:emptyResult()}},false,true),/every corner|can’t be changed/);
+  await assert.rejects(deleteMedia(first.id,vid,draft.id),/can’t be changed/);
+  await assert.rejects(addPhoto(draft.id,'tires',tireStep,position,'after'),/can’t be changed/);
   const report=await createReport(vid,draft.id,{id:crypto.randomUUID(),photos:true,costs:false,detailed:true});
   assert.equal((await viewReport(report.id,false)).headers.get('content-type'),'application/pdf');
 
@@ -83,18 +83,21 @@ test('tire observations and photographs persist with their measured corner and t
   assert.equal((await priorPhotos(vid,'tires',tireStep,position,0,10,snapshot.tires.LF)).length,2);
 });
 
-test('actual rotation stays blocked and stale demos and inspections cannot overwrite saved progress',async()=>{
+test('a guided rotation is never blocked, and stale demos and inspections cannot overwrite saved progress',async()=>{
   const vid='camry';
   const rotation=await createSession(crypto.randomUUID(),vid,job('rotate'),newWork(),false);
   await saveSetup('equipment',0,[{name:'Floor jack',quantity:1,details:''},{name:'Jack stands',quantity:4,details:''},
     {name:'Wheel chocks',quantity:2,details:''},{name:'Torque wrench',quantity:1,details:''},{name:'Wheel nut socket',quantity:1,details:''}]);
-  await assert.rejects(saveSession(rotation.id,vid,0,{...rotation.work,taskStates:{rotate:'done'}},false,false),/DIY rotation is blocked/);
+  // No execution gates (owner decision 2026-12-03): the owner's own support setup never blocks a guided rotation.
+  await assert.rejects(saveSession(rotation.id,vid,0,{...rotation.work,taskStates:{rotate:'done'}},false,false),/Confirm installation/);
+  assert.equal((await saveSession(rotation.id,vid,0,{...rotation.work,taskStates:{rotate:'pending'}},false,false)).work.taskStates.rotate,'pending');
+  await deleteDraft(rotation.id,vid);
 
   const inspection=await createSession(crypto.randomUUID(),vid,job('tires'),newWork(),false);
   const latest=await getOverview(vid);
   await saveSetup(vid,latest.setupRevision,blankSetup());
   await assert.rejects(saveSession(inspection.id,vid,0,{...inspection.work,results:{[resultKey('tires',tireStep,'Left front')]:{...emptyResult(),done:true}}},false,false),
-    /Tire positions changed/);
+    /tires moved after this inspection/);
   await saveSession(inspection.id,vid,0,{...inspection.work,taskStates:{tires:'deferred'}},false,false);
 
   const demo=await startWheelDemo(vid);

@@ -1,0 +1,3167 @@
+{
+  "generator": "scripts/integrate-schedule.mjs",
+  "inputs": [
+    "maintenance/camry-hybrid-schedule.json",
+    "maintenance/crv-maintenance-minder.json",
+    "maintenance/definitive-checklist.json",
+    "maintenance/master-inventory.json"
+  ],
+  "coSatisfaction": [
+    {
+      "task": "oil-filter",
+      "satisfies": "oil",
+      "basis": "docs/PLANNING-CONTRACTS.md §2 (oil and filter includes the oil change)"
+    },
+    {
+      "task": "brakes",
+      "satisfies": "brake-visual",
+      "basis": "docs/PLANNING-CONTRACTS.md §2 (measured inspection includes the visual inspection)"
+    },
+    {
+      "task": "hv-clean",
+      "satisfies": "hv-inspect",
+      "basis": "T-GUIDE p41 footnote 5 and recurring log footnotes; p58 explanation",
+      "rule": "Actual cleaning includes visual inspection and may satisfy both when both outcomes recorded; do not create duplicate access or treat visual-only inspection as cleaning. The printed footnote calls for visual checks every 5k and cleaning every 20k."
+    }
+  ],
+  "camry": {
+    "researchVehicle": "camry-hybrid",
+    "basis": "fixed odometer milestones OR elapsed months since first use; do not roll base schedule from last service",
+    "conditionFlags": {
+      "dirt_dust": "dust",
+      "heavy_load": "heavy",
+      "short_trips_under_5mi_below_32F": "cold",
+      "extensive_idling_or_low_speed": "idle",
+      "previous_oil_not_0W16": "otherOil",
+      "regional_HI_PR": "islands"
+    },
+    "milestones": [
+      {
+        "miles": 5000,
+        "months": 6,
+        "page": 40,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-41.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-BRAKE-LEVEL",
+          "T-CALIPER",
+          "T-COOL-LEVEL",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TRANS-LEAK",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "brake-visual",
+          "floor",
+          "fluids",
+          "hv-inspect",
+          "reset",
+          "rotate",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-AIR-FILTER-INSPECT",
+              "T-BALL-JOINT",
+              "T-CV-BOOT",
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER",
+              "T-RACK-BOOT",
+              "T-TIE-ROD"
+            ],
+            "tasks": [
+              "air-check",
+              "ball",
+              "chassis",
+              "cv",
+              "oil-filter",
+              "steering"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "chassis",
+              "oil-filter"
+            ]
+          },
+          "cold": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "idle": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "otherOil": {
+            "operations": [],
+            "tasks": []
+          }
+        }
+      },
+      {
+        "miles": 10000,
+        "months": 12,
+        "page": 40,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-41.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-BRAKE-LEVEL",
+          "T-CABIN-FILTER",
+          "T-CALIPER",
+          "T-COOL-LEVEL",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL",
+          "T-OIL-FILTER",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TRANS-LEAK",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "brake-visual",
+          "cabin-filter",
+          "floor",
+          "fluids",
+          "hv-inspect",
+          "oil-filter",
+          "reset",
+          "rotate",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-AIR-FILTER-INSPECT",
+              "T-BALL-JOINT",
+              "T-CV-BOOT",
+              "T-FASTENERS",
+              "T-RACK-BOOT",
+              "T-TIE-ROD"
+            ],
+            "tasks": [
+              "air-check",
+              "ball",
+              "chassis",
+              "cv",
+              "steering"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS"
+            ],
+            "tasks": [
+              "chassis"
+            ]
+          },
+          "cold": {
+            "operations": [],
+            "tasks": []
+          },
+          "idle": {
+            "operations": [],
+            "tasks": []
+          },
+          "otherOil": {
+            "operations": [],
+            "tasks": []
+          }
+        }
+      },
+      {
+        "miles": 15000,
+        "months": 18,
+        "page": 41,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-42.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-BALL-JOINT",
+          "T-BRAKE-HOSE",
+          "T-BRAKE-LEVEL",
+          "T-BRAKE-LINE",
+          "T-CALIPER",
+          "T-COOL-HOSE",
+          "T-COOL-LEVEL",
+          "T-CV-BOOT",
+          "T-EXHAUST",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RACK",
+          "T-RACK-BOOT",
+          "T-RADIATOR",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TIE-ROD",
+          "T-TRANS-LEAK",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "ball",
+          "brake-visual",
+          "cool-inspect",
+          "cv",
+          "exhaust",
+          "floor",
+          "fluids",
+          "hoses",
+          "hv-inspect",
+          "reset",
+          "rotate",
+          "steering",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-AIR-FILTER-INSPECT",
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "air-check",
+              "chassis",
+              "oil-filter"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "chassis",
+              "oil-filter"
+            ]
+          },
+          "cold": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "idle": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "otherOil": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          }
+        }
+      },
+      {
+        "miles": 20000,
+        "months": 24,
+        "page": 42,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-43.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-BRAKE-LEVEL",
+          "T-CABIN-FILTER",
+          "T-CALIPER",
+          "T-COOL-LEVEL",
+          "T-HV-CLEAN",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL",
+          "T-OIL-FILTER",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TRANS-LEAK",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "brake-visual",
+          "cabin-filter",
+          "floor",
+          "fluids",
+          "hv-clean",
+          "hv-inspect",
+          "oil-filter",
+          "reset",
+          "rotate",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-AIR-FILTER-INSPECT",
+              "T-BALL-JOINT",
+              "T-CV-BOOT",
+              "T-FASTENERS",
+              "T-RACK-BOOT",
+              "T-TIE-ROD"
+            ],
+            "tasks": [
+              "air-check",
+              "ball",
+              "chassis",
+              "cv",
+              "steering"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS"
+            ],
+            "tasks": [
+              "chassis"
+            ]
+          },
+          "cold": {
+            "operations": [],
+            "tasks": []
+          },
+          "idle": {
+            "operations": [],
+            "tasks": []
+          },
+          "otherOil": {
+            "operations": [],
+            "tasks": []
+          }
+        }
+      },
+      {
+        "miles": 25000,
+        "months": 30,
+        "page": 42,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-43.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-BRAKE-LEVEL",
+          "T-CALIPER",
+          "T-COOL-LEVEL",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TRANS-LEAK",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "brake-visual",
+          "floor",
+          "fluids",
+          "hv-inspect",
+          "reset",
+          "rotate",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-AIR-FILTER-INSPECT",
+              "T-BALL-JOINT",
+              "T-CV-BOOT",
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER",
+              "T-RACK-BOOT",
+              "T-TIE-ROD"
+            ],
+            "tasks": [
+              "air-check",
+              "ball",
+              "chassis",
+              "cv",
+              "oil-filter",
+              "steering"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "chassis",
+              "oil-filter"
+            ]
+          },
+          "cold": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "idle": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "otherOil": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          }
+        }
+      },
+      {
+        "miles": 30000,
+        "months": 36,
+        "page": 43,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-44.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-AIR-FILTER",
+          "T-BALL-JOINT",
+          "T-BRAKE-HOSE",
+          "T-BRAKE-LEVEL",
+          "T-BRAKE-LINE",
+          "T-BRAKE-MEASURE",
+          "T-CABIN-FILTER",
+          "T-CALIPER",
+          "T-COOL-HOSE",
+          "T-COOL-LEVEL",
+          "T-CV-BOOT",
+          "T-EXHAUST",
+          "T-FUEL-CAP",
+          "T-FUEL-LINES",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL",
+          "T-OIL-FILTER",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RACK",
+          "T-RACK-BOOT",
+          "T-RADIATOR",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TANK-BAND",
+          "T-TIE-ROD",
+          "T-TRANS-LEAK",
+          "T-VAPOR-HOSE",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "ball",
+          "brake-visual",
+          "brakes",
+          "cabin-filter",
+          "cool-inspect",
+          "cv",
+          "engine-filter",
+          "exhaust",
+          "floor",
+          "fluids",
+          "fuel",
+          "fuel-toyota",
+          "hoses",
+          "hv-inspect",
+          "oil-filter",
+          "reset",
+          "rotate",
+          "steering",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-FASTENERS"
+            ],
+            "tasks": [
+              "chassis"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS"
+            ],
+            "tasks": [
+              "chassis"
+            ]
+          },
+          "cold": {
+            "operations": [],
+            "tasks": []
+          },
+          "idle": {
+            "operations": [],
+            "tasks": []
+          },
+          "otherOil": {
+            "operations": [],
+            "tasks": []
+          }
+        }
+      },
+      {
+        "miles": 35000,
+        "months": 42,
+        "page": 44,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-45.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-BRAKE-LEVEL",
+          "T-CALIPER",
+          "T-COOL-LEVEL",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TRANS-LEAK",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "brake-visual",
+          "floor",
+          "fluids",
+          "hv-inspect",
+          "reset",
+          "rotate",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-AIR-FILTER-INSPECT",
+              "T-BALL-JOINT",
+              "T-CV-BOOT",
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER",
+              "T-RACK-BOOT",
+              "T-TIE-ROD"
+            ],
+            "tasks": [
+              "air-check",
+              "ball",
+              "chassis",
+              "cv",
+              "oil-filter",
+              "steering"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "chassis",
+              "oil-filter"
+            ]
+          },
+          "cold": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "idle": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "otherOil": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          }
+        }
+      },
+      {
+        "miles": 40000,
+        "months": 48,
+        "page": 44,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-45.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-BRAKE-LEVEL",
+          "T-CABIN-FILTER",
+          "T-CALIPER",
+          "T-COOL-LEVEL",
+          "T-HV-CLEAN",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL",
+          "T-OIL-FILTER",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TRANS-LEAK",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "brake-visual",
+          "cabin-filter",
+          "floor",
+          "fluids",
+          "hv-clean",
+          "hv-inspect",
+          "oil-filter",
+          "reset",
+          "rotate",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-AIR-FILTER-INSPECT",
+              "T-BALL-JOINT",
+              "T-CV-BOOT",
+              "T-FASTENERS",
+              "T-RACK-BOOT",
+              "T-TIE-ROD"
+            ],
+            "tasks": [
+              "air-check",
+              "ball",
+              "chassis",
+              "cv",
+              "steering"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS"
+            ],
+            "tasks": [
+              "chassis"
+            ]
+          },
+          "cold": {
+            "operations": [],
+            "tasks": []
+          },
+          "idle": {
+            "operations": [],
+            "tasks": []
+          },
+          "otherOil": {
+            "operations": [],
+            "tasks": []
+          }
+        }
+      },
+      {
+        "miles": 45000,
+        "months": 54,
+        "page": 45,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-46.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-BALL-JOINT",
+          "T-BRAKE-HOSE",
+          "T-BRAKE-LEVEL",
+          "T-BRAKE-LINE",
+          "T-CALIPER",
+          "T-COOL-HOSE",
+          "T-COOL-LEVEL",
+          "T-CV-BOOT",
+          "T-EXHAUST",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RACK",
+          "T-RACK-BOOT",
+          "T-RADIATOR",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TIE-ROD",
+          "T-TRANS-LEAK",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "ball",
+          "brake-visual",
+          "cool-inspect",
+          "cv",
+          "exhaust",
+          "floor",
+          "fluids",
+          "hoses",
+          "hv-inspect",
+          "reset",
+          "rotate",
+          "steering",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-AIR-FILTER-INSPECT",
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "air-check",
+              "chassis",
+              "oil-filter"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "chassis",
+              "oil-filter"
+            ]
+          },
+          "cold": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "idle": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "otherOil": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          }
+        }
+      },
+      {
+        "miles": 50000,
+        "months": 60,
+        "page": 46,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-47.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-BRAKE-LEVEL",
+          "T-CABIN-FILTER",
+          "T-CALIPER",
+          "T-COOL-LEVEL",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL",
+          "T-OIL-FILTER",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TRANS-LEAK",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "brake-visual",
+          "cabin-filter",
+          "floor",
+          "fluids",
+          "hv-inspect",
+          "oil-filter",
+          "reset",
+          "rotate",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-AIR-FILTER-INSPECT",
+              "T-BALL-JOINT",
+              "T-CV-BOOT",
+              "T-FASTENERS",
+              "T-RACK-BOOT",
+              "T-TIE-ROD"
+            ],
+            "tasks": [
+              "air-check",
+              "ball",
+              "chassis",
+              "cv",
+              "steering"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS"
+            ],
+            "tasks": [
+              "chassis"
+            ]
+          },
+          "cold": {
+            "operations": [],
+            "tasks": []
+          },
+          "idle": {
+            "operations": [],
+            "tasks": []
+          },
+          "otherOil": {
+            "operations": [],
+            "tasks": []
+          }
+        }
+      },
+      {
+        "miles": 55000,
+        "months": 66,
+        "page": 46,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-47.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-BRAKE-LEVEL",
+          "T-CALIPER",
+          "T-COOL-LEVEL",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TRANS-LEAK",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "brake-visual",
+          "floor",
+          "fluids",
+          "hv-inspect",
+          "reset",
+          "rotate",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-AIR-FILTER-INSPECT",
+              "T-BALL-JOINT",
+              "T-CV-BOOT",
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER",
+              "T-RACK-BOOT",
+              "T-TIE-ROD"
+            ],
+            "tasks": [
+              "air-check",
+              "ball",
+              "chassis",
+              "cv",
+              "oil-filter",
+              "steering"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "chassis",
+              "oil-filter"
+            ]
+          },
+          "cold": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "idle": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "otherOil": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          }
+        }
+      },
+      {
+        "miles": 60000,
+        "months": 72,
+        "page": 47,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-48.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-AIR-FILTER",
+          "T-BALL-JOINT",
+          "T-BRAKE-HOSE",
+          "T-BRAKE-LEVEL",
+          "T-BRAKE-LINE",
+          "T-BRAKE-MEASURE",
+          "T-CABIN-FILTER",
+          "T-CALIPER",
+          "T-COOL-HOSE",
+          "T-COOL-LEVEL",
+          "T-CV-BOOT",
+          "T-EXHAUST",
+          "T-FUEL-CAP",
+          "T-FUEL-LINES",
+          "T-HV-CLEAN",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL",
+          "T-OIL-FILTER",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RACK",
+          "T-RACK-BOOT",
+          "T-RADIATOR",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TANK-BAND",
+          "T-TIE-ROD",
+          "T-TRANS-LEAK",
+          "T-VAPOR-HOSE",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "ball",
+          "brake-visual",
+          "brakes",
+          "cabin-filter",
+          "cool-inspect",
+          "cv",
+          "engine-filter",
+          "exhaust",
+          "floor",
+          "fluids",
+          "fuel",
+          "fuel-toyota",
+          "hoses",
+          "hv-clean",
+          "hv-inspect",
+          "oil-filter",
+          "reset",
+          "rotate",
+          "steering",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-FASTENERS"
+            ],
+            "tasks": [
+              "chassis"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS",
+              "T-TRANS-FLUID"
+            ],
+            "tasks": [
+              "chassis",
+              "transaxle"
+            ]
+          },
+          "cold": {
+            "operations": [],
+            "tasks": []
+          },
+          "idle": {
+            "operations": [],
+            "tasks": []
+          },
+          "otherOil": {
+            "operations": [],
+            "tasks": []
+          }
+        }
+      },
+      {
+        "miles": 65000,
+        "months": 78,
+        "page": 48,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-49.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-BRAKE-LEVEL",
+          "T-CALIPER",
+          "T-COOL-LEVEL",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TRANS-LEAK",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "brake-visual",
+          "floor",
+          "fluids",
+          "hv-inspect",
+          "reset",
+          "rotate",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-AIR-FILTER-INSPECT",
+              "T-BALL-JOINT",
+              "T-CV-BOOT",
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER",
+              "T-RACK-BOOT",
+              "T-TIE-ROD"
+            ],
+            "tasks": [
+              "air-check",
+              "ball",
+              "chassis",
+              "cv",
+              "oil-filter",
+              "steering"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "chassis",
+              "oil-filter"
+            ]
+          },
+          "cold": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "idle": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "otherOil": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          }
+        }
+      },
+      {
+        "miles": 70000,
+        "months": 84,
+        "page": 48,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-49.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-BRAKE-LEVEL",
+          "T-CABIN-FILTER",
+          "T-CALIPER",
+          "T-COOL-LEVEL",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL",
+          "T-OIL-FILTER",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TRANS-LEAK",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "brake-visual",
+          "cabin-filter",
+          "floor",
+          "fluids",
+          "hv-inspect",
+          "oil-filter",
+          "reset",
+          "rotate",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-AIR-FILTER-INSPECT",
+              "T-BALL-JOINT",
+              "T-CV-BOOT",
+              "T-FASTENERS",
+              "T-RACK-BOOT",
+              "T-TIE-ROD"
+            ],
+            "tasks": [
+              "air-check",
+              "ball",
+              "chassis",
+              "cv",
+              "steering"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS"
+            ],
+            "tasks": [
+              "chassis"
+            ]
+          },
+          "cold": {
+            "operations": [],
+            "tasks": []
+          },
+          "idle": {
+            "operations": [],
+            "tasks": []
+          },
+          "otherOil": {
+            "operations": [],
+            "tasks": []
+          }
+        }
+      },
+      {
+        "miles": 75000,
+        "months": 90,
+        "page": 49,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-50.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-BALL-JOINT",
+          "T-BRAKE-HOSE",
+          "T-BRAKE-LEVEL",
+          "T-BRAKE-LINE",
+          "T-CALIPER",
+          "T-COOL-HOSE",
+          "T-COOL-LEVEL",
+          "T-CV-BOOT",
+          "T-EXHAUST",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RACK",
+          "T-RACK-BOOT",
+          "T-RADIATOR",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TIE-ROD",
+          "T-TRANS-LEAK",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "ball",
+          "brake-visual",
+          "cool-inspect",
+          "cv",
+          "exhaust",
+          "floor",
+          "fluids",
+          "hoses",
+          "hv-inspect",
+          "reset",
+          "rotate",
+          "steering",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-AIR-FILTER-INSPECT",
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "air-check",
+              "chassis",
+              "oil-filter"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "chassis",
+              "oil-filter"
+            ]
+          },
+          "cold": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "idle": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "otherOil": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          }
+        }
+      },
+      {
+        "miles": 80000,
+        "months": 96,
+        "page": 50,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-51.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-BRAKE-LEVEL",
+          "T-CABIN-FILTER",
+          "T-CALIPER",
+          "T-COOL-LEVEL",
+          "T-HV-CLEAN",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL",
+          "T-OIL-FILTER",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TRANS-LEAK",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "brake-visual",
+          "cabin-filter",
+          "floor",
+          "fluids",
+          "hv-clean",
+          "hv-inspect",
+          "oil-filter",
+          "reset",
+          "rotate",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-AIR-FILTER-INSPECT",
+              "T-BALL-JOINT",
+              "T-CV-BOOT",
+              "T-FASTENERS",
+              "T-RACK-BOOT",
+              "T-TIE-ROD"
+            ],
+            "tasks": [
+              "air-check",
+              "ball",
+              "chassis",
+              "cv",
+              "steering"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS"
+            ],
+            "tasks": [
+              "chassis"
+            ]
+          },
+          "cold": {
+            "operations": [],
+            "tasks": []
+          },
+          "idle": {
+            "operations": [],
+            "tasks": []
+          },
+          "otherOil": {
+            "operations": [],
+            "tasks": []
+          }
+        }
+      },
+      {
+        "miles": 85000,
+        "months": 102,
+        "page": 50,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-51.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-BRAKE-LEVEL",
+          "T-CALIPER",
+          "T-COOL-LEVEL",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TRANS-LEAK",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "brake-visual",
+          "floor",
+          "fluids",
+          "hv-inspect",
+          "reset",
+          "rotate",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-AIR-FILTER-INSPECT",
+              "T-BALL-JOINT",
+              "T-CV-BOOT",
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER",
+              "T-RACK-BOOT",
+              "T-TIE-ROD"
+            ],
+            "tasks": [
+              "air-check",
+              "ball",
+              "chassis",
+              "cv",
+              "oil-filter",
+              "steering"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "chassis",
+              "oil-filter"
+            ]
+          },
+          "cold": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "idle": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "otherOil": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          }
+        }
+      },
+      {
+        "miles": 90000,
+        "months": 108,
+        "page": 51,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-52.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-AIR-FILTER",
+          "T-BALL-JOINT",
+          "T-BRAKE-HOSE",
+          "T-BRAKE-LEVEL",
+          "T-BRAKE-LINE",
+          "T-BRAKE-MEASURE",
+          "T-CABIN-FILTER",
+          "T-CALIPER",
+          "T-COOL-HOSE",
+          "T-COOL-LEVEL",
+          "T-CV-BOOT",
+          "T-EXHAUST",
+          "T-FUEL-CAP",
+          "T-FUEL-LINES",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL",
+          "T-OIL-FILTER",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RACK",
+          "T-RACK-BOOT",
+          "T-RADIATOR",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TANK-BAND",
+          "T-TIE-ROD",
+          "T-TRANS-LEAK",
+          "T-VAPOR-HOSE",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "ball",
+          "brake-visual",
+          "brakes",
+          "cabin-filter",
+          "cool-inspect",
+          "cv",
+          "engine-filter",
+          "exhaust",
+          "floor",
+          "fluids",
+          "fuel",
+          "fuel-toyota",
+          "hoses",
+          "hv-inspect",
+          "oil-filter",
+          "reset",
+          "rotate",
+          "steering",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-FASTENERS"
+            ],
+            "tasks": [
+              "chassis"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS"
+            ],
+            "tasks": [
+              "chassis"
+            ]
+          },
+          "cold": {
+            "operations": [],
+            "tasks": []
+          },
+          "idle": {
+            "operations": [],
+            "tasks": []
+          },
+          "otherOil": {
+            "operations": [],
+            "tasks": []
+          }
+        }
+      },
+      {
+        "miles": 95000,
+        "months": 114,
+        "page": 52,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-53.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-BRAKE-LEVEL",
+          "T-CALIPER",
+          "T-COOL-LEVEL",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TRANS-LEAK",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "brake-visual",
+          "floor",
+          "fluids",
+          "hv-inspect",
+          "reset",
+          "rotate",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-AIR-FILTER-INSPECT",
+              "T-BALL-JOINT",
+              "T-CV-BOOT",
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER",
+              "T-RACK-BOOT",
+              "T-TIE-ROD"
+            ],
+            "tasks": [
+              "air-check",
+              "ball",
+              "chassis",
+              "cv",
+              "oil-filter",
+              "steering"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "chassis",
+              "oil-filter"
+            ]
+          },
+          "cold": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "idle": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "otherOil": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          }
+        }
+      },
+      {
+        "miles": 100000,
+        "months": 120,
+        "page": 52,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-53.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-BRAKE-LEVEL",
+          "T-CABIN-FILTER",
+          "T-CALIPER",
+          "T-COOL-LEVEL",
+          "T-ENGINE-COOLANT",
+          "T-HV-CLEAN",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL",
+          "T-OIL-FILTER",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TRANS-LEAK",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "brake-visual",
+          "cabin-filter",
+          "floor",
+          "fluids",
+          "hv-clean",
+          "hv-inspect",
+          "oil-filter",
+          "reset",
+          "rotate",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-AIR-FILTER-INSPECT",
+              "T-BALL-JOINT",
+              "T-CV-BOOT",
+              "T-FASTENERS",
+              "T-RACK-BOOT",
+              "T-TIE-ROD"
+            ],
+            "tasks": [
+              "air-check",
+              "ball",
+              "chassis",
+              "cv",
+              "steering"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS"
+            ],
+            "tasks": [
+              "chassis"
+            ]
+          },
+          "cold": {
+            "operations": [],
+            "tasks": []
+          },
+          "idle": {
+            "operations": [],
+            "tasks": []
+          },
+          "otherOil": {
+            "operations": [],
+            "tasks": []
+          }
+        }
+      },
+      {
+        "miles": 105000,
+        "months": 126,
+        "page": 53,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-54.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-BALL-JOINT",
+          "T-BRAKE-HOSE",
+          "T-BRAKE-LEVEL",
+          "T-BRAKE-LINE",
+          "T-CALIPER",
+          "T-COOL-HOSE",
+          "T-COOL-LEVEL",
+          "T-CV-BOOT",
+          "T-EXHAUST",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RACK",
+          "T-RACK-BOOT",
+          "T-RADIATOR",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TIE-ROD",
+          "T-TRANS-LEAK",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "ball",
+          "brake-visual",
+          "cool-inspect",
+          "cv",
+          "exhaust",
+          "floor",
+          "fluids",
+          "hoses",
+          "hv-inspect",
+          "reset",
+          "rotate",
+          "steering",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-AIR-FILTER-INSPECT",
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "air-check",
+              "chassis",
+              "oil-filter"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "chassis",
+              "oil-filter"
+            ]
+          },
+          "cold": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "idle": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "otherOil": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          }
+        }
+      },
+      {
+        "miles": 110000,
+        "months": 132,
+        "page": 54,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-55.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-BRAKE-LEVEL",
+          "T-CABIN-FILTER",
+          "T-CALIPER",
+          "T-COOL-LEVEL",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL",
+          "T-OIL-FILTER",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TRANS-LEAK",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "brake-visual",
+          "cabin-filter",
+          "floor",
+          "fluids",
+          "hv-inspect",
+          "oil-filter",
+          "reset",
+          "rotate",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-AIR-FILTER-INSPECT",
+              "T-BALL-JOINT",
+              "T-CV-BOOT",
+              "T-FASTENERS",
+              "T-RACK-BOOT",
+              "T-TIE-ROD"
+            ],
+            "tasks": [
+              "air-check",
+              "ball",
+              "chassis",
+              "cv",
+              "steering"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS"
+            ],
+            "tasks": [
+              "chassis"
+            ]
+          },
+          "cold": {
+            "operations": [],
+            "tasks": []
+          },
+          "idle": {
+            "operations": [],
+            "tasks": []
+          },
+          "otherOil": {
+            "operations": [],
+            "tasks": []
+          }
+        }
+      },
+      {
+        "miles": 115000,
+        "months": 138,
+        "page": 54,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-55.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-BRAKE-LEVEL",
+          "T-CALIPER",
+          "T-COOL-LEVEL",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TRANS-LEAK",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "brake-visual",
+          "floor",
+          "fluids",
+          "hv-inspect",
+          "reset",
+          "rotate",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-AIR-FILTER-INSPECT",
+              "T-BALL-JOINT",
+              "T-CV-BOOT",
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER",
+              "T-RACK-BOOT",
+              "T-TIE-ROD"
+            ],
+            "tasks": [
+              "air-check",
+              "ball",
+              "chassis",
+              "cv",
+              "oil-filter",
+              "steering"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS",
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "chassis",
+              "oil-filter"
+            ]
+          },
+          "cold": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "idle": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          },
+          "otherOil": {
+            "operations": [
+              "T-OIL",
+              "T-OIL-FILTER"
+            ],
+            "tasks": [
+              "oil-filter"
+            ]
+          }
+        }
+      },
+      {
+        "miles": 120000,
+        "months": 144,
+        "page": 55,
+        "url": "https://www.carmanualsonline.info/img/14/42477/w960_42477-56.png",
+        "source": "T-GUIDE",
+        "operations": [
+          "T-AIR-FILTER",
+          "T-BALL-JOINT",
+          "T-BRAKE-HOSE",
+          "T-BRAKE-LEVEL",
+          "T-BRAKE-LINE",
+          "T-BRAKE-MEASURE",
+          "T-CABIN-FILTER",
+          "T-CALIPER",
+          "T-COOL-HOSE",
+          "T-COOL-LEVEL",
+          "T-CV-BOOT",
+          "T-EXHAUST",
+          "T-FUEL-CAP",
+          "T-FUEL-LINES",
+          "T-HV-CLEAN",
+          "T-HV-INTAKE",
+          "T-INV-LEVEL",
+          "T-MAT",
+          "T-OIL",
+          "T-OIL-FILTER",
+          "T-OIL-LEVEL",
+          "T-PADS",
+          "T-PLUGS",
+          "T-RACK",
+          "T-RACK-BOOT",
+          "T-RADIATOR",
+          "T-RESET",
+          "T-ROTATE",
+          "T-ROTORS",
+          "T-TANK-BAND",
+          "T-TIE-ROD",
+          "T-TRANS-LEAK",
+          "T-VAPOR-HOSE",
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "tasks": [
+          "ball",
+          "brake-visual",
+          "brakes",
+          "cabin-filter",
+          "cool-inspect",
+          "cv",
+          "engine-filter",
+          "exhaust",
+          "floor",
+          "fluids",
+          "fuel",
+          "fuel-toyota",
+          "hoses",
+          "hv-clean",
+          "hv-inspect",
+          "oil-filter",
+          "plugs",
+          "reset",
+          "rotate",
+          "steering",
+          "trans-leak",
+          "wipers"
+        ],
+        "conditional": {
+          "islands": {
+            "operations": [
+              "T-ADDITIVE"
+            ],
+            "tasks": [
+              "additive"
+            ]
+          },
+          "dust": {
+            "operations": [
+              "T-FASTENERS"
+            ],
+            "tasks": [
+              "chassis"
+            ]
+          },
+          "heavy": {
+            "operations": [
+              "T-FASTENERS",
+              "T-TRANS-FLUID"
+            ],
+            "tasks": [
+              "chassis",
+              "transaxle"
+            ]
+          },
+          "cold": {
+            "operations": [],
+            "tasks": []
+          },
+          "idle": {
+            "operations": [],
+            "tasks": []
+          },
+          "otherOil": {
+            "operations": [],
+            "tasks": []
+          }
+        }
+      }
+    ],
+    "longTerm": [
+      {
+        "operation": "T-ENGINE-COOLANT",
+        "task": "engine-coolant",
+        "firstMiles": 100000,
+        "firstMonths": 120,
+        "subsequentMiles": 50000,
+        "subsequentMonths": 60,
+        "source": "T-GUIDE",
+        "page": 53
+      },
+      {
+        "operation": "T-INVERTER-COOLANT",
+        "task": "inverter",
+        "firstMiles": 150000,
+        "firstMonths": 180,
+        "subsequentMiles": 50000,
+        "subsequentMonths": 60,
+        "source": "T-GUIDE",
+        "page": 53
+      }
+    ],
+    "longTermTasks": [
+      "engine-coolant",
+      "inverter"
+    ],
+    "projection": {
+      "policy": "Continue ordinary recurring patterns as planning projection, not printed future milestone. Coolant recurrence is explicitly documented. Plug replacement at 120k is printed; repeat not explicitly stated in reviewed pages. Retain fixed schedule and late-service evidence separately.",
+      "lastPrinted": 120000,
+      "cycleMiles": 60000,
+      "notProjectedOperations": [
+        "T-PLUGS",
+        "T-TRANS-FLUID",
+        "T-ENGINE-COOLANT",
+        "T-INVERTER-COOLANT"
+      ],
+      "notProjectedTasks": [
+        "engine-coolant",
+        "inverter",
+        "plugs",
+        "transaxle"
+      ]
+    },
+    "globalOverrides": [
+      {
+        "flag": "otherOil",
+        "operations": [
+          "T-OIL",
+          "T-OIL-FILTER"
+        ],
+        "tasks": [
+          "oil-filter"
+        ],
+        "intervalMiles": 5000,
+        "intervalMonths": 6,
+        "source": "T-GUIDE",
+        "page": 58,
+        "note": "Use 0W-16 at replacement; general explanation applies even where 5k page lacks explicit note."
+      }
+    ],
+    "unconfirmedListed": [
+      "dust",
+      "heavy",
+      "cold",
+      "idle",
+      "otherOil"
+    ],
+    "unconfirmedHidden": {
+      "islands": "manufacturer_conditional_region_not_applicable_to_current_Indiana_use"
+    },
+    "ownerCare": [
+      {
+        "task": "battery",
+        "operations": [
+          "T-BATTERY"
+        ],
+        "cadence": null,
+        "sources": [
+          {
+            "id": "T-GUIDE",
+            "label": "guide p39; owner pp430,433–435"
+          },
+          {
+            "id": "T-OM",
+            "label": "guide p39; owner pp430,433–435"
+          }
+        ]
+      },
+      {
+        "task": "cool-inspect",
+        "operations": [
+          "T-RADIATOR"
+        ],
+        "cadence": null,
+        "sources": [
+          {
+            "id": "T-GUIDE",
+            "label": "guide p39; owner pp430,433–435"
+          },
+          {
+            "id": "T-OM",
+            "label": "guide p39; owner pp430,433–435"
+          }
+        ]
+      },
+      {
+        "task": "exhaust",
+        "operations": [
+          "T-EXHAUST"
+        ],
+        "cadence": null,
+        "sources": [
+          {
+            "id": "T-GUIDE",
+            "label": "guide p39; owner pp430,433–435"
+          },
+          {
+            "id": "T-OM",
+            "label": "guide p39; owner pp430,433–435"
+          }
+        ]
+      },
+      {
+        "task": "fluids",
+        "operations": [
+          "T-BRAKE-LEVEL",
+          "T-COOL-LEVEL",
+          "T-INV-LEVEL",
+          "T-OIL-LEVEL"
+        ],
+        "cadence": null,
+        "sources": [
+          {
+            "id": "T-GUIDE",
+            "label": "guide p39; owner pp430,433–435"
+          },
+          {
+            "id": "T-OM",
+            "label": "guide p39; owner pp430,433–435"
+          }
+        ]
+      },
+      {
+        "task": "lights",
+        "operations": [
+          "T-LAMPS"
+        ],
+        "cadence": null,
+        "sources": [
+          {
+            "id": "T-GUIDE",
+            "label": "guide p39; owner pp430,433–435"
+          },
+          {
+            "id": "T-OM",
+            "label": "guide p39; owner pp430,433–435"
+          }
+        ]
+      },
+      {
+        "task": "rotate",
+        "operations": [
+          "T-ROTATE"
+        ],
+        "cadence": null,
+        "sources": [
+          {
+            "id": "T-GUIDE",
+            "label": "guide p39; owner pp430,433–435"
+          },
+          {
+            "id": "T-OM",
+            "label": "guide p39; owner pp430,433–435"
+          }
+        ]
+      },
+      {
+        "task": "tires",
+        "operations": [
+          "T-PRESSURE",
+          "T-TREAD"
+        ],
+        "cadence": "Every 2 weeks or at least monthly incl spare, cold (T-OM p471–472); routine daily check p461. Ongoing tread/condition inspection; any tire >6 years old checked by qualified technician; snow tire winter-effectiveness threshold 4 mm (T-OM pp455,461–462).",
+        "sources": [
+          {
+            "id": "T-GUIDE",
+            "label": "guide p39; owner pp430,433–435"
+          },
+          {
+            "id": "T-OM",
+            "label": "guide p39; owner pp430,433–435"
+          }
+        ]
+      },
+      {
+        "task": "wipers",
+        "operations": [
+          "T-WASHER",
+          "T-WIPERS"
+        ],
+        "cadence": null,
+        "sources": [
+          {
+            "id": "T-GUIDE",
+            "label": "guide p39; owner pp430,433–435"
+          },
+          {
+            "id": "T-OM",
+            "label": "guide p39; owner pp430,433–435"
+          }
+        ]
+      }
+    ],
+    "ownerCareCadence": "ongoing general maintenance; owner p430 daily basis; do not add fixed mileage intervals",
+    "crosswalk": {
+      "T-ADDITIVE": "additive",
+      "T-AIR-FILTER": "engine-filter",
+      "T-AIR-FILTER-INSPECT": "air-check",
+      "T-BALL-JOINT": "ball",
+      "T-BATTERY": "battery",
+      "T-BRAKE-HOSE": "hoses",
+      "T-BRAKE-LEVEL": "fluids",
+      "T-BRAKE-LINE": "hoses",
+      "T-BRAKE-MEASURE": "brakes",
+      "T-CABIN-FILTER": "cabin-filter",
+      "T-CALIPER": "brake-visual",
+      "T-COOL-HOSE": "cool-inspect",
+      "T-COOL-LEVEL": "fluids",
+      "T-CV-BOOT": "cv",
+      "T-ENGINE-COOLANT": "engine-coolant",
+      "T-EXHAUST": "exhaust",
+      "T-FASTENERS": "chassis",
+      "T-FUEL-CAP": "fuel-toyota",
+      "T-FUEL-LINES": "fuel",
+      "T-HV-CLEAN": "hv-clean",
+      "T-HV-INTAKE": "hv-inspect",
+      "T-INV-LEVEL": "fluids",
+      "T-INVERTER-COOLANT": "inverter",
+      "T-LAMPS": "lights",
+      "T-MAT": "floor",
+      "T-OIL": "oil-filter",
+      "T-OIL-FILTER": "oil-filter",
+      "T-OIL-LEVEL": "fluids",
+      "T-PADS": "brake-visual",
+      "T-PLUGS": "plugs",
+      "T-PRESSURE": "tires",
+      "T-RACK": "steering",
+      "T-RACK-BOOT": "steering",
+      "T-RADIATOR": "cool-inspect",
+      "T-RESET": "reset",
+      "T-ROTATE": "rotate",
+      "T-ROTORS": "brake-visual",
+      "T-TANK-BAND": "fuel-toyota",
+      "T-TIE-ROD": "steering",
+      "T-TRANS-FLUID": "transaxle",
+      "T-TRANS-LEAK": "trans-leak",
+      "T-TREAD": "tires",
+      "T-VAPOR-HOSE": "fuel-toyota",
+      "T-WASHER": "wipers",
+      "T-WIPERS": "wipers"
+    },
+    "notRepresented": [
+      {
+        "id": "T-ACCEL-PEDAL",
+        "title": "Accelerator pedal function",
+        "reason": "Toyota ongoing owner function check; no catalog task"
+      },
+      {
+        "id": "T-BRAKE-FUNCTION",
+        "title": "Service brake operation",
+        "reason": "Toyota ongoing owner function check; no catalog task"
+      },
+      {
+        "id": "T-BRAKE-PEDAL",
+        "title": "Brake pedal free play and reserve",
+        "reason": "Toyota ongoing owner function check; no catalog task"
+      },
+      {
+        "id": "T-DOORS",
+        "title": "Door and trunk latch function",
+        "reason": "Toyota ongoing owner function check; no catalog task"
+      },
+      {
+        "id": "T-HEADREST",
+        "title": "Adjustable head restraint function",
+        "reason": "Toyota ongoing owner function check; no catalog task"
+      },
+      {
+        "id": "T-HOOD",
+        "title": "Hood primary and secondary latch function",
+        "reason": "Toyota ongoing owner function check; no catalog task"
+      },
+      {
+        "id": "T-LEAK-GROUND",
+        "title": "General parked fluid-leak observation",
+        "reason": "Toyota ongoing owner function check; no catalog task"
+      },
+      {
+        "id": "T-LIFT",
+        "title": "Vehicle lifting and support",
+        "reason": "Support setup for wheel-off work; handled by the execution gate, not scheduled"
+      },
+      {
+        "id": "T-PARK-BRAKE",
+        "title": "Parking brake functional check",
+        "reason": "Supporting functional check; no catalog task"
+      },
+      {
+        "id": "T-PARK-MECH",
+        "title": "Hybrid transmission Park holding function",
+        "reason": "Toyota ongoing owner function check; no catalog task"
+      },
+      {
+        "id": "T-SEAT",
+        "title": "Seat controls and locking",
+        "reason": "Toyota ongoing owner function check; no catalog task"
+      },
+      {
+        "id": "T-SEAT-BELT",
+        "title": "Seat belt webbing, buckles and retractors",
+        "reason": "Toyota ongoing owner function check; no catalog task"
+      },
+      {
+        "id": "T-STEERING-WHEEL",
+        "title": "Steering wheel function and free play",
+        "reason": "Toyota ongoing owner function check; no catalog task"
+      },
+      {
+        "id": "T-TPMS",
+        "title": "Tire pressure system initialization/calibration",
+        "reason": "Supporting step of the rotation workflow (TPMS initialization); not a separate requirement"
+      },
+      {
+        "id": "T-WARNINGS",
+        "title": "Indicators and buzzer operation",
+        "reason": "Toyota ongoing owner function check; no catalog task"
+      },
+      {
+        "id": "T-WHEEL-NUT",
+        "title": "Wheel nut presence and security",
+        "reason": "Ongoing owner check covered inside the rotation workflow; no catalog task"
+      }
+    ],
+    "performer": {
+      "additive": "diy",
+      "air-check": "diy",
+      "ball": "diy",
+      "battery": "diy",
+      "battery-replace": "either",
+      "brake-visual": "diy",
+      "brakes": "diy",
+      "cabin-filter": "either",
+      "chassis": "professional",
+      "cool-inspect": "diy",
+      "cv": "diy",
+      "engine-coolant": "either",
+      "engine-filter": "either",
+      "exhaust": "diy",
+      "floor": "diy",
+      "fluids": "diy",
+      "fuel": "diy",
+      "fuel-toyota": "diy",
+      "hoses": "diy",
+      "hv-clean": "diy",
+      "hv-inspect": "diy",
+      "inverter": "either",
+      "lights": "diy",
+      "oil-filter": "either",
+      "pads-replace": "either",
+      "plugs": "either",
+      "reset": "diy",
+      "rotate": "either",
+      "steering": "diy",
+      "tires": "diy",
+      "trans-leak": "diy",
+      "transaxle": "either",
+      "wipers": "diy"
+    },
+    "tightened": [],
+    "tighteningRule": "/^(professional_only|professional_path_required|professional_recommended|professional_or_supervised|advanced_professional)/"
+  },
+  "crv": {
+    "researchVehicle": "crv-awd",
+    "source": "H-MM",
+    "combinedCodeRule": "Union main and each displayed subcode. Keep each code and mapped actions individually. Do not treat predicted codes as observed.",
+    "codes": {
+      "1": {
+        "operations": [
+          "H-ROTATE"
+        ],
+        "tasks": [
+          "rotate"
+        ],
+        "note": "Rotate tires."
+      },
+      "2": {
+        "operations": [
+          "H-AIR-FILTER",
+          "H-CABIN-FILTER",
+          "H-BELT"
+        ],
+        "tasks": [
+          "belt",
+          "cabin-filter",
+          "engine-filter"
+        ],
+        "note": "Engine and cabin filters and belt inspection."
+      },
+      "3": {
+        "operations": [
+          "H-TRANS-FLUID"
+        ],
+        "tasks": [
+          "cvt"
+        ],
+        "note": "CVT fluid."
+      },
+      "4": {
+        "operations": [
+          "H-PLUGS",
+          "H-VALVE-CLEARANCE"
+        ],
+        "tasks": [
+          "plugs",
+          "valves"
+        ],
+        "note": "Plugs and valve clearance."
+      },
+      "5": {
+        "operations": [
+          "H-ENGINE-COOLANT"
+        ],
+        "tasks": [
+          "coolant-drain-fill"
+        ],
+        "note": "Engine coolant."
+      },
+      "6": {
+        "operations": [
+          "H-DIFF-FLUID"
+        ],
+        "tasks": [
+          "diff"
+        ],
+        "note": "Rear differential applies to AWD."
+      },
+      "7": {
+        "operations": [
+          "H-BRAKE-FLUID"
+        ],
+        "tasks": [
+          "brake-fluid"
+        ],
+        "note": "Brake fluid."
+      },
+      "A": {
+        "operations": [
+          "H-OIL"
+        ],
+        "tasks": [
+          "oil"
+        ],
+        "note": "Oil only; filter not required by A."
+      },
+      "B": {
+        "operations": [
+          "H-OIL",
+          "H-OIL-FILTER",
+          "H-PADS",
+          "H-ROTORS",
+          "H-CALIPER",
+          "H-TIE-ROD",
+          "H-RACK",
+          "H-RACK-BOOT",
+          "H-SUSPENSION",
+          "H-SUSPENSION-STRUT",
+          "H-SUSPENSION-SPRING",
+          "H-SUSPENSION-ARM",
+          "H-SUSPENSION-LINK",
+          "H-BALL-JOINT",
+          "H-CV-BOOT",
+          "H-BRAKE-HOSE",
+          "H-BRAKE-LINE",
+          "H-COOL-LEVEL",
+          "H-BRAKE-LEVEL",
+          "H-WASHER",
+          "H-TRANS-LEAK",
+          "H-EXHAUST",
+          "H-FUEL-LINES",
+          "H-CVT-LEVEL",
+          "H-DIFF-LEVEL"
+        ],
+        "tasks": [
+          "brakes",
+          "cv",
+          "exhaust",
+          "fluids",
+          "fuel",
+          "hoses",
+          "oil-filter",
+          "steering",
+          "suspension",
+          "underbody",
+          "wipers"
+        ],
+        "note": "Oil and filter plus brake, steering, suspension, driveline boots, brake plumbing, fluid, exhaust and fuel inspections. Expanded inspection components are research decomposition. CVT and rear differential fluid level/condition checks separated from external leak observations. Factory KA 17445 calls for pad/disc thickness, caliper mounting bolt tightness, suspension bolt tightness, boot band tightness, master cylinder/VSA unit and catalytic heat shield checks; parking brake functional check remains supporting, not standalone required item. Factory KA 17445 calls for pad/disc thickness, caliper mounting bolt tightness, suspension bolt tightness, boot band tightness, master cylinder/VSA unit and catalytic heat shield checks; parking brake functional check remains supporting, not standalone required item."
+      }
+    },
+    "exceptions": [
+      {
+        "operations": [
+          "H-OIL"
+        ],
+        "tasks": [
+          "oil"
+        ],
+        "trigger": "no Minder message within 12 months after reset",
+        "source": "H-MM",
+        "kind": "months-after-reset",
+        "months": 12,
+        "resetCodes": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "operations": [
+          "H-AIR-FILTER"
+        ],
+        "tasks": [
+          "engine-filter"
+        ],
+        "trigger": "dusty conditions",
+        "source": "H-MM",
+        "kind": "condition-interval",
+        "flag": "dust",
+        "miles": 15000
+      },
+      {
+        "operations": [
+          "H-CABIN-FILTER"
+        ],
+        "tasks": [
+          "cabin-filter"
+        ],
+        "trigger": "primarily urban areas with high industrial/diesel soot",
+        "source": "H-MM",
+        "kind": "condition-interval",
+        "flag": "soot",
+        "miles": 15000
+      },
+      {
+        "operations": [
+          "H-TRANS-FLUID"
+        ],
+        "tasks": [
+          "cvt"
+        ],
+        "trigger": "regular very-low-speed mountainous driving or trailer towing",
+        "source": "H-MM",
+        "kind": "condition-interval",
+        "flag": "mountain",
+        "miles": 25000
+      },
+      {
+        "operations": [
+          "H-BRAKE-FLUID"
+        ],
+        "tasks": [
+          "brake-fluid"
+        ],
+        "trigger": "no item 7 message within 36 months after item 7 reset",
+        "source": "H-MM",
+        "kind": "months-after-reset",
+        "months": 36,
+        "resetCodes": [
+          "7"
+        ]
+      },
+      {
+        "operations": [
+          "H-IDLE"
+        ],
+        "tasks": [
+          "idle-check"
+        ],
+        "trigger": "every 160000 mi; fixed mileage planning, verify baseline if missed",
+        "source": "H-MM",
+        "kind": "fixed-miles",
+        "miles": 160000
+      },
+      {
+        "operations": [
+          "H-VALVE-ADJUST"
+        ],
+        "tasks": [],
+        "trigger": "noisy valves during A/B/1/2/3",
+        "source": "H-MM",
+        "kind": "unrepresented",
+        "reason": "Only when valves are noisy during A/B/1/2/3 service; no owner-confirmable condition flag"
+      }
+    ],
+    "ownerCare": [
+      {
+        "task": "battery",
+        "operations": [
+          "H-BATTERY"
+        ],
+        "cadence": "Check terminal corrosion monthly (H-OM p605).",
+        "sources": [
+          {
+            "id": "H-OM"
+          }
+        ]
+      },
+      {
+        "task": "fluids",
+        "operations": [
+          "H-OIL-LEVEL"
+        ],
+        "cadence": "every refuel per H-OM p578; also mandatory final check for H-OIL and H-OIL-FILTER",
+        "sources": [
+          {
+            "id": "H-OM"
+          }
+        ]
+      },
+      {
+        "task": "lights",
+        "operations": [
+          "H-LAMPS"
+        ],
+        "cadence": "Check exterior-light operation monthly (H-OM p566).",
+        "sources": [
+          {
+            "id": "H-OM"
+          }
+        ]
+      },
+      {
+        "task": "tires",
+        "operations": [
+          "H-PRESSURE",
+          "H-TREAD"
+        ],
+        "cadence": "Daily visual; gauge monthly and before long trips, spare included (H-OM p596). Inspect tires and valve stems when checking inflation. Annual inspections from age five; all tires including spare removed at ten years (H-OM pp596,601).",
+        "sources": [
+          {
+            "id": "H-OM"
+          }
+        ]
+      },
+      {
+        "task": "wipers",
+        "operations": [
+          "H-WIPERS"
+        ],
+        "cadence": "At least every six months (H-OM p566).",
+        "sources": [
+          {
+            "id": "H-OM"
+          }
+        ]
+      }
+    ],
+    "crosswalk": {
+      "H-AIR-FILTER": "engine-filter",
+      "H-BALL-JOINT": "suspension",
+      "H-BATTERY": "battery",
+      "H-BELT": "belt",
+      "H-BRAKE-FLUID": "brake-fluid",
+      "H-BRAKE-HOSE": "hoses",
+      "H-BRAKE-LEVEL": "fluids",
+      "H-BRAKE-LINE": "hoses",
+      "H-CABIN-FILTER": "cabin-filter",
+      "H-CALIPER": "brakes",
+      "H-COOL-HOSE": "cool-inspect",
+      "H-COOL-LEVEL": "fluids",
+      "H-CV-BOOT": "cv",
+      "H-DIFF-FLUID": "diff",
+      "H-ENGINE-COOLANT": "coolant-drain-fill",
+      "H-EXHAUST": "exhaust",
+      "H-FUEL-LINES": "fuel",
+      "H-IDLE": "idle-check",
+      "H-LAMPS": "lights",
+      "H-OIL": "oil",
+      "H-OIL-FILTER": "oil-filter",
+      "H-OIL-LEVEL": "fluids",
+      "H-PADS": "brakes",
+      "H-PLUGS": "plugs",
+      "H-PRESSURE": "tires",
+      "H-RACK": "steering",
+      "H-RACK-BOOT": "steering",
+      "H-RADIATOR": "cool-inspect",
+      "H-RESET": "reset",
+      "H-ROTATE": "rotate",
+      "H-ROTORS": "brakes",
+      "H-SUSPENSION": "suspension",
+      "H-SUSPENSION-ARM": "suspension",
+      "H-SUSPENSION-LINK": "suspension",
+      "H-SUSPENSION-SPRING": "suspension",
+      "H-SUSPENSION-STRUT": "suspension",
+      "H-TIE-ROD": "steering",
+      "H-TRANS-FLUID": "cvt",
+      "H-TRANS-LEAK": "underbody",
+      "H-TREAD": "tires",
+      "H-VALVE-CLEARANCE": "valves",
+      "H-WASHER": "wipers",
+      "H-WIPERS": "wipers"
+    },
+    "notRepresented": [
+      {
+        "id": "H-CVT-LEVEL",
+        "title": "CVT fluid level and condition",
+        "reason": "Minder B professional CVT level/condition check; no CR-V catalog task (performed with dealer B service)"
+      },
+      {
+        "id": "H-DIFF-LEVEL",
+        "title": "AWD differential fluid level and condition",
+        "reason": "Minder B professional rear differential level/condition check; no CR-V catalog task (performed with dealer B service)"
+      },
+      {
+        "id": "H-LIFT",
+        "title": "Vehicle lifting and support",
+        "reason": "Support setup for wheel-off work; handled by the execution gate, not scheduled"
+      },
+      {
+        "id": "H-PARK-BRAKE",
+        "title": "Parking brake functional check",
+        "reason": "Supporting check for Minder B (research: not a standalone required item); no catalog task"
+      },
+      {
+        "id": "H-TPMS",
+        "title": "Tire pressure system initialization/calibration",
+        "reason": "Supporting step of the rotation workflow (TPMS calibration); not a separate requirement"
+      },
+      {
+        "id": "H-VALVE-ADJUST",
+        "title": "Valve adjustment if noisy",
+        "reason": "Only when valves are noisy during A/B/1/2/3 service; no owner-confirmable condition flag"
+      }
+    ],
+    "performer": {
+      "battery": "diy",
+      "battery-replace": "either",
+      "belt": "diy",
+      "brake-fluid": "professional",
+      "brakes": "diy",
+      "cabin-filter": "either",
+      "cool-inspect": "diy",
+      "coolant-drain-fill": "either",
+      "cv": "diy",
+      "cvt": "professional",
+      "diff": "professional",
+      "engine-filter": "either",
+      "exhaust": "diy",
+      "fluids": "diy",
+      "fuel": "diy",
+      "hoses": "diy",
+      "idle-check": "professional",
+      "lights": "diy",
+      "oil": "either",
+      "oil-filter": "either",
+      "pads-replace": "either",
+      "plugs": "either",
+      "reset": "diy",
+      "rotate": "either",
+      "steering": "diy",
+      "suspension": "diy",
+      "tires": "diy",
+      "underbody": "diy",
+      "valves": "professional",
+      "wipers": "diy"
+    },
+    "tightened": [],
+    "tighteningRule": "/^(professional_only|professional_path_required|professional_recommended|professional_or_supervised|advanced_professional)/"
+  }
+}

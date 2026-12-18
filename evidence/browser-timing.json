@@ -1,6 +1,6 @@
 {
-  "domContentLoadedMs": 22,
-  "loadMs": 118,
-  "resourceCount": 11,
-  "transferredBytes": 328214
+  "domContentLoadedMs": 203,
+  "loadMs": 1451,
+  "resourceCount": 47,
+  "transferredBytes": 2387966
 }

@@ -1,0 +1,1056 @@
+{
+  "_about": "Interactive views of reference images (src/content/guided-photo-assets.json). crop is [left, top, width, height] as fractions of the cached image; marks are fractions of the cropped view. Marks were placed by inspecting each image against the research location text; legend lines repeat the callouts printed in the source figure. Steps point at a view with guide.view {id, mark}.",
+  "camry-bay": {
+    "ref": "PR0031",
+    "crop": [
+      0,
+      0.12,
+      1,
+      0.88
+    ],
+    "marks": [
+      {
+        "id": "oil-filler",
+        "x": 0.245,
+        "y": 0.267,
+        "label": "Oil filler cap"
+      },
+      {
+        "id": "dipstick",
+        "x": 0.305,
+        "y": 0.394,
+        "label": "Dipstick (yellow loop)"
+      },
+      {
+        "id": "brake",
+        "x": 0.77,
+        "y": 0.273,
+        "label": "Brake fluid reservoir"
+      },
+      {
+        "id": "coolant",
+        "x": 0.085,
+        "y": 0.52,
+        "label": "Coolant reservoirs (pink): engine and power control unit"
+      },
+      {
+        "id": "airbox",
+        "x": 0.79,
+        "y": 0.77,
+        "label": "Engine air filter box"
+      },
+      {
+        "id": "fuse",
+        "x": 0.925,
+        "y": 0.55,
+        "label": "Relay and fuse box (not the air filter)"
+      },
+      {
+        "id": "engine-cover",
+        "x": 0.41,
+        "y": 0.2,
+        "label": "Engine cover: ignition coils and spark plugs underneath"
+      }
+    ]
+  },
+  "camry-own-bay": {
+    "ref": "PV1308",
+    "crop": [
+      0.03,
+      0.28,
+      0.94,
+      0.66
+    ],
+    "marks": [
+      {
+        "id": "oil-filler",
+        "x": 0.287,
+        "y": 0.303,
+        "label": "Oil filler cap"
+      },
+      {
+        "id": "dipstick",
+        "x": 0.415,
+        "y": 0.402,
+        "label": "Dipstick (yellow loop)"
+      },
+      {
+        "id": "brake",
+        "x": 0.75,
+        "y": 0.136,
+        "label": "Brake fluid reservoir"
+      },
+      {
+        "id": "coolant",
+        "x": 0.181,
+        "y": 0.712,
+        "label": "Coolant reservoirs (pink): engine and power control unit"
+      },
+      {
+        "id": "airbox",
+        "x": 0.872,
+        "y": 0.606,
+        "label": "Engine air filter box"
+      },
+      {
+        "id": "fuse",
+        "x": 0.915,
+        "y": 0.303,
+        "label": "Relay and fuse box (not the air filter)"
+      },
+      {
+        "id": "engine-cover",
+        "x": 0.394,
+        "y": 0.182,
+        "label": "Engine cover: ignition coils and spark plugs underneath"
+      }
+    ]
+  },
+  "crv-bay": {
+    "ref": "PR0265",
+    "crop": [
+      0,
+      0.06,
+      1,
+      0.88
+    ],
+    "marks": [
+      {
+        "id": "oil-filler",
+        "x": 0.265,
+        "y": 0.432,
+        "label": "Oil filler cap"
+      },
+      {
+        "id": "dipstick",
+        "x": 0.27,
+        "y": 0.676,
+        "label": "Orange dipstick"
+      },
+      {
+        "id": "brake",
+        "x": 0.71,
+        "y": 0.239,
+        "label": "Brake fluid reservoir"
+      },
+      {
+        "id": "coolant",
+        "x": 0.11,
+        "y": 0.58,
+        "label": "Coolant reserve tank"
+      },
+      {
+        "id": "battery",
+        "x": 0.86,
+        "y": 0.386,
+        "label": "12 V battery"
+      },
+      {
+        "id": "airbox",
+        "x": 0.82,
+        "y": 0.682,
+        "label": "Engine air filter box"
+      },
+      {
+        "id": "engine-cover",
+        "x": 0.5,
+        "y": 0.33,
+        "label": "Engine cover: ignition coils and spark plugs underneath"
+      }
+    ]
+  },
+  "crv-oil": {
+    "ref": "PR0132",
+    "crop": null,
+    "marks": [
+      {
+        "id": "oil-filler",
+        "x": 0.245,
+        "y": 0.42,
+        "label": "Oil filler cap"
+      },
+      {
+        "id": "dipstick",
+        "x": 0.245,
+        "y": 0.765,
+        "label": "Orange dipstick"
+      },
+      {
+        "id": "brake",
+        "x": 0.88,
+        "y": 0.15,
+        "label": "Brake fluid reservoir"
+      }
+    ]
+  },
+  "camry-lift": {
+    "ref": "PR0069",
+    "crop": [
+      0,
+      0.05,
+      1,
+      0.68
+    ],
+    "marks": [
+      {
+        "id": "front-jack",
+        "x": 0.22,
+        "y": 0.316,
+        "label": "Front jack point, behind the front bumper"
+      },
+      {
+        "id": "rear-jack",
+        "x": 0.753,
+        "y": 0.284,
+        "label": "Rear jack point, ahead of the rear bumper"
+      },
+      {
+        "id": "stand-front",
+        "x": 0.384,
+        "y": 0.521,
+        "label": "Front stand points, both sides behind the front wheels"
+      },
+      {
+        "id": "stand-rear",
+        "x": 0.621,
+        "y": 0.521,
+        "label": "Rear stand points, both sides ahead of the rear wheels"
+      }
+    ],
+    "legend": [
+      "Hatched squares: lift plates only, not for stands"
+    ]
+  },
+  "camry-jack-front": {
+    "ref": "PR0071",
+    "crop": [
+      0.105,
+      0.295,
+      0.82,
+      0.185
+    ],
+    "marks": [
+      {
+        "id": "contact",
+        "x": 0.785,
+        "y": 0.47,
+        "label": "Front jack point: jack saddle centered here"
+      }
+    ],
+    "legend": [
+      "Front: jack contact point"
+    ]
+  },
+  "camry-jack-rear": {
+    "ref": "PR0071",
+    "crop": [
+      0.105,
+      0.52,
+      0.82,
+      0.185
+    ],
+    "marks": [
+      {
+        "id": "contact",
+        "x": 0.79,
+        "y": 0.38,
+        "label": "Rear jack point: jack saddle centered here"
+      }
+    ],
+    "legend": [
+      "Rear: jack contact point"
+    ]
+  },
+  "camry-undercover": {
+    "ref": "PR0133",
+    "crop": null,
+    "marks": [],
+    "legend": [
+      "Arrows: fasteners holding the center under cover"
+    ]
+  },
+  "camry-dipstick-pull": {
+    "ref": "PR0135",
+    "crop": [
+      0.5,
+      0.24,
+      0.42,
+      0.19
+    ],
+    "marks": [],
+    "legend": [
+      "Hold a rag under the end and pull the dipstick out"
+    ]
+  },
+  "camry-dipstick-marks": {
+    "ref": "PR0135",
+    "crop": [
+      0.5,
+      0.53,
+      0.42,
+      0.19
+    ],
+    "marks": [],
+    "legend": [
+      "1: low",
+      "2: normal",
+      "3: excessive"
+    ]
+  },
+  "camry-coolant-engine": {
+    "ref": "PR0262",
+    "crop": [
+      0.52,
+      0.163,
+      0.4,
+      0.16
+    ],
+    "marks": [],
+    "legend": [
+      "1: reservoir cap",
+      "2: F line",
+      "3: L line"
+    ]
+  },
+  "camry-coolant-pcu": {
+    "ref": "PR0262",
+    "crop": [
+      0.52,
+      0.425,
+      0.4,
+      0.192
+    ],
+    "marks": [],
+    "legend": [
+      "1: reservoir cap",
+      "2: FULL line",
+      "3: LOW line"
+    ]
+  },
+  "camry-cabin-up": {
+    "ref": "PR0060",
+    "crop": [
+      0.52,
+      0.055,
+      0.41,
+      0.19
+    ],
+    "marks": [],
+    "legend": [
+      "The UP marks on the filter and the case point up"
+    ]
+  },
+  "camry-hv-vacuum": {
+    "ref": "PR0061",
+    "crop": [
+      0.52,
+      0.34,
+      0.4,
+      0.185
+    ],
+    "marks": [],
+    "legend": [
+      "Vacuum the dust from the intake vent"
+    ]
+  },
+  "camry-hv-clip": {
+    "ref": "PR0061",
+    "crop": [
+      0.52,
+      0.64,
+      0.4,
+      0.185
+    ],
+    "marks": [],
+    "legend": [
+      "1–2: remove the clip with a Phillips screwdriver"
+    ]
+  },
+  "camry-hv-cover": {
+    "ref": "PR0062",
+    "crop": [
+      0.52,
+      0.055,
+      0.4,
+      0.185
+    ],
+    "marks": [],
+    "legend": [
+      "1: pull to release the 7 claws, starting at the upper right",
+      "2: pull the cover toward the front"
+    ]
+  },
+  "camry-hv-filter": {
+    "ref": "PR0062",
+    "crop": [
+      0.52,
+      0.29,
+      0.4,
+      0.28
+    ],
+    "marks": [],
+    "legend": [
+      "1: release the 3 claws",
+      "2: remove the filter from the cover"
+    ]
+  },
+  "camry-hv-refit-filter": {
+    "ref": "PR0063",
+    "crop": [
+      0.52,
+      0.055,
+      0.4,
+      0.27
+    ],
+    "marks": [],
+    "legend": [
+      "1: engage the filter in the 2 claws",
+      "2: engage the 3 claws"
+    ]
+  },
+  "camry-hv-refit-cover": {
+    "ref": "PR0063",
+    "crop": [
+      0.52,
+      0.33,
+      0.4,
+      0.185
+    ],
+    "marks": [],
+    "legend": [
+      "1: insert the cover's tab",
+      "2: push to engage the 7 claws"
+    ]
+  },
+  "camry-hv-refit-clip": {
+    "ref": "PR0063",
+    "crop": [
+      0.52,
+      0.515,
+      0.4,
+      0.19
+    ],
+    "marks": [],
+    "legend": [
+      "Refit the clip with a Phillips screwdriver"
+    ]
+  },
+  "camry-rotation": {
+    "ref": "PR0074",
+    "crop": [
+      0.52,
+      0.695,
+      0.4,
+      0.185
+    ],
+    "marks": [],
+    "legend": [
+      "Toyota pattern: front and rear swap on the same side"
+    ]
+  },
+  "camry-tpms": {
+    "ref": "PR0041",
+    "crop": [
+      0.05,
+      0.135,
+      0.9,
+      0.155
+    ],
+    "marks": [],
+    "legend": [
+      "4.2-in display (left) and 7-in display (right)"
+    ]
+  },
+  "crv-lift": {
+    "ref": "PR0072",
+    "crop": null,
+    "marks": [
+      {
+        "id": "stand-front",
+        "x": 0.354,
+        "y": 0.374,
+        "label": "Front support point, behind the front wheel"
+      },
+      {
+        "id": "stand-rear",
+        "x": 0.556,
+        "y": 0.374,
+        "label": "Rear support point, ahead of the rear wheel"
+      }
+    ],
+    "legend": [
+      "Front support points (behind the front wheels) and rear support points (ahead of the rear wheels)"
+    ]
+  },
+  "plug-conditions": {
+    "ref": "PR0322",
+    "crop": null,
+    "marks": [],
+    "legend": [
+      "Normal: light grey or tan deposits, slight electrode erosion",
+      "Carbon fouling: dry, soft black carbon on the insulator and electrodes",
+      "Pre-ignition: melted or burned centre or ground electrode"
+    ]
+  },
+  "filter-seat": {
+    "ref": "PR0147",
+    "crop": null,
+    "marks": [],
+    "legend": [
+      "1: engine-side sealing face, with no old gasket left on it"
+    ]
+  },
+  "wiper-cracked": {
+    "ref": "PR0346",
+    "crop": null,
+    "marks": [],
+    "legend": [
+      "Dried, hardened and cracked rubber edge"
+    ]
+  },
+  "wiper-torn": {
+    "ref": "PR0347",
+    "crop": null,
+    "marks": [],
+    "legend": [
+      "Torn blade, insert separated"
+    ]
+  },
+  "battery-corrosion": {
+    "ref": "PR0357",
+    "crop": null,
+    "marks": [],
+    "legend": [
+      "Corrosion build-up on a terminal"
+    ]
+  },
+  "crv-tpms-color": {
+    "ref": "PR0028",
+    "crop": null,
+    "marks": [],
+    "legend": [
+      "Color audio: Vehicle Settings, TPMS Calibration, Calibrate"
+    ]
+  },
+  "crv-tpms-display": {
+    "ref": "PR0029",
+    "crop": null,
+    "marks": [],
+    "legend": [
+      "Display Audio: Settings, Vehicle, TPMS Calibration, Calibrate"
+    ]
+  },
+  "camry-filter": {
+    "ref": "PR0404",
+    "crop": null,
+    "marks": []
+  },
+  "crv-filter": {
+    "ref": "PR0142",
+    "crop": null,
+    "marks": []
+  },
+  "crv-filter-access": {
+    "ref": "PR0445",
+    "crop": null,
+    "marks": []
+  },
+  "filter-cup": {
+    "ref": "PR0145",
+    "crop": null,
+    "marks": []
+  },
+  "camry-trunk-battery": {
+    "ref": "PR0354",
+    "crop": null,
+    "marks": [
+      {
+        "id": "positive",
+        "x": 0.29,
+        "y": 0.4,
+        "label": "Positive terminal (red cover)"
+      },
+      {
+        "id": "negative",
+        "x": 0.75,
+        "y": 0.44,
+        "label": "Negative terminal"
+      },
+      {
+        "id": "label",
+        "x": 0.43,
+        "y": 0.24,
+        "label": "Battery label: type, rating, date"
+      }
+    ]
+  },
+  "camry-mid": {
+    "ref": "PR0370",
+    "crop": null,
+    "marks": []
+  },
+  "crv-oil-life": {
+    "ref": "PR0373",
+    "crop": null,
+    "marks": []
+  },
+  "camry-glovebox-covers": {
+    "ref": "PR0050",
+    "crop": null,
+    "marks": [
+      {
+        "id": "case",
+        "x": 0.48,
+        "y": 0.38,
+        "label": "Filter case: pull straight out, held level"
+      },
+      {
+        "id": "cover",
+        "x": 0.42,
+        "y": 0.6,
+        "label": "Cover, removed"
+      }
+    ]
+  },
+  "camry-glovebox-panel": {
+    "ref": "PR0391",
+    "crop": null,
+    "marks": [
+      {
+        "id": "claw",
+        "x": 0.815,
+        "y": 0.47,
+        "label": "Claw: press to release, then slide the cover out of its left guides"
+      }
+    ]
+  },
+  "star-pattern": {
+    "ref": "PR0075",
+    "crop": null,
+    "marks": [],
+    "legend": [
+      "Tighten in the numbered order: 1, 2, 3, 4, 5"
+    ]
+  },
+  "crv-rotation": {
+    "ref": "PR0076",
+    "crop": null,
+    "marks": [],
+    "legend": [
+      "Tires without rotation marks: the crossed pattern",
+      "Tires with rotation marks: front and rear swap on the same side"
+    ]
+  },
+  "crv-drain-car": {
+    "ref": "PV0001",
+    "crop": [
+      0.18,
+      0.2,
+      0.64,
+      0.8
+    ],
+    "marks": [
+      {
+        "id": "bolt",
+        "x": 0.484,
+        "y": 0.4,
+        "label": "Engine oil drain bolt"
+      },
+      {
+        "id": "casting",
+        "x": 0.359,
+        "y": 0.75,
+        "label": "ENGINE OIL cast in the pan: the engine drain, not the CVT"
+      }
+    ],
+    "legend": []
+  },
+  "crv-lid-car": {
+    "ref": "PV0002",
+    "crop": [
+      0.05,
+      0.22,
+      0.95,
+      0.62
+    ],
+    "marks": [
+      {
+        "id": "lid",
+        "x": 0.526,
+        "y": 0.532,
+        "label": "Under cover lid (metal panel), held by Phillips screws and slotted fasteners around its edge"
+      }
+    ],
+    "legend": []
+  },
+  "crv-lid-screw": {
+    "ref": "PV0003",
+    "crop": [
+      0.15,
+      0.22,
+      0.75,
+      0.7
+    ],
+    "marks": [
+      {
+        "id": "screw",
+        "x": 0.529,
+        "y": 0.32,
+        "label": "Phillips screw, in the black under cover at the lid edge"
+      }
+    ],
+    "legend": []
+  },
+  "crv-lid-turn": {
+    "ref": "PV0004",
+    "crop": [
+      0.15,
+      0.22,
+      0.75,
+      0.7
+    ],
+    "marks": [
+      {
+        "id": "fastener",
+        "x": 0.477,
+        "y": 0.4,
+        "label": "Slotted fastener: turn 90° counterclockwise"
+      }
+    ],
+    "legend": []
+  },
+  "crv-om-drain": {
+    "ref": "PV0101",
+    "crop": null,
+    "marks": []
+  },
+  "crv-om-washer": {
+    "ref": "PV0102",
+    "crop": null,
+    "marks": []
+  },
+  "crv-om-underhood": {
+    "ref": "PV0103",
+    "crop": null,
+    "marks": []
+  },
+  "crv-om-wiper-tab": {
+    "ref": "PV0104",
+    "crop": null,
+    "marks": []
+  },
+  "crv-om-wiper-rubber": {
+    "ref": "PV0105",
+    "crop": null,
+    "marks": []
+  },
+  "crv-om-rear-arm": {
+    "ref": "PV0106",
+    "crop": null,
+    "marks": []
+  },
+  "crv-om-rear-holder": {
+    "ref": "PV0107",
+    "crop": null,
+    "marks": []
+  },
+  "crv-om-tire-label": {
+    "ref": "PV0108",
+    "crop": null,
+    "marks": []
+  },
+  "crv-om-loosen": {
+    "ref": "PV0109",
+    "crop": null,
+    "marks": []
+  },
+  "crv-om-remove": {
+    "ref": "PV0110",
+    "crop": null,
+    "marks": []
+  },
+  "crv-om-reset": {
+    "ref": "PV0111",
+    "crop": null,
+    "marks": []
+  },
+  "crv-om-battery": {
+    "ref": "PV0112",
+    "crop": null,
+    "marks": []
+  },
+  "crv-om-terminal": {
+    "ref": "PV0113",
+    "crop": null,
+    "marks": []
+  },
+  "crv-sm-cabin": {
+    "ref": "PV0114",
+    "crop": null,
+    "marks": []
+  },
+  "crv-sm-plug-check": {
+    "ref": "PV0115",
+    "crop": null,
+    "marks": []
+  },
+  "crv-sm-plug-gap": {
+    "ref": "PV0116",
+    "crop": null,
+    "marks": []
+  },
+  "crv-sm-coils": {
+    "ref": "PV0117",
+    "crop": null,
+    "marks": []
+  },
+  "camry-om-floor-mat": {
+    "ref": "PV0201",
+    "crop": [
+      0.51,
+      0.225,
+      0.41,
+      0.365
+    ],
+    "marks": [],
+    "legend": [
+      "Hook the clips through the mat eyelets, then turn each upper knob to lock, with the △ marks aligned"
+    ]
+  },
+  "camry-om-wiper-service": {
+    "ref": "PV0202",
+    "crop": [
+      0.52,
+      0.265,
+      0.4,
+      0.35
+    ],
+    "marks": [],
+    "legend": []
+  },
+  "camry-om-wiper-lift": {
+    "ref": "PV0202",
+    "crop": [
+      0.52,
+      0.655,
+      0.4,
+      0.175
+    ],
+    "marks": [],
+    "legend": []
+  },
+  "camry-om-washer": {
+    "ref": "PV0203",
+    "crop": [
+      0.74,
+      0.09,
+      0.23,
+      0.18
+    ],
+    "marks": [],
+    "legend": []
+  },
+  "camry-om-tire-label": {
+    "ref": "PV0204",
+    "crop": [
+      0.52,
+      0.155,
+      0.4,
+      0.35
+    ],
+    "marks": [],
+    "legend": []
+  },
+  "camry-om-gauge": {
+    "ref": "PV0205",
+    "crop": [
+      0.52,
+      0.095,
+      0.4,
+      0.175
+    ],
+    "marks": [],
+    "legend": [
+      "1: Tire valve",
+      "2: Tire pressure gauge"
+    ]
+  },
+  "camry-om-glovebox": {
+    "ref": "PV0206",
+    "crop": [
+      0.52,
+      0.255,
+      0.4,
+      0.175
+    ],
+    "marks": [],
+    "legend": []
+  },
+  "camry-om-filter-cover": {
+    "ref": "PV0206",
+    "crop": [
+      0.52,
+      0.44,
+      0.4,
+      0.18
+    ],
+    "marks": [],
+    "legend": [
+      "1: Unlock the filter cover",
+      "2: Move it in the direction of the arrow and pull it out of the claws"
+    ]
+  },
+  "camry-om-filter-case": {
+    "ref": "PV0206",
+    "crop": [
+      0.52,
+      0.63,
+      0.4,
+      0.17
+    ],
+    "marks": [],
+    "legend": []
+  },
+  "camry-om-bulbs-front": {
+    "ref": "PV0207",
+    "crop": [
+      0.1,
+      0.42,
+      0.405,
+      0.265
+    ],
+    "marks": [],
+    "legend": [
+      "1: Front turn signal/parking lights",
+      "2: Front side marker lights"
+    ]
+  },
+  "camry-om-bulbs-rear": {
+    "ref": "PV0207",
+    "crop": [
+      0.52,
+      0.42,
+      0.4,
+      0.265
+    ],
+    "marks": [],
+    "legend": [
+      "1: Back-up lights",
+      "2: Rear turn signal lights",
+      "3: Rear side marker lights"
+    ]
+  },
+  "camry-om-loosen": {
+    "ref": "PV0208",
+    "crop": [
+      0.52,
+      0.64,
+      0.4,
+      0.18
+    ],
+    "marks": [],
+    "legend": []
+  },
+  "camry-om-remove": {
+    "ref": "PV0209",
+    "crop": [
+      0.52,
+      0.645,
+      0.4,
+      0.175
+    ],
+    "marks": [],
+    "legend": []
+  },
+  "camry-rm-coils": {
+    "ref": "PV0221",
+    "crop": null,
+    "marks": [],
+    "legend": []
+  },
+  "camry-rm-plugs": {
+    "ref": "PV0222",
+    "crop": null,
+    "marks": [],
+    "legend": []
+  },
+  "camry-rm-cover": {
+    "ref": "PV0223",
+    "crop": null,
+    "marks": [],
+    "legend": []
+  },
+  "camry-rm-cover-lift": {
+    "ref": "PV0224",
+    "crop": null,
+    "marks": [],
+    "legend": []
+  },
+  "camry-rm-plug-gap": {
+    "ref": "PV0225",
+    "crop": null,
+    "marks": [],
+    "legend": [
+      "*a: electrode gap"
+    ]
+  },
+  "camry-rm-cool-drain": {
+    "ref": "PR0291",
+    "crop": null,
+    "marks": [],
+    "legend": [
+      "*1: No. 1 under cover",
+      "*a: drain hose"
+    ]
+  },
+  "camry-rm-engine-fill-points": {
+    "ref": "PR0292",
+    "crop": [
+      0.16,
+      0,
+      0.6,
+      0.99
+    ],
+    "marks": [
+      {
+        "id": "cap",
+        "x": 0.215,
+        "y": 0.25,
+        "label": "Toyota callout *1, engine radiator cap"
+      },
+      {
+        "id": "connector",
+        "x": 0.6,
+        "y": 0.27,
+        "label": "Toyota callout *3, EGR water hose connector if fitted"
+      },
+      {
+        "id": "drain",
+        "x": 0.52,
+        "y": 0.75,
+        "label": "Toyota callout *2, engine radiator drain cock"
+      }
+    ]
+  },
+  "camry-rm-inv-drain": {
+    "ref": "PR0296",
+    "crop": null,
+    "marks": [
+      {
+        "id": "drain",
+        "x": 0.645,
+        "y": 0.35,
+        "label": "Inverter coolant drain cock beside the attached hose"
+      }
+    ]
+  },
+  "camry-rm-inv-hose": {
+    "ref": "PR0297",
+    "crop": null,
+    "marks": [],
+    "legend": [
+      "*1: No. 1 under cover",
+      "*a: drain hose"
+    ]
+  }
+}

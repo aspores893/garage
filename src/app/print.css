@@ -16,5 +16,25 @@
 .home-columns {display:grid;gap:12px}.timeline-row.MuiButton-root {width:100%;justify-content:flex-start;text-align:left;gap:.5rem;padding:10px 0;color:inherit}.timeline-row>span:nth-last-child(2){flex:1}.timeline-row small {display:block;font-weight:400}
 @media(min-width:900px){.home-columns{grid-template-columns:1fr 1fr;gap:36px}.vehicle-home{max-width:1060px}.fleet{max-width:480px}}
 html {scroll-padding-block:80px 100px}
-@media(prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;transition-duration:0.01ms!important;animation-duration:0.01ms!important}}
+/* Reduced motion keeps opacity and color fades and drops movement: transforms, slides and size changes happen at once. */
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;transition-property:opacity,color,background-color,border-color!important;animation-duration:0.01ms!important}}
 .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* View transitions (src/ui/motion.ts): steps slide, screens fade, nothing over 400 ms. */
+::view-transition-old(root){animation:150ms ease-in both garage-fade-out}
+::view-transition-new(root){animation:210ms ease-out both garage-fade-in}
+html[data-motion=forward]::view-transition-old(root){animation-name:garage-out-left}
+html[data-motion=forward]::view-transition-new(root){animation-name:garage-in-right}
+html[data-motion=back]::view-transition-old(root){animation-name:garage-out-right}
+html[data-motion=back]::view-transition-new(root){animation-name:garage-in-left}
+::view-transition-group(garage-top),::view-transition-group(garage-bottom){animation-duration:150ms}
+@keyframes garage-fade-out{to{opacity:0}}
+@keyframes garage-fade-in{from{opacity:0}}
+@keyframes garage-out-left{to{opacity:0;transform:translateX(-32px)}}
+@keyframes garage-in-right{from{opacity:0;transform:translateX(32px)}}
+@keyframes garage-out-right{to{opacity:0;transform:translateX(32px)}}
+@keyframes garage-in-left{from{opacity:0;transform:translateX(-32px)}}
+@media(prefers-reduced-motion:reduce){
+  html[data-motion]::view-transition-old(root){animation-name:garage-fade-out}
+  html[data-motion]::view-transition-new(root){animation-name:garage-fade-in}
+}

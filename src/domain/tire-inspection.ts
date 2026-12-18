@@ -21,13 +21,18 @@ export const inspectionSet=z.object({
   tires:z.record(z.enum(corners),z.string().min(1).max(90)),
   frontPsi:pressure,rearPsi:pressure,
 });
-export const placardValues=z.object({frontPsi:pressure,rearPsi:pressure}).refine(
-  row=>row.frontPsi!==null||row.rearPsi!==null,'Enter at least one pressure from the door placard.');
-export type PlacardValues=z.infer<typeof placardValues>;
 export function applicablePressures(setup:InstalledSetup){
   const approved=setup.pressureSource==='fitment-spec'&&!!setup.pressureReference;
   return setup.fit==='other'&&!approved?{frontPsi:null,rearPsi:null}:{frontPsi:setup.frontPsi,rearPsi:setup.rearPsi};
 }
+// Only fill blanks for the original tire set. Saved targets and measured values stay fixed.
+export function fillPressureTargets(set:Session['work']['inspectionSet'],setup:InstalledSetup|null){
+  if(!set||!setup||setup.setId!==set.setId)return set;
+  const saved=applicablePressures(setup);
+  const frontPsi=set.frontPsi??saved.frontPsi,rearPsi=set.rearPsi??saved.rearPsi;
+  return frontPsi===set.frontPsi&&rearPsi===set.rearPsi?set:{...set,frontPsi,rearPsi};
+}
+
 export const treadZones=['inner','center','outer'] as const;
 export function cornerAt(position:string):Corner|undefined {
   return corners.find(corner=>cornerNames[corner]===position);

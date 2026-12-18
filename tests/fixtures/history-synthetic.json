@@ -1,0 +1,54 @@
+{
+  "format": "homebase-garage.history-import/1",
+  "source": {
+    "id": "synthetic-history-fixture",
+    "publisher": "SYNTHETIC TEST DATA",
+    "kind": "service-history-export",
+    "providedBy": "test",
+    "providedOn": "2026-11-01",
+    "notes": "SYNTHETIC. Invented providers, dates and mileage for tests only. Not a real vehicle history."
+  },
+  "vehicles": {
+    "camry": {
+      "reportedColor": "Synthetic",
+      "latestReportedOdometer": {"miles": 41500, "date": "2026-05-01"},
+      "services": [
+        {"date": "2025-03-04", "odometer": null, "provider": "Synthetic Westfield Toyota",
+          "items": ["Vehicle serviced", "Pre-delivery inspection completed"]},
+        {"date": "2025-06-10", "odometer": 30050, "provider": "Synthetic Westfield Toyota",
+          "items": ["Vehicle serviced", "30,000 mile service performed", "Oil and filter changed", "Tires rotated",
+            "Cabin air filter replaced/cleaned", "Steering/suspension checked", "Floor mat(s) checked", "Cooling system checked",
+            "Radiator checked", "Driveshaft checked", "Engine/powertrain computer/module checked"]},
+        {"date": "2025-08-15", "odometer": 33000, "provider": "Synthetic Lakeside Windshield",
+          "items": ["Vehicle serviced", "Glass repaired"]},
+        {"date": "2026-03-02", "odometer": 38000, "provider": "Synthetic Prairie Lube",
+          "items": ["Vehicle serviced", "Tires rotated"]},
+        {"date": "2026-04-20", "odometer": 39600, "provider": "Synthetic Westfield Toyota",
+          "items": ["Vehicle serviced", "Maintenance inspection completed", "Oil and filter changed", "Tires rotated",
+            "Cabin air filter replaced/cleaned", "Maintenance reminder reset"]},
+        {"date": "2026-05-01", "odometer": 41500, "provider": "Synthetic Prairie Lube",
+          "items": ["Vehicle serviced", "Wipers/washers checked"]}
+      ],
+      "administrative": [
+        {"date": "2025-03-05", "provider": "Synthetic Motor Vehicle Agency", "items": ["Title issued or updated", "Registration issued or renewed"]},
+        {"date": "2026-03-01", "provider": "Synthetic Motor Vehicle Agency", "items": ["Registration issued or renewed"]}
+      ]
+    },
+    "crv": {
+      "reportedColor": "Synthetic",
+      "latestReportedOdometer": {"miles": 21000, "date": "2025-02-14"},
+      "services": [
+        {"date": "2024-02-10", "odometer": 9800, "provider": "Synthetic Riverside Honda",
+          "items": ["Vehicle serviced", "Maintenance inspection completed", "Oil and filter changed", "Tires rotated", "Maintenance reminder reset"]},
+        {"date": "2025-02-14", "odometer": 21000, "provider": "Synthetic Riverside Honda",
+          "items": ["Vehicle serviced", "Differential fluid flushed/changed", "Rear differential fluid flushed/changed", "Air filter replaced",
+            "Cabin air filter replaced/cleaned", "Brake fluid flushed/changed", "Mud flaps/splash guards installed", "Brakes checked", "Fluids checked"]}
+      ],
+      "administrative": [
+        {"date": "2024-01-05", "provider": "Synthetic Motor Vehicle Agency", "items": ["Registration issued or renewed"]},
+        {"date": "2025-09-01", "odometer": 26000, "provider": "Synthetic Auction Report",
+          "items": ["Listed as a dealer vehicle", "Tires rotated"]}
+      ]
+    }
+  }
+}

@@ -1,83 +1,220 @@
 'use client';
-import {useRef,useState} from 'react';
-import {useMutation,useQuery} from '@tanstack/react-query';
-import {ArrowForward,BuildOutlined,ChecklistOutlined,ChevronRight,DirectionsCarFilledOutlined,History,Inventory2Outlined,LocalGasStationOutlined,SpeedOutlined} from '@mui/icons-material';
-import {Box,Button,Divider,Stack,Typography} from '@mui/material';
-import {profiles,localDate,work,type Session,type VehicleId} from '../domain/model';
-import {resumeStep} from '../domain/walkthrough';
-import {tireStep} from '../domain/tire-inspection';
-import {planToyota,planHonda} from '../domain/schedule';
-import {request,type Overview,formatMiles} from './api';
-import {NumberField,Message} from './common';
+// Garage home (round 4 frame C1): one feed per car. Now (the due work or the paused job), coming up, then done; the done
+// list is the history, one tap from each visit. The car name in the bar switches cars; search opens the guides; Log work floats.
+import {useState} from 'react';
+import {useQuery} from '@tanstack/react-query';
+import {Add,BuildRounded,CheckCircle,ChevronRight,ExpandMore,Search} from '@mui/icons-material';
+import {Alert,Box,Button,ButtonBase,Fab,IconButton,LinearProgress,Link,Stack,Typography} from '@mui/material';
+import {catalog} from '../content/catalog';
+import {bundleFor,carState,planLabel,type CarState} from '../domain/bundle';
+import {localDate,profiles,type ReadingPhoto,type Session,type VehicleId} from '../domain/model';
+import type {NeedItem,NeedsResult} from '../domain/needs';
+import {ago,resumeSummary} from '../domain/resume';
+import {visitSummary as visitReport} from '../server/report-rows';
+import {request,type Overview} from './api';
+import {CancelJob} from './cancel-job';
+import {DelayedSpinner,FindingChip} from './common';
+import {opensAsVisit,shortDate,visitMiles,visitSummary} from './history-visit';
+import {draftTitle,journeySteps,lowerFirst,runStepLabel} from './journey-steps';
+import {taskThumb} from './maintenance-visuals';
+import {LogWorkSheet} from './planner';
+import {checkInLabel,CheckInSheet,InServiceSheet,miles,shortReason,useNeeds} from './needs';
+import {Sheet} from './sheet';
+import {ChromeActions} from './task-page';
 
 export type Screen='Garage'|'Service'|'History'|'Library'|'Inventory'|'Settings';
-export type Intent='schedule'|'milestone'|'oil'|'rotate'|'wheel-area'|'inspection'|'issues'|'specifications'|'shopping'|'past';
-type VehicleSummary={id:VehicleId;miles:number|null;drafts:number;findings:number;due:number;historyNeeded:number};
-function vehicleStatus(summary?:VehicleSummary){
-  if(!summary)return null;
-  if(summary.drafts)return 'Service in progress';
-  if(summary.findings)return summary.findings+(summary.findings===1?' open finding':' open findings');
-  if(summary.due)return summary.due+(summary.due===1?' service item due':' service items due');
-  if(summary.historyNeeded)return summary.historyNeeded+(summary.historyNeeded===1?' item to verify':' items to verify');
-  return null;
+/** Planner entry points. `task:<id>` seeds the plan with one catalog task. */
+export type Intent='setup-tires'|'setup-oil'|'schedule'|'oil'|'coolant'|'rotate'|'wheel-area'|'inspection'|'issues'|'specifications'|'shopping'|'past'|'edit-record'|`task:${string}`;
+
+const latestDraft=(sessions:Session[])=>sessions.filter(row=>row.status==='draft').sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt))[0];
+const attention:CarState[]=['Past due','Finding','Needs reading','Due'];
+const sectionSx={fontSize:16,fontWeight:700,color:'text.secondary',pt:1.5,pb:.5} as const;
+const cardSx={p:2,borderRadius:'20px',bgcolor:'background.paper'} as const;
+const DONE_SHOWN=4,COMING_SHOWN=3;
+
+export function Dashboard({data,go,open,openVisit,refresh}:{data:Overview;go:(screen:Screen,intent?:Intent)=>void;open:(session:Session)=>void;
+  openVisit:(id:string)=>void;refresh:()=>Promise<unknown>}){
+  const id=data.vehicle.id;
+  const needs=useNeeds(id);
+  const [checkIn,setCheckIn]=useState(false);
+  const [inService,setInService]=useState(false);
+  const [comingUp,setComingUp]=useState(false);
+  const [logging,setLogging]=useState(false);
+  const draft=latestDraft(data.sessions);
+  const blocker=(kind:string)=>needs.data?.blockers.find(row=>row.kind===kind);
+  const serviceBlocker=blocker('in-service-unknown');
+  // An old reading or a missing Honda Minder code makes "nothing due" a guess: check-in becomes the next action.
+  const checkInFirst=!!needs.data&&(!needs.data.odometer||!!blocker('stale-odometer')||!!blocker('enter-minder-code')||!!blocker('minder-stale'));
+  const bundle=needs.data&&bundleFor(needs.data,catalog);
+  const due=bundle?bundle.areas.flatMap(area=>area.items):[];
+  // With a job paused, the due work it doesn't cover.
+  const alsoDue=draft?due.filter(item=>!draft.tasks.some(task=>task.procedure.id===item.taskId)):[];
+  const upcoming=bundle?[...bundle.comingUp,...bundle.conditional]:[];
+  const finished=data.sessions.filter(row=>row.status==='finished').sort((a,b)=>b.work.date.localeCompare(a.work.date)||b.updatedAt.localeCompare(a.updatedAt));
+  const reading=<ReadingLine vid={id} needs={needs.data} photo={(data.readingPhotos??[]).find(row=>row.readingId===data.readings[0]?.id)} open={()=>setCheckIn(true)}/>;
+  return <Stack sx={{maxWidth:640,pb:10}}>
+    <ChromeActions><IconButton aria-label="Search guides" onClick={()=>go('Library')}><Search/></IconButton></ChromeActions>
+    {needs.isPending?<DelayedSpinner label="Loading maintenance needs"/>:needs.error?
+      <Alert severity="error" action={<Button onClick={()=>needs.refetch()}>Retry</Button>}>{needs.error.message}</Alert>:bundle&&<>
+      {draft?<ResumeCard key={draft.id} session={draft} reading={reading} resume={()=>open(draft)}/>:
+        <Box sx={cardSx}>
+          {reading}
+          {/* A milestone names the service and lists its jobs under it; otherwise the jobs are the heading. */}
+          <Typography component="h2" sx={{fontSize:24,fontWeight:750,letterSpacing:'-.02em',lineHeight:1.2,mt:1.5}}>
+            {!due.length?'Nothing due':/-mile service$/.test(bundle.title)?bundle.title:dueLine(due)}</Typography>
+          {due.length>0&&/-mile service$/.test(bundle.title)&&<Typography sx={{fontSize:17,color:'text.secondary',mt:.5}}>{dueLine(due)}</Typography>}
+          {checkInFirst&&!due.length&&<Typography color="text.secondary" mt={.5}>Add a current odometer reading to see what’s due.</Typography>}
+          {due.length>0&&<Thumbs vid={id} items={due}/>}
+          <Stack gap={1} mt={2}>
+            {checkInFirst&&<Button variant="contained" onClick={()=>setCheckIn(true)} sx={{minHeight:56}}>{checkInLabel(id,!!needs.data.odometer)}</Button>}
+            <Button variant={checkInFirst||!due.length?'outlined':'contained'} onClick={()=>go('Service')} sx={{minHeight:56}}>
+              {due.length?planLabel(bundle.title):'Plan'}</Button>
+          </Stack>
+        </Box>}
+      {serviceBlocker&&<Link component="button" variant="body2" color="text.secondary" onClick={()=>setInService(true)} sx={{minHeight:48,textAlign:'left',alignSelf:'start'}}>
+        Set in-service date
+      </Link>}
+      {draft&&alsoDue.length>0&&<>
+        <Typography component="h2" sx={sectionSx}>Also due</Typography>
+        <ButtonBase onClick={()=>go('Service')} sx={{display:'flex',alignItems:'center',gap:1,py:1.25,textAlign:'left',borderBottom:1,borderColor:'divider'}}>
+          <Typography sx={{flex:1,minWidth:0,fontSize:17}}>{dueLine(alsoDue)}</Typography>
+          <ChevronRight sx={{color:'text.secondary'}}/>
+        </ButtonBase>
+      </>}
+      {upcoming.length>0&&<>
+        <Typography component="h2" sx={sectionSx}>Coming up</Typography>
+        {upcoming.slice(0,COMING_SHOWN).map(item=><Row key={item.requirementKey} title={item.title} detail={shortReason(item)}/>)}
+        {upcoming.length>COMING_SHOWN&&<ButtonBase onClick={()=>setComingUp(true)} sx={{justifyContent:'flex-start',minHeight:48,color:'primary.main',fontWeight:650,fontSize:16}}>
+          {upcoming.length-COMING_SHOWN} more</ButtonBase>}
+      </>}
+      <Sheet name="coming-up" open={comingUp} close={()=>setComingUp(false)} title="Coming up">
+        <Stack>{upcoming.map(item=><Row key={item.requirementKey} title={item.title} detail={shortReason(item)}/>)}</Stack>
+      </Sheet>
+    </>}
+    <Typography component="h2" sx={sectionSx}>Done</Typography>
+    {finished.length?<Box component="ol" aria-label="Done" sx={{m:0,p:0,listStyle:'none'}}>
+      {finished.slice(0,DONE_SHOWN).map(row=><DoneRow key={row.id} row={row} open={()=>opensAsVisit(row)?openVisit(row.id):open(row)}/>)}
+    </Box>:<Typography color="text.secondary" sx={{py:1}}>No service history yet</Typography>}
+    <ButtonBase onClick={()=>go('History')} sx={{display:'flex',alignItems:'center',minHeight:52,justifyContent:'space-between',borderTop:1,borderBottom:1,borderColor:'divider',mt:1}}>
+      <Typography sx={{fontSize:17,fontWeight:600}}>All history</Typography>
+      <Stack direction="row" alignItems="center" sx={{color:'text.secondary'}}>
+        {finished.length>DONE_SHOWN&&<Typography sx={{color:'text.secondary'}}>{finished.length} visits</Typography>}<ChevronRight/>
+      </Stack>
+    </ButtonBase>
+    <Fab variant="extended" color="primary" onClick={()=>setLogging(true)}
+      sx={{position:'fixed',right:{xs:16,md:32},bottom:'calc(env(safe-area-inset-bottom, 0px) + 16px)',height:56,px:2.5,borderRadius:'16px',textTransform:'none',fontSize:16,fontWeight:650,gap:1,zIndex:6}}>
+      <Add/>Log work</Fab>
+    <CheckInSheet open={checkIn} close={()=>setCheckIn(false)} data={data} needs={needs.data}/>
+    <LogWorkSheet open={logging} close={()=>setLogging(false)} data={data} refresh={refresh} saved={row=>opensAsVisit(row)?openVisit(row.id):open(row)}/>
+    {serviceBlocker&&<InServiceSheet open={inService} close={()=>setInService(false)} data={data} hint={serviceBlocker.kind==='in-service-unknown'?serviceBlocker.hint:null}/>}
+  </Stack>;
 }
-export function Dashboard({data,go,open,pick,refresh}:{data:Overview;go:(screen:Screen,intent?:Intent)=>void;open:(session:Session)=>void;pick:(id:VehicleId)=>void;refresh:()=>Promise<unknown>}){
-  const {vehicle,sessions,entries}=data, id=vehicle.id,car=profiles[id];
-  const fleet=useQuery({queryKey:['fleet'],queryFn:()=>request<VehicleSummary[]>('vehicle/'+id+'/fleet'),staleTime:0});
-  const [editing,setEditing]=useState(false);
-  const [miles,setMiles]=useState(vehicle.odometer);
-  const save=useMutation({mutationFn:()=>request('vehicle/'+id,'PUT',{...vehicle,odometer:miles,asOf:localDate()}),onSuccess:async()=>{await refresh();await fleet.refetch();setEditing(false);}});
-  const draft=sessions.find(s=>s.status==='draft'),step=draft&&resumeStep(draft);
-  const tireDraft=sessions.find(row=>row.status==='draft'&&row.tasks.length===1&&row.tasks[0].procedure.steps.some(step=>step.id===tireStep));
-  const tireRequestId=useRef<string>(undefined);
-  const startTires=useMutation({mutationFn:()=>{
-    tireRequestId.current??=crypto.randomUUID();
-    return request<Session>(`vehicle/${id}/sessions`,'POST',{
-      id:tireRequestId.current,historical:false,work:work.parse({date:localDate(),odometer:vehicle.odometer,performedBy:'DIY'}),
-      tasks:[{id:'tires',reason:'Owner-selected grounded tire inspection',milestone:null}],
-    });
-  },onSuccess:()=>{void refresh();}});
-  const recent=sessions.find(s=>s.status==='finished');
-  const plan=id==='camry'?planToyota(vehicle,sessions,localDate()):planHonda(vehicle,sessions,localDate());
-  const due=plan.filter(t=>['Overdue','Due'].includes(t.status)),upcoming=plan.filter(t=>t.status==='Upcoming').sort((a,b)=>(a.milestone??Infinity)-(b.milestone??Infinity));
-  const issues=entries.filter(e=>e.kind==='issue'&&e.state!=='Resolved');
-  const firstUse=!sessions.some(row=>row.status==='finished');
-  const milestone=Math.max(5000,Math.floor((vehicle.odometer??car.approximate)/5000)*5000);
-  const milestoneLabel=milestone.toLocaleString('en-US')+' mi service';
-  const unknown=plan.some(t=>t.status==='History needed')||!recent;
-  const action=draft?'Resume session':issues.length?'Review finding':due.length?'Review due service':id==='crv'?'Enter Minder code':firstUse?'Start inspection':'View service plan';
-  const title=draft?step?.procedure.title??'Service in progress':issues[0]?.title??(due.length?due[0].procedure.title:id==='crv'?'Maintenance Minder':firstUse?'First inspection':milestoneLabel);
-  const detail=draft?(step?.step.id==='rotation-map'?undefined:step?.position==='Vehicle'?step.step.label:step?.position):issues.length?issues[0].position:due.length?due[0].reason:id==='crv'?'Look for the wrench and service code on the instrument panel.':!firstUse&&vehicle.odometer===null?'Based on estimated mileage.':undefined;
-  const primary=()=>draft?open(draft):issues.length?go('History','issues'):due.length?go('Service','schedule'):id==='crv'?go('Service','schedule'):firstUse?go('Service','inspection'):go('Service','milestone');
-  const quick=[{name:'Oil change',icon:LocalGasStationOutlined,run:()=>go('Service','oil')},{name:'Inspect vehicle',icon:ChecklistOutlined,run:()=>go('Service','inspection'),hidden:action==='Start inspection'},
-    {name:'Fluid specifications',icon:BuildOutlined,run:()=>go('Library','specifications')},{name:'Shopping list',icon:Inventory2Outlined,run:()=>go('Inventory','shopping')},
-    {name:tireDraft?'Resume tire inspection':'Inspect tires',icon:ChecklistOutlined,disabled:startTires.isPending,hidden:!!tireDraft&&tireDraft.id===draft?.id,run:()=>tireDraft?open(tireDraft):startTires.mutate(undefined,{onSuccess:open})},
-    {name:'Inspect wheel area',icon:ChecklistOutlined,run:()=>go('Service','wheel-area')},
-    {name:'Rotate tires',icon:DirectionsCarFilledOutlined,run:()=>go('Service','rotate')}];
-  return <Box className="vehicle-home">
-    <Typography component="h1" variant="h5" mb={1.5}>Garage</Typography>
-    <Box className="fleet" role="group" aria-label="Choose a vehicle">{(Object.keys(profiles) as VehicleId[]).map(vid=>{
-      const summary=fleet.data?.find(row=>row.id===vid);
-      const otherStatus=vehicleStatus(summary);
-      return <Button key={vid} aria-pressed={id===vid} onClick={()=>pick(vid)} variant="outlined" sx={{display:'block',textAlign:'left',px:1.5,py:1,color:'text.primary',borderColor:id===vid?'primary.main':'divider',bgcolor:id===vid?'action.selected':'background.paper'}}>
-        <Stack direction="row" gap={.7} alignItems="center"><DirectionsCarFilledOutlined fontSize="small"/>{vid==='camry'?'Camry Hybrid LE':'CR-V AWD'}</Stack>
-        <Typography display="block" variant="caption" color="text.secondary">{id!==vid&&otherStatus?otherStatus:vid==='camry'?'2021 Toyota':'2021 Honda'}</Typography>
-      </Button>;
-    })}</Box>
-    <Stack direction="row" justifyContent="space-between" alignItems="center" gap={1} my={1}>
-      <Typography color="text.secondary" variant="body2">{due.length?due.length+(due.length===1?' service item due':' service items due'):unknown?'Service history incomplete':'No service due'}</Typography>
-      <Button size="small" startIcon={<SpeedOutlined/>} onClick={()=>{setMiles(vehicle.odometer);setEditing(!editing);}}>{vehicle.odometer===null?'Confirm mileage':formatMiles(vehicle.odometer)}</Button>
-    </Stack>
-    {editing&&<Stack direction="row" gap={1} alignItems="center" mb={2}><NumberField label="Current odometer" unit="mi" value={miles} set={setMiles}/><Button disabled={miles===null||save.isPending} onClick={()=>save.mutate()}>Save mileage</Button><Message error={save.error}/></Stack>}
-    <Box className="work-next">{!draft&&(issues.length>0||due.length>0)&&<Typography variant="overline">{issues.length?'Needs attention':'Due now'}</Typography>}
-      <Typography variant="h5" component="h2">{title}</Typography>
-      {detail&&<Typography variant="body2">{detail}</Typography>}
-      <Button variant="contained" endIcon={<ArrowForward/>} onClick={primary}>{action}</Button>
-    </Box>
-    <Stack className="status-line" direction="row" justifyContent="flex-end"><Button aria-label="Open findings" onClick={()=>go('History','issues')}>{issues.length===0?'No open findings':issues.length+(issues.length===1?' open finding':' open findings')} <ChevronRight fontSize="small"/></Button></Stack>
-    <div className="home-columns"><Box><Typography variant="h6" component="h3">Quick actions</Typography><Box className="quick-actions">{quick.filter(item=>!item.hidden).map(({name,icon:Icon,run,disabled})=><Button key={name} onClick={run} disabled={disabled} variant="outlined" startIcon={<Icon/>}>{name}</Button>)}</Box><Message error={startTires.error}/></Box>
-    <Box><Typography variant="h6" component="h3">Service timeline</Typography>
-    <Button className="timeline-row" startIcon={<History/>} onClick={()=>recent?open(recent):go('History','past')}><span><strong>{recent?recent.tasks[0]?.procedure.title:'Log past work'}</strong>{recent&&<small>{recent.work.date+' / '+formatMiles(recent.work.odometer)}</small>}</span><ChevronRight/></Button><Divider/>
-    <Button className="timeline-row" startIcon={<ChecklistOutlined/>} onClick={()=>go('Service','schedule')}><span><strong>{upcoming[0]?.milestone?'Due at '+formatMiles(upcoming[0].milestone):'Maintenance schedule'}</strong><small>{upcoming[0]?.procedure.title??''}</small></span><ChevronRight/></Button></Box></div>
+
+/** The due jobs as one sentence: "Change engine oil and filter, rotate tires, check fluid levels + 4 more". */
+function dueLine(items:NeedItem[]){
+  const names=[...new Set(items.map(item=>item.title))];
+  const shown=names.slice(0,3).map((name,index)=>index?lowerFirst(name):name);
+  return shown.join(', ')+(names.length>3?` + ${names.length-3} more`:'');
+}
+
+/** A picture per due job, up to four: the video frame or photo its guide opens with. */
+function Thumbs({vid,items}:{vid:VehicleId;items:NeedItem[]}){
+  // Video frames first: reference photos sometimes carry the source's own labels.
+  const found=[...new Set(items.flatMap(item=>{const path=item.taskId?taskThumb(vid,catalog[vid][item.taskId]):undefined;return path?[path]:[];}))];
+  const paths=[...found.filter(path=>path.includes('/local-video/')),...found.filter(path=>!path.includes('/local-video/'))].slice(0,4);
+  if(!paths.length)return null;
+  return <Box aria-hidden sx={{display:'grid',gridTemplateColumns:'repeat(4,minmax(0,1fr))',gap:1,mt:1.75,maxWidth:300}}>
+    {paths.map(path=><Box key={path} component="img" src={path} alt="" loading="lazy" sx={{width:'100%',aspectRatio:'1',objectFit:'cover',borderRadius:'14px',display:'block',bgcolor:'action.hover'}}/>)}
   </Box>;
+}
+
+/** The car's name in the bar (home only); the menu switches cars and says which one needs attention. */
+export function CarTitle({car,open}:{car:VehicleId;open:(anchor:HTMLElement)=>void}){
+  return <ButtonBase onClick={event=>open(event.currentTarget)} aria-haspopup="menu" aria-label={`${profiles[car].short}, switch car`}
+    sx={{gap:.25,borderRadius:2,px:.5,ml:-.5,minHeight:48,justifyContent:'flex-start'}}>
+    <Typography component="h1" sx={{fontSize:28,fontWeight:750,letterSpacing:'-.02em'}}>{profiles[car].short}</Typography>
+    <ExpandMore sx={{color:'text.secondary'}}/>
+  </ButtonBase>;
+}
+export function CarOption({vid}:{vid:VehicleId}){
+  const needs=useNeeds(vid);
+  const overview=useQuery({queryKey:['overview',vid],queryFn:()=>request<Overview>('vehicle/'+vid)});
+  const open=overview.data?.sessions.filter(row=>row.status==='draft')??[];
+  const state=carState(needs.data,open.length,open.filter(row=>row.work.stage==='work').length);
+  const tone=state==='In progress'||state==='Planned'?'success.main':state&&attention.includes(state)?state==='Past due'?'error.main':'warning.main':'text.secondary';
+  return <Box sx={{py:.25}}>
+    <Typography sx={{fontWeight:650,fontSize:17,lineHeight:1.3}}>{profiles[vid].short}</Typography>
+    {state&&<Typography sx={{fontSize:14,color:tone}}>{state}</Typography>}
+  </Box>;
+}
+
+/** Odometer and date; the CR-V adds the owner-entered Minder code and oil life as a chip. Opens the check-in sheet. */
+function ReadingLine({vid,needs,photo,open}:{vid:VehicleId;needs?:NeedsResult;photo?:ReadingPhoto;open:()=>void}){
+  const reading=needs?.odometer;
+  const minder=vid==='crv'?needs?.minder:undefined;
+  const code=minder?[minder.rawCode,minder.oilLifePct!==null&&`${minder.oilLifePct}%`].filter(Boolean).join(' '):'';
+  const date=reading?shortDate(reading.observedOn,false):'';
+  const minderDate=code&&minder&&reading&&minder.observedOn!==reading.observedOn?`Minder ${shortDate(minder.observedOn,false)}`:'';
+  return <Stack direction="row" alignItems="center" gap={1}>
+    <ButtonBase onClick={open} aria-label={[reading?`${miles(reading.miles)}, ${date}`:'Add odometer reading',code&&`Minder ${code}`].filter(Boolean).join('. ')}
+      sx={{flex:1,minWidth:0,display:'flex',alignItems:'center',justifyContent:'flex-start',flexWrap:'wrap',gap:1.25,minHeight:44,textAlign:'left'}}>
+      {code&&<Box component="span" sx={{display:'inline-flex',alignItems:'center',gap:.75,px:1.25,height:36,borderRadius:'10px',bgcolor:'#15241e',color:'#fff',fontWeight:750,fontSize:16}}>
+        <BuildRounded sx={{fontSize:18,color:'#f2b84b'}}/>{code}</Box>}
+      <Typography component="span" sx={{fontSize:17,color:reading?'text.secondary':'primary.main',fontWeight:reading?400:650}}>
+        {reading?`${miles(reading.miles)}, ${date}`:'Add odometer reading'}
+      </Typography>
+      {vid==='crv'&&!minder&&<Typography component="span" sx={{fontSize:15,color:'primary.main',fontWeight:650,width:'100%'}}>Add Minder reading</Typography>}
+      {minderDate&&<Typography component="span" sx={{fontSize:14,color:'text.secondary',width:'100%'}}>{minderDate}</Typography>}
+    </ButtonBase>
+    {photo&&<Box component="a" href={`/api/file/${photo.id}/full`} target="_blank" rel="noreferrer" aria-label="Photo of the display"
+      sx={{flex:'none',width:44,height:44,borderRadius:'10px',overflow:'hidden',display:'block'}}>
+      <Box component="img" src={`/api/file/${photo.id}/thumb`} alt="" sx={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/></Box>}
+  </Stack>;
+}
+
+/** The paused job: last saved step, next step, progress and when it was paused. */
+function ResumeCard({session,reading,resume}:{session:Session;reading:React.ReactNode;resume:()=>void}){
+  const steps=journeySteps(session).map(row=>({key:row.key,label:runStepLabel(session,row)}));
+  const summary=resumeSummary(session,steps);
+  return <Box sx={cardSx}>
+    {reading}
+    <Typography component="h2" sx={{fontSize:24,fontWeight:750,lineHeight:1.25,mt:1.5}}>{draftTitle(session)}</Typography>
+    {summary.started&&<Typography sx={{color:'text.secondary',fontWeight:650,mt:.25}}>Step {summary.step} of {summary.total}</Typography>}
+    {summary.started&&<LinearProgress variant="determinate" value={summary.total?summary.step/summary.total*100:0} aria-hidden sx={{my:1.25,height:6,borderRadius:3}}/>}
+    {summary.lastDone&&<Stack direction="row" gap={1} alignItems="center" sx={{color:'text.secondary'}}><CheckCircle fontSize="small" color="success"/><Typography>{summary.lastDone}</Typography></Stack>}
+    {summary.next&&<Typography sx={{fontWeight:700,fontSize:18,mt:.5}}>{summary.started?'Next: ':'First: '}{summary.next}</Typography>}
+    <Typography variant="body2" color="text.secondary" mt={.5}>{summary.started?'Paused':'Planned'} {ago(summary.updatedAt)}</Typography>
+    <Stack direction="row" gap={1} alignItems="center" mt={1.5}>
+      {/* Not started until Start on Prepare: it opens Prepare again. */}
+      <Button variant="contained" onClick={resume} sx={{flex:1,minHeight:56}} aria-label={`${summary.started?'Resume':'Prepare'} ${lowerFirst(draftTitle(session))}`}>{summary.started?'Resume':'Prepare'}</Button>
+      <CancelJob session={session}/>
+    </Stack>
+  </Box>;
+}
+
+function Row({title,detail}:{title:string;detail:string}){
+  return <Stack direction="row" alignItems="baseline" gap={2} sx={{py:1.5,borderBottom:1,borderColor:'divider',minHeight:56}}>
+    <Typography sx={{flex:1,minWidth:0,fontSize:17}}>{title}</Typography>
+    {detail&&<Typography sx={{color:'text.secondary',textAlign:'right',maxWidth:'50%'}}>{detail}</Typography>}
+  </Stack>;
+}
+
+/** A finished visit on the feed: date, what was done, the mileage and its worst finding. */
+function DoneRow({row,open}:{row:Session;open:()=>void}){
+  const findings=visitReport(row,[]).findings.filter(finding=>finding.tone==='yellow'||finding.tone==='red');
+  const worst=findings.some(finding=>finding.tone==='red')?'red':findings.length?'yellow':null;
+  const detail=[row.work.odometer!==null?visitMiles(row.work.odometer):'',findings[0]?lowerFirst(findings[0].title):''].filter(Boolean).join(', ');
+  // Green when every job was done; amber when the visit was finished with jobs deferred or skipped (owner, 2026-12-14).
+  const complete=row.tasks.every(({procedure})=>row.work.taskStates[procedure.id]==='done');
+  return <Box component="li"><ButtonBase onClick={open} sx={{width:'100%',display:'grid',gridTemplateColumns:'56px 20px minmax(0,1fr) auto',alignItems:'center',columnGap:1,
+    textAlign:'left',py:1.25,minHeight:64}}>
+    <Typography sx={{color:'text.secondary',fontSize:16,whiteSpace:'nowrap'}}>{shortDate(row.work.date,row.work.date.slice(0,4)!==localDate().slice(0,4))}</Typography>
+    <Box aria-hidden sx={{alignSelf:'stretch',display:'grid',placeItems:'center',position:'relative','&::before':{content:'""',position:'absolute',top:-10,bottom:-10,left:'50%',width:2,ml:'-1px',bgcolor:'divider'}}}>
+      <Box sx={{width:12,height:12,borderRadius:'50%',bgcolor:complete?'primary.main':'warning.main',position:'relative'}}/></Box>
+    <Box minWidth={0}>
+      <Typography sx={{fontSize:18,fontWeight:700,lineHeight:1.3}}>{visitSummary(row)}</Typography>
+      {detail&&<Typography sx={{color:'text.secondary',lineHeight:1.35}}>{detail}</Typography>}
+    </Box>
+    {worst?<FindingChip status={worst}/>:<span/>}
+  </ButtonBase></Box>;
 }

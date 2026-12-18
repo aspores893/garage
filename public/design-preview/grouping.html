@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garage | Control grouping</title>
+<style>
+@font-face{font-family:Inter;src:url('./InterVariable.ttf') format('truetype');font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;background:#e5e7e7;color:#202729;font:15px Inter,system-ui,sans-serif}
+button{border:none;cursor:pointer;background:none;color:inherit;font:inherit;padding:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+body.dark{background:#101214;color:#edf1f1}
+main{max-width:1266px;margin:auto;padding:22px 24px 18px}
+header,nav,section,.line,.tabs,.chip,.hero,.kits,footer,.action,.summary,.screenhead,.warn,.switch,.gallery,.headgroup{display:flex;align-items:center}
+header,.screenhead,.summary,section,.gallery{justify-content:space-between}
+header{padding-bottom:18px;border-bottom:1px solid #818b8e55;gap:10px}
+h1{font-size:21px;letter-spacing:-.6px;margin:0}
+header small{display:block;opacity:.75;font-size:13px;margin-top:5px}
+.switch,nav{gap:3px;padding:3px;background:#888e9324;border-radius:12px}
+.switch button,nav button{font-size:13px;padding:9px 13px;font-weight:600;border-radius:9px}
+[aria-pressed=true]{color:#fff;background:#293235}
+.dark [aria-pressed=true]{background:#f5f6f6;color:#181b1c}
+nav{display:none}
+#samples{display:grid;grid-template-columns:repeat(3,minmax(0,390px));gap:24px;justify-content:center}
+section{padding:18px 1px 12px;letter-spacing:-.35px;font-weight:650;font-size:17px}
+section b{font-weight:500;color:#7b8387;font-size:14px;margin-right:9px;font-variant-numeric:tabular-nums}
+section i{display:inline-block;width:15px;height:15px;border-radius:50%;margin-left:5px;border:1px solid #8883}
+article{--ink:#242526;--muted:#5c5e60;--paper:#f7f7f5;--panel:#fff;--well:#e7e7e5;--accent:#205998;--btn:#194c84;--on:#fff;--edge:#d8d8d5;--caution:#884312;--r:12px;--a:#ae4352;--b:#b15a24;--c:#886b12;--d:#257359;--mix:8%;--heavy:690;--body:480;--head:Inter,system-ui;--type:26px;min-width:0}
+.oem{--ink:#142337;--muted:#485d73;--paper:#fff;--panel:#fff;--well:#eff3f8;--accent:#1357ac;--btn:#124e98;--edge:#ccd8e4;--r:5px;--mix:5%;--heavy:730;--body:460;--caution:#914609;--a:#b32f51;--b:#bc5306;--c:#876500;--d:#087263}
+.manual{--ink:#2e3028;--muted:#635f50;--paper:#faf5e7;--panel:#fffaf0;--well:#efe8d4;--accent:#46604a;--btn:#34543e;--edge:#d8d0b9;--r:3px;--mix:13%;--heavy:700;--body:495;--head:Georgia,'Times New Roman',serif;--type:27px;--caution:#8a411c;--a:#a4423c;--b:#af551d;--c:#81650a;--d:#35674c}
+.dark article{--ink:#f5f5f3;--muted:#c3c4c5;--paper:#1e1f20;--panel:#393b3d;--well:#2b2c2e;--accent:#93c5ff;--btn:#204f86;--on:#fff;--edge:#494b4d;--caution:#ffc284;--a:#ff98a2;--b:#ffae7c;--c:#eed074;--d:#86d6b5;--mix:11%}
+.dark .oem{--paper:#101925;--ink:#f3f8ff;--panel:#182639;--well:#1d2b3b;--accent:#95c6ff;--btn:#9dcaff;--edge:#394a5d;--on:#10243e;--muted:#b3c5dc;--mix:7%}
+.dark .manual{--paper:#27251c;--ink:#fff6df;--well:#39372a;--panel:#322f24;--accent:#bfd8a4;--btn:#bdd2a4;--edge:#504a39;--on:#202c20;--mix:16%;--muted:#d8cfb7}
+.phone{border-radius:18px;overflow:hidden;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums;box-shadow:0 0 0 1px #78787830,0 4px 16px #1013160a}
+.screenhead{height:55px;padding:0 16px;font-size:16px;font-weight:630}
+.screenhead small{display:block;font-size:13px;margin-top:3px;color:var(--muted);font-weight:450}
+.progress{display:flex;gap:4px;margin:0 16px 10px}
+.progress i{flex:1;height:3px;background:var(--accent);border-radius:3px}
+.progress i:last-child{background:var(--edge)}
+.tabs{margin:0 16px 9px;background:var(--well);padding:3px;border-radius:calc(var(--r) + 4px)}
+.tabs button,.chip{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600}
+.tabs button{width:50%;height:38px;border-radius:var(--r);color:var(--muted)}
+.tabs .chosen{color:var(--accent);background:var(--panel);box-shadow:0 1px 3px #1111}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round}
+.hero{aspect-ratio:16/9;background:#101010;position:relative;justify-content:center;color:white;overflow:hidden}
+.hero video,.hero img{display:block;width:100%;height:100%;object-fit:contain;position:absolute}
+.hero .play,.gallery button{background:#0009;color:white;border-radius:50%;display:grid;place-items:center;position:relative;width:66px;height:66px}
+.play svg{width:32px;height:32px;fill:white;stroke:none}
+.length{position:absolute;left:12px;bottom:9px;font-weight:600;text-shadow:1px 1px 4px black}
+.gallery{width:100%;padding:8px;position:relative}
+.gallery button{width:40px;height:40px;font-size:24px}
+.caption{position:absolute;bottom:0;width:100%;background:#000b;color:white;text-align:center;padding:6px;font-size:12px}
+.content{padding:0 16px}
+.summary{height:58px;font-weight:650;font-size:14px;color:var(--accent)}
+.summary span{color:var(--muted);margin-left:7px;font-weight:540}
+.summary button{font-size:15px;padding-right:10px}
+h2{font:var(--heavy) var(--type)/30px var(--head);letter-spacing:-.8px;margin:6px 0 12px;min-height:60px;text-wrap:wrap}
+.warn{gap:8px;color:var(--caution);font-size:14px;font-weight:550;min-height:24px}
+.warn svg{width:19px}
+.kits{gap:8px;margin:11px 0 13px}
+.chip{height:42px;padding:0 11px;background:var(--panel);border:1px solid var(--edge);border-radius:var(--r);font-weight:560}
+.soft .chip,.soft .tabs,.soft .tabs button{border-radius:22px}
+.row{background:color-mix(in srgb,var(--tone) var(--mix),var(--paper));border-radius:var(--r);margin:4px 0}
+.row:nth-child(1){--tone:var(--a)}.row:nth-child(2){--tone:var(--b)}.row:nth-child(3){--tone:var(--c)}.row:nth-child(4){--tone:var(--d)}
+.line{min-height:54px;padding:0 9px 0 0}
+.tick{height:54px;width:44px;display:grid;place-items:center;flex:none}
+.tick i{width:26px;height:26px;border-radius:50%;border:2px solid var(--tone);display:grid;place-items:center;color:transparent}
+.tick[aria-checked=true] i{background:var(--tone);color:var(--paper)}
+.tick svg{stroke-width:2.6}
+.action{flex:1;text-align:left;min-height:54px;gap:8px;font-size:16px;line-height:1.26;font-weight:var(--body);letter-spacing:-.2px;padding:7px 0}
+.action span{flex:1}
+.action b,.action time{white-space:nowrap;font-size:13px;color:var(--muted);font-weight:550}
+.action b{margin-right:8px;font-size:15px;color:var(--ink);text-align:right;letter-spacing:-.4px;font-weight:var(--heavy)}
+.action small{display:block;color:var(--muted);font-weight:460;margin-top:3px;letter-spacing:0}
+.detail{padding:0 12px 14px 44px;font-size:15px;line-height:1.5}
+.detail ol{margin:8px 0;padding-left:18px}.detail li+li{margin-top:7px}.detail strong{display:block;color:var(--caution);margin-bottom:6px}
+.extras{margin:13px 0 16px}
+footer{height:80px;padding:12px 16px;background:var(--panel);border-top:1px solid var(--edge);gap:9px}
+footer button{display:grid;place-items:center;height:56px;min-width:42px}
+.camera{width:54px;border-radius:50%;border:1px solid var(--edge)}
+.next{flex:1;text-align:left;display:block;min-width:0;background:var(--btn);color:var(--on);padding:0 18px;font-weight:630;font-size:14px;border-radius:var(--r)}
+.next small{display:block;opacity:.84;font-size:12px;margin-bottom:2px}
+.next span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+aside{font-size:13px;opacity:.8;text-align:center;line-height:1.5;margin:18px auto 0}
+dialog{border:none;border-radius:15px;padding:22px;width:min(90%,390px);background:var(--panel);color:var(--ink);line-height:1.5}
+dialog::backdrop{background:#0b101999}dialog button{color:var(--accent);font-weight:650;float:right;padding:10px}
+[hidden]{display:none!important}
+@media(max-width:1150px){
+main{max-width:430px;padding:10px 10px 18px}
+header{border:0;padding:2px 2px 10px}header small,section{display:none}
+h1{font-size:16px}
+nav{display:flex;margin-bottom:10px;justify-content:space-around;position:sticky;top:0;z-index:5;background:#d9dede}
+.dark nav{background:#35393a}
+nav button{flex:1;font-size:11px;padding:10px 1px}
+#samples{display:block}article:not(.selected){display:none}
+}
+@media(max-width:380px){.content{padding:0 10px}.action{font-size:14px}.action b{font-size:13px}.line{padding-right:5px}.action time{font-size:12px}.summary{height:49px}}
+
+article,article *{box-sizing:border-box}
+article section{font-size:16px}
+.phone{display:flex;flex-direction:column;height:844px}
+.scroll{flex:1;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+.scroll::-webkit-scrollbar{display:none}
+.screenhead,footer{flex:none}
+.progress{flex:none}
+section .key{font-size:12px;letter-spacing:0;color:inherit;font-weight:480;opacity:.74}
+.phone h2{font-size:25px;text-wrap:wrap;min-height:0}
+.baseline h2{text-wrap:wrap;font-size:26px;margin-top:7px}
+.baseline .summary{height:65px}
+.baseline .next{text-align:left}
+.summary{justify-content:start;gap:10px;height:auto;margin:15px 0 5px;color:var(--muted);font-size:14px}
+.summary span{font-weight:500;margin-left:0}
+.baseline .summary{justify-content:space-between;margin:0;color:var(--accent)}
+.baseline .summary span{margin-left:7px}
+.summary button{padding:0}
+.baseline .summary button{padding-right:13px}
+.captioned .summary{margin:6px 0 0;gap:8px;min-height:44px}
+.captioned .summary button{margin-left:auto;color:var(--muted);font-size:14px;text-decoration:underline;text-underline-offset:3px;height:44px;font-weight:520}
+.captioned .summary b,.grouped .summary b{color:var(--ink);font-weight:620}
+.captioned h2,.grouped h2{margin:0 0 10px;letter-spacing:-.7px;width:100%;text-wrap:wrap}
+.grouped .summary{margin:17px 0 6px}
+.grouped .summary div,.captioned .summary div{display:flex;align-items:center;gap:10px}
+.grouped .summary span,.captioned .summary span{border-left:1px solid var(--edge);padding-left:10px}
+.grouped .warn,.captioned .warn{gap:6px}
+.grouped .extras,.captioned .extras{margin:10px 0 14px;gap:14px}
+.grouped .extras .chip,.captioned .extras .chip{background:none;border:none;font-size:14px;padding:0;color:var(--muted)}
+.grouped .extras{display:none}
+.captioned footer,.grouped footer{gap:10px}
+.pair{display:flex;align-items:center;border-radius:13px;background:var(--well);height:56px}
+.pair button{width:49px;height:56px;border-radius:12px;border:0}
+.pair button svg,footer .back svg{width:22px;height:22px}
+.pair:before{content:'';height:22px;width:1px;background:var(--muted);opacity:.28;order:1}
+.pair button:last-child{order:2}
+footer button.next{position:relative;display:block;text-align:left;place-items:normal}
+.grouped .next span{text-wrap:wrap}
+.grouped .next small{font-size:12px}
+.captioned .next,.grouped .next{text-align:left;padding:0 32px 0 14px}
+.next svg{position:absolute;right:10px;top:18px;transform:rotate(180deg);width:17px}
+.next small{font-weight:540;opacity:.82}
+.captioned .next span,.grouped .next span{font-size:14px;letter-spacing:-.2px}
+.grouped .next span{font-size:13px;white-space:normal;line-height:15px}
+.grouped .next small{font-size:12px;line-height:13px}
+.grouped footer{gap:0}
+.grouped .pair{background:none;margin-right:9px}
+.grouped .pair button{width:43px}
+.grouped .pair:before{display:none}
+.travel{display:flex;align-items:center;flex:1;min-width:0;border:1px solid var(--edge);border-radius:14px;background:var(--paper);height:56px}
+.travel .next{height:56px;margin-right:-1px}
+.travel .back{width:46px}
+.joblink{font-size:16px;display:block;text-align:left;font-weight:620}
+.joblink small{font-size:13px;display:block;font-weight:460;margin-top:5px}
+dialog .entry{display:block;padding:12px 0;border-bottom:1px solid var(--edge);width:100%;text-align:left;float:none}
+dialog p{font-size:15px;margin:10px 0}
+header small{line-height:1.45}
+@media(max-width:1150px){
+ main{padding:0;max-width:410px}header{padding:7px 10px}nav{margin:0 6px 7px}h1{font-size:14px}
+ main{display:flex;flex-direction:column;height:100dvh;padding-bottom:0}#samples{flex:1;min-height:0}article,.phone{height:100%;border-radius:0}nav button{line-height:15px}
+ footer{padding:8px 12px 10px;height:74px}
+ aside{display:none}
+}
+@media(max-width:364px){.pair button{width:42px}footer .next span{white-space:normal;line-height:14px;font-size:12px!important}.grouped .pair{margin-right:1px}.grouped .pair button{width:40px}.warn{font-size:13px}}
+
+/* Keep job context and heading together. Reference controls share one baseline. */
+.captioned .kits:not(.extras){margin:6px 0 10px;gap:18px}
+.captioned .kits:not(.extras) button{height:44px;padding:0;border:0;background:none;font-size:14px;color:var(--muted);gap:6px}
+.captioned .kits:not(.extras) svg{width:17px}
+.grouped .summary{margin:19px 0 5px}
+.grouped h2{margin:0 0 8px}
+.grouped .warn{margin:0;line-height:1.4;align-items:flex-start}
+.grouped .warn svg{height:19px}
+.grouped .kits:not(.extras){margin:13px 0 12px;border-block:1px solid var(--edge)}
+.reference{display:flex;width:100%;align-items:center;gap:9px;min-height:44px;text-align:left;color:var(--muted);font-size:14px;font-weight:570}
+.reference svg{width:18px}
+.reference svg:last-child{margin-left:auto}
+.grouped .row{margin:5px 0}
+.grouped .content{padding-bottom:9px}
+.grouped .detail{padding-left:44px}
+.grouped .pair button{min-width:44px}
+dialog ul{padding-left:20px;margin:6px 0 14px}
+dialog li{margin:6px 0}
+</style>
+<main>
+<header><div><h1>Control grouping</h1><small>Same oil change, same palette. Scroll inside a screen to move all three.</small></div><div class="switch"><button data-mode="light" aria-pressed="true">Light</button><button data-mode="dark" aria-pressed="false">Dark</button></div></header>
+<nav></nav><div id="samples"></div>
+<aside>Checkmarks and instructions are linked. Open 2 jobs in the third screen to find Skip oil change. Preview only, no service data is saved.</aside>
+</main>
+<script>
+const steps= [{"label": "Remove the old filter", "from": ["remove-filter"], "detail": "The oil filter is the round canister up inside the same opening. Turn it counterclockwise with a filter wrench to break it loose. Unscrew it the rest of the way by hand, and catch the oil that runs out. Leave the threaded pipe the filter screws onto in place.", "views": ["provided-crv-oil-filter#part", "provided-crv-oil-filter-drip", "crv-filter", "crv-filter-access"], "tools": ["Drain pan", "Filter wrench", "Gloves"], "parts": [], "refs": ["PV1027", "PV1028", "PR0142", "PR0445"]}, {"label": "Check the old gasket came off", "from": ["check-seat"], "detail": "Look at the rim of the old filter. Its rubber gasket should be on it. If the gasket stayed on the engine, peel it off. Wipe the flat face where the filter seals. Don’t scratch it.", "views": ["filter-seat"], "tools": [], "parts": [], "refs": ["PR0147", "PR0148"], "stop": "If the old filter gasket stayed on the engine, peel the gasket off."}, {"label": "Fit the new filter", "from": ["fit-filter"], "items": [{"label": "If the filter’s center hole has a plastic seal, peel the seal off.", "detail": "Don’t punch through the seal. Bits of it can end up in the engine."}, {"label": "Wipe a thin film of clean engine oil on the new filter’s gasket."}, {"label": "Screw the filter on by hand until the gasket just touches."}, {"label": "Tighten the filter 3/4 turn more by hand.", "detail": "Use the turn marks on the filter if it has them. With a torque wrench, tighten to 8.9 ft-lbs instead."}], "views": ["filter-cup"], "tools": ["Torque wrench", "Filter wrench"], "parts": ["Oil filter with built-in bypass, matched to your car"], "refs": ["PR0145"], "stop": "If the new filter binds before the gasket touches, unscrew the filter and start again.", "specs": ["Filter torque: 8.9 ft-lbs"]}, {"label": "Refit the drain bolt with a new washer", "from": ["drain-oil", "torque-drain"], "items": [{"label": "Put a new washer on the drain bolt and thread it in by hand.", "detail": "If the old washer stuck to the oil pan, peel it off. If the bolt gets hard to turn early, back it out and start again."}, {"label": "Tighten the drain bolt to 30 ft-lbs with a torque wrench. Don’t overtighten."}], "views": ["provided-crv-oil-bolt#part", "crv-drain-car#bolt", "crv-om-drain"], "tools": ["Drain pan", "Six-point drain plug socket", "Gloves", "Torque wrench"], "parts": ["New drain plug washer"], "refs": ["PV1022", "PV0001", "PV0101"], "stop": "If the drain bolt won’t thread in by hand or the bolt threads are damaged, don’t force the bolt.", "specs": ["Drain bolt: 30 ft-lbs, new washer"]}], photos=[["/guide/local-guided/pv1027.webp", "Spin-on oil filter inside the lower opening"], ["/guide/local-guided/pv1028.webp", "Catch the oil from the loosened filter"], ["/guide/local-guided/pr0142.webp", "1.5 L lower oil filter"], ["/guide/local-guided/pr0445.webp", "Installed spin-on filter wrench access"], ["/guide/local-guided/pr0147.webp", "Bare sealing face"], ["/guide/local-guided/pr0145.webp", "Cup seated on spin-on filter"], ["/guide/local-guided/pv1022.webp", "Engine oil drain bolt beside the exhaust flex section"], ["/guide/local-guided/pv0001.webp", "CR-V 1.5T engine oil drain bolt on the oil pan"], ["/guide/local-guided/pv0101.webp", "Engine oil drain bolt and washer"]];
+const icons={video:'M2 4h20v14H2z M10 8l5 3-5 3z M9 21h6',photo:'M3 3h18v18H3z M4 18l6-7 4 5 3-3 4 5 M16 7h.1',warning:'M12 3L2 21h20z M12 10v4 M12 17h.1',tool:'M4 2l4 2v3l13 13-2 2L6 9H4L2 5z M14 7l4-4 3 3-4 4 M10 14l-7 7-1-2 7-7 M15 9l-2 2',box:'M2 4h20v5H2z M4 9v12h16V9 M10 13h4',back:'M20 12H4 M11 5l-7 7 7 7',camera:'M2 7h5l2-3h6l2 3h5v13H2z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',note:'M4 20l1-5L17 3l4 4L9 19z M14 6l4 4',play:'M6 2L22 12 6 22Z',check:'M4 12l5 5L20 6'};
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
+const names=['Current layout','Tighter heading','Grouped actions'];
+const media='/guide/local-video/crv-oil-filter-fit-filter';
+const stamps=['0:00','0:57','2:20','3:50'], specs=['','','8.9 ft-lbs','30 ft-lbs'];
+const panels=document.querySelector('#samples'), nav=document.querySelector('nav');
+const all=q=>Array.from(document.querySelectorAll(q));
+function markup(s,i){
+ const info=s.items?'<ol>'+s.items.map(x=>'<li>'+x.label+' '+(x.detail||'')+'</li>').join('')+'</ol>':s.detail;
+ return `<div class="row"><div class="line"><button class="tick" role="checkbox" aria-checked="${i<2}" aria-label="${s.label}" data-tick="${i}"><i>${icon('check')}</i></button><button class="action" aria-expanded="false" data-line="${i}"><span>${s.label}</span>${specs[i]?'<b>'+specs[i]+'</b>':''}<time>${stamps[i]}</time></button></div><div hidden class="detail" data-info="${i}">${s.stop?'<strong>'+s.stop+'</strong>':''}${info}</div></div>`;
+}
+const back='<button class="back" aria-label="Back">'+icon('back')+'</button>',camera='<button class="camera" aria-label="Camera">'+icon('camera')+'</button>',note='<button aria-label="Note">'+icon('note')+'</button>';
+names.forEach((name,i)=>{
+ const next='<button class="next"><small>Next</small><span>Refill and check for oil leaks</span>'+(i?icon('back'):'')+'</button>';
+ const bar=[back+camera+next,'<div class="pair">'+back+camera+'</div>'+next,'<div class="pair">'+note+camera+'</div><div class="travel">'+back+next+'</div>'][i];
+ nav.insertAdjacentHTML('beforeend',`<button data-pick="${i}" aria-pressed="${!i}">${name}</button>`);
+ panels.insertAdjacentHTML('beforeend',`<article class="${['soft baseline selected','soft captioned','soft grouped'][i]}">
+<section><div><b>0${i+1}</b>${name}</div><div class="key">${['Reference','Skip names the job','Skip in job menu'][i]}</div></section>
+<div class="phone">
+<div class="screenhead"><button class="jobs" style="text-align:left">2 jobs ⌄<small>Car raised</small></button><button>Save and quit</button></div>
+<div class="progress"><i></i><i></i><i></i></div>
+<div class="scroll"><div class="tabs"><button class="chosen" data-view="video">${icon('video')}Video</button><button data-view="photos">${icon('photo')}Photos ${photos.length}</button></div>
+<div class="hero"><video playsinline preload="none" poster="${media}.webp" src="${media}.webm"></video><button class="play" aria-label="Play video">${icon('play')}</button><span class="length">7:49</span><img hidden alt=""><div hidden class="gallery"><button data-move="-1" aria-label="Previous photo">‹</button><button data-move="1" aria-label="Next photo">›</button></div><div hidden class="caption"></div></div>
+<div class="content">
+<div class="summary"><div>${i?'<b>Oil change</b>':'Oil change'}<span>${i?'Step ':''}4 of 7</span></div>${i===2?'':'<button class="skip">'+(i?'Skip oil change':'Skip')+'</button>'}</div>
+<h2>${i?'Change the oil filter and refit the drain bolt':'Change the oil filter and refit the bolt'}</h2>
+<div class="warn">${icon('warning')}Keep your face out from under the oil filter.</div>
+<div class="kits">${i===2?`<button class="reference" data-list="both">${icon('tool')}5 tools and 2 parts<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`:`<button data-list="tools" class="chip">${icon('tool')}5 tools</button><button data-list="parts" class="chip">${icon('box')}2 parts</button>`}</div>
+<div>${steps.map(markup).join('')}</div>
+<div class="kits extras"><button class="chip">${icon('note')}Note</button><button class="chip">${icon('camera')}Photos</button></div>
+</div>
+</div><footer>${bar}</footer>
+</div><dialog><div></div><button data-close>Close</button></dialog></article>`);
+});
+let index=0;
+function showPhotos(on){
+ all('article').forEach(a=>{
+ const q=s=>a.querySelector(s),v=q('video');
+ v.pause();v.controls=false;v.hidden=on;
+ q('.play').hidden=q('.length').hidden=on;
+ q('img').hidden=q('.gallery').hidden=q('.caption').hidden=!on;
+ if(on){q('img').src=photos[index][0];q('img').alt=photos[index][1];q('.caption').textContent=(index+1)+' / '+photos.length+'   '+photos[index][1]}
+ q('[data-view=photos]').classList.toggle('chosen',on);q('[data-view=video]').classList.toggle('chosen',!on);
+ });
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset,a=b.closest('article'),dialog=a?.querySelector('dialog');
+ if(b.classList.contains('jobs')||b.classList.contains('skip')){
+ dialog.firstElementChild.innerHTML=b.classList.contains('jobs')?'<strong>Service steps</strong><p>Oil change &nbsp; 4 of 7</p><p>Check fluid levels</p><button class="entry skip">Skip oil change</button>':'<strong>Skip oil change?</strong><p>The rest of the oil change will be deferred. Any readings and notes will be kept.</p><p>Preview only. No changes will be saved.</p>';
+ if(!dialog.open)dialog.showModal();return;
+}
+if(d.mode){document.body.classList.toggle('dark',d.mode==='dark');all('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(d.pick){const top=document.querySelector('.selected .scroll').scrollTop;all('video').forEach(v=>v.pause());all('article').forEach((x,i)=>x.classList.toggle('selected',i===+d.pick));document.querySelector('.selected .scroll').scrollTop=top;all('[data-pick]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(d.tick!=null){const state=b.getAttribute('aria-checked')!=='true';all('[data-tick="'+d.tick+'"]').forEach(x=>x.setAttribute('aria-checked',state));return}
+ if(d.line!=null){const open=b.getAttribute('aria-expanded')!=='true';all('[data-line="'+d.line+'"]').forEach(x=>x.setAttribute('aria-expanded',open));all('[data-info="'+d.line+'"]').forEach(x=>x.hidden=!open);return}
+ if(d.view){showPhotos(d.view==='photos');return}
+ if(d.move){index=(index+photos.length+Number(d.move))%photos.length;showPhotos(true);return}
+ if(b.classList.contains('play')){
+ all('video').forEach(v=>v.pause());const v=a.querySelector('video');
+ try{await v.play();v.controls=true;b.hidden=a.querySelector('.length').hidden=true;return}catch{dialog.firstElementChild.textContent='Open this study in a browser with access to the local Garage video folder.'}
+ }else if(d.list){
+ const lists=d.list==='both'?['tools','parts']:[d.list];
+ dialog.firstElementChild.innerHTML=lists.map(k=>'<strong>'+(k==='tools'?'Tools':'Parts')+'</strong><ul>'+[...new Set(steps.flatMap(s=>s[k]))].map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('');
+ }
+ else if('close' in d){dialog.close();return}
+ else dialog.firstElementChild.textContent='This visual study stays on step 4. Navigation, notes and camera capture are inactive.';
+ dialog.showModal();
+});
+let lock;
+all('.scroll').forEach(el=>el.onscroll=()=>{
+ if(window.innerWidth<=1150||lock&&lock!==el)return;
+ lock=el;const fraction=el.scrollTop/Math.max(1,el.scrollHeight-el.clientHeight);
+ all('.scroll').forEach(other=>{if(el!==other)other.scrollTop=fraction*(other.scrollHeight-other.clientHeight)});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>lock=null));
+});
+if(location.hash==='#grouped'){
+ document.querySelector('[data-pick="2"]').click();
+ requestAnimationFrame(()=>{const pane=document.querySelector('.grouped .scroll');pane.scrollTop=pane.scrollHeight});
+}
+</script></html>

@@ -1,0 +1,1194 @@
+{
+  "provided-camry-own-radiator-cap": {
+    "ref": "PV1301",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.4,
+        "y": 0.51,
+        "label": "Engine radiator cap"
+      }
+    ]
+  },
+  "provided-camry-own-inverter-cap": {
+    "ref": "PV1302",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.41,
+        "y": 0.54,
+        "label": "Inverter coolant reservoir cap"
+      }
+    ]
+  },
+  "provided-camry-own-washer": {
+    "ref": "PV1303",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.53,
+        "y": 0.6,
+        "label": "Washer fluid cap"
+      }
+    ]
+  },
+  "provided-camry-own-oil-cap": {
+    "ref": "PV1304",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.535,
+        "y": 0.6,
+        "label": "Engine oil filler cap"
+      }
+    ]
+  },
+  "provided-camry-own-dipstick": {
+    "ref": "PV1305",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.46,
+        "y": 0.47,
+        "label": "Engine oil dipstick (yellow loop)"
+      }
+    ]
+  },
+  "provided-camry-own-airbox": {
+    "ref": "PV1306",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.645,
+        "y": 0.52,
+        "label": "Engine air filter box"
+      }
+    ]
+  },
+  "provided-camry-own-brake": {
+    "ref": "PV1307",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.5,
+        "y": 0.47,
+        "label": "Brake fluid reservoir"
+      }
+    ]
+  },
+  "provided-camry-own-bay": {
+    "ref": "PV1308",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-oil-cover": {
+    "ref": "PV1001",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.47,
+        "y": 0.53,
+        "label": "Small oil-service cover under the engine"
+      }
+    ]
+  },
+  "provided-camry-oil-bolt": {
+    "ref": "PV1002",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.47,
+        "y": 0.63,
+        "label": "Engine oil drain plug through the service opening"
+      }
+    ]
+  },
+  "provided-camry-oil-stream": {
+    "ref": "PV1003",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-oil-drip": {
+    "ref": "PV1004",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-oil-threads": {
+    "ref": "PV1005",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.51,
+        "y": 0.56,
+        "label": "Start the drain plug by hand"
+      }
+    ]
+  },
+  "provided-camry-oil-wipe": {
+    "ref": "PV1006",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-oil-filter": {
+    "ref": "PV1007",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.72,
+        "y": 0.5,
+        "label": "Spin-on oil filter beside the oil pan"
+      }
+    ]
+  },
+  "provided-camry-oil-filter-drip": {
+    "ref": "PV1008",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-oil-filler": {
+    "ref": "PV1009",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.47,
+        "y": 0.68,
+        "label": "Oil filler opening and funnel"
+      }
+    ]
+  },
+  "provided-camry-oil-start-plug": {
+    "ref": "PV1010",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-oil-prefill": {
+    "ref": "PV1011",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-jack-point": {
+    "ref": "PV1044",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.6,
+        "y": 0.59,
+        "label": "Front center jack point behind the under cover"
+      }
+    ]
+  },
+  "provided-crv-oil-cover": {
+    "ref": "PV1021",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.5,
+        "y": 0.3,
+        "label": "Metal service lid and its fasteners"
+      }
+    ]
+  },
+  "provided-crv-oil-bolt": {
+    "ref": "PV1022",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.38,
+        "y": 0.32,
+        "label": "Engine oil drain bolt beside the exhaust flex section"
+      }
+    ]
+  },
+  "provided-crv-oil-socket": {
+    "ref": "PV1023",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.47,
+        "y": 0.33,
+        "label": "Socket seated straight on the engine oil drain bolt"
+      }
+    ]
+  },
+  "provided-crv-oil-hand": {
+    "ref": "PV1024",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-oil-stream": {
+    "ref": "PV1025",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-oil-filler": {
+    "ref": "PV1026",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.53,
+        "y": 0.44,
+        "label": "Engine oil filler cap"
+      }
+    ]
+  },
+  "provided-crv-oil-filter": {
+    "ref": "PV1027",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.58,
+        "y": 0.47,
+        "label": "Spin-on oil filter inside the lower opening"
+      }
+    ]
+  },
+  "provided-crv-oil-filter-drip": {
+    "ref": "PV1028",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-oil-dipstick": {
+    "ref": "PV1029",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-jack-central": {
+    "ref": "PV1041",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.42,
+        "y": 0.41,
+        "label": "Front center lift point with a floor jack"
+      }
+    ]
+  },
+  "provided-camry-jack-side": {
+    "ref": "PV1042",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.49,
+        "y": 0.22,
+        "label": "Reinforced side stand point behind the front wheel"
+      }
+    ]
+  },
+  "provided-camry-jack-stand": {
+    "ref": "PV1043",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.44,
+        "y": 0.31,
+        "label": "Stand saddle at the side support point"
+      }
+    ]
+  },
+  "provided-crv-jack-central": {
+    "ref": "PV1051",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.55,
+        "y": 0.46,
+        "label": "Front center lift bracket, identified by the hole"
+      }
+    ]
+  },
+  "provided-crv-jack-saddle": {
+    "ref": "PV1052",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.48,
+        "y": 0.5,
+        "label": "Floor jack saddle centered under the front bracket"
+      }
+    ]
+  },
+  "provided-crv-jack-side": {
+    "ref": "PV1053",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.55,
+        "y": 0.43,
+        "label": "Reinforced side stand point behind the front wheel"
+      }
+    ]
+  },
+  "provided-crv-jack-stand": {
+    "ref": "PV1054",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.32,
+        "y": 0.26,
+        "label": "Stand saddle at the reinforced side point"
+      }
+    ]
+  },
+  "provided-crv-jack-hitch": {
+    "ref": "PV1055",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-jack-side-underneath": {
+    "ref": "PV1138",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-coolant-cap": {
+    "ref": "PV1066",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.5,
+        "y": 0.72,
+        "label": "Engine radiator cap, low in front of the inverter tank"
+      }
+    ]
+  },
+  "provided-camry-inverter-tank": {
+    "ref": "PV1067",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.42,
+        "y": 0.37,
+        "label": "Separate inverter coolant reservoir with its own cap"
+      }
+    ]
+  },
+  "provided-camry-egr-connector": {
+    "ref": "PV1068",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.51,
+        "y": 0.33,
+        "label": "Coolant hose and spring clamp at the EGR valve"
+      }
+    ]
+  },
+  "provided-camry-coolant-bottle": {
+    "ref": "PV1061",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-coolant-spout": {
+    "ref": "PV1062",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.18,
+        "y": 0.54,
+        "label": "Hose outlet beside the drain valve"
+      }
+    ]
+  },
+  "provided-camry-coolant-hose": {
+    "ref": "PV1063",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-coolant-stream": {
+    "ref": "PV1064",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-coolant-fill": {
+    "ref": "PV1065",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-cover-clip": {
+    "ref": "PV1069",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-cover-bolts": {
+    "ref": "PV1070",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-cover-off": {
+    "ref": "PV1071",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-coolant-petcock": {
+    "ref": "PV1072",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.46,
+        "y": 0.45,
+        "label": "Plastic drain valve at the bottom of the radiator"
+      }
+    ]
+  },
+  "provided-camry-coolant-capoff": {
+    "ref": "PV1073",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-coolant-trickle": {
+    "ref": "PV1074",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-egr-point": {
+    "ref": "PV1075",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-egr-twist": {
+    "ref": "PV1076",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-egr-towel": {
+    "ref": "PV1077",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-egr-drips": {
+    "ref": "PV1078",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-egr-refit": {
+    "ref": "PV1079",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-coolant-funnel": {
+    "ref": "PV1091",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-cover-lip": {
+    "ref": "PV1092",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-cover-start": {
+    "ref": "PV1093",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-cover-piece": {
+    "ref": "PV1094",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-coolant-capon": {
+    "ref": "PV1095",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-funnel-half": {
+    "ref": "PV1099",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-bleed-bubbles": {
+    "ref": "PV1100",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-bleed-rpm": {
+    "ref": "PV1105",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-bleed-fan": {
+    "ref": "PV1106",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-bleed-done": {
+    "ref": "PV1107",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-funnel-done": {
+    "ref": "PV1108",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-funnel-plug": {
+    "ref": "PV1098",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-splash-overview": {
+    "ref": "PV1131",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-cover-clip-second": {
+    "ref": "PV1132",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-cover-bumper": {
+    "ref": "PV1133",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-cover-fastener": {
+    "ref": "PV1134",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-egr-clamp-open": {
+    "ref": "PV1135",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-egr-hose-off": {
+    "ref": "PV1136",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-egr-clamp-refit": {
+    "ref": "PV1137",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-coolant-bottle": {
+    "ref": "PV1081",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-coolant-tank": {
+    "ref": "PV1082",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.37,
+        "y": 0.33,
+        "label": "Pressurized expansion tank cap"
+      }
+    ]
+  },
+  "provided-crv-coolant-window": {
+    "ref": "PV1083",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.23,
+        "y": 0.64,
+        "label": "Radiator drain access opening in the undertray"
+      }
+    ]
+  },
+  "provided-crv-coolant-valve": {
+    "ref": "PV1084",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.52,
+        "y": 0.35,
+        "label": "Radiator drain plug inside the access opening"
+      }
+    ]
+  },
+  "provided-crv-coolant-outlet": {
+    "ref": "PV1085",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.29,
+        "y": 0.49,
+        "label": "Radiator drain outlet"
+      }
+    ]
+  },
+  "provided-crv-coolant-stream": {
+    "ref": "PV1086",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-coolant-level": {
+    "ref": "PV1087",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-coolant-fill": {
+    "ref": "PV1088",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-coolant-fan": {
+    "ref": "PV1089",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-coolant-pliers": {
+    "ref": "PV1090",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-coolant-capoff": {
+    "ref": "PV1096",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-coolant-lit": {
+    "ref": "PV1097",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-trans-case": {
+    "ref": "PV1111",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-trans-fill": {
+    "ref": "PV1112",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-trans-fill-loosen": {
+    "ref": "PV1113",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-trans-drain-loosen": {
+    "ref": "PV1114",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-trans-drain-hand": {
+    "ref": "PV1115",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-trans-draining": {
+    "ref": "PV1116",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-trans-plug": {
+    "ref": "PV1117",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-trans-washer": {
+    "ref": "PV1118",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-trans-new-washer": {
+    "ref": "PV1119",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-trans-drain-refit": {
+    "ref": "PV1120",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-trans-hose": {
+    "ref": "PV1121",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-trans-hose-in": {
+    "ref": "PV1122",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-trans-overflow": {
+    "ref": "PV1123",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-trans-fill-refit": {
+    "ref": "PV1124",
+    "crop": null,
+    "marks": []
+  },
+  "provided-camry-trans-fill-tighten": {
+    "ref": "PV1125",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-inverter-motion": {
+    "ref": "PV1139",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-coolant-caps": {
+    "ref": "PV1141",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-inverter-drain-location": {
+    "ref": "PV1142",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-inverter-drain-loosen": {
+    "ref": "PV1143",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-inverter-drain-drip": {
+    "ref": "PV1144",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-inverter-drain-hand": {
+    "ref": "PV1145",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-inverter-drain-flow": {
+    "ref": "PV1146",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-inverter-new-washer": {
+    "ref": "PV1147",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-inverter-fit-washer": {
+    "ref": "PV1148",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-inverter-old-washer": {
+    "ref": "PV1149",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-inverter-drain-tighten": {
+    "ref": "PV1150",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-inverter-drain-start": {
+    "ref": "PV1151",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-engine-drain-location": {
+    "ref": "PV1152",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-engine-drain-open": {
+    "ref": "PV1153",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-engine-drain-flow": {
+    "ref": "PV1154",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-coolant-funnel-setup": {
+    "ref": "PV1155",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-coolant-funnel": {
+    "ref": "PV1156",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-coolant-first-pour": {
+    "ref": "PV1157",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-coolant-second-pour": {
+    "ref": "PV1158",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-inverter-overfill": {
+    "ref": "PV1159",
+    "crop": null,
+    "marks": []
+  },
+  "provided-prius-inverter-topup": {
+    "ref": "PV1160",
+    "crop": null,
+    "marks": []
+  },
+  "provided-toyota-awd-rear-case": {
+    "ref": "PV1161",
+    "crop": null,
+    "marks": []
+  },
+  "provided-toyota-awd-rear-fill": {
+    "ref": "PV1162",
+    "crop": null,
+    "marks": []
+  },
+  "provided-toyota-awd-rear-drain": {
+    "ref": "PV1163",
+    "crop": null,
+    "marks": []
+  },
+  "provided-toyota-awd-rear-socket": {
+    "ref": "PV1164",
+    "crop": null,
+    "marks": []
+  },
+  "provided-toyota-awd-rear-open-fill": {
+    "ref": "PV1165",
+    "crop": null,
+    "marks": []
+  },
+  "provided-toyota-awd-rear-break-drain": {
+    "ref": "PV1166",
+    "crop": null,
+    "marks": []
+  },
+  "provided-toyota-awd-rear-drain-hand": {
+    "ref": "PV1167",
+    "crop": null,
+    "marks": []
+  },
+  "provided-toyota-awd-rear-drain-flow": {
+    "ref": "PV1168",
+    "crop": null,
+    "marks": []
+  },
+  "provided-toyota-awd-rear-magnet-debris": {
+    "ref": "PV1169",
+    "crop": null,
+    "marks": []
+  },
+  "provided-toyota-awd-rear-magnet-wipe": {
+    "ref": "PV1170",
+    "crop": null,
+    "marks": []
+  },
+  "provided-toyota-awd-rear-magnet-clean": {
+    "ref": "PV1171",
+    "crop": null,
+    "marks": []
+  },
+  "provided-toyota-awd-rear-hose-insert": {
+    "ref": "PV1172",
+    "crop": null,
+    "marks": []
+  },
+  "provided-toyota-awd-rear-hose-in": {
+    "ref": "PV1173",
+    "crop": null,
+    "marks": []
+  },
+  "provided-toyota-awd-rear-overflow": {
+    "ref": "PV1174",
+    "crop": null,
+    "marks": []
+  },
+  "provided-toyota-awd-rear-drip": {
+    "ref": "PV1175",
+    "crop": null,
+    "marks": []
+  },
+  "provided-toyota-awd-rear-fill-start": {
+    "ref": "PV1176",
+    "crop": null,
+    "marks": []
+  },
+  "provided-toyota-awd-rear-fill-tighten": {
+    "ref": "PV1177",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-cvt-lid": {
+    "ref": "PV1181",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-cvt-drain": {
+    "ref": "PV1182",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.53,
+        "y": 0.29,
+        "label": "CVT drain bolt, square recess"
+      }
+    ]
+  },
+  "provided-crv-cvt-check": {
+    "ref": "PV1183",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.37,
+        "y": 0.25,
+        "label": "Level-check bolt beside the recessed drain bolt"
+      }
+    ]
+  },
+  "provided-crv-cvt-drain-loosen": {
+    "ref": "PV1184",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-cvt-drain-hand": {
+    "ref": "PV1185",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-cvt-drain-flow": {
+    "ref": "PV1186",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-cvt-cap-off": {
+    "ref": "PV1187",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-cvt-funnel": {
+    "ref": "PV1188",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-cvt-magnet": {
+    "ref": "PV1189",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-cvt-magnet-wipe": {
+    "ref": "PV1190",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-cvt-washer-off": {
+    "ref": "PV1191",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-cvt-washer-new": {
+    "ref": "PV1192",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-cvt-magnet-clean": {
+    "ref": "PV1193",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-cvt-drain-refit": {
+    "ref": "PV1194",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-cvt-drain-tighten": {
+    "ref": "PV1195",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-cvt-fill": {
+    "ref": "PV1196",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-cvt-check-again": {
+    "ref": "PV1197",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-cvt-cap-motion": {
+    "ref": "PV1198",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-cvt-selector": {
+    "ref": "PV1199",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-diff-housing": {
+    "ref": "PV1201",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.52,
+        "y": 0.44,
+        "label": "Rear differential housing between the rear axles"
+      }
+    ]
+  },
+  "provided-crv-diff-fill-plug": {
+    "ref": "PV1202",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.475,
+        "y": 0.45,
+        "label": "Recessed fill plug below the axle"
+      }
+    ]
+  },
+  "provided-crv-diff-fill-loosen": {
+    "ref": "PV1203",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-diff-fill-remove": {
+    "ref": "PV1204",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-diff-fill-drips": {
+    "ref": "PV1205",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-diff-drain-plug": {
+    "ref": "PV1206",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.42,
+        "y": 0.56,
+        "label": "Recessed drain plug below the bracket"
+      }
+    ]
+  },
+  "provided-crv-diff-drain-loosen": {
+    "ref": "PV1207",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-diff-drain-remove": {
+    "ref": "PV1208",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-diff-drain-flow": {
+    "ref": "PV1209",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-diff-drain-start": {
+    "ref": "PV1210",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-diff-drain-tighten": {
+    "ref": "PV1211",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-diff-pump": {
+    "ref": "PV1212",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-diff-overflow": {
+    "ref": "PV1213",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-diff-fill-start": {
+    "ref": "PV1214",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-diff-fill-tighten": {
+    "ref": "PV1215",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-diff-manual-drain": {
+    "ref": "PV1216",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.43,
+        "y": 0.46,
+        "label": "Honda drain plug (A) and new sealing washer (B)"
+      }
+    ]
+  },
+  "provided-crv-diff-manual-fill": {
+    "ref": "PV1217",
+    "crop": null,
+    "marks": [
+      {
+        "id": "part",
+        "x": 0.56,
+        "y": 0.37,
+        "label": "Honda fill plug (A) and new sealing washer (B)"
+      }
+    ]
+  },
+  "provided-crv-manual-jack": {
+    "ref": "PV1101",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-manual-block": {
+    "ref": "PV1102",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-manual-petcock": {
+    "ref": "PV1103",
+    "crop": null,
+    "marks": []
+  },
+  "provided-crv-manual-level": {
+    "ref": "PV1104",
+    "crop": null,
+    "marks": []
+  }
+}

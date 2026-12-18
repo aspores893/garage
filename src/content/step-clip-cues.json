@@ -1,0 +1,207 @@
+{
+  "camry-oil-filter-drain-oil": {
+    "PV1002": "camry-oil-1@127.55",
+    "PV1003": "camry-oil-1@137.05",
+    "line:Put the drain pan under the drain plug": "camry-oil-1@111.7",
+    "line:Remove the oil filler cap": "camry-oil-1@61.5",
+    "line:Remove the drain plug": "camry-oil-1@127.25"
+  },
+  "camry-oil-filter-fit-filter": {
+    "PV1006": "camry-oil-1@295.05",
+    "PV1005": "camry-oil-2@282.05",
+    "line:Refit the drain plug with a new washer": "camry-oil-2@273.9",
+    "PV1008": "camry-oil-2@247.55",
+    "line:Check for the old gasket": "camry-oil-1@367.8",
+    "line:Fit the new filter": "camry-oil-2@312.35"
+  },
+  "camry-transaxle-drain": {
+    "PV1112": "camry-transmission-2@192.55",
+    "PV1113": "camry-transmission-2@293.05",
+    "PV1114": "camry-transmission-2@318.55",
+    "PV1115": "camry-transmission-2@334.55",
+    "PV1116": "camry-transmission-2@338.55",
+    "PV1117": "camry-transmission-2@355.05",
+    "PV1118": "camry-transmission-2@362.55",
+    "PV1119": "camry-transmission-2@373.05",
+    "PV1120": "camry-transmission-2@380.55"
+  },
+  "camry-transaxle-fill": {
+    "PV1123": "camry-transmission-2@460.55",
+    "line:Fill until the fluid overflows": "camry-transmission-2@460.5",
+    "PV1124": "camry-transmission-2@522.55",
+    "PV1125": "camry-transmission-2@529.05"
+  },
+  "crv-oil-filter-raise-support": {
+    "line:Set the parking brake and chock the rear wheels": "crv-oil-2@31.9",
+    "line:Jack up the front": "crv-jack-points@59"
+  },
+  "crv-oil-filter-remove-undercover": {
+    "PV1021": "crv-oil-2@152.05",
+    "PV1022": "crv-oil-2@201.05"
+  },
+  "crv-oil-filter-drain-oil": {
+    "PV1023": "crv-oil-2@216.05",
+    "PV1024": "crv-oil-2@231.05",
+    "PV1025": "crv-oil-2@246.55",
+    "PV1026": "crv-oil-2@282.55",
+    "line:Loosen the drain bolt": "crv-oil-2@216.15",
+    "line:Remove the drain bolt": "crv-oil-2@226.25",
+    "line:Remove the filler cap and let the oil drain": "crv-oil-2@279.8"
+  },
+  "crv-oil-filter-fit-filter": {
+    "line:Refit the drain bolt with a new washer": "crv-oil-2@526.65",
+    "PV1027": "crv-oil-2@301.55",
+    "PV1028": "crv-oil-2@341.55"
+  },
+  "crv-oil-filter-final-level": {
+    "PV1029": "crv-oil-2@1040.05"
+  },
+  "crv-cvt-open-undercover": {
+    "PV1198": "crv-transmission-2@341.55",
+    "PV1187": "crv-transmission-2@360.55",
+    "line:Remove the access panel": "crv-jack-points@59",
+    "PV1181": "crv-transmission-2@188",
+    "PV1182": "crv-transmission-2@225.05",
+    "PV1183": "crv-transmission-2@233.55"
+  },
+  "crv-cvt-drain-cvt": {
+    "PV1184": "crv-transmission-2@279.05",
+    "PV1185": "crv-transmission-2@311.55",
+    "PV1186": "crv-transmission-2@317.55",
+    "PV1189": "crv-transmission-2@413.55",
+    "PV1190": "crv-transmission-2@422.55",
+    "PV1193": "crv-transmission-2@444.05",
+    "PV1191": "crv-transmission-2@452.55",
+    "line:Clean the drain bolt magnet": "crv-transmission-2@422.35",
+    "PV1192": "crv-transmission-2@461.05",
+    "PV1194": "crv-transmission-2@497.05",
+    "PV1195": "crv-transmission-2@521.55"
+  },
+  "crv-cvt-fill-cvt": {
+    "PV1199": "crv-transmission-2@663.55",
+    "PV1197": "crv-transmission-2@729.55",
+    "line:Cycle the selector, open the check port": "crv-transmission-2@663.5",
+    "line:Fill through the top opening": "crv-transmission-1@253.5",
+    "line:Read the level": "crv-transmission-1@332.8",
+    "line:Seal the check opening": "crv-transmission-1@353.05"
+  },
+  "crv-diff-diff-lift": {
+    "PV1201": "crv-differential@3.05"
+  },
+  "crv-diff-diff-drain": {
+    "PV1202": "crv-differential@37.55",
+    "PV1206": "crv-differential@60.55",
+    "PV1203": "crv-differential@47.5",
+    "PV1204": "crv-differential@52.05",
+    "PV1205": "crv-differential@53.55",
+    "PV1207": "crv-differential@65.05",
+    "PV1208": "crv-differential@69.05",
+    "PV1209": "crv-differential@71.05",
+    "PV1210": "crv-differential@75.55",
+    "PV1211": "crv-differential@80.55"
+  },
+  "crv-diff-diff-fill": {
+    "PV1212": "crv-differential@104.55",
+    "PV1213": "crv-differential@109.55",
+    "line:Pump in DPSF-II to the fill opening": "crv-differential@104.55",
+    "PV1214": "crv-differential@115.05",
+    "PV1215": "crv-differential@121.05"
+  },
+  "crv-coolant-drain-fill-drain-radiator": {
+    "PV1083": "crv-coolant-1@198.05",
+    "PV1084": "crv-coolant-1@204.55",
+    "PV1085": "crv-coolant-1@206.55",
+    "line:Find the radiator drain": "crv-coolant-1@176.9",
+    "PV1082": "crv-coolant-1@141.55",
+    "PV1096": "crv-coolant-1@308.05"
+  },
+  "crv-coolant-drain-fill-fill-to-max": {
+    "PV1097": "crv-coolant-1@707.05",
+    "PV1089": "crv-coolant-2@231.55"
+  },
+  "camry-oil-filter-refill": {
+    "line:Check the drain plug and filter for drips": "camry-oil-2@643.2"
+  },
+  "crv-oil-filter-refill": {
+    "line:Check the drain bolt and filter for drips": "crv-oil-1@193"
+  },
+  "camry-oil-filter-remove-undercover": {
+    "line:Remove the center under cover": "camry-oil-2@83.3",
+    "line:Find the drain plug and filter": "camry-oil-2@124"
+  },
+  "camry-oil-filter-final-level": {
+    "line:Read the dipstick": "camry-oil-2@798.7"
+  },
+  "camry-brake-fluid-check-fluid": {
+    "line:Read the tester": "camry-brake-fluid@253.25",
+    "line:Compare with fresh fluid": "camry-brake-fluid@315.75"
+  },
+  "camry-brake-fluid-prepare-pump": {
+    "line:Check that the pump holds vacuum": "camry-brake-fluid@546.75",
+    "line:Fit the collection bottle lid": "camry-brake-fluid@560.5",
+    "line:Fit the bleeder tip": "camry-brake-fluid@581.5",
+    "line:Connect the collection bottle": "camry-brake-fluid@592.75"
+  },
+  "camry-brake-fluid-hybrid-precautions": {
+    "line:Keep the pump from waking": "camry-brake-fluid@691.75",
+    "line:Leave the stroke simulator bleeder closed": "camry-brake-fluid@712.25"
+  },
+  "camry-brake-fluid-reservoir": {
+    "line:Place the suction hose": "camry-brake-fluid@818.5",
+    "line:Draw out the old fluid": "camry-brake-fluid@830.25",
+    "line:Fill to MAX": "camry-brake-fluid@874"
+  },
+  "camry-brake-fluid-wheel-bleeder": {
+    "line:Remove the dust cap": "camry-brake-fluid@900.75",
+    "line:Connect the bleeder hose": "camry-brake-fluid@961.25",
+    "line:Open the bleeder": "camry-brake-fluid@967",
+    "line:Draw fluid into the bottle": "camry-brake-fluid@977.25",
+    "line:Remove the bleeder hose": "camry-brake-fluid@1046",
+    "line:Close the bleeder": "camry-brake-fluid@1060.5",
+    "line:Wipe the caliper": "camry-brake-fluid@1066",
+    "line:Refit the dust cap": "camry-brake-fluid@1078.25"
+  },
+  "camry-brake-fluid-finish-check": {
+    "line:Pump the brake pedal": "camry-brake-fluid@1087.5",
+    "line:Set the reservoir level": "camry-brake-fluid@1139"
+  },
+  "crv-brake-fluid-brake-reservoir": {
+    "line:Open the reservoir": "crv-brake-bleed@474.25",
+    "line:Lift out the strainer": "crv-brake-bleed@509.5",
+    "line:Draw out old reservoir fluid": "crv-brake-bleed@576",
+    "line:Fill to MAX": "crv-brake-bleed@759.75"
+  },
+  "crv-brake-fluid-brake-connect": {
+    "line:Follow the wheel order": "crv-brake-bleed@175.75",
+    "line:Remove the dust cap": "crv-brake-bleed@912",
+    "line:Seat the wrench": "crv-brake-bleed@963",
+    "line:Push the hose onto the screw": "crv-brake-bleed@974"
+  },
+  "crv-brake-fluid-brake-bleed": {
+    "line:Pump and hold the pedal": "crv-brake-bleed@1008.75",
+    "line:Open the screw and watch the hose": "crv-brake-bleed@1263",
+    "line:Close the screw before releasing the pedal": "crv-brake-bleed@1078.5",
+    "line:Top up after each wheel": "crv-brake-bleed@1166"
+  },
+  "crv-brake-fluid-brake-close-bleeder": {
+    "line:Remove the hose": "crv-brake-bleed@1310",
+    "line:Wipe the caliper": "crv-brake-bleed@1339",
+    "line:Refit the dust cap": "crv-brake-bleed@1352.5"
+  },
+  "crv-brake-fluid-brake-final-check": {
+    "line:Set the level and secure the cap": "crv-brake-bleed@1422.75"
+  },
+  "camry-oil-filter-raise-support": {
+    "line:Chock the rear wheels and shift to N": "camry-jack-points@48.4",
+    "line:Jack up the front": "camry-jack-points@48.4",
+    "line:Put the car on stands": "camry-jack-points@128.4"
+  },
+  "camry-engine-coolant-bleed": {
+    "line:Keep it topped up until the fan cycles twice": "camry-coolant-2@958.9",
+    "line:Switch fully off": "camry-coolant-1@343"
+  },
+  "camry-inverter-bleed": {
+    "line:Check the swirl and close the cap": "camry-coolant-3@845.1",
+    "provided-camry-own-inverter-cap#part": "camry-coolant-3@804.8"
+  }
+}

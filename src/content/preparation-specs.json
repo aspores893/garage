@@ -47,6 +47,46 @@
       "value": "Toyota ATF WS",
       "unit": null,
       "context": "P710"
+    },
+    "brakeFluid": {
+      "id": "T-BRAKE-LEVEL-SPEC-1",
+      "operation": "T-BRAKE-LEVEL",
+      "source": "T-OM",
+      "value": "FMVSS No.116 DOT 3 / SAE J1703 or DOT 4 / SAE J1704",
+      "unit": "classification",
+      "context": "T-OM p449 specifies DOT 3/J1703 for owner addition; p561 and factory 26936 permit DOT 3/J1703 or DOT 4/J1704. Use newly opened DOT 3 for owner specification; qualified adjustment per accumulator state. No DOT 5."
+    },
+    "filterTorque": {
+      "id": "T-OIL-FILTER-SPEC-1",
+      "operation": "T-OIL-FILTER",
+      "source": "T-OFFLINE-24633",
+      "value": 17.5,
+      "unit": "N·m",
+      "context": "gasket seated; alternative 3/4 turn"
+    },
+    "wheelTorque": {
+      "id": "T-ROTATE-SPEC-1",
+      "operation": "T-ROTATE",
+      "source": "T-OFFLINE-24600",
+      "value": 103,
+      "unit": "N·m",
+      "context": "OEM compatible nut, clean dry mounting surfaces and threads"
+    },
+    "plugTorque": {
+      "id": "T-PLUGS-SPEC-1",
+      "operation": "T-PLUGS",
+      "source": "T-OFFLINE-24613",
+      "value": 20,
+      "unit": "N·m",
+      "context": "A25A-FXS original type; no dropped plug"
+    },
+    "coilTorque": {
+      "id": "T-PLUGS-SPEC-3",
+      "operation": "T-PLUGS",
+      "source": "T-OFFLINE-27071",
+      "value": 7.5,
+      "unit": "N·m",
+      "context": "factory installation"
     }
   },
   "crv": {
@@ -113,6 +153,38 @@
       "value": "Honda Heavy Duty DOT 3",
       "unit": null,
       "context": "brake hydraulic fluid"
+    },
+    "filterTorque": {
+      "id": "H-OIL-FILTER-SPEC-1",
+      "operation": "H-OIL-FILTER",
+      "source": "H-OFFLINE-18087",
+      "value": 12,
+      "unit": "N·m",
+      "context": "OEM filter after gasket contact; alternative 3/4 turn"
+    },
+    "wheelTorque": {
+      "id": "H-ROTATE-SPEC-1",
+      "operation": "H-ROTATE",
+      "source": "H-OFFLINE-18231",
+      "value": 108,
+      "unit": "N·m",
+      "context": "OEM wheel/nut, clean mating face"
+    },
+    "plugTorque": {
+      "id": "H-PLUGS-SPEC-1",
+      "operation": "H-PLUGS",
+      "source": "H-OFFLINE-17432",
+      "value": 22,
+      "unit": "N·m",
+      "context": "1.5 L; small amount anti-seize per factory installation note"
+    },
+    "coilTorque": {
+      "id": "H-PLUGS-SPEC-3",
+      "operation": "H-PLUGS",
+      "source": "H-OFFLINE-17432",
+      "value": 12,
+      "unit": "N·m",
+      "context": "1.5 L"
     }
   }
 }

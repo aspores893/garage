@@ -1,45 +1,44 @@
 import { test,expect } from '@playwright/test';
-import { corners } from '../src/domain/rotation';
+import { randomUUID } from 'node:crypto';
+import { openPlanner,startWork } from './helpers';
 
-test('keeps actual rotation blocked and resumes isolated practice at the installed corner',async({page,request})=>{
+// Guided rotation (owner decision 2026-12-03: no execution gates). Synthetic tire setup on a fresh disposable database.
+test('guides an actual rotation and records each wheel at its new corner',async({page,request})=>{
   const root='/api/vehicle/crv';
   const overview=await (await request.get(root)).json();
+  test.skip(overview.sessions.some((row:{status:string})=>row.status==='draft')||!!overview.setup,'Run against a fresh disposable database.');
+  const saved=await request.put(root+'/setup',{data:{revision:overview.setupRevision,data:{setId:randomUUID(),frontSize:'235/60R18',rearSize:'235/60R18',
+    tireModel:'Synthetic test tire',direction:'unmarked',fit:'original-interchangeable',installedDate:'',installedMiles:null,frontPsi:33,rearPsi:33,
+    pressureSource:'door-placard',oil:'',oilFilter:'',battery:'',fluids:'',preferences:''}}});
+  expect(saved.ok()).toBeTruthy();
   await page.setViewportSize({width:390,height:844});
   await page.goto('/');
-  await page.getByRole('button',{name:/CR-V AWD/}).first().click();
-  const button=(name:string)=>page.getByRole('button',{name,exact:true});
-  await button('Rotate tires').click();
-  await button('Start session').click();
-  await expect(page.getByText('Professional service for now')).toBeVisible();
+  await page.getByRole('button',{name:/^CR-V/}).first().click();
+  const button=(name:string|RegExp)=>page.getByRole('button',{name,exact:typeof name==='string'});
+  await openPlanner(page,'Rotate tires');
+  await startWork(page);
+  await expect(button('Practice on screen')).toHaveCount(0);
+  await expect(page.getByRole('group',{name:'Rotation pattern'})).toBeVisible();
+  await button(/^Next:/).click();
+  await button(/^Next:/).click();
+  await button('Confirm all four removed').click();
+  await button('Confirm all four installed').click();
+  await button('Confirm car lowered').click();
+  await expect(page.getByText(/N·m/)).toHaveCount(0);
+  for(const corner of ['Left front','Right front','Left rear'])await button(`Confirm torque, ${corner.toLowerCase()}`).click();
+  await expect(button('Right front, Torqued')).toBeVisible();
+  await button('Confirm right rear torqued').click();
+  await button('Cold at 33 psi').click();
+  await expect(button('Left front, 33 psi')).toBeVisible();
+  await button('Confirm TPMS calibration started').click();
+  await button('Mark tire rotation complete').click();
+  await expect.poll(async()=>{
+    const {sessions}=await (await request.get(root)).json();
+    return sessions.find((row:{status:string})=>row.status==='draft')?.work.taskStates.rotate;
+  }).toBe('done');
   const {sessions}=await (await request.get(root)).json();
-  const session=sessions.find((row:{status:string;tasks:{procedure:{id:string}}[]})=>row.status==='draft'&&row.tasks.some(task=>task.procedure.id==='rotate'));
-  expect((await request.put(root+'/sessions/'+session.id,{data:{revision:session.revision,work:{...session.work,taskStates:{rotate:'done'}}}})).status()).toBe(400);
-  if(!overview.wheelDemo){
-    await expect(button('Open rotation practice')).toHaveCount(0);
-    return;
-  }
-
-  let demo=await (await request.post(root+'/wheel-demo')).json();
-  test.skip(demo.actions.length>0,'Run practice verification against a fresh disposable database.');
-  const act=async(action:unknown)=>{
-    const response=await request.put(root+'/wheel-demo',{data:{revision:demo.revision,action}});
-    expect(response.ok()).toBeTruthy();
-    demo=await response.json();
-  };
-  for(const corner of corners)await act({type:'remove',corner});
-  const routes={LF:'LR',RF:'RR',LR:'RF',RR:'LF'} as const;
-  for(const origin of corners)await act({type:'move',origin,destination:routes[origin]});
-  for(const corner of corners)await act({type:'install',corner});
-  await act({type:'ground'});
-  await button('Open rotation practice').click();
-  await expect(page.getByText(/Synthetic demo/)).toBeVisible();
-  await expect(page.getByRole('heading',{name:'Final torque'})).toBeVisible();
-  await button('Right front').click();
-  await expect(page.getByText(/Right front.*left rear tire/i)).toBeVisible();
-  await button('Confirm torque').click();
-  await expect(button('Right front, Torqued')).toBeVisible();
-  await page.reload();
-  await button('Resume session').click();
-  await button('Open rotation practice').click();
-  await expect(button('Right front, Torqued')).toBeVisible();
+  const draft=sessions.find((row:{status:string})=>row.status==='draft');
+  expect(draft.work.rotation).toMatchObject({stages:{LF:4,RF:4,LR:4,RR:4},grounded:true,tpms:true,observations:{LF:{psi:33}}});
+  expect(draft.tasks).toEqual(expect.arrayContaining([expect.objectContaining({procedure:expect.objectContaining({id:'rotate'})})]));
+  expect(draft.tasks.find((task:{procedure:{id:string}})=>task.procedure.id==='rotate').mode??'guided').toBe('guided');
 });

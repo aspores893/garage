@@ -1,0 +1,270 @@
+{
+  "camry": {
+    "torque": [
+      {
+        "label": "Wheel nuts",
+        "id": "T-ROTATE-SPEC-1",
+        "value": "103",
+        "unit": "N·m",
+        "note": "",
+        "source": "T-OFFLINE-24600"
+      },
+      {
+        "label": "Oil drain plug",
+        "id": "T-OIL-SPEC-5",
+        "value": "40",
+        "unit": "N·m",
+        "note": "New gasket",
+        "source": "T-OFFLINE-24633"
+      },
+      {
+        "label": "Oil filter",
+        "id": "T-OIL-FILTER-SPEC-1",
+        "value": "17.5",
+        "unit": "N·m",
+        "note": "Or 3/4 turn after the gasket touches",
+        "source": "T-OFFLINE-24633"
+      },
+      {
+        "label": "Transaxle drain and fill plugs",
+        "id": "T-TRANS-FLUID-SPEC-3",
+        "value": "50",
+        "unit": "N·m",
+        "note": "New gaskets",
+        "source": "T-AT"
+      },
+      {
+        "label": "Spark plugs",
+        "id": "T-PLUGS-SPEC-1",
+        "value": "20",
+        "unit": "N·m",
+        "note": "",
+        "source": "T-OFFLINE-24613"
+      },
+      {
+        "label": "Ignition coil bolts",
+        "id": "T-PLUGS-SPEC-3",
+        "value": "7.5",
+        "unit": "N·m",
+        "note": "",
+        "source": "T-OFFLINE-27071"
+      }
+    ],
+    "fluids": [
+      {
+        "label": "Engine oil",
+        "id": "T-OIL-SPEC-1",
+        "value": "0W-16",
+        "unit": "",
+        "note": "",
+        "source": "T-OFFLINE-24633"
+      },
+      {
+        "label": "Oil with filter",
+        "id": "T-OIL-SPEC-2",
+        "value": "4.8",
+        "unit": "US qt",
+        "note": "Check the dipstick",
+        "source": "T-OFFLINE-24633"
+      },
+      {
+        "label": "Transaxle fluid",
+        "id": "T-TRANS-FLUID-SPEC-1",
+        "value": "Toyota ATF WS",
+        "unit": "",
+        "note": "",
+        "source": "T-AT"
+      },
+      {
+        "label": "Engine coolant",
+        "id": "T-ENGINE-COOLANT-SPEC-3",
+        "value": "Toyota SLLC",
+        "unit": "",
+        "note": "",
+        "source": "T-COOL"
+      },
+      {
+        "label": "Inverter coolant",
+        "id": "T-INVERTER-COOLANT-SPEC-3",
+        "value": "Toyota SLLC",
+        "unit": "",
+        "note": "",
+        "source": "T-INV"
+      },
+      {
+        "label": "Spark plug gap",
+        "id": "T-PLUGS-SPEC-2",
+        "value": "0.7–0.8",
+        "unit": "mm",
+        "note": "New plugs",
+        "source": "T-OFFLINE-30935"
+      }
+    ]
+  },
+  "crv": {
+    "torque": [
+      {
+        "label": "Wheel nuts",
+        "id": "H-ROTATE-SPEC-1",
+        "value": "108",
+        "unit": "N·m",
+        "note": "",
+        "source": "H-OFFLINE-18231"
+      },
+      {
+        "label": "Oil drain bolt",
+        "id": "H-OIL-SPEC-4",
+        "value": "40",
+        "unit": "N·m",
+        "note": "New washer",
+        "source": "H-OFFLINE-18176"
+      },
+      {
+        "label": "Oil filter",
+        "id": "H-OIL-FILTER-SPEC-1",
+        "value": "12",
+        "unit": "N·m",
+        "note": "Or 3/4 turn after the gasket touches",
+        "source": "H-OFFLINE-18087"
+      },
+      {
+        "label": "CVT drain plug",
+        "id": "H-TRANS-FLUID-SPEC-3",
+        "value": "49",
+        "unit": "N·m",
+        "note": "New washer",
+        "source": "H-OFFLINE-20249"
+      },
+      {
+        "label": "CVT level-check bolt",
+        "id": "H-TRANS-FLUID-SPEC-6",
+        "value": "20",
+        "unit": "N·m",
+        "note": "New washer",
+        "source": "H-OFFLINE-20250"
+      },
+      {
+        "label": "Rear differential drain plug",
+        "id": "H-DIFF-FLUID-SPEC-3",
+        "value": "47",
+        "unit": "N·m",
+        "note": "No impact wrench",
+        "source": "H-DIFF-TSB"
+      },
+      {
+        "label": "Rear differential filler plug",
+        "id": "H-DIFF-FLUID-SPEC-5",
+        "value": "47",
+        "unit": "N·m",
+        "note": "New washer",
+        "source": "H-OFFLINE-20206"
+      },
+      {
+        "label": "Engine block coolant drain bolt",
+        "id": "H-ENGINE-COOLANT-SPEC-4",
+        "value": "80",
+        "unit": "N·m",
+        "note": "New washer",
+        "source": "H-OFFLINE-20323"
+      },
+      {
+        "label": "Brake bleed screws",
+        "id": "H-BRAKE-FLUID-SPEC-2",
+        "value": "8.5",
+        "unit": "N·m",
+        "note": "",
+        "source": "H-OFFLINE-17498"
+      },
+      {
+        "label": "Spark plugs",
+        "id": "H-PLUGS-SPEC-1",
+        "value": "22",
+        "unit": "N·m",
+        "note": "A little anti-seize on the threads",
+        "source": "H-OFFLINE-17432"
+      },
+      {
+        "label": "Ignition coil bolts",
+        "id": "H-PLUGS-SPEC-3",
+        "value": "12",
+        "unit": "N·m",
+        "note": "",
+        "source": "H-OFFLINE-17432"
+      }
+    ],
+    "fluids": [
+      {
+        "label": "Engine oil",
+        "id": "H-OIL-SPEC-1",
+        "value": "0W-20",
+        "unit": "",
+        "note": "",
+        "source": "H-OFFLINE-17436"
+      },
+      {
+        "label": "Oil with filter",
+        "id": "H-OIL-SPEC-2",
+        "value": "3.7",
+        "unit": "US qt",
+        "note": "Check the dipstick",
+        "source": "H-OFFLINE-18176"
+      },
+      {
+        "label": "CVT fluid",
+        "id": "H-TRANS-FLUID-SPEC-1",
+        "value": "Honda HCF-2",
+        "unit": "",
+        "note": "",
+        "source": "H-SPEC"
+      },
+      {
+        "label": "CVT change",
+        "id": "H-TRANS-FLUID-SPEC-2",
+        "value": "4.5",
+        "unit": "US qt",
+        "note": "",
+        "source": "H-SPEC"
+      },
+      {
+        "label": "Rear differential fluid",
+        "id": "H-DIFF-FLUID-SPEC-1",
+        "value": "Honda DPSF-II",
+        "unit": "",
+        "note": "",
+        "source": "H-SPEC"
+      },
+      {
+        "label": "Rear differential change",
+        "id": "H-DIFF-FLUID-SPEC-2",
+        "value": "1.32",
+        "unit": "US qt",
+        "note": "Fill to the bottom of the filler hole",
+        "source": "H-SPEC"
+      },
+      {
+        "label": "Engine coolant",
+        "id": "H-ENGINE-COOLANT-SPEC-1",
+        "value": "Honda Type 2 premix",
+        "unit": "",
+        "note": "",
+        "source": "H-OM"
+      },
+      {
+        "label": "Brake fluid",
+        "id": "H-BRAKE-FLUID-SPEC-1",
+        "value": "Honda Heavy Duty DOT 3",
+        "unit": "",
+        "note": "",
+        "source": "H-SPEC"
+      },
+      {
+        "label": "Spark plug gap",
+        "id": "H-PLUGS-SPEC-2",
+        "value": "0.70–0.75",
+        "unit": "mm",
+        "note": "New plugs; don’t adjust",
+        "source": "H-OFFLINE-17427"
+      }
+    ]
+  }
+}

@@ -1,0 +1,109 @@
+'use client';
+// Tools and parts as a list the owner can scan, each tool with the owner's own photo (owner, 2026-12-12): tap a tool
+// to see it large and to add or replace its photo. One photo per tool name, shared by both cars and every job.
+import { useRef,useState,type ReactNode } from 'react';
+import { useMutation,useQuery,useQueryClient } from '@tanstack/react-query';
+import { BuildOutlined,ChevronRight,Inventory2Outlined,PhotoCameraOutlined } from '@mui/icons-material';
+import { Box,Button,ButtonBase,Stack,Typography } from '@mui/material';
+import { toolKey,type ToolPhoto } from '../domain/model';
+import { request } from './api';
+import { Message } from './common';
+import { Sheet,SheetActions } from './sheet';
+import { soft } from './theme';
+
+export function useToolPhotos(){
+  const query=useQuery({queryKey:['tool-photos'],queryFn:()=>request<ToolPhoto[]>('tools/photos'),staleTime:60_000});
+  const byTool=new Map((query.data??[]).map(photo=>[photo.tool,photo]));
+  return (name:string)=>byTool.get(toolKey(name));
+}
+
+/** A 44 px square: the owner's photo of the tool, else a tool or part icon. */
+export function ToolThumb({photo,part=false,stockPhoto}:{photo?:ToolPhoto;part?:boolean;stockPhoto?:string}){
+  return <Box sx={theme=>({width:44,height:44,flex:'none',borderRadius:'10px',overflow:'hidden',display:'grid',placeItems:'center',
+    color:'text.secondary',...soft('primarySoft')(theme)})}>
+    {photo?<Box component="img" src={`/api/file/${photo.id}/thumb`} alt="" sx={{width:'100%',height:'100%',objectFit:'cover'}}/>:
+      stockPhoto?<Box component="img" src={stockPhoto} alt="" sx={{width:44,height:44,bgcolor:"white",objectFit:"contain"}}/>:part?<Inventory2Outlined sx={{fontSize:22}}/>:<BuildOutlined sx={{fontSize:22}}/>}
+  </Box>;
+}
+
+const rowSx={display:'flex',alignItems:'center',gap:1.5,width:'100%',minHeight:56,py:.75,px:{xs:2,sm:0},textAlign:'left',
+  borderBottom:1,borderColor:'divider',justifyContent:'flex-start'} as const;
+const headSx={fontSize:14,fontWeight:650,color:'text.secondary',pt:'14px',pb:'4px',px:{xs:2,sm:0}} as const;
+
+/** One tappable tool row. `trailing` replaces the chevron (Prepare's "Have it"). */
+export function ToolRow({name,detail,trailing,stockPhoto}:{name:string;stockPhoto?:string;detail?:ReactNode;trailing?:ReactNode}){
+  const photoOf=useToolPhotos();
+  const [open,setOpen]=useState(false);
+  const photo=photoOf(name);
+  return <>
+    <Box sx={{...rowSx,pr:{xs:trailing?1:2,sm:0}}}>
+      <ButtonBase onClick={()=>setOpen(true)} aria-label={`${name}, ${photo?'see your photo':stockPhoto?'see photo':'add a photo'}`}
+        sx={{display:'flex',alignItems:'center',gap:1.5,flex:1,minWidth:0,minHeight:48,justifyContent:'flex-start',textAlign:'left',borderRadius:1}}>
+        <ToolThumb photo={photo} stockPhoto={stockPhoto}/>
+        <Box flex={1} minWidth={0}>
+          <Typography sx={{fontSize:16,lineHeight:1.3}}>{name}</Typography>
+          {detail&&<Typography sx={{fontSize:14,color:'text.secondary'}}>{detail}</Typography>}
+        </Box>
+        {!trailing&&<ChevronRight sx={{color:'text.secondary',fontSize:20}}/>}
+      </ButtonBase>
+      {trailing}
+    </Box>
+    <ToolSheet name={name} stockPhoto={stockPhoto} photo={photo} open={open} close={()=>setOpen(false)}/>
+  </>;
+}
+
+export function PartRow({name}:{name:string}){
+  return <Box sx={rowSx}><ToolThumb part/><Typography sx={{fontSize:16,lineHeight:1.3}}>{name}</Typography></Box>;
+}
+
+/** A step's tools and parts, each on its own row under its heading. */
+export function StepKit({tools,parts}:{tools:string[];parts:string[]}){
+  if(!tools.length&&!parts.length)return null;
+  return <Box sx={{mx:{xs:-2,sm:0}}}>
+    {tools.length>0&&<Box component="section" aria-label="Tools">
+      <Typography component="h2" sx={headSx}>Tools</Typography>
+      {tools.map(name=><ToolRow key={name} name={name}/>)}
+    </Box>}
+    {parts.length>0&&<Box component="section" aria-label="Parts">
+      <Typography component="h2" sx={headSx}>Parts</Typography>
+      {parts.map(name=><PartRow key={name} name={name}/>)}
+    </Box>}
+  </Box>;
+}
+
+/** The tool large, with Add, Replace and Remove for the owner's photo. */
+function ToolSheet({name,photo,open,close,stockPhoto}:{name:string;stockPhoto?:string;photo?:ToolPhoto;open:boolean;close:()=>void}){
+  const client=useQueryClient();
+  const input=useRef<HTMLInputElement>(null);
+  const refresh=()=>client.invalidateQueries({queryKey:['tool-photos']});
+  const upload=useMutation({mutationFn:(file:File)=>{
+    const form=new FormData();
+    form.set('id',crypto.randomUUID());form.set('tool',name);form.set('file',file);
+    return request<ToolPhoto>('tools/photos','POST',form);
+  },onSuccess:refresh});
+  const remove=useMutation({mutationFn:(id:string)=>request(`tools/photos/${id}`,'DELETE'),onSuccess:refresh});
+  const busy=upload.isPending||remove.isPending;
+  return <Sheet open={open} close={close} name="tool" title={name}
+    actions={<SheetActions>
+      {photo&&<Button color="inherit" disabled={busy} onClick={()=>remove.mutate(photo.id)}>Remove photo</Button>}
+      <Button variant={photo?'outlined':'contained'} startIcon={<PhotoCameraOutlined/>} disabled={busy} onClick={()=>input.current?.click()}>
+        {photo?'Replace photo':'Add photo'}
+      </Button>
+    </SheetActions>}>
+    <input ref={input} type="file" accept="image/*" hidden onChange={event=>{
+      const file=event.target.files?.[0];event.target.value='';
+      if(file)upload.mutate(file);
+    }}/>
+    {photo?<Box component="img" src={`/api/file/${photo.id}/medium`} alt={`Your ${name.toLowerCase()}`}
+      sx={{display:'block',width:'100%',maxHeight:'60vh',objectFit:'contain',borderRadius:2,bgcolor:'action.hover'}}/>:
+      stockPhoto?<Box component="img" src={stockPhoto} alt={name} sx={{display:'block',width:'100%',maxHeight:'55vh',objectFit:'contain',borderRadius:2,bgcolor:'white'}}/>:
+      <Stack alignItems="center" justifyContent="center"  gap={1} sx={theme=>({height:180,borderRadius:2,color:'text.secondary',...soft('primarySoft')(theme)})}>
+        <BuildOutlined sx={{fontSize:44}}/>
+        <Typography>No photo yet</Typography>
+      </Stack>}
+    <Stack direction="row" alignItems="center" gap={1} sx={{mt:1}}>
+      {busy&&<Typography role="status" variant="body2" color="text.secondary">{upload.isPending?'Saving photo…':'Removing…'}</Typography>}
+    </Stack>
+    <Message error={upload.error??remove.error}/>
+  </Sheet>;
+}

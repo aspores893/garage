@@ -1,6 +1,6 @@
-import { pgTable, text, jsonb, uuid, integer, timestamp, primaryKey, index, unique, numeric } from 'drizzle-orm/pg-core';
+import { pgTable, text, jsonb, uuid, integer, timestamp, primaryKey, index, unique, numeric, date } from 'drizzle-orm/pg-core';
 import type { WheelAction } from '../domain/wheel-demo';
-import type { Entry, Photo, Session, TaskSnapshot, Vehicle, Work } from '../domain/model';
+import type { Entry, Photo, ReadingPhoto, Session, ToolPhoto, TaskSnapshot, Vehicle, Work } from '../domain/model';
 
 export const vehicles=pgTable('vehicles',{
   id:text().primaryKey(), data:jsonb().$type<Vehicle>().notNull(),
@@ -43,3 +43,48 @@ export const wheelDemos=pgTable('wheel_rotation_demo',{
   actions:jsonb().$type<WheelAction[]>().notNull(),
   updatedAt:timestamp('updated_at',{withTimezone:true,mode:'string'}).defaultNow().notNull(),
 });
+
+// Migration 006: planning journey and imported history.
+export const odometerReadings=pgTable('odometer_readings',{
+  id:uuid().primaryKey(), vehicleId:text('vehicle_id').references(()=>vehicles.id).notNull(),
+  observedOn:date('observed_on',{mode:'string'}).notNull(), miles:integer().notNull(),
+  source:text().$type<'owner'|'session'|'record'|'import'|'backfill'>().notNull(),
+  sessionId:uuid('session_id'), note:text().default('').notNull(), supersededBy:uuid('superseded_by'),
+  recordedAt:timestamp('recorded_at',{withTimezone:true,mode:'string'}).defaultNow().notNull(),
+},t=>[index('odometer_vehicle_date').on(t.vehicleId,t.observedOn,t.miles)]);
+// Migration 007: a photo of the dashboard saved with an odometer reading.
+export const readingMedia=pgTable('reading_media',{
+  id:uuid().primaryKey(), vehicleId:text('vehicle_id').references(()=>vehicles.id).notNull(),
+  readingId:uuid('reading_id').references(()=>odometerReadings.id).notNull(),
+  data:jsonb().$type<ReadingPhoto>().notNull(), sha256:text().notNull(), size:integer().notNull(),
+  createdAt:timestamp('created_at',{withTimezone:true,mode:'string'}).defaultNow().notNull(),
+},t=>[index('reading_media_reading').on(t.vehicleId,t.readingId)]);
+// Migration 008: the owner's photo of one of their tools, shared by both vehicles.
+export const toolMedia=pgTable('tool_media',{
+  id:uuid().primaryKey(), tool:text().notNull(), data:jsonb().$type<ToolPhoto>().notNull(), sha256:text().notNull(), size:integer().notNull(),
+  createdAt:timestamp('created_at',{withTimezone:true,mode:'string'}).defaultNow().notNull(),
+},t=>[index('tool_media_tool').on(t.tool)]);
+export const minderObservations=pgTable('minder_observations',{
+  id:uuid().primaryKey(), vehicleId:text('vehicle_id').references(()=>vehicles.id).notNull(),
+  observedOn:date('observed_on',{mode:'string'}).notNull(), miles:integer(),
+  rawCode:text('raw_code').default('').notNull(), mainCode:text('main_code').$type<'A'|'B'>(),
+  subCodes:text('sub_codes').array().default([]).notNull(), oilLifePct:integer('oil_life_pct'),
+  sessionId:uuid('session_id'),
+  recordedAt:timestamp('recorded_at',{withTimezone:true,mode:'string'}).defaultNow().notNull(),
+},t=>[index('minder_vehicle_date').on(t.vehicleId,t.observedOn,t.recordedAt)]);
+export const deferrals=pgTable('deferrals',{
+  id:uuid().primaryKey(), vehicleId:text('vehicle_id').references(()=>vehicles.id).notNull(),
+  taskId:text('task_id').notNull(), requirementKey:text('requirement_key'), reason:text().notNull(),
+  deferredOn:date('deferred_on',{mode:'string'}).notNull(), miles:integer(), untilDate:date('until_date',{mode:'string'}), untilMiles:integer('until_miles'),
+  sessionId:uuid('session_id'), status:text().$type<'open'|'resolved'|'withdrawn'>().default('open').notNull(),
+  resolvedSessionId:uuid('resolved_session_id'), resolvedOn:date('resolved_on',{mode:'string'}),
+  revision:integer().default(0).notNull(),
+  createdAt:timestamp('created_at',{withTimezone:true,mode:'string'}).defaultNow().notNull(),
+});
+export const historyImports=pgTable('history_imports',{
+  importKey:text('import_key').primaryKey(), vehicleId:text('vehicle_id').references(()=>vehicles.id).notNull(),
+  sourceId:text('source_id').notNull(), kind:text().$type<'service'|'administrative'>().notNull(),
+  eventDate:date('event_date',{mode:'string'}).notNull(), miles:integer(), provider:text().notNull(),
+  descriptions:jsonb().$type<string[]>().notNull(), sessionId:uuid('session_id'), sourceHash:text('source_hash').notNull(),
+  importedAt:timestamp('imported_at',{withTimezone:true,mode:'string'}).defaultNow().notNull(),
+},t=>[index('history_imports_vehicle').on(t.vehicleId,t.eventDate)]);

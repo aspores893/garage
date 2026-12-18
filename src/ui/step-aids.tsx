@@ -1,0 +1,172 @@
+'use client';
+// In-step aids for guided work: a tickable checklist of the step's actions and a countdown for researched waits.
+// Both are kept on this device only (localStorage). A ticked item is never recorded as a result and never blocks
+// moving on; the step itself is still saved with Save and next.
+import { useEffect,useRef,useState,type ReactNode } from 'react';
+import { Check,ExpandMore,GraphicEqRounded,TimerOutlined,WarningAmberRounded } from '@mui/icons-material';
+import { Box,Button,ButtonBase,Collapse,Stack,Typography,useMediaQuery } from '@mui/material';
+import { srOnly } from './theme';
+import { specReading } from './common';
+import { useWakeLock } from './wake-lock';
+
+function read<T>(key:string,fallback:T):T{
+  try{const raw=window.localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw) as T;}catch{return fallback;}
+}
+function write(key:string,value:unknown){
+  try{if(value===null)window.localStorage.removeItem(key);else window.localStorage.setItem(key,JSON.stringify(value));}catch{/* private mode */}
+}
+
+export type ChecklistItem=string|{label:string;detail?:string;items?:{label:string;detail?:string}[];views?:string[];stop?:string;from?:string[];specs?:string[]};
+
+/** A stop condition as one caution line (mockup frame 07), not a banner. */
+export function Caution({text}:{text:string}){
+  return <Stack direction="row" gap={1} alignItems="start" sx={theme=>({color:'#884312',...theme.applyStyles('dark',{color:'#ffc284'})})}>
+    <WarningAmberRounded sx={{fontSize:19}} aria-hidden/>
+    <Typography sx={{fontSize:14,fontWeight:540,lineHeight:1.4}}><Box component="span" sx={srOnly}>Stop: </Box>{text}</Typography>
+  </Stack>;
+}
+
+const box=(ticked:boolean)=><Box aria-hidden sx={{flex:'0 0 auto',width:26,height:26,borderRadius:'50%',border:2,display:'grid',placeItems:'center',color:'background.default',
+  borderColor:'var(--tone)',bgcolor:ticked?'var(--tone)':'transparent',transition:'background-color .15s'}}>
+  {ticked&&<Check sx={{fontSize:20,strokeWidth:1,stroke:'currentColor'}}/>}
+</Box>;
+const tones=[['#ae4352','#ff98a2'],['#b15a24','#ffae7c'],['#886b12','#eed074'],['#257359','#86d6b5'],
+  ['#286ab1','#80bcff'],['#5756ae','#aca9ff'],['#88499d','#d5a0ee']];
+
+/** A combined line's own actions, numbered in order as plain sentences; the method follows in secondary text (owner, 2026-12-14). */
+function LineItems({items}:{items:{label:string;detail?:string}[]}){
+  return <Box component="ol" sx={{m:0,pl:'60px',pr:1,pb:1.25,display:'grid',gap:.9,'& > li::marker':{color:'text.secondary'}}}>
+    {items.map(item=><Box component="li" key={item.label} sx={{pl:.5}}>
+      <Typography sx={{lineHeight:1.4}}>{item.label}</Typography>
+      {item.detail&&<Typography color="text.secondary" sx={{lineHeight:1.45}}>{item.detail}</Typography>}
+    </Box>)}
+  </Box>;
+}
+
+/** A spec that shows on its line: a number with a unit. Text specs and reference amounts stay with the screen's readings. */
+export function lineSpec(text:string){
+  const reading=specReading(text);
+  return reading&&!/^not\b|reference/i.test(reading.note)&&!/reference/i.test(reading.label)?reading:null;
+}
+function LineSpecs({specs,label}:{specs:string[];label:string}){
+  const shown=specs.flatMap(text=>{const reading=lineSpec(text);return reading?[{text,reading}]:[];});
+  if(!shown.length)return null;
+  return <Stack gap={.5} sx={{flex:'none',alignItems:'flex-end',textAlign:'right',maxWidth:132,mr:'8px'}}>
+    {shown.map(({text,reading})=><Box key={text}>
+      <Typography component="span" sx={theme=>({
+        display:'inline-block',px:'6px',py:'4px',borderRadius:'3px',bgcolor:'#dce9f8',color:'#143f70',
+        ...theme.applyStyles('dark',{bgcolor:'#28476a',color:'#e3f0ff'}),
+        fontSize:15,fontWeight:700,letterSpacing:'-.3px',lineHeight:1.15,whiteSpace:'nowrap',fontVariantNumeric:'tabular-nums',
+        '@media(max-width:380px)':{fontSize:13,px:'5px'},
+      })}>{reading.number} {reading.unit}</Typography>
+      {reading.note&&!label.toLowerCase().includes(reading.note.toLowerCase())&&<Typography component="div" sx={{fontSize:13,color:'text.secondary',lineHeight:1.25}}>{reading.note}</Typography>}
+    </Box>)}
+  </Stack>;
+}
+
+/** `slot` puts extra content (a countdown) under one line's detail, so it shows where that line is read. */
+export function StepChecklist({items,storageKey,onShow,slot,times,playing}:{items:ChecklistItem[];storageKey:string;onShow?:(index:number)=>void;slot?:{index:number;node:ReactNode};
+  /** Each line's chapter time ("0:32"), when the screen has a video. */times?:(string|undefined)[];
+  /** The line whose chapter is on screen in the video. */playing?:number}){
+  const [done,setDone]=useState<boolean[]>([]);
+  const [open,setOpen]=useState<number[]>([]);
+  // A line that says where the part is opens by itself: the where is in its detail (owner, 2026-12-12: steps assumed
+  // you know where to look).
+  const where=items.flatMap((item,index)=>typeof item!=='string'&&(item.detail||item.items?.length)&&/^(Find|Locate|Identify)\b/.test(item.label)?[index]:[]);
+  const whereKey=where.join(',');
+  useEffect(()=>{setDone(read<boolean[]>(storageKey,[]));setOpen(read<number[]>(storageKey+':open',whereKey?whereKey.split(',').map(Number):[]));},[storageKey,whereKey]);
+  const reduced=useMediaQuery('(prefers-reduced-motion: reduce)');
+  const toggle=(index:number)=>{
+    const next=items.map((_,i)=>i===index?!done[i]:!!done[i]);
+    write(storageKey,next.some(Boolean)?next:null);
+    setDone(next);
+  };
+  const rows=items.map(item=>typeof item==='string'?{label:item}:item);
+  return <Box component="ul" sx={{m:0,p:0,listStyle:'none',display:'grid',gap:.5}}>
+    {rows.map((row,index)=>{
+      const {label,detail}=row,lines='items' in row?row.items:undefined,stop='stop' in row?row.stop:undefined,specs='specs' in row?row.specs??[]:[];
+      const ticked=!!done[index],expanded=open.includes(index),id=`${storageKey}:${index}`;
+      const expandable=!!(detail||lines?.length||stop||slot?.index===index);
+      const now=playing===index,time=times?.[index];
+      const [light,dark]=tones[index%tones.length];
+      return <Box component="li" key={label} sx={theme=>({'--tone':light,'--mix':'8%',...theme.applyStyles('dark',{'--tone':dark,'--mix':'11%'}),
+        bgcolor:'color-mix(in srgb, var(--tone) var(--mix), transparent)',pr:'9px',borderRadius:'9px',scrollMarginBottom:96})}>
+        <Box sx={{display:'flex',alignItems:'stretch'}}>
+          <ButtonBase role="checkbox" aria-checked={ticked} aria-label={label} onClick={()=>toggle(index)}
+            sx={{flex:'0 0 auto',minWidth:44,minHeight:51}}>{box(ticked)}</ButtonBase>
+          <ButtonBase aria-label={label} aria-expanded={expandable?expanded:undefined} aria-controls={expandable?id:undefined} onClick={()=>{
+            if(expandable){
+              const visible=expanded?open.filter(i=>i!==index):[...open,index];
+              setOpen(visible);
+              write(storageKey+':open',visible);
+            }
+            if(!expanded||!expandable)onShow?.(index);
+          }}
+            sx={{flex:1,minWidth:0,minHeight:51,justifyContent:'space-between',alignItems:'center',textAlign:'left',gap:1,py:'7px',flexWrap:'wrap','& > .MuiTypography-root':{flex:'1 1 105px'}}}>
+            <Typography sx={{color:'text.primary',fontWeight:480,lineHeight:1.26,letterSpacing:'-.2px',fontSize:16,'@media(max-width:380px)':{fontSize:14},minWidth:0}}>{label}</Typography>
+            <Stack direction="row" alignItems="center" gap={1} sx={{flex:'none'}}>
+              <LineSpecs specs={specs} label={label}/>
+              {time?<Box component="span" sx={{display:'flex',alignItems:'center',gap:.5,fontSize:13,'@media(max-width:380px)':{fontSize:12},fontWeight:550,fontVariantNumeric:'tabular-nums',
+                color:now?'primary.main':'text.secondary'}}>{now&&<GraphicEqRounded aria-label="Playing" sx={{fontSize:18}}/>}{time}</Box>
+                :expandable&&<ExpandMore aria-hidden sx={{color:'text.secondary',transform:expanded?'rotate(180deg)':'none',transition:'transform .15s'}}/>}
+            </Stack>
+          </ButtonBase>
+        </Box>
+        {expandable&&<Collapse in={expanded} id={id} timeout={reduced?0:210} unmountOnExit>
+          {stop&&<Box sx={{pl:'42px',pr:1,pb:1}}><Caution text={stop}/></Box>}
+          {lines?.length?<LineItems items={lines}/>
+            :detail&&<Typography color="text.secondary" sx={{pl:'42px',pr:1,pb:1.25,lineHeight:1.45}}>{detail}</Typography>}
+          {slot?.index===index&&<Box sx={{pl:'42px',pb:1.25}}>{slot.node}</Box>}
+        </Collapse>}
+      </Box>;
+    })}
+  </Box>;
+}
+
+function chime(){
+  try{
+    const audio=new AudioContext();
+    [0,0.35].forEach(offset=>{
+      const tone=audio.createOscillator(),gain=audio.createGain();
+      tone.frequency.value=880;gain.gain.setValueAtTime(0.0001,audio.currentTime+offset);
+      gain.gain.exponentialRampToValueAtTime(0.3,audio.currentTime+offset+0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001,audio.currentTime+offset+0.3);
+      tone.connect(gain).connect(audio.destination);tone.start(audio.currentTime+offset);tone.stop(audio.currentTime+offset+0.32);
+    });
+  }catch{/* no audio */}
+}
+const clock=(seconds:number)=>`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
+
+/** A countdown for a researched wait; it keeps running if the owner moves to another step. */
+export function StepTimer({seconds,label,storageKey}:{seconds:number;label:string;storageKey:string}){
+  const [end,setEnd]=useState<number|null>(null);
+  const [now,setNow]=useState(()=>Date.now());
+  const wasRunning=useRef(false);
+  useEffect(()=>{setEnd(read<number|null>(storageKey,null));setNow(Date.now());},[storageKey]);
+  useEffect(()=>{
+    if(end===null)return;
+    const tick=window.setInterval(()=>setNow(Date.now()),250);
+    return ()=>window.clearInterval(tick);
+  },[end]);
+  const left=end===null?seconds:Math.max(0,Math.ceil((end-now)/1000));
+  const running=end!==null&&left>0, finished=end!==null&&left===0;
+  useWakeLock(running);
+  useEffect(()=>{
+    if(running)wasRunning.current=true;
+    if(finished&&wasRunning.current){wasRunning.current=false;navigator.vibrate?.([250,120,250]);chime();}
+  },[running,finished]);
+  const start=()=>{const at=Date.now()+seconds*1000;write(storageKey,at);setEnd(at);setNow(Date.now());};
+  const clear=()=>{write(storageKey,null);setEnd(null);};
+  return <Stack direction="row" alignItems="center" gap={1.25} role="timer" aria-live={finished?'assertive':'off'}
+    sx={{p:1.25,borderRadius:2,border:1,borderColor:finished?'success.main':'divider',bgcolor:finished?'success.main':'action.hover',
+      color:finished?'success.contrastText':'text.primary',transition:'background-color .2s'}}>
+    <TimerOutlined sx={{fontSize:30,opacity:.85}}/>
+    <Box sx={{flex:1,minWidth:0}}>
+      <Typography variant="body2" sx={{fontWeight:650}}>{finished?'Time’s up':label}</Typography>
+      <Typography sx={{fontSize:28,fontWeight:800,lineHeight:1.1,fontVariantNumeric:'tabular-nums'}}>{clock(left)}</Typography>
+    </Box>
+    {end===null?<Button variant="contained" onClick={start} sx={{minHeight:48}}>Start</Button>
+      :<Button variant={finished?'contained':'outlined'} color={finished?'inherit':'primary'} onClick={finished?clear:start}
+        sx={{minHeight:48,...(finished&&{color:'success.main',bgcolor:'#fff','&:hover':{bgcolor:'#f1f1f1'}})}}>{finished?'Done':'Restart'}</Button>}
+  </Stack>;
+}

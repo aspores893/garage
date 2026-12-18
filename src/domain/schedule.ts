@@ -1,18 +1,17 @@
 import { catalog } from '../content/catalog';
 import { type Flag, type Session, type Vehicle, type TaskSnapshot } from './model';
+import { addMonths, scheduleRules, toyotaPoint } from './needs';
 
 import { physicalOrder } from './preparation';
 
-const bInspections = ['brakes','steering','suspension','cv','hoses','fluids','exhaust','fuel'];
-export const hondaCodes:Record<string,string[]> = {
-  A:['oil'], B:['oil-filter',...bInspections], '1':['rotate'],
-  '2':['engine-filter','cabin-filter','belt'], '3':['cvt'], '4':['plugs','valves'],
-  '5':['engine-coolant'], '6':['diff'], '7':['brake-fluid'],
-};
+// Adapters for the pre-Milestone-3 UI. Decisions about what a vehicle needs come from evaluateNeeds (needs.ts);
+// these read the same generated rules (src/content/schedule-rules.json) so the two cannot disagree.
+export { addMonths };
+export const hondaCodes:Record<string,string[]> = Object.fromEntries(Object.entries(scheduleRules.crv.codes).map(([code,map])=>[code,map.tasks]));
 export function parseMinder(raw:string) {
   const items = [...raw.toUpperCase().replace(/\s/g,'')];
   if (!items.length || items.some(item=>!hondaCodes[item]) || (items.includes('A') && items.includes('B'))) {
-    throw new Error('Enter a U.S. Maintenance Minder code such as B1, B123, B167, or the displayed item number.');
+    throw new Error('Enter the Minder code as it shows on the display, such as B1, B123 or 4.');
   }
   return [...new Set(items)].sort((a,b)=>'AB1234567'.indexOf(a)-'AB1234567'.indexOf(b));
 }
@@ -22,40 +21,16 @@ export function completed(task:string, row:Session) {
 export function resettable(code:string, states:Session['work']['taskStates']){
   return code.trim() ? parseMinder(code).filter(item=>hondaCodes[item].every(task=>states[task]==='done' || (task==='oil' && states['oil-filter']==='done'))) : [];
 }
-export function addMonths(date:string, months:number) {
-  const [year,month,day]=date.split('-').map(Number);
-  const last=new Date(Date.UTC(year,month-1+months+1,0)).getUTCDate();
-  return new Date(Date.UTC(year,month-1+months,Math.min(day,last))).toISOString().slice(0,10);
-}
-const base = ['floor','fluids','wipers','rotate','brake-visual','hv-inspect','reset'];
-const expanded = ['ball','hoses','cv','cool-inspect','exhaust','steering'];
-const thirty = ['engine-filter','brakes','trans-leak','fuel','fuel-toyota'];
-const severeOil:Flag[]=['dust','heavy','cold','idle','otherOil'];
-const scanPages=[40,40,41,42,42,43,44,44,45,46,46,47,48,48,49,50,50,51,52,52,53,54,54,55];
+/** Tasks at a Toyota milestone for the confirmed conditions, from the generated research crosswalk. */
 export function toyotaMilestone(miles:number, flags:Flag[]) {
-  if (miles<=0 || miles%5000) throw new Error('Choose a 5,000-mile milestone.');
-  const page=scanPages[miles/5000-1];
-  const list = new Set(base);
-  if (miles%10000===0 || flags.some(flag=>severeOil.includes(flag))) list.add('oil-filter');
-  if (miles%10000===0) list.add('cabin-filter');
-  if (miles%20000===0) {list.delete('hv-inspect');list.add('hv-clean');}
-  if (miles%15000===0) expanded.forEach(item=>list.add(item));
-  if (miles%30000===0) {
-    thirty.forEach(item=>list.add(item));
-    list.delete('brake-visual');
-  }
-  if (flags.includes('dust')) {
-    for(const item of ['ball','cv','steering','air-check']) list.add(item);
-    if(list.has('engine-filter')) list.delete('air-check');
-  }
-  if (flags.includes('dust') || flags.includes('heavy')) list.add('chassis');
-  if (flags.includes('heavy') && miles%60000===0) list.add('transaxle');
-  if (flags.includes('islands')) list.add('additive');
-  if ([100000,120000].includes(miles)) list.add(miles===100000?'engine-coolant':'plugs');
-  if(miles===150000) list.add('inverter');
-  return {page:page ?? null, miles, months:(miles/5000)*6,tasks:[...list]};
+  const point=toyotaPoint(miles);
+  if (!point) throw new Error('Choose a 5,000-mile milestone.');
+  const list=new Set([...point.tasks,...flags.flatMap(flag=>point.conditional[flag]?.tasks??[])]);
+  // Nominal long-term points (first interval, then every subsequent interval) for display only.
+  for(const rule of scheduleRules.camry.longTerm) if(miles>=rule.firstMiles && (miles-rule.firstMiles)%rule.subsequentMiles===0) list.add(rule.task);
+  return {page:point.page, miles, months:point.months, tasks:[...list]};
 }
-export const scheduledToyotaPages = scanPages.map((page,i)=>({page,miles:(i+1)*5000,url:`https://www.carmanualsonline.info/img/14/42477/w960_42477-${page+1}.png`}));
+export const scheduledToyotaPages = scheduleRules.camry.milestones.map(({page,miles,url})=>({page,miles,url}));
 type PlanRow=TaskSnapshot & {status:'Due'|'Overdue'|'Upcoming'|'History needed'|'Observed'|'Planned'; date:string|null};
 function makeRow(id:Vehicle['id'],key:string,reason:string,status:PlanRow['status'],milestone:number|null=null,date:string|null=null):PlanRow{
   return {procedure:catalog[id][key],reason,status,milestone,date};

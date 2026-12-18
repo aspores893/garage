@@ -1,0 +1,49 @@
+{
+  "shared": {
+    "tires": {"grounded-tire": ["PR0009", "PR0012", "PR0001", "PR0005", "PR0006", "PR0007"]},
+    "rotate": {"note-tires": ["PV0230"], "measure-before": ["PR0009", "PR0012"]},
+    "brakes": {"area-pads": ["PR0015", "PR0078"], "area-rotor": ["PR0090", "C-rotor-scored", "C-rotor-damage"]},
+    "hoses": {"area-hose": ["PR0107", "PR0111"], "area-line": ["PR0115", "PR0112", "PR0113"]},
+    "cool-inspect": {"cooling": ["PR0277", "PR0280", "PR0282"]},
+    "exhaust": {"exhaust": ["PR0228", "PR0229", "PR0231"]},
+    "fuel": {"lines": ["PR0233", "PR0246"]},
+    "pads-replace": {"work": ["PR0015", "PR0090", "C-rotor-scored"]}
+  },
+  "camry": {
+    "brakes": {"area-caliper": ["PR0080", "PR0078"]},
+    "hoses": {"area-hose": ["PR0424"]},
+    "steering": {"area-tie": ["PR0177", "PR0415"]},
+    "suspension": {"suspension": ["PR0207", "PR0210", "PR0214", "PR0221"]},
+    "ball": {"area-ball": ["PR0452"]},
+    "cv": {"area-cv-outer": ["PR0452", "C-cv-split"], "area-cv-inner": ["PR0192", "PR0196", "C-cv-split"]},
+    "cool-inspect": {"cooling": ["PR0271"]},
+    "fuel-toyota": {"tank": ["PR0241", "PR0233"]},
+    "underbody": {"structure": ["C-chassis", "PR0229"]},
+    "trans-leak": {"case": ["PR0303", "PR0255"]},
+    "brake-fluid": {"work": ["PR0031", "PR0123"]},
+    "battery-replace": {"open-cover": ["PR0354"]},
+    "battery": {"test": ["PR0354"]},
+    "plugs": {"plugs-check": ["PV0225"]}
+  },
+  "crv": {
+    "brakes": {"area-caliper": ["PR0104", "PR0078"]},
+    "steering": {"rod": ["PR0177", "C-steering-joint"]},
+    "suspension": {"area-damper": ["PR0221"], "area-spring": ["PR0214"], "area-arm": ["PR0207", "PR0204"], "area-link": ["PR0210"]},
+    "cv": {"area-cv-outer": ["PR0419", "C-cv-split"], "area-cv-inner": ["PR0192", "PR0196", "C-cv-split"]},
+    "cool-inspect": {"cooling": ["PV1087"]},
+    "underbody": {"structure": ["C-chassis"]},
+    "air-check": {"element": ["PR0448", "PR0450", "C-filter-pair"]},
+    "belt": {"belt": ["PR0287", "PR0288", "PV0122", "PV0123"]},
+    "awd-check": {"diff": ["PR0318", "PR0313"]},
+    "brake-fluid": {"work": ["PR0119"]},
+    "battery-replace": {"locate": ["PR0356", "PV0113"], "clean-terminals": ["PR0357"]},
+    "cvt": {"work": ["PR0311", "PR0308", "PR0309", "PR0310"]},
+    "diff": {"work": ["PR0318", "PR0313"]},
+    "valves": {"clearance": ["PR0335"]},
+    "idle-check": {"idle": ["PR0330"]},
+    "oil": {"leak-check": ["PV1022"]},
+    "oil-filter": {"leak-check": ["PV1022", "PV1027"]},
+    "lights": {"lamps-front": ["PV0120"], "lamps-brake": ["PV0121"]},
+    "plugs": {"plugs-check": ["PV0116"]}
+  }
+}

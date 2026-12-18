@@ -25,14 +25,14 @@ export async function startWheelDemo(vehicleId:VehicleId){
 export async function saveWheelDemo(vehicleId:VehicleId,{revision,action}:z.infer<typeof demoCommand>){
   return db().transaction(async tx=>{
     const [saved]=await tx.select().from(wheelDemos).where(eq(wheelDemos.vehicleId,vehicleId)).for('update');
-    if(!saved||saved.revision!==revision)throw new RequestError('The demo changed in another tab. Reload its saved progress.',409);
+    if(!saved||saved.revision!==revision)throw new RequestError('The practice changed in another tab. Reload it.',409);
     let actions:WheelAction[];
     try{
       if(action.type==='restart'){
-        if(wheelProgress(vehicleId,saved.actions).phase!=='complete')throw new Error('Finish this practice session before starting another.');
+        if(wheelProgress(vehicleId,saved.actions).phase!=='complete')throw new Error('Finish this practice run before starting another.');
         actions=[];
       }else actions=applyWheelAction(vehicleId,saved.actions,action);
-    }catch(error){throw new RequestError(error instanceof Error?error.message:'This action is unavailable.');}
+    }catch(error){throw new RequestError(error instanceof Error?error.message:'That step isn’t available right now.');}
     const [updated]=await tx.update(wheelDemos).set({actions,revision:revision+1,updatedAt:new Date().toISOString()})
       .where(eq(wheelDemos.vehicleId,vehicleId)).returning();
     return updated;

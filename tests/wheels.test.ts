@@ -17,7 +17,7 @@ test('wheel research maps fresh catalog tasks to authoritative limits and covers
     assert.equal(guide.torqueLbFt,lb);
     assert.equal(guide.treadLimit,2);
     assert.equal(catalog[id].tires.steps[0].id,tireStep);
-    assert.match(catalog[id].rotate.specs[0].text,new RegExp(String(nm)));
+    assert.match(catalog[id].rotate.specs[0].text,new RegExp(String(lb)+".ft.lbs"),"Torque shows in ft-lbs only (owner, 2026-12-18).");
   }
 });
 

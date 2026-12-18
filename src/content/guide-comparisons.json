@@ -1,0 +1,286 @@
+{
+  "crv:cvt:open-undercover": {
+    "note": "This is a 2017 front-wheel-drive CR-V. Raise your car level on four stands, as in this step.",
+    "refs": [
+      "PV1181"
+    ],
+    "order": [
+      "PV1181"
+    ]
+  },
+  "crv:cvt:cycle-selector": {
+    "note": "This 2017 front-wheel-drive CR-V shows how the shifter moves. Use the sequence in this step for your car. The clip doesn’t show the auxiliary pump bleed.",
+    "refs": [
+      "PV1199"
+    ],
+    "order": [
+      "PV1199",
+      "PV1197",
+      "PR0310"
+    ]
+  },
+  "camry:transaxle:find-plugs": {
+    "note": "This is the rear unit on an AWD Toyota. Your Camry’s plugs are on the transaxle case at the front, next to where the axle comes out.",
+    "refs": [
+      "PV1161",
+      "PV1162",
+      "PV1163",
+      "PV1164"
+    ],
+    "order": [
+      "PV1111",
+      "PV1112",
+      "PR0303",
+      "PV1161",
+      "PV1162",
+      "PR0304",
+      "PV1114",
+      "PV1163",
+      "PV1164"
+    ]
+  },
+  "camry:transaxle:drain": {
+    "note": "This rear unit on an AWD Toyota shows the drain and the magnet. On your Camry, use the lower 10 mm hex plug on the transaxle case.",
+    "refs": [
+      "PV1165",
+      "PV1166",
+      "PV1167",
+      "PV1168",
+      "PV1169",
+      "PV1170",
+      "PV1171"
+    ],
+    "order": [
+      "PR0303",
+      "PV1165",
+      "PR0304",
+      "PV1114",
+      "PV1166",
+      "PV1115",
+      "PV1167",
+      "PV1116",
+      "PV1168",
+      "PV1169",
+      "PV1170",
+      "PV1171",
+      "PR0305"
+    ]
+  },
+  "camry:transaxle:fill": {
+    "note": "This rear unit on an AWD Toyota shows filling until fluid runs out. Fill your Camry the same way at its fill plug.",
+    "refs": [
+      "PV1172",
+      "PV1173",
+      "PV1174",
+      "PV1175",
+      "PV1176",
+      "PV1177"
+    ],
+    "order": [
+      "PV1121",
+      "PV1122",
+      "PV1172",
+      "PV1173",
+      "PV1123",
+      "PV1174",
+      "PV1175",
+      "PR0305",
+      "PV1176",
+      "PV1177"
+    ]
+  },
+  "camry:engine-coolant:attach-hose": {
+    "note": "This gas Camry shows how the hose fits over the drain spout. On your Camry, use the upper of the two drain cocks at the bottom of the radiator.",
+    "refs": [
+      "PV1072",
+      "PV1062",
+      "PV1063"
+    ],
+    "order": [
+      "PR0291",
+      "PV1072",
+      "PV1062",
+      "PV1063",
+      "PR0292"
+    ]
+  },
+  "camry:engine-coolant:drain": {
+    "note": "A Prius and a gas Camry show how the valve turns and how the coolant flows. On your Camry, open the upper drain cock at the bottom of the radiator.",
+    "refs": [
+      "PV1152",
+      "PV1153",
+      "PV1154",
+      "PV1073",
+      "PV1064",
+      "PV1074"
+    ],
+    "order": [
+      "PV1073",
+      "PR0291",
+      "PV1152",
+      "PV1153",
+      "PV1154",
+      "PV1064",
+      "PV1074"
+    ]
+  },
+  "camry:engine-coolant:egr-hose": {
+    "note": "These frames are from a gas Camry. The 2021 Camry Hybrid has the same hose and spring clamp.",
+    "refs": [
+      "PV1075",
+      "PV1135",
+      "PV1076",
+      "PV1136",
+      "PV1077"
+    ],
+    "order": [
+      "PV1068",
+      "PV1075",
+      "PV1135",
+      "PV1076",
+      "PV1136",
+      "PV1077",
+      "PR0292"
+    ]
+  },
+  "camry:engine-coolant:fill": {
+    "note": "These frames are from a gas Camry.",
+    "refs": [
+      "PV1155",
+      "PV1156",
+      "PV1157",
+      "PV1091",
+      "PV1065",
+      "PV1079",
+      "PV1137",
+      "PV1099",
+      "PV1078",
+      "PV1098"
+    ],
+    "order": [
+      "PV1066",
+      "PV1155",
+      "PR0292",
+      "PV1091",
+      "PV1065",
+      "PV1156",
+      "PV1157",
+      "PV1068",
+      "PV1079",
+      "PV1137",
+      "PV1099",
+      "PV1078",
+      "PV1098",
+      "PR0293"
+    ]
+  },
+  "camry:engine-coolant:caps-on": {
+    "note": "This frame is from a gas Camry.",
+    "refs": [
+      "PV1095"
+    ],
+    "order": [
+      "PV1095"
+    ]
+  },
+  "camry:inverter:open-cap": {
+    "note": "On your Camry, the taller tank is for the inverter. The engine radiator cap sits lower, in front of the tank.",
+    "refs": [
+      "PV1141"
+    ],
+    "order": [
+      "PV1067",
+      "PV1141",
+      "PR0298"
+    ]
+  },
+  "camry:inverter:attach-hose": {
+    "note": "The Prius drains through the transaxle case. Your Camry drains at the lower of the two drain cocks at the bottom of the radiator.",
+    "refs": [
+      "PV1142",
+      "PV1143",
+      "PV1144",
+      "PV1145",
+      "PV1146"
+    ],
+    "order": [
+      "PR0297",
+      "PR0296",
+      "PV1142",
+      "PV1143",
+      "PV1144",
+      "PV1145",
+      "PV1146"
+    ]
+  },
+  "camry:inverter:drain": {
+    "note": "The bolt and crush washer are on a Prius. Your Camry has a drain cock instead. Close the drain cock by hand.",
+    "refs": [
+      "PV1147",
+      "PV1149",
+      "PV1148",
+      "PV1151",
+      "PV1150"
+    ],
+    "order": [
+      "PR0296",
+      "PV1147",
+      "PV1149",
+      "PV1148",
+      "PV1151",
+      "PV1150"
+    ]
+  },
+  "camry:inverter:fill": {
+    "note": "The Prius video fills above the mark before bleeding. On your Camry, stop at FULL.",
+    "refs": [
+      "PV1158",
+      "PV1159"
+    ],
+    "order": [
+      "PV1067",
+      "PV1158",
+      "PR0298",
+      "PV1159",
+      "PR0272"
+    ]
+  },
+  "camry:inverter:bleed": {
+    "note": "Without Techstream, switch your Camry fully off before each top-up.",
+    "refs": [
+      "PV1160"
+    ],
+    "order": [
+      "PR0298",
+      "PV1160"
+    ]
+  },
+  "camry:inverter:finish-bleed": {
+    "note": "Look for the same swirl and listen for the pump to get quieter. Switch off before you set the final level.",
+    "refs": [
+      "PV1139"
+    ],
+    "order": [
+      "PV1067",
+      "PV1139",
+      "PR0272"
+    ]
+  },
+  "camry:engine-coolant:bleed": {
+    "note": "These frames are from a gas Camry. On your Camry, start Inspection Mode in Techstream and bleed with the spill-free funnel on the radiator.",
+    "refs": [
+      "PV1105",
+      "PV1100",
+      "PV1106",
+      "PV1107",
+      "PV1108"
+    ],
+    "order": [
+      "PV1105",
+      "PV1100",
+      "PV1106",
+      "PV1107",
+      "PV1108"
+    ]
+  }
+}
