@@ -1,0 +1,11 @@
+# Batch 02 — Garage, vehicle and odometer
+
+Review the chooser and dashboard in `src/ui/dashboard.tsx`, shared navigation in `garage.tsx`, odometer, Minder and in-service sheets in `needs.tsx`, entry to the same sheet from `journey.tsx`, vehicle settings in `records.tsx` and `setup.tsx`, profiles/flags in `src/domain/model.ts`, and vehicle input messages in `src/server/planning.ts` and `setup.ts`. Focus on the next action and the difference between a known reading, a missing reading and Honda’s separate Minder check. Keep existing selection, navigation, settings, setup and check-in rules. Schedule wording and logic are batch 03.
+
+Complete when the main Garage, chooser, check-in and settings have consistent field and control names and accessible labels with both vehicles selected. Verify empty and saved readings with/without observed Minder, persistence of the vehicle selection and odometer, and relevant mobile and desktop layouts. Retain saved configuration and sample all settings groups for context-specific guidance.
+
+## Implementation and verification
+
+- Garage presents one odometer/Minder action. Its current reading stays visible and the accessible name includes the visible text. The dashboard and Plan share the same observation wording. A Honda oil-life-only observation identifies what was recorded. When both observations share a date, the reading shows that date once.
+- Settings keeps the mileage estimate labeled as an estimate, shortens the pressure fields and retains their reference to the driver’s door placard. The reading, in-service date and tire installation fields keep their purposes and units. The theme control names the next theme.
+- Compared baseline and edited Garage and Settings at 390 and 1440 px. Saved a synthetic Camry odometer, selected the CR-V, confirmed B16X disables saving, saved an oil-life-only observation, and checked its persistence and vehicle selection after reload. Confirmed the shared date displays once, confirmed the desktop odometer label fits after adjusting its layout, and checked the theme action and pressure field labels. TypeScript passed. Existing settings validation, vehicle data flow and schedule calculations were retained.

@@ -18,6 +18,8 @@ For each applicable procedure establish actual physical phases and dependencies 
 
 ## Professional content design
 
+Follow the [editorial style guide](EDITORIAL_STYLE_GUIDE.md) for owner-facing copy in every feature. Review changes in the rendered interface as part of acceptance and confirm that each string serves a distinct purpose, uses consistent terminology and preserves technical meaning and safety.
+
 Use direct natural language and consistent terms. No decorative middle dots, repeated vehicle/task names, stacked status captions, internal jargon (fixture, persisted state, task instance), generic AI voice or text that simply narrates the UI. Prefer “Rotate tires”, “Lug nut torque”, “Mark as moved” when context establishes destination, and “Confirm torque” with visible corner. Do not repeat the route in header, diagram, description, footer and button. A button should communicate a meaningful action, not restate the whole screen. Keep detailed automotive guidance where it actually teaches safe work. Edit at screen level after rendering.
 
 Skip the introductory sentence when the heading and controls already establish the purpose. Put the physical action and the information needed to perform it in the current step. Use helper text for meaningful conditions, consequences and recovery.

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garage · Checklist color trial</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#f4f7f5;color:#18251e;--paper:white;--muted:#526258;--accent:#086648;--tint:8%}
+main{max-width:440px;margin:0 auto;padding:28px 16px}
+header{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:650;color:var(--accent)}
+h1{font-size:26px;line-height:1.14;letter-spacing:-.7px;margin:12px 0 21px}
+section{display:grid;gap:5px}
+label{display:flex;align-items:center;gap:13px;min-height:64px;padding:12px 14px;border-radius:11px;cursor:pointer;background:color-mix(in srgb,var(--ink) var(--tint),var(--paper));font-size:17px;line-height:1.35;font-weight:500;position:relative}
+input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:1px}
+i{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center}
+input:checked+i{background:var(--ink)}
+input:checked+i:before{content:'';width:12px;height:6px;border-left:2.6px solid var(--paper);border-bottom:2.6px solid var(--paper);transform:translateY(-1px) rotate(-45deg)}
+label:nth-child(1){--ink:#b4354c}label:nth-child(2){--ink:#b74a08}label:nth-child(3){--ink:#896500}label:nth-child(4){--ink:#087554}
+footer{font-size:13px;color:var(--muted);margin-top:24px}
+@media(prefers-color-scheme:dark){
+body{background:#101613;color:#f2f6f4;--paper:#151d19;--muted:#b6c5bc;--accent:#83d7b7;--tint:12%}
+label:nth-child(1){--ink:#ff90a0}label:nth-child(2){--ink:#ffae74}label:nth-child(3){--ink:#f9d45e}label:nth-child(4){--ink:#6edbb0}}
+</style>
+<main>
+<header>CR-V <span>Oil change</span></header>
+<h1>Replace the oil filter</h1>
+<section aria-label="Oil filter checklist">
+<label><input type="checkbox" checked><i></i>Remove the old filter</label>
+<label><input type="checkbox" checked><i></i>Check the old gasket came off</label>
+<label><input type="checkbox"><i></i>Fit the new filter</label>
+<label><input type="checkbox"><i></i>Refit the drain bolt with a new washer</label>
+</section>
+<footer>Design preview only. Sample checkmarks are temporary.</footer>
+</main></html>

@@ -1,0 +1,5 @@
+# Batch 05 — Engine oil and filters
+
+Review Camry oil and filter, CR-V oil-only/oil-and-filter, both vehicles’ oil checks and engine/cabin filter guides, Camry’s inspect-filter guide, and their preparation, record fields and selected captions. Author in the oil/filter sections of `scripts/integrate-guided.mjs`, `src/content/catalog.ts`, `field-guide.ts`, `src/domain/preparation.ts` and `src/domain/supplies.ts` as applicable. Include oil-frame captions in `scripts/provided-guide-photos.mjs` only where the text needs an applicable detail. Preserve supported temperatures and waits, oil grades and quantities, exact caps and paths, parts, torque, warning visibility and sequence.
+
+Complete when the affected procedures and visible checklist descriptions have been reviewed against the corresponding T/H operation records, mechanical data and guidance schema are preserved, generator checks and guide tests pass, and the Plan, Library and active guide are checked on the phone at a representative mix of both vehicles and procedures.

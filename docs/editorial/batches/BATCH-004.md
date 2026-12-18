@@ -1,0 +1,13 @@
+# Batch 04 — Tires, wheels and rotation
+
+Review grounded inspections, pressure and tread readings, the four-corner rotation map, wheel nut torque, vehicle-specific TPMS and the rotation practice flow. Work in `src/ui/tire-inspection.tsx`, `rotation.tsx` and `wheel-map.tsx`, with related `src/domain/tire-inspection.ts`, `rotation.ts`, `wheel-demo.ts`, `src/server/wheel-demo.ts`, `src/content/catalog.ts` and `field-guide.ts`, wheel generator and wheel sections of `scripts/integrate-guided.mjs`. Assess captions and accessible names wherever the same reference is shown in Plan, Library and the active step. Inspect the existing mechanical IDs and guides first. Preserve corner, identity, torque, pressure, sequence, warnings, wear limits and TPMS state.
+
+Complete when the display copy and current guide evidence have been reviewed, verdicts and position remain accessible, targeted wheel and generator checks pass, and the real phone view covers tread, pressure and condition on a grounded tire plus the representative rotation phases on both cars. Record any case that cannot be exercised and keep any unverified copy coverage explicit.
+
+## Implementation and verification
+
+- Tire inspections state the gauge placement, cold measurement conditions, wear limit and visible damage directly. Warning emphasis, unobserved findings, placard requirements and preserved readings were checked.
+- Rotation uses short per-wheel actions with the destination or physical corner in the accessible name. The map exposes the route as a readable description and shows recorded measurements when it is read-only. The active torque step has one specification, and the Camry and CR-V retain separate TPWS and TPMS instructions.
+- Regenerated the guides and compared them to the original checkout. Only Camry and CR-V rotation instructions changed. Stable step IDs, order, parts/tools, warnings, source IDs, measurements, numeric torque, references and the photo manifest were retained. Guided and wheel drift checks, TypeScript and 23 guide/wheel/rotation tests passed.
+- The original CR-V browser test expected a collapsed lift checklist detail without expanding it. The updated test opens that detail and verifies the sloped driveway precaution. The full CR-V rotation and Camry grounded tire browser tests passed at 390 px. A separate Camry walkthrough verified read-only pre-rotation readings, the accessible same-side pattern, single torque spec and initialization wait. Reviewed the Camry torque screenshot.
+- Two pre-existing TPMS follow-ups are recorded in [the issues log](../ISSUES.md). Their completion and applicability rules are outside the editorial change.
