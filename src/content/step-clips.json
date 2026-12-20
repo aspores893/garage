@@ -1405,13 +1405,12 @@
    "task": "camry:engine-coolant",
    "step": "refit-undercover",
    "steps": [
-    "refit-undercover",
-    "lower-car"
+    "refit-undercover"
    ],
    "file": "/guide/local-video/camry-engine-coolant-refit-undercover.webm",
    "poster": "/guide/local-video/camry-engine-coolant-refit-undercover.webp",
    "captions": "/guide/local-video/camry-engine-coolant-refit-undercover.vtt",
-   "duration": 74.3,
+   "duration": 43.3,
    "ranges": [
     {
      "source": "camry-coolant-1",
@@ -1419,13 +1418,6 @@
      "end": 156,
      "at": 0,
      "label": "2018–24 Camry 2.5 L, gas"
-    },
-    {
-     "source": "generic-lowering",
-     "start": 325.5,
-     "end": 356.5,
-     "at": 43.3,
-     "label": "Revive My Ride, another car"
     }
    ],
    "segments": [
@@ -1440,18 +1432,6 @@
      "at": 2,
      "lead": 0,
      "video": "https://www.youtube.com/watch?v=Ic89MAh_2Zg&t=114s"
-    },
-    {
-     "source": "generic-lowering",
-     "start": 327.5,
-     "end": 350.5,
-     "covers": "Raise the jack a little, pull the stand out, lower the car, jack out",
-     "evidence": "\"raise the jack a little bit so that you can get the axle stand out … lower the car … move the jack out of the way\" 5:28–5:50; frames 5:28–5:49",
-     "notes": "Revive My Ride fLMSeSBiTNg, another car jacked at the side sill. The step names this car’s jack point.",
-     "step": "lower-car",
-     "at": 45.3,
-     "lead": 43.3,
-     "video": "https://www.youtube.com/watch?v=fLMSeSBiTNg&t=327s"
     }
    ]
   },
@@ -1726,6 +1706,42 @@
      "at": 170.04,
      "lead": 168.04,
      "video": "https://www.youtube.com/watch?v=_lWLMJ_4G24&t=786s"
+    }
+   ]
+  },
+  {
+   "id": "camry-engine-coolant-lower-car",
+   "vehicle": "camry",
+   "task": "camry:engine-coolant",
+   "step": "lower-car",
+   "steps": [
+    "lower-car"
+   ],
+   "file": "/guide/local-video/camry-engine-coolant-lower-car.webm",
+   "poster": "/guide/local-video/camry-engine-coolant-lower-car.webp",
+   "captions": "/guide/local-video/camry-engine-coolant-lower-car.vtt",
+   "duration": 31,
+   "ranges": [
+    {
+     "source": "generic-lowering",
+     "start": 325.5,
+     "end": 356.5,
+     "at": 0,
+     "label": "Revive My Ride, another car"
+    }
+   ],
+   "segments": [
+    {
+     "source": "generic-lowering",
+     "start": 327.5,
+     "end": 350.5,
+     "covers": "Raise the jack a little, pull the stand out, lower the car, jack out",
+     "evidence": "\"raise the jack a little bit so that you can get the axle stand out … lower the car … move the jack out of the way\" 5:28–5:50; frames 5:28–5:49",
+     "notes": "Revive My Ride fLMSeSBiTNg, another car jacked at the side sill. The step names this car’s jack point.",
+     "step": "lower-car",
+     "at": 2,
+     "lead": 0,
+     "video": "https://www.youtube.com/watch?v=fLMSeSBiTNg&t=327s"
     }
    ]
   },
@@ -2011,13 +2027,12 @@
    "task": "camry:inverter",
    "step": "refit-undercover",
    "steps": [
-    "refit-undercover",
-    "lower-car"
+    "refit-undercover"
    ],
    "file": "/guide/local-video/camry-inverter-refit-undercover.webm",
    "poster": "/guide/local-video/camry-inverter-refit-undercover.webp",
    "captions": "/guide/local-video/camry-inverter-refit-undercover.vtt",
-   "duration": 74.3,
+   "duration": 43.3,
    "ranges": [
     {
      "source": "camry-coolant-1",
@@ -2025,13 +2040,6 @@
      "end": 156,
      "at": 0,
      "label": "2018–24 Camry 2.5 L, gas"
-    },
-    {
-     "source": "generic-lowering",
-     "start": 325.5,
-     "end": 356.5,
-     "at": 43.3,
-     "label": "Revive My Ride, another car"
     }
    ],
    "segments": [
@@ -2046,18 +2054,6 @@
      "at": 2,
      "lead": 0,
      "video": "https://www.youtube.com/watch?v=Ic89MAh_2Zg&t=114s"
-    },
-    {
-     "source": "generic-lowering",
-     "start": 327.5,
-     "end": 350.5,
-     "covers": "Raise the jack a little, pull the stand out, lower the car, jack out",
-     "evidence": "\"raise the jack a little bit so that you can get the axle stand out … lower the car … move the jack out of the way\" 5:28–5:50; frames 5:28–5:49",
-     "notes": "Revive My Ride fLMSeSBiTNg, another car jacked at the side sill. The step names this car’s jack point.",
-     "step": "lower-car",
-     "at": 45.3,
-     "lead": 43.3,
-     "video": "https://www.youtube.com/watch?v=fLMSeSBiTNg&t=327s"
     }
    ]
   },
@@ -2227,6 +2223,42 @@
      "at": 101.68,
      "lead": 99.68,
      "video": "https://www.youtube.com/watch?v=_lWLMJ_4G24&t=845s"
+    }
+   ]
+  },
+  {
+   "id": "camry-inverter-lower-car",
+   "vehicle": "camry",
+   "task": "camry:inverter",
+   "step": "lower-car",
+   "steps": [
+    "lower-car"
+   ],
+   "file": "/guide/local-video/camry-inverter-lower-car.webm",
+   "poster": "/guide/local-video/camry-inverter-lower-car.webp",
+   "captions": "/guide/local-video/camry-inverter-lower-car.vtt",
+   "duration": 31,
+   "ranges": [
+    {
+     "source": "generic-lowering",
+     "start": 325.5,
+     "end": 356.5,
+     "at": 0,
+     "label": "Revive My Ride, another car"
+    }
+   ],
+   "segments": [
+    {
+     "source": "generic-lowering",
+     "start": 327.5,
+     "end": 350.5,
+     "covers": "Raise the jack a little, pull the stand out, lower the car, jack out",
+     "evidence": "\"raise the jack a little bit so that you can get the axle stand out … lower the car … move the jack out of the way\" 5:28–5:50; frames 5:28–5:49",
+     "notes": "Revive My Ride fLMSeSBiTNg, another car jacked at the side sill. The step names this car’s jack point.",
+     "step": "lower-car",
+     "at": 2,
+     "lead": 0,
+     "video": "https://www.youtube.com/watch?v=fLMSeSBiTNg&t=327s"
     }
    ]
   },
@@ -4244,25 +4276,65 @@
    "task": "crv:coolant-drain-fill",
    "step": "check-leaks",
    "steps": [
-    "final-cold-check",
     "check-leaks"
    ],
    "file": "/guide/local-video/crv-coolant-drain-fill-check-leaks.webm",
    "poster": "/guide/local-video/crv-coolant-drain-fill-check-leaks.webp",
    "captions": "/guide/local-video/crv-coolant-drain-fill-check-leaks.vtt",
-   "duration": 98.35,
+   "duration": 63,
+   "ranges": [
+    {
+     "source": "crv-coolant-1",
+     "start": 809.6,
+     "end": 872.6,
+     "at": 0
+    }
+   ],
+   "segments": [
+    {
+     "source": "crv-coolant-1",
+     "start": 811.6,
+     "end": 826,
+     "covers": "Funnel out / Cap on: push down and turn / Tighten fully",
+     "evidence": "first \"All\"@811.76 last \"tight.\"@825.60",
+     "notes": "PROCEDURE: in video 1 this is done before the drive. Restart and look for drips: not covered.",
+     "step": "check-leaks",
+     "at": 2,
+     "lead": 0,
+     "video": "https://www.youtube.com/watch?v=vsCCKxbfYKM&t=811s"
+    },
+    {
+     "source": "crv-coolant-1",
+     "start": 849.05,
+     "end": 866.6,
+     "covers": "Cooled (on screen: car off a few hours) / Level dropped / Top up",
+     "evidence": "first \"Okay,\"@849.20 last \"go.\"@866.24",
+     "notes": "PROCEDURE: video drives about an hour, then checks after a few hours off; guide idles through the fan cycles, then lets it cool.",
+     "step": "check-leaks",
+     "at": 39.45,
+     "lead": 37.45,
+     "video": "https://www.youtube.com/watch?v=vsCCKxbfYKM&t=849s"
+    }
+   ]
+  },
+  {
+   "id": "crv-coolant-drain-fill-final-cold-check",
+   "vehicle": "crv",
+   "task": "crv:coolant-drain-fill",
+   "step": "final-cold-check",
+   "steps": [
+    "final-cold-check"
+   ],
+   "file": "/guide/local-video/crv-coolant-drain-fill-final-cold-check.webm",
+   "poster": "/guide/local-video/crv-coolant-drain-fill-final-cold-check.webp",
+   "captions": "/guide/local-video/crv-coolant-drain-fill-final-cold-check.vtt",
+   "duration": 35.35,
    "ranges": [
     {
      "source": "crv-coolant-1",
      "start": 748.3,
      "end": 783.65,
      "at": 0
-    },
-    {
-     "source": "crv-coolant-1",
-     "start": 809.6,
-     "end": 872.6,
-     "at": 35.35
     }
    ],
    "segments": [
@@ -4277,30 +4349,6 @@
      "at": 2,
      "lead": 0,
      "video": "https://www.youtube.com/watch?v=vsCCKxbfYKM&t=750s"
-    },
-    {
-     "source": "crv-coolant-1",
-     "start": 811.6,
-     "end": 826,
-     "covers": "Funnel out / Cap on: push down and turn / Tighten fully",
-     "evidence": "first \"All\"@811.76 last \"tight.\"@825.60",
-     "notes": "PROCEDURE: in video 1 this is done before the drive. Restart and look for drips: not covered.",
-     "step": "check-leaks",
-     "at": 37.35,
-     "lead": 35.35,
-     "video": "https://www.youtube.com/watch?v=vsCCKxbfYKM&t=811s"
-    },
-    {
-     "source": "crv-coolant-1",
-     "start": 849.05,
-     "end": 866.6,
-     "covers": "Cooled (on screen: car off a few hours) / Level dropped / Top up",
-     "evidence": "first \"Okay,\"@849.20 last \"go.\"@866.24",
-     "notes": "PROCEDURE: video drives about an hour, then checks after a few hours off; guide idles through the fan cycles, then lets it cool.",
-     "step": "check-leaks",
-     "at": 74.8,
-     "lead": 72.8,
-     "video": "https://www.youtube.com/watch?v=vsCCKxbfYKM&t=849s"
     }
    ]
   },

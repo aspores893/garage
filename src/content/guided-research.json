@@ -1283,7 +1283,7 @@
       ],
       "mode": "guided",
       "modeReason": "Scheduled oil and filter change.",
-      "lift": "front",
+      "lift": "all",
       "tools": [
         "Floor jack",
         "Jack stands",
@@ -1312,21 +1312,21 @@
       "steps": [
         {
           "key": "raise-support",
-          "researchId": "T-LIFT-P01-STEP-07",
+          "researchId": "T-LIFT-P01-STEP-06",
           "supportingResearchIds": [
             "T-LIFT-P01-STEP-01",
             "T-LIFT-P01-STEP-02",
             "T-LIFT-P01-STEP-03",
             "T-LIFT-P01-STEP-04",
-            "T-LIFT-P01-STEP-05",
+            "T-LIFT-P01-STEP-07",
             "T-LIFT-P01-STEP-08",
             "T-LIFT-P01-STEP-11"
           ],
-          "label": "Raise the front",
-          "instruction": "Take anything heavy out of the car. Put a chock in front of and behind each rear wheel. With your foot off the brake, press the power button twice. READY stays off. Press the brake pedal and shift to N. Release the parking brake. Center the jack saddle on the front center jack point. Front center jack point: the metal crossbar with a small round hole, behind the slot in the front under cover. The oil pan is just behind the crossbar. Raise the car until the stands fit under the front support points. Put a stand under each front support point, rubber pad up. Front support points: just behind each front tire. Open the jack release slowly until the car rests on both stands.",
-          "location": "Front central jack point; side stand points",
+          "label": "Raise the car",
+          "instruction": "Take anything heavy out of the car. Put a chock in front of and behind each rear wheel. With your foot off the brake, press the power button twice. READY stays off. Press the brake pedal and shift to N. Release the parking brake. Center the jack saddle on the front center jack point. Front center jack point: the metal crossbar with a small round hole, behind the slot in the front under cover. The oil pan is just behind the crossbar. Raise the car until the stands fit under the front support points. Put a stand under each front support point, rubber pad up. Front support points: just behind each front tire. Open the jack release slowly until the car rests on both stands. Center the jack saddle on the rear center jack point. Rear center jack point: the cup in the cone-shaped piece in the middle of the rear. Don’t use the rear points meant only for a plate lift. Raise the car until the stands fit under the rear support points. Put a stand under each rear support point, rubber pad up. Rear support points: just ahead of each rear tire. Open the jack release slowly until the car rests on all four stands.",
+          "location": "Front and rear central jack points; four side stand points",
           "guide": {
-            "researchId": "T-LIFT-P01-STEP-07",
+            "researchId": "T-LIFT-P01-STEP-06",
             "from": [
               "raise-support"
             ],
@@ -1362,12 +1362,16 @@
               {
                 "id": "provided-camry-jack-stand",
                 "mark": "part"
+              },
+              {
+                "id": "camry-jack-rear",
+                "mark": "contact"
               }
             ],
             "specs": [],
             "stop": "If the car moves or a stand isn’t carrying weight, lower the car and start over. Never go under a car on the jack alone.",
-            "normal": "Both stands should carry the weight, and the car shouldn’t move.",
-            "photo": "Stand under its support point",
+            "normal": "All four stands should carry the weight, and the car should sit level and steady.",
+            "photo": "Stands at the side support points",
             "checklist": [
               {
                 "label": "Chock the rear wheels and shift to N",
@@ -1395,8 +1399,6 @@
                   "provided-camry-jack-point#part"
                 ],
                 "tools": [
-                  "Floor jack",
-                  "Jack stands",
                   "Wheel chocks"
                 ],
                 "parts": [],
@@ -1465,12 +1467,61 @@
                   "PV1043"
                 ],
                 "state": "raise"
+              },
+              {
+                "label": "Jack up the rear",
+                "from": [
+                  "raise-support"
+                ],
+                "items": [
+                  {
+                    "label": "Center the jack saddle on the rear center jack point.",
+                    "detail": "Rear center jack point: the cup in the cone-shaped piece in the middle of the rear. Don’t use the rear points meant only for a plate lift."
+                  },
+                  {
+                    "label": "Raise the car until the stands fit under the rear support points."
+                  }
+                ],
+                "views": [
+                  "camry-jack-rear#contact"
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands"
+                ],
+                "parts": [],
+                "refs": [
+                  "PR0071"
+                ],
+                "state": "raise"
+              },
+              {
+                "label": "Put the rear on stands",
+                "from": [
+                  "raise-support"
+                ],
+                "items": [
+                  {
+                    "label": "Put a stand under each rear support point, rubber pad up.",
+                    "detail": "Rear support points: just ahead of each rear tire."
+                  },
+                  {
+                    "label": "Open the jack release slowly until the car rests on all four stands."
+                  }
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands"
+                ],
+                "parts": [],
+                "refs": [],
+                "state": "raise"
               }
             ],
             "tools": [
+              "Wheel chocks",
               "Floor jack",
               "Jack stands",
-              "Wheel chocks",
               "Under-cover fastener tools"
             ],
             "parts": []
@@ -2131,10 +2182,11 @@
             "T-OIL-P01-STEP-12",
             "T-LIFT-P01-STEP-10",
             "T-LIFT-P01-STEP-09",
+            "T-ROTATE-P01-STEP-12",
             "T-OIL-P01-STEP-13"
           ],
           "label": "Close up and check the oil level",
-          "instruction": "Hold the center under cover in place. Refit the four screws with a 10 mm socket. Get people and tools out from under the car. Check that the chocks are still at the rear wheels. Raise the car at the front center jack point until the car lifts off both stands. Pull each stand out by its side. Open the jack release slowly until all four tires are on the ground. Press the brake pedal and shift to P. Set the parking brake. Take away the chocks. Wait at least 5 minutes with the power off. Hold a rag under the end and pull the dipstick out. Wipe the dipstick clean. Push the dipstick all the way back in. Pull the dipstick out again. Tilt the dipstick toward a light to see the fresh oil. The oil should be between the low and full marks. If the oil is near or below the low mark, add a small amount of 0W-16. Check the dipstick again. Check that the oil filler cap is tight and the dipstick is all the way in. Pour the used oil into a sealed container for recycling. Bag the old filter for recycling. Wipe up any spills. If everything due is done, reset the maintenance reminder.",
+          "instruction": "Hold the center under cover in place. Refit the four screws with a 10 mm socket. Get people and tools out from under the car. Raise the car at the rear center jack point until the car lifts off both rear stands. Pull each rear stand out by its side. Open the jack release slowly until the rear tires are on the ground. Check that the chocks are still at the rear wheels. Raise the car at the front center jack point until the car lifts off both stands. Pull each stand out by its side. Open the jack release slowly until all four tires are on the ground. Press the brake pedal and shift to P. Set the parking brake. Take away the chocks. Wait at least 5 minutes with the power off. Hold a rag under the end and pull the dipstick out. Wipe the dipstick clean. Push the dipstick all the way back in. Pull the dipstick out again. Tilt the dipstick toward a light to see the fresh oil. The oil should be between the low and full marks. If the oil is near or below the low mark, add a small amount of 0W-16. Check the dipstick again. Check that the oil filler cap is tight and the dipstick is all the way in. Pour the used oil into a sealed container for recycling. Bag the old filter for recycling. Wipe up any spills. If everything due is done, reset the maintenance reminder.",
           "location": "Engine bay, dipstick",
           "guide": {
             "researchId": "T-OIL-P01-STEP-11",
@@ -2147,9 +2199,9 @@
             "refs": [
               "PV1001",
               "PR0133",
-              "PV1044",
               "PR0069",
               "PR0071",
+              "PV1041",
               "PV1305",
               "PV1308",
               "PR0031",
@@ -2164,16 +2216,15 @@
                 "id": "camry-undercover"
               },
               {
-                "id": "provided-camry-jack-point",
-                "mark": "part"
+                "id": "camry-lift"
               },
               {
-                "id": "camry-lift",
-                "mark": "front-jack"
-              },
-              {
-                "id": "camry-jack-front",
+                "id": "camry-jack-rear",
                 "mark": "contact"
+              },
+              {
+                "id": "provided-camry-jack-central",
+                "mark": "part"
               },
               {
                 "id": "provided-camry-own-dipstick",
@@ -2229,7 +2280,7 @@
                 "state": "raised"
               },
               {
-                "label": "Lower the car",
+                "label": "Lower the rear",
                 "from": [
                   "lower-car"
                 ],
@@ -2237,6 +2288,37 @@
                   {
                     "label": "Get people and tools out from under the car."
                   },
+                  {
+                    "label": "Raise the car at the rear center jack point until the car lifts off both rear stands."
+                  },
+                  {
+                    "label": "Pull each rear stand out by its side."
+                  },
+                  {
+                    "label": "Open the jack release slowly until the rear tires are on the ground."
+                  }
+                ],
+                "views": [
+                  "camry-lift",
+                  "camry-jack-rear#contact"
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands"
+                ],
+                "parts": [],
+                "refs": [
+                  "PR0069",
+                  "PR0071"
+                ],
+                "state": "lower"
+              },
+              {
+                "label": "Lower the car",
+                "from": [
+                  "lower-car"
+                ],
+                "items": [
                   {
                     "label": "Check that the chocks are still at the rear wheels."
                   },
@@ -2260,9 +2342,7 @@
                   }
                 ],
                 "views": [
-                  "provided-camry-jack-point#part",
-                  "camry-lift#front-jack",
-                  "camry-jack-front#contact"
+                  "provided-camry-jack-central#part"
                 ],
                 "tools": [
                   "Floor jack",
@@ -2271,9 +2351,7 @@
                 ],
                 "parts": [],
                 "refs": [
-                  "PV1044",
-                  "PR0069",
-                  "PR0071"
+                  "PV1041"
                 ],
                 "state": "lower"
               },
@@ -2490,7 +2568,7 @@
       ],
       "mode": "guided",
       "modeReason": "Maintenance Minder A: oil only.",
-      "lift": "front",
+      "lift": "all",
       "tools": [
         "Floor jack",
         "Jack stands",
@@ -2525,11 +2603,12 @@
             "H-LIFT-P01-STEP-04",
             "H-LIFT-P01-STEP-05",
             "H-LIFT-P01-STEP-06",
-            "H-LIFT-P01-STEP-08"
+            "H-LIFT-P01-STEP-08",
+            "H-LIFT-P01-STEP-09"
           ],
-          "label": "Raise the front",
-          "instruction": "Shift to P. Set the parking brake. Turn the engine off. Put a chock in front of and behind each rear wheel. Center the jack saddle on the front jacking bracket. Front jacking bracket: the steel bracket inside the round opening in the undertray. Check that only the bracket touches the jack saddle. Raise the car until the stands fit under the front support points. Adjust both stands to the same height. Put a stand under each front support point. Front support points: just behind each front wheel. Open the jack release slowly until the car rests on both stands.",
-          "location": "Front central jacking bracket; side stand points behind the front wheels",
+          "label": "Raise the car",
+          "instruction": "Shift to P. Set the parking brake. Turn the engine off. Put a chock in front of and behind each rear wheel. Center the jack saddle on the front jacking bracket. Front jacking bracket: the steel bracket inside the round opening in the undertray. Check that only the bracket touches the jack saddle. Raise the car until the stands fit under the front support points. Adjust both stands to the same height. Put a stand under each front support point. Front support points: just behind each front wheel. Open the jack release slowly until the car rests on both stands. Center the jack saddle under the trailer hitch. Raise the car until the stands fit under the rear support points. Adjust both rear stands to the same height as the front stands. Put a stand under each rear support point. Rear support points: just ahead of each rear wheel. Open the jack release slowly until the car rests on all four stands.",
+          "location": "Front jacking bracket, rear trailer hitch; four side stand points",
           "guide": {
             "researchId": "H-LIFT-P01-STEP-07",
             "from": [
@@ -2542,7 +2621,8 @@
               "PV1053",
               "PV1054",
               "PV1138",
-              "PR0072"
+              "PR0072",
+              "PV1055"
             ],
             "views": [
               {
@@ -2570,12 +2650,15 @@
               {
                 "id": "crv-lift",
                 "mark": "stand-front"
+              },
+              {
+                "id": "provided-crv-jack-hitch"
               }
             ],
             "specs": [],
             "stop": "If the car moves or a stand isn’t carrying weight, lower the car and start over. Never go under a car on the jack alone.",
-            "normal": "Both stands should carry the weight, and the car shouldn’t move.",
-            "photo": "Stand under its support point",
+            "normal": "All four stands should carry the weight, and the car shouldn’t move.",
+            "photo": "Stands at the side support points",
             "checklist": [
               {
                 "label": "Set the parking brake and chock the rear wheels",
@@ -2673,6 +2756,57 @@
                   "PV1138",
                   "PR0072"
                 ],
+                "state": "raise"
+              },
+              {
+                "label": "Jack up the rear",
+                "from": [
+                  "raise-support"
+                ],
+                "items": [
+                  {
+                    "label": "Center the jack saddle under the trailer hitch."
+                  },
+                  {
+                    "label": "Raise the car until the stands fit under the rear support points."
+                  }
+                ],
+                "views": [
+                  "provided-crv-jack-hitch"
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands"
+                ],
+                "parts": [],
+                "refs": [
+                  "PV1055"
+                ],
+                "state": "raise"
+              },
+              {
+                "label": "Put the rear on stands",
+                "from": [
+                  "raise-support"
+                ],
+                "items": [
+                  {
+                    "label": "Adjust both rear stands to the same height as the front stands."
+                  },
+                  {
+                    "label": "Put a stand under each rear support point.",
+                    "detail": "Rear support points: just ahead of each rear wheel."
+                  },
+                  {
+                    "label": "Open the jack release slowly until the car rests on all four stands."
+                  }
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands"
+                ],
+                "parts": [],
+                "refs": [],
                 "state": "raise"
               }
             ],
@@ -3169,10 +3303,11 @@
             "H-OIL-P01-STEP-12",
             "H-LIFT-P01-STEP-11",
             "H-LIFT-P01-STEP-10",
+            "H-ROTATE-P01-STEP-12",
             "H-OIL-P01-STEP-13"
           ],
           "label": "Close up and check the oil level",
-          "instruction": "Hold the under cover lid in place. Turn each slotted fastener 90° clockwise. Refit the Phillips screws. Get people and tools out from under the car. Check that the chocks are still at the rear wheels. Raise the car at the front jacking bracket until the car lifts off both stands. Pull each stand out by its side. Open the jack release slowly until all four tires are on the ground. Take away the chocks. Wait about 3 minutes with the engine off. Pull the orange dipstick out. Wipe the dipstick clean. Push the dipstick all the way back in. Pull the dipstick out again. The oil should be between the upper and lower marks. If the oil is near or below the lower mark, add a small amount of 0W-20. Check the dipstick again. Check that the oil filler cap is tight and the dipstick is all the way in. Pour the used oil into a sealed container for recycling. Wipe up any spills. Reset only the Minder items you finished.",
+          "instruction": "Hold the under cover lid in place. Turn each slotted fastener 90° clockwise. Refit the Phillips screws. Get people and tools out from under the car. Raise the car at the trailer hitch until the car lifts off both rear stands. Pull each rear stand out by its side. Open the jack release slowly until the rear tires are on the ground. Check that the chocks are still at the rear wheels. Raise the car at the front jacking bracket until the car lifts off both stands. Pull each stand out by its side. Open the jack release slowly until all four tires are on the ground. Take away the chocks. Wait about 3 minutes with the engine off. Pull the orange dipstick out. Wipe the dipstick clean. Push the dipstick all the way back in. Pull the dipstick out again. The oil should be between the upper and lower marks. If the oil is near or below the lower mark, add a small amount of 0W-20. Check the dipstick again. Check that the oil filler cap is tight and the dipstick is all the way in. Pour the used oil into a sealed container for recycling. Wipe up any spills. Reset only the Minder items you finished.",
           "location": "Engine bay, orange dipstick",
           "guide": {
             "researchId": "H-OIL-P01-STEP-11",
@@ -3187,9 +3322,10 @@
               "PV0002",
               "PV0003",
               "PV0004",
-              "PV1051",
-              "PV1101",
               "PR0072",
+              "PV1055",
+              "PV1101",
+              "PV1051",
               "PV1029",
               "PR0132"
             ],
@@ -3209,14 +3345,17 @@
                 "id": "crv-lid-turn"
               },
               {
-                "id": "provided-crv-jack-central",
-                "mark": "part"
+                "id": "crv-lift"
+              },
+              {
+                "id": "provided-crv-jack-hitch"
               },
               {
                 "id": "provided-crv-manual-jack"
               },
               {
-                "id": "crv-lift"
+                "id": "provided-crv-jack-central",
+                "mark": "part"
               },
               {
                 "id": "provided-crv-oil-dipstick"
@@ -3266,7 +3405,7 @@
                 "state": "raised"
               },
               {
-                "label": "Lower the car",
+                "label": "Lower the rear",
                 "from": [
                   "lower-car"
                 ],
@@ -3274,6 +3413,39 @@
                   {
                     "label": "Get people and tools out from under the car."
                   },
+                  {
+                    "label": "Raise the car at the trailer hitch until the car lifts off both rear stands."
+                  },
+                  {
+                    "label": "Pull each rear stand out by its side."
+                  },
+                  {
+                    "label": "Open the jack release slowly until the rear tires are on the ground."
+                  }
+                ],
+                "views": [
+                  "crv-lift",
+                  "provided-crv-jack-hitch",
+                  "provided-crv-manual-jack"
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands"
+                ],
+                "parts": [],
+                "refs": [
+                  "PR0072",
+                  "PV1055",
+                  "PV1101"
+                ],
+                "state": "lower"
+              },
+              {
+                "label": "Lower the car",
+                "from": [
+                  "lower-car"
+                ],
+                "items": [
                   {
                     "label": "Check that the chocks are still at the rear wheels."
                   },
@@ -3291,9 +3463,7 @@
                   }
                 ],
                 "views": [
-                  "provided-crv-jack-central#part",
-                  "provided-crv-manual-jack",
-                  "crv-lift"
+                  "provided-crv-jack-central#part"
                 ],
                 "tools": [
                   "Floor jack",
@@ -3302,9 +3472,7 @@
                 ],
                 "parts": [],
                 "refs": [
-                  "PV1051",
-                  "PV1101",
-                  "PR0072"
+                  "PV1051"
                 ],
                 "state": "lower"
               },
@@ -3479,7 +3647,7 @@
       ],
       "mode": "guided",
       "modeReason": "Maintenance Minder B, or any time you choose to change the filter too.",
-      "lift": "front",
+      "lift": "all",
       "tools": [
         "Floor jack",
         "Jack stands",
@@ -3516,11 +3684,12 @@
             "H-LIFT-P01-STEP-04",
             "H-LIFT-P01-STEP-05",
             "H-LIFT-P01-STEP-06",
-            "H-LIFT-P01-STEP-08"
+            "H-LIFT-P01-STEP-08",
+            "H-LIFT-P01-STEP-09"
           ],
-          "label": "Raise the front",
-          "instruction": "Shift to P. Set the parking brake. Turn the engine off. Put a chock in front of and behind each rear wheel. Center the jack saddle on the front jacking bracket. Front jacking bracket: the steel bracket inside the round opening in the undertray. Check that only the bracket touches the jack saddle. Raise the car until the stands fit under the front support points. Adjust both stands to the same height. Put a stand under each front support point. Front support points: just behind each front wheel. Open the jack release slowly until the car rests on both stands.",
-          "location": "Front central jacking bracket; side stand points behind the front wheels",
+          "label": "Raise the car",
+          "instruction": "Shift to P. Set the parking brake. Turn the engine off. Put a chock in front of and behind each rear wheel. Center the jack saddle on the front jacking bracket. Front jacking bracket: the steel bracket inside the round opening in the undertray. Check that only the bracket touches the jack saddle. Raise the car until the stands fit under the front support points. Adjust both stands to the same height. Put a stand under each front support point. Front support points: just behind each front wheel. Open the jack release slowly until the car rests on both stands. Center the jack saddle under the trailer hitch. Raise the car until the stands fit under the rear support points. Adjust both rear stands to the same height as the front stands. Put a stand under each rear support point. Rear support points: just ahead of each rear wheel. Open the jack release slowly until the car rests on all four stands.",
+          "location": "Front jacking bracket, rear trailer hitch; four side stand points",
           "guide": {
             "researchId": "H-LIFT-P01-STEP-07",
             "from": [
@@ -3533,7 +3702,8 @@
               "PV1053",
               "PV1054",
               "PV1138",
-              "PR0072"
+              "PR0072",
+              "PV1055"
             ],
             "views": [
               {
@@ -3561,12 +3731,15 @@
               {
                 "id": "crv-lift",
                 "mark": "stand-front"
+              },
+              {
+                "id": "provided-crv-jack-hitch"
               }
             ],
             "specs": [],
             "stop": "If the car moves or a stand isn’t carrying weight, lower the car and start over. Never go under a car on the jack alone.",
-            "normal": "Both stands should carry the weight, and the car shouldn’t move.",
-            "photo": "Stand under its support point",
+            "normal": "All four stands should carry the weight, and the car shouldn’t move.",
+            "photo": "Stands at the side support points",
             "checklist": [
               {
                 "label": "Set the parking brake and chock the rear wheels",
@@ -3664,6 +3837,57 @@
                   "PV1138",
                   "PR0072"
                 ],
+                "state": "raise"
+              },
+              {
+                "label": "Jack up the rear",
+                "from": [
+                  "raise-support"
+                ],
+                "items": [
+                  {
+                    "label": "Center the jack saddle under the trailer hitch."
+                  },
+                  {
+                    "label": "Raise the car until the stands fit under the rear support points."
+                  }
+                ],
+                "views": [
+                  "provided-crv-jack-hitch"
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands"
+                ],
+                "parts": [],
+                "refs": [
+                  "PV1055"
+                ],
+                "state": "raise"
+              },
+              {
+                "label": "Put the rear on stands",
+                "from": [
+                  "raise-support"
+                ],
+                "items": [
+                  {
+                    "label": "Adjust both rear stands to the same height as the front stands."
+                  },
+                  {
+                    "label": "Put a stand under each rear support point.",
+                    "detail": "Rear support points: just ahead of each rear wheel."
+                  },
+                  {
+                    "label": "Open the jack release slowly until the car rests on all four stands."
+                  }
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands"
+                ],
+                "parts": [],
+                "refs": [],
                 "state": "raise"
               }
             ],
@@ -4366,10 +4590,11 @@
             "H-OIL-P01-STEP-12",
             "H-LIFT-P01-STEP-11",
             "H-LIFT-P01-STEP-10",
+            "H-ROTATE-P01-STEP-12",
             "H-OIL-P01-STEP-13"
           ],
           "label": "Close up and check the oil level",
-          "instruction": "Hold the under cover lid in place. Turn each slotted fastener 90° clockwise. Refit the Phillips screws. Get people and tools out from under the car. Check that the chocks are still at the rear wheels. Raise the car at the front jacking bracket until the car lifts off both stands. Pull each stand out by its side. Open the jack release slowly until all four tires are on the ground. Take away the chocks. Wait about 3 minutes with the engine off. Pull the orange dipstick out. Wipe the dipstick clean. Push the dipstick all the way back in. Pull the dipstick out again. The oil should be between the upper and lower marks. If the oil is near or below the lower mark, add a small amount of 0W-20. Check the dipstick again. Check that the oil filler cap is tight and the dipstick is all the way in. Pour the used oil into a sealed container for recycling. Bag the old filter for recycling. Wipe up any spills. Reset only the Minder items you finished.",
+          "instruction": "Hold the under cover lid in place. Turn each slotted fastener 90° clockwise. Refit the Phillips screws. Get people and tools out from under the car. Raise the car at the trailer hitch until the car lifts off both rear stands. Pull each rear stand out by its side. Open the jack release slowly until the rear tires are on the ground. Check that the chocks are still at the rear wheels. Raise the car at the front jacking bracket until the car lifts off both stands. Pull each stand out by its side. Open the jack release slowly until all four tires are on the ground. Take away the chocks. Wait about 3 minutes with the engine off. Pull the orange dipstick out. Wipe the dipstick clean. Push the dipstick all the way back in. Pull the dipstick out again. The oil should be between the upper and lower marks. If the oil is near or below the lower mark, add a small amount of 0W-20. Check the dipstick again. Check that the oil filler cap is tight and the dipstick is all the way in. Pour the used oil into a sealed container for recycling. Bag the old filter for recycling. Wipe up any spills. Reset only the Minder items you finished.",
           "location": "Engine bay, orange dipstick",
           "guide": {
             "researchId": "H-OIL-P01-STEP-11",
@@ -4384,9 +4609,10 @@
               "PV0002",
               "PV0003",
               "PV0004",
-              "PV1051",
-              "PV1101",
               "PR0072",
+              "PV1055",
+              "PV1101",
+              "PV1051",
               "PV1029",
               "PR0132"
             ],
@@ -4406,14 +4632,17 @@
                 "id": "crv-lid-turn"
               },
               {
-                "id": "provided-crv-jack-central",
-                "mark": "part"
+                "id": "crv-lift"
+              },
+              {
+                "id": "provided-crv-jack-hitch"
               },
               {
                 "id": "provided-crv-manual-jack"
               },
               {
-                "id": "crv-lift"
+                "id": "provided-crv-jack-central",
+                "mark": "part"
               },
               {
                 "id": "provided-crv-oil-dipstick"
@@ -4463,7 +4692,7 @@
                 "state": "raised"
               },
               {
-                "label": "Lower the car",
+                "label": "Lower the rear",
                 "from": [
                   "lower-car"
                 ],
@@ -4471,6 +4700,39 @@
                   {
                     "label": "Get people and tools out from under the car."
                   },
+                  {
+                    "label": "Raise the car at the trailer hitch until the car lifts off both rear stands."
+                  },
+                  {
+                    "label": "Pull each rear stand out by its side."
+                  },
+                  {
+                    "label": "Open the jack release slowly until the rear tires are on the ground."
+                  }
+                ],
+                "views": [
+                  "crv-lift",
+                  "provided-crv-jack-hitch",
+                  "provided-crv-manual-jack"
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands"
+                ],
+                "parts": [],
+                "refs": [
+                  "PR0072",
+                  "PV1055",
+                  "PV1101"
+                ],
+                "state": "lower"
+              },
+              {
+                "label": "Lower the car",
+                "from": [
+                  "lower-car"
+                ],
+                "items": [
                   {
                     "label": "Check that the chocks are still at the rear wheels."
                   },
@@ -4488,9 +4750,7 @@
                   }
                 ],
                 "views": [
-                  "provided-crv-jack-central#part",
-                  "provided-crv-manual-jack",
-                  "crv-lift"
+                  "provided-crv-jack-central#part"
                 ],
                 "tools": [
                   "Floor jack",
@@ -4499,9 +4759,7 @@
                 ],
                 "parts": [],
                 "refs": [
-                  "PV1051",
-                  "PV1101",
-                  "PR0072"
+                  "PV1051"
                 ],
                 "state": "lower"
               },
@@ -15869,7 +16127,7 @@
             "H-TRANS-FLUID-P01-STEP-01"
           ],
           "label": "Fill and set the CVT level",
-          "instruction": "Lower the car. Wipe around the white filler cap and take it out. Pour HCF-2 in through a clean long funnel. Pour in about the amount shown. You set the exact level at the check bolt next. Put the filler cap back with its lever facing forward. Raise the car level onto the four stands again. Put the pan under the check bolt. With everyone away from the car, start the engine and hold the brake pedal down firmly.\n\nMove the shifter through the sequence for your car. Wait at least 3 seconds in each position.\n\nP/R/N/D/S/L shifter: P → R → N → D → S → L → S → D → N → R → P.\n\nPaddles and SPORT switch: P → R → N → D → SPORT on and off → D → N → R → P.\n\nSwitch the engine off. Right away, take out the check bolt and watch the hole.\n\nIf your shifter matches neither layout, don’t guess. Look up Honda’s sequence for it first. A slow, steady drip from the hole means the level is right.\n\nIf fluid pours out, wait for it to slow to a drip.\n\nIf nothing comes out, look for leaks on the CVT case, pan, hoses and lines, and fix any you find. Put the check bolt and seal back in for now and lower the car. Add HCF-2 through the filler cap and put the cap back with the lever forward. Raise the car level again and repeat the shifter sequence and the check. If the check bolt has a separate washer, put a new washer on it. Thread the bolt in by hand and tighten it to the torque shown. If the seal is built into the bolt, this torque may not apply. Get the right bolt and torque from a Honda parts counter. Wipe the check bolt and drain bolt dry.",
+          "instruction": "Wipe around the white filler cap and take it out. Pour HCF-2 in through a clean long funnel. Pour in about the amount shown. You set the exact level at the check bolt next. Put the filler cap back with its lever facing forward. Put the pan under the check bolt. With everyone away from the car, start the engine and hold the brake pedal down firmly.\n\nMove the shifter through the sequence for your car. Wait at least 3 seconds in each position.\n\nP/R/N/D/S/L shifter: P → R → N → D → S → L → S → D → N → R → P.\n\nPaddles and SPORT switch: P → R → N → D → SPORT on and off → D → N → R → P.\n\nSwitch the engine off. Right away, take out the check bolt and watch the hole.\n\nIf your shifter matches neither layout, don’t guess. Look up Honda’s sequence for it first. A slow, steady drip from the hole means the level is right.\n\nIf fluid pours out, wait for it to slow to a drip.\n\nIf nothing comes out, look for leaks on the CVT case, pan, hoses and lines, and fix any you find. Put the check bolt and seal back in for now. Add HCF-2 through the filler cap and put the cap back with the lever forward. Repeat the shifter sequence and the check. If the check bolt has a separate washer, put a new washer on it. Thread the bolt in by hand and tighten it to the torque shown. If the seal is built into the bolt, this torque may not apply. Get the right bolt and torque from a Honda parts counter. Wipe the check bolt and drain bolt dry.",
           "location": "Engine bay, CVT filler",
           "guide": {
             "researchId": "H-TRANS-FLUID-P01-STEP-07",
@@ -15936,7 +16194,7 @@
                 "from": [
                   "fill-cvt"
                 ],
-                "detail": "Lower the car. Wipe around the white filler cap and take it out. Pour HCF-2 in through a clean long funnel. Pour in about the amount shown. You set the exact level at the check bolt next. Put the filler cap back with its lever facing forward.",
+                "detail": "Wipe around the white filler cap and take it out. Pour HCF-2 in through a clean long funnel. Pour in about the amount shown. You set the exact level at the check bolt next. Put the filler cap back with its lever facing forward.",
                 "views": [
                   "provided-crv-cvt-funnel",
                   "provided-crv-cvt-fill",
@@ -15965,7 +16223,7 @@
                 "from": [
                   "cycle-selector"
                 ],
-                "detail": "Raise the car level onto the four stands again. Put the pan under the check bolt. With everyone away from the car, start the engine and hold the brake pedal down firmly.\n\nMove the shifter through the sequence for your car. Wait at least 3 seconds in each position.\n\nP/R/N/D/S/L shifter: P → R → N → D → S → L → S → D → N → R → P.\n\nPaddles and SPORT switch: P → R → N → D → SPORT on and off → D → N → R → P.\n\nSwitch the engine off. Right away, take out the check bolt and watch the hole.\n\nIf your shifter matches neither layout, don’t guess. Look up Honda’s sequence for it first.",
+                "detail": "Put the pan under the check bolt. With everyone away from the car, start the engine and hold the brake pedal down firmly.\n\nMove the shifter through the sequence for your car. Wait at least 3 seconds in each position.\n\nP/R/N/D/S/L shifter: P → R → N → D → S → L → S → D → N → R → P.\n\nPaddles and SPORT switch: P → R → N → D → SPORT on and off → D → N → R → P.\n\nSwitch the engine off. Right away, take out the check bolt and watch the hole.\n\nIf your shifter matches neither layout, don’t guess. Look up Honda’s sequence for it first.",
                 "views": [
                   "provided-crv-cvt-selector",
                   "provided-crv-cvt-check-again"
@@ -15988,7 +16246,7 @@
                 "from": [
                   "read-level"
                 ],
-                "detail": "A slow, steady drip from the hole means the level is right.\n\nIf fluid pours out, wait for it to slow to a drip.\n\nIf nothing comes out, look for leaks on the CVT case, pan, hoses and lines, and fix any you find. Put the check bolt and seal back in for now and lower the car. Add HCF-2 through the filler cap and put the cap back with the lever forward. Raise the car level again and repeat the shifter sequence and the check.",
+                "detail": "A slow, steady drip from the hole means the level is right.\n\nIf fluid pours out, wait for it to slow to a drip.\n\nIf nothing comes out, look for leaks on the CVT case, pan, hoses and lines, and fix any you find. Put the check bolt and seal back in for now. Add HCF-2 through the filler cap and put the cap back with the lever forward. Repeat the shifter sequence and the check.",
                 "views": [
                   "provided-crv-cvt-check-again"
                 ],
@@ -17158,7 +17416,7 @@
       ],
       "mode": "guided",
       "modeReason": "Scheduled engine coolant replacement.",
-      "lift": "front",
+      "lift": "all",
       "tools": [
         "Floor jack",
         "Jack stands",
@@ -17282,22 +17540,22 @@
         },
         {
           "key": "raise-support",
-          "researchId": "T-LIFT-P01-STEP-07",
+          "researchId": "T-LIFT-P01-STEP-06",
           "supportingResearchIds": [
             "T-LIFT-P01-STEP-01",
             "T-LIFT-P01-STEP-02",
             "T-LIFT-P01-STEP-03",
             "T-LIFT-P01-STEP-04",
-            "T-LIFT-P01-STEP-05",
+            "T-LIFT-P01-STEP-07",
             "T-LIFT-P01-STEP-08",
             "T-LIFT-P01-STEP-11",
             "T-ENGINE-COOLANT-P01-STEP-01-02"
           ],
-          "label": "Raise the front and lower the under cover",
-          "instruction": "Take anything heavy out of the car. Put a chock in front of and behind each rear wheel. With your foot off the brake, press the power button twice. READY stays off. Press the brake pedal and shift to N. Release the parking brake. Center the jack saddle on the front center jack point. Raise the car until the stands fit under the front support points. Put a stand under each front support point, rubber pad up. Open the jack release slowly until the car rests on both stands. The No. 1 engine under cover is the big plastic panel under the front of the car, just behind the bumper. Take out its two screws and the clip. Let the panel hang down far enough to reach the bottom of the radiator.",
-          "location": "Front central jack point; side stand points",
+          "label": "Raise the car and lower the under cover",
+          "instruction": "Take anything heavy out of the car. Put a chock in front of and behind each rear wheel. With your foot off the brake, press the power button twice. READY stays off. Press the brake pedal and shift to N. Release the parking brake. Center the jack saddle on the front center jack point. Raise the car until the stands fit under the front support points. Put a stand under each front support point, rubber pad up. Open the jack release slowly until the car rests on both stands. Center the jack saddle on the rear center jack point. Raise the car until the stands fit under the rear support points. Put a stand under each rear support point, rubber pad up. Open the jack release slowly until the car rests on all four stands. The No. 1 engine under cover is the big plastic panel under the front of the car, just behind the bumper. Take out its two screws and the clip. Let the panel hang down far enough to reach the bottom of the radiator.",
+          "location": "Front and rear central jack points; four side stand points",
           "guide": {
-            "researchId": "T-LIFT-P01-STEP-07",
+            "researchId": "T-LIFT-P01-STEP-06",
             "from": [
               "raise-support",
               "remove-undercover"
@@ -17342,6 +17600,10 @@
                 "mark": "part"
               },
               {
+                "id": "camry-jack-rear",
+                "mark": "contact"
+              },
+              {
                 "id": "provided-camry-splash-overview"
               },
               {
@@ -17362,8 +17624,8 @@
             ],
             "specs": [],
             "stop": "If the car moves or a stand isn’t carrying weight, lower the car and start over. Never go under a car on the jack alone.",
-            "normal": "Both stands should carry the weight, and the car shouldn’t move.",
-            "photo": "Stand under its support point",
+            "normal": "All four stands should carry the weight, and the car should sit level and steady.",
+            "photo": "Stands at the side support points",
             "checklist": [
               {
                 "label": "Chock the rear wheels and shift to N",
@@ -17391,8 +17653,6 @@
                   "provided-camry-jack-point#part"
                 ],
                 "tools": [
-                  "Floor jack",
-                  "Jack stands",
                   "Wheel chocks"
                 ],
                 "parts": [],
@@ -17462,6 +17722,55 @@
                 "state": "raise"
               },
               {
+                "label": "Jack up the rear",
+                "from": [
+                  "raise-support"
+                ],
+                "items": [
+                  {
+                    "label": "Center the jack saddle on the rear center jack point.",
+                    "detail": "Rear center jack point: the cup in the cone-shaped piece in the middle of the rear. Don’t use the rear points meant only for a plate lift."
+                  },
+                  {
+                    "label": "Raise the car until the stands fit under the rear support points."
+                  }
+                ],
+                "views": [
+                  "camry-jack-rear#contact"
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands"
+                ],
+                "parts": [],
+                "refs": [
+                  "PR0071"
+                ],
+                "state": "raise"
+              },
+              {
+                "label": "Put the rear on stands",
+                "from": [
+                  "raise-support"
+                ],
+                "items": [
+                  {
+                    "label": "Put a stand under each rear support point, rubber pad up.",
+                    "detail": "Rear support points: just ahead of each rear tire."
+                  },
+                  {
+                    "label": "Open the jack release slowly until the car rests on all four stands."
+                  }
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands"
+                ],
+                "parts": [],
+                "refs": [],
+                "state": "raise"
+              },
+              {
                 "label": "Lower the No. 1 under cover",
                 "from": [
                   "remove-undercover"
@@ -17491,9 +17800,9 @@
               }
             ],
             "tools": [
+              "Wheel chocks",
               "Floor jack",
               "Jack stands",
-              "Wheel chocks",
               "Under-cover fastener tools"
             ],
             "parts": []
@@ -17615,18 +17924,14 @@
         {
           "key": "refit-undercover",
           "researchId": "T-ENGINE-COOLANT-P01-STEP-01-03",
-          "supportingResearchIds": [
-            "T-LIFT-P01-STEP-10",
-            "T-LIFT-P01-STEP-09"
-          ],
-          "label": "Refit the under cover and lower the car",
-          "instruction": "Push the No. 1 engine under cover back up. Refit the two screws and the clip. Clear all tools from under the car. Get people and tools out from under the car. Check that the chocks are still at the rear wheels. Raise the car at the front center jack point until the car lifts off both stands. Pull each stand out by its side. Open the jack release slowly until all four tires are on the ground. Press the brake pedal and shift to P. Set the parking brake. Take away the chocks.",
+          "supportingResearchIds": [],
+          "label": "Refit the under cover",
+          "instruction": "Push the No. 1 engine under cover back up. Refit the two screws and the clip. Clear all tools from under the car.",
           "location": "Under the front of the car",
           "guide": {
             "researchId": "T-ENGINE-COOLANT-P01-STEP-01-03",
             "from": [
-              "refit-undercover",
-              "lower-car"
+              "refit-undercover"
             ],
             "refs": [
               "PV1092",
@@ -17634,10 +17939,7 @@
               "PV1093",
               "PV1094",
               "PV1134",
-              "PR0291",
-              "PV1044",
-              "PR0069",
-              "PR0071"
+              "PR0291"
             ],
             "views": [
               {
@@ -17657,22 +17959,9 @@
               },
               {
                 "id": "camry-rm-cool-drain"
-              },
-              {
-                "id": "provided-camry-jack-point",
-                "mark": "part"
-              },
-              {
-                "id": "camry-lift",
-                "mark": "front-jack"
-              },
-              {
-                "id": "camry-jack-front",
-                "mark": "contact"
               }
             ],
             "specs": [],
-            "normal": "All four tires should be on the ground, with the car in P and the parking brake on.",
             "checklist": [
               {
                 "label": "Refit the No. 1 under cover",
@@ -17699,69 +17988,15 @@
                   "PV1094",
                   "PV1134",
                   "PR0291"
-                ],
-                "state": "raised"
-              },
-              {
-                "label": "Lower the car",
-                "from": [
-                  "lower-car"
-                ],
-                "items": [
-                  {
-                    "label": "Get people and tools out from under the car."
-                  },
-                  {
-                    "label": "Check that the chocks are still at the rear wheels."
-                  },
-                  {
-                    "label": "Raise the car at the front center jack point until the car lifts off both stands."
-                  },
-                  {
-                    "label": "Pull each stand out by its side."
-                  },
-                  {
-                    "label": "Open the jack release slowly until all four tires are on the ground."
-                  },
-                  {
-                    "label": "Press the brake pedal and shift to P."
-                  },
-                  {
-                    "label": "Set the parking brake."
-                  },
-                  {
-                    "label": "Take away the chocks."
-                  }
-                ],
-                "views": [
-                  "provided-camry-jack-point#part",
-                  "camry-lift#front-jack",
-                  "camry-jack-front#contact"
-                ],
-                "tools": [
-                  "Floor jack",
-                  "Jack stands",
-                  "Wheel chocks"
-                ],
-                "parts": [],
-                "refs": [
-                  "PV1044",
-                  "PR0069",
-                  "PR0071"
-                ],
-                "state": "lower"
+                ]
               }
             ],
             "tools": [
-              "Under-cover fastener tools",
-              "Floor jack",
-              "Jack stands",
-              "Wheel chocks"
+              "Under-cover fastener tools"
             ],
             "parts": []
           },
-          "measures": [],
-          "support": "lower"
+          "measures": []
         },
         {
           "key": "fill",
@@ -17949,7 +18184,7 @@
             "T-ENGINE-COOLANT-P01-STEP-04"
           ],
           "label": "Bleed the air",
-          "instruction": "Do this outdoors with the car on the ground and in P, and the funnel on the radiator. Turn the heater and air conditioning off. Put the car in maintenance mode: with your foot off the brake, press the power button twice. READY stays off. In P, press the accelerator to the floor twice. Press the brake, shift to N and press the accelerator to the floor twice. Press the brake, shift to P and press the accelerator to the floor twice. Then press the brake and start the engine. In maintenance mode the engine runs the whole time. Don’t drive in maintenance mode. With Techstream, check that Electric Water Pump Speed in the Engine Data List rises when you raise the engine speed to 2500 rpm. Keep the funnel and the engine reservoir topped up while the engine runs. Let it run until the cooling fan has come on and gone off twice. Watch the temperature gauge, and keep your hands clear of the fan. Then switch the hybrid system fully off. With the hybrid system off, plug the funnel with its stopper and lift it off. Top up the engine reservoir to F. Put the radiator cap and the engine reservoir cap back on.",
+          "instruction": "Do this outdoors with the car in P and the funnel on the radiator. Turn the heater and air conditioning off. Put the car in maintenance mode: with your foot off the brake, press the power button twice. READY stays off. In P, press the accelerator to the floor twice. Press the brake, shift to N and press the accelerator to the floor twice. Press the brake, shift to P and press the accelerator to the floor twice. Then press the brake and start the engine. In maintenance mode the engine runs the whole time. Don’t drive in maintenance mode. With Techstream, check that Electric Water Pump Speed in the Engine Data List rises when you raise the engine speed to 2500 rpm. Keep the funnel and the engine reservoir topped up while the engine runs. Let it run until the cooling fan has come on and gone off twice. Watch the temperature gauge, and keep your hands clear of the fan. Then switch the hybrid system fully off. With the hybrid system off, plug the funnel with its stopper and lift it off. Top up the engine reservoir to F. Put the radiator cap and the engine reservoir cap back on.",
           "location": "Driver’s seat, engine bay",
           "guide": {
             "researchId": "T-ENGINE-COOLANT-P01-STEP-03",
@@ -17991,7 +18226,7 @@
                   },
                   {
                     "label": "Press the brake and start the engine.",
-                    "detail": "Outdoors, on the ground and in P. In maintenance mode the engine runs the whole time. Don’t drive in maintenance mode."
+                    "detail": "Outdoors and in P. In maintenance mode the engine runs the whole time. Don’t drive in maintenance mode."
                   }
                 ],
                 "tools": [],
@@ -18063,6 +18298,129 @@
             "parts": []
           },
           "measures": []
+        },
+        {
+          "key": "lower-car",
+          "researchId": "T-LIFT-P01-STEP-10",
+          "supportingResearchIds": [
+            "T-LIFT-P01-STEP-09",
+            "T-ROTATE-P01-STEP-12"
+          ],
+          "label": "Lower the car",
+          "instruction": "Get people and tools out from under the car. Raise the car at the rear center jack point until the car lifts off both rear stands. Pull each rear stand out by its side. Open the jack release slowly until the rear tires are on the ground. Check that the chocks are still at the rear wheels. Raise the car at the front center jack point until the car lifts off both stands. Pull each stand out by its side. Open the jack release slowly until all four tires are on the ground. Press the brake pedal and shift to P. Set the parking brake. Take away the chocks.",
+          "location": "Front and rear central jack points",
+          "guide": {
+            "researchId": "T-LIFT-P01-STEP-10",
+            "from": [
+              "lower-car"
+            ],
+            "refs": [
+              "PR0069",
+              "PR0071",
+              "PV1041"
+            ],
+            "views": [
+              {
+                "id": "camry-lift"
+              },
+              {
+                "id": "camry-jack-rear",
+                "mark": "contact"
+              },
+              {
+                "id": "provided-camry-jack-central",
+                "mark": "part"
+              }
+            ],
+            "specs": [],
+            "normal": "All four tires should be on the ground, with the car in P and the parking brake on.",
+            "checklist": [
+              {
+                "label": "Lower the rear",
+                "from": [
+                  "lower-car"
+                ],
+                "items": [
+                  {
+                    "label": "Get people and tools out from under the car."
+                  },
+                  {
+                    "label": "Raise the car at the rear center jack point until the car lifts off both rear stands."
+                  },
+                  {
+                    "label": "Pull each rear stand out by its side."
+                  },
+                  {
+                    "label": "Open the jack release slowly until the rear tires are on the ground."
+                  }
+                ],
+                "views": [
+                  "camry-lift",
+                  "camry-jack-rear#contact"
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands"
+                ],
+                "parts": [],
+                "refs": [
+                  "PR0069",
+                  "PR0071"
+                ],
+                "state": "lower"
+              },
+              {
+                "label": "Lower the car",
+                "from": [
+                  "lower-car"
+                ],
+                "items": [
+                  {
+                    "label": "Check that the chocks are still at the rear wheels."
+                  },
+                  {
+                    "label": "Raise the car at the front center jack point until the car lifts off both stands."
+                  },
+                  {
+                    "label": "Pull each stand out by its side."
+                  },
+                  {
+                    "label": "Open the jack release slowly until all four tires are on the ground."
+                  },
+                  {
+                    "label": "Press the brake pedal and shift to P."
+                  },
+                  {
+                    "label": "Set the parking brake."
+                  },
+                  {
+                    "label": "Take away the chocks."
+                  }
+                ],
+                "views": [
+                  "provided-camry-jack-central#part"
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands",
+                  "Wheel chocks"
+                ],
+                "parts": [],
+                "refs": [
+                  "PV1041"
+                ],
+                "state": "lower"
+              }
+            ],
+            "tools": [
+              "Floor jack",
+              "Jack stands",
+              "Wheel chocks"
+            ],
+            "parts": []
+          },
+          "measures": [],
+          "support": "lower"
         },
         {
           "key": "check-level",
@@ -18198,7 +18556,7 @@
       ],
       "mode": "guided",
       "modeReason": "Scheduled inverter coolant replacement.",
-      "lift": "front",
+      "lift": "all",
       "tools": [
         "Floor jack",
         "Jack stands",
@@ -18289,22 +18647,22 @@
         },
         {
           "key": "raise-support",
-          "researchId": "T-LIFT-P01-STEP-07",
+          "researchId": "T-LIFT-P01-STEP-06",
           "supportingResearchIds": [
             "T-LIFT-P01-STEP-01",
             "T-LIFT-P01-STEP-02",
             "T-LIFT-P01-STEP-03",
             "T-LIFT-P01-STEP-04",
-            "T-LIFT-P01-STEP-05",
+            "T-LIFT-P01-STEP-07",
             "T-LIFT-P01-STEP-08",
             "T-LIFT-P01-STEP-11",
             "T-INVERTER-COOLANT-P01-STEP-01-02"
           ],
-          "label": "Raise the front and lower the under cover",
-          "instruction": "Take anything heavy out of the car. Put a chock in front of and behind each rear wheel. With your foot off the brake, press the power button twice. READY stays off. Press the brake pedal and shift to N. Release the parking brake. Center the jack saddle on the front center jack point. Raise the car until the stands fit under the front support points. Put a stand under each front support point, rubber pad up. Open the jack release slowly until the car rests on both stands. The No. 1 engine under cover is the big plastic panel under the front of the car, just behind the bumper. Take out its two screws and the clip. Let the panel hang down far enough to reach the bottom of the radiator.",
-          "location": "Front central jack point; side stand points",
+          "label": "Raise the car and lower the under cover",
+          "instruction": "Take anything heavy out of the car. Put a chock in front of and behind each rear wheel. With your foot off the brake, press the power button twice. READY stays off. Press the brake pedal and shift to N. Release the parking brake. Center the jack saddle on the front center jack point. Raise the car until the stands fit under the front support points. Put a stand under each front support point, rubber pad up. Open the jack release slowly until the car rests on both stands. Center the jack saddle on the rear center jack point. Raise the car until the stands fit under the rear support points. Put a stand under each rear support point, rubber pad up. Open the jack release slowly until the car rests on all four stands. The No. 1 engine under cover is the big plastic panel under the front of the car, just behind the bumper. Take out its two screws and the clip. Let the panel hang down far enough to reach the bottom of the radiator.",
+          "location": "Front and rear central jack points; four side stand points",
           "guide": {
-            "researchId": "T-LIFT-P01-STEP-07",
+            "researchId": "T-LIFT-P01-STEP-06",
             "from": [
               "raise-support",
               "remove-undercover"
@@ -18349,6 +18707,10 @@
                 "mark": "part"
               },
               {
+                "id": "camry-jack-rear",
+                "mark": "contact"
+              },
+              {
                 "id": "provided-camry-splash-overview"
               },
               {
@@ -18366,8 +18728,8 @@
             ],
             "specs": [],
             "stop": "If the car moves or a stand isn’t carrying weight, lower the car and start over. Never go under a car on the jack alone.",
-            "normal": "Both stands should carry the weight, and the car shouldn’t move.",
-            "photo": "Stand under its support point",
+            "normal": "All four stands should carry the weight, and the car should sit level and steady.",
+            "photo": "Stands at the side support points",
             "checklist": [
               {
                 "label": "Chock the rear wheels and shift to N",
@@ -18395,8 +18757,6 @@
                   "provided-camry-jack-point#part"
                 ],
                 "tools": [
-                  "Floor jack",
-                  "Jack stands",
                   "Wheel chocks"
                 ],
                 "parts": [],
@@ -18466,6 +18826,55 @@
                 "state": "raise"
               },
               {
+                "label": "Jack up the rear",
+                "from": [
+                  "raise-support"
+                ],
+                "items": [
+                  {
+                    "label": "Center the jack saddle on the rear center jack point.",
+                    "detail": "Rear center jack point: the cup in the cone-shaped piece in the middle of the rear. Don’t use the rear points meant only for a plate lift."
+                  },
+                  {
+                    "label": "Raise the car until the stands fit under the rear support points."
+                  }
+                ],
+                "views": [
+                  "camry-jack-rear#contact"
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands"
+                ],
+                "parts": [],
+                "refs": [
+                  "PR0071"
+                ],
+                "state": "raise"
+              },
+              {
+                "label": "Put the rear on stands",
+                "from": [
+                  "raise-support"
+                ],
+                "items": [
+                  {
+                    "label": "Put a stand under each rear support point, rubber pad up.",
+                    "detail": "Rear support points: just ahead of each rear tire."
+                  },
+                  {
+                    "label": "Open the jack release slowly until the car rests on all four stands."
+                  }
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands"
+                ],
+                "parts": [],
+                "refs": [],
+                "state": "raise"
+              },
+              {
                 "label": "Lower the No. 1 under cover",
                 "from": [
                   "remove-undercover"
@@ -18494,9 +18903,9 @@
               }
             ],
             "tools": [
+              "Wheel chocks",
               "Floor jack",
               "Jack stands",
-              "Wheel chocks",
               "Under-cover fastener tools"
             ],
             "parts": []
@@ -18620,18 +19029,14 @@
         {
           "key": "refit-undercover",
           "researchId": "T-INVERTER-COOLANT-P01-STEP-01-03",
-          "supportingResearchIds": [
-            "T-LIFT-P01-STEP-10",
-            "T-LIFT-P01-STEP-09"
-          ],
-          "label": "Refit the under cover and lower the car",
-          "instruction": "Push the No. 1 engine under cover back up. Refit the two screws and the clip. Clear all tools from under the car. Get people and tools out from under the car. Check that the chocks are still at the rear wheels. Raise the car at the front center jack point until the car lifts off both stands. Pull each stand out by its side. Open the jack release slowly until all four tires are on the ground. Press the brake pedal and shift to P. Set the parking brake. Take away the chocks.",
+          "supportingResearchIds": [],
+          "label": "Refit the under cover",
+          "instruction": "Push the No. 1 engine under cover back up. Refit the two screws and the clip. Clear all tools from under the car.",
           "location": "Under the front of the car",
           "guide": {
             "researchId": "T-INVERTER-COOLANT-P01-STEP-01-03",
             "from": [
-              "refit-undercover",
-              "lower-car"
+              "refit-undercover"
             ],
             "refs": [
               "PV1092",
@@ -18639,10 +19044,7 @@
               "PV1093",
               "PV1094",
               "PV1134",
-              "PR0291",
-              "PV1044",
-              "PR0069",
-              "PR0071"
+              "PR0291"
             ],
             "views": [
               {
@@ -18662,22 +19064,9 @@
               },
               {
                 "id": "camry-rm-cool-drain"
-              },
-              {
-                "id": "provided-camry-jack-point",
-                "mark": "part"
-              },
-              {
-                "id": "camry-lift",
-                "mark": "front-jack"
-              },
-              {
-                "id": "camry-jack-front",
-                "mark": "contact"
               }
             ],
             "specs": [],
-            "normal": "All four tires should be on the ground, with the car in P and the parking brake on.",
             "checklist": [
               {
                 "label": "Refit the No. 1 under cover",
@@ -18704,69 +19093,15 @@
                   "PV1094",
                   "PV1134",
                   "PR0291"
-                ],
-                "state": "raised"
-              },
-              {
-                "label": "Lower the car",
-                "from": [
-                  "lower-car"
-                ],
-                "items": [
-                  {
-                    "label": "Get people and tools out from under the car."
-                  },
-                  {
-                    "label": "Check that the chocks are still at the rear wheels."
-                  },
-                  {
-                    "label": "Raise the car at the front center jack point until the car lifts off both stands."
-                  },
-                  {
-                    "label": "Pull each stand out by its side."
-                  },
-                  {
-                    "label": "Open the jack release slowly until all four tires are on the ground."
-                  },
-                  {
-                    "label": "Press the brake pedal and shift to P."
-                  },
-                  {
-                    "label": "Set the parking brake."
-                  },
-                  {
-                    "label": "Take away the chocks."
-                  }
-                ],
-                "views": [
-                  "provided-camry-jack-point#part",
-                  "camry-lift#front-jack",
-                  "camry-jack-front#contact"
-                ],
-                "tools": [
-                  "Floor jack",
-                  "Jack stands",
-                  "Wheel chocks"
-                ],
-                "parts": [],
-                "refs": [
-                  "PV1044",
-                  "PR0069",
-                  "PR0071"
-                ],
-                "state": "lower"
+                ]
               }
             ],
             "tools": [
-              "Under-cover fastener tools",
-              "Floor jack",
-              "Jack stands",
-              "Wheel chocks"
+              "Under-cover fastener tools"
             ],
             "parts": []
           },
-          "measures": [],
-          "support": "lower"
+          "measures": []
         },
         {
           "key": "fill",
@@ -18872,7 +19207,7 @@
             "T-INVERTER-COOLANT-P01-STEP-04"
           ],
           "label": "Bleed the inverter coolant",
-          "instruction": "Do this outdoors with the car on the ground and in P. Switch to READY. If you’re also bleeding the engine coolant, do this while the engine runs in maintenance mode. As soon as the inverter pump starts, the level drops fast. Top up to FULL right away. Keep the tank at FULL until the pump gets quieter and the coolant moves more freely. Before you close the cap, look into the inverter tank while the pump runs. The coolant should swirl, and the pump should get quieter as the air clears. If it doesn’t swirl, keep bleeding. Then switch the car fully off. Set the level to FULL and close the cap. You should have added more than drained out. If not, check the level and bleed again. After a short drive, and again after a few days, check the cold level and top up to FULL. Take the old coolant to a disposal site.",
+          "instruction": "Do this outdoors with the car in P. Switch to READY. If you’re also bleeding the engine coolant, do this while the engine runs in maintenance mode. As soon as the inverter pump starts, the level drops fast. Top up to FULL right away. Keep the tank at FULL until the pump gets quieter and the coolant moves more freely. Before you close the cap, look into the inverter tank while the pump runs. The coolant should swirl, and the pump should get quieter as the air clears. If it doesn’t swirl, keep bleeding. Then switch the car fully off. Set the level to FULL and close the cap. You should have added more than drained out. If not, check the level and bleed again. After a short drive, and again after a few days, check the cold level and top up to FULL. Take the old coolant to a disposal site.",
           "location": "Driver’s seat, inverter reservoir",
           "guide": {
             "researchId": "T-INVERTER-COOLANT-P01-STEP-03",
@@ -18909,7 +19244,7 @@
                 "items": [
                   {
                     "label": "Switch to READY.",
-                    "detail": "Outdoors, on the ground and in P. If you’re also bleeding the engine coolant, do this while the engine runs in maintenance mode."
+                    "detail": "Outdoors and in P. If you’re also bleeding the engine coolant, do this while the engine runs in maintenance mode."
                   },
                   {
                     "label": "As soon as the inverter pump starts, top up the tank to FULL.",
@@ -18968,6 +19303,129 @@
             "parts": []
           },
           "measures": []
+        },
+        {
+          "key": "lower-car",
+          "researchId": "T-LIFT-P01-STEP-10",
+          "supportingResearchIds": [
+            "T-LIFT-P01-STEP-09",
+            "T-ROTATE-P01-STEP-12"
+          ],
+          "label": "Lower the car",
+          "instruction": "Get people and tools out from under the car. Raise the car at the rear center jack point until the car lifts off both rear stands. Pull each rear stand out by its side. Open the jack release slowly until the rear tires are on the ground. Check that the chocks are still at the rear wheels. Raise the car at the front center jack point until the car lifts off both stands. Pull each stand out by its side. Open the jack release slowly until all four tires are on the ground. Press the brake pedal and shift to P. Set the parking brake. Take away the chocks.",
+          "location": "Front and rear central jack points",
+          "guide": {
+            "researchId": "T-LIFT-P01-STEP-10",
+            "from": [
+              "lower-car"
+            ],
+            "refs": [
+              "PR0069",
+              "PR0071",
+              "PV1041"
+            ],
+            "views": [
+              {
+                "id": "camry-lift"
+              },
+              {
+                "id": "camry-jack-rear",
+                "mark": "contact"
+              },
+              {
+                "id": "provided-camry-jack-central",
+                "mark": "part"
+              }
+            ],
+            "specs": [],
+            "normal": "All four tires should be on the ground, with the car in P and the parking brake on.",
+            "checklist": [
+              {
+                "label": "Lower the rear",
+                "from": [
+                  "lower-car"
+                ],
+                "items": [
+                  {
+                    "label": "Get people and tools out from under the car."
+                  },
+                  {
+                    "label": "Raise the car at the rear center jack point until the car lifts off both rear stands."
+                  },
+                  {
+                    "label": "Pull each rear stand out by its side."
+                  },
+                  {
+                    "label": "Open the jack release slowly until the rear tires are on the ground."
+                  }
+                ],
+                "views": [
+                  "camry-lift",
+                  "camry-jack-rear#contact"
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands"
+                ],
+                "parts": [],
+                "refs": [
+                  "PR0069",
+                  "PR0071"
+                ],
+                "state": "lower"
+              },
+              {
+                "label": "Lower the car",
+                "from": [
+                  "lower-car"
+                ],
+                "items": [
+                  {
+                    "label": "Check that the chocks are still at the rear wheels."
+                  },
+                  {
+                    "label": "Raise the car at the front center jack point until the car lifts off both stands."
+                  },
+                  {
+                    "label": "Pull each stand out by its side."
+                  },
+                  {
+                    "label": "Open the jack release slowly until all four tires are on the ground."
+                  },
+                  {
+                    "label": "Press the brake pedal and shift to P."
+                  },
+                  {
+                    "label": "Set the parking brake."
+                  },
+                  {
+                    "label": "Take away the chocks."
+                  }
+                ],
+                "views": [
+                  "provided-camry-jack-central#part"
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands",
+                  "Wheel chocks"
+                ],
+                "parts": [],
+                "refs": [
+                  "PV1041"
+                ],
+                "state": "lower"
+              }
+            ],
+            "tools": [
+              "Floor jack",
+              "Jack stands",
+              "Wheel chocks"
+            ],
+            "parts": []
+          },
+          "measures": [],
+          "support": "lower"
         }
       ],
       "record": [
@@ -19037,8 +19495,11 @@
       ],
       "mode": "guided",
       "modeReason": "Maintenance Minder 5: engine coolant.",
-      "lift": null,
+      "lift": "all",
       "tools": [
+        "Floor jack",
+        "Jack stands",
+        "Wheel chocks",
         "Drain pan",
         "Flashlight",
         "Funnel",
@@ -19059,6 +19520,233 @@
       "notes": [],
       "steps": [
         {
+          "key": "raise-support",
+          "researchId": "H-LIFT-P01-STEP-07",
+          "supportingResearchIds": [
+            "H-LIFT-P01-STEP-01",
+            "H-LIFT-P01-STEP-02",
+            "H-LIFT-P01-STEP-03",
+            "H-LIFT-P01-STEP-04",
+            "H-LIFT-P01-STEP-05",
+            "H-LIFT-P01-STEP-06",
+            "H-LIFT-P01-STEP-08",
+            "H-LIFT-P01-STEP-09"
+          ],
+          "label": "Raise the car",
+          "instruction": "Shift to P. Set the parking brake. Turn the engine off. Put a chock in front of and behind each rear wheel. Center the jack saddle on the front jacking bracket. Check that only the bracket touches the jack saddle. Raise the car until the stands fit under the front support points. Adjust both stands to the same height. Put a stand under each front support point. Open the jack release slowly until the car rests on both stands. Center the jack saddle under the trailer hitch. Raise the car until the stands fit under the rear support points. Adjust both rear stands to the same height as the front stands. Put a stand under each rear support point. Open the jack release slowly until the car rests on all four stands.",
+          "location": "Front jacking bracket, rear trailer hitch; four side stand points",
+          "guide": {
+            "researchId": "H-LIFT-P01-STEP-07",
+            "from": [
+              "raise-support"
+            ],
+            "refs": [
+              "PV1051",
+              "PV1101",
+              "PV1052",
+              "PV1053",
+              "PV1054",
+              "PV1138",
+              "PR0072",
+              "PV1055"
+            ],
+            "views": [
+              {
+                "id": "provided-crv-jack-central",
+                "mark": "part"
+              },
+              {
+                "id": "provided-crv-manual-jack"
+              },
+              {
+                "id": "provided-crv-jack-saddle",
+                "mark": "part"
+              },
+              {
+                "id": "provided-crv-jack-side",
+                "mark": "part"
+              },
+              {
+                "id": "provided-crv-jack-stand",
+                "mark": "part"
+              },
+              {
+                "id": "provided-crv-jack-side-underneath"
+              },
+              {
+                "id": "crv-lift",
+                "mark": "stand-front"
+              },
+              {
+                "id": "provided-crv-jack-hitch"
+              }
+            ],
+            "specs": [],
+            "stop": "If the car moves or a stand isn’t carrying weight, lower the car and start over. Never go under a car on the jack alone.",
+            "normal": "All four stands should carry the weight, and the car shouldn’t move.",
+            "photo": "Stands at the side support points",
+            "checklist": [
+              {
+                "label": "Set the parking brake and chock the rear wheels",
+                "from": [
+                  "raise-support"
+                ],
+                "items": [
+                  {
+                    "label": "Shift to P."
+                  },
+                  {
+                    "label": "Set the parking brake."
+                  },
+                  {
+                    "label": "Turn the engine off."
+                  },
+                  {
+                    "label": "Put a chock in front of and behind each rear wheel."
+                  }
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands",
+                  "Wheel chocks"
+                ],
+                "parts": [],
+                "refs": [],
+                "state": "raise"
+              },
+              {
+                "label": "Jack up the front",
+                "from": [
+                  "raise-support"
+                ],
+                "items": [
+                  {
+                    "label": "Center the jack saddle on the front jacking bracket.",
+                    "detail": "Front jacking bracket: the steel bracket inside the round opening in the undertray."
+                  },
+                  {
+                    "label": "Check that only the bracket touches the jack saddle."
+                  },
+                  {
+                    "label": "Raise the car until the stands fit under the front support points."
+                  }
+                ],
+                "views": [
+                  "provided-crv-jack-central#part",
+                  "provided-crv-manual-jack",
+                  "provided-crv-jack-saddle#part"
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands"
+                ],
+                "parts": [],
+                "refs": [
+                  "PV1051",
+                  "PV1101",
+                  "PV1052"
+                ],
+                "state": "raise"
+              },
+              {
+                "label": "Put the car on stands",
+                "from": [
+                  "raise-support"
+                ],
+                "items": [
+                  {
+                    "label": "Adjust both stands to the same height."
+                  },
+                  {
+                    "label": "Put a stand under each front support point.",
+                    "detail": "Front support points: just behind each front wheel."
+                  },
+                  {
+                    "label": "Open the jack release slowly until the car rests on both stands."
+                  }
+                ],
+                "views": [
+                  "provided-crv-jack-side#part",
+                  "provided-crv-jack-stand#part",
+                  "provided-crv-jack-side-underneath",
+                  "crv-lift#stand-front"
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands"
+                ],
+                "parts": [],
+                "refs": [
+                  "PV1053",
+                  "PV1054",
+                  "PV1138",
+                  "PR0072"
+                ],
+                "state": "raise"
+              },
+              {
+                "label": "Jack up the rear",
+                "from": [
+                  "raise-support"
+                ],
+                "items": [
+                  {
+                    "label": "Center the jack saddle under the trailer hitch."
+                  },
+                  {
+                    "label": "Raise the car until the stands fit under the rear support points."
+                  }
+                ],
+                "views": [
+                  "provided-crv-jack-hitch"
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands"
+                ],
+                "parts": [],
+                "refs": [
+                  "PV1055"
+                ],
+                "state": "raise"
+              },
+              {
+                "label": "Put the rear on stands",
+                "from": [
+                  "raise-support"
+                ],
+                "items": [
+                  {
+                    "label": "Adjust both rear stands to the same height as the front stands."
+                  },
+                  {
+                    "label": "Put a stand under each rear support point.",
+                    "detail": "Rear support points: just ahead of each rear wheel."
+                  },
+                  {
+                    "label": "Open the jack release slowly until the car rests on all four stands."
+                  }
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands"
+                ],
+                "parts": [],
+                "refs": [],
+                "state": "raise"
+              }
+            ],
+            "tools": [
+              "Floor jack",
+              "Jack stands",
+              "Wheel chocks"
+            ],
+            "parts": []
+          },
+          "measures": [],
+          "support": "raise"
+        },
+        {
           "key": "drain-radiator",
           "researchId": "H-ENGINE-COOLANT-P01-STEP-01-02",
           "supportingResearchIds": [
@@ -19068,7 +19756,7 @@
             "H-COOL-LEVEL-P01-STEP-04"
           ],
           "label": "Drain the radiator",
-          "instruction": "Park in P, set the parking brake and let the engine cool completely. Go under the front of the car on the driver’s side, just behind the bumper. Look up through the small square opening in the undertray. Inside is the black plastic drain plug with a ridged tab. The round spout with a small hole, on the side of the plug, is where the coolant comes out. Leave the undertray in place. The coolant tank is the see-through tank on the passenger side, near the blue washer cap. With the engine cold, turn the tank cap 1/8 turn counterclockwise to let out any pressure. Then push down and turn the cap counterclockwise to take it off. The radiator drains faster with the cap off. Slide the pan under the spout and keep rags handy. The coolant splashes when it starts. Turn the plastic tab counterclockwise just until coolant flows. Don’t take the plug all the way out. Let the tank drain down with the radiator, leaving the tank and hoses installed. When the flow slows to a drip, turn the tab clockwise by hand until it seats.",
+          "instruction": "Let the engine cool completely. Go under the front of the car on the driver’s side, just behind the bumper. Look up through the small square opening in the undertray. Inside is the black plastic drain plug with a ridged tab. The round spout with a small hole, on the side of the plug, is where the coolant comes out. Leave the undertray in place. The coolant tank is the see-through tank on the passenger side, near the blue washer cap. With the engine cold, turn the tank cap 1/8 turn counterclockwise to let out any pressure. Then push down and turn the cap counterclockwise to take it off. The radiator drains faster with the cap off. Slide the pan under the spout and keep rags handy. The coolant splashes when it starts. Turn the plastic tab counterclockwise just until coolant flows. Don’t take the plug all the way out. Let the tank drain down with the radiator, leaving the tank and hoses installed. When the flow slows to a drip, turn the tab clockwise by hand until it seats.",
           "location": "Radiator drain outlet",
           "guide": {
             "researchId": "H-ENGINE-COOLANT-P01-STEP-01-02",
@@ -19126,7 +19814,7 @@
                 "from": [
                   "locate-drain"
                 ],
-                "detail": "Park in P, set the parking brake and let the engine cool completely. Go under the front of the car on the driver’s side, just behind the bumper. Look up through the small square opening in the undertray. Inside is the black plastic drain plug with a ridged tab. The round spout with a small hole, on the side of the plug, is where the coolant comes out. Leave the undertray in place.",
+                "detail": "Let the engine cool completely. Go under the front of the car on the driver’s side, just behind the bumper. Look up through the small square opening in the undertray. Inside is the black plastic drain plug with a ridged tab. The round spout with a small hole, on the side of the plug, is where the coolant comes out. Leave the undertray in place.",
                 "views": [
                   "provided-crv-coolant-window#part",
                   "provided-crv-coolant-valve#part",
@@ -19142,8 +19830,7 @@
                   "PV1084",
                   "PV1085",
                   "PV1103"
-                ],
-                "stop": "If you raise the front to reach the drain, set the car on jack stands. Never go under a car on the jack alone."
+                ]
               },
               {
                 "label": "Open the coolant tank",
@@ -19209,7 +19896,7 @@
             "H-ENGINE-COOLANT-P01-STEP-03"
           ],
           "label": "Fill and bleed the coolant",
-          "instruction": "If you raised the front, lower the car now. Pour Honda Type 2 premix slowly into the coolant tank. Shine a light through the side of the tank to see the marks. Air bubbles out slowly and the level keeps dropping. It can take several fills. Wait for the bubbles to stop, then add more until the level holds at MAX. Take out the funnel and loosely install the tank cap. Outdoors, idle in P with the A/C off until the cooling fan comes on, stops, and comes on again. Keep your hands clear of the fans. Watch the temperature gauge. Switch the engine off after the fan has come on twice.",
+          "instruction": "Pour Honda Type 2 premix slowly into the coolant tank. Shine a light through the side of the tank to see the marks. Air bubbles out slowly and the level keeps dropping. It can take several fills. Wait for the bubbles to stop, then add more until the level holds at MAX. Take out the funnel and loosely install the tank cap. Outdoors, idle in P with the A/C off until the cooling fan comes on, stops, and comes on again. Keep your hands clear of the fans. Watch the temperature gauge. Switch the engine off after the fan has come on twice.",
           "location": "Engine bay, expansion tank",
           "guide": {
             "researchId": "H-ENGINE-COOLANT-P01-STEP-02",
@@ -19259,7 +19946,7 @@
                 "from": [
                   "fill-to-max"
                 ],
-                "detail": "If you raised the front, lower the car now. Pour Honda Type 2 premix slowly into the coolant tank. Shine a light through the side of the tank to see the marks. Air bubbles out slowly and the level keeps dropping. It can take several fills. Wait for the bubbles to stop, then add more until the level holds at MAX.",
+                "detail": "Pour Honda Type 2 premix slowly into the coolant tank. Shine a light through the side of the tank to see the marks. Air bubbles out slowly and the level keeps dropping. It can take several fills. Wait for the bubbles to stop, then add more until the level holds at MAX.",
                 "views": [
                   "provided-crv-coolant-fill",
                   "provided-crv-coolant-lit",
@@ -19317,23 +20004,18 @@
         {
           "key": "check-leaks",
           "researchId": "H-ENGINE-COOLANT-P01-STEP-03-02",
-          "supportingResearchIds": [
-            "H-COOL-LEVEL-P01-STEP-06",
-            "H-ENGINE-COOLANT-P01-STEP-04"
-          ],
-          "label": "Check for coolant leaks and the cold level",
-          "instruction": "Let the engine cool completely. If the level dropped, open the cap and top up to MAX. Tighten the cap fully. Start the engine and look for drips under the radiator and around the tank. Then switch off and let the engine cool again. The cold level should be at MAX and the drain should be dry. Check again before your next drive. Wipe up any spills. Take the old coolant to a disposal site in a closed, labeled container.",
+          "supportingResearchIds": [],
+          "label": "Check for coolant leaks",
+          "instruction": "Let the engine cool completely. If the level dropped, open the cap and top up to MAX. Tighten the cap fully. Start the engine and look for drips under the radiator and around the tank. Then switch off and let the engine cool again.",
           "location": "Expansion tank and radiator drain",
           "guide": {
             "researchId": "H-ENGINE-COOLANT-P01-STEP-03-02",
             "from": [
-              "check-leaks",
-              "final-cold-check"
+              "check-leaks"
             ],
             "refs": [
               "PV1087",
-              "PV1085",
-              "PV1104"
+              "PV1085"
             ],
             "views": [
               {
@@ -19342,14 +20024,10 @@
               {
                 "id": "provided-crv-coolant-outlet",
                 "mark": "part"
-              },
-              {
-                "id": "provided-crv-manual-level"
               }
             ],
             "specs": [],
             "stop": "Open the coolant tank cap only when the engine and radiator are cold. Hot coolant can spray out under pressure.",
-            "trouble": "If the cold level keeps dropping, look for a leak.",
             "photo": "Expansion tank after bleeding",
             "checklist": [
               {
@@ -19373,7 +20051,171 @@
                   "PV1087",
                   "PV1085"
                 ]
+              }
+            ],
+            "tools": [
+              "Flashlight",
+              "Funnel"
+            ],
+            "parts": [
+              "Honda Long Life Antifreeze/Coolant Type 2 (premix)"
+            ]
+          },
+          "measures": []
+        },
+        {
+          "key": "lower-car",
+          "researchId": "H-LIFT-P01-STEP-11",
+          "supportingResearchIds": [
+            "H-LIFT-P01-STEP-10",
+            "H-ROTATE-P01-STEP-12"
+          ],
+          "label": "Lower the car",
+          "instruction": "Get people and tools out from under the car. Raise the car at the trailer hitch until the car lifts off both rear stands. Pull each rear stand out by its side. Open the jack release slowly until the rear tires are on the ground. Check that the chocks are still at the rear wheels. Raise the car at the front jacking bracket until the car lifts off both stands. Pull each stand out by its side. Open the jack release slowly until all four tires are on the ground. Take away the chocks.",
+          "location": "Front jacking bracket, rear trailer hitch",
+          "guide": {
+            "researchId": "H-LIFT-P01-STEP-11",
+            "from": [
+              "lower-car"
+            ],
+            "refs": [
+              "PR0072",
+              "PV1055",
+              "PV1101",
+              "PV1051"
+            ],
+            "views": [
+              {
+                "id": "crv-lift"
               },
+              {
+                "id": "provided-crv-jack-hitch"
+              },
+              {
+                "id": "provided-crv-manual-jack"
+              },
+              {
+                "id": "provided-crv-jack-central",
+                "mark": "part"
+              }
+            ],
+            "specs": [],
+            "normal": "All four tires should be on the ground, with the car in P and the parking brake on.",
+            "checklist": [
+              {
+                "label": "Lower the rear",
+                "from": [
+                  "lower-car"
+                ],
+                "items": [
+                  {
+                    "label": "Get people and tools out from under the car."
+                  },
+                  {
+                    "label": "Raise the car at the trailer hitch until the car lifts off both rear stands."
+                  },
+                  {
+                    "label": "Pull each rear stand out by its side."
+                  },
+                  {
+                    "label": "Open the jack release slowly until the rear tires are on the ground."
+                  }
+                ],
+                "views": [
+                  "crv-lift",
+                  "provided-crv-jack-hitch",
+                  "provided-crv-manual-jack"
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands"
+                ],
+                "parts": [],
+                "refs": [
+                  "PR0072",
+                  "PV1055",
+                  "PV1101"
+                ],
+                "state": "lower"
+              },
+              {
+                "label": "Lower the car",
+                "from": [
+                  "lower-car"
+                ],
+                "items": [
+                  {
+                    "label": "Check that the chocks are still at the rear wheels."
+                  },
+                  {
+                    "label": "Raise the car at the front jacking bracket until the car lifts off both stands."
+                  },
+                  {
+                    "label": "Pull each stand out by its side."
+                  },
+                  {
+                    "label": "Open the jack release slowly until all four tires are on the ground."
+                  },
+                  {
+                    "label": "Take away the chocks."
+                  }
+                ],
+                "views": [
+                  "provided-crv-jack-central#part"
+                ],
+                "tools": [
+                  "Floor jack",
+                  "Jack stands",
+                  "Wheel chocks"
+                ],
+                "parts": [],
+                "refs": [
+                  "PV1051"
+                ],
+                "state": "lower"
+              }
+            ],
+            "tools": [
+              "Floor jack",
+              "Jack stands",
+              "Wheel chocks"
+            ],
+            "parts": []
+          },
+          "measures": [],
+          "support": "lower"
+        },
+        {
+          "key": "final-cold-check",
+          "researchId": "H-COOL-LEVEL-P01-STEP-06",
+          "supportingResearchIds": [
+            "H-ENGINE-COOLANT-P01-STEP-04"
+          ],
+          "label": "Check the cold level",
+          "instruction": "The cold level should be at MAX and the drain should be dry. Check again before your next drive. Wipe up any spills. Take the old coolant to a disposal site in a closed, labeled container.",
+          "location": "Expansion tank and radiator drain",
+          "guide": {
+            "researchId": "H-COOL-LEVEL-P01-STEP-06",
+            "from": [
+              "final-cold-check"
+            ],
+            "refs": [
+              "PV1087",
+              "PV1104"
+            ],
+            "views": [
+              {
+                "id": "provided-crv-coolant-level"
+              },
+              {
+                "id": "provided-crv-manual-level"
+              }
+            ],
+            "specs": [],
+            "stop": "Open the coolant tank cap only when the engine and radiator are cold. Hot coolant can spray out under pressure.",
+            "trouble": "If the cold level keeps dropping, look for a leak.",
+            "photo": "Cold coolant level against the marks",
+            "checklist": [
               {
                 "label": "Check the cold level",
                 "from": [
@@ -19397,12 +20239,9 @@
             ],
             "tools": [
               "Flashlight",
-              "Funnel",
               "Rag"
             ],
-            "parts": [
-              "Honda Long Life Antifreeze/Coolant Type 2 (premix)"
-            ]
+            "parts": []
           },
           "measures": []
         }

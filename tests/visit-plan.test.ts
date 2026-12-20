@@ -6,7 +6,7 @@ import { catalog } from '../src/content/catalog';
 import { emptyResult,resultKey,session as sessionSchema,work,type VehicleId } from '../src/domain/model';
 import { liftOnce } from '../src/domain/run-order';
 import { planVisit } from '../src/domain/visit-plan';
-import { journeySteps,nextServiceStep } from '../src/ui/journey-steps';
+import { carStateText,journeySteps,nextServiceStep } from '../src/ui/journey-steps';
 import { walkthroughSteps } from '../src/domain/walkthrough';
 
 const itemsFor=(car:VehicleId,ids:string[])=>ids.flatMap(id=>{
@@ -29,8 +29,10 @@ function invariants(car:VehicleId,ids:string[]){
   // Every step is completed exactly once, and each job's steps complete in the job's own order.
   const finished=rows.flatMap(row=>row.finishes.map(item=>item.key));
   assert.deepEqual([...finished].sort(),items.map(item=>item.key).sort(),`${ids.join(' ')}: every step completes once`);
+  // A check another step's reading completes (the dipstick, the brake fluid level) completes on that step's screen.
+  const mirrored=new Set(rows.flatMap(row=>row.mirrors?.map(item=>item.key)??[]));
   for(const id of ids){
-    const own=items.filter(item=>item.procedure.id===id).map(item=>item.key);
+    const own=items.filter(item=>item.procedure.id===id&&!mirrored.has(item.key)).map(item=>item.key);
     assert.deepEqual(finished.filter(key=>own.includes(key)),own,`${id} keeps its order`);
   }
   return rows;
@@ -51,8 +53,8 @@ test('a single job keeps its own screens', () => {
 test('raising and lowering the car are screens of their own', () => {
   for(const [car,ids] of [['camry',['rotate']],['crv',['oil-filter','rotate']],['camry',['oil-filter','engine-coolant']]] as [VehicleId,string[]][]){
     const {rows}=plan(car,ids);
-    // After a four-wheel lift the rear comes down first, then the same lowering as a front-only job (owner, 2026-12-18).
-    for(const row of rows.filter(row=>row.move==='lower'))assert.deepEqual(lines(row),ids.includes('rotate')?['Lower the rear','Lower the car']:['Lower the car'],`${car} ${ids.join(' ')}`);
+    // Fluid jobs and rotations raise all four corners, level (owner, 2026-12-19); the rear comes down first.
+    for(const row of rows.filter(row=>row.move==='lower'))assert.deepEqual(lines(row),['Lower the rear','Lower the car'],`${car} ${ids.join(' ')}`);
     const torque=rows.find(row=>lines(row).includes('Torque each wheel'));
     if(torque)assert.equal(torque.move,undefined,'torquing the nuts is its own screen');
   }
@@ -71,15 +73,23 @@ test('a CR-V 30,000-mile visit raises the car once, plus the CVT recheck after i
   const filled=at(rows,/^Pump in DPSF-II/);
   assert.ok(at(rows,/^Drain the old fluid/)<filled);
   for(const pattern of [/^Cycle the selector/,/^Start the engine and let it run/,/^Run until the fan/])assert.ok(at(rows,pattern)<at(rows,/^Drain the old fluid/)||at(rows,pattern)>filled,String(pattern));
-  // The coolant opens cold, before anything warms the engine; its bleed then warms it for the oil and CVT drains.
+  // The coolant opens cold, before anything warms the engine; the oil drains cold (owner, 2026-12-12).
   assert.ok(at(rows,/^Open the coolant tank/)<at(rows,/^Run until the fan/));
-  assert.ok(at(rows,/^Run until the fan/)<at(rows,/^Remove the drain plug$|let the oil drain/));
+  assert.ok(at(rows,/let the oil drain/)<at(rows,/^Start the engine and let it run|^Run until the fan/));
+  // Every fill happens on four stands, level (owner, 2026-12-19).
+  for(const pattern of [/^Fill the tank to MAX/,/^Fill through the top opening/,/^Pump in DPSF-II/,/^Add the new oil/]){
+    const index=at(rows,pattern),lift=rows.slice(0,index).findLast(row=>/^(raise|lower)/.test(row.move??''));
+    assert.ok(index>=0&&lift?.move==='raise-all',String(pattern));
+  }
   assert.equal(at(rows,/^Warm up/),-1,'no separate warm-up: the coolant bleed already warmed the engine');
   // The brakes are bled while the rotation has the wheels off.
   assert.ok(at(rows,/^Remove each wheel/)<at(rows,/^Pump and hold the pedal/));
   assert.ok(at(rows,/^Pump and hold the pedal/)<at(rows,/^Fit each wheel/));
   // The engine never runs while a fluid it needs is out: the oil's leak check waits for the CVT refill.
-  assert.ok(at(rows,/^Fill through the top opening/)<at(rows,/^Start the engine and let it run/));
+  for(const pattern of [/^Start the engine and let it run/,/^Run until the fan/]){
+    const run=at(rows,pattern);
+    assert.ok(run<at(rows,/^Drain the CVT fluid/)||run>at(rows,/^Fill through the top opening/),String(pattern));
+  }
   // The cold coolant check comes after the coolant run, once the engine cools.
   assert.ok(at(rows,/^Run until the fan/)<at(rows,/^Check the cold level/));
 });
@@ -97,8 +107,9 @@ test('a Toyota coolant and transaxle visit removes the shared under cover once',
   assert.equal(moves(rows,'raise-all')+moves(rows,'raise-front'),1);
 });
 
-test('a Toyota oil and coolant change raises the car once and checks the oil from the ground during the coolant bleed', () => {
-  // Owner, 2026-12-12: drain the oil cold while the coolant drains, refill both, check the oil for drips from the ground.
+test('a Toyota oil and coolant change refills both on stands and checks the oil for drips during the coolant bleed', () => {
+  // Owner, 2026-12-12: drain the oil cold while the coolant drains, refill both, check the oil for drips during the bleed.
+  // Owner, 2026-12-19: fills happen with the car level on four stands; it comes down for the dipstick and the cold level.
   const {items,rows}=plan('camry',['oil-filter','engine-coolant']);
   const finished=rows.flatMap(row=>row.finishes.map(item=>item.key));
   assert.deepEqual([...finished].sort(),items.map(item=>item.key).sort());
@@ -107,9 +118,10 @@ test('a Toyota oil and coolant change raises the car once and checks the oil fro
   assert.equal(at(rows,/^Run the engine in Inspection Mode/),-1,'the coolant bleed is the oil leak run');
   const lower=rows.findIndex(row=>row.move==='lower');
   assert.ok(at(rows,/^Remove the drain plug$|let the oil drain/)<lower&&at(rows,/^Drain the engine coolant/)<lower);
-  assert.ok(at(rows,/^Refit the under cover, tools out/)<lower,'the oil under cover goes back before lowering');
-  assert.ok(lower<at(rows,/^Add the new oil/)&&at(rows,/^Add the new oil/)<at(rows,/^Start in maintenance mode/));
-  assert.ok(at(rows,/^Start in maintenance mode/)<at(rows,/^Check the drain plug and filter for drips/));
+  assert.ok(at(rows,/^Refit the center under cover/)>0&&at(rows,/^Refit the center under cover/)<lower,'the oil under cover goes back before lowering');
+  assert.ok(at(rows,/^Add the new oil/)<at(rows,/^Start in maintenance mode/)&&at(rows,/^Fill the radiator/)<lower);
+  assert.ok(at(rows,/^Start in maintenance mode/)<at(rows,/^Check the drain plug and filter for drips/)&&at(rows,/^Check the drain plug and filter for drips/)<lower);
+  assert.ok(lower<at(rows,/^Read the dipstick/)&&lower<at(rows,/^Read the cold/));
   assert.ok(at(rows,/let the engine cool/i)<at(rows,/^Read the cold/));
   assert.equal(at(rows,/^Warm up/),-1,'no warm-up before an oil change (owner, 2026-12-12)');
 });
@@ -182,9 +194,9 @@ test('every organizer rule still matches the research it describes', async () =>
   // A reworded line would silently lose its rule (a drain no longer blocking the engine, a cold check no longer cold).
   const {ruleTables,moveSources}=await import('../src/content/visit-rules');
   const {guidedTask}=await import('../src/content/guided');
-  type Checklist={guide:{checklist:(string|{label:string})[]}};
+  type Checklist={guide?:{checklist:(string|{label:string})[]}};
   const linesOf=(car:VehicleId,task:string)=>((guidedTask(car,task)?.steps??[]) as unknown as Checklist[])
-    .flatMap(step=>step.guide.checklist.flatMap(line=>typeof line==='string'?[]:[line.label]));
+    .flatMap(step=>(step.guide?.checklist??[]).flatMap(line=>typeof line==='string'?[]:[line.label]));
   // The tire and wheel checks are catalog steps (src/domain/wheel-area.ts), not guided research.
   const stepsOf=(car:VehicleId,task:string)=>[...(guidedTask(car,task)?.steps??[]).map(step=>step.key),...(catalog[car][task]?.steps??[]).map(step=>step.id)];
   const check=(cars:VehicleId[],task:string,rule:import('../src/content/visit-rules').JobRule)=>{
@@ -340,10 +352,18 @@ test('the hood checks of every job share one screen, after any work that changes
     const after=recordStep(session,read,oil,steps,0);
     for(const {key} of oil.mirrors!)assert.deepEqual([after.results[key].done,after.results[key].status],[true,'green']);
   }
-  // Coolant and brake work come first: the level checks read what that work left.
-  for(const [car,ids,work] of [['camry',['fluids','engine-coolant','cool-inspect'],/^Check the cold level/],['crv',['fluids','brake-fluid','rotate'],/^Check the brake fluid and pedal/]] as [VehicleId,string[],RegExp][]){
+  // Coolant work comes first: the level checks read what that work left.
+  const coolant=invariants('camry',['fluids','engine-coolant','cool-inspect']);
+  assert.ok(at(coolant,/^Check the cold level/)<coolant.findIndex(row=>row.hood));
+  // A brake bleed reads the brake fluid level at its own final check, which completes the fluid check's reading; the hood
+  // stop doesn't wait for the bleed (review board, 2026-12-18).
+  for(const [car,ids,final] of [['crv',['fluids','brake-fluid','rotate'],'brake-fluid/brake-final-check/Vehicle'],
+    ['camry',['fluids','brake-fluid','rotate'],'brake-fluid/finish-check/Vehicle']] as [VehicleId,string[],string][]){
     const rows=invariants(car,ids);
-    assert.ok(at(rows,work)<rows.findIndex(row=>row.hood),`${car} ${ids.join(' ')}`);
+    const mirror=rows.find(row=>row.mirrors?.some(item=>item.key==='fluids/brake-fluid-level/Vehicle'))!;
+    assert.ok(mirror,`${car}: the brake fluid level is read once`);
+    assert.equal(mirror.mirrors!.find(item=>item.key==='fluids/brake-fluid-level/Vehicle')!.from,final);
+    assert.ok(rows.findIndex(row=>row.hood)<rows.findIndex(row=>row.move==='raise-all'),`${car}: the hood stop comes before the raise`);
   }
 });
 
@@ -396,4 +416,67 @@ test('a concern on a shared hood stop appears once in review before Next',async(
   assert.equal(attention[0].issue?.component,'belt');
   session.work.results[check.key].status='green';
   assert.equal(reviewLines(session,[],[]).attention.length,0);
+});
+
+// Real visits, built through the step list the app uses (walkthroughSteps moves every wheel-corner step together), not
+// catalog order. Review board, 2026-12-18: the owner's saved 19-job CR-V service and "Select all" fell back to one job
+// after another because the hoses' brake-line step joined every job between it and the corners into one.
+test('real visits are organized, and in a physically sound order (review board, 2026-12-18)', () => {
+  const owner='belt,tires,wipers,cabin-filter,engine-filter,lights,battery,fluids,oil-filter,brakes,cv,hoses,exhaust,fuel,steering,suspension,underbody,brake-fluid,cvt';
+  const visits:[VehicleId,string[],{raises:number;hood:number}][]=[
+    ['crv',owner.split(','),{raises:2,hood:1}],
+    ['crv',Object.keys(catalog.crv),{raises:2,hood:2}],
+    ['camry',Object.keys(catalog.camry),{raises:1,hood:1}],
+    ['camry',['tires','brakes','hoses','cv','suspension','fluids','battery','oil-filter','rotate','brake-fluid','engine-filter','cabin-filter'],{raises:1,hood:1}],
+  ];
+  for(const [car,ids,limits] of visits){
+    const name=`${car} ${ids.length} jobs`;
+    const session=sessionSchema.parse({id:'0b0c0f7e-7b6a-4d2c-9a55-3c0b9f0d6a16',vehicleId:car,version:'test',revision:1,status:'draft',updatedAt:'2026-12-18',
+      tasks:ids.map(id=>({procedure:catalog[car][id],reason:'test'})),work:work.parse({date:'2026-12-18',odometer:null,performedBy:'DIY',plan:2})});
+    assert.ok(planVisit(session,walkthroughSteps(session),()=>true),`${name}: the organizer orders it`);
+    const rows=journeySteps(session);
+    const label=(row:typeof rows[number])=>[row.step.label,...lines(row)].join(' | ');
+    const find=(pattern:RegExp)=>rows.findIndex(row=>pattern.test(label(row)));
+    assert.ok(rows.filter(row=>row.move?.startsWith('raise')).length<=limits.raises,`${name}: at most ${limits.raises} raises`);
+    assert.equal(rows.filter(row=>row.hood).length,limits.hood,`${name}: hood stops`);
+    // The wheel nuts are loosened on the raise screen, and nobody drives before they are torqued.
+    const loosen=rows.findIndex(row=>lines(row).includes('Loosen the wheel nuts')||row.step.label==='Loosen the wheel nuts');
+    if(loosen>=0){
+      const raise=rows.findIndex((row,index)=>index>=loosen&&row.move?.startsWith('raise'));
+      assert.ok(raise>=0&&rows.slice(loosen+1,raise).every(row=>!row.move),`${name}: the raise follows loosening the nuts`);
+      const drive=find(/Drive to run the CVT pump|Run the CVT pump/);
+      const torque=rows.findIndex(row=>/torque/i.test(row.step.label)&&/wheel/i.test(label(row))||/Check the brake fluid and pedal/.test(row.step.label));
+      if(drive>=0)assert.ok(torque>=0&&torque<drive,`${name}: the nuts are torqued before driving`);
+    }
+    // Never lowered with a drain open: between each drain and the next screen of that job, no lowering.
+    for(const drain of [/^Drain the oil$/,/^Drain the CVT$/]){
+      const from=rows.findIndex(row=>drain.test(row.step.label));
+      if(from<0)continue;
+      const to=rows.findIndex((row,index)=>index>from&&row.procedure.id===rows[from].procedure.id);
+      assert.ok(rows.slice(from,to).every(row=>row.move!=='lower'),`${name}: not lowered between ${drain} and refitting the plug`);
+    }
+    // With the wheels off anyway (a rotation, the CR-V brake bleed), every wheel's checks are one screen, done with the wheels off.
+    const corners=rows.filter(row=>row.corner);
+    if(corners.length){
+      assert.equal(corners.length,4,`${name}: one screen per wheel`);
+      if(ids.includes('rotate')||car==='crv'&&ids.includes('brake-fluid'))
+        assert.ok(corners.every(row=>row.wheelsOff&&row.tire),`${name}: wheel checks with the wheels off, tire included`);
+    }
+    // Under-car inspections happen with the car up.
+    for(const row of rows.filter(row=>['exhaust','fuel','underbody'].includes(row.procedure.id)))
+      assert.equal(row.phase,'raised',`${name}: ${row.procedure.id} with the car raised`);
+  }
+});
+
+test('each screen carries the car state it starts from, and the header names the open drain (UI council, Theo 1)', () => {
+  const {rows}=plan('crv',['oil-filter','engine-filter']);
+  const drain=at(rows,/^Remove the drain plug$|let the oil drain/),filter=at(rows,/^Lift out the filter/),refit=at(rows,/^Remove the old filter/);
+  assert.deepEqual(rows[0].state,{car:0,wheelsOff:false,drains:[]});
+  assert.ok(rows[drain].state!.car>0,'raised before the drain');
+  assert.deepEqual(rows[drain].state!.drains,[],'the drain screen starts with the drain closed');
+  assert.deepEqual(rows[filter].state!.drains,['oil'],'the drain stays open while the air filter is done');
+  assert.ok(rows.slice(refit+1).every(row=>!row.state!.drains.includes('oil')),'closed once the drain bolt is refitted');
+  assert.equal(carStateText('crv',rows[filter].state),'On four stands, oil drain bolt out');
+  assert.equal(carStateText('crv',rows[0].state),'');
+  assert.equal(carStateText('camry',{car:2,wheelsOff:true,drains:['oil','coolant']}),'On four stands, wheels off, oil drain plug out, coolant drain cocks open');
 });

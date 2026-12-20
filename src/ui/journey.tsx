@@ -7,26 +7,28 @@ import { ChevronRight,Close,ExpandMore,MenuBookOutlined,Search,ShoppingCartOutli
 import { Alert,Box,Button,ButtonBase,Checkbox,Collapse,IconButton,InputAdornment,Stack,Step,StepLabel,Stepper,TextField,ToggleButton,ToggleButtonGroup,Typography } from '@mui/material';
 import { catalog,customProcedure,multipoint,pickable } from '../content/catalog';
 import { professionalOnly,taskMode } from '../domain/execution';
-import { entry,localDate,work,type Entry,type ExecutionMode,type Procedure,type Session,type VehicleId } from '../domain/model';
+import { localDate,work,type Entry,type ExecutionMode,type Procedure,type Session,type VehicleId } from '../domain/model';
 import { RotationDemo } from './rotation';
-import { equipmentNames,type Equipment } from '../domain/rotation';
 import { scheduleRules,type NeedItem,type NeedsResult } from '../domain/needs';
-import { ownsTool,preparation,recordChecklist,setupNotes,taskSpecs,type Material } from '../domain/preparation';
+import { preparation,recordChecklist,setupNotes,taskSpecs,type Material } from '../domain/preparation';
 import { supplyKey } from '../domain/supplies';
+import { productName,stockPhotoUrl } from '../domain/stock';
 import { type Overview,request } from './api';
-import { DelayedSpinner,Message,SpecReading } from './common';
+import { chipFade,DelayedSpinner,Message,SpecReading } from './common';
 import { Sheet,SheetActions } from './sheet';
 import { ChromeActions,SlotBar } from './task-page';
 import { soft } from './theme';
 import { areaOf,areaRank,bundleTitle,inBundle } from '../domain/bundle';
 import { checkInLabel,CheckInSheet,groupNeeds,Limited,miles,minderReadingText,MoreRow,moreSummary,NeedLine,readingText,Section,shortDate,shortReason,sourceParts,useNeeds,useRefreshPlanning,type NeedGroups } from './needs';
 import { GuideDialog } from './planner';
+import { toolGroup,toolGroupNames } from './tool-groups';
 import {lastUsed,measure,sharedStock} from "../domain/stock";
 import {ProductPhoto} from './stock';
 import { ToolRow,ToolThumb } from './tools';
+import { HaveIt,useToolOwnership,type Ownership } from './tool-list';
 import { SourceRow } from './manual-page';
 import {SetupHint} from './setup-hint';
-import { camryCoolantTasks,camryCoolantTitle,draftTitle,isCamryCoolantChange,jobName,lowerFirst,startLabel } from './journey-steps';
+import { camryCoolantTasks,camryCoolantTitle,isCamryCoolantChange,jobName,startLabel } from './journey-steps';
 import type { Intent } from './dashboard';
 
 // ------------------------------------------------------------------ stepper
@@ -72,7 +74,7 @@ const jobs:Record<VehicleId,[Intent,string][]>={
 };
 /** Chips scroll sideways in one line, as in the mockup; each keeps a 48 px target around its 36 px pill. */
 function JobChips({vid,intent,choose}:{vid:VehicleId;intent:Intent;choose:(intent:Intent)=>void}){
-  return <Box role="group" aria-label="One job" sx={{display:'flex',gap:1,overflowX:'auto',mx:{xs:-2,sm:0},px:{xs:2,sm:0},scrollbarWidth:'none','&::-webkit-scrollbar':{display:'none'}}}>
+  return <Box role="group" aria-label="One job" sx={{display:'flex',gap:1,overflowX:'auto',mx:{xs:-2,sm:0},px:{xs:2,sm:0},scrollbarWidth:'none','&::-webkit-scrollbar':{display:'none'},...chipFade}}>
     {jobs[vid].map(([key,label])=>{
       const on=intent===key;
       return <ButtonBase key={key} aria-pressed={on} onClick={()=>choose(on?'schedule':key)} sx={{height:48,flex:'none',borderRadius:'18px'}}>
@@ -219,7 +221,7 @@ function Plan({data,needs,open,seed,go,intent,chips}:{data:Overview;needs:NeedsR
     </>}
     <Message error={create.error}/>
     <SlotBar>
-      {draft?<Button variant="contained" size="large" fullWidth onClick={()=>open(draft)}>Resume {lowerFirst(draftTitle(draft))}</Button>:
+      {draft?<Button variant="contained" size="large" fullWidth onClick={()=>open(draft)}>{startLabel(draft,'Resume')}</Button>:
         <Button variant="contained" size="large" fullWidth disabled={!chosen.length||create.isPending} onClick={()=>create.mutate()}>
           {chosen.length?`Prepare ${chosen.length} ${chosen.length===1?'task':'tasks'}`:'Prepare'}
         </Button>}
@@ -244,7 +246,7 @@ function AreaFold({area,rows,selected,setAll,children}:{area:string;rows:Row[];s
         <Box sx={{flex:1,minWidth:0,py:1.25}}>
           <Typography component="h3" sx={{fontWeight:650,lineHeight:1.35}}>{area}</Typography>
           {!open&&<Typography sx={{fontSize:14,color:'text.secondary',lineHeight:1.35,display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical',overflow:'hidden'}}>
-            {rows.map(item=>item.title).join(', ')}</Typography>}
+            {inline(rows.map(item=>item.title))}</Typography>}
         </Box>
         <Typography component="span" sx={{fontSize:13,fontWeight:600,flexShrink:0,color:'text.secondary'}}>{count} of {rows.length}</Typography>
         <ExpandMore sx={{fontSize:22,color:'text.secondary',flexShrink:0,transform:open?'rotate(180deg)':undefined,transition:'transform .2s'}}/>
@@ -256,8 +258,10 @@ function AreaFold({area,rows,selected,setAll,children}:{area:string;rows:Row[];s
 
 function AddMore({initial,conditions,children}:{initial:boolean;conditions?:()=>void;children:ReactNode}){
   const [open,setOpen]=useState(initial);
-  return <Box sx={{mt:3}}>
-    <ButtonBase aria-expanded={open} onClick={()=>setOpen(!open)} sx={{...linkRowSx,minHeight:56,mx:{xs:-2,sm:0},px:{xs:2,sm:0},width:{xs:'calc(100% + 32px)',sm:'100%'},borderBottom:open?0:1,borderColor:'divider'}}>
+  // Sits right under the last area row, sharing its divider (UI council M5 drawing). borderBottomColor, because a
+  // re-assigned borderColor key keeps its earlier place and the border shorthand would reset it to the text color.
+  return <Box sx={{mt:'-1px'}}>
+    <ButtonBase aria-expanded={open} onClick={()=>setOpen(!open)} sx={{...linkRowSx,minHeight:56,mx:{xs:-2,sm:0},px:{xs:2,sm:0},width:{xs:'calc(100% + 32px)',sm:'100%'},borderBottom:open?0:1,borderBottomColor:'divider'}}>
       <Typography fontWeight={600} flex={1}>Add more</Typography>
       <ExpandMore sx={{color:'text.secondary',transform:open?'rotate(180deg)':undefined,transition:'transform .2s'}}/>
     </ButtonBase>
@@ -367,15 +371,9 @@ function DeferDialog({vid,row,close,done}:{vid:VehicleId;row:Row;close:()=>void;
 
 
 // ------------------------------------------------------------------ prepare
-/** One-tap ownership for a tool: saved to garage equipment (the Settings list) or, for tools that list doesn't name, to inventory. */
-type Ownership={owned:boolean;canUndo:boolean;toggle:()=>void;busy:boolean};
-function HaveIt({own,title}:{own:Ownership;title:string}){
-  return <Checkbox checked={own.owned} disabled={own.busy||own.owned&&!own.canUndo} onChange={own.toggle}
-    slotProps={{input:{'aria-label':'I have '+lowerFirst(title)}}}
-    sx={{width:48,height:48,'&.Mui-disabled.Mui-checked':{color:'primary.main'}}}/>;
-}
 const amount=(n:number,unit:string)=>unit==='each'?String(n):n+' '+unit;
 function productLabel(row:Entry){
+  if(row.product)return productName(row);
   return [row.purchase?.brand,row.state==='Fluid'?row.title:undefined,row.sku].filter(Boolean).join(' ')||row.title;
 }
 function supplySummary(item:Material){
@@ -385,7 +383,10 @@ function supplySummary(item:Material){
   const spec=item.kind==='fluid'?item.specLabel?.split(' (')[0]:undefined;
   const secondary=[product??spec,item.quantity!==null&&item.kind==='fluid'&&amount(item.quantity,item.unit)].filter(Boolean).join(', ');
   const listed=item.pending>0&&!item.buy&&item.status!=='In stock';
-  const label=listed?'On list':item.status;
+  // How many are on hand (owner, 2026-12-20): "20 in stock", "4.5 qt in stock".
+  const onHand=item.available>0?amount(item.available,item.unit):shelf&&(shelf.quantity??0)>0?amount(shelf.quantity!,shelf.unit):undefined;
+  const count=item.status==='In stock'&&onHand?onHand+' in stock':undefined;
+  const label=listed?'On list':count??item.status;
   return {secondary,label,attention:!item.optional&&!listed&&(item.status==='Low'||item.status==='Buy')};
 }
 
@@ -424,35 +425,19 @@ function SupplyDetails({item,data}:{item:Material;data:Overview}){
   </Stack>;
 }
 
+/** A Prepare tool: have it or not. A torque range that misses the spec opens the tool's details, which are the same as in
+ * Inventory > Tools (UI council M2). */
 function PrepTool({item,own}:{item:Material;own:Ownership}){
-  const detail=item.torqueNm!==undefined?'Drain plug '+ftlb(item.torqueNm)+' ft-lbs':item.detail;
-  const issue=item.status!=='Ready'&&item.status!=='Missing';
-  const label=issue?item.status:item.pending?'On list':undefined;
-  return <ToolRow name={item.title} stockPhoto={item.onShelf?.purchase?.hash?'/api/rockauto/photo/'+item.onShelf.id:undefined} detail={detail} trailing={label?
-    <Typography sx={{fontSize:14,fontWeight:600,textAlign:'right',maxWidth:'40%',color:issue?'warning.main':'text.secondary'}}>{label}</Typography>:
+  const spec=item.torqueNm!==undefined?'Drain plug '+ftlb(item.torqueNm)+' ft-lbs':item.detail;
+  // The owner's go-to product for this tool, its photo on the row, so the row shows which one to get out.
+  const products=item.onShelf?.product?[productName(item.onShelf)]:[];
+  const detail=products.length||spec?<>{products.map(name=><Box key={name} component="span" sx={{display:'block'}}>{name}</Box>)}
+    {spec&&<Box component="span" sx={{display:'block'}}>{spec}</Box>}</>:undefined;
+  const label=item.status==='Check torque range'?item.status:item.status==='Missing'&&item.pending?'On list':undefined;
+  return <ToolRow name={item.title} stockPhoto={item.onShelf&&stockPhotoUrl(item.onShelf)} detail={detail} trailing={label?
+    <Typography sx={{fontSize:14,fontWeight:600,textAlign:'right',maxWidth:'40%',color:item.status==='Missing'?'text.secondary':'warning.main',pr:{xs:2,sm:0}}}>{label}</Typography>:
     <HaveIt own={own} title={item.title}/>}/>;
 }
-/** A garage equipment row added by "Have it" with nothing else recorded on it, so un-tapping loses nothing. */
-const bareRow=(row:Equipment[number])=>row.quantity===1&&!row.details&&!row.condition&&!row.torqueRange&&!row.checkedOn;
-function useToolOwnership(vid:VehicleId,data:Overview,refresh:()=>Promise<unknown>){
-  const save=useMutation({mutationFn:async({name,have}:{name:string;have:boolean})=>{
-    if((equipmentNames as readonly string[]).includes(name)){
-      const rows=have?[...data.equipment.filter(row=>row.name!==name),{name:name as Equipment[number]['name'],quantity:1,details:''}]:data.equipment.filter(row=>row.name!==name);
-      return request(`vehicle/${vid}/equipment`,'PUT',{revision:data.equipmentRevision,data:rows});
-    }
-    return request(`vehicle/${vid}/entries`,'PUT',entry.parse({id:crypto.randomUUID(),vehicleId:vid,kind:'inventory',title:name,date:localDate(),odometer:null,notes:'',
-      state:'Tool',component:'',position:'',quantity:1,unit:'',cents:null,sku:'',vendor:'',link:'',revision:0}));
-  },onSuccess:refresh});
-  const ownership=(item:Material):Ownership|undefined=>{
-    if(item.kind!=='tool')return undefined;
-    const saved=data.equipment.find(row=>row.name===item.title);
-    const owned=ownsTool(item.title,data.equipment,data.entries,vid);
-    const stocked=owned&&!saved;
-    return {owned,canUndo:!!saved&&bareRow(saved)&&!stocked,busy:save.isPending,toggle:()=>save.mutate({name:item.title,have:!owned})};
-  };
-  return {ownership,error:save.error};
-}
-const liftingTool=/jack|stand|chock|lift|support|creeper|ramp/i;
 /** Prep lines from several tasks often say the same thing in different words; keep the fuller one. */
 function distinctLines(lines:string[]){
   const words=(line:string)=>new Set(line.toLowerCase().match(/[a-z]+/g)??[]);
@@ -471,9 +456,7 @@ export function PrepareView({session,data,start,refresh,busy}:{session:Session;d
   const materials=useMemo(()=>preparation(vid,own,data.entries,data.equipment,data.setup),[vid,own,data.entries,data.equipment,data.setup]);
   // Branch-only items (a top-up if low, a blade if worn, an optional tester) follow what the work needs.
   const ordered=useMemo(()=>[...materials].sort((a,b)=>Number(!!a.optional)-Number(!!b.optional)),[materials]);
-  const tools=ordered.filter(item=>item.kind==='tool'&&!liftingTool.test(item.title));
-  const lifting=ordered.filter(item=>item.kind==='tool'&&liftingTool.test(item.title));
-  const supplies=ordered.filter(item=>item.kind!=='tool');
+
   const prep=distinctLines(own.flatMap(task=>task.procedure.prep));
   const tool=useToolOwnership(vid,data,refresh);
   const missing=materials.some(item=>item.buy);
@@ -488,34 +471,34 @@ export function PrepareView({session,data,start,refresh,busy}:{session:Session;d
   const [guide,setGuide]=useState<Procedure|null>(null);
   const bleed={mx:{xs:-2,sm:0}} as const;
   const specTasks=[...new Set([...specs.map(row=>row.task),...notes.map(row=>row.task)])];
-  const required=supplies.filter(item=>!item.optional).sort((a,b)=>Number(supplySummary(b).attention)-Number(supplySummary(a).attention));
-  const kit=[...lifting,...tools].filter(item=>!item.optional);
   const optional=ordered.filter(item=>item.optional);
-  const row=(item:Material)=>item.kind==='tool'?<PrepTool key={item.key} item={item} own={tool.ownership(item)!}/>:
+  const row=(item:Material)=>item.kind==='tool'?<PrepTool key={item.key} item={item} own={tool.ownership(item.title)}/>:
     <SupplyRow key={item.key} item={item} open={()=>select(item.key)}/>;
-  const section=(label:string,items:Material[])=>items.length>0&&<Box component="section" aria-label={label} sx={bleed}>
-    <Stack direction="row" alignItems="baseline" justifyContent="space-between">
-      <Typography component="h2" sx={{...prepSub,color:'text.primary',fontSize:18,pt:1.5,pb:.5}}>{label}</Typography>
-      {label==='Tools'&&<Typography variant="body2" color="text.secondary" sx={{pr:{xs:2,sm:0}}}>In garage</Typography>}
-    </Stack>
+  // Prepare is the list of what to get out for the whole visit (owner, 2026-12-20): every tool open, grouped the way it
+  // sits in the garage, then the parts and supplies the work uses up. Each row keeps its own status; nothing blocks Start.
+  const section=(label:string,items:Material[])=>items.length>0&&<Box key={label} component="section" aria-label={label} sx={bleed}>
+    <Typography component="h2" sx={{...prepSub,color:'text.primary',fontSize:18,pt:1.5,pb:.5}}>{label}</Typography>
     {items.map(row)}
   </Box>;
+  const needed=ordered.filter(item=>!item.optional);
+  const groups=toolGroupNames.map(label=>[label,needed.filter(item=>item.kind==='tool'&&toolGroup(item.title)===label)] as const);
+  const used=[...needed.filter(item=>item.kind!=='tool'),...needed.filter(item=>item.kind==='tool'&&toolGroup(item.title)===null)];
   const reference=[specTasks.length>0&&'Specs',prep.length>0&&'notes','guides'].filter(Boolean).join(', ');
   return <Box sx={{maxWidth:760,mx:'auto',width:'100%'}}>
     {vid==='crv'&&guidedRotation&&(!data.setup||data.setup.direction==='unknown')&&
       <SetupHint vehicle={vid} setting="direction"/>}
-    {section('Parts and fluids',required)}
+    {groups.map(([label,items])=>section(label,items))}
+    {section('Parts and supplies',used)}
     <Sheet fit open={!!selectedItem} name="supply" title={selectedItem?.title} close={()=>select(undefined)}>
       {selectedItem&&<SupplyDetails item={selectedItem} data={data}/>}
     </Sheet>
-    {section('Tools',kit)}
     <Message error={tool.error}/>
     {(missing||shopping.isSuccess)&&<Box sx={{my:1}}>
       {missing&&<Button startIcon={<ShoppingCartOutlined/>} disabled={shopping.isPending} onClick={()=>shopping.mutate()} sx={{ml:-1}}>Add missing items to shopping list</Button>}
       <Message error={shopping.error}/>
       {shopping.isSuccess&&<Typography role="status" variant="body2" mt={.5}>{shopping.data.added?`Added ${shopping.data.added} ${shopping.data.added===1?'item':'items'} to the shopping list.`:'Already on the shopping list.'}</Typography>}
     </Box>}
-    {!!optional.length&&<MoreRow label="If needed" summary={String(optional.length)}><Box sx={bleed}>{optional.map(row)}</Box></MoreRow>}
+    {section('If needed',optional)}
     {shop.length>0&&<Box component="section" aria-label="Shop" sx={bleed}>
       <Typography component="h2" sx={prepSub}>Shop</Typography>
       {shop.map(task=>{

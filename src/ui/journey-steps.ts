@@ -6,7 +6,7 @@ import { taskMode } from '../domain/execution';
 import { currentStepGuide } from '../content/guided';
 import type { ExecutionMode,Session,VehicleId,Work } from '../domain/model';
 import { liftOnce,type Covered,type RunPhase,type RunSplit } from '../domain/run-order';
-import { planVisit } from '../domain/visit-plan';
+import { planVisit,type CarState } from '../domain/visit-plan';
 import type { Move } from '../content/visit-rules';
 import { walkthroughSteps } from '../domain/walkthrough';
 import { roadPositions,wheelPart } from '../domain/wheel-area';
@@ -25,7 +25,24 @@ export type JourneyRow=WalkRow&{covers?:Covered[];phase?:RunPhase;split?:RunSpli
   /** Steps this screen completes by another step's reading (the fluid check's dipstick on the oil change's). */mirrors?:{key:string;from:string}[];
   /** One wheel's brake, boot, hose and steering checks on one screen (plan 2): every part's row, this one first. */
   corner?:WalkRow[];group?:Covered[];
-  /** With the wheels off for a rotation, the corner's tire check shares the wheel screen (owner, 2026-12-14). */tire?:WalkRow};
+  /** With the wheels off for a rotation, the corner's tire check shares the wheel screen (owner, 2026-12-14). */tire?:WalkRow;
+  /** Organized visits: this screen is done with the wheels off (a rotation, or the CR-V brake bleed). */wheelsOff?:boolean;
+  /** Organized visits: the car as the owner finds it on reaching this screen. */state?:CarState};
+/** Each car's drain as its steps name it, open from the drain until the job's next action refits it. */
+const drainNames:Record<VehicleId,Record<string,string>>={
+  camry:{oil:'oil drain plug out',transaxle:'transaxle drain plug out',coolant:'coolant drain cocks open',inverter:'inverter drain cock open'},
+  crv:{oil:'oil drain bolt out',cvt:'CVT drain bolt out',diff:'differential drain plug out',coolant:'radiator drain plug open'},
+};
+/**
+ * The header's state line (UI council, Theo 1): "On four stands, wheels off, oil drain bolt out". Empty when the car is on
+ * the ground with nothing open. It comes from the run order, never from which screens were viewed.
+ */
+export function carStateText(vehicle:VehicleId,state?:CarState){
+  if(!state)return '';
+  const text=[state.car===2?'on four stands':state.car===1?'front on stands':'',state.wheelsOff?'wheels off':'',
+    ...state.drains.map(fluid=>drainNames[vehicle][fluid]??`${fluid} drained`)].filter(Boolean).join(', ');
+  return text&&text[0].toUpperCase()+text.slice(1);
+}
 // The organizer's search is cheap but runs on every render; a session's tasks only change when the plan changes.
 const planned=new WeakMap<Session['tasks'],JourneyRow[]>();
 export function journeySteps(session:Session):JourneyRow[]{
@@ -41,7 +58,10 @@ export function journeySteps(session:Session):JourneyRow[]{
   const guided=(id:string)=>modeOf(session,id)==='guided';
   if(session.work.plan){
     // Every selected job's steps, organized around the car's state (src/domain/visit-plan.ts).
-    const organized=planVisit(session,steps,guided)??liftOnce(session,steps,guided);
+    // A visit the organizer can't order (a draft saved with older guide wording) keeps the older run order, and says so.
+    const plan=planVisit(session,steps,guided);
+    if(!plan)console.warn(`Visit ${session.id}: the organizer found no order; using one job after another.`);
+    const organized=plan??liftOnce(session,steps,guided);
     const rows=session.work.plan>=2&&session.work.wheelAccess!=='shop-report'?groupWheels(organized,guided):organized;
     planned.set(session.tasks,rows);
     return rows;
@@ -52,14 +72,16 @@ export function journeySteps(session:Session):JourneyRow[]{
 /**
  * One screen per wheel (owner, 2026-12-14, round 4 frame A3): a wheel's guided brake, boot, hose and steering checks, which
  * stand next to each other in corner order (walkthroughSteps), become one screen at the first one's place. In a visit with a
- * guided rotation the wheels are off for these checks (visit-rules wheelsOffChecks), so the corner's tire check next to them
- * joins the screen too (the inner sidewall can be seen); otherwise the tire keeps its own screen. Each part keeps its own
+ * guided rotation, or with a brake bleed that takes the wheels off, the wheels are off for these checks (visit-rules
+ * wheelsOffChecks), so the corner's tire check next to them joins the screen too (the inner sidewall can be seen); otherwise
+ * the tire keeps its own screen. Each part keeps its own
  * result; the screen saves them all (recordStep: group, or the organizer's finishes).
  */
 export function groupWheels(rows:JourneyRow[],guided:(id:string)=>boolean):JourneyRow[]{
   const part=(row:JourneyRow)=>!!wheelPart(row.step.id)&&roadPositions.includes(row.position)&&guided(row.procedure.id)&&!row.covers?.length&&!row.split;
-  const wheelsOff=rows.some(row=>row.procedure.id==='rotate')&&guided('rotate');
-  const tireAt=(row:JourneyRow|undefined,position:string)=>!!row&&row.step.id===tireStep&&row.position===position&&guided(row.procedure.id)&&!row.covers?.length&&!row.split;
+  const rotation=rows.some(row=>row.procedure.id==='rotate')&&guided('rotate');
+  const tireAt=(row:JourneyRow|undefined,position:string)=>!!row&&row.step.id===tireStep&&row.position===position&&guided(row.procedure.id)&&!row.covers?.length&&!row.split&&
+    (rotation||!!row.wheelsOff);
   const out:JourneyRow[]=[];
   for(let at=0;at<rows.length;){
     const row=rows[at];
@@ -74,7 +96,7 @@ export function groupWheels(rows:JourneyRow[],guided:(id:string)=>boolean):Journ
       else break;
     }
     // Wheels off: the tire check just before the run, or inside it, joins the screen.
-    const tire=!wheelsOff?undefined:tireAt(out.at(-1),row.position)?out.pop():tires.find(item=>tireAt(item,row.position));
+    const tire=tireAt(out.at(-1),row.position)?out.pop():tires.find(item=>tireAt(item,row.position));
     const left=tires.filter(item=>item!==tire);
     const together=tire?[...members,tire]:members;
     if(members.length<2&&!tire){out.push(row,...members.slice(1),...left);at=end;continue;}
@@ -217,20 +239,23 @@ export function jobName(tasks:readonly string[]){
 }
 /** "Oil change" to "oil change"; acronyms ("CVT fluid change") and "Minder" keep their capital. */
 export const lowerFirst=(text:string)=>text.startsWith('Minder ')?text:text.replace(/^[A-Z](?![A-Z0-9])/,letter=>letter.toLowerCase());
-/** Short name of a draft job for "Resume …". */
-export function draftTitle(session:Session){
+/**
+ * Short name of a draft job for "Resume …". An open Minder visit takes the code still left (UI council M5, owner
+ * "b237"): pass needs.minder, which is the stored reading minus finished jobs, never a code derived from mileage.
+ */
+export function draftTitle(session:Session,left?:{rawCode:string}|null){
   const job=jobName(session.tasks.map(task=>task.procedure.id));
   if(job)return job;
   if(session.tasks.length===1)return session.tasks[0].procedure.title;
   if(isCamryCoolantChange(session.vehicleId,session.tasks.map(task=>task.procedure.id)))return camryCoolantTitle;
-  if(session.work.code)return `Minder ${session.work.code} service`;
+  if(session.work.code)return `Minder ${session.status==='draft'&&left?.rawCode.trim()?left.rawCode.trim():session.work.code} service`;
   // The highest milestone, as the plan names it (bundleTitle): an overdue 75,000-mile job doesn't rename the 80,000-mile service.
   const milestones=session.tasks.flatMap(task=>task.milestone?[task.milestone]:[]);
   return milestones.length?`${Math.max(...milestones).toLocaleString('en-US')}-mile service`:`${session.tasks.length} jobs`;
 }
-/** The Prepare button: "Start oil change", "Start 80,000-mile service"; one unnamed task is just "Start". */
-export function startLabel(session:Session){
+/** The Prepare button: "Start oil change" for a named job, "Start service" for a visit (TERMINOLOGY.md; the heading names it), else "Start". */
+export function startLabel(session:Session,verb:'Start'|'Resume'='Start'){
   const ids=session.tasks.map(task=>task.procedure.id);
-  const name=jobName(ids)??(isCamryCoolantChange(session.vehicleId,ids)?'Coolant change':session.tasks.length>1?draftTitle(session):null);
-  return name?`Start ${lowerFirst(name)}`:'Start';
+  const name=jobName(ids)??(isCamryCoolantChange(session.vehicleId,ids)?'Coolant change':null);
+  return name?`${verb} ${lowerFirst(name)}`:session.tasks.length>1||verb==='Resume'?`${verb} service`:verb;
 }

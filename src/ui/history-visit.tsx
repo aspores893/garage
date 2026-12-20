@@ -4,16 +4,16 @@ import {UsedStock} from './service-stock';
 // carry no step results (imported visits, logged past work). Guided sessions keep the full session view.
 import { useState,type ReactNode } from 'react';
 import { useMutation,useQuery } from '@tanstack/react-query';
-import { ChevronRight,DeleteOutline,EditNoteOutlined,EditOutlined,ExpandMore,ReceiptLongOutlined } from '@mui/icons-material';
-import { Accordion,AccordionDetails,AccordionSummary,Box,Button,ButtonBase,IconButton,Stack,TextField,Typography } from '@mui/material';
-import { localDate,profiles,resultKey,servicePhotoStep,type HistoryImport,type Photo,type Session,type Work } from '../domain/model';
+import { ChevronRight,DeleteOutline,EditNoteOutlined,EditOutlined,ReceiptLongOutlined } from '@mui/icons-material';
+import { Box,Button,ButtonBase,IconButton,Stack,TextField,Typography } from '@mui/material';
+import { localDate,resultKey,servicePhotoStep,type HistoryImport,type Photo,type Session,type Work } from '../domain/model';
 import { workStatus } from '../domain/labels';
 import { taskMode } from '../domain/execution';
-import { recordedValues,serviceDetails } from '../server/report-rows';
+import { recordedValues,serviceDetails,visitSummary as visitReport } from '../server/report-rows';
 import { type Details,type Overview,request } from './api';
-import { Confirm,DelayedSpinner,Message,NumberField,Panel } from './common';
+import { Confirm,DelayedSpinner,Disclosure,Message,NumberField,Panel } from './common';
 import { useChrome } from './task-page';
-import {DashboardPhotos,RemoveVisit,VisitPdf} from './visit-actions';
+import {RecordMenu,VisitPdf,dashboardFor} from './visit-actions';
 import { PhotoGallery } from './photos';
 
 // ---------------------------------------------------------------- wording
@@ -167,6 +167,8 @@ function listedAs(row:Session,imported:HistoryImport|undefined){
 // ---------------------------------------------------------------- timeline
 export function VisitRow({row,onOpen}:{row:Session;onOpen:()=>void}){
   const muted={variant:'body2',color:'text.secondary',component:'span'} as const;
+  const due=visitReport(row,[]).deferred.length;
+  const status=due?`, ${due} still due`:'';
   return <Box component="li" sx={{borderBottom:1,borderColor:'divider'}}><ButtonBase onClick={onOpen} sx={{
     width:'100%',textAlign:'left',px:{xs:0,sm:1},py:1.25,minHeight:64,
     display:'grid',alignItems:'center',columnGap:{xs:1.25,sm:2},rowGap:.25,
@@ -176,9 +178,9 @@ export function VisitRow({row,onOpen}:{row:Session;onOpen:()=>void}){
   }}>
     <Typography {...muted} sx={{gridArea:'date',alignSelf:{xs:'start',md:'center'},pt:{xs:.15,md:0},whiteSpace:'nowrap'}}>{shortDate(row.work.date,false)}</Typography>
     <Typography component="span" fontWeight={720} sx={{gridArea:'summary',overflowWrap:'anywhere'}}>{visitSummary(row)}</Typography>
-    <Typography {...muted} sx={{gridArea:'meta',display:{md:'none'},overflowWrap:'anywhere',minWidth:0}}>{visitProvider(row)}, {visitMiles(row.work.odometer)}</Typography>
+    <Typography {...muted} sx={{gridArea:'meta',display:{md:'none'},overflowWrap:'anywhere',minWidth:0}}>{visitProvider(row)}, {visitMiles(row.work.odometer)}{status}</Typography>
     <Typography {...muted} sx={{gridArea:'provider',display:{xs:'none',md:'block'},overflowWrap:'anywhere',minWidth:0}}>{visitProvider(row)}</Typography>
-    <Typography {...muted} sx={{gridArea:'miles',display:{xs:'none',md:'block'},textAlign:'right',whiteSpace:'nowrap'}}>{visitMiles(row.work.odometer)}</Typography>
+    <Typography {...muted} sx={{gridArea:'miles',display:{xs:'none',md:'block'},textAlign:'right',whiteSpace:'nowrap'}}>{visitMiles(row.work.odometer)}{status}</Typography>
     <ChevronRight fontSize="small" sx={{gridArea:'chev',color:'text.secondary'}} aria-hidden/>
   </ButtonBase></Box>;
 }
@@ -198,18 +200,14 @@ export function VisitTimeline({rows,onOpen}:{rows:Session[];onOpen:(row:Session)
 /** Title and registration events. They never affect maintenance and stay out of the service timeline. */
 export function AdministrativeHistory({rows,defaultExpanded=false}:{rows:HistoryImport[];defaultExpanded?:boolean}){
   if(!rows.length)return null;
-  return <Accordion disableGutters variant="outlined" defaultExpanded={defaultExpanded} slotProps={{transition:{unmountOnExit:true}}}>
-    <AccordionSummary expandIcon={<ExpandMore/>}><Typography fontWeight={700}>Title and registration</Typography>
-      <Typography color="text.secondary" ml={1}>{rows.length}</Typography></AccordionSummary>
-    <AccordionDetails sx={{pt:0}}>
+  return <Disclosure title="Title and registration" count={rows.length} defaultOpen={defaultExpanded}>
       <Box component="ul" sx={{m:0,p:0,listStyle:'none'}}>{rows.map(row=><Box component="li" key={row.importKey} sx={{py:1,borderTop:1,borderColor:'divider',display:'grid',gridTemplateColumns:'96px minmax(0,1fr)',columnGap:1.5}}>
         <Typography variant="body2" color="text.secondary">{shortDate(row.eventDate)}</Typography>
         <Box minWidth={0}><Typography variant="body2">{row.descriptions.join(', ')}</Typography>
           <Typography variant="caption" color="text.secondary">{row.provider}</Typography></Box>
       </Box>)}</Box>
       <Typography variant="caption" color="text.secondary">From {sourceName(rows[0]?.sourceId)}</Typography>
-    </AccordionDetails>
-  </Accordion>;
+  </Disclosure>;
 }
 
 // ---------------------------------------------------------------- visit view
@@ -247,7 +245,7 @@ function Picker({label,icon,accept,multiple,disabled,active,pick}:{label:string;
 
 function Visit({data,refresh,details,close,imported,reload,editRecord}:{data:Overview;refresh:()=>Promise<unknown>;details:Details;close:()=>void;imported?:HistoryImport;reload:()=>Promise<unknown>;editRecord:()=>void}){
   const {session:row,photos}=details;
-  useChrome({kind:'task',title:longDate(row.work.date),subtitle:profiles[row.vehicleId].short,back:close});
+  useChrome({kind:'task',title:longDate(row.work.date),subtitle:`${visitMiles(row.work.odometer)}, ${visitProvider(row)}`,back:close});
   const [open,setOpen]=useState<Open>(null);
   const [notes,setNotes]=useState(row.work.notes);
   const [removal,setRemoval]=useState<Photo|null>(null);
@@ -267,29 +265,22 @@ function Visit({data,refresh,details,close,imported,reload,editRecord}:{data:Ove
   const provenance=row.work.provenance;
   return <Stack gap={2} sx={{maxWidth:760,mx:'auto',width:'100%'}}>
     <VisitPdf session={row} report={details.reports[0]} refresh={reload}/>
-    {!provenance&&row.tasks.length>0&&<Button variant="outlined" onClick={editRecord} sx={{alignSelf:'start'}}>Edit service record</Button>}
-    <Stack direction="row" flexWrap="wrap" columnGap={2}>
-      <Typography color="text.secondary">{visitProvider(row)}</Typography>
-      <Typography color="text.secondary">{visitMiles(row.work.odometer)}</Typography>
-    </Stack>
-    <Panel padding={0}>
-      {!!done.length&&<Box component="section" aria-labelledby="visit-work">
-        <Typography id="visit-work" component="h2" variant="overline" color="text.secondary" sx={{display:'block',px:2,pt:1.25}}>Work done</Typography>
-        <ItemList items={done}/>
-      </Box>}
-      {!!checked.length&&<Box component="section" aria-labelledby="visit-checked">
-        <Stack direction="row" alignItems="baseline" justifyContent="space-between" gap={1} sx={{px:2,pt:1.25,borderTop:done.length?1:0,borderColor:'divider'}}>
-          <Typography id="visit-checked" component="h2" variant="overline" color="text.secondary">Checked</Typography>
-          <Typography variant="caption" color="text.secondary">Results not recorded</Typography>
-        </Stack>
-        <ItemList items={checked}/>
-      </Box>}
-    </Panel>
+    <RecordMenu session={row} edit={!provenance&&row.tasks.length>0?editRecord:undefined} close={()=>{close();void refresh();}}/>
+    {!!done.length&&<Box component="section" aria-labelledby="visit-work">
+      <Typography id="visit-work" component="h2" sx={{fontSize:15,fontWeight:650,color:'text.secondary',mb:.5}}>Done</Typography>
+      <ItemList items={done}/>
+    </Box>}
+    {!!checked.length&&<Box component="section" aria-labelledby="visit-checked">
+      <Stack direction="row" alignItems="baseline" justifyContent="space-between" gap={1} mb={.5}>
+        <Typography id="visit-checked" component="h2" sx={{fontSize:15,fontWeight:650,color:'text.secondary'}}>Checked</Typography>
+        <Typography variant="caption" color="text.secondary">Results not recorded</Typography>
+      </Stack>
+      <ItemList items={checked}/>
+    </Box>}
     {row.work.notes&&open!=='note'&&<Box><Typography variant="overline" color="text.secondary">Notes</Typography>
       <Typography sx={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{row.work.notes}</Typography></Box>}
     <UsedStock session={row}/>
-    <DashboardPhotos data={data} session={row}/>
-    <PhotoGallery row={row} existing={photos} ready={async()=>true} refresh={reload}/>
+    <PhotoGallery row={row} existing={photos} ready={async()=>true} refresh={reload} dashboard={dashboardFor(data,row)}/>
     {!!documents.length&&<Stack>{documents.map(item=><Stack key={item.id} direction="row" alignItems="center" gap={.5}>
       <Button href={`/api/file/${item.id}/pdf`} startIcon={<ReceiptLongOutlined/>} sx={{overflowWrap:'anywhere',textAlign:'left',justifyContent:'start',flex:1,minWidth:0}}>{item.notes||item.name}</Button>
       <IconButton aria-label={'Remove '+item.name} onClick={()=>setRemoval(item)}><DeleteOutline/></IconButton>
@@ -307,9 +298,7 @@ function Visit({data,refresh,details,close,imported,reload,editRecord}:{data:Ove
       <Stack direction="row" gap={1}><Button type="submit" variant="contained" disabled={save.isPending||notes===row.work.notes}>Save note</Button><Button onClick={()=>setOpen(null)}>Cancel</Button></Stack>
     </Stack>}
     {open==='correct'&&<Correction row={row} save={work=>save.mutate(work)} error={save.error} busy={save.isPending} cancel={()=>setOpen(null)}/>}
-    {provenance&&<Box component="details" sx={{'& summary':{cursor:'pointer',py:1,color:'text.secondary',minHeight:48,display:'flex',alignItems:'center',gap:.5,listStyle:'none',width:'fit-content'},
-      '& summary::-webkit-details-marker':{display:'none'},'&[open] summary svg':{transform:'rotate(180deg)'}}}>
-      <summary>Original record<ExpandMore fontSize="small" aria-hidden/></summary>
+    {provenance&&<Disclosure small title="Original record">
       <Stack gap={1} pb={1}>
         <Typography variant="body2" color="text.secondary">From {sourceName(provenance.sourceId)}{listedAs(row,imported)}</Typography>
         <Box component="ul" sx={{m:0,pl:2.5}}>{provenance.items.map((item,index)=><Box component="li" key={index} sx={{mb:.5}}>
@@ -317,17 +306,16 @@ function Visit({data,refresh,details,close,imported,reload,editRecord}:{data:Ove
           {readerNote(item.note)&&<Typography variant="caption" color="text.secondary" display="block">{readerNote(item.note)}</Typography>}
         </Box>)}</Box>
       </Stack>
-    </Box>}
-    <RemoveVisit session={row} close={()=>{close();void refresh();}}/>
+    </Disclosure>}
     <Confirm open={!!removal} title="Delete this receipt?" text="This receipt will be deleted from the service record. This cannot be undone." action="Delete" close={()=>setRemoval(null)}
       confirm={()=>removal&&discard.mutate(removal.id)} busy={discard.isPending}/>
   </Stack>;
 }
 
 function ItemList({items}:{items:VisitItem[]}){
-  return <Box component="ul" sx={{m:0,p:0,listStyle:'none'}}>{items.map(item=><Box component="li" key={item.key} sx={{px:2,py:1.1,borderTop:1,borderColor:'divider',display:'flex',gap:1,alignItems:'baseline'}}>
+  return <Box component="ul" sx={{m:0,p:0,listStyle:'none'}}>{items.map((item,i)=><Box component="li" key={item.key} sx={{py:1.1,borderTop:i?1:0,borderColor:'divider',display:'flex',gap:1,alignItems:'baseline'}}>
     <Box sx={{flex:1,minWidth:0,overflowWrap:'anywhere'}}>
-      <Typography>{item.label}</Typography>
+      <Typography fontWeight={650}>{item.label}</Typography>
       {item.notes&&<Typography variant="body2" color="text.secondary" sx={{whiteSpace:'pre-wrap',mt:.25}}>{item.notes}</Typography>}
     </Box>
     {item.state&&<Typography variant="body2" color="text.secondary">{item.state}</Typography>}

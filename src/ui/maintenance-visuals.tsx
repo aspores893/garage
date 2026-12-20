@@ -1,7 +1,7 @@
 'use client';
 import type { ReactNode } from 'react';
-import { Accordion,AccordionDetails,AccordionSummary,Box,Stack,Typography } from '@mui/material';
-import { ExpandMore } from '@mui/icons-material';
+import { Box,Stack,Typography } from '@mui/material';
+
 import { guidePhases } from '../content/guided';
 import { maintenanceReferenceIds } from '../content/maintenance-references';
 import sourceGalleries from '../content/guide-comparisons.json';
@@ -11,6 +11,7 @@ import { ReferencePhotos } from './reference-photo';
 import { stepClips,type StepClip } from '../content/step-clips';
 import { ClipFrame } from './step-clip';
 import { torqueText } from '../domain/units';
+import { Disclosure } from './common';
 
 const comparisons:Record<string,{note:string;refs:string[];order:string[]}>=sourceGalleries;
 
@@ -63,10 +64,9 @@ export function MaintenanceImages({vehicle,taskId,step,guide=step.guide,position
 export function StepInstructions({instruction,fallback,compact=false}:{instruction:string;fallback?:NonNullable<Step['guide']>['fallback'];compact?:boolean}){
   return <Stack gap={.9}>
     {instruction.split('\n\n').map((text,index)=><Typography key={index} variant={compact?'body2':'body1'} sx={{whiteSpace:'pre-line'}}>{text}</Typography>)}
-    {fallback&&<Box component="details" sx={{'& summary':{minHeight:48,py:1.25,color:'primary.main',fontWeight:650,cursor:'pointer'}}}>
-      <Box component="summary">{fallback.label}</Box>
+    {fallback&&<Disclosure small title={fallback.label}>
       <Typography variant={compact?'body2':'body1'}>{fallback.instruction}</Typography>
-    </Box>}
+    </Disclosure>}
   </Stack>;
 }
 
@@ -96,24 +96,14 @@ function StepPreviews({vehicle,item,steps,start=0}:{vehicle:VehicleId;item:Proce
       return <Box key={step.id} component="li" mb={1.25}>
         <Typography variant="body2" fontWeight={700}>{step.label}</Typography>
         {step.guide?.stop&&<Typography variant="body2" color="warning.main">{step.guide.stop}</Typography>}
-        {video.length>0&&<Box component="details" sx={{'& summary':{minHeight:44,py:1,cursor:'pointer'}}}>
-          <Typography component="summary" variant="body2" color="primary.main">Video demonstration</Typography>
-          <ClipFrame clips={video}/>
-        </Box>}
+        {video.length>0&&<Disclosure small title="Video demonstration"><ClipFrame clips={video}/></Disclosure>}
         {step===lead&&<Box my={.75}>{images}</Box>}
         {step.guide?.checklist?.some(line=>typeof line!=='string')?<PreviewLines lines={step.guide.checklist}/>:
           <StepInstructions instruction={step.instruction} fallback={step.guide?.fallback} compact/>}
         {step.guide?.specs.map(spec=><Typography key={spec.text} variant="body2" fontWeight={750}>{spec.text}</Typography>)}
         {step.guide?.normal&&<Typography variant="body2"><strong>Normal </strong>{step.guide.normal}</Typography>}
         {step.guide?.trouble&&<Typography variant="body2"><strong>Watch for </strong>{step.guide.trouble}</Typography>}
-        {refs.length>0&&step!==lead&&(cachedRefs(refs).length>0?<Accordion disableGutters elevation={0}
-            slotProps={{transition:{unmountOnExit:true}}} sx={{bgcolor:'transparent','&::before':{display:'none'}}}>
-            <AccordionSummary expandIcon={<ExpandMore fontSize="small"/>} aria-label={`Images for ${step.label}`}
-              sx={{px:0,minHeight:48,'& .MuiAccordionSummary-content':{my:.5}}}>
-              <Typography variant="body2" color="primary.main">Reference images</Typography>
-            </AccordionSummary>
-            <AccordionDetails sx={{p:0,pb:.75}}>{images}</AccordionDetails>
-          </Accordion>:images)}
+        {refs.length>0&&step!==lead&&(cachedRefs(refs).length>0?<Disclosure small title="Reference images">{images}</Disclosure>:images)}
       </Box>;
     })}
   </Box>;
@@ -122,13 +112,9 @@ function StepPreviews({vehicle,item,steps,start=0}:{vehicle:VehicleId;item:Proce
 export function ProcedureSteps({vehicle,item}:{vehicle:VehicleId;item:Procedure}){
   const phases=guidePhases(vehicle,item);
   if(!phases.length)return <StepPreviews vehicle={vehicle} item={item} steps={item.steps}/>;
-  return <Stack gap={.5}>
-    {phases.map(({title,steps,start},index)=><Accordion key={`${vehicle}:${item.id}:${title}`} defaultExpanded={index===0} disableGutters variant="outlined"
-      slotProps={{transition:{unmountOnExit:true}}} sx={{'&::before':{display:'none'}}}>
-      <AccordionSummary expandIcon={<ExpandMore/>} sx={{minHeight:48}}>
-        <Typography fontWeight={700}>{title}</Typography>
-      </AccordionSummary>
-      <AccordionDetails sx={{px:{xs:1.25,sm:2}}}><StepPreviews vehicle={vehicle} item={item} steps={steps} start={start}/></AccordionDetails>
-    </Accordion>)}
+  return <Stack>
+    {phases.map(({title,steps,start},index)=><Disclosure key={`${vehicle}:${item.id}:${title}`} title={title} defaultOpen={index===0}>
+      <StepPreviews vehicle={vehicle} item={item} steps={steps} start={start}/>
+    </Disclosure>)}
   </Stack>;
 }

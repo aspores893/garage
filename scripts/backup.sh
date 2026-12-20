@@ -4,14 +4,9 @@ umask 077
 archive=${1:?Usage: scripts/backup.sh /absolute/path/garage-backup.tar.gz}
 if [[ -e "$archive" ]]; then echo "Choose a new backup filename." >&2; exit 1; fi
 stage=$(mktemp -d)
-restart=false
-cleanup() {
-  rm -rf "$stage"
-  if [[ "$restart" == true ]]; then docker compose up -d app >&2; fi
-}
-trap cleanup EXIT
-if [[ -n "$(docker compose ps --status running -q app)" ]]; then restart=true; fi
-docker compose stop app >&2
+trap 'rm -rf "$stage"' EXIT
+# Live backup, the app keeps running. pg_dump reads one consistent snapshot. Media goes second, so every file the dump
+# refers to is in the archive (an upload's file is written before its row); a file newer than the dump is only extra.
 docker compose exec -T db pg_dump -U garage -d garage --format=custom --no-owner --no-privileges > "$stage/database.dump"
 docker compose run --rm --no-deps -T --entrypoint tar app -C /app/media -cf - . > "$stage/media.tar"
 date -u '+%Y-%m-%dT%H:%M:%SZ' > "$stage/created.txt"

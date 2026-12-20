@@ -5,6 +5,7 @@
 import { useState } from 'react';
 import { Box,Link,Stack,Typography } from '@mui/material';
 import assets from '../content/guided-photo-assets.json';
+import { Disclosure } from './common';
 
 export type Asset=(typeof assets)[keyof typeof assets];
 const manifest=assets as Record<string,Asset>;
@@ -61,9 +62,8 @@ export function ReferencePhotos({ids,compact=true,exclude=[]}:{ids:string[];comp
     {images.length>0&&<Box sx={{display:'grid',gridTemplateColumns:images.length===1?'1fr':'repeat(2,minmax(0,1fr))',gap:1}}>
       {images.map(asset=><Photo key={asset.id} asset={asset} compact={compact}/>)}
     </Box>}
-    {links.length>0&&<Box component="details" sx={{'& summary':{cursor:'pointer',py:.75,fontSize:14,color:'primary.main'}}}>
-      <summary>{images.length?'More photos':'Reference photos'} ({links.length})</summary>
+    {links.length>0&&<Disclosure small title={images.length?'More photos':'Reference photos'} count={links.length}>
       <Stack gap={.6} pt={.25}>{links.map(asset=><Fallback key={asset.id} asset={asset}/>)}</Stack>
-    </Box>}
+    </Disclosure>}
   </Stack>;
 }

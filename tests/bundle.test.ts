@@ -43,7 +43,7 @@ test('the bundle groups preselected work by area, with professional work as Shop
 
 test('the title is the owner-entered Minder code, the Toyota milestone, or Due now; never derived from mileage',()=>{
   const minder=result([item({basis:'honda-minder',taskId:'oil'})],{vehicleId:'crv',minder:{rawCode:'B12',oilLifePct:15,observedOn:asOf}});
-  assert.equal(bundleFor(minder,catalog).title,'Minder B12');
+  assert.equal(bundleFor(minder,catalog).title,'Minder B12 service');
   assert.equal(bundleFor(result([item({basis:'owner-care',due:{miles:80000,date:null,milestone:80000,minderCode:null}})]),catalog).title,'Due now');
   // A real CR-V evaluation without a Minder observation never invents a code.
   const honda=needs({vehicle:crv,odometer:reading('crv',60000)});

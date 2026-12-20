@@ -650,7 +650,7 @@ task('crv','fluids',{title:'Check fluid levels',ops:['H-COOL-LEVEL','H-BRAKE-LEV
 const camryOil=[
   S('oil-parts','T-OIL-P01-STEP-01','Get the oil, filter and washer','Before you drain anything, have 0W-16 oil, a new oil filter and a new drain washer for your car. Check that the oil filler cap comes off.',
     {location:'Parts and owner’s manual',specs:[['T-OIL-SPEC-1','Oil: SAE 0W-16'],['T-OIL-SPEC-2','Refill: 4.8 US qt (4.5 L)']],fitment:['engine-oil','oil-filter','drain-washer']}),
-  'raise',
+  'raiseLevel',
   S('remove-undercover','T-OIL-P01-STEP-03','Remove the center under cover','The small center under cover is the panel in the middle of the big plastic cover under the engine, held by four screws. Toyota calls it the No. 4 engine under cover. Take the four screws out and hold the panel as the last one comes out. The oil pan and filter are behind it.',{location:'Under the engine, center'}),
   S('find-drain','T-OIL-P01-STEP-04','Find the engine oil drain plug','Look up through the opening. The silver pan with ribs across its bottom is the engine oil pan. The drain plug is the one silver bolt pointing down near the edge of the pan. The black oil filter is just beside the pan. Leave the hybrid transaxle plugs alone.',
     {location:'Engine oil pan',stop:'Loosen only the drain plug on the ribbed silver oil pan.',photo:'Drain plug before loosening'}),
@@ -673,13 +673,13 @@ const camryClose=[
   S('leak-check',['T-OIL-P01-STEP-10','T-OIL-FILTER-P01-STEP-07'],'Run the leak check','With Techstream, run the engine in Techstream Inspection Mode (Hybrid Control > Utility > Inspection Mode). Don’t use READY instead. Stay out from under the car while it runs. Exit Inspection Mode and switch the hybrid system fully off. Then check the drain plug and filter for drips. Without Techstream, check for drips now and again after your first short drive.',
     {location:'Driver’s seat, then drain plug and filter',stop:'If a warning light comes on or oil drips from the drain plug or filter, turn the power off.',normal:'The drain plug and filter should be dry, with no warning lights.',photo:'Dry drain plug and filter after the run'}),
   S('refit-undercover','T-OIL-P01-STEP-12','Refit the under cover','Put the center under cover back with its four screws. Take all tools out from under the car.',{location:'Under the engine, center'}),
-  'lower',
+  'lowerAll',
   S('final-level','T-OIL-P01-STEP-11','Check the final level','With the engine warm, switch the hybrid system fully off and wait more than 5 minutes. Pull the dipstick and wipe it. Push it all the way back in and pull it again to read. Fresh oil is hard to see, so tilt the dipstick toward a light. If the oil is low, add a little and check again.',
     {location:'Engine bay, dipstick',specs:[['T-OIL-LEVEL-SPEC-1','Low to full mark: 1.5 L']],normal:'The oil should be between the marks, not above full.',photo:'Dipstick after the oil change'}),
   S('close-up',['T-OIL-P01-STEP-12','T-OIL-P01-STEP-13'],'Close up and recycle','Check the filler cap is tight and the dipstick is all the way in. Pour the used oil into a sealed container and bag the old filter, then take both for recycling. Wipe up spills. Reset the maintenance reminder once everything due is done.',
     {location:'Engine bay'}),
 ];
-task('camry','oil-filter',{title:'Change oil and filter',ops:['T-OIL','T-OIL-FILTER'],mode:'guided',lift:'front',
+task('camry','oil-filter',{title:'Change oil and filter',ops:['T-OIL','T-OIL-FILTER'],mode:'guided',lift:'all',
   reason:'Scheduled oil and filter change.',
   tools:['Floor jack','Jack stands','Wheel chocks','Under-cover fastener tools','Drain pan','Six-point drain plug socket','Torque wrench','Filter wrench','Funnel','Gloves','Safety glasses'],
   supplies:['SAE 0W-16 engine oil','Oil filter matched to your car','New drain plug washer'],
@@ -691,7 +691,7 @@ const crvOil=withFilter=>[
   S('oil-parts','H-OIL-P01-STEP-01',withFilter?'Get the oil, filter and washer':'Get the oil and washer',`Before you drain anything, have API-certified 0W-20 oil${withFilter?', a new oil filter with a built-in bypass':''} and a new drain washer for your car. Check that the oil filler cap comes off.`,
     {location:'Parts and owner’s manual',specs:[['H-OIL-SPEC-1','Oil: SAE 0W-20, API certified'],withFilter?['H-OIL-SPEC-2','With filter: 3.7 US qt (3.5 L)']:['H-OIL-SPEC-3','Without filter: 3.4 US qt (3.2 L)']],
       fitment:withFilter?['engine-oil','oil-filter','drain-washer']:['engine-oil','drain-washer']}),
-  'raise',
+  'raiseLevel',
   S('remove-undercover','H-OIL-P01-STEP-03','Remove the under cover lid','The under cover lid is the ribbed metal panel set into the black plastic under cover, under the front of the engine. Take out the Phillips screws around its edge. Turn each slotted fastener 90° counterclockwise. Lower the lid away and keep the screws and fasteners together.',{location:'Under the front of the engine'}),
   S('find-drain','H-OIL-P01-STEP-04','Find the engine oil drain bolt','Look up through the opening for the woven-metal section of the exhaust pipe. The engine oil drain bolt is the silver hex bolt on the pan right beside it. ENGINE OIL is cast into the pan just below the bolt. Leave the CVT drain bolt alone. It has a square hole and sits further toward the driver’s side.',
     {location:'Engine oil pan',stop:'Loosen only the drain bolt above the ENGINE OIL lettering.',photo:'Drain bolt before loosening'}),
@@ -712,13 +712,13 @@ const crvOil=withFilter=>[
   S('leak-check',withFilter?['H-OIL-P01-STEP-10','H-OIL-FILTER-P01-STEP-07']:'H-OIL-P01-STEP-10','Run the leak check','Start the engine and stay out from under the car. The low oil pressure light should go out within 5 seconds. If it stays on, switch the engine off. Otherwise let it run more than 3 minutes, then switch it off. Check the drain bolt and filter for drips.',
     {location:'Driver’s seat, then drain bolt and filter',stop:'If a warning light stays on or oil drips from the drain bolt or filter, turn the engine off.',normal:'The oil light should go out within 5 seconds, and the drain bolt and filter should stay dry.',photo:'Dry drain bolt and filter after the run'}),
   S('refit-undercover','H-OIL-P01-STEP-12','Refit the under cover lid','Put the under cover lid back with its screws and fasteners. Take all tools out from under the car.',{location:'Under the front of the engine'}),
-  'lower',
+  'lowerAll',
   S('final-level','H-OIL-P01-STEP-11','Check the final level','With the engine warm, switch it off and wait about 3 minutes. Pull the orange dipstick and wipe it. Push it all the way back in and pull it again to read. If the oil is low, add a little and check again.',
     {location:'Engine bay, orange dipstick',normal:'The oil should be between the marks, not above full.',photo:'Dipstick after the oil change'}),
   S('close-up',['H-OIL-P01-STEP-12','H-OIL-P01-STEP-13'],'Close up and recycle','Check the filler cap is tight and the dipstick is all the way in. Pour the used oil into a sealed container'+(withFilter?' and bag the old filter':'')+' to take for recycling. Wipe up spills. Note which Minder code this was for, and reset only the items you finished.',
     {location:'Engine bay',context:'minder-code'}),
 ];
-const oilCommon={mode:'guided',lift:'front',
+const oilCommon={mode:'guided',lift:'all',
   tools:['Floor jack','Jack stands','Wheel chocks','Phillips screwdriver','Flat-blade screwdriver','Drain pan','Six-point drain plug socket','Torque wrench','Funnel','Gloves','Safety glasses'],
   prep:['Have a sealed container ready for the used oil.'],
   
@@ -1041,7 +1041,10 @@ for(const [key,refs] of Object.entries(refOverrides)){
   assert(item,'No step for override '+key);
   item.refs=refs;
 }
-for(const vehicle of ['camry','crv'])for(const block of ['raise','raiseAll'])support[vehicle][block].refs=vehicle==='camry'?['PR0069','PR0071','PR0073']:['PR0072','PR0073'];
+// Fluid jobs stand the car level on all four stands (owner, 2026-12-19: "i want stands for cvt. coolant, any fluids,
+// really. best if the car is level"). Their raise step keeps its key, so clips and past records still match.
+for(const vehicle of ['camry','crv'])support[vehicle].raiseLevel={...support[vehicle].raiseAll,key:'raise-support'};
+for(const vehicle of ['camry','crv'])for(const block of ['raise','raiseAll','raiseLevel'])support[vehicle][block].refs=vehicle==='camry'?['PR0069','PR0071','PR0073']:['PR0072','PR0073'];
 
 const camryBrakeVideo=procedure('T-BRAKE-FLUID');
 // Screen titles name the part (owner, 2026-12-12); "Listen to the hybrid precautions" read as an instruction to listen.
@@ -1323,11 +1326,11 @@ task('crv','cvt',{title:'Replace CVT fluid',ops:['H-TRANS-FLUID'],mode:'guided',
       'Put a new washer on the CVT drain bolt and thread it in by hand. Tighten it with a torque wrench. Wipe the area dry so you can spot leaks later.',
       {location:'CVT drain opening',specs:[cvtDrainTorque],tools:[cvtSquareDrive,'Torque wrench','Rag'],parts:[cvtDrainSeal],stop:'If the drain bolt binds before the washer seats, back the bolt out and start again by hand.'}),
     S('fill-cvt',['H-TRANS-FLUID-P01-STEP-07','H-TRANS-FLUID-P01-STEP-08','H-TRANS-FLUID-P01-STEP-09'],'Fill through the top opening',
-      'Lower the car. Wipe around the white filler cap and take it out. Pour HCF-2 in through a clean long funnel. Pour in about the amount shown. You set the exact level at the check bolt next. Put the filler cap back with its lever facing forward.',
+      'Wipe around the white filler cap and take it out. Pour HCF-2 in through a clean long funnel. Pour in about the amount shown. You set the exact level at the check bolt next. Put the filler cap back with its lever facing forward.',
       {location:'Engine bay, CVT filler',refs:['PR0309'],specs:cvtSpecs.slice(1),tools:['Funnel','Rag'],parts:['Honda HCF-2'],fitment:'cvt-fluid'}),
     S('cycle-selector',['H-TRANS-FLUID-P01-STEP-12','H-TRANS-FLUID-P01-STEP-13'],'Cycle the selector and open the check port',
       [
-        'Raise the car level onto the four stands again. Put the pan under the check bolt. With everyone away from the car, start the engine and hold the brake pedal down firmly.',
+        'Put the pan under the check bolt. With everyone away from the car, start the engine and hold the brake pedal down firmly.',
         'Move the shifter through the sequence for your car. Wait at least 3 seconds in each position.',
         'P/R/N/D/S/L shifter: P → R → N → D → S → L → S → D → N → R → P.',
         'Paddles and SPORT switch: P → R → N → D → SPORT on and off → D → N → R → P.',
@@ -1340,7 +1343,7 @@ task('crv','cvt',{title:'Replace CVT fluid',ops:['H-TRANS-FLUID'],mode:'guided',
       [
         'A slow, steady drip from the hole means the level is right.',
         'If fluid pours out, wait for it to slow to a drip.',
-        'If nothing comes out, look for leaks on the CVT case, pan, hoses and lines, and fix any you find. Put the check bolt and seal back in for now and lower the car. Add HCF-2 through the filler cap and put the cap back with the lever forward. Raise the car level again and repeat the shifter sequence and the check.',
+        'If nothing comes out, look for leaks on the CVT case, pan, hoses and lines, and fix any you find. Put the check bolt and seal back in for now. Add HCF-2 through the filler cap and put the cap back with the lever forward. Repeat the shifter sequence and the check.',
       ].join('\n\n'),
       {location:'CVT check opening',refs:['PR0310'],tools:[cvtCheckSocket,'Drain pan','Gloves'],normal:'HCF-2 should drip slowly from the check hole.',stop:'If the CVT leaks or you can’t get a drip at the check hole, don’t drive the car.'}),
     S('seal-check','H-TRANS-FLUID-P01-STEP-17','Seal the check opening',
@@ -1391,7 +1394,7 @@ task('camry','transaxle',{title:'Replace hybrid transaxle fluid',ops:['T-TRANS-F
 
 // Coolant replacement (owner decision 2026-12-03: guided like the oil change; the shop stays a choice).
 const coolantJack=['Floor jack','Jack stands','Wheel chocks'];
-task('camry','engine-coolant',{title:'Replace engine coolant',ops:['T-ENGINE-COOLANT'],mode:'guided',lift:'front',
+task('camry','engine-coolant',{title:'Replace engine coolant',ops:['T-ENGINE-COOLANT'],mode:'guided',lift:'all',
   reason:'Scheduled engine coolant replacement.',specs:['T-ENGINE-COOLANT-SPEC-3','T-ENGINE-COOLANT-SPEC-1'],
   tools:[...coolantJack,'Under-cover fastener tools','Drain hose, 8.3 mm inside diameter','Drain pan','Pliers','Spill-free funnel','Small catch container','Paper towels','Techstream','Gloves','Safety glasses'],
   supplies:['Toyota Super Long Life Coolant'],
@@ -1404,28 +1407,28 @@ task('camry','engine-coolant',{title:'Replace engine coolant',ops:['T-ENGINE-COO
       {location:'Parts, then engine bay',specs:['T-ENGINE-COOLANT-SPEC-3','T-ENGINE-COOLANT-SPEC-2'],refs:['PR0262','PR0292']}),
     S('open-caps','T-ENGINE-COOLANT-P01-STEP-01-03','Take off the radiator and reservoir caps','With the engine cold, take off the radiator cap and the engine reservoir cap. The radiator cap is the metal cap low at the front of the engine bay. The engine reservoir is the pink tank nearest the headlight. The coolant drains faster with the caps off.',
       {location:'Engine bay, radiator cap and engine reservoir',tools:[],refs:['PR0292','PR0293']}),
-    'raise',
+    'raiseLevel',
     S('remove-undercover','T-ENGINE-COOLANT-P01-STEP-01-02','Lower the front under cover','The No. 1 engine under cover is the big plastic panel under the front of the car, just behind the bumper. Take out its two screws and the clip. Let the panel hang down far enough to reach the bottom of the radiator.',{location:'Under the front of the car',tools:['Under-cover fastener tools']}),
     S('attach-hose','T-ENGINE-COOLANT-P01-STEP-01-02','Attach the drain hose','Look up at the bottom of the radiator, at one end. There are two drain cocks there, one above the other. Each is a plastic valve with a wing-shaped knob and a short spout. The upper one drains the engine coolant. Slip the 8.3 mm hose onto the spout of the upper drain cock. Run the hose down into the pan with no kinks.',
       {location:'Bottom of the engine radiator',refs:['PR0291'],stop:'Open only the upper drain cock at the bottom of the radiator. The lower one drains the inverter coolant.'}),
     S('drain','T-ENGINE-COOLANT-P01-STEP-01-03','Drain the coolant','Turn the wing knob on the upper drain cock until coolant flows. If the knob is too stiff to turn by hand, turn it gently with pliers. Let the coolant drain until nothing more comes out. Then close the drain cock by hand and pull off the hose.',
       {location:'Engine radiator drain cock',tools:['Drain pan','Pliers'],refs:['PR0291'],photo:'Drained coolant in the pan'}),
     S('refit-undercover','T-ENGINE-COOLANT-P01-STEP-01-03','Put the under cover back','Push the No. 1 engine under cover back up. Refit the two screws and the clip. Clear all tools from under the car.',{location:'Under the front of the car'}),
-    'lower',
     S('egr-hose','T-ENGINE-COOLANT-P01-STEP-02','Disconnect the EGR hose','The EGR valve is on top of the engine, just in front of the plastic engine cover. A short black coolant hose loops down beside the valve onto a metal pipe, held by a spring clamp. Tuck paper towels under the hose end. Squeeze the clamp with pliers and slide it back along the hose. Twist the hose to free it and pull it off the pipe. Leave the hose off while you fill so air can escape.',
       {location:'Engine, EGR coolant hose',tools:['Pliers','Paper towels'],refs:[],stop:'Pull off only the short coolant hose at the EGR valve.'}),
     S('fill','T-ENGINE-COOLANT-P01-STEP-02-02','Fill the radiator and engine reservoir','Fit the spill-free funnel to the radiator filler. Pour Toyota Super Long Life Coolant slowly into the funnel. When coolant runs out of the EGR pipe, plug the funnel with its stopper. Push the hose back on and slide the spring clamp back over the pipe end. Take away the paper towels and unplug the funnel. Keep pouring until the level stops dropping and the funnel is at least half full. Then fill the engine reservoir to F. The 6.4 US qt (6.1 L) capacity is for reference only.',
       {location:'Radiator filler, EGR connector and engine reservoir',tools:['Spill-free funnel'],fitment:'engine-coolant',specs:['T-ENGINE-COOLANT-SPEC-1'],refs:['PR0292','PR0293']}),
     S('squeeze-hoses','T-ENGINE-COOLANT-P01-STEP-02-03','Squeeze the radiator hoses','Squeeze the No. 1 and No. 2 radiator hoses several times. These are the two big rubber hoses on the radiator. If the level in the funnel drops, top it up. Leave the funnel on the radiator for the bleed.',
       {location:'Radiator hoses',refs:['PR0292']}),
-    S('bleed',['T-ENGINE-COOLANT-P01-STEP-03','T-ENGINE-COOLANT-P01-STEP-03-02'],'Bleed the air','Do this outdoors with the car on the ground and in P, and the funnel on the radiator. Turn the heater and air conditioning off. Put the car in maintenance mode: with your foot off the brake, press the power button twice. READY stays off. In P, press the accelerator to the floor twice. Press the brake, shift to N and press the accelerator to the floor twice. Press the brake, shift to P and press the accelerator to the floor twice. Then press the brake and start the engine. In maintenance mode the engine runs the whole time. Don’t drive in maintenance mode. With Techstream, check that Electric Water Pump Speed in the Engine Data List rises when you raise the engine speed to 2500 rpm. Keep the funnel and the engine reservoir topped up while the engine runs. Let it run until the cooling fan has come on and gone off twice. Watch the temperature gauge, and keep your hands clear of the fan. Then switch the hybrid system fully off.',
+    S('bleed',['T-ENGINE-COOLANT-P01-STEP-03','T-ENGINE-COOLANT-P01-STEP-03-02'],'Bleed the air','Do this outdoors with the car in P and the funnel on the radiator. Turn the heater and air conditioning off. Put the car in maintenance mode: with your foot off the brake, press the power button twice. READY stays off. In P, press the accelerator to the floor twice. Press the brake, shift to N and press the accelerator to the floor twice. Press the brake, shift to P and press the accelerator to the floor twice. Then press the brake and start the engine. In maintenance mode the engine runs the whole time. Don’t drive in maintenance mode. With Techstream, check that Electric Water Pump Speed in the Engine Data List rises when you raise the engine speed to 2500 rpm. Keep the funnel and the engine reservoir topped up while the engine runs. Let it run until the cooling fan has come on and gone off twice. Watch the temperature gauge, and keep your hands clear of the fan. Then switch the hybrid system fully off.',
       {location:'Driver’s seat, engine bay',tools:['Spill-free funnel'],stop:'If the engine overheats or the coolant drops out of sight, switch the hybrid system fully off.'}),
     S('caps-on','T-ENGINE-COOLANT-P01-STEP-04','Close the caps','With the hybrid system off, plug the funnel with its stopper and lift it off. Top up the engine reservoir to F. Put the radiator cap and the engine reservoir cap back on.',
       {location:'Radiator filler and engine reservoir',refs:['PR0292','PR0293']}),
+    'lowerAll',
     S('check-level','T-ENGINE-COOLANT-P01-STEP-04','Read the cold level','With the engine cold, read the engine reservoir. If the level is below L, fill to F. If it’s above F, take out the extra. Check it again cold after your next drive. If it has dropped below L, fill to F and bleed the air again. Take the old coolant to a disposal site.',
       {location:'Engine reservoir',refs:['PR0293'],normal:'The cold level should be between F and L.',photo:'Reservoir level after the change'}),
   ]});
-task('camry','inverter',{title:'Replace inverter coolant',ops:['T-INVERTER-COOLANT'],mode:'guided',lift:'front',
+task('camry','inverter',{title:'Replace inverter coolant',ops:['T-INVERTER-COOLANT'],mode:'guided',lift:'all',
   reason:'Scheduled inverter coolant replacement.',specs:['T-INVERTER-COOLANT-SPEC-3','T-INVERTER-COOLANT-SPEC-1'],
   tools:[...coolantJack,'Under-cover fastener tools','Drain hose, 9 mm inside diameter','Clean drain pan','Pliers','Measuring container','Funnel','Gloves','Safety glasses'],
   supplies:['Toyota Super Long Life Coolant'],
@@ -1436,35 +1439,36 @@ task('camry','inverter',{title:'Replace inverter coolant',ops:['T-INVERTER-COOLA
     S('coolant-parts','T-INVERTER-COOLANT-P01-STEP-01','Get the coolant, hose and pan','You need Toyota Super Long Life Coolant, a drain hose with a 9 mm inside diameter and a clean pan. Switch the hybrid system fully off and let the coolant cool. The inverter tank is the taller pink tank at the front of the engine bay on the passenger side. The engine reservoir is the shorter tank beside it, nearer the headlight. Leave that one alone.',
       {location:'Parts, then engine bay',specs:['T-INVERTER-COOLANT-SPEC-3','T-INVERTER-COOLANT-SPEC-2'],refs:['PR0270','PR0298']}),
     S('open-cap','T-INVERTER-COOLANT-P01-STEP-01-02','Take off the inverter reservoir cap','With the coolant cold, take the black cap off the inverter tank.',{location:'Engine bay, inverter reservoir',refs:['PR0298']}),
-    'raise',
+    'raiseLevel',
     S('remove-undercover','T-INVERTER-COOLANT-P01-STEP-01-02','Lower the front under cover','The No. 1 engine under cover is the big plastic panel under the front of the car, just behind the bumper. Take out its two screws and the clip. Let the panel hang down far enough to reach the bottom of the radiator.',{location:'Under the front of the car',refs:['PR0297']}),
     S('attach-hose','T-INVERTER-COOLANT-P01-STEP-01-02','Connect the hose to the inverter drain','Look up at the bottom of the radiator, at one end. The inverter drain cock at the lower radiator is the lower of the two drain cocks there. Each has a wing-shaped knob and a short spout. Push the 9 mm hose onto the spout of the lower one and run the hose into the clean pan. Leave the plugs on the transaxle case alone.',
       {location:'Lower radiator, inverter drain cock',refs:['PR0296','PR0297'],stop:'Open only the lower drain cock at the bottom of the radiator. The upper one drains the engine coolant.'}),
     S('drain','T-INVERTER-COOLANT-P01-STEP-01-03','Drain and measure','Turn the wing knob on the lower drain cock and let the coolant run into the pan. If the knob is too stiff to turn by hand, turn it gently with pliers. When nothing more comes out, close the drain cock by hand and pull off the hose. Measure how much came out. Don’t reuse the old coolant.',
       {location:'Inverter drain cock',tools:['Clean drain pan','Pliers','Measuring container'],refs:['PR0296'],photo:'Drained coolant measured'}),
     S('refit-undercover','T-INVERTER-COOLANT-P01-STEP-01-03','Put the under cover back','Push the No. 1 engine under cover back up. Refit the two screws and the clip. Clear all tools from under the car.',{location:'Under the front of the car'}),
-    'lower',
     S('fill','T-INVERTER-COOLANT-P01-STEP-02','Fill the inverter reservoir to FULL','With the car fully off, pour fresh Toyota Super Long Life Coolant slowly through a clean funnel. Stop at FULL. Keep track of how much you pour. Keep the coolant and funnel at hand. The level drops fast when the pump starts. The 1.9 US qt (1.8 L) capacity is for reference only.',
       {location:'Engine bay, inverter reservoir',specs:['T-INVERTER-COOLANT-SPEC-1'],refs:['PR0298','PR0272']}),
-    S('bleed',['T-INVERTER-COOLANT-P01-STEP-03','T-INVERTER-COOLANT-P01-STEP-03-02'],'Circulate the inverter coolant','Do this outdoors with the car on the ground and in P. Switch to READY. If you’re also bleeding the engine coolant, do this while the engine runs in maintenance mode. As soon as the inverter pump starts, the level drops fast. Top up to FULL right away. Keep the tank at FULL until the pump gets quieter and the coolant moves more freely.',
+    S('bleed',['T-INVERTER-COOLANT-P01-STEP-03','T-INVERTER-COOLANT-P01-STEP-03-02'],'Circulate the inverter coolant','Do this outdoors with the car in P. Switch to READY. If you’re also bleeding the engine coolant, do this while the engine runs in maintenance mode. As soon as the inverter pump starts, the level drops fast. Top up to FULL right away. Keep the tank at FULL until the pump gets quieter and the coolant moves more freely.',
       {location:'Driver’s seat, inverter reservoir',refs:['PR0298'],stop:'Keep your hands clear of the cooling fan. With the power on, the fan can start by itself.'}),
     S('finish-bleed','T-INVERTER-COOLANT-P01-STEP-04','Check the swirl and close the cap','Before you close the cap, look into the inverter tank while the pump runs. The coolant should swirl, and the pump should get quieter as the air clears. If it doesn’t swirl, keep bleeding. Then switch the car fully off. Set the level to FULL and close the cap. You should have added more than drained out. If not, check the level and bleed again. After a short drive, and again after a few days, check the cold level and top up to FULL. Take the old coolant to a disposal site.',
       {location:'Inverter reservoir',refs:['PR0272'],stop:'Don’t drive if the inverter pump stays noisy, the coolant isn’t circulating, a warning comes on or coolant leaks.',normal:'The coolant swirls, the pump is quieter and the level stays at FULL.',photo:'Reservoir at FULL after the change'}),
+    'lowerAll',
   ]});
-task('crv','coolant-drain-fill',{title:'Replace engine coolant',ops:['H-ENGINE-COOLANT','H-COOL-LEVEL'],mode:'guided',
+task('crv','coolant-drain-fill',{title:'Replace engine coolant',ops:['H-ENGINE-COOLANT','H-COOL-LEVEL'],mode:'guided',lift:'all',
   reason:'Maintenance Minder 5: engine coolant.',
-  tools:['Drain pan','Flashlight','Funnel','Rag','Gloves','Safety glasses','Long-nose pliers (if needed)'],
+  tools:[...coolantJack,'Drain pan','Flashlight','Funnel','Rag','Gloves','Safety glasses','Long-nose pliers (if needed)'],
   supplies:['Honda Long Life Antifreeze/Coolant Type 2 (premix)'],
   prep:['Use a wide, low drain pan. Expect just under a US gallon to come out. Keep extra premix on hand for topping up.',
     'Draining the radiator leaves some old coolant in the engine block.'],
   stop:'Open the coolant tank cap only when the engine and radiator are cold. Hot coolant can spray out under pressure.',
   final:'Cap secure, cold level at MAX and drain dry.',
   record:recordFields(['H-ENGINE-COOLANT']).filter(field=>field.id==='fluid'),
+  // The car stays level on four stands from the drain through the leak check (owner, 2026-12-19).
   steps:[
+    'raiseLevel',
     S('locate-drain',['H-ENGINE-COOLANT-P01-STEP-01','H-COOL-LEVEL-P01-STEP-01'],'Find the radiator drain',
-      'Park in P, set the parking brake and let the engine cool completely. Go under the front of the car on the driver’s side, just behind the bumper. Look up through the small square opening in the undertray. Inside is the black plastic drain plug with a ridged tab. The round spout with a small hole, on the side of the plug, is where the coolant comes out. Leave the undertray in place.',
-      {location:'Front undertray',tools:['Flashlight'],
-        stop:'If you raise the front to reach the drain, set the car on jack stands. Never go under a car on the jack alone.'}),
+      'Let the engine cool completely. Go under the front of the car on the driver’s side, just behind the bumper. Look up through the small square opening in the undertray. Inside is the black plastic drain plug with a ridged tab. The round spout with a small hole, on the side of the plug, is where the coolant comes out. Leave the undertray in place.',
+      {location:'Front undertray',tools:['Flashlight']}),
     S('open-tank',['H-COOL-LEVEL-P01-STEP-05','H-COOL-LEVEL-P01-STEP-04'],'Open the coolant tank',
       'The coolant tank is the see-through tank on the passenger side, near the blue washer cap. With the engine cold, turn the tank cap 1/8 turn counterclockwise to let out any pressure. Then push down and turn the cap counterclockwise to take it off. The radiator drains faster with the cap off.',
       {location:'Engine bay, coolant expansion tank',tools:[],stop:'If the coolant tank is already empty or the coolant looks oily, leave the drain closed and find the cause.'}),
@@ -1473,7 +1477,7 @@ task('crv','coolant-drain-fill',{title:'Replace engine coolant',ops:['H-ENGINE-C
       {location:'Radiator drain outlet',tools:['Drain pan','Gloves','Safety glasses','Rag','Long-nose pliers (if needed)'],
         stop:'If the petcock tab flexes or stays stuck after a light nudge with pliers, don’t force the tab.',photo:'Radiator drain after closing'}),
     S('fill-to-max','H-ENGINE-COOLANT-P01-STEP-02','Fill the tank to MAX',
-      'If you raised the front, lower the car now. Pour Honda Type 2 premix slowly into the coolant tank. Shine a light through the side of the tank to see the marks. Air bubbles out slowly and the level keeps dropping. It can take several fills. Wait for the bubbles to stop, then add more until the level holds at MAX.',
+      'Pour Honda Type 2 premix slowly into the coolant tank. Shine a light through the side of the tank to see the marks. Air bubbles out slowly and the level keeps dropping. It can take several fills. Wait for the bubbles to stop, then add more until the level holds at MAX.',
       {location:'Engine bay, expansion tank',tools:['Funnel','Flashlight'],fitment:'engine-coolant',
         parts:['Honda Long Life Antifreeze/Coolant Type 2 (premix)'],specs:[['H-ENGINE-COOLANT-SPEC-1','Honda Long Life Antifreeze/Coolant Type 2 premix']]}),
     S('bleed-air','H-ENGINE-COOLANT-P01-STEP-03','Bleed the air',
@@ -1483,6 +1487,7 @@ task('crv','coolant-drain-fill',{title:'Replace engine coolant',ops:['H-ENGINE-C
       'Let the engine cool completely. If the level dropped, open the cap and top up to MAX. Tighten the cap fully. Start the engine and look for drips under the radiator and around the tank. Then switch off and let the engine cool again.',
       {location:'Expansion tank and radiator drain',tools:['Flashlight','Funnel'],
         parts:['Honda Long Life Antifreeze/Coolant Type 2 (premix)'],photo:'Expansion tank after bleeding'}),
+    'lowerAll',
     S('final-cold-check',['H-COOL-LEVEL-P01-STEP-06','H-ENGINE-COOLANT-P01-STEP-04'],'Check the cold level',
       'The cold level should be at MAX and the drain should be dry. Check again before your next drive. Wipe up any spills. Take the old coolant to a disposal site in a closed, labeled container.',
       {location:'Expansion tank and radiator drain',tools:['Flashlight','Rag'],trouble:'If the cold level keeps dropping, look for a leak.',photo:'Cold coolant level against the marks'}),
@@ -1803,12 +1808,12 @@ const stepChecklists={
   'camry:cabin-filter:open-covers':['Unclip the right side of the inner panel. Slide the panel out of the two guides on the left.',
     'Unclip the filter cover behind the panel. Slide the cover sideways off its two guides and pull the cover out.'],
   // The shared raise and lower lines (lifts), by job.
-  ...both(['camry:oil-filter:raise-support','camry:engine-coolant:raise-support','camry:inverter:raise-support'],groupItems(raiseGroups('camry','front'))),
-  ...both(['camry:oil-filter:lower-car','camry:engine-coolant:lower-car','camry:inverter:lower-car'],groupItems(lowerGroups('camry','front'))),
+  ...both(['camry:oil-filter:raise-support','camry:engine-coolant:raise-support','camry:inverter:raise-support'],groupItems(raiseGroups('camry','all'))),
+  ...both(['camry:oil-filter:lower-car','camry:engine-coolant:lower-car','camry:inverter:lower-car'],groupItems(lowerGroups('camry','all'))),
   ...both(['camry:rotate:raise-support-all','camry:transaxle:raise-support-all'],groupItems(raiseGroups('camry','all'))),
   ...both(['camry:rotate:lower-car','camry:transaxle:lower-car'],groupItems(lowerGroups('camry','all'))),
-  ...both(crvOilSteps('raise-support'),groupItems(raiseGroups('crv','front'))),
-  ...both(crvOilSteps('lower-car'),groupItems(lowerGroups('crv','front'))),
+  ...both([...crvOilSteps('raise-support'),'crv:coolant-drain-fill:raise-support'],groupItems(raiseGroups('crv','all'))),
+  ...both([...crvOilSteps('lower-car'),'crv:coolant-drain-fill:lower-car'],groupItems(lowerGroups('crv','all'))),
   'crv:rotate:raise-support-all':groupItems(raiseGroups('crv','all')),
   'crv:rotate:lower-car':groupItems(lowerGroups('crv','all')),
   'crv:brake-fluid:raise-support-all':groupChecklist(raiseGroups('crv','all'),'raise'),
@@ -1853,7 +1858,7 @@ const stepChecklists={
     'Leave the funnel on for the bleed.'],
   'camry:engine-coolant:bleed':['Turn the heater and air conditioning off.',
     c('Put the car in maintenance mode.','With your foot off the brake, press the power button twice. READY stays off. In P, press the accelerator to the floor twice. Press the brake, shift to N and press the accelerator to the floor twice. Press the brake, shift to P and press the accelerator to the floor twice.'),
-    c('Press the brake and start the engine.','Outdoors, on the ground and in P. In maintenance mode the engine runs the whole time. Don’t drive in maintenance mode.'),
+    c('Press the brake and start the engine.','Outdoors and in P. In maintenance mode the engine runs the whole time. Don’t drive in maintenance mode.'),
     c('With Techstream, check the electric water pump.','In Powertrain > Engine > Data List, Electric Water Pump Speed should rise when you raise the engine speed to 2500 rpm.'),
     'Keep the funnel and the engine reservoir topped up.',
     c('Let the engine run until the cooling fan has come on and gone off twice.','Watch the temperature gauge. Keep your hands clear of the fan.'),
@@ -1872,7 +1877,7 @@ const stepChecklists={
   'camry:inverter:refit-undercover':[c('Refit the No. 1 under cover.','Refit its two screws and the clip.')],
   'camry:inverter:fill':['With the car fully off, pour Toyota Super Long Life Coolant slowly into the inverter tank through a clean funnel.',
     c('Fill to FULL, not over, and keep track of how much you add.','Keep the coolant and funnel at hand. The level drops fast when the pump starts.')],
-  'camry:inverter:bleed':[c('Switch to READY.','Outdoors, on the ground and in P. If you’re also bleeding the engine coolant, do this while the engine runs in maintenance mode.'),
+  'camry:inverter:bleed':[c('Switch to READY.','Outdoors and in P. If you’re also bleeding the engine coolant, do this while the engine runs in maintenance mode.'),
     c('As soon as the inverter pump starts, top up the tank to FULL.','The level drops fast. Keep your hands clear of the cooling fan.'),
     'Keep the tank at FULL until the pump gets quieter.'],
   'camry:inverter:finish-bleed':[c('Watch the coolant in the inverter tank while the pump runs.','The coolant should swirl, and the pump should get quieter as the air clears. If it doesn’t swirl, keep bleeding.'),
@@ -2024,7 +2029,7 @@ for(const id of [...usedRefs].sort()){
 // plan.warn, else the main sub-step's, else the first line's, never a pinned one. It shows without opening a line, so the line drops it.
 const screenPlans={
   'camry:oil-filter':[
-    {key:'raise-support',label:'Raise the front',lines:groupLines(raiseGroups('camry','front'),'raise-support')},
+    {key:'raise-support',label:'Raise the car',lines:groupLines(raiseGroups('camry','all'),'raise-support')},
     {key:'remove-undercover',label:'Open the under cover',lines:[
       ['Remove the center under cover','remove-undercover'],
       ['Find the drain plug and filter','find-drain']]},
@@ -2044,13 +2049,13 @@ const screenPlans={
       ['Check the drain plug and filter for drips',[['leak-check',[5,6,7]]],['provided-camry-oil-filter#part']]]},
     {key:'final-level',label:'Close up and check the oil level',lines:[
       ['Refit the center under cover','refit-undercover'],
-      ...groupLines(lowerGroups('camry','front'),'lower-car'),
+      ...groupLines(lowerGroups('camry','all'),'lower-car'),
       ['Read the dipstick','final-level'],
       ['Clean up','close-up']]},
   ],
 };
 // CR-V oil (report: same grouping as the Camry). Oil only drops the filter screen and refits the bolt on the drain screen.
-const crvRaise={key:'raise-support',label:'Raise the front',lines:groupLines(raiseGroups('crv','front'),'raise-support')};
+const crvRaise={key:'raise-support',label:'Raise the car',lines:groupLines(raiseGroups('crv','all'),'raise-support')};
 // The video's order (owner, 2026-12-14): crack the bolt loose, set the pan and pull the bolt, then the filler cap once the oil runs.
 const crvDrainLines=[
   ['Loosen the drain bolt',[['drain-oil',[0,1]]],['provided-crv-oil-socket#part']],
@@ -2060,7 +2065,7 @@ const crvDrainLines=[
 const crvRefit=['Refit the drain bolt with a new washer',[['drain-oil',[9,10,11,12]],'torque-drain'],undefined,{stop:'drain-oil'}];
 const crvClose={key:'final-level',label:'Close up and check the oil level',lines:[
   ['Refit the under cover lid','refit-undercover'],
-  ...groupLines(lowerGroups('crv','front'),'lower-car'),
+  ...groupLines(lowerGroups('crv','all'),'lower-car'),
   ['Read the dipstick','final-level'],
   ['Clean up','close-up']]};
 const crvRefill=drips=>({key:'refill',label:'Refill and check for oil leaks',absorb:['oil-parts'],lines:[
@@ -2104,6 +2109,7 @@ const rotatePlans=vehicle=>[
 ];
 // Fluid changes (report: coolant, transmission and differential). Parts steps are absorbed where their specs matter.
 screenPlans['crv:coolant-drain-fill']=[
+  {key:'raise-support',label:'Raise the car',lines:groupLines(raiseGroups('crv','all'),'raise-support')},
   {key:'drain-radiator',label:'Drain the radiator',job:true,lines:[
     ['Find the radiator drain','locate-drain'],
     ['Open the coolant tank','open-tank'],
@@ -2111,8 +2117,10 @@ screenPlans['crv:coolant-drain-fill']=[
   {key:'fill-to-max',label:'Fill and bleed the coolant',lines:[
     ['Fill the tank to MAX','fill-to-max'],
     ['Run until the fan comes on twice','bleed-air']]},
-  {key:'check-leaks',label:'Check for coolant leaks and the cold level',job:true,lines:[
-    ['Top up and check for leaks','check-leaks'],
+  {key:'check-leaks',label:'Check for coolant leaks',job:true,lines:[
+    ['Top up and check for leaks','check-leaks']]},
+  {key:'lower-car',label:'Lower the car',lines:groupLines(lowerGroups('crv','all'),'lower-car')},
+  {key:'final-cold-check',label:'Check the cold level',job:true,lines:[
     ['Check the cold level','final-cold-check']]},
 ];
 screenPlans['crv:diff']=[
@@ -2170,38 +2178,37 @@ screenPlans['camry:transaxle']=[
     ['Refit the under covers','refit-covers'],
     ...groupLines(lowerGroups('camry','all'),'lower-car')]},
 ];
-// The Car Care Nut's order (owner, 2026-12-14): caps off cold, drain, cover back and lower, fill, bleed, caps on, recheck
-// after a drive. One screen per place.
+// The Car Care Nut's order (owner, 2026-12-14): caps off cold, drain, cover back, fill, bleed, caps on, recheck after a
+// drive. One screen per place. The car stays level on four stands from the drain through the bleed (owner, 2026-12-19).
 screenPlans['camry:inverter']=[
   {key:'open-cap',label:'Open the inverter reservoir',lines:[['Take off the inverter reservoir cap','open-cap']]},
-  {key:'raise-support',label:'Raise the front and lower the under cover',lines:[
-    ...groupLines(raiseGroups('camry','front'),'raise-support'),
+  {key:'raise-support',label:'Raise the car and lower the under cover',lines:[
+    ...groupLines(raiseGroups('camry','all'),'raise-support'),
     ['Lower the No. 1 under cover','remove-undercover']]},
   {key:'drain',label:'Drain the inverter coolant',absorb:['coolant-parts'],lines:[
     ['Attach the hose to the lower drain cock','attach-hose'],
     ['Drain the coolant and measure it','drain']]},
-  {key:'refit-undercover',label:'Refit the under cover and lower the car',lines:[
-    ['Refit the No. 1 under cover','refit-undercover'],
-    ...groupLines(lowerGroups('camry','front'),'lower-car')]},
+  {key:'refit-undercover',label:'Refit the under cover',lines:[
+    ['Refit the No. 1 under cover','refit-undercover']]},
   {key:'fill',label:'Fill the inverter reservoir',lines:[
     ['Fill the inverter reservoir to FULL','fill',['provided-camry-own-inverter-cap#part','provided-camry-inverter-tank#part','provided-camry-own-radiator-cap#part',
       'provided-camry-coolant-cap#part','provided-camry-coolant-bottle']]]},
   {key:'bleed',label:'Bleed the inverter coolant',lines:[
     ['Circulate the inverter coolant','bleed'],
     ['Check the swirl and close the cap','finish-bleed']]},
+  {key:'lower-car',label:'Lower the car',lines:groupLines(lowerGroups('camry','all'),'lower-car')},
 ];
 screenPlans['camry:engine-coolant']=[
   {key:'open-caps',label:'Open the coolant caps',job:true,lines:[['Take off the radiator and reservoir caps','open-caps',
     ['provided-camry-own-radiator-cap#part','provided-camry-coolant-cap#part','camry-rm-engine-fill-points#cap','provided-camry-own-inverter-cap#part','provided-camry-inverter-tank#part']]]},
-  {key:'raise-support',label:'Raise the front and lower the under cover',lines:[
-    ...groupLines(raiseGroups('camry','front'),'raise-support'),
+  {key:'raise-support',label:'Raise the car and lower the under cover',lines:[
+    ...groupLines(raiseGroups('camry','all'),'raise-support'),
     ['Lower the No. 1 under cover','remove-undercover']]},
   {key:'drain',label:'Drain the engine coolant',absorb:['coolant-parts'],lines:[
     ['Attach the hose to the upper drain cock','attach-hose'],
     ['Drain the engine coolant','drain']]},
-  {key:'refit-undercover',label:'Refit the under cover and lower the car',lines:[
-    ['Refit the No. 1 under cover','refit-undercover'],
-    ...groupLines(lowerGroups('camry','front'),'lower-car')]},
+  {key:'refit-undercover',label:'Refit the under cover',lines:[
+    ['Refit the No. 1 under cover','refit-undercover']]},
   {key:'fill',label:'Fill with new coolant',lines:[
     ['Disconnect the EGR hose','egr-hose'],
     ['Fill the radiator and reservoir','fill',['provided-camry-own-radiator-cap#part','provided-camry-coolant-cap#part','camry-rm-engine-fill-points#cap','provided-camry-egr-connector#part','provided-camry-coolant-bottle']],
@@ -2211,6 +2218,7 @@ screenPlans['camry:engine-coolant']=[
     ['Keep it topped up until the fan cycles twice',[['bleed',[3,4,5]]]],
     ['Switch fully off',[['bleed',[6]]]],
     ['Close the caps','caps-on']]},
+  {key:'lower-car',label:'Lower the car',lines:groupLines(lowerGroups('camry','all'),'lower-car')},
   {key:'check-level',label:'Read the cold level',lines:[
     ['Read the cold level','check-level']]},
 ];

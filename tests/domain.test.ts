@@ -94,9 +94,10 @@ test('preparation counts stock by type alone and converts supported units (owner
   assert.equal(preparation('camry',tasks,[bottle]).find(row=>row.key==='engine-oil')?.status,'In stock','A unit that does not convert still counts as on hand.');
 });
 
-test('tool readiness needs the recorded condition and applicable range',()=>{
+test('having a tool is enough; only a recorded torque range that misses the spec is flagged (owner, 2026-12-20)',()=>{
   const tool={name:'Torque wrench' as const,quantity:1,details:'Reported wrench'};
-  assert.equal(toolStatus(tool.name,[tool],[],40),'Check condition');
+  assert.equal(toolStatus(tool.name,[tool],[],40),'Ready');
+  assert.equal(toolStatus(tool.name,[{...tool,condition:'service-due'}],[],40),'Ready');
   assert.equal(toolStatus(tool.name,[{...tool,condition:'ready',torqueRange:{min:55,max:200}}],[],40),'Check torque range');
   assert.equal(toolStatus(tool.name,[{...tool,condition:'ready',torqueRange:{min:20,max:100}}],[],40),'Ready');
   const tasks=[{procedure:catalog.crv.cvt,reason:'Test',milestone:null}];
@@ -145,7 +146,7 @@ test('research tool wording maps to saved equipment; optional tools are never mi
   assert.equal(tester.optional,true);
   assert.equal(tester.toBuy,0);
   const stocked={id:'910ee70f-681a-47e8-9061-dbc2bf476994',vehicleId:'crv',kind:'inventory',title:'compatible 12v battery tester',date:'2026-11-30',odometer:null,notes:'',state:'Tool',component:'',position:'',quantity:1,unit:'',cents:null,sku:'',vendor:'',link:'',revision:0,linkedSessionId:'',resolvedOn:''} as const;
-  assert.equal(preparation('crv',tasks,[stocked]).find(row=>row.title==='Compatible 12V battery tester')?.status,'Check condition','A precision tool needs its recorded condition.');
+  assert.equal(preparation('crv',tasks,[stocked]).find(row=>row.title==='Compatible 12V battery tester')?.status,'Ready','An inventory tool is ready without a condition check.');
   assert.equal(ownsTool('Compatible 12V battery tester',[],[stocked],'crv'),true,'An inventory tool counts as owned.');
   assert.equal(ownsTool('Compatible 12V battery tester',[],[stocked],'camry'),false,'Inventory is per vehicle.');
   assert.equal(ownsTool('Drain pan',[{name:'Drain pan',quantity:1,details:''}],[],'camry'),true);
@@ -243,7 +244,7 @@ test('lift-dependent work lists the jack, stands and chocks as ordinary tools; o
   assert.equal(tools.find(row=>row.title==='Floor jack')?.status,'Ready');
   assert.equal(tools.find(row=>row.title==='Jack stands')?.status,'Missing');
   assert.equal(tools.find(row=>row.title==='Jack stands')?.toBuy,1);
-  assert.equal(tools.find(row=>row.title==='Wheel chocks')?.status,'Unavailable');
+  assert.equal(tools.find(row=>row.title==='Wheel chocks')?.status,'Ready','A saved condition is never shown.');
   assert.ok(rows.every(row=>!['Verify access'].includes(row.status)),'No access gate status remains.');
   assert.ok(tools.some(row=>row.title==='Tire pressure gauge'),'Rotation lists its tools.');
   assert.equal(tools.filter(row=>row.title==='Jack stands').length,1,'Shared support equipment is listed once.');

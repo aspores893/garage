@@ -3,8 +3,8 @@ import {ServiceStock} from './service-stock';
 import { useEffect,useRef,useState,type ReactNode } from 'react';
 import { withTransition } from './motion';
 import { useMutation,useQuery } from '@tanstack/react-query';
-import { ArrowBack,ArrowForward,ImageOutlined,CheckCircle,ExpandMore,PictureAsPdfOutlined,RadioButtonUnchecked } from '@mui/icons-material';
-import { Accordion,AccordionDetails,AccordionSummary,Alert,Box,Button,ButtonBase,Checkbox,FormControlLabel,IconButton,MenuItem,Stack,TextField,Typography } from '@mui/material';
+import { ArrowBack,ArrowForward,ImageOutlined,CheckCircle,PictureAsPdfOutlined,RadioButtonUnchecked } from '@mui/icons-material';
+import { Alert,Box,Button,ButtonBase,Checkbox,FormControlLabel,IconButton,MenuItem,Stack,TextField,Typography } from '@mui/material';
 import { conditions,emptyResult,profiles,servicePhotoStep,unassignedPhoto,type Condition,type Entry,type Photo,type Procedure,type RecordField,type ReportItem,type Result,type Session,type Work } from '../domain/model';
 import { guidePhases,guidedTask } from '../content/guided';
 import { resettable } from '../domain/schedule';
@@ -14,7 +14,7 @@ import { correctObservation,observationStep,recordStep,withTaskState } from '../
 import { recordValueError } from '../domain/execution';
 import { supplyNames,type SupplyKey } from '../domain/supplies';
 import { lastUsed } from '../domain/stock';
-import { draftTitle,isCamryCoolantChange,journeySteps,modeOf,jobProgress,jobLabel,lowerFirst,phaseNames,runStepLabel,resumeJob,screenJobs,nextServiceStep,screenSaved,screenSubSteps } from './journey-steps';
+import { carStateText,draftTitle,isCamryCoolantChange,journeySteps,modeOf,jobProgress,jobLabel,lowerFirst,phaseNames,runStepLabel,resumeJob,screenJobs,nextServiceStep,screenSaved,screenSubSteps } from './journey-steps';
 import type { RunPhase } from '../domain/run-order';
 import { PrepareView,type Seed } from './journey';
 import { FinishedVisit } from './finished-visit';
@@ -23,7 +23,8 @@ import { shortDate } from './history-visit';
 import { RecordSummary,recordMeta,taskValues } from './record-summary';
 import { TrackStepUploads } from './photos';
 import { useUndo } from './snackbar';
-import { DelayedSpinner,Message,NumberField,Panel } from './common';
+import { useNeeds } from './needs';
+import { DelayedSpinner,Disclosure,Message,NumberField,Panel } from './common';
 import { ChromeActions,SlotBar,useChrome } from './task-page';
 import { soft,srOnly } from './theme';
 import {ServiceReview} from './service-review';
@@ -84,6 +85,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
   const [correction,setCorrection]=useState<Session|null>(editOnOpen?initial:null);
   const model=correction??withPressureTargets(draft.model,data.setup);
   const editing=correction!==null;
+  const visitName=draftTitle(model,useNeeds(model.vehicleId).data?.minder);
   const uploads=usePhotoUploads({row:model,ready:flush,refresh});
   // A reset stays recorded only while its work is done, so un-doing a task never leaves a reset the server rejects.
   const edit=(update:(work:Work)=>Work)=>{
@@ -349,14 +351,17 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
   const backToPlan=()=>{if(replan)changePlan.mutate();else void pause();};
   const jobOrder=[...new Set(steps.flatMap(screenJobs).map(job=>job.id))];
   const jobNumber=jobOrder.indexOf(jobId)+1;
-  const job=jobProgress(steps,index);
+  const visit=model.tasks.length>1;
   const nextStep=steps[following];
   const nextTitle=nextStep&&(nextStep.procedure.id==='tires'&&nextStep.position!=='Vehicle'?positionLabel(nextStep.position):stepLabel(model,nextStep));
-  useChrome(preparing?{kind:'task',title:'Prepare',subtitle:profiles[model.vehicleId].short+' / '+draftTitle(model),back:backToPlan}
+  useChrome(preparing?{kind:'task',title:'Prepare',subtitle:profiles[model.vehicleId].short+' / '+visitName,back:backToPlan}
     :model.status==='draft'&&review?{kind:'task',title:'Review',back:showStep}
-    :(model.status==='draft'||editing&&!review)&&!done?{kind:'focus',title:hoodStop?draftTitle(model):jobLabel(current.procedure),subtitle:editing?(model.tasks.length>1?`Editing job ${jobNumber} of ${model.tasks.length}`:'Editing service'):model.tasks.length>1?`Job ${jobNumber} of ${model.tasks.length}`:undefined,progress:job.at/job.total,stepCount:job.total,
+    // One name and one count for the whole visit, and the car's state under the name (UI council, Theo 1).
+    :(model.status==='draft'||editing&&!review)&&!done?{kind:'focus',title:hoodStop||visit?visitName:jobLabel(current.procedure),
+      subtitle:editing?(visit?`Editing job ${jobNumber} of ${model.tasks.length}`:'Editing service'):carStateText(model.vehicleId,current.state)||undefined,
+      progress:(index+1)/steps.length,counter:`${index+1} of ${steps.length}`,
       openSteps:()=>setOutline(true),stepsOpen:outline}
-    :done?{kind:'task',title:draftTitle(model),subtitle:recordMeta(model),back:close}
+    :done?{kind:'task',title:visitName,subtitle:recordMeta(model),back:close}
     :{kind:'task',title:editing?'Edit service record':'Service record',subtitle:profiles[model.vehicleId].short,
       back:editing?showStep:close});
   if(model.status==='draft'&&model.work.stage!=='work')return <Stack gap={1}>
@@ -433,10 +438,10 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
   const onScreen=screenJobs(current);
   // The job name, screen count and inline Skip stay with the step.
   const guidedScreen=!recorded&&!spatial&&!tireCorner&&!cornerParts&&!component&&!hoodStop;
+  // In a visit the step's job name leads; the bar carries the count (a single job's title is its name).
   const jobRow=viewOnly?null:<Stack minHeight={44} direction="row" alignItems="center" gap={1} justifyContent="space-between">
-    <Typography sx={{fontSize:14,color:'text.secondary',fontWeight:550,flex:'1 1 50%',minWidth:0}}>
-      Step {job.at} of {job.total}
-      {onScreen.length>1&&` / ${onScreen.slice(1).map(jobLabel).join(' + ')}`}
+    <Typography sx={{fontSize:14,color:visit?'success.main':'text.secondary',fontWeight:visit?650:550,flex:'1 1 50%',minWidth:0}}>
+      {visit?onScreen.map(jobLabel).join(' + '):null}
     </Typography>
     {!editing&&<Button onClick={openSkip} sx={{flex:'0 1 auto',maxWidth:'50%',minHeight:44,px:0,color:'text.secondary',textDecoration:'underline',textUnderlineOffset:'3px',fontSize:14,fontWeight:550,textAlign:'right',lineHeight:1.25}}>{model.work.taskStates[current.procedure.id]==='deferred'?'Edit deferral'
       :`Skip ${lowerFirst(jobLabel(current.procedure))}`}</Button>}
@@ -491,7 +496,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
         </SlotBar>}
       </>:<><Panel><Stack gap={2}>
         <Box><Typography component="h2" variant="h6">{model.work.code?`Maintenance Minder ${model.work.code}`:
-          model.tasks.length===1||isCamryCoolantChange(model.vehicleId,model.tasks.map(task=>task.procedure.id))?draftTitle(model):'Service'}</Typography>
+          model.tasks.length===1||isCamryCoolantChange(model.vehicleId,model.tasks.map(task=>task.procedure.id))?visitName:'Service'}</Typography>
             <Typography color="text.secondary">{recordMeta(model)}</Typography>
           </Box>
           <RecordSummary session={model} entries={entries} open={openTask}/>
@@ -506,15 +511,12 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
           <Button onClick={startEditing} sx={{alignSelf:'start'}}>Edit service record</Button>
       </Stack></Panel>
 
-      <Accordion disableGutters variant="outlined" slotProps={{transition:{unmountOnExit:true}}}>
-        <AccordionSummary expandIcon={<ExpandMore/>}>Service photos{photos.some(photo=>photo.kind==='photo')?` (${photos.filter(photo=>photo.kind==='photo').length})`:''}</AccordionSummary>
-        <AccordionDetails><ServicePhotos row={model} existing={photos} ready={flush} refresh={refresh}/></AccordionDetails>
-      </Accordion>
+      <Disclosure title="Service photos" count={photos.filter(photo=>photo.kind==='photo').length||undefined}>
+        <ServicePhotos row={model} existing={photos} ready={flush} refresh={refresh}/>
+      </Disclosure>
       <Panel><PhotoPanel row={model} existing={photos} ready={flush} refresh={refresh}/></Panel>
       </>}
-      {viewOnly&&<Accordion ref={reportSection} expanded={reportOpen} onChange={(_event,expanded)=>setReportOpen(expanded)} disableGutters variant="outlined" slotProps={{transition:{unmountOnExit:true}}}>
-        <AccordionSummary expandIcon={<ExpandMore/>}><Stack direction="row" alignItems="center" gap={1}><PictureAsPdfOutlined fontSize="small" aria-hidden/>PDF report</Stack></AccordionSummary>
-        <AccordionDetails><Stack gap={1.6}>
+      {viewOnly&&<Box ref={reportSection}><Disclosure open={reportOpen} toggle={setReportOpen} icon={<PictureAsPdfOutlined fontSize="small" aria-hidden/>} title="PDF report"><Stack gap={1.6}>
         <Stack direction={{xs:'column',sm:'row'}} flexWrap="wrap">
           <FormControlLabel label="Detailed results" control={<Checkbox checked={detailed} onChange={e=>setDetailed(e.target.checked)}/>}/>
           <FormControlLabel label="Include photos" control={<Checkbox checked={includePhotos} onChange={e=>setIncludePhotos(e.target.checked)}/>}/>
@@ -525,7 +527,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
           <Typography fontWeight={700}>{shortDate(report.createdAt.slice(0,10))}</Typography>
           <Button href={`/api/report/${report.id}?download`}>Download PDF</Button><Button href={`/api/report/${report.id}`} target="_blank" rel="noreferrer">Open PDF</Button>
         </Stack>)}
-      </Stack></AccordionDetails></Accordion>}
+      </Stack></Disclosure></Box>}
       {preview&&!editing&&<Panel><Stack className="print-preview" gap={1.2}><Typography variant="h5" component="h2">Service summary</Typography>
         <Typography>{profiles[model.vehicleId].name}, {recordMeta(model)}</Typography>
         {model.status==='draft'&&<Typography fontWeight={700}>In progress</Typography>}
@@ -623,6 +625,7 @@ function stepLabel(model:Session,row:ReturnType<typeof journeySteps>[number]){
 function StepSheet({open,model,steps,currentIndex,close,pick,review,editing}:{open:boolean;model:Session;steps:ReturnType<typeof journeySteps>;currentIndex:number;
   close:()=>void;pick:(index:number)=>void;review:()=>void;editing:boolean}){
   const [tools,setTools]=useState(false);
+  const visitName=draftTitle(model,useNeeds(model.vehicleId).data?.minder);
   const current=steps[currentIndex];
   const saved=(index:number)=>screenSaved(steps,index,model.work);
   const row=(index:number,label:string,detail?:string)=>{
@@ -684,7 +687,7 @@ function StepSheet({open,model,steps,currentIndex,close,pick,review,editing}:{op
     </Box>;
   };
   return <>
-    <Sheet name="steps" open={open} close={close} title={model.status==='finished'?'Service steps':draftTitle(model)} actions={<>
+    <Sheet name="steps" open={open} close={close} title={model.status==='finished'?'Service steps':visitName} actions={<>
       {/* Finish is the main action only once the run reaches its last screen (owner review 2026-12-12). */}
       <Button variant={currentIndex>=steps.length-1?'contained':'outlined'} onClick={review} sx={{flex:1}}>
         {editing?'Review changes':model.status==='finished'?'Review':'Review and finish'}
@@ -725,13 +728,10 @@ function StepSheet({open,model,steps,currentIndex,close,pick,review,editing}:{op
 
 /** The research steps, one tap away, for doing the job without the walkthrough. */
 function ProcedureReference({item,vehicle}:{item:Procedure;vehicle:Session['vehicleId']}){
-  return <Accordion disableGutters variant="outlined" slotProps={{transition:{unmountOnExit:true}}}>
-    <AccordionSummary expandIcon={<ExpandMore/>} sx={{minHeight:48}}>Steps and specs</AccordionSummary>
-    <AccordionDetails><Stack gap={1.5}>
-      <ProcedureSteps item={item} vehicle={vehicle}/>
-      <ProcedureDetails working item={item} vehicle={vehicle}/>
-    </Stack></AccordionDetails>
-  </Accordion>;
+  return <Disclosure title="Steps and specs"><Stack gap={1.5}>
+    <ProcedureSteps item={item} vehicle={vehicle}/>
+    <ProcedureDetails working item={item} vehicle={vehicle}/>
+  </Stack></Disclosure>;
 }
 
 /** What the last service used, which a record field can take in one tap (never filled in without the owner choosing it). */
@@ -834,13 +834,10 @@ function RecordedTask({model,data,current,mode,viewOnly,editing,photos,flush,ref
         </Box>}
         {quick?<QuickCard session={model} procedure={procedure} readOnly={viewOnly}/>:
           mode==='record'&&procedure.skill!=='Owner record'&&<ProcedureReference item={procedure} vehicle={model.vehicleId}/>}
-        {mode==='professional'&&procedure.specs.length>0&&<Accordion disableGutters variant="outlined" slotProps={{transition:{unmountOnExit:true}}}>
-          <AccordionSummary expandIcon={<ExpandMore/>} sx={{minHeight:48}}>Reference images and specs</AccordionSummary>
-          <AccordionDetails><Stack gap={1.5}>
-            <ProcedureSteps item={procedure} vehicle={model.vehicleId}/>
-            <ProcedureDetails working item={procedure} vehicle={model.vehicleId}/>
-          </Stack></AccordionDetails>
-        </Accordion>}
+        {mode==='professional'&&procedure.specs.length>0&&<Disclosure title="Reference images and specs"><Stack gap={1.5}>
+          <ProcedureSteps item={procedure} vehicle={model.vehicleId}/>
+          <ProcedureDetails working item={procedure} vehicle={model.vehicleId}/>
+        </Stack></Disclosure>}
         {mode==='record'&&!quick&&<GuideManual vehicle={model.vehicleId} item={procedure}/>}
       </>}
     <Box role="group" aria-label="Result" sx={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:1}}>

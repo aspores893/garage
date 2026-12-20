@@ -1,6 +1,7 @@
 'use client';
 import { useId } from 'react';
 import { Box, Button, ButtonBase, Typography } from '@mui/material';
+import { Check } from '@mui/icons-material';
 import { alpha } from '@mui/material/styles';
 import type { VehicleId } from '../domain/model';
 import { cornerNames, corners, type Corner } from '../domain/rotation';
@@ -9,10 +10,12 @@ import {soft} from './theme';
 type Props={
   vehicle:VehicleId; active?:Corner; onPick?:(c:Corner)=>void;
   statuses?:Partial<Record<Corner,string>>; route?:Record<Corner,Corner>|null; movement?:Corner;disabledCorners?:Corner[];
+  /** Corners marked done by tapping them (wheel off): shown filled with a tick; tapping again undoes (UI council, Theo 5). */
+  done?:Corner[];
 };
 const points:Record<Corner,readonly [number,number]>={LF:[49,67],RF:[271,67],LR:[49,164],RR:[271,164]};
 
-export function WheelMap({vehicle,active,onPick,statuses,route,movement,disabledCorners}:Props){
+export function WheelMap({vehicle,active,onPick,statuses,route,movement,disabledCorners,done}:Props){
   const marker=useId();
   const sedan=vehicle==='camry';
   const routes=route?(movement?[movement]:corners):[];
@@ -50,9 +53,10 @@ export function WheelMap({vehicle,active,onPick,statuses,route,movement,disabled
       const [x,y]=points[c], status=statuses?.[c];
       const position={position:'absolute' as const,left:x/3.2+'%',top:y/2.05+'%',transform:'translate(-50%, -50%)',width:{xs:84,sm:105},height:48,
         display:'flex',flexDirection:'column' as const,justifyContent:'center',gap:.25,px:.25,lineHeight:1.12,whiteSpace:'nowrap' as const,fontWeight:750,textAlign:'center' as const};
-      const label=<><span>{cornerNames[c]}</span>{status&&<Typography component="span" sx={{fontSize:10,lineHeight:1,fontWeight:650,whiteSpace:'normal'}}>{status}</Typography>}</>;
-      return onPick?<Button key={c} disabled={disabledCorners?.includes(c)} onClick={()=>onPick(c)} aria-label={cornerNames[c]+(status?', '+status:'')} aria-pressed={c===active}
-        variant={c===active?'contained':'outlined'} sx={{...position,bgcolor:c===active?'primary.main':'background.paper',borderColor:'primary.main',fontSize:13}}>
+      const ticked=done?.includes(c), on=c===active||!!ticked;
+      const label=<>{ticked&&<Check aria-hidden sx={{fontSize:16,mx:'auto',mb:'-2px'}}/>}<span>{cornerNames[c]}</span>{status&&<Typography component="span" sx={{fontSize:10,lineHeight:1,fontWeight:650,whiteSpace:'normal'}}>{status}</Typography>}</>;
+      return onPick?<Button key={c} disabled={disabledCorners?.includes(c)} onClick={()=>onPick(c)} aria-label={cornerNames[c]+(status?', '+status:'')} aria-pressed={done?!!ticked:c===active}
+        variant={on?'contained':'outlined'} sx={{...position,gap:0,bgcolor:on?'primary.main':'background.paper',borderColor:'primary.main',fontSize:13}}>
         {label}
       </Button>:<Box key={c} sx={{...position,backgroundColor:'background.paper',border:1,borderColor:'divider',borderRadius:1.5,fontSize:13}}>{label}</Box>;
     })}

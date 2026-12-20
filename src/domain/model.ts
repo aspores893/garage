@@ -221,6 +221,21 @@ export const photo = photoContext.extend({
 export type Photo = z.infer<typeof photo>;
 export const entryKinds = z.enum(['issue','diagnostic','replacement','inventory','expense','odometer','shopping','minder']);
 export type EntryKind = z.infer<typeof entryKinds>;
+/**
+ * A bought product's identity, kept apart from the retailer (vendor) and retailer SKU (sku): maker, model number, what
+ * it's used for and its photo (owner, 2026-12-20). `serves` names the generic requirements it satisfies: tool names as the
+ * guides list them ("Filter wrench", "Pliers") or supply keys ("diff-drain-washer"); one product can serve several, and
+ * several products can serve one. `photo` is set only by the server (the hash of the stored thumbnail). `bought` is the
+ * purchased count, history only; the item's quantity is what's on hand.
+ */
+export const product = z.object({
+  maker:z.string().trim().max(80), model:z.string().trim().max(80).optional(),
+  serves:z.array(z.string().trim().min(1).max(120)).max(12).optional(),
+  photo:z.string().regex(/^[a-f0-9]{64}$/).optional(), bought:z.number().positive().max(1e7).optional(),
+  /** The requirements this is the owner's go-to product for: the one Prepare and Inventory show (owner, 2026-12-20). */
+  primary:z.array(z.string().trim().min(1).max(120)).max(12).optional(),
+});
+export type Product = z.infer<typeof product>;
 export const entry = z.object({
   id:uuid, vehicleId, kind:entryKinds, title:z.string().trim().min(1).max(160), date:z.iso.date(),
   odometer:mileage.nullable(), notes:z.string().max(6000), state:z.string().max(40),
@@ -228,7 +243,7 @@ export const entry = z.object({
   unit:z.string().max(35), cents:z.number().int().min(0).max(1e8).nullable(), sku:z.string().max(80),
   vendor:z.string().max(120), link:z.url({protocol:/^https?$/}).or(z.literal('')), revision:z.number().int().min(0),
   stockFitment:stockFitment.optional(),
-  purchase:purchase.optional(),shared:z.literal(true).optional(),capacity:z.number().positive().max(1e7).optional(),
+  purchase:purchase.optional(),product:product.optional(),shared:z.literal(true).optional(),capacity:z.number().positive().max(1e7).optional(),
   tireSetId:uuid.optional(),recordedAt:z.iso.datetime().optional(),
   linkedSessionId:uuid.or(z.literal('')).default(''), resolutionSessionId:uuid.optional(), resolvedOn:z.iso.date().or(z.literal('')).default(''),
 });

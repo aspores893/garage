@@ -30,14 +30,16 @@ const rowSx={display:'flex',alignItems:'center',gap:1.5,width:'100%',minHeight:5
   borderBottom:1,borderColor:'divider',justifyContent:'flex-start'} as const;
 const headSx={fontSize:14,fontWeight:650,color:'text.secondary',pt:'14px',pb:'4px',px:{xs:2,sm:0}} as const;
 
-/** One tappable tool row. `trailing` replaces the chevron (Prepare's "Have it"). */
-export function ToolRow({name,detail,trailing,stockPhoto}:{name:string;stockPhoto?:string;detail?:ReactNode;trailing?:ReactNode}){
+/** One tappable tool row. `trailing` replaces the chevron (Prepare's "Have it"); `extra` sits under the photo in its sheet
+ * (the garage equipment details), and `open` replaces the sheet (an inventory item's own sheet). */
+export function ToolRow({name,detail,trailing,stockPhoto,extra,open:openOwn,products=false}:{name:string;stockPhoto?:string;detail?:ReactNode;trailing?:ReactNode;
+  extra?:(close:()=>void)=>ReactNode;open?:()=>void;products?:boolean}){
   const photoOf=useToolPhotos();
   const [open,setOpen]=useState(false);
   const photo=photoOf(name);
   return <>
     <Box sx={{...rowSx,pr:{xs:trailing?1:2,sm:0}}}>
-      <ButtonBase onClick={()=>setOpen(true)} aria-label={`${name}, ${photo?'see your photo':stockPhoto?'see photo':'add a photo'}`}
+      <ButtonBase onClick={()=>openOwn?openOwn():setOpen(true)} aria-label={extra||openOwn?name:`${name}, ${photo?'see your photo':stockPhoto?'see photo':'add a photo'}`}
         sx={{display:'flex',alignItems:'center',gap:1.5,flex:1,minWidth:0,minHeight:48,justifyContent:'flex-start',textAlign:'left',borderRadius:1}}>
         <ToolThumb photo={photo} stockPhoto={stockPhoto}/>
         <Box flex={1} minWidth={0}>
@@ -48,7 +50,7 @@ export function ToolRow({name,detail,trailing,stockPhoto}:{name:string;stockPhot
       </ButtonBase>
       {trailing}
     </Box>
-    <ToolSheet name={name} stockPhoto={stockPhoto} photo={photo} open={open} close={()=>setOpen(false)}/>
+    {!openOwn&&<ToolSheet name={name} stockPhoto={stockPhoto} photo={photo} products={products} open={open} close={()=>setOpen(false)}>{extra?.(()=>setOpen(false))}</ToolSheet>}
   </>;
 }
 
@@ -72,7 +74,8 @@ export function StepKit({tools,parts}:{tools:string[];parts:string[]}){
 }
 
 /** The tool large, with Add, Replace and Remove for the owner's photo. */
-function ToolSheet({name,photo,open,close,stockPhoto}:{name:string;stockPhoto?:string;photo?:ToolPhoto;open:boolean;close:()=>void}){
+/** `products`: the tool's own products list their photos in `children`, so an empty tool photo shows nothing. */
+function ToolSheet({name,photo,open,close,stockPhoto,products,children}:{name:string;stockPhoto?:string;photo?:ToolPhoto;products?:boolean;open:boolean;close:()=>void;children?:ReactNode}){
   const client=useQueryClient();
   const input=useRef<HTMLInputElement>(null);
   const refresh=()=>client.invalidateQueries({queryKey:['tool-photos']});
@@ -84,7 +87,7 @@ function ToolSheet({name,photo,open,close,stockPhoto}:{name:string;stockPhoto?:s
   const remove=useMutation({mutationFn:(id:string)=>request(`tools/photos/${id}`,'DELETE'),onSuccess:refresh});
   const busy=upload.isPending||remove.isPending;
   return <Sheet open={open} close={close} name="tool" title={name}
-    actions={<SheetActions>
+    actions={products&&!photo?undefined:<SheetActions>
       {photo&&<Button color="inherit" disabled={busy} onClick={()=>remove.mutate(photo.id)}>Remove photo</Button>}
       <Button variant={photo?'outlined':'contained'} startIcon={<PhotoCameraOutlined/>} disabled={busy} onClick={()=>input.current?.click()}>
         {photo?'Replace photo':'Add photo'}
@@ -97,7 +100,7 @@ function ToolSheet({name,photo,open,close,stockPhoto}:{name:string;stockPhoto?:s
     {photo?<Box component="img" src={`/api/file/${photo.id}/medium`} alt={`Your ${name.toLowerCase()}`}
       sx={{display:'block',width:'100%',maxHeight:'60vh',objectFit:'contain',borderRadius:2,bgcolor:'action.hover'}}/>:
       stockPhoto?<Box component="img" src={stockPhoto} alt={name} sx={{display:'block',width:'100%',maxHeight:'55vh',objectFit:'contain',borderRadius:2,bgcolor:'white'}}/>:
-      <Stack alignItems="center" justifyContent="center"  gap={1} sx={theme=>({height:180,borderRadius:2,color:'text.secondary',...soft('primarySoft')(theme)})}>
+      products?null:<Stack alignItems="center" justifyContent="center"  gap={1} sx={theme=>({height:180,borderRadius:2,color:'text.secondary',...soft('primarySoft')(theme)})}>
         <BuildOutlined sx={{fontSize:44}}/>
         <Typography>No photo yet</Typography>
       </Stack>}
@@ -105,5 +108,6 @@ function ToolSheet({name,photo,open,close,stockPhoto}:{name:string;stockPhoto?:s
       {busy&&<Typography role="status" variant="body2" color="text.secondary">{upload.isPending?'Saving photo…':'Removing…'}</Typography>}
     </Stack>
     <Message error={upload.error??remove.error}/>
+    {children}
   </Sheet>;
 }

@@ -9,7 +9,7 @@ import {tireInstance,tireStep} from '../domain/tire-inspection';
 import {wheelInstance,wheelPart} from '../domain/wheel-area';
 import {cornerNames} from '../domain/rotation';
 import { ApiError,formatMiles,request } from './api';
-import { ChoiceChips,Message } from './common';
+import { ChoiceChips,Disclosure,Message } from './common';
 import { Sheet,SheetActions } from './sheet';
 import { useUndo } from './snackbar';
 import { srOnly } from './theme';
@@ -308,10 +308,12 @@ function photoPlace(row:Session,photo:Photo){
   return [positionLabel(photo.position),step?.label??procedure.title].filter(Boolean).join(', ');
 }
 
-type GalleryProps={row:Session;existing:Photo[];ready:()=>Promise<boolean>;refresh:()=>Promise<unknown>;uploads?:PhotoUploads};
+/** Dashboard photos taken on the visit's date: shown first in the visit's photos, linked to the full image. */
+export type DashboardTile={id:string;miles?:number|null};
+type GalleryProps={row:Session;existing:Photo[];ready:()=>Promise<boolean>;refresh:()=>Promise<unknown>;uploads?:PhotoUploads;dashboard?:DashboardTile[]};
 
 /** One visit-wide gallery for review, finished walkthroughs and manually logged visits. */
-export function PhotoGallery({row,existing,ready,refresh,uploads:shared}:GalleryProps){
+export function PhotoGallery({row,existing,ready,refresh,uploads:shared,dashboard=[]}:GalleryProps){
   const cache=useQueryClient();
   const path=`vehicle/${row.vehicleId}/sessions/${row.id}/media`;
   const own=usePhotoUploads({row,ready,refresh});
@@ -346,7 +348,7 @@ export function PhotoGallery({row,existing,ready,refresh,uploads:shared}:Gallery
   const tile={aspectRatio:'1',borderRadius:1.5,overflow:'hidden',display:'block',width:'100%',position:'relative',bgcolor:'action.hover'} as const;
   return <Box component="section" aria-label="Service photos">
     <Stack direction="row" alignItems="center" gap={1} flexWrap="wrap">
-      <Typography component="h2" sx={{fontSize:17,fontWeight:700,mr:'auto'}}>Photos</Typography>
+      <Typography component="h2" sx={{fontSize:17,fontWeight:700,mr:'auto'}}>Photos{photos.length+dashboard.length>0&&<Box component="span" sx={{color:'text.secondary',fontWeight:600,ml:.75}}>{photos.length+dashboard.length}</Box>}</Typography>
       <Button component="label" startIcon={<PhotoLibraryOutlined/>} sx={{minHeight:48}}>
         Add photos<CaptureInput label="Add photos to service" camera={false} multiple onFiles={files=>uploads.add(files,unassignedPhoto)}/>
       </Button>
@@ -362,6 +364,14 @@ export function PhotoGallery({row,existing,ready,refresh,uploads:shared}:Gallery
     </Stack>}
     {unassigned&&photos.length>0&&!loose.length&&<Typography variant="body2" color="text.secondary">All photos assigned.</Typography>}
     <Box sx={{display:'grid',gridTemplateColumns:{xs:'repeat(3,minmax(0,1fr))',sm:'repeat(5,minmax(0,1fr))'},gap:1}}>
+      {!unassigned&&!selected&&dashboard.map(item=><Box key={item.id} component="a" href={`/api/file/${item.id}/full`} target="_blank" rel="noreferrer"
+        aria-label={['Dashboard',item.miles!=null?item.miles.toLocaleString('en-US')+' mi':''].filter(Boolean).join(', ')}
+        sx={{display:'block',alignSelf:'start',color:'text.primary',textDecoration:'none',borderRadius:1,'&:focus-visible':{outline:'2px solid',outlineColor:'primary.main'}}}>
+        <Box component="span" sx={tile}>
+          <Box component="img" src={`/api/file/${item.id}/thumb`} loading="lazy" alt="" sx={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
+        </Box>
+        <Typography component="span" sx={{display:'block',fontSize:13,lineHeight:1.3,mt:.5,fontWeight:500}}>Dashboard{item.miles!=null?`, ${item.miles.toLocaleString('en-US')} mi`:''}</Typography>
+      </Box>)}
       {shown.map(item=>{
         const picked=selected?.some(photo=>photo.id===item.id);
         const label=photoPlace(row,item);
@@ -443,10 +453,10 @@ function Assignment({row,photos,save,remove}:{row:Session;photos:Photo[];remove:
     <TextField label="Find a step or position" type="search" value={search} onChange={event=>{setSearch(event.target.value);setLocation(undefined);}}/>
     <Box>
       {!query&&photos.some(photo=>photo.task)&&choice(unassignedPhoto,'Unassigned')}
-      {groups.map(({procedure,choices})=><Box key={procedure.id} component="details"
-        open={!!query||row.tasks.length===1||destination?.task===procedure.id} sx={{borderTop:1,borderColor:'divider'}}>
-        <Typography component="summary" fontWeight={700} sx={{py:1.5,cursor:'pointer'}}>{procedure.title}</Typography>
-        {choices.map(item=>choice(item.location,item.label,item.hint))}
+      {groups.map(({procedure,choices})=><Box key={`${procedure.id}-${!!query}`} sx={{mt:'-1px'}}>
+        <Disclosure title={procedure.title} defaultOpen={!!query||row.tasks.length===1||destination?.task===procedure.id}>
+          {choices.map(item=>choice(item.location,item.label,item.hint))}
+        </Disclosure>
       </Box>)}
       {!groups.length&&<Typography>No matching steps.</Typography>}
     </Box>

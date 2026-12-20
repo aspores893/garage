@@ -1,5 +1,5 @@
 'use client';
-import { useEffect,useMemo,useState } from 'react';
+import { useEffect,useMemo,useState,type ReactNode } from 'react';
 import { QueryClient,QueryClientProvider,useQuery,useQueryClient } from '@tanstack/react-query';
 import { Alert,Box,Button,ButtonBase,IconButton,ListItemIcon,Menu,MenuItem,Stack,Typography,CssBaseline } from '@mui/material';
 import { ThemeProvider } from '@mui/material/styles';
@@ -7,7 +7,7 @@ import { ArrowBack,KeyboardArrowDown,AutoStoriesOutlined,Close,GarageOutlined,Hi
 import { profiles,type Session,type VehicleId,vehicleId } from '../domain/model';
 import { ApiError,request,type Overview } from './api';
 import { DelayedSpinner } from './common';
-import { CarOption,CarTitle,Dashboard,type Intent,type Screen } from './dashboard';
+import { CarChip,CarOption,CarTitle,Dashboard,type Intent,type Screen } from './dashboard';
 import { PlanView,type Seed } from './journey';
 import { draftTitle } from './journey-steps';
 import { needsKey } from './needs';
@@ -83,7 +83,7 @@ function App(){
       :{kind:'task',title:row?row.status==='draft'?draftTitle(row):'Service record':'',subtitle:car,back:closeSession}
     :visit?{kind:'task',title:'Visit',subtitle:car,back:()=>leave({visit:null})}
     :screen==='Service'?{kind:'task',title:'Plan',back:()=>leave(home)}
-    :screen==='Inventory'||screen==='Settings'||screen==='History'?{kind:'task',title:screen,subtitle:screen==='Inventory'?undefined:car,back:()=>leave(home)}
+    :screen==='Inventory'||screen==='Settings'||screen==='History'?{kind:'task',title:screen,carSwitch:screen!=='Inventory',back:()=>leave(home)}
     :screen==='Library'?{kind:'task',title:'Library',back:()=>leave(home)}
     :{kind:'primary',title:screen};
 
@@ -95,7 +95,7 @@ function App(){
     screen==='History'?<HistoryView initialHistorical={intent==='past'} initialFilter={intent==='issues'?'issue':'service'} key={`${selected}-${nav.stamp}`} data={data.data} open={open} refresh={refresh}
       visit={visit} openVisit={id=>{navigate({visit:id});top();}} closeVisit={()=>{leave({visit:null});top();}}
       editVisit={id=>{navigate({session:id,visit:null,job:'edit-record'});top();}}/>:
-    screen==='Inventory'?<Inventory initialTab={intent==='shopping'?'shopping':'inventory'} key={selected} data={data.data} refresh={refresh}/>:
+    screen==='Inventory'?<Inventory pick={pick} initialTab={intent==='shopping'?'shopping':'inventory'} key={selected} data={data.data} refresh={refresh}/>:
     screen==='Library'?<LibraryView showSpecs={intent==='specifications'} key={selected} id={selected} setup={data.data.setup} add={taskId=>replan({tasks:[{id:taskId}],keepDefaults:true})}/>:
     <VehicleSettings key={selected+intent} section={intent} data={data.data} refresh={refresh}/>;
 
@@ -113,7 +113,7 @@ function App(){
       </Box>}
       <Box sx={{minWidth:0}}>
         {chrome.kind==='primary'&&<PrimaryBar title={chrome.title??screen} car={selected} pick={pick} go={go}/>}
-        {(chrome.kind==='task'||chrome.kind==='focus'&&chrome.title)&&<TaskBar chrome={chrome}/>}
+        {(chrome.kind==='task'||chrome.kind==='focus'&&chrome.title)&&<TaskBar chrome={chrome} car={chrome.carSwitch?<CarChip car={selected} pick={id=>{if(id!=='both')pick(id);}}/>:null}/>}
         <Box id="main" component="main" sx={{width:'100%',maxWidth:1360,mx:'auto',px:{xs:2,sm:3.5,lg:4.5},pt:chrome.kind==='focus'?0:{xs:1.5,sm:3},
           pb:{xs:'calc(var(--garage-slot, 0px) + 32px)',md:'calc(var(--garage-slot, 0px) + 40px)'}}}>{content}</Box>
       </Box>
@@ -140,7 +140,7 @@ function PrimaryBar({title,car,pick,go}:{title:string;car:VehicleId;pick:(id:Veh
   </Stack>;
 }
 /** Task page bar: back, a short title and the car. */
-function TaskBar({chrome}:{chrome:Chrome}){
+function TaskBar({chrome,car}:{chrome:Chrome;car?:ReactNode}){
   // In focus mode the step owns the page's h1; the bar's job title is a plain label.
   const focus=chrome.kind==='focus';
   const phases=chrome.carPhases?.runs??(['before','raised','after'] as const);
@@ -159,8 +159,15 @@ function TaskBar({chrome}:{chrome:Chrome}){
         <Typography component={focus?'div':'h1'} noWrap sx={{fontSize:16,fontWeight:630,lineHeight:1.25}}>{chrome.title}</Typography>
         {chrome.subtitle&&<Typography noWrap sx={{fontSize:13,color:'text.secondary',lineHeight:1.3,mt:'3px',fontWeight:450}}>{chrome.subtitle}</Typography>}
       </Box>}
-      {chrome.counter&&<Typography sx={{fontSize:14,fontWeight:550,color:'text.secondary',fontVariantNumeric:'tabular-nums',flexShrink:0,pr:.25}}>{chrome.counter}</Typography>}
-      <ChromeActionsSlot/>
+      {/* A visit's count sits under its actions (Save and quit), level with the car's state (UI council, Theo 1). */}
+      {chrome.openSteps&&chrome.counter?<Stack alignItems="flex-end" sx={{flexShrink:0,alignSelf:'stretch',justifyContent:'center'}}>
+        <ChromeActionsSlot/>
+        <Typography sx={{fontSize:13,fontWeight:550,color:'text.secondary',fontVariantNumeric:'tabular-nums',pr:1.5,mt:'-4px'}}>{chrome.counter}</Typography>
+      </Stack>:<>
+        {chrome.counter&&<Typography sx={{fontSize:14,fontWeight:550,color:'text.secondary',fontVariantNumeric:'tabular-nums',flexShrink:0,pr:.25}}>{chrome.counter}</Typography>}
+        {car}
+        <ChromeActionsSlot/>
+      </>}
     </Stack>
     {activePhase>=0&&phases.length>1&&<Stack aria-hidden direction="row" gap={.5} sx={{px:{xs:2,sm:4,lg:5},pb:.75}}>
       {phases.map((phase,index)=><Box key={index} sx={{height:3,flex:1,borderRadius:1,

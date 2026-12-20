@@ -315,7 +315,8 @@ test('Camry coolant keeps its Hybrid instructions and orders related photos with
   // Both 2021 Camry Hybrid videos (Only Smith Stuff, camry-coolant-2) show a spring clamp on the EGR hose.
   assert.match(covering('camry:engine-coolant','egr-hose').instruction,/spring clamp/);
   const order=engine.flatMap(step=>step.guide.from??[step.key]);
-  assert(order.indexOf('lower-car')<order.indexOf('egr-hose'));
+  // Fills and the bleed happen on four stands, level; the car comes down only for the cold reading (owner, 2026-12-19).
+  assert(order.indexOf('caps-on')<order.indexOf('lower-car')&&order.indexOf('lower-car')<order.indexOf('check-level'));
   assert.match(covering('camry:engine-coolant','fill').instruction,/When coolant runs out of the EGR pipe, plug the funnel with its stopper. Push the hose back on/);
   assert(order.indexOf('fill')<order.indexOf('bleed')&&order.indexOf('bleed')<order.indexOf('caps-on'),'the caps go on after the bleed');
   assert(!engine.some(step=>/pressure/i.test(step.label)),'no pressure test');
@@ -344,19 +345,21 @@ test('the CR-V coolant guide is the radiator drain-and-fill from the owner video
   assert.equal(guided.tasks['crv:engine-coolant'],undefined);
   assert.match((partial as {modeReason?:string}).modeReason??'',/Minder 5/);
   assert.equal(partial.mode,'guided');
-  assert.equal(partial.lift,null);
+  // On four stands, level, from the drain through the leak check (owner, 2026-12-19).
+  assert.equal(partial.lift,'all');
   assert.equal(guided.tasks['camry:coolant-drain-fill'],undefined);
-  assert.deepEqual(partial.steps.map(step=>step.key),['drain-radiator','fill-to-max','check-leaks']);
+  assert.deepEqual(partial.steps.map(step=>step.key),['raise-support','drain-radiator','fill-to-max','check-leaks','lower-car','final-cold-check']);
   assert.deepEqual(partial.steps.flatMap(step=>step.guide.from??[step.key]),[
-    'locate-drain','open-tank','drain-radiator','fill-to-max','bleed-air','check-leaks','final-cold-check',
+    'raise-support','locate-drain','open-tank','drain-radiator','fill-to-max','bleed-air','check-leaks','lower-car','final-cold-check',
   ]);
-  assert(partial.steps.every(step=>!step.support&&step.measures.length===0));
+  assert(partial.steps.every(step=>!!step.support===['raise-support','lower-car'].includes(step.key)&&step.measures.length===0));
+  assert.doesNotMatch(JSON.stringify(partial.steps.map(step=>step.instruction)),/If you rais/);
   assert(!partial.record.some(field=>field.kind==='number'));
   assert.doesNotMatch(JSON.stringify(partial.steps.map(step=>step.instruction)),/block drain|6\.2|6\.3|80 N|new washer/);
   assert.match(covering('crv:coolant-drain-fill','drain-radiator').instruction,/leaving the tank and hoses installed/);
   assert.match(covering('crv:coolant-drain-fill','bleed-air').instruction,/loosely install.*A\/C off.*comes on, stops, and comes on again/);
-  assert.equal(partial.steps[0].guide.views?.[0].id,'provided-crv-coolant-window');
-  assert(partial.steps[0].guide.refs.includes('PV1103'),'Honda undertray window figure');
+  assert.equal(partial.steps[1].guide.views?.[0].id,'provided-crv-coolant-window');
+  assert(partial.steps[1].guide.refs.includes('PV1103'),'Honda undertray window figure');
   assert(partial.steps.at(-1)?.guide.refs.includes('PV1104'),'Honda MIN/MAX figure');
   assert(partial.steps.every(step=>!step.guide.refs.includes('PV1102')));
 });

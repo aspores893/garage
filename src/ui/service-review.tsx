@@ -3,15 +3,15 @@ import {ServiceStock} from './service-stock';
 import {useMutation} from '@tanstack/react-query';
 import {request} from './api';
 import {useState,type ReactNode} from 'react';
-import {Add,EditOutlined,ExpandMore} from '@mui/icons-material';
-import {Box,Button,ButtonBase,Checkbox,FormControlLabel,Stack,TextField,Typography} from '@mui/material';
+import { Add,EditOutlined } from '@mui/icons-material';
+import { Box,Button,ButtonBase,Checkbox,FormControlLabel,Stack,TextField,Typography } from '@mui/material';
 import {emptyResult,entry,type Entry,type Photo,type Session,type Work} from '../domain/model';
 import {tireInstance,missingTireChecks,tireStep,tireSurfaces} from '../domain/tire-inspection';
 import {wheelInstance,missingWheelObservations,wheelPart,wheelParts} from '../domain/wheel-area';
 import {decisionFor} from '../domain/job-decisions';
 import {walkthroughSteps,markableDone,observationStep} from '../domain/walkthrough';
 import {positionLabel} from '../domain/labels';
-import {Message,DateBox,FindingChip,ReadingField} from './common';
+import {Message,DateBox,Disclosure,FindingChip,ReadingField} from './common';
 import {journeySteps,modeOf} from './journey-steps';
 import {shortDate} from './needs';
 import {taskValues} from './record-summary';
@@ -19,14 +19,9 @@ import {undocumentedCheck} from '../server/report-rows';
 import {PhotoPanel,PhotoGallery,type PhotoUploads} from './photos';
 import type {Overview} from './api';
 
+/** One review group as the app's chevron row (UI council M8); stacked groups share their dividers. */
 function ReviewGroup({label,count,children}:{label:string;count?:number;children:ReactNode}){
-  return <Box component="details" sx={{borderBottom:1,borderColor:'divider','&[open] > summary svg':{transform:'rotate(180deg)'}}}>
-    <Box component="summary" sx={{display:'flex',alignItems:'center',gap:1,minHeight:52,cursor:'pointer',listStyle:'none','&::-webkit-details-marker':{display:'none'}}}>
-      <Typography fontWeight={650} flex={1}>{label}</Typography>
-      <Typography color="text.secondary">{count}</Typography><ExpandMore color="action"/>
-    </Box>
-    <Box sx={{pb:1.5}}>{children}</Box>
-  </Box>;
+  return <Box sx={{mt:'-1px'}}><Disclosure title={label} count={count}>{children}</Disclosure></Box>;
 }
 
 type FollowUp={component:string;position:string;notes:string};

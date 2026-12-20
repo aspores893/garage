@@ -1,8 +1,8 @@
 'use client';
-import { useEffect,useMemo,useState,type ReactNode } from 'react';
+import { Fragment,useEffect,useMemo,useState,type ReactNode } from 'react';
 import { useMutation } from '@tanstack/react-query';
-import { Add,CheckCircle,ChevronRight,Close,EditNoteOutlined,ExpandMore,OpenInNew,PhotoCameraOutlined,RadioButtonUnchecked,Search } from '@mui/icons-material';
-import { Accordion,AccordionDetails,AccordionSummary,Autocomplete,Box,Button,ButtonBase,Dialog,DialogActions,DialogContent,DialogTitle,IconButton,InputAdornment,MenuItem,Stack,TextField,Typography,useMediaQuery } from '@mui/material';
+import { Add,CheckCircle,ChevronRight,Close,EditNoteOutlined,OpenInNew,PhotoCameraOutlined,RadioButtonUnchecked,Search } from '@mui/icons-material';
+import { Autocomplete,Box,Button,ButtonBase,Dialog,DialogActions,DialogContent,DialogTitle,IconButton,InputAdornment,MenuItem,Stack,TextField,Typography,useMediaQuery } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { catalog,customProcedure,pickable } from '../content/catalog';
 import { sources } from '../content/sources';
@@ -11,7 +11,7 @@ import { SourceRow } from './manual-page';
 import { fieldGuide } from '../content/field-guide';
 import { localDate,servicePhotoStep,type Photo,type Procedure,type Session,type VehicleId,work } from '../domain/model';
 import { type Overview,request } from './api';
-import { DateBox,Empty,LinkRow,Message,ReadingField } from './common';
+import { chipFade,DateBox,Disclosure,Empty,LinkRow,Message,ReadingField } from './common';
 import { CaptureInput } from './photos';
 import { Sheet,SheetActions } from './sheet';
 import { soft } from './theme';
@@ -39,9 +39,7 @@ export function ProcedureDetails({item,vehicle,working=false,includeSpecs=true}:
   const hasPrep=item.prep.length+item.tools.length+item.supplies.length>0;
   return <Stack gap={1.4}>
     {!working&&description&&!guide.cues&&<Typography>{item.description}</Typography>}
-    {hasPrep&&(working?prep:<Box component="details" sx={{'& summary':{minHeight:48,py:1.25,fontWeight:700,cursor:'pointer'}}}>
-      <summary>Before you start</summary>{prep}
-    </Box>)}
+    {hasPrep&&(working?prep:<Disclosure title="Before you start">{prep}</Disclosure>)}
     {!working&&<ProcedureSteps item={item} vehicle={vehicle}/>}
     {!working&&guide.cues&&!stepConditions&&<Box>
       <Typography variant="body2">{guide.cues[0]}</Typography>
@@ -53,7 +51,7 @@ export function ProcedureDetails({item,vehicle,working=false,includeSpecs=true}:
     <Typography variant="body2"><strong>When to stop </strong>{item.stop}</Typography>
     {item.final!=='Record what you observed, any inaccessible areas, and the follow-up you plan.'&&<Typography variant="body2"><strong>Final check </strong>{item.final}</Typography>}
     {item.disposal!=='No consumables expected.'&&<Typography variant="body2"><strong>Disposal </strong>{item.disposal}</Typography>}
-    {!!item.sources.length&&<Box component="details" sx={{'& summary':{py:1,cursor:'pointer'}}}><summary>Manuals</summary>{item.sources.map(key=><Typography key={key} component="a" display="block" href={sources[key].url} target="_blank" rel="noreferrer" color="primary.main" variant="body2">{sources[key].title}</Typography>)}</Box>}
+    {!!item.sources.length&&<Disclosure title="Manuals" count={item.sources.length}>{item.sources.map(key=><Typography key={key} component="a" display="block" href={sources[key].url} target="_blank" rel="noreferrer" color="primary.main" variant="body2">{sources[key].title}</Typography>)}</Disclosure>}
   </Stack>;
 }
 /** Search the vehicle's task catalog; Enter on text with no match adds it as the owner's own task. */
@@ -172,9 +170,7 @@ function LogWork({data,refresh,done}:{data:Overview;refresh:()=>Promise<unknown>
     </Stack>}
     {(noting||notes)&&<TextField label="Note" multiline minRows={2} autoFocus={noting&&!notes} value={notes} onChange={event=>setNotes(event.target.value)}
       slotProps={{htmlInput:{maxLength:10000}}} sx={{mt:1.5}} fullWidth/>}
-    {has('rotate')&&<Accordion disableGutters variant="outlined" sx={{mt:1.5}}>
-      <AccordionSummary expandIcon={<ExpandMore/>}>Tire positions</AccordionSummary>
-      <AccordionDetails><Stack gap={1.25}>
+    {has('rotate')&&<Box sx={{mt:1.5}}><Disclosure title="Tire positions"><Stack gap={1.25}>
         <Button variant={documentMoves?'contained':'outlined'} aria-pressed={documentMoves} sx={{alignSelf:'start'}} onClick={()=>setDocumentMoves(!documentMoves)}>Enter tire moves</Button>
         {documentMoves&&<>
           <Typography variant="body2" color="text.secondary">Enter where each tire went, from the receipt or your notes. Without them, the tires start a new history.</Typography>
@@ -185,8 +181,7 @@ function LogWork({data,refresh,done}:{data:Overview;refresh:()=>Promise<unknown>
           </TextField>)}
           <TextField label="Source (receipt or notes)" required value={moveReference} onChange={event=>setMoveReference(event.target.value)} slotProps={{htmlInput:{maxLength:500}}}/>
         </>}
-      </Stack></AccordionDetails>
-    </Accordion>}
+      </Stack></Disclosure></Box>}
     <Message error={create.error}/>
     <SheetActions><Button variant="contained" size="large" sx={{flex:1}} disabled={!tasks.length||!date||create.isPending||tireMove!==null&&!tireMove.success} onClick={()=>create.mutate()}>
       {tasks.length?`Save ${tasks.length} ${tasks.length===1?'task':'tasks'}`:'Save'}
@@ -204,7 +199,14 @@ export function GuideDialog({vehicle,item,close,action}:{vehicle:VehicleId;item:
         {action&&<Button variant="contained" startIcon={<Add/>} onClick={()=>{action.run(item);close();}}>{action.label}</Button>}</DialogActions></>}
   </Dialog>;
 }
-const libraryChips=[['all','All'],['Cabin','Cabin'],['Under hood','Under hood'],['Wheels','Wheels'],['Underbody','Underbody'],['Finalize','Final checks'],['specs','Specifications']] as const;
+// The Plan's area names and order (UI council M5/M6).
+const libraryChips=[['all','All'],['Under hood','Under the hood'],['Wheels','Wheels and brakes'],['Underbody','Underbody'],['Cabin','Cabin'],['Finalize','Finish'],['specs','Specifications']] as const;
+const areaLabel=Object.fromEntries(libraryChips) as Record<string,string>;
+const chipRank=(category:string)=>{const index=libraryChips.findIndex(([key])=>key===category);return index<0?libraryChips.length:index;};
+/** The CR-V's non-guided "Replace engine coolant" twin: hidden from the list only; records that use it still read. */
+const libraryHidden:Record<VehicleId,string[]>={camry:[],crv:['engine-coolant']};
+/** Within an area: the frequent jobs (oil change, tire rotation), then other service work, then inspections and checks. */
+const routineRank=(item:Procedure)=>['oil-filter','rotate'].includes(item.id)?0:item.action==='inspect'?2:1;
 export function LibraryView({id,showSpecs=false,add,setup}:{id:VehicleId;showSpecs?:boolean;add?:(taskId:string)=>void;setup?:InstalledSetup|null}){
   const [quick,setQuick]=useState(false);
   const [query,setQuery]=useState('');
@@ -214,35 +216,40 @@ export function LibraryView({id,showSpecs=false,add,setup}:{id:VehicleId;showSpe
   const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const procedures=pickable(id).filter(item=>{
     const text=[item.title,item.description,item.action,...item.specs.map(spec=>spec.text)].join(' ').toLowerCase();
-    return (scope==='all'||specs||scope===item.category)&&(!specs||item.specs.length>0)&&terms.every(term=>text.includes(term));
-  });
+    return !libraryHidden[id].includes(item.id)&&(scope==='all'||specs||scope===item.category)&&(!specs||item.specs.length>0)&&terms.every(term=>text.includes(term));
+  }).sort((a,b)=>chipRank(a.category)-chipRank(b.category)||routineRank(a)-routineRank(b)||a.title.localeCompare(b.title));
+  const grouped=scope==='all';
   return <>
     <LinkRow title="Quick reference" detail="Torque, fluids and tire pressure" onClick={()=>setQuick(true)}/>
     <QuickReferenceSheet open={quick} close={()=>setQuick(false)} vehicle={id} setup={setup}/>
     <Box sx={{height:12}}/>
     <TextField label={specs?'Search specifications':'Search guides'} value={query} onChange={e=>setQuery(e.target.value)} fullWidth
       slotProps={{input:{startAdornment:<InputAdornment position="start"><Search/></InputAdornment>}}}/>
-    <Stack direction="row" gap={1} role="group" aria-label="Category" sx={{overflowX:'auto',mx:{xs:-2,sm:0},px:{xs:2,sm:0},py:1.25,scrollbarWidth:'none'}}>
+    <Stack direction="row" gap={1} role="group" aria-label="Category" sx={{overflowX:'auto',mx:{xs:-2,sm:0},px:{xs:2,sm:0},py:1.25,scrollbarWidth:'none',...chipFade}}>
       {libraryChips.map(([key,label])=>{const on=scope===key;return <ButtonBase key={key} aria-pressed={on} onClick={()=>setScope(key)}
         sx={theme=>({height:40,px:2,borderRadius:'20px',flex:'none',fontSize:15,fontWeight:on?650:550,border:1,
           borderColor:on?'transparent':'divider',...(on?soft('primarySoft')(theme):{bgcolor:'background.paper'}),color:'text.primary'})}>{label}</ButtonBase>;})}
     </Stack>
     {!procedures.length&&<Empty title="No matches" action={<Button onClick={()=>{setQuery('');setScope('all');}}>Clear filters</Button>}/>}
-    {procedures.map(item=>specs?<Box component="section" key={item.id} sx={{py:1.5,borderBottom:1,borderColor:'divider'}}>
+    {procedures.map((item,index)=>specs?<Box component="section" key={item.id} sx={{py:1.5,borderBottom:1,borderColor:'divider'}}>
       <Typography component="h2" sx={{fontSize:17,fontWeight:650}}>{item.title}</Typography>
       <Box component="ul" sx={{pl:2.3,my:.8}}>{item.specs.map(spec=><li key={spec.text}><Typography variant="body2">{spec.text}</Typography></li>)}</Box>
       <Stack direction="row" gap={1} flexWrap="wrap" alignItems="center">
         {[...new Set(item.specs.map(spec=>spec.source))].map(source=><Typography component="a" variant="caption" color="primary.main" key={source} href={sources[source].url} target="_blank" rel="noreferrer">{sources[source].title}</Typography>)}
         <Button size="small" onClick={()=>setGuide(item)} sx={{ml:'auto'}}>Guide</Button>
       </Stack>
-    </Box>:<ButtonBase key={item.id} onClick={()=>setGuide(item)} sx={{width:'100%',minHeight:56,justifyContent:'flex-start',textAlign:'left',gap:1,py:1,borderBottom:1,borderColor:'divider'}}>
-      {/* The title alone: skill level and minutes repeated on every row were noise (audit 2026-12-14). */}
-      <Typography sx={{flex:1,minWidth:0,fontSize:16,fontWeight:600}}>{item.title}</Typography>
-      <ChevronRight sx={{color:'text.secondary'}}/>
-    </ButtonBase>)}
-    <Box component="details" mt={2} sx={{'& summary':{py:1,cursor:'pointer',fontWeight:700}}}><summary>Manuals and service information</summary>
+    </Box>:<Fragment key={item.id}>
+      {grouped&&item.category!==procedures[index-1]?.category&&<Typography component="h2" sx={{fontSize:14,fontWeight:700,color:'text.secondary',
+        pt:index?2.5:1,pb:1,mx:{xs:-2,sm:0},px:{xs:2,sm:0},borderBottom:1,borderColor:'divider'}}>{areaLabel[item.category]??item.category}</Typography>}
+      <ButtonBase onClick={()=>setGuide(item)} sx={{width:'100%',minHeight:56,justifyContent:'flex-start',textAlign:'left',gap:1,py:1,borderBottom:1,borderColor:'divider'}}>
+        {/* The title alone: skill level and minutes repeated on every row were noise (audit 2026-12-14). */}
+        <Typography sx={{flex:1,minWidth:0,fontSize:16,fontWeight:600}}>{item.title}</Typography>
+        <ChevronRight sx={{color:'text.secondary'}}/>
+      </ButtonBase>
+    </Fragment>)}
+    <Box mt={2}><Disclosure title="Manuals and service information">
       {Object.values(sources).filter(item=>id==='camry'?!/Honda/.test(item.publisher):/Honda/.test(item.publisher)).map(item=><Typography key={item.url} component="a" href={item.url} target="_blank" rel="noreferrer" color="primary.main" variant="body2" sx={{display:'flex',alignItems:'center',minHeight:48}}>{item.title}</Typography>)}
-    </Box>
+    </Disclosure></Box>
     <GuideDialog vehicle={id} item={guide} close={()=>setGuide(null)} action={add?{label:'Add to service',run:item=>add(item.id)}:undefined}/>
   </>;
 }

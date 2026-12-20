@@ -24,7 +24,6 @@ Researched 2026-12-07. Evidence tags: **[img]** means I rendered and read the fo
 | S16 | Jotform Multi-Point Vehicle Inspection template, https://www.jotform.com/form-templates/preview/233453696839977/classic | [vendor] template text |
 | S17 | Toyota 160-point CPO check sheet, https://hub.toyota.com/wp-content/uploads/160-point-inspection-checksheet-2019.pdf | [snippet] (503 on fetch) |
 | S18 | WCAG 2.2 SC 1.4.1 Use of Color, https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html | standard |
-
 Gaps: I found no public image of a real Toyota or Honda dealer *customer* MPI sheet, and no screenshot of the customer view from Xtime, CDK, myKaarma, AutoVitals, Bolt On, Mitchell 1, Tekmetric or Shopmonkey. Their help centers either returned 403 or contained only feature text. The dealer MPI conventions below come from the Honda CPO form (S1), the GM-style MPI (S2, S16) and dealer descriptions (S5, S6). These all agree with each other.
 
 ## 1. Page structure and section order

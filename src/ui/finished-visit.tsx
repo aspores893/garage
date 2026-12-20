@@ -1,20 +1,34 @@
 import {UsedStock} from './service-stock';
 import {serviceNotes} from '../domain/job-decisions';
-import { CheckCircleOutline } from '@mui/icons-material';
-import { Box,Button,Stack,Typography } from '@mui/material';
+import { Check,WarningAmberRounded } from '@mui/icons-material';
+import { Box,Stack,Typography } from '@mui/material';
 import { conditions,type Photo,type Session } from '../domain/model';
 import { visitSummary } from '../server/report-rows';
-import { FindingChip } from './common';
+import { Disclosure,FindingChip } from './common';
 import { soft } from './theme';
 import { miles,shortDate,shortReason,useNeeds } from './needs';
 import { PhotoGallery } from './photos';
-import {DashboardPhotos,RemoveVisit,VisitPdf} from './visit-actions';
+import {RecordMenu,VisitPdf,dashboardFor} from './visit-actions';
 import type {Overview} from './api';
 import type {ReportItem} from '../domain/model';
 
-const findingOrder=['green','yellow','red','gray'] as const;
 const findingColor={green:'success.main',yellow:'warning.main',red:'error.main',gray:'text.secondary'} as const;
-const heading={fontSize:16,fontWeight:700} as const;
+const section={fontSize:15,fontWeight:650,color:'text.secondary'} as const;
+type Corner=ReturnType<typeof visitSummary>['corners'][number];
+/** "33 psi front, 30 psi rear" when each axle's pair agrees, else each corner. */
+function pressures(corners:Corner[],key:'after'|'psi'){
+  const value=(position:string)=>corners.find(corner=>corner.position===position)?.[key]??null;
+  const axle=(left:string,right:string,name:string)=>{
+    const a=value(left),b=value(right);
+    if(a===null&&b===null)return [];
+    return a===b?[`${a} psi ${name}`]:[a!==null?`${a} psi ${left.toLowerCase()}`:'',b!==null?`${b} psi ${right.toLowerCase()}`:''].filter(Boolean);
+  };
+  return [...axle('Left front','Right front','front'),...axle('Left rear','Right rear','rear')].join(', ');
+}
+/** A corner nobody looked at: no condition, tread, pad or other result, at most a pressure. */
+const unseen=(corner:Corner)=>corner.tone==='gray'&&(!corner.tread||corner.tread==='Not measured')&&(!corner.pad||corner.pad==='Not measured')&&!corner.extra.length;
+/** The record's own status words, without "still due" (the section says it). */
+const dueStatus=(status:string)=>status.replace(/, still due$/,'');
 const rule={borderTop:1,borderColor:'divider'} as const;
 
 function VisitPhoto({photo,label}:{photo:Photo;label:string}){
@@ -31,23 +45,28 @@ export function FinishedVisit({data,close,session,photos,report,openRecord,editR
   const needs=useNeeds(session.vehicleId);
   const next=(needs.data?.items??[]).filter(item=>item.lastPerformed?.sessionId===session.id&&item.category!=='condition'&&(item.due.miles!==null||item.due.date!==null))
     .sort((a,b)=>(a.due.miles??Infinity)-(b.due.miles??Infinity));
+  // CR-V: the Minder shown after this visit, when it is the newest service (round 4 frame C4).
+  const newest=!data.sessions.some(row=>row.id!==session.id&&row.status==='finished'&&row.work.date>session.work.date);
+  // The code still left (owner, 2026-12-20): the entered code minus the jobs finished since, never derived from mileage.
+  const left=needs.data?.minder;
+  const minder=newest&&left?.rawCode&&left.observedOn>=session.work.date?left:null;
+  // Corners nobody looked at collapse into one line under the tire check (council M1); pressures set stay in it.
+  const quiet=visit.corners.length>0&&visit.corners.every(unseen);
+  const set=quiet?pressures(visit.corners,'after'):'',read=quiet&&!set?pressures(visit.corners,'psi'):'';
+  const tireLine=['Tires not inspected.',set&&`Pressure set to ${set}.`,read&&`Pressure ${read}.`].filter(Boolean).join(' ');
+  const warn=visit.counts.red+visit.counts.yellow;
+  const chip={display:'inline-flex',alignItems:'center',gap:.5,px:1.25,py:.6,borderRadius:99,fontSize:14,fontWeight:650} as const;
   return <Stack gap={2.5} sx={{maxWidth:760,mx:'auto',width:'100%'}}>
     <VisitPdf report={report} session={session} refresh={refresh}/>
-    <Button variant="outlined" onClick={editRecord} sx={{alignSelf:'start'}}>Edit service record</Button>
-    <UsedStock session={session}/>
-    <DashboardPhotos data={data} session={session}/>
-    <PhotoGallery row={session} existing={photos} ready={async()=>true} refresh={refresh}/>
-    {(visit.notApplicable>0||findingOrder.some(tone=>visit.counts[tone]>0))&&<Box component="ul" aria-label="Inspection results"
-      sx={{display:'flex',flexWrap:'wrap',gap:.75,m:0,p:0,listStyle:'none'}}>
-      {findingOrder.filter(tone=>visit.counts[tone]>0).map(tone=><Box component="li" key={tone}
-        sx={theme=>({px:1,py:.6,borderRadius:1.25,fontSize:14,fontWeight:650,
-          color:findingColor[tone],bgcolor:'action.hover',...(tone!=='gray'?soft(tone==='green'?'primarySoft':tone==='yellow'?'warnSoft':'errorSoft')(theme):{})})}>
-        {visit.counts[tone]} {conditions[tone].label}
-      </Box>)}
-      {visit.notApplicable>0&&<Typography component="li" variant="body2" color="text.secondary" sx={{px:1,py:.6}}>{visit.notApplicable} Not applicable</Typography>}
+    <RecordMenu session={session} edit={editRecord} view={openRecord} close={close}/>
+    {(visit.done.length>0||visit.deferred.length>0||warn>0)&&<Box component="ul" aria-label="Summary" sx={{display:'flex',flexWrap:'wrap',gap:.75,m:0,p:0,listStyle:'none'}}>
+      {visit.done.length>0&&<Box component="li" sx={theme=>({...chip,color:'primary.main',...soft('primarySoft')(theme)})}><Check sx={{fontSize:18}} aria-hidden/>{visit.done.length} done</Box>}
+      {visit.deferred.length>0&&<Box component="li" sx={theme=>({...chip,color:'warning.main',...soft('warnSoft')(theme)})}><WarningAmberRounded sx={{fontSize:18}} aria-hidden/>{visit.deferred.length} still due</Box>}
+      {(['red','yellow'] as const).filter(tone=>visit.counts[tone]>0).map(tone=><Box component="li" key={tone}
+        sx={theme=>({...chip,color:findingColor[tone],...soft(tone==='yellow'?'warnSoft':'errorSoft')(theme)})}>{visit.counts[tone]} {conditions[tone].label}</Box>)}
     </Box>}
     {visit.findings.length>0&&<Box component="section" aria-label="Findings">
-      <Typography component="h2" sx={{...heading,mb:.75}}>Findings</Typography>
+      <Typography component="h2" sx={{...section,mb:.5}}>Findings</Typography>
       {visit.findings.map((finding,i)=><Stack direction="row" key={i} gap={1.25} sx={{...rule,py:1.25}}>
         {finding.photos[0]&&<VisitPhoto photo={finding.photos[0]} label={`Photo 1, ${finding.title}`}/>}
         <Stack gap={.75} flex={1} minWidth={0}>
@@ -64,8 +83,23 @@ export function FinishedVisit({data,close,session,photos,report,openRecord,editR
         </Stack>
       </Stack>)}
     </Box>}
-    {visit.corners.length>0&&<Box component="section" aria-label="Tires and brakes">
-      <Typography component="h2" sx={{...heading,mb:.75}}>Tires and brakes</Typography>
+    {visit.done.length>0&&<Box component="section" aria-label="Done">
+      <Typography component="h2" sx={{...section,mb:.5}}>Done</Typography>
+      {visit.done.map(({id,title,details},i)=><Box key={id} sx={{...(i?rule:{}),py:1.1}}>
+        <Typography fontWeight={650}>{title}</Typography>
+        {details.map((text,j)=><Typography key={j} variant="body2" color="text.secondary">{text}</Typography>)}
+      </Box>)}
+    </Box>}
+    {visit.deferred.length>0&&<Box component="section" aria-label="Still due">
+      <Typography component="h2" sx={{...section,mb:.5}}>Still due</Typography>
+      {visit.deferred.map(({id,title,detail,status},i)=><Box key={id} sx={{...(i?rule:{}),py:1.1}}>
+        <Typography fontWeight={650}>{title}</Typography>
+        <Typography variant="body2" color="text.secondary">{quiet&&id==='tires'?tireLine:dueStatus(status)}</Typography>
+        {detail&&<Typography variant="body2" sx={{whiteSpace:'pre-wrap'}}>{detail}</Typography>}
+      </Box>)}
+    </Box>}
+    {visit.corners.length>0&&!(quiet&&visit.deferred.some(item=>item.id==='tires'))&&<Box component="section" aria-label="Tires and brakes">
+      <Typography component="h2" sx={{...section,mb:.75}}>Tires and brakes</Typography>
       {visit.corners.some(corner=>corner.tread&&corner.tread!=='Not measured')&&
         <Typography variant="body2" color="text.secondary" sx={{mb:1}}>Tread is listed inner, center, outer.</Typography>}
       <Box sx={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:1}}>
@@ -86,53 +120,39 @@ export function FinishedVisit({data,close,session,photos,report,openRecord,editR
         </Stack>)}
       </Box>
     </Box>}
-    {visit.checks.length>0&&<Box component="details">
-      <Typography component="summary" sx={{...heading,minHeight:48,py:1.25,cursor:'pointer'}}>Inspection details</Typography>
-      {visit.checks.map(({title,detail,status},i)=><Box key={i} sx={{...rule,py:1}}>
+    {visit.checks.length>0&&<Disclosure title="Inspection details" count={visit.checks.length}>
+      {visit.checks.map(({title,detail,status},i)=><Box key={i} sx={{...(i?rule:{}),py:1}}>
         <Typography fontWeight={650}>{title}</Typography>
         {status&&<Typography variant="body2" color={status==='na'?'text.secondary':findingColor[status]}>
           {conditions[status].label}
         </Typography>}
         {detail&&<Typography variant="body2" color="text.secondary">{detail}</Typography>}
       </Box>)}
-    </Box>}
-    {visit.done.length>0&&<Box component="section" aria-label="Done">
-      <Typography component="h2" sx={{...heading,mb:.75}}>Done</Typography>
-      {visit.done.map(({id,title,details})=><Stack key={id} direction="row" alignItems="start" gap={1.25} sx={{...rule,py:1.1}}>
-        <CheckCircleOutline aria-hidden sx={{color:'success.main',fontSize:21,mt:.15}}/>
-        <Box><Typography fontWeight={650}>{title}</Typography>
-          {details.map((text,i)=><Typography key={i} variant="body2" color="text.secondary">{text}</Typography>)}
-        </Box>
-      </Stack>)}
-    </Box>}
-    {visit.deferred.length>0&&<Box component="section" aria-label="Still due">
-      <Typography component="h2" sx={{...heading,mb:.75}}>Still due</Typography>
-      {visit.deferred.map(({id,title,detail,status})=><Box key={id} sx={{...rule,py:1.1}}>
-        <Typography fontWeight={650}>{title}</Typography>
-        <Typography variant="body2" color="text.secondary">{status}</Typography>
-        {detail&&<Typography variant="body2" sx={{whiteSpace:'pre-wrap'}}>{detail}</Typography>}
-      </Box>)}
-    </Box>}
+    </Disclosure>}
     {visit.other.length>0&&<Box>
-      <Typography component="h2" sx={{...heading,mb:.75}}>Other observations</Typography>
-      {visit.other.map(({title,note,next},i)=><Box key={i} sx={{...rule,py:1}}>
+      <Typography component="h2" sx={{...section,mb:.5}}>Other observations</Typography>
+      {visit.other.map(({title,note,next},i)=><Box key={i} sx={{...(i?rule:{}),py:1}}>
         <Typography fontWeight={650}>{title}</Typography>
         {note&&<Typography variant="body2" sx={{whiteSpace:'pre-wrap'}}>{note}</Typography>}
         {next&&<Typography variant="body2" fontWeight={650} sx={{whiteSpace:'pre-wrap'}}>{next}</Typography>}
       </Box>)}
     </Box>}
+    <UsedStock session={session}/>
+    <PhotoGallery row={session} existing={photos} ready={async()=>true} refresh={refresh} dashboard={dashboardFor(data,session)}/>
     {notes.length>0&&<Box>
-      <Typography component="h2" sx={heading}>Notes</Typography>
+      <Typography component="h2" sx={{...section,mb:.5}}>Notes</Typography>
       <Typography sx={{whiteSpace:'pre-wrap'}}>{notes.join('\n')}</Typography>
     </Box>}
-    {next.length>0&&<Box component="section" aria-label="Next due">
-      <Typography component="h2" sx={{...heading,mb:.75}}>Next due</Typography>
-      {next.map(item=><Stack key={item.requirementKey} direction="row" alignItems="baseline" gap={2} sx={{...rule,py:1.1}}>
+    {(next.length>0||minder)&&<Box component="section" aria-label="Next due">
+      <Typography component="h2" sx={{...section,mb:.5}}>Next due</Typography>
+      {minder&&<Stack direction="row" alignItems="baseline" gap={2} sx={{py:1.1}}>
+        <Typography fontWeight={650} sx={{flex:1,minWidth:0}}>Minder {minder.rawCode}</Typography>
+        {minder.oilLifePct!=null&&<Typography color="text.secondary">oil life {minder.oilLifePct}%</Typography>}
+      </Stack>}
+      {next.map((item,i)=><Stack key={item.requirementKey} direction="row" alignItems="baseline" gap={2} sx={{...(i||minder?rule:{}),py:1.1}}>
         <Typography fontWeight={650} sx={{flex:1,minWidth:0}}>{item.title}</Typography>
         <Typography color="text.secondary" sx={{textAlign:'right'}}>{item.due.miles!==null?`at ${miles(item.due.miles)}`:item.due.date?`by ${shortDate(item.due.date)}`:shortReason(item)}</Typography>
       </Stack>)}
     </Box>}
-    <Button onClick={openRecord} sx={{alignSelf:'start'}}>View service record</Button>
-    <RemoveVisit session={session} close={close}/>
   </Stack>;
 }

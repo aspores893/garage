@@ -52,3 +52,4 @@ evidence/ui-progress/
 
 # Python bytecode from skill scripts
 __pycache__/
+reports/UI council/

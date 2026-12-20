@@ -1,6 +1,6 @@
 'use client';
-import { Alert,Box,Button,ButtonBase,Chip,CircularProgress,Dialog,DialogActions,DialogContent,DialogTitle,IconButton,InputAdornment,InputBase,Menu,MenuItem,Paper,Stack,TextField,ToggleButton,ToggleButtonGroup,Typography } from '@mui/material';
-import { CheckCircleOutline, ChevronRight, ConstructionOutlined, ErrorOutline, MoreVert, RemoveCircleOutline, ReportProblemOutlined, WarningAmberRounded } from '@mui/icons-material';
+import { Alert,Box,Button,ButtonBase,Chip,Collapse,CircularProgress,Dialog,DialogActions,DialogContent,DialogTitle,IconButton,InputAdornment,InputBase,Menu,MenuItem,Paper,Stack,TextField,ToggleButton,ToggleButtonGroup,Typography } from '@mui/material';
+import { CheckCircleOutline, ChevronRight, ConstructionOutlined, ErrorOutline, ExpandMore, MoreVert, RemoveCircleOutline, ReportProblemOutlined, WarningAmberRounded } from '@mui/icons-material';
 import { torqueText } from '../domain/units';
 import {ZodError} from 'zod';
 import {inputError} from '../domain/input-errors';
@@ -14,6 +14,29 @@ export function PageAction({action}:{action?:ReactNode}){
 }
 export function Panel({children,padding=3}:{children:ReactNode;padding?:number}){
   return <Paper variant="outlined" sx={{p:{xs:Math.min(padding,2.25),sm:padding},minWidth:0}}>{children}</Paper>;
+}
+/** The one disclosure control (UI council M8): a chevron row that opens in place. `small` is for one short, low-priority
+ * line at the end of a page (Removed services). */
+/**
+ * The app's one disclosure control (UI council M8): a chevron row that opens in place. `small` is the quiet variant for
+ * one short, low-priority line ("Removed services"). Pass open/toggle to control it from outside.
+ */
+export function Disclosure({title,count,small=false,defaultOpen=false,open:shown,toggle,icon,children}:{title:ReactNode;count?:number;small?:boolean;defaultOpen?:boolean;
+  open?:boolean;toggle?:(open:boolean)=>void;icon?:ReactNode;children:ReactNode}){
+  const [own,setOwn]=useState(defaultOpen);
+  const open=shown??own;
+  const id=useId();
+  return <Box sx={small?undefined:{borderTop:1,borderBottom:1,borderColor:'divider','& + &':{mt:'-1px'}}}>
+    <ButtonBase aria-expanded={open} aria-controls={id} onClick={()=>{setOwn(!open);toggle?.(!open);}}
+      sx={{width:'100%',minHeight:small?44:52,gap:1,justifyContent:'flex-start',textAlign:'left',color:small?'text.secondary':'text.primary'}}>
+      {small&&<ChevronRight aria-hidden sx={{fontSize:20,transform:open?'rotate(90deg)':undefined,transition:'transform .15s'}}/>}
+      {icon}
+      <Typography component="span" sx={{flex:small?undefined:1,fontSize:small?15:16,fontWeight:small?500:650}}>{title}</Typography>
+      {count!==undefined&&<Typography component="span" color="text.secondary" sx={{fontSize:small?15:16}}>{count}</Typography>}
+      {!small&&<ExpandMore aria-hidden sx={{color:'text.secondary',transform:open?'rotate(180deg)':undefined,transition:'transform .2s'}}/>}
+    </ButtonBase>
+    <Collapse in={open} unmountOnExit><Box id={id} sx={{pb:small?1:1.5}}>{children}</Box></Collapse>
+  </Box>;
 }
 export function Empty({title,description,action}:{title:string;description?:string;action?:ReactNode}){
   return <Box sx={{py:2,borderTop:1,borderColor:'divider'}}>
@@ -225,3 +248,6 @@ export function SpecReadings({specs,open}:{specs:string[];open?:(text:string)=>v
     {specs.map(text=><SpecReading key={text} text={text} onClick={open&&(()=>open(text))}/>)}
   </Box>;
 }
+
+/** A horizontally scrolling chip row fades at the phone's right edge, so a cut-off chip reads as "scrolls" (UI council M5). */
+export const chipFade={maskImage:{xs:'linear-gradient(to right,#000 calc(100% - 40px),transparent)',sm:'none'}} as const;

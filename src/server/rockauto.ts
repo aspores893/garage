@@ -158,8 +158,9 @@ export async function importOrder(input:unknown,fetchPhoto=thumbnail){
 }
 export async function stockPhoto(id:string){
   const [row]=await db().select().from(entries).where(and(eq(entries.id,id),eq(entries.kind,'inventory')));
-  if(!row?.data.purchase?.hash)throw new RequestError('Product photo not found.',404);
+  const hash=row?.data.product?.photo??row?.data.purchase?.hash;
+  if(!hash)throw new RequestError('Product photo not found.',404);
   const bytes=await loadFile(id,'thumb');
-  if(sha256(bytes)!==row.data.purchase.hash)throw new RequestError('Product photo not found.',404);
+  if(sha256(bytes)!==hash)throw new RequestError('Product photo not found.',404);
   return new Response(new Uint8Array(bytes),{headers:{'Content-Type':'image/webp','Cache-Control':'private, max-age=86400'}});
 }

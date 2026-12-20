@@ -48,6 +48,8 @@ export function SlotBar({children,joined=false}:{children:ReactNode;joined?:bool
 // Page chrome (UI overhaul §4.1). Primary pages show the tabs; task pages a back bar and no tabs; focus mode (an active
 // session) no global chrome at all. The shell sets a default per route and a page may claim its own with useChrome.
 export type Chrome={kind:'primary'|'task'|'focus';title?:string;subtitle?:string;back?:()=>void;
+  /** Show the car switch chip in the task bar (History, Settings; UI council M7). Fallback chrome only. */
+  carSwitch?:boolean;
   openSteps?:()=>void;stepsOpen?:boolean;carPhase?:'before'|'raised'|'after';
   /** The visit's car states in order and the current one (a visit can raise the car twice). */
   carPhases?:{runs:('before'|'raised'|'after')[];at:number};

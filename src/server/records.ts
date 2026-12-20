@@ -2,6 +2,7 @@ import {canShareStock} from '../domain/rockauto';
 import {sharedStock} from '../domain/stock';
 import { and,eq,sql } from 'drizzle-orm';
 import { db } from './db';
+import {normalizeImage,put,sha256} from './media';
 import { entries,media,sessions,stockMovements } from './schema';
 import {mirroredObservation,recordMinder,recordReading,withdrawLoggedObservation} from './planning';
 import { vehicleEntries,currentTireSet,lockWheelSetup,RequestError } from './store';
@@ -39,6 +40,8 @@ export async function saveEntry(input:Entry){
     if(existing){
       if(existing.vehicleId!==input.vehicleId || existing.kind!==input.kind || existing.revision!==input.revision)throw new RequestError('This record changed. Reload and try again.',409);
       if(existing.data.purchase)input={...input,purchase:existing.data.purchase};
+      // The product photo hash belongs to the stored file: only the photo upload sets it.
+      if(existing.data.product)input={...input,product:{...existing.data.product,...input.product,photo:existing.data.product.photo}};
       if(existing.kind==='replacement'&&(existing.data.component!==input.component||existing.data.position!==input.position||existing.data.date!==input.date||
         existing.data.tireSetId!==input.tireSetId||existing.data.recordedAt!==input.recordedAt))
         throw new RequestError('The part, position and date of a replacement can’t be changed.');
@@ -83,6 +86,20 @@ export async function saveEntry(input:Entry){
     return input;
   });
 }
+/** A product photo for an inventory item: replaces the earlier one; the item keeps the hash of the stored thumbnail. */
+export async function saveProductPhoto(vid:VehicleId,id:string,image:Buffer){
+  const thumb=(await normalizeImage(image)).thumb;
+  const hash=sha256(thumb);
+  return db().transaction(async tx=>{
+    const [row]=await tx.select().from(entries).where(and(eq(entries.id,id),eq(entries.vehicleId,vid),eq(entries.kind,'inventory'))).for('update');
+    if(!row)throw new RequestError('Inventory item not found.',404);
+    await put(id,'thumb',thumb);
+    const data=entry.parse({...row.data,revision:row.revision+1,product:{...row.data.product??{maker:row.data.purchase?.brand??''},photo:hash}});
+    await tx.update(entries).set({data,revision:data.revision}).where(eq(entries.id,id));
+    return data;
+  });
+}
+
 export async function deleteEntry(id:string,vid:VehicleId){
   await db().transaction(async tx=>{
     const [removed]=await tx.delete(entries).where(and(eq(entries.id,id),eq(entries.vehicleId,vid),sql`kind <> 'replacement'`)).returning({kind:entries.kind});

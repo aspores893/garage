@@ -1,28 +1,32 @@
 'use client';
 import {useState} from 'react';
 import {useMutation} from '@tanstack/react-query';
-import {Box,Button,IconButton,Stack,Typography} from '@mui/material';
-import {PictureAsPdfOutlined} from '@mui/icons-material';
+import {Box,Button,IconButton,ListItemText,Menu,MenuItem,Stack,Typography} from '@mui/material';
+import {MoreVert,PictureAsPdfOutlined} from '@mui/icons-material';
 import type {Session,ReportItem} from '../domain/model';
 import {formatMiles,request,type Overview} from './api';
-import {Confirm,Message} from './common';
+import {Confirm,Disclosure,Message} from './common';
 import {shortDate} from './needs';
 import {ChromeActions} from './task-page';
 
-export function DashboardPhotos({data,session}:{data:Overview;session?:Session}){
-  const photos=(data.readingPhotos??[]).filter(photo=>!session||
-    photo.observedOn===session.work.date);
+/** Dashboard photos taken on the visit's date. */
+export const dashboardFor=(data:Overview,session:Session)=>(data.readingPhotos??[]).filter(photo=>photo.observedOn===session.work.date)
+  .map(photo=>({id:photo.id,miles:photo.miles??null}));
+
+/** Dashboard photos no visit shows (UI council M8): a chevron row in History that opens to the photos. */
+export function DashboardPhotos({data,skip}:{data:Overview;skip:Set<string>}){
+  const photos=(data.readingPhotos??[]).filter(photo=>!skip.has(photo.observedOn));
   if(!photos.length)return null;
-  const items=<Stack direction="row" gap={1.5} sx={{overflowX:'auto',py:1}}>
-    {photos.map(photo=><Box key={photo.id} component="a" href={`/api/file/${photo.id}/full`} target="_blank" rel="noreferrer"
-      sx={{color:'text.primary',textDecoration:'none',flex:'0 0 144px'}}>
-      <Box component="img" loading="lazy" src={`/api/file/${photo.id}/thumb`} alt="Dashboard" sx={{width:'100%',height:90,borderRadius:2,objectFit:'cover'}}/>
-      {!session&&<Typography variant="body2">{shortDate(photo.observedOn)}</Typography>}
-      {photo.miles!=null&&<Typography variant="body2" color="text.secondary">{formatMiles(photo.miles)}</Typography>}
-    </Box>)}
-  </Stack>;
-  return session?<Box><Typography component="h2" fontWeight={650}>Dashboard photos from this date</Typography>{items}</Box>:
-    <Box component="details"><Box component="summary" sx={{cursor:'pointer',py:1.5,fontWeight:600}}>Dashboard photos ({photos.length})</Box>{items}</Box>;
+  return <Disclosure title="Dashboard photos" count={photos.length}>
+    <Stack direction="row" gap={1.5} sx={{overflowX:'auto',py:1}}>
+      {photos.map(photo=><Box key={photo.id} component="a" href={`/api/file/${photo.id}/full`} target="_blank" rel="noreferrer"
+        sx={{color:'text.primary',textDecoration:'none',flex:'0 0 144px'}}>
+        <Box component="img" loading="lazy" src={`/api/file/${photo.id}/thumb`} alt="Dashboard" sx={{width:'100%',height:90,borderRadius:2,objectFit:'cover'}}/>
+        <Typography variant="body2">{shortDate(photo.observedOn)}</Typography>
+        {photo.miles!=null&&<Typography variant="body2" color="text.secondary">{formatMiles(photo.miles)}</Typography>}
+      </Box>)}
+    </Stack>
+  </Disclosure>;
 }
 
 export function VisitPdf({session,report,refresh}:{session:Session;report?:ReportItem;refresh:()=>Promise<unknown>}){
@@ -38,11 +42,27 @@ export function VisitPdf({session,report,refresh}:{session:Session;report?:Repor
 function setRemoved(car:string,row:{id:string;revision:number},removed:boolean){
   return request(`vehicle/${car}/sessions/${row.id}/history`,'POST',{revision:row.revision,removed});
 }
-export function RemoveVisit({session,close}:{session:Session;close:()=>void}){
-  const [open,setOpen]=useState(false);
+/** The record's secondary actions, in a menu in the top bar (council M1): edit, the full step record, remove. */
+export function RecordMenu({session,edit,view,close}:{session:Session;edit?:()=>void;view?:()=>void;close:()=>void}){
+  const [anchor,setAnchor]=useState<HTMLElement|null>(null);
+  const [removing,setRemoving]=useState(false);
+  const pick=(action:()=>void)=>()=>{setAnchor(null);action();};
+  return <>
+    <ChromeActions><IconButton aria-label="More actions" aria-haspopup="menu" aria-expanded={!!anchor} onClick={event=>setAnchor(event.currentTarget)}><MoreVert/></IconButton></ChromeActions>
+    <Menu anchorEl={anchor} open={!!anchor} onClose={()=>setAnchor(null)} anchorOrigin={{vertical:'bottom',horizontal:'right'}} transformOrigin={{vertical:'top',horizontal:'right'}}>
+      {edit&&<MenuItem onClick={pick(edit)} sx={{minHeight:48}}><ListItemText>Edit service record</ListItemText></MenuItem>}
+      {view&&<MenuItem onClick={pick(view)} sx={{minHeight:48}}><ListItemText>View every step</ListItemText></MenuItem>}
+      <MenuItem onClick={pick(()=>setRemoving(true))} sx={{minHeight:48,color:'error.main'}}><ListItemText>Remove from history</ListItemText></MenuItem>
+    </Menu>
+    <RemoveVisit session={session} close={close} open={removing} setOpen={setRemoving}/>
+  </>;
+}
+export function RemoveVisit({session,close,open:shown,setOpen:show}:{session:Session;close:()=>void;open?:boolean;setOpen?:(open:boolean)=>void}){
+  const [own,setOwn]=useState(false);
+  const open=shown??own, setOpen=show??setOwn;
   const remove=useMutation({mutationFn:()=>setRemoved(session.vehicleId,session,true),onSuccess:close});
   return <>
-    <Button color="error" sx={{alignSelf:'start'}} onClick={()=>setOpen(true)}>Remove from history</Button>
+    {!show&&<Button color="error" sx={{alignSelf:'start'}} onClick={()=>setOpen(true)}>Remove from history</Button>}
     <Confirm open={open} title={`Remove the ${shortDate(session.work.date)} service?`}
       text="This service will no longer count toward maintenance. Odometer readings and inventory stay unchanged. You can restore the service and its photos from Removed services."
       action="Remove service" close={()=>setOpen(false)} confirm={()=>remove.mutate()} busy={remove.isPending} error={remove.error}/>
@@ -51,11 +71,11 @@ export function RemoveVisit({session,close}:{session:Session;close:()=>void}){
 export function RemovedVisits({data,refresh}:{data:Overview;refresh:()=>Promise<unknown>}){
   const restore=useMutation({mutationFn:(row:{id:string;revision:number})=>setRemoved(data.vehicle.id,row,false),onSuccess:refresh});
   if(!data.removedServices?.length)return null;
-  return <Box component="details"><Box component="summary" sx={{cursor:'pointer',py:1.5}}>Removed services ({data.removedServices.length})</Box>
+  return <Disclosure small title="Removed services" count={data.removedServices.length}>
     {data.removedServices.map(row=><Stack key={row.id} direction="row" alignItems="center" gap={1} py={1}>
       <Box flex={1}>{shortDate(row.date)}<Typography variant="body2">{row.title}</Typography></Box>
       <Button disabled={restore.isPending} onClick={()=>restore.mutate(row)}>Restore</Button>
     </Stack>)}
     <Message error={restore.error}/>
-  </Box>;
+  </Disclosure>;
 }

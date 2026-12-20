@@ -1,4 +1,4 @@
-import {sharedStock,stockKey} from './stock';
+import {rankProducts,servesTool,sharedStock,stockKeys} from './stock';
 import type {Entry, Procedure, TaskSnapshot, VehicleId} from './model';
 import {equipmentNames,type Equipment,type EquipmentName,type InstalledSetup} from './rotation';
 import {needsRaisedVehicle} from './execution';
@@ -49,24 +49,21 @@ export function physicalOrder<T extends TaskSnapshot>(tasks:T[]){
   }
   return ordered;
 }
-export type ToolStatus='Ready'|'Missing'|'Check condition'|'Unavailable'|'Check torque range';
-const precisionTools=new Set(['Torque wrench','Tread-depth gauge','Tire pressure gauge','Brake pad gauge','Compatible 12V battery tester']);
+// Having the tool is enough (owner, 2026-12-20: "i just have the tool. i dont need to check the condition"). The only other
+// status is a torque wrench whose recorded range can't reach the job's torque. A saved condition is kept, never shown.
+export type ToolStatus='Ready'|'Missing'|'Check torque range';
 export function toolStatus(name:string,kit:Equipment,entries:Entry[]=[],torqueNm?:number):ToolStatus{
   const saved=kit.find(item=>item.name===name);
-  if(!saved){
-    const inStock=entries.some(row=>row.kind==='inventory'&&row.state==='Tool'&&row.title.toLowerCase()===name.toLowerCase()&&(row.quantity??1)>0);
-    return inStock?(precisionTools.has(name)?'Check condition':'Ready'):'Missing';
-  }
-  if(saved.condition==='unavailable')return 'Unavailable';
-  if(saved.condition==='service-due'||precisionTools.has(name)&&saved.condition!=='ready')return 'Check condition';
-  if(torqueNm!==undefined&&(!saved.torqueRange||torqueNm<saved.torqueRange.min||torqueNm>saved.torqueRange.max))return 'Check torque range';
+  if(!saved)return entries.some(row=>row.kind==='inventory'&&row.state==='Tool'&&servesTool(row,name)&&(row.quantity??1)>0)?'Ready':'Missing';
+  const range=saved.torqueRange;
+  if(torqueNm!==undefined&&range&&range.max>0&&(torqueNm<range.min||torqueNm>range.max))return 'Check torque range';
   return 'Ready';
 }
 
 /** Owned: saved in garage equipment, or an in-stock inventory tool of that name for this vehicle (the Prepare "Have it"). */
 export function ownsTool(name:string,kit:Equipment,entries:Entry[],vid:VehicleId){
   return kit.some(row=>row.name===name)||entries.some(row=>(row.vehicleId===vid||sharedStock(row))&&row.purchase?.scope!=='unassigned'&&row.kind==='inventory'&&row.state==='Tool'
-    &&row.title.toLowerCase()===name.toLowerCase()&&(row.quantity??1)>0);
+    &&servesTool(row,name)&&(row.quantity??1)>0);
 }
 
 type Requirement={key:string;title:string;unit:'qt'|'each';quantity:number|null;kind:'tool'|'part'|'fluid'|'other';
@@ -113,8 +110,9 @@ const notEquipment=/^(hands?|vehicle controls|helper)\b/i;
  * stands ...", "Wheel chocks". Listed as ordinary tools with "Have it"; owning them is never treated as a checked setup.
  */
 export const supportTools:EquipmentName[]=['Floor jack','Jack stands','Wheel chocks'];
-/** A catalog line naming the whole support arrangement ("Suitable lift and support equipment"). */
-const supportLine=/\blift(ing)?\b.*\bsupport\b|\bsupport (equipment|setup)\b/i;
+/** A catalog line naming the whole support arrangement ("Suitable lift and support equipment", the CVT and differential
+ * "Level vehicle lift"): the owner's floor jack, stands and chocks, car level on four stands (owner, 2026-12-19). */
+const supportLine=/\blift(ing)?\b.*\bsupport\b|\bsupport (equipment|setup)\b|\bvehicle lift\b/i;
 /** Lift-dependent work: a guided "Raise and support" step built from T-LIFT / H-LIFT, or a task done on a raised car. */
 export function liftDependent(procedure:Procedure){
   return procedure.steps.some(step=>/^[TH]-LIFT\b/.test(step.guide?.researchId??''))||needsRaisedVehicle(procedure);
@@ -185,8 +183,8 @@ function fluidRequirement(vid:VehicleId,key:SupplyKey,id:string,setup:InstalledS
 }
 /** Shelf items count by type alone (owner, 2026-12-18: the owner buys compatible products; the app doesn't check grade or part number). */
 function matched(vid:VehicleId,row:Entry,item:Requirement){
-  if(item.kind==='part'||item.kind==='fluid')return row.kind==='shopping'?row.stockFitment?.key===item.key:stockKey(row,vid)===item.key;
-  return row.title.trim().toLowerCase()===item.title.toLowerCase()&&row.state!=='Tool';
+  if(item.kind==='part'||item.kind==='fluid')return row.kind==='shopping'?row.stockFitment?.key===item.key:stockKeys(row,vid).includes(item.key as SupplyKey);
+  return row.state!=='Tool'&&(row.title.trim().toLowerCase()===item.title.toLowerCase()||!!row.product?.serves?.some(name=>name.trim().toLowerCase()===item.title.toLowerCase()));
 }
 const rounded=(amount:number)=>Number(amount.toFixed(3));
 
@@ -230,13 +228,14 @@ export function preparation(vid:VehicleId,tasks:TaskSnapshot[],entries:Entry[],k
   return [...materials.values()].map(item=>{
     if(item.kind==='tool'){
       const status=toolStatus(item.title,kit,stock,item.torqueNm);
-      const onShelf=stock.find(row=>row.kind==='inventory'&&row.state==='Tool'&&row.purchase?.hash&&
-        row.title.toLowerCase()===item.title.toLowerCase()&&(row.quantity??1)>0);
+      // Every product that is or serves as this tool, the owner's go-to one first (several can: a flashlight and a headlamp).
+      const shelfItems=rankProducts(stock.filter(row=>row.kind==='inventory'&&row.state==='Tool'&&servesTool(row,item.title)&&(row.quantity??1)>0),item.title);
+      const onShelf=shelfItems[0];
       const available=status==='Ready'?1:0;
       const needed=1-available;
       const pending=stock.some(row=>row.kind==='shopping'&&row.state!=='Received'&&row.title===item.title)?1:0;
       const buy=status==='Missing'&&!pending&&!item.optional;
-      return {...item,...onShelf&&{onShelf},available,needed,pending,toBuy:buy?1:0,buy,status};
+      return {...item,...onShelf&&{onShelf,shelfItems},available,needed,pending,toBuy:buy?1:0,buy,status};
     }
     const counts=(kind:'inventory'|'shopping')=>stock.reduce((total,row)=>
       row.kind===kind&&row.state!=='Received'&&row.quantity!==null&&matched(vid,row,item)?total+(inPlannedUnits(row.quantity,row.unit,item.unit)??0):total,0);

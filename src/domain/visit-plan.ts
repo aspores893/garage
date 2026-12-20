@@ -15,21 +15,29 @@
 import { guidedTask } from '../content/guided';
 import { jobRule,moveLabel,movedBefore,moveSources,type CarNeed,type JobRule,type LineFlags,type LineRule,type Move } from '../content/visit-rules';
 import type { Procedure,Session,Step } from './model';
+import { tireStep } from './tire-inspection';
+import { roadPositions,wheelPart } from './wheel-area';
 import type { Covered,RunItem,RunPhase } from './run-order';
 
 type Line=Exclude<NonNullable<Step['guide']>['checklist'][number],string>;
 type Guide=NonNullable<Step['guide']>;
 type Item={procedure:Procedure;step:Step;position:string;key:string};
 type Car=0|1|2;
-type World={car:Car;warm:boolean;wheelsOff:boolean;loose:boolean;dry:string[];open:string[]};
+/** plug: jobs whose drain is open (drained, plug not yet back): the car stays up until each job's next action. */
+type World={car:Car;warm:boolean;wheelsOff:boolean;loose:boolean;dry:string[];open:string[];plug:number[]};
 type Flags=LineFlags;
 type Act={job:number;item:Item;lines:Line[];ensure?:Move;car:CarNeed;engine?:'cold'|'warm';runs?:boolean;drains?:string;
   refills?:string;waits?:boolean;wheels?:'off'|'on';wheelsOff?:boolean;open?:string[];keep?:boolean;drives?:boolean;title?:string;rank:number;
   /** A check at the under-the-hood stop (visit-rules hood). */hood?:boolean;
   /** Done by another job's step (visit-rules sameAs, "task:step"). */sameAs?:string};
 /** fluids: what the job drains or otherwise changes (afterFluids waits for these). */
-type Job={acts:Act[];filler:boolean;afterFluids:true|string[]|undefined;last:boolean;fluids:string[];underCar:boolean};
-type Entry={kind:'act';act:Act;silent?:boolean;car:Car}|{kind:'move';move:Move;with:Act[];trigger?:Act;from:Car;car:Car};
+type Job={acts:Act[];
+  /** Readings another job's step in the visit makes (sameAs): placed on that step's screen, outside the job's order. */
+  mirrors:Act[];filler:boolean;afterFluids:true|string[]|undefined;last:boolean;fluids:string[];underCar:boolean};
+/** drains: the fluids whose drain is open after this entry (World.plug by fluid), for the screen's car state. */
+type Entry={kind:'act';act:Act;silent?:boolean;car:Car;wheelsOff:boolean;drains:string[]}|{kind:'move';move:Move;with:Act[];trigger?:Act;from:Car;car:Car;drains:string[]};
+/** The car as the owner finds it on reaching a screen (UI council, Theo 1): stands, wheels, open drains. A cue, never a record. */
+export type CarState={car:Car;wheelsOff:boolean;drains:string[]};
 
 export type PlannedItem<T extends Item>=RunItem<T>&{
   /** The keys this screen completes: a step is complete on the screen that shows its last action. */
@@ -50,6 +58,10 @@ export type PlannedItem<T extends Item>=RunItem<T>&{
   mirrors?:{key:string;from:string}[];
   /** A built screen: the job each checklist line comes from (its clips play on this screen). */
   lineTasks?:string[];
+  /** Done with the wheels off (a rotation, or a brake bleed that removes them): a tire check joins its wheel's screen. */
+  wheelsOff?:boolean;
+  /** The car's state on reaching this screen, from the run order. */
+  state?:CarState;
 };
 
 const objectLines=(step:Pick<Step,'guide'>)=>(step.guide?.checklist??[]).filter((line):line is Line=>typeof line!=='string');
@@ -63,7 +75,8 @@ const moveCost=(move:Move,w:World)=>move.startsWith('cover')?2:move==='raise-fro
 function legal(move:Move,w:World){
   if(satisfied(move,w))return false;
   if(move.startsWith('cover'))return w.car>0;
-  if(move==='raise-front'||move==='raise-all'||move==='lower')return !w.wheelsOff;
+  if(move==='lower')return !w.wheelsOff&&!w.plug.length;
+  if(move==='raise-front'||move==='raise-all')return !w.wheelsOff;
   if(move==='warm')return !w.dry.length&&!w.wheelsOff;
   if(move==='loosen')return w.car===0;
   if(move==='wheels-on')return w.car>0;
@@ -111,7 +124,7 @@ const plain=(act:Act)=>!act.ensure&&!act.runs&&!act.drains&&!act.refills&&!act.w
 
 /** One job's actions, with what each needs: explicit rules first, then the research's car-state tags, then the job's own
  *  car state at that point (a line between the job's raise and lower needs the car raised). */
-function buildJob(vehicle:Session['vehicleId'],job:number,items:Item[],guided:boolean,raises:boolean,rotation:boolean,visit:Set<string>):Job{
+function buildJob(vehicle:Session['vehicleId'],job:number,items:Item[],guided:boolean,raises:boolean,rotation:boolean,visit:Set<string>,removes:boolean):Job{
   const first=items[0].procedure;
   const rule=jobRule(vehicle,first.id,visit);
   const last=!guided||first.category==='Finalize';
@@ -160,6 +173,9 @@ function buildJob(vehicle:Session['vehicleId'],job:number,items:Item[],guided:bo
   let car:Car=0,wheelsOff=false,open:string[]=[];
   const acts:Act[]=[];
   for(const row of raw){
+    // A job's own wheel removal: the rotation's lines do it when the visit has one.
+    if(row.flags.wheelsAlone&&rotation&&!row.flags.ensure)continue;
+    const wheels=row.flags.wheels??(rotation?undefined:row.flags.wheelsAlone);
     const ensure=(row.flags.rotationOnly&&!rotation?undefined:row.flags.ensure)??(row.state==='raise'?level:row.state==='lower'?'lower':undefined);
     const sources=ensure?moveSources[ensure as keyof typeof moveSources]??[]:[];
     const source=sources.findIndex(src=>src.task===row.item.procedure.id&&src.step===row.item.step.id);
@@ -173,12 +189,12 @@ function buildJob(vehicle:Session['vehicleId'],job:number,items:Item[],guided:bo
       :car===2?'all':'raised';
     const underCar=rule.underCar&&!ensure;
     const need:CarNeed=row.flags.car??(row.state==='ground'?'ground':row.state==='raised'?local:underCar?(raises?'raised':'any'):last?'any':local);
-    if(row.flags.wheels==='off')wheelsOff=true;
+    if(wheels==='off')wheelsOff=true;
     const act:Act={job,item:row.item,lines:row.lines,ensure,car:ensure?'any':need,engine:row.flags.engine,runs:row.flags.runs,
-      drains:row.flags.drains,refills:row.flags.refills,waits:row.flags.waits,wheels:row.flags.wheels,keep:row.flags.keep,drives:row.flags.drives,title:row.flags.title,
-      wheelsOff:wheelsOff&&!row.flags.wheels||(rotation&&row.flags.wheelsOff),...(!ensure&&open.length&&{open:[...open]}),rank,
+      drains:row.flags.drains,refills:row.flags.refills,waits:row.flags.waits,wheels,keep:row.flags.keep,drives:row.flags.drives,title:row.flags.title,
+      wheelsOff:wheelsOff&&!wheels||(removes&&!!row.flags.wheelsOff),...(!ensure&&open.length&&{open:[...open]}),rank,
       ...(row.flags.hood&&!ensure&&{hood:true}),...(row.flags.sameAs&&!ensure&&{sameAs:row.flags.sameAs})};
-    if(row.flags.wheels==='on')wheelsOff=false;
+    if(wheels==='on')wheelsOff=false;
     // Consecutive plain lines of one step with the same needs stay one action; so do the lines of one shared action.
     const previous=acts.at(-1);
     const same=previous&&previous.item.key===act.item.key&&previous.car===act.car&&previous.wheelsOff===act.wheelsOff&&
@@ -189,27 +205,37 @@ function buildJob(vehicle:Session['vehicleId'],job:number,items:Item[],guided:bo
     else acts.push(act);
   }
   const fluids=[...new Set([...acts.flatMap(act=>act.drains?[act.drains]:[]),...rule.changes??[]])];
-  return {acts,filler:!!rule.filler,afterFluids:rule.afterFluids,last,fluids,underCar:!!rule.underCar};
+  // A reading another job's step makes (the dipstick, the brake fluid level) is done unseen on that step's screen, wherever
+  // that falls: it never holds up the job's other checks (the under-the-hood stop) or waits behind them.
+  const mirrors=acts.filter(act=>act.sameAs&&visit.has(act.sameAs.split(':')[0]));
+  return {acts:acts.filter(act=>!mirrors.includes(act)),mirrors,filler:!!rule.filler,afterFluids:rule.afterFluids,last,fluids,underCar:!!rule.underCar};
 }
 
-/** Jobs: each procedure's actions. Procedures whose steps interleave (the wheel-area inspection by corner) stay one job. */
+/**
+ * Jobs: each procedure's actions. The wheel-corner checks (walkthroughSteps puts every job's corner steps together, corner
+ * by corner) are one job, so a check job's other steps (the hoses' brake-line check under the car) stay a job of their own
+ * instead of joining everything between them into one job no order can satisfy (review board, 2026-12-18). Other
+ * procedures whose steps interleave stay one job.
+ */
 function groupJobs<T extends Item>(items:T[]){
+  const id=(item:T)=>roadPositions.includes(item.position)&&(!!wheelPart(item.step.id)||item.step.id===tireStep)?'#wheels':item.procedure.id;
   const span=new Map<string,[number,number]>();
-  items.forEach((item,index)=>{const own=span.get(item.procedure.id);span.set(item.procedure.id,own?[own[0],index]:[index,index]);});
+  items.forEach((item,index)=>{const own=span.get(id(item));span.set(id(item),own?[own[0],index]:[index,index]);});
   const groups:T[][]=[];
   let end=-1;
   items.forEach((item,index)=>{
     if(index>end)groups.push([]);
     groups.at(-1)!.push(item);
-    end=Math.max(end,span.get(item.procedure.id)![1]);
+    end=Math.max(end,span.get(id(item))![1]);
   });
   return groups;
 }
 
 type Node={pos:number[];w:World;cost:number;entries:Entry[];lastJob:number;waiting:number};
-const worldKey=(w:World)=>`${w.car}${+w.warm}${+w.wheelsOff}${+w.loose}${w.dry.join(',')}/${w.open.join(',')}`;
+const worldKey=(w:World)=>`${w.car}${+w.warm}${+w.wheelsOff}${+w.loose}${w.dry.join(',')}/${w.open.join(',')}/${w.plug.join(',')}`;
 
 function search(jobs:Job[]):Entry[]|null{
+  const drainsOf=(plug:number[])=>plug.flatMap(job=>jobs[job].acts.find(act=>act.drains)?.drains??[]);
   const done=(node:Node,job:number)=>node.pos[job]>=jobs[job].acts.length;
   const next=(node:Node,job:number)=>jobs[job].acts[node.pos[job]];
   // A job waiting to drive (the CVT pump) has finished its parked work: later work no longer waits for it.
@@ -253,9 +279,12 @@ function search(jobs:Job[]):Entry[]|null{
     if(act.refills)w={...w,dry:w.dry.filter(id=>id!==act.refills)};
     if(act.wheels==='off')w={...w,wheelsOff:true};
     if(act.wheels==='on')w={...w,wheelsOff:false};
+    // The draining job's next action closes the drain (refits the plug).
+    if(act.drains)w={...w,plug:[...new Set([...w.plug,act.job])].sort()};
+    else if(w.plug.includes(act.job))w={...w,plug:w.plug.filter(job=>job!==act.job)};
     const pos=[...node.pos];pos[act.job]++;
     const waiting=act.waits?act.job:node.waiting===act.job?-1:node.waiting;
-    return {pos,w,cost:node.cost+cost,entries:[...node.entries,{kind:'act',act,silent,car:w.car}],lastJob:silent?node.lastJob:act.job,waiting};
+    return {pos,w,cost:node.cost+cost,entries:[...node.entries,{kind:'act',act,silent,car:w.car,wheelsOff:w.wheelsOff,drains:drainsOf(w.plug)}],lastJob:silent?node.lastJob:act.job,waiting};
   };
   const closure=(start:Node)=>{
     let node=start;
@@ -289,12 +318,14 @@ function search(jobs:Job[]):Entry[]|null{
       const act=jobs[job].acts[pos[job]];
       if(act?.ensure&&satisfied(act.ensure,w)&&!satisfied(act.ensure,node.w)){joined.push(act);pos=pos.map((value,at)=>at===job?value+1:value);}
     }
+    const plug=w.plug.filter(job=>!joined.some(act=>act.job===job));
+    if(plug.length!==w.plug.length)Object.assign(w,{plug});
     const lead=joined.toSorted((a,b)=>Number(b.ensure===move)-Number(a.ensure===move)||b.rank-a.rank)[0];
     return {pos,w,cost:node.cost+moveCost(move,node.w),lastJob:lead?lead.job:node.lastJob,waiting:-1,
-      entries:[...node.entries,{kind:'move',move,with:joined,trigger:joined.length?undefined:trigger,from,car:w.car}]};
+      entries:[...node.entries,{kind:'move',move,with:joined,trigger:joined.length?undefined:trigger,from,car:w.car,drains:drainsOf(w.plug)}]};
   };
   const goal=(node:Node)=>jobs.every((_,job)=>done(node,job));
-  const open:Node[]=[closure({pos:jobs.map(()=>0),w:{car:0,warm:false,wheelsOff:false,loose:false,dry:[],open:[]},cost:0,entries:[],lastJob:0,waiting:-1})];
+  const open:Node[]=[closure({pos:jobs.map(()=>0),w:{car:0,warm:false,wheelsOff:false,loose:false,dry:[],open:[],plug:[]},cost:0,entries:[],lastJob:0,waiting:-1})];
   const seen=new Map<string,number>();
   for(let expanded=0;open.length&&expanded<20000;expanded++){
     let best=0;
@@ -380,11 +411,20 @@ export function planVisit<T extends Item>(session:Pick<Session,'vehicleId'>,item
   const groups=groupJobs(items);
   const rotation=items.some(item=>item.procedure.id==='rotate'&&guided('rotate'));
   const visit=new Set(items.filter(item=>guided(item.procedure.id)).map(item=>item.procedure.id));
-  const draft=groups.map((group,job)=>buildJob(session.vehicleId,job,group,guided(group[0].procedure.id),false,rotation,visit));
+  const draft=groups.map((group,job)=>buildJob(session.vehicleId,job,group,guided(group[0].procedure.id),false,rotation,visit,rotation));
   const raises=draft.some(job=>job.acts.some(act=>act.ensure==='raise-front'||act.ensure==='raise-all'));
-  const jobs=raises?groups.map((group,job)=>buildJob(session.vehicleId,job,group,guided(group[0].procedure.id),true,rotation,visit)):draft;
+  // The wheels come off in this visit (a rotation, or a job that takes them off itself, the CR-V brake bleed): the wheel
+  // checks use that window.
+  const removes=rotation||draft.some(job=>job.acts.some(act=>act.wheels==='off'));
+  const jobs=raises||removes?groups.map((group,job)=>buildJob(session.vehicleId,job,group,guided(group[0].procedure.id),raises,rotation,visit,removes)):draft;
   const entries=search(jobs);
   if(!entries)return null;
+  for(const act of jobs.flatMap(job=>job.mirrors)){
+    const at=entries.findLastIndex(entry=>entry.kind==='act'&&`${entry.act.item.procedure.id}:${entry.act.item.step.id}`===act.sameAs);
+    if(at<0)return null;
+    const from=entries[at];
+    entries.splice(at+1,0,{kind:'act',act,silent:true,car:from.car,wheelsOff:from.kind==='act'&&from.wheelsOff,drains:from.drains});
+  }
   return screens(session.vehicleId,entries,items);
 }
 
@@ -470,6 +510,15 @@ function screens<T extends Item>(vehicle:Session['vehicleId'],entries:Entry[],it
     if(entry.kind==='act')lastScreen.set(entry.act.item.key,index);else for(const act of entry.with)lastScreen.set(act.item.key,index);
   }});
   const byKey=new Map(items.map(item=>[item.key,item]));
+  // The state each screen starts from: where the screens before it left the car. Moves don't change the wheels.
+  const states:CarState[]=[];
+  let now:CarState={car:0,wheelsOff:false,drains:[]};
+  for(const group of groups){
+    states.push(now);
+    const last=group.at(-1)!;
+    const wheels=group.findLast((entry):entry is Extract<Entry,{kind:'act'}>=>entry.kind==='act');
+    now={car:last.car,wheelsOff:wheels?wheels.wheelsOff:now.wheelsOff,drains:last.drains};
+  }
   let raised=false;
   return groups.map((group,index)=>{
     const content:{item:T;lines:Line[];title?:string;main?:boolean;task?:string}[]=[];
@@ -509,12 +558,15 @@ function screens<T extends Item>(vehicle:Session['vehicleId'],entries:Entry[],it
     const finishesBase=finishes.some(row=>row.key===base.key);
     const hood=hoodGroup(group)&&group.every(entry=>entry.kind==='act'&&(entry.silent||entry.act.hood));
     const shownKey=(step:string)=>group.find(entry=>entry.kind==='act'&&!entry.silent&&`${entry.act.item.procedure.id}:${entry.act.item.step.id}`===step);
+    const acts=group.filter((entry):entry is Extract<Entry,{kind:'act'}>=>entry.kind==='act'&&!entry.silent);
+    const wheelsOff=acts.length>0&&acts.every(entry=>entry.wheelsOff);
     const mirrors=group.flatMap(entry=>{
       if(entry.kind!=='act'||!entry.act.sameAs)return [];
       const from=shownKey(entry.act.sameAs);
       return from?.kind==='act'&&finishes.some(row=>row.key===entry.act.item.key)?[{key:entry.act.item.key,from:from.act.item.key}]:[];
     });
-    if(whole)return {...base,finishes,part:`${index}`,phase,...(move&&{move}),...(hood&&{hood}),...(mirrors.length&&{mirrors})} as PlannedItem<T>;
+    const state=states[index];
+    if(whole)return {...base,finishes,part:`${index}`,phase,state,...(move&&{move}),...(hood&&{hood}),...(mirrors.length&&{mirrors}),...(wheelsOff&&{wheelsOff})} as PlannedItem<T>;
     const steps=contentItems.map(item=>item.step);
     // A screen the organizer added shows the car's own references for that action, not the next job's.
     const guides=borrowed?(source?[source]:[]):steps.map(step=>step.guide).filter((guide):guide is Guide=>!!guide);
@@ -546,12 +598,16 @@ function screens<T extends Item>(vehicle:Session['vehicleId'],entries:Entry[],it
     // without its own kit (a whole step, older data) brings its step's.
     const kitOf=(kind:'tools'|'parts')=>content.flatMap(row=>row.lines.flatMap(line=>line[kind]??row.item.step.guide?.[kind]??[]));
     const liftStep=objectLines(base.step).some(line=>line.state==='raise'||line.state==='lower');
+    // A screen led by a step without guided research (the drive belt at the hood stop) takes its frame from the first
+    // guided step on it; that step's own cues and warning stay with its own screen.
+    const lent=base.step.guide?undefined:steps.find(row=>row.guide)?.guide;
+    const frame=base.step.guide??(lent&&{...lent,normal:undefined,trouble:undefined,stop:undefined,photo:undefined});
     const step:Step={...base.step,
       id:borrowed?`visit-${move}`:base.step.id,
       label,
       instruction:borrowed?'':join(steps.map(row=>row.instruction))??base.step.instruction,
       measures:finishesBase&&!borrowed?base.step.measures:[],
-      guide:base.step.guide&&{...base.step.guide,checklist:lines,
+      guide:frame&&{...frame,checklist:lines,
         ...(borrowed&&{from:[],researchId:undefined,normal:undefined,trouble:undefined,photo:undefined,stop:undefined}),
         // The step's own warning, cues and checks belong with its last action (the leak run's warning, not the refill's).
         ...(!finishesBase&&{normal:undefined,trouble:undefined,stop:undefined}),
@@ -570,6 +626,6 @@ function screens<T extends Item>(vehicle:Session['vehicleId'],entries:Entry[],it
     const lineTasks=content.flatMap(row=>row.lines.filter(line=>typeof line!=='string').map(()=>row.task??row.item.procedure.id));
     return {...base,step,finishes,part:`${index}`,phase,built:true,lineTasks,
       ...(move&&{move}),...(covers.length&&{covers}),...(clip&&{clipSteps:[clip]}),
-      ...(hood&&{hood,lineKeys:content.flatMap(row=>row.lines.map(()=>row.item.key))}),...(mirrors.length&&{mirrors})} as PlannedItem<T>;
+      ...(hood&&{hood,lineKeys:content.flatMap(row=>row.lines.map(()=>row.item.key))}),...(mirrors.length&&{mirrors}),...(wheelsOff&&{wheelsOff}),state} as PlannedItem<T>;
   });
 }

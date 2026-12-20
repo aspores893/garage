@@ -3,11 +3,11 @@
 // list is the history, one tap from each visit. The car name in the bar switches cars; search opens the guides; Log work floats.
 import {useState} from 'react';
 import {useQuery} from '@tanstack/react-query';
-import {Add,BuildRounded,CheckCircle,ChevronRight,ExpandMore,Search} from '@mui/icons-material';
-import {Alert,Box,Button,ButtonBase,Fab,IconButton,LinearProgress,Link,Stack,Typography} from '@mui/material';
+import {Add,BuildRounded,ChevronRight,ExpandMore,Search} from '@mui/icons-material';
+import {Alert,Box,Button,ButtonBase,Fab,IconButton,LinearProgress,Link,Menu,MenuItem,Stack,Typography} from '@mui/material';
 import {catalog} from '../content/catalog';
 import {bundleFor,carState,planLabel,type CarState} from '../domain/bundle';
-import {localDate,profiles,type ReadingPhoto,type Session,type VehicleId} from '../domain/model';
+import {localDate,profiles,type ReadingPhoto,type Session,type VehicleId,vehicleId} from '../domain/model';
 import type {NeedItem,NeedsResult} from '../domain/needs';
 import {ago,resumeSummary} from '../domain/resume';
 import {visitSummary as visitReport} from '../server/report-rows';
@@ -15,7 +15,7 @@ import {request,type Overview} from './api';
 import {CancelJob} from './cancel-job';
 import {DelayedSpinner,FindingChip} from './common';
 import {opensAsVisit,shortDate,visitMiles,visitSummary} from './history-visit';
-import {draftTitle,journeySteps,lowerFirst,runStepLabel} from './journey-steps';
+import {carStateText,draftTitle,journeySteps,lowerFirst,runStepLabel} from './journey-steps';
 import {taskThumb} from './maintenance-visuals';
 import {LogWorkSheet} from './planner';
 import {checkInLabel,CheckInSheet,InServiceSheet,miles,shortReason,useNeeds} from './needs';
@@ -136,6 +136,25 @@ export function CarTitle({car,open}:{car:VehicleId;open:(anchor:HTMLElement)=>vo
     <ExpandMore sx={{color:'text.secondary'}}/>
   </ButtonBase>;
 }
+/**
+ * The car switch on per-car task pages (History, Settings, Inventory; UI council M7): one "CR-V ⌄" chip in the bar,
+ * the same menu as Home. Inventory adds "Both cars", a filter of its own.
+ */
+export function CarChip({car,pick,both}:{car:VehicleId|'both';pick:(id:VehicleId|'both')=>void;both?:boolean}){
+  const [anchor,setAnchor]=useState<HTMLElement|null>(null);
+  const label=car==='both'?'Both cars':profiles[car].short;
+  const choose=(id:VehicleId|'both')=>{setAnchor(null);if(id!==car)pick(id);};
+  return <>
+    <ButtonBase onClick={event=>setAnchor(event.currentTarget)} aria-haspopup="menu" aria-label={`${label}, switch car`}
+      sx={{flexShrink:0,height:40,pl:1.75,pr:1,mr:{xs:1,sm:0},gap:.25,borderRadius:'20px',border:1,borderColor:'divider',bgcolor:'background.paper',fontSize:15,fontWeight:650}}>
+      {label}<ExpandMore sx={{fontSize:20,color:'text.secondary'}}/>
+    </ButtonBase>
+    <Menu anchorEl={anchor} open={!!anchor} onClose={()=>setAnchor(null)}>
+      {vehicleId.options.map(id=><MenuItem key={id} selected={id===car} onClick={()=>choose(id)} sx={{minWidth:200}}><CarOption vid={id}/></MenuItem>)}
+      {both&&<MenuItem selected={car==='both'} onClick={()=>choose('both')} sx={{minWidth:200,fontWeight:650,fontSize:17,minHeight:48}}>Both cars</MenuItem>}
+    </Menu>
+  </>;
+}
 export function CarOption({vid}:{vid:VehicleId}){
   const needs=useNeeds(vid);
   const overview=useQuery({queryKey:['overview',vid],queryFn:()=>request<Overview>('vehicle/'+vid)});
@@ -174,19 +193,26 @@ function ReadingLine({vid,needs,photo,open}:{vid:VehicleId;needs?:NeedsResult;ph
 
 /** The paused job: last saved step, next step, progress and when it was paused. */
 function ResumeCard({session,reading,resume}:{session:Session;reading:React.ReactNode;resume:()=>void}){
-  const steps=journeySteps(session).map(row=>({key:row.key,label:runStepLabel(session,row)}));
+  const rows=journeySteps(session);
+  const steps=rows.map(row=>({key:row.key,label:runStepLabel(session,row)}));
   const summary=resumeSummary(session,steps);
+  // Where the car was left (UI council, Theo 2): the state on reaching the next screen, from the run order.
+  const at=Math.max(0,Math.min(session.work.cursor,rows.length-1));
+  const nextAt=session.work.results[rows[at]?.key]?.done?rows.findIndex((row,index)=>index>at&&!session.work.results[row.key]?.done):at;
+  const state=summary.started?carStateText(session.vehicleId,rows[nextAt<0?at:nextAt]?.state):'';
+  const title=draftTitle(session,useNeeds(session.vehicleId).data?.minder);
   return <Box sx={cardSx}>
     {reading}
-    <Typography component="h2" sx={{fontSize:24,fontWeight:750,lineHeight:1.25,mt:1.5}}>{draftTitle(session)}</Typography>
+    <Typography component="h2" sx={{fontSize:24,fontWeight:750,lineHeight:1.25,mt:1.5}}>{title}</Typography>
     {summary.started&&<Typography sx={{color:'text.secondary',fontWeight:650,mt:.25}}>Step {summary.step} of {summary.total}</Typography>}
     {summary.started&&<LinearProgress variant="determinate" value={summary.total?summary.step/summary.total*100:0} aria-hidden sx={{my:1.25,height:6,borderRadius:3}}/>}
-    {summary.lastDone&&<Stack direction="row" gap={1} alignItems="center" sx={{color:'text.secondary'}}><CheckCircle fontSize="small" color="success"/><Typography>{summary.lastDone}</Typography></Stack>}
+    {state&&<Stack direction="row" gap={1} alignItems="center" sx={{mt:.25}}><BuildRounded fontSize="small" aria-hidden/><Typography sx={{fontWeight:700,fontSize:17}}>{state}</Typography></Stack>}
+    {summary.lastDone&&<Typography sx={{color:'text.secondary',mt:.25}}>Last done: {summary.lastDone}</Typography>}
     {summary.next&&<Typography sx={{fontWeight:700,fontSize:18,mt:.5}}>{summary.started?'Next: ':'First: '}{summary.next}</Typography>}
     <Typography variant="body2" color="text.secondary" mt={.5}>{summary.started?'Paused':'Planned'} {ago(summary.updatedAt)}</Typography>
     <Stack direction="row" gap={1} alignItems="center" mt={1.5}>
       {/* Not started until Start on Prepare: it opens Prepare again. */}
-      <Button variant="contained" onClick={resume} sx={{flex:1,minHeight:56}} aria-label={`${summary.started?'Resume':'Prepare'} ${lowerFirst(draftTitle(session))}`}>{summary.started?'Resume':'Prepare'}</Button>
+      <Button variant="contained" onClick={resume} sx={{flex:1,minHeight:56}} aria-label={`${summary.started?'Resume':'Prepare'} ${lowerFirst(title)}`}>{summary.started?'Resume':'Prepare'}</Button>
       <CancelJob session={session}/>
     </Stack>
   </Box>;
@@ -201,9 +227,11 @@ function Row({title,detail}:{title:string;detail:string}){
 
 /** A finished visit on the feed: date, what was done, the mileage and its worst finding. */
 function DoneRow({row,open}:{row:Session;open:()=>void}){
-  const findings=visitReport(row,[]).findings.filter(finding=>finding.tone==='yellow'||finding.tone==='red');
+  const report=visitReport(row,[]);
+  const findings=report.findings.filter(finding=>finding.tone==='yellow'||finding.tone==='red');
   const worst=findings.some(finding=>finding.tone==='red')?'red':findings.length?'yellow':null;
-  const detail=[row.work.odometer!==null?visitMiles(row.work.odometer):'',findings[0]?lowerFirst(findings[0].title):''].filter(Boolean).join(', ');
+  // The amber dot's meaning in words (Mara M4): "1 still due".
+  const detail=[row.work.odometer!==null?visitMiles(row.work.odometer):'',report.deferred.length?`${report.deferred.length} still due`:'',findings[0]?lowerFirst(findings[0].title):''].filter(Boolean).join(', ');
   // Green when every job was done; amber when the visit was finished with jobs deferred or skipped (owner, 2026-12-14).
   const complete=row.tasks.every(({procedure})=>row.work.taskStates[procedure.id]==='done');
   return <Box component="li"><ButtonBase onClick={open} sx={{width:'100%',display:'grid',gridTemplateColumns:'56px 20px minmax(0,1fr) auto',alignItems:'center',columnGap:1,

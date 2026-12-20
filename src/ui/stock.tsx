@@ -1,14 +1,14 @@
 'use client';
-import {useState} from 'react';
+import {useRef,useState} from 'react';
 import {useMutation} from '@tanstack/react-query';
 import {Box,Button,ButtonBase,LinearProgress,ListSubheader,MenuItem,Stack,Typography} from '@mui/material';
-import {BuildOutlined,Inventory2Outlined,WaterDropOutlined} from '@mui/icons-material';
+import {BuildOutlined,Inventory2Outlined,PhotoCameraOutlined,WaterDropOutlined} from '@mui/icons-material';
 import type {Entry,VehicleId} from '../domain/model';
 import {canShareStock} from '../domain/rockauto';
-import {measure,remaining,sharedStock,stockType} from '../domain/stock';
+import {measure,productLine,remaining,sharedStock,stockPhotoUrl,stockType} from '../domain/stock';
 import {applicableSupply,fluidNames,partNames,supplyNames,type SupplyKey} from '../domain/supplies';
 import {request,type Overview} from './api';
-import {Confirm,Empty} from './common';
+import {Confirm,Empty,Message} from './common';
 import {Sheet} from './sheet';
 
 /** An inventory item's car: one car, both cars (fluids, supplies, tools) or not set yet (an imported order line). */
@@ -36,7 +36,8 @@ export const typeValue=(row:Entry):StockTypeValue=>row.stockFitment?.key??(row.s
 export function ProductPhoto({row,size=54}:{row:Entry;size?:number}){
   const Icon=row.state==='Fluid'?WaterDropOutlined:row.state==='Tool'?BuildOutlined:Inventory2Outlined;
   const sx={width:size,height:size,flexShrink:0,borderRadius:'8px'};
-  return row.purchase?.hash?<Box component="img" src={'/api/rockauto/photo/'+row.id} loading="lazy" alt=""
+  const photo=stockPhotoUrl(row);
+  return photo?<Box component="img" src={photo} loading="lazy" alt=""
     sx={{...sx,objectFit:'contain',bgcolor:'white',p:.4}}/>:<Box sx={{...sx,display:'grid',placeItems:'center',bgcolor:'action.hover',color:'text.secondary'}}><Icon/></Box>;
 }
 function Quantity({row}:{row:Entry}){
@@ -65,7 +66,7 @@ export function StockList(props:Props){
           <ProductPhoto row={row}/>
           <Box sx={{flex:1,minWidth:0,overflowWrap:'anywhere'}}>
             <Typography fontWeight={650} lineHeight={1.25}>{row.title}</Typography>
-            {(row.sku||row.purchase)&&<Typography variant="body2" color="text.secondary">{row.purchase?.brand} {row.sku}</Typography>}
+            {productLine(row)&&<Typography variant="body2" color="text.secondary">{productLine(row)}</Typography>}
             {(both||toolsOnly||sharedStock(row)||row.purchase?.scope==='unassigned')&&<Typography variant="body2" color="primary.main">{stockCar(row)==='unassigned'?'Car: Not set':carNames[stockCar(row)]}</Typography>}
           </Box>
           <Quantity row={row}/>
@@ -75,6 +76,26 @@ export function StockList(props:Props){
     <Sheet fit name="stock" open={!!selected} title={selected?.title} close={()=>select(null)}>
       {selected&&<StockDetail {...props} row={selected} close={()=>select(null)}/>}
     </Sheet>
+  </Box>;
+}
+/** "Phillips screwdriver, flat-blade screwdriver": the requirements the product serves, in the owner's words. */
+function usedFor(row:Entry){
+  const names=(row.product?.serves??[]).map(item=>item in supplyNames?supplyNames[item as SupplyKey]:item);
+  return names.map((name,index)=>index?name.replace(/^[A-Z](?![A-Z0-9])/,letter=>letter.toLowerCase()):name).join(', ');
+}
+/** Add or replace the product photo the item shows everywhere (Inventory, Prepare). */
+export function ProductPhotoButton({row,refresh}:{row:Entry;refresh:()=>Promise<unknown>}){
+  const input=useRef<HTMLInputElement>(null);
+  const upload=useMutation({mutationFn:(file:File)=>{
+    const form=new FormData();form.set('file',file);
+    return request<Entry>(`vehicle/${row.vehicleId}/entries/${row.id}/photo`,'POST',form);
+  },onSuccess:refresh});
+  return <Box>
+    <input ref={input} type="file" accept="image/*" hidden onChange={event=>{const file=event.target.files?.[0];event.target.value='';if(file)upload.mutate(file);}}/>
+    <Button startIcon={<PhotoCameraOutlined/>} disabled={upload.isPending} onClick={()=>input.current?.click()} sx={{px:0}}>
+      {upload.isPending?'Saving photo…':stockPhotoUrl(row)?'Replace photo':'Add photo'}
+    </Button>
+    <Message error={upload.error}/>
   </Box>;
 }
 const groupNames={Fluid:'Fluids',Part:'Parts',Consumable:'Supplies',Tool:'Tools',Other:'Other'};
@@ -88,13 +109,17 @@ function StockDetail({row,refresh,edit,close}:Props&{row:Entry;close:()=>void}){
     <Stack direction="row" alignItems="center" gap={2}>
       <ProductPhoto row={row} size={88}/>
       <Box flex={1} sx={{overflowWrap:'anywhere'}}>
-        {(row.purchase?.brand||row.sku)&&<Typography fontWeight={650}>{row.purchase?.brand} {row.sku}</Typography>}
+        {productLine(row)&&<Typography fontWeight={650}>{productLine(row)}</Typography>}
+        {row.product&&row.vendor&&detail(row.vendor,row.sku||'')}
         {detail('Type',stockType(row))}
         {detail('Car',carNames[car])}
         {detail('On hand',balance.quantity===null?'Not set':balance.unit==='each'?String(balance.quantity):balance.quantity+' '+balance.unit)}
       </Box>
       {remaining(row)!==undefined&&<Quantity row={row}/>}
     </Stack>
+    {!!row.product?.serves?.length&&detail('Used for',usedFor(row))}
+    {row.product?.bought&&detail('Bought',String(row.product.bought))}
+    <ProductPhotoButton row={row} refresh={refresh}/>
     {row.link&&<Button href={row.link} target="_blank" rel="noreferrer" sx={{alignSelf:'start',px:0}}>Product page</Button>}
     {row.notes&&<Typography variant="body2" sx={{whiteSpace:'pre-wrap'}}>{row.notes}</Typography>}
     <Stack direction="row" gap={1}>

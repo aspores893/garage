@@ -12,7 +12,7 @@ import {saveSetup} from '@/server/setup';
 import { assignPhotos,photoAssignment,createReport,deleteMedia,deleteToolPhoto,toolPhotos,uploadToolPhoto,saveAndReport,reportSavedService,refreshServiceReport,mediaPatch,priorPhotos,reportOptions,updateMedia,upload,uploadReadingPhoto,viewMedia,viewReport } from '@/server/files';
 import { readLimited } from '@/server/media';
 import { csv } from '@/server/csv';
-import { addPreparationShopping,moveStock,consume,deleteEntry,receivePurchase,saveEntry } from '@/server/records';
+import { addPreparationShopping,moveStock,consume,deleteEntry,receivePurchase,saveEntry,saveProductPhoto } from '@/server/records';
 import { checkIn,createDeferral,needs,withdrawDeferral } from '@/server/planning';
 import { createSession,createTask,setServiceRemoved,deleteDraft,getFleet,getOverview,RequestError,saveVehicle,sessionDetails,wholeExport } from '@/server/store';
 import {lookupOrder,importOrder,stockPhoto} from '@/server/rockauto';
@@ -94,6 +94,13 @@ async function dispatch(request:NextRequest,{params}:Context){
     const record=entry.parse(await body());
     if(record.vehicleId!==vid)throw new RequestError('Record vehicle does not match.');
     return json(await saveEntry(record));
+  }
+  if(kind==='entries' && sub && (await params).path?.[4]==='photo' && method==='POST'){
+    if(!request.headers.get('content-type')?.startsWith('multipart/form-data;'))throw new RequestError('Choose a file to upload.');
+    const form=await new Response(new Uint8Array(await readLimited(request,20*1024*1024+16384)),{headers:{'content-type':request.headers.get('content-type')!}}).formData();
+    const file=form.get('file');
+    if(!(file instanceof File)||file.size<1)throw new RequestError('Choose a photo.');
+    return json(await saveProductPhoto(vid,uuid.parse(sub),Buffer.from(await file.arrayBuffer())),201);
   }
   if(kind==='entries' && sub && (await params).path?.[4]==='receive' && method==='POST'){
     const value=z.object({id:uuid,state:z.enum(['Tool','Part','Fluid','Consumable'])}).parse(await body());

@@ -5,7 +5,7 @@ const m1:any=await import('../src/domain/model'),m2:any=await import('../src/ui/
 const sessionSchema=(m1.session??m1.default.session),journeySteps=(m2.journeySteps??m2.default.journeySteps),catalog=(m3.catalog??m3.default.catalog);
 const [car,taskList,stepPattern,name,schemeArg,recordTask]=process.argv.slice(2);
 const base=process.env.GARAGE_URL??'http://127.0.0.1:8031',out=process.env.GARAGE_SHOTS??'test-results/visits',scheme=(schemeArg??'light') as 'light'|'dark';
-const template=await (await fetch(`${base}/api/vehicle/crv/sessions/6b740735-87f6-46fd-9033-326d369bd5d7`)).json();
+const template=await (await fetch(`${base}/api/vehicle/crv/sessions/${process.env.GARAGE_TEMPLATE??'a303a3d2-a9aa-4277-99fd-0fd13b2c3300'}`)).json();
 const id='0b0c0f7e-7b6a-4d2c-9a55-3c0b9f0d6a78';
 const task0=template.session.tasks[0];
 let fake=sessionSchema.parse({...template.session,id,vehicleId:car,tasks:taskList.split(',').map(t=>({...task0,procedure:catalog[car][t],reason:'Synthetic test',milestone:null,...(t===recordTask&&{mode:'record'})})),

@@ -17,7 +17,7 @@ export const areaRank=(area:string)=>{const index=areaOrder.indexOf(area);return
 export const inBundle=(item:NeedItem)=>item.defaultSelected||item.category==='unknown'&&!item.deferral;
 
 export function bundleTitle(needs:Pick<NeedsResult,'minder'|'items'>,items:NeedItem[]){
-  if(needs.minder?.rawCode&&items.some(item=>item.basis==='honda-minder'))return `Minder ${needs.minder.rawCode}`;
+  if(needs.minder?.rawCode&&items.some(item=>item.basis==='honda-minder'))return `Minder ${needs.minder.rawCode} service`;
   const milestones=items.flatMap(item=>item.basis==='toyota-schedule'&&item.due.milestone?[item.due.milestone]:[]);
   if(milestones.length)return `${Math.max(...milestones).toLocaleString('en-US')}-mile service`;
   return 'Due now';
@@ -54,7 +54,7 @@ export function areaLine(items:NeedItem[]){
 /** The plan button: "Plan 80,000-mile service", "Plan Minder B12 service" or "Plan service". */
 export function planLabel(title:string){
   if(title==='Due now')return 'Plan service';
-  return /^Minder /.test(title)?`Plan ${title} service`:`Plan ${title}`;
+  return `Plan ${title}`;
 }
 
 /** One word for a car on the switch. */

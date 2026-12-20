@@ -177,6 +177,18 @@ export function rotationConfirmation(session:Session,data:Overview,steps:string[
   };
 }
 
+/**
+ * Tap a wheel on the car to mark it (UI council, Theo 5): the wheel itself is the button, tap again to undo, and the step
+ * bar keeps the only primary. Never blocks: the owner can go on with any number marked.
+ */
+function WheelTaps({vehicle,done,count,complete,onDo,onUndo,readOnly}:{vehicle:VehicleId;done:(c:Corner)=>boolean;
+  /** "2 of 4 off". */count:(n:number)=>string;complete:string;onDo:(c:Corner)=>void;onUndo:(c:Corner)=>void;readOnly:boolean}){
+  const n=corners.filter(done).length;
+  return <Stack gap={1}>
+    <Typography component="h3" variant="subtitle1" fontWeight={800}>{n===4?complete:count(n)}</Typography>
+    <WheelMap vehicle={vehicle} done={corners.filter(done)} onPick={readOnly?undefined:c=>done(c)?onUndo(c):onDo(c)}/>
+  </Stack>;
+}
 function WheelSequence({vehicle,done,title,actionText,status,onDo,onUndo,readOnly,route,complete}:{
   vehicle:VehicleId;done:(c:Corner)=>boolean;title:(c:Corner)=>string;actionText:string;status:(c:Corner)=>string;
   /** The heading once every wheel is done ("All four wheels off"). */complete:string;
@@ -235,8 +247,8 @@ export function RotationStep({session,data,stepId,from:covers,edit,readOnly}:{se
   });
   if(stepId==='plan-pattern')return <WheelMap vehicle={id} route={route}/>;
   const stage=(c:Corner)=>record?.stages[c]??0;
-  if(stepId==='remove-wheels')return <WheelSequence vehicle={id} readOnly={readOnly} done={c=>stage(c)>=1}
-    title={c=>cornerNames[c]} actionText="Mark as removed" status={c=>stage(c)>=1?'Removed':''} complete="All four wheels off"
+  if(stepId==='remove-wheels')return <WheelTaps vehicle={id} readOnly={readOnly} done={c=>stage(c)>=1}
+    count={n=>`${n} of 4 off`} complete="All four wheels off"
     onDo={c=>setRecord(r=>({...r,stages:{...r.stages,[c]:Math.max(r.stages[c],1)}}))}
     onUndo={c=>setRecord(r=>r.stages[c]===1&&!corners.some(t=>route[t]===c&&r.stages[t]>=3)?{...r,stages:{...r.stages,[c]:0}}:r)}/>;
   if(stepId==='mount-wheels'&&corners.some(c=>stage(c)<1))return <Typography>Confirm wheel removal before recording installation.</Typography>;

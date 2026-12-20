@@ -168,7 +168,7 @@ test('guided rotation requires separate confirmations and preserves partial torq
   const saved=async()=> (await getSession(draft.id,'camry')).work.rotation;
   try{
     for(const n of [1,2]){
-      await expect(page.getByText('Step '+n+' of 7',{exact:true})).toBeVisible({timeout:15000});
+      await expect(page.getByText(n+' of 7',{exact:true})).toBeVisible({timeout:15000});
       await tap(/^Next:/);
     }
     await tap(/^Confirm all four removed$/);

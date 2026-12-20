@@ -115,7 +115,8 @@ function recordedService(session:Session,procedure:Procedure){
   const details=serviceDetails(session,procedure);
   if(procedure.id==='rotate'){
     const move=work.tireMove?.destinations??(work.rotation&&pattern(vehicleId,work.rotation.plan.setup));
-    if(move)details.push(corners.map(corner=>`${cornerNames[corner]} to ${lower(cornerNames[move[corner]])}`).join(', '));
+    // One sentence: only its first corner is capitalized (council M5).
+    if(move)details.push(corners.map((corner,i)=>`${i?lower(cornerNames[corner]):cornerNames[corner]} to ${lower(cornerNames[move[corner]])}`).join(', ')+'.');
     if(work.results[resultKey('rotate','torque-nuts','Vehicle')]?.done){
       const torque=maintenanceSpecs[vehicleId].wheelTorque;
       details.push(`Wheel nuts torqued to ${ftlb(torque.value)} ft-lbs (${torque.value} ${torque.unit})`);
@@ -192,7 +193,7 @@ export function visitSummary(session:Session,photos:Photo[]=[]){
       const tone=row.observationStatus??'gray';
       return row.taskId!=='tires'&&hasFinding(tone)?[{label:row.label,value:conditions[tone].label,tone}]:[];
     });
-    return {position,tone,status,tread,pressure,pad,padValue,padTone,extra};
+    return {position,tone,status,tread,pressure,pad,padValue,padTone,extra,psi:psi??null,after:after??null};
   }):[];
   const done=session.tasks.filter(({procedure})=>procedure.action!=='inspect'&&work.taskStates[procedure.id]==='done')
     .map(({procedure})=>({id:procedure.id,title:procedure.title,details:recordedService(session,procedure)}));

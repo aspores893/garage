@@ -42,6 +42,9 @@ export type LineFlags={
   sameAs?:string;
   /** The shared action (ensure) applies only in a visit with a tire rotation; otherwise the line is the job's own work. */
   rotationOnly?:boolean;
+  /** The job takes the wheels off (or refits them) itself when no rotation does; in a visit with a rotation the line is
+   *  left out (the rotation's own line does it) unless it is also a shared action. */
+  wheelsAlone?:'off'|'on';
 };
 export type LineRule=LineFlags&{
   /** Matches the line's label. */
@@ -96,7 +99,8 @@ const shared:Record<string,JobRule>={
   floor:{filler:true},
   // The cold level checks are the under-the-hood stop. An oil change in the visit warms the engine on its leak run, so the
   // dipstick reading follows that run instead of a warm-up of its own.
-  fluids:{afterFluids:['coolant','inverter','brake'],lines:[
+  // A brake bleed in the visit reads the brake fluid level at its own final check, so the hood stop doesn't wait for it.
+  fluids:{afterFluids:['coolant','inverter'],lines:[
     {match:/^Let the engine cool$/i,engine:'cold',car:'ground',hood:true},
     {match:/^Warm up, switch off/i,ensure:'warm'},
   ],steps:Object.fromEntries(['engine-coolant-level','inverter-coolant-level','brake-fluid-level'].map(id=>[id,{all:{car:'ground' as const,hood:true}}])),
@@ -115,21 +119,23 @@ const shared:Record<string,JobRule>={
 // stay on the ground. The rigid brake lines under the car go with them, while the car is up.
 const wheelsOffChecks:Record<string,string[]>={
   tires:['grounded-tire'],'brake-visual':['area-pads','area-rotor','area-caliper'],brakes:['area-pads','area-rotor','area-caliper'],
-  hoses:['area-hose','area-line'],cv:['area-cv-outer','area-cv-inner'],suspension:['area-damper','area-spring','area-arm','area-link'],
+  hoses:['area-hose'],cv:['area-cv-outer','area-cv-inner'],suspension:['area-damper','area-spring','area-arm','area-link'],
   ball:['area-ball'],steering:['area-tie'],
 };
 for(const [task,stepIds] of Object.entries(wheelsOffChecks)){
   const steps=Object.fromEntries(stepIds.map(id=>[id,{all:{car:'any' as const,wheelsOff:true}}]));
   shared[task]={...shared[task],steps:{...shared[task]?.steps,...steps}};
 }
+// The rigid brake lines run under the car: with the wheels off when they come off, otherwise with the car raised.
+shared.hoses={...shared.hoses,steps:{...shared.hoses.steps,'area-line':{all:{wheelsOff:true}}}};
 
-// The Camry's coolant drains need the car raised and the engine cold, and the refill and bleed happen on the ground. With
-// an oil change in the same visit, the oil drains while the coolant does, the under cover goes back before lowering, and
-// the coolant bleed's engine run is the oil leak run: the drain plug and filter are checked from the ground.
+// The Camry's coolant drains need the car raised and the engine cold; the refill and bleed happen with the car still level
+// on its four stands (owner, 2026-12-19). With an oil change in the same visit, the oil drains while the coolant does, and
+// the coolant bleed's engine run is the oil leak run: the drain plug and filter are checked after it.
 const oilWithCoolant={lines:[
   {match:/^Run the engine in Inspection Mode/i,skip:true},
-  {match:/^Check the drain plug and filter for drips/i,engine:'warm' as const,car:'ground' as const,title:'Check the oil drain plug and filter for drips'},
-],before:[[/^Refit the center under cover/i,/^Add the new oil/i],[/^Lower the car/i,/^Add the new oil/i]] as [RegExp,RegExp][]};
+  {match:/^Check the drain plug and filter for drips/i,engine:'warm' as const,title:'Check the oil drain plug and filter for drips'},
+]};
 
 // The shared raise and lower lines every lifting job uses (scripts/integrate-guided.mjs lifts), for jobs whose raise and
 // lower are not tagged support steps.
@@ -157,7 +163,7 @@ const rules:Record<string,JobRule>={
     {match:/^Circulate/i,runs:true},
   ]},
   'camry:transaxle':{lines:[
-    {match:raiseLine,ensure:'raise-all',keep:true},
+    {match:raiseLine,ensure:'raise-all'},
     {match:/^Remove the under covers/i,ensure:'cover-off:no1,no2'},
     {match:/^Refit the under covers/i,ensure:'cover-on:no1,no2'},
     {match:/^Find the fill and drain plugs/i,title:'Find the transaxle plugs'},
@@ -172,7 +178,8 @@ const rules:Record<string,JobRule>={
     {match:/^Clean the drain bolt magnet/i,title:'Clean the CVT drain bolt'},
     {match:/^Warm up the engine, then switch it off/i,ensure:'warm'},
     {match:/^Drain the CVT/i,drains:'cvt',waits:true,car:'all',title:'Drain the CVT'},
-    {match:/^Fill through/i,refills:'cvt',car:'level',title:'Fill the CVT'},
+    // Filled with the car level on its four stands (owner, 2026-12-19).
+    {match:/^Fill through/i,refills:'cvt',car:'all',title:'Fill the CVT'},
     {match:/^Cycle the selector/i,runs:true,car:'all'},
     {match:/^Read the level|^Seal the check/i,car:'all'},
     {match:/^Refit the access panel/i,car:'all',title:'Refit the CVT access panel'},
@@ -197,8 +204,8 @@ const rules:Record<string,JobRule>={
     'bleed-auxiliary-pump':{order:[/^Refit the access panel/i,/^Lower the rear/i,/^Lower the car/i,/^Check for leaks/i,/^Run the auxiliary pump/i]},
   }},
   'crv:diff':{lines:[
-    {match:/^Check that the AWD warning is off/i,car:'ground'},
-    {match:raiseLine,ensure:'raise-all',keep:true},
+    {match:/^Check that the AWD warning is off/i,car:'ground',title:'Check that the AWD warning is off'},
+    {match:raiseLine,ensure:'raise-all'},
     {match:lowerLine,ensure:'lower'},
     {match:/^Drain the old fluid/i,drains:'diff',waits:true,title:'Drain the differential'},
     {match:/^Pump in DPSF-II/i,refills:'diff',title:'Fill the differential'},
@@ -206,32 +213,38 @@ const rules:Record<string,JobRule>={
     {match:/^Record the result/i,car:'ground'},
   ]},
   'crv:coolant-drain-fill':{lines:[
-    {match:/^Find the radiator drain/i,car:'any'},
+    {match:/^Find the radiator drain/i,car:'all'},
     {match:/^Open the coolant tank/i,engine:'cold',car:'any'},
     {match:/^Drain, then close/i,split:[
-      {label:'Open the radiator drain',drains:'coolant',waits:true,car:'any',title:'Drain the radiator',
+      {label:'Open the radiator drain',drains:'coolant',waits:true,car:'all',title:'Drain the radiator',
         detail:'Slide the pan under the spout and keep rags handy. The coolant splashes when it starts. Turn the plastic tab counterclockwise just until coolant flows. Don’t take the plug all the way out. Let the tank drain down with the radiator, leaving the tank and hoses installed.'},
-      {label:'Close the radiator drain',car:'any',detail:'When the flow slows to a drip, turn the tab clockwise by hand until it seats.'}]},
-    {match:/^Fill the tank/i,refills:'coolant',car:'ground'},
-    {match:/^Run until the fan/i,runs:true,car:'ground'},
-    {match:/^Top up and check/i,engine:'cold',car:'ground'},
-    {match:/^Check the cold level/i,engine:'cold',car:'ground'},
+      {label:'Close the radiator drain',car:'all',detail:'When the flow slows to a drip, turn the tab clockwise by hand until it seats.'}]},
+    // Drain, fill, bleed and leak check on all four stands, level (owner, 2026-12-19); the cold level is read level too.
+    {match:/^Fill the tank/i,refills:'coolant',car:'all'},
+    {match:/^Run until the fan/i,runs:true,car:'all'},
+    {match:/^Top up and check/i,engine:'cold',car:'all'},
+    {match:/^Check the cold level/i,engine:'cold',car:'level'},
   ]},
   // Toyota bleeds at each wheel with the vacuum bleeder and the wheels on; with a rotation the wheels are off anyway.
   // The CR-V's 12 V battery is under the hood (the Camry's is in the trunk): its check is part of the under-the-hood stop.
   'crv:battery':{filler:false,steps:{inspect:{all:{hood:true}}}},
+  'camry:fluids':{with:{'brake-fluid':{lines:[{match:/^Read the brake fluid level$/i,sameAs:'brake-fluid:finish-check'}]}}},
+  'crv:fluids':{with:{'brake-fluid':{lines:[{match:/^Read the brake fluid level$/i,sameAs:'brake-fluid:brake-final-check'}]}}},
   'camry:brake-fluid':{changes:['brake'],steps:{
     'check-fluid':{all:{car:'any'}},'prepare-pump':{all:{car:'any'}},'hybrid-precautions':{all:{car:'any'}},'reservoir':{all:{car:'any'}},
     'wheel-bleeder':{all:{car:'any',wheelsOff:true}},'finish-check':{all:{car:'ground'}},
   }},
-  'crv:brake-fluid':{changes:['brake'],steps:{
+  // Honda's bleed takes the wheels off (the connect step: "Take the wheels off."), so the wheel checks use that window.
+  'crv:brake-fluid':{changes:['brake'],lines:[
+    {match:/^Follow the wheel order$/i,split:[{label:'Remove the wheels',detail:'Take the wheels off.',wheelsAlone:'off'},{wheelsOff:true,title:'Connect the bleed hose'}]},
+  ],steps:{
     'brake-reservoir':{all:{car:'any'}},
     'brake-loosen-wheels':{all:{ensure:'loosen'}},
     'brake-connect':{all:{wheelsOff:true}},
     'brake-bleed':{all:{wheelsOff:true}},
     'brake-close-bleeder':{all:{wheelsOff:true}},
     // With a rotation the rotation refits the wheels; on its own the job refits them itself.
-    'brake-refit-wheels':{all:{ensure:'wheels-on',rotationOnly:true}},
+    'brake-refit-wheels':{all:{ensure:'wheels-on',rotationOnly:true,wheelsAlone:'on'}},
   }},
 };
 
@@ -239,7 +252,8 @@ const rules:Record<string,JobRule>={
 export const ruleTables={shared,rules};
 export function jobRule(vehicle:string,task:string,visit?:Set<string>):JobRule{
   const own=rules[`${vehicle}:${task}`],base=shared[task];
-  const rule:JobRule=!own?base??{}:{...base,...own,lines:[...own.lines??[],...base?.lines??[]],steps:{...base?.steps,...own.steps}};
+  const rule:JobRule=!own?base??{}:{...base,...own,lines:[...own.lines??[],...base?.lines??[]],steps:{...base?.steps,...own.steps},
+    ...((base?.with||own.with)&&{with:{...base?.with,...own.with}})};
   const extra=Object.entries(rule.with??{}).filter(([other])=>visit?.has(other)).map(([,row])=>row);
   if(!extra.length)return rule;
   return {...rule,lines:[...extra.flatMap(row=>row.lines??[]),...rule.lines??[]]};
@@ -250,8 +264,9 @@ export const movedBefore=(vehicle:string,task:string,visit:Set<string>)=>
 
 /** Lines that show the same shared action across jobs, by preference (the jack-point lines a rotation shows first). */
 export const moveSources:Record<Exclude<FixedMove,'cool'|'wheels-on'>,{task:string;step:string}[]>={
-  'raise-front':[{task:'oil-filter',step:'raise-support'},{task:'oil',step:'raise-support'}],
-  'raise-all':[{task:'rotate',step:'raise-support-all'}],
+  // Only the parked front brake pad job still raises just the front; it brings its own lines.
+  'raise-front':[],
+  'raise-all':[{task:'rotate',step:'raise-support-all'},{task:'oil-filter',step:'raise-support'}],
   lower:[{task:'rotate',step:'torque-nuts'},{task:'oil-filter',step:'final-level'}],
   warm:[{task:'cvt',step:'drain-cvt'}],
   loosen:[{task:'rotate',step:'raise-support-all'}],
