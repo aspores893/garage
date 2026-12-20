@@ -32,6 +32,7 @@ export const flag = z.enum(['dust','heavy','cold','idle','otherOil','soot','moun
 export type Flag = z.infer<typeof flag>;
 export const vehicle = z.object({id:vehicleId, odometer:mileage.nullable(), asOf:z.iso.date().nullable(),
   vin:z.string().regex(/^[A-HJ-NPR-Z0-9]{17}$/).or(z.literal('')), trim:z.string().trim().max(80),
+  plate:z.string().trim().toUpperCase().max(12).optional(),
   inService:z.iso.date().nullable(), flags:z.array(flag).max(8),
   /** The owner's service intervals in miles, by care-policy interval id ('oil', 'cabin-filter', …); absent ids use the
    *  default schedule (src/content/care-policy.json). */

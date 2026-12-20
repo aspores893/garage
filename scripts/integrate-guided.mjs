@@ -374,7 +374,7 @@ const toolCues={
   '8 mm socket and ratchet':/8 mm|bolts?\b|ratchet/i,'14 mm spark plug socket':/plug socket|(remove|install|thread|tighten)\b.*\bplugs?\b/i,
   'Diagnostic scan tool':/scan tool|techstream|stored codes?|trouble codes?|learned value/i,'Flashlight':/flashlight|torch|look (inside|into|under|behind)/i,
   'Vacuum with nozzle':/vacuum/i,'Tire pressure gauge':/pressure|psi/i,'Tread-depth gauge':/tread/i,'Wheel nut socket':/wheel nuts?|lug/i,
-  'Compatible 12V battery tester':/tester|test the battery|voltage/i,'10 mm socket and ratchet':/clamp|J-bolt/i,'Hold-down socket and extension':/hold-down bolt/i,'Rag':/\brag\b|wipe/i,
+  '12V battery tester':/tester|test the battery|voltage/i,'10 mm socket and ratchet':/clamp|J-bolt/i,'Hold-down socket and extension':/hold-down bolt/i,'Rag':/\brag\b|wipe/i,
 };
 const partCues=[
   [/washer/i,/washer|drain (plug |bolt )?gasket/i],
@@ -834,7 +834,7 @@ task('crv','cabin-filter',{title:'Replace cabin air filter',ops:['H-CABIN-FILTER
 
 // 12 V battery.
 task('camry','battery',{title:'Inspect the 12 V battery',ops:['T-BATTERY'],mode:'guided',reason:'Scheduled 12 V battery check.',
-  tools:['Flashlight','Safety glasses','Compatible 12V battery tester'],supplies:[],prep:[],
+  tools:['Flashlight','Safety glasses','12V battery tester'],supplies:[],prep:[],
   stop:'Never let a tool touch both 12 V battery terminals. A spark can make the battery explode.',final:'Trunk battery cover back on.',
   steps:[
     S('open-cover','T-BATTERY-P01-STEP-01','Open the battery cover','Switch the power off and keep the key away from the car. Open the trunk. The 12 V battery is under a cover on the right side. Take the cover off.',
@@ -846,7 +846,7 @@ task('camry','battery',{title:'Inspect the 12 V battery',ops:['T-BATTERY'],mode:
       {location:'Battery terminals',measures:[measure('volts','Resting voltage','V',0,20),measure('cca','Measured CCA','A',0,2000)]}),
   ]});
 task('crv','battery',{title:'Inspect the 12 V battery',ops:['H-BATTERY'],mode:'guided',reason:'12 V battery check.',
-  tools:['Flashlight','Safety glasses','Compatible 12V battery tester'],supplies:[],prep:[],
+  tools:['Flashlight','Safety glasses','12V battery tester'],supplies:[],prep:[],
   stop:'Never let a tool touch both 12 V battery terminals. A spark can make the battery explode.',final:'Nothing disconnected, hood closed.',
   steps:[
     S('locate','H-BATTERY-P01-STEP-01','Find the battery','With the engine off, open the hood. The battery is on the driver’s side, just behind the airbox. The negative terminal has a sensor clipped on it. Keep sparks and flames away.',
@@ -1396,9 +1396,9 @@ task('camry','transaxle',{title:'Replace hybrid transaxle fluid',ops:['T-TRANS-F
 const coolantJack=['Floor jack','Jack stands','Wheel chocks'];
 task('camry','engine-coolant',{title:'Replace engine coolant',ops:['T-ENGINE-COOLANT'],mode:'guided',lift:'all',
   reason:'Scheduled engine coolant replacement.',specs:['T-ENGINE-COOLANT-SPEC-3','T-ENGINE-COOLANT-SPEC-1'],
-  tools:[...coolantJack,'Under-cover fastener tools','Drain hose, 8.3 mm inside diameter','Drain pan','Pliers','Spill-free funnel','Small catch container','Paper towels','Techstream','Gloves','Safety glasses'],
+  tools:[...coolantJack,'Under-cover fastener tools','Drain hose, 8.3 mm inside diameter','Drain pan','Pliers','Spill-free funnel','Small catch container','Paper towels','Gloves','Safety glasses'],
   supplies:['Toyota Super Long Life Coolant'],
-  prep:['Start with the engine cold and the hybrid system fully off. Have Techstream ready for Inspection Mode.','Have a container for the old coolant.'],
+  prep:['Start with the engine cold and the hybrid system fully off.','Have a container for the old coolant.'],
   stop:'Open the radiator cap and drain cock only on a cold engine. Hot coolant can spray out under pressure.',
   final:'Air bled out, cold level between F and L, caps and cover back on.',
   // Order and method follow The Car Care Nut's hybrid coolant video (owner, 2026-12-14), with Toyota's locations and numbers.

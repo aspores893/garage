@@ -1,0 +1,100 @@
+{
+  "kobalt": {
+    "file": "kobalt.png",
+    "backing": "light"
+  },
+  "dorman": {
+    "file": "dorman.svg",
+    "backing": "light"
+  },
+  "craftsman": {
+    "file": "craftsman.svg"
+  },
+  "bosch": {
+    "file": "bosch.svg",
+    "backing": "light"
+  },
+  "idemitsu": {
+    "file": "idemitsu.png"
+  },
+  "beck/arnley": {
+    "file": "beck-arnley.png",
+    "backing": "light"
+  },
+  "tyc": {
+    "file": "tyc.png",
+    "backing": "light"
+  },
+  "performance tool": {
+    "file": "performance-tool.png",
+    "dark": "performance-tool-white.png"
+  },
+  "dewalt": {
+    "file": "dewalt.svg"
+  },
+  "denso": {
+    "file": "denso.svg"
+  },
+  "kirkland signature": {
+    "file": "kirkland-signature.svg"
+  },
+  "milwaukee": {
+    "file": "milwaukee.svg"
+  },
+  "x autohaux": {
+    "file": "x-autohaux.svg"
+  },
+  "medicom": {
+    "file": "medicom.svg",
+    "backing": "light"
+  },
+  "vevor": {
+    "file": "vevor.png"
+  },
+  "harbor freight": {
+    "file": "harbor-freight.svg"
+  },
+  "workpro": {
+    "file": "workpro.png"
+  },
+  "fvp": {
+    "file": "fvp.png"
+  },
+  "wix": {
+    "file": "wix.png",
+    "backing": "dark"
+  },
+  "scott": {
+    "file": "scott.svg"
+  },
+  "ancel": {
+    "file": "ancel.png",
+    "backing": "dark"
+  },
+  "rain-x": {
+    "file": "rain-x.png"
+  },
+  "pittsburgh": {
+    "file": "pittsburgh.svg",
+    "backing": "light"
+  },
+  "daytona": {
+    "file": "daytona.svg",
+    "backing": "light"
+  },
+  "super tech": {
+    "file": "super-tech.png"
+  },
+  "prime ave": {
+    "file": "prime-ave.png",
+    "backing": "dark"
+  },
+  "epauto": {
+    "file": "epauto.png",
+    "backing": "light"
+  },
+  "better brake parts": {
+    "file": "better-brake-parts.png",
+    "backing": "light"
+  }
+}

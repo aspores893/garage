@@ -26,7 +26,7 @@ test('US Honda A/B interpretation, canonical order, and invalid input',()=>{
 test('Honda conditions are independent and 36-month reset calculation is calendar-based',()=>{
   const rows=planHonda({...crv,flags:['mountain','dust']},[],'2026-11-30');
   assert.ok(rows.some(row=>row.procedure.id==='cvt'));
-  assert.ok(rows.some(row=>row.procedure.id==='engine-filter'));
+  assert.ok(!rows.some(row=>row.procedure.id==='engine-filter'),'No dusty-roads filter exception (owner 2026-12-20).');
   assert.ok(!rows.some(row=>row.procedure.id==='cabin-filter'));
   assert.equal(rows.find(row=>row.procedure.id==='brake-fluid')?.date,'2024-01-30');
   assert.equal(addMonths('2024-01-31',1),'2024-02-29');
@@ -129,31 +129,31 @@ test('under-hood order: engine-off work first, cold reservoir checks before any 
 test('research tool wording maps to saved equipment; optional tools are never missing or bought',()=>{
   assert.deepEqual(toolLine('8 mm socket and short hand ratchet'),{name:'8 mm socket and ratchet',optional:false});
   assert.deepEqual(toolLine('Light'),{name:'Flashlight',optional:false});
-  assert.deepEqual(toolLine('Battery tester compatible with actual chemistry/rating (optional)'),{name:'Compatible 12V battery tester',optional:true});
+  assert.deepEqual(toolLine('Battery tester compatible with actual chemistry/rating (optional)'),{name:'12V battery tester',optional:true});
   assert.deepEqual(toolLine('Vacuum with nozzle'),{name:'Vacuum with nozzle',optional:false});
   assert.equal(toolLine('Hands (two clamps and two guides)'),null);
   assert.equal(toolLine('Vehicle controls'),null);
   for(const line of ['8 mm socket and short hand ratchet','Vacuum with nozzle','Safety glasses','Face shield','Gloves','Clean funnel'])
     assert.ok((equipmentNames as readonly string[]).includes(toolLine(line)!.name),line);
   const base=catalog.crv.battery;
-  const battery=procedure.parse({...base,tools:['Flashlight','Safety glasses','Compatible 12V battery tester (optional)','Hands']});
+  const battery=procedure.parse({...base,tools:['Flashlight','Safety glasses','12V battery tester (optional)','Hands']});
   const tasks=[{procedure:battery,reason:'Test',milestone:null},{procedure:procedure.parse({...base,id:'battery-2',tools:['Light']}),reason:'Test',milestone:null}];
   const rows=preparation('crv',tasks,[],[{name:'Flashlight',quantity:1,details:''}]);
-  assert.deepEqual(rows.filter(row=>row.kind==='tool').map(row=>row.title),['Flashlight','Safety glasses','Compatible 12V battery tester']);
+  assert.deepEqual(rows.filter(row=>row.kind==='tool').map(row=>row.title),['Flashlight','Safety glasses','12V battery tester']);
   assert.equal(rows.find(row=>row.title==='Flashlight')?.status,'Ready');
   assert.equal(rows.find(row=>row.title==='Safety glasses')?.toBuy,1);
-  const tester=rows.find(row=>row.title==='Compatible 12V battery tester')!;
+  const tester=rows.find(row=>row.title==='12V battery tester')!;
   assert.equal(tester.optional,true);
   assert.equal(tester.toBuy,0);
-  const stocked={id:'910ee70f-681a-47e8-9061-dbc2bf476994',vehicleId:'crv',kind:'inventory',title:'compatible 12v battery tester',date:'2026-11-30',odometer:null,notes:'',state:'Tool',component:'',position:'',quantity:1,unit:'',cents:null,sku:'',vendor:'',link:'',revision:0,linkedSessionId:'',resolvedOn:''} as const;
-  assert.equal(preparation('crv',tasks,[stocked]).find(row=>row.title==='Compatible 12V battery tester')?.status,'Ready','An inventory tool is ready without a condition check.');
-  assert.equal(ownsTool('Compatible 12V battery tester',[],[stocked],'crv'),true,'An inventory tool counts as owned.');
-  assert.equal(ownsTool('Compatible 12V battery tester',[],[stocked],'camry'),false,'Inventory is per vehicle.');
+  const stocked={id:'910ee70f-681a-47e8-9061-dbc2bf476994',vehicleId:'crv',kind:'inventory',title:'12v battery tester',date:'2026-11-30',odometer:null,notes:'',state:'Tool',component:'',position:'',quantity:1,unit:'',cents:null,sku:'',vendor:'',link:'',revision:0,linkedSessionId:'',resolvedOn:''} as const;
+  assert.equal(preparation('crv',tasks,[stocked]).find(row=>row.title==='12V battery tester')?.status,'Ready','An inventory tool is ready without a condition check.');
+  assert.equal(ownsTool('12V battery tester',[],[stocked],'crv'),true,'An inventory tool counts as owned.');
+  assert.equal(ownsTool('12V battery tester',[],[stocked],'camry'),false,'Inventory is per vehicle.');
   assert.equal(ownsTool('Drain pan',[{name:'Drain pan',quantity:1,details:''}],[],'camry'),true);
   assert.equal(ownsTool('Drain pan',[],[{...stocked,quantity:0,title:'Drain pan'}],'crv'),false,'None left in stock is not owned.');
   // A required use of the same tool elsewhere wins over the optional line.
-  const required=procedure.parse({...base,id:'battery-3',tools:['Compatible 12V battery tester']});
-  assert.equal(preparation('crv',[...tasks,{procedure:required,reason:'Test',milestone:null}],[]).find(row=>row.title==='Compatible 12V battery tester')?.optional,false);
+  const required=procedure.parse({...base,id:'battery-3',tools:['12V battery tester']});
+  assert.equal(preparation('crv',[...tasks,{procedure:required,reason:'Test',milestone:null}],[]).find(row=>row.title==='12V battery tester')?.optional,false);
 });
 test('prepare lists needs by type; nothing is verified against a saved product or catalog part',()=>{
   const tasks=['engine-filter','oil-filter','wipers'].map(id=>snap('crv',id));
@@ -252,7 +252,7 @@ test('lift-dependent work lists the jack, stands and chocks as ordinary tools; o
   assert.ok(!preparation('crv',[snap('crv','engine-filter'),snap('crv','fluids')],[]).some(row=>row.title==='Floor jack'));
   // A guided step built from T-LIFT / H-LIFT makes any task lift-dependent.
   const raised=procedure.parse({...catalog.crv.battery,id:'synthetic-raised',tools:[],steps:[{...catalog.crv.battery.steps[0],guide:{researchId:'H-LIFT-P01-STEP-01'}}]});
-  assert.deepEqual(preparation('crv',[{procedure:raised,reason:'Test',milestone:null}],[]).map(row=>row.title),['Floor jack','Jack stands','Wheel chocks']);
+  assert.deepEqual(preparation('crv',[{procedure:raised,reason:'Test',milestone:null}],[]).map(row=>row.title),['Floor jack','Jack stands','Wheel chocks','Safety glasses'],'Safety glasses go out for every visit.');
   assert.deepEqual(toolLine('Matching filter wrench'),{name:'Filter wrench',optional:false});
   assert.deepEqual(toolLine('Calibrated torque wrench covering 40 N·m'),{name:'Torque wrench',optional:false});
   assert.deepEqual(toolLine('Rated floor jack with sufficient reach/travel and correct platform'),{name:'Floor jack',optional:false});

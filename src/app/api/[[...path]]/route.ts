@@ -11,6 +11,7 @@ import {demoCommand,getWheelDemo,saveWheelDemo,startWheelDemo,wheelDemoEnabled} 
 import {saveSetup} from '@/server/setup';
 import { assignPhotos,photoAssignment,createReport,deleteMedia,deleteToolPhoto,toolPhotos,uploadToolPhoto,saveAndReport,reportSavedService,refreshServiceReport,mediaPatch,priorPhotos,reportOptions,updateMedia,upload,uploadReadingPhoto,viewMedia,viewReport } from '@/server/files';
 import { readLimited } from '@/server/media';
+import { cacheDocument,deleteDocument,listDocuments,saveDocument,uploadDocumentFile,viewDocument } from '@/server/documents';
 import { csv } from '@/server/csv';
 import { addPreparationShopping,moveStock,consume,deleteEntry,receivePurchase,saveEntry,saveProductPhoto } from '@/server/records';
 import { checkIn,createDeferral,needs,withdrawDeferral } from '@/server/planning';
@@ -53,6 +54,15 @@ async function dispatch(request:NextRequest,{params}:Context){
     if(method==='GET' && !kind)return json(await toolPhotos());
     if(method==='POST' && !kind)return json(await uploadToolPhoto(request),201);
     if(method==='DELETE' && kind){await deleteToolPhoto(uuid.parse(kind));return json({ok:true});}
+  }
+  // Product documentation, shared by both vehicles: /api/documents[/<id>[/file|/cache]].
+  if(resource==='documents'){
+    if(!key&&method==='GET')return json(await listDocuments());
+    if(!key&&method==='PUT')return json(await saveDocument(await body()));
+    if(key&&kind==='file'&&method==='GET')return viewDocument(uuid.parse(key));
+    if(key&&kind==='file'&&method==='POST')return json(await uploadDocumentFile(request,uuid.parse(key)),201);
+    if(key&&kind==='cache'&&method==='POST')return json(await cacheDocument(uuid.parse(key)));
+    if(key&&!kind&&method==='DELETE'){await deleteDocument(uuid.parse(key));return json({ok:true});}
   }
   if(resource!=='vehicle')return error('Page not found.',404);
   const vid=vehicleId.parse(key);

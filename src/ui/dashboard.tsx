@@ -24,7 +24,7 @@ import {ChromeActions} from './task-page';
 
 export type Screen='Garage'|'Service'|'History'|'Library'|'Inventory'|'Settings';
 /** Planner entry points. `task:<id>` seeds the plan with one catalog task. */
-export type Intent='setup-tires'|'setup-oil'|'schedule'|'oil'|'coolant'|'rotate'|'wheel-area'|'inspection'|'issues'|'specifications'|'shopping'|'past'|'edit-record'|`task:${string}`;
+export type Intent='setup-tires'|'setup-oil'|'schedule'|'oil'|'coolant'|'rotate'|'filters'|'wheel-area'|'inspection'|'issues'|'specifications'|'shopping'|'past'|'edit-record'|`task:${string}`;
 
 const latestDraft=(sessions:Session[])=>sessions.filter(row=>row.status==='draft').sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt))[0];
 const attention:CarState[]=['Past due','Finding','Needs reading','Due'];

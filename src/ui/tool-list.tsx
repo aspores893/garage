@@ -1,4 +1,6 @@
 'use client';
+import { ProductDocuments } from './documents';
+import { brandOf,modelRest,ProductName,productRest } from './brand';
 // Tools have one home (UI council M2, owner 2026-12-20): Inventory > Tools lists the garage equipment the guides name and
 // any other tool in inventory, each with one state, have it or not. Prepare reads and writes the same list. Equipment is
 // shared by both cars; an inventory tool keeps its own car.
@@ -8,7 +10,7 @@ import { Box,Button,Checkbox,IconButton,Stack,TextField,Typography } from '@mui/
 import { entry,localDate,type Entry,type VehicleId } from '../domain/model';
 import { equipmentNames,type Equipment,type EquipmentName } from '../domain/rotation';
 import { ownsTool,toolStatus } from '../domain/preparation';
-import { isPrimary,productLine,productName,rankProducts,servesTool,stockPhotoUrl } from '../domain/stock';
+import { isPrimary,productName,rankProducts,servesTool,stockPhotoUrl } from '../domain/stock';
 import { Star,StarBorder } from '@mui/icons-material';
 import { toolGroup,toolGroupNames } from './tool-groups';
 import { toNm,wrenchLimit } from '../domain/units';
@@ -97,13 +99,14 @@ function Products({name,rows,edit,close,refresh}:{name:string;rows:Entry[];edit:
     {rows.map(row=><Stack key={row.id} direction="row" gap={1.5} sx={{py:1.25,borderTop:1,borderColor:'divider'}}>
       <ProductPhoto row={row} size={64}/>
       <Box flex={1} minWidth={0} sx={{overflowWrap:'anywhere'}}>
-        <Typography sx={{fontWeight:600,lineHeight:1.3}}>{productName(row)}</Typography>
+        <Typography sx={{fontWeight:600,lineHeight:1.3}}><ProductName row={row}/></Typography>
         <Typography variant="body2" color="text.secondary">{[row.product?.model,row.vendor&&row.vendor+(row.sku&&row.sku!==row.product?.model?' '+row.sku:''),
           (row.quantity??1)!==1&&'×'+row.quantity].filter(Boolean).join(', ')}</Typography>
         <Stack direction="row" gap={2} alignItems="center">
           <Button size="small" onClick={()=>{close();edit(row);}} sx={{px:0,minWidth:0}}>Edit</Button>
           <ProductPhotoButton row={row} refresh={refresh}/>
         </Stack>
+        <ProductDocuments row={row}/>
       </Box>
       {rows.length>1&&<IconButton disabled={star.isPending} onClick={()=>star.mutate(row)} aria-pressed={isPrimary(row,name)}
         aria-label={`Use ${productName(row)} for ${name.charAt(0).toLowerCase()+name.slice(1)}`} sx={{alignSelf:'center',color:isPrimary(row,name)?'warning.main':'text.secondary'}}>
@@ -134,8 +137,8 @@ export function ToolInventory({data,stock,both,refresh,edit}:{data:Overview;stoc
     const status=own.owned?toolStatus(name,data.equipment,data.entries):'Missing';
     const flag=status==='Check torque range'?status:null;
     // The go-to product shows on the row; the others are one tap away.
-    const detail=products.length?<>{productName(shelf)}{products.length>1&&<Box component="span" sx={{display:'block'}}>{products.length-1} more</Box>}{carLine(shelf)}</>:saved?.details||undefined;
-    return <ToolRow key={name} name={name} detail={detail} stockPhoto={shelf&&stockPhotoUrl(shelf)} products={products.length>0}
+    const detail=products.length?<>{productRest(shelf)}{products.length>1&&<Box component="span" sx={{display:'block'}}>{products.length-1} more</Box>}{carLine(shelf)}</>:saved?.details||undefined;
+    return <ToolRow key={name} name={name} brand={shelf?brandOf(shelf)||undefined:undefined} detail={detail} stockPhoto={shelf&&stockPhotoUrl(shelf)} products={products.length>0}
       extra={close=><>
         {products.length>0&&<Products name={name} rows={products} edit={edit} close={close} refresh={refresh}/>}
         {equipment&&<EquipmentDetails vid={vid} data={data} name={equipment} refresh={refresh} close={close}/>}
@@ -146,8 +149,8 @@ export function ToolInventory({data,stock,both,refresh,edit}:{data:Overview;stoc
           equipment?<HaveIt own={own} title={name}/>:<Box sx={{width:8}}/>}
       </Stack>}/>;
   };
-  const extraRow=(row:Entry)=><ToolRow key={row.id} name={row.title} open={()=>edit(row)} stockPhoto={stockPhotoUrl(row)}
-    detail={productLine(row)||carLine(row)?<>{productLine(row)}{carLine(row)}</>:undefined}
+  const extraRow=(row:Entry)=><ToolRow key={row.id} name={row.title} brand={brandOf(row)||undefined} open={()=>edit(row)} stockPhoto={stockPhotoUrl(row)}
+    detail={modelRest(row)||carLine(row)?<>{modelRest(row)}{carLine(row)}</>:undefined}
     trailing={<Box sx={{pr:{xs:2,sm:0}}}>{quantity(row.quantity)}</Box>}/>;
   const all=[...equipmentNames.filter(name=>name!=='Other tools and supplies'),...served];
   return <Box sx={{mx:{xs:-2,sm:0}}}>

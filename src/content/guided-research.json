@@ -7908,7 +7908,7 @@
       "lift": null,
       "tools": [
         "Flashlight",
-        "Compatible 12V battery tester"
+        "12V battery tester"
       ],
       "supplies": [],
       "prep": [],
@@ -8037,14 +8037,14 @@
                 ],
                 "detail": "Use a tester made for this battery’s type and rating. Follow its instructions for hookup and temperature. A resting voltage reading alone won’t tell you how healthy the battery is.",
                 "tools": [
-                  "Compatible 12V battery tester"
+                  "12V battery tester"
                 ],
                 "parts": [],
                 "refs": []
               }
             ],
             "tools": [
-              "Compatible 12V battery tester"
+              "12V battery tester"
             ],
             "parts": []
           },
@@ -8145,7 +8145,7 @@
       "lift": null,
       "tools": [
         "Flashlight",
-        "Compatible 12V battery tester"
+        "12V battery tester"
       ],
       "supplies": [],
       "prep": [],
@@ -8272,7 +8272,7 @@
                   "crv-om-terminal"
                 ],
                 "tools": [
-                  "Compatible 12V battery tester"
+                  "12V battery tester"
                 ],
                 "parts": [],
                 "refs": [
@@ -8282,7 +8282,7 @@
               }
             ],
             "tools": [
-              "Compatible 12V battery tester"
+              "12V battery tester"
             ],
             "parts": []
           },
@@ -17428,14 +17428,13 @@
         "Spill-free funnel",
         "Small catch container",
         "Paper towels",
-        "Techstream",
         "Gloves"
       ],
       "supplies": [
         "Toyota Super Long Life Coolant"
       ],
       "prep": [
-        "Start with the engine cold and the hybrid system fully off. Have Techstream ready for Inspection Mode.",
+        "Start with the engine cold and the hybrid system fully off.",
         "Have a container for the old coolant."
       ],
       "stop": "Open the radiator cap and drain cock only on a cold engine. Hot coolant can spray out under pressure.",

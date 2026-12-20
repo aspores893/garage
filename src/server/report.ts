@@ -136,7 +136,7 @@ export async function renderReport(input:Report){
   const schedule=work.code?`Maintenance Minder ${work.code}`
     :session.tasks.find(task=>task.milestone)?.milestone?`Toyota schedule, ${session.tasks.find(task=>task.milestone)!.milestone!.toLocaleString('en-US')} mi`:'';
   const performer=performerLabel(session);
-  const facts:[string,string][]=([['Service',schedule],['Performed by',performer],['VIN',vehicle.vin],
+  const facts:[string,string][]=([['Service',schedule],['Performed by',performer],['VIN',vehicle.vin],['License plate',vehicle.plate??''],
     ['Shop report',work.wheelReport??'']] as [string,string][]).filter(([,value])=>value);
   let fx=left;
   for(const [label,value] of facts){

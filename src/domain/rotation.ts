@@ -26,10 +26,12 @@ export function blankSetup():InstalledSetup{
 // "matching six-point drain socket"), spark plugs (T-PLUGS / H-PLUGS "14 mm thin-wall spark plug retaining socket") and the
 // dipstick check (T-OIL-LEVEL / H-OIL-LEVEL "Rag, light, funnel").
 export const equipmentNames=['Flashlight','Phillips screwdriver','Flat-blade screwdriver','Filter wrench','Under-cover fastener tools','Floor jack','Jack stands','Wheel chocks','Torque wrench','Wheel nut socket','Tire pressure gauge','Diagnostic scan tool','Tread-depth gauge','Brake pad gauge','Drain pan','Other tools and supplies',
-  '8 mm socket and ratchet','Vacuum with nozzle','Compatible 12V battery tester','Safety glasses','Face shield','Gloves','Funnel',
+  '8 mm socket and ratchet','Vacuum with nozzle','12V battery tester','Safety glasses','Face shield','Gloves','Funnel',
   'Six-point drain plug socket','14 mm spark plug socket','Rag'] as const;
 export type EquipmentName=typeof equipmentNames[number];
-export const equipment=z.array(z.object({name:z.enum(equipmentNames),quantity:z.number().int().min(1).max(99),details:notes,
+/** Names saved before a rename read as the current one (owner, 2026-12-20: "just 12V battery tester"). */
+const renamedEquipment:Record<string,EquipmentName>={'Compatible 12V battery tester':'12V battery tester'};
+export const equipment=z.array(z.object({name:z.preprocess(value=>typeof value==='string'?renamedEquipment[value]??value:value,z.enum(equipmentNames)),quantity:z.number().int().min(1).max(99),details:notes,
   condition:z.enum(['unknown','ready','service-due','unavailable']).optional(),
   torqueRange:z.object({min:z.number().nonnegative().max(2000),max:z.number().positive().max(2000)})
     .refine(range=>range.min<range.max,'The maximum torque has to be higher than the minimum.').optional(),

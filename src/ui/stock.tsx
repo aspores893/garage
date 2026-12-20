@@ -1,4 +1,6 @@
 'use client';
+import { ProductDocuments } from './documents';
+import { BrandTitle,brandOf,modelRest,ProductLine } from './brand';
 import {useRef,useState} from 'react';
 import {useMutation} from '@tanstack/react-query';
 import {Box,Button,ButtonBase,LinearProgress,ListSubheader,MenuItem,Stack,Typography} from '@mui/material';
@@ -65,8 +67,8 @@ export function StockList(props:Props){
         {items.map(row=><ButtonBase key={row.id} component={toolsOnly?'div':'button'} disabled={toolsOnly} onClick={()=>select(row)} sx={{display:'flex',width:'100%',gap:1.5,py:1.4,textAlign:'left',borderBottom:1,borderColor:'divider'}}>
           <ProductPhoto row={row}/>
           <Box sx={{flex:1,minWidth:0,overflowWrap:'anywhere'}}>
-            <Typography fontWeight={650} lineHeight={1.25}>{row.title}</Typography>
-            {productLine(row)&&<Typography variant="body2" color="text.secondary">{productLine(row)}</Typography>}
+            <Typography fontWeight={650} lineHeight={1.25}><BrandTitle brand={brandOf(row)||undefined}>{row.title}</BrandTitle></Typography>
+            {modelRest(row)&&<Typography variant="body2" color="text.secondary">{modelRest(row)}</Typography>}
             {(both||toolsOnly||sharedStock(row)||row.purchase?.scope==='unassigned')&&<Typography variant="body2" color="primary.main">{stockCar(row)==='unassigned'?'Car: Not set':carNames[stockCar(row)]}</Typography>}
           </Box>
           <Quantity row={row}/>
@@ -109,7 +111,7 @@ function StockDetail({row,refresh,edit,close}:Props&{row:Entry;close:()=>void}){
     <Stack direction="row" alignItems="center" gap={2}>
       <ProductPhoto row={row} size={88}/>
       <Box flex={1} sx={{overflowWrap:'anywhere'}}>
-        {productLine(row)&&<Typography fontWeight={650}>{productLine(row)}</Typography>}
+        {productLine(row)&&<Typography fontWeight={650}><ProductLine row={row}/></Typography>}
         {row.product&&row.vendor&&detail(row.vendor,row.sku||'')}
         {detail('Type',stockType(row))}
         {detail('Car',carNames[car])}
@@ -122,6 +124,7 @@ function StockDetail({row,refresh,edit,close}:Props&{row:Entry;close:()=>void}){
     <ProductPhotoButton row={row} refresh={refresh}/>
     {row.link&&<Button href={row.link} target="_blank" rel="noreferrer" sx={{alignSelf:'start',px:0}}>Product page</Button>}
     {row.notes&&<Typography variant="body2" sx={{whiteSpace:'pre-wrap'}}>{row.notes}</Typography>}
+    <ProductDocuments row={row}/>
     <Stack direction="row" gap={1}>
       <Button onClick={()=>{close();edit?.(row);window.scrollTo(0,0);}}>Edit</Button>
       <Button sx={{ml:'auto'}} color="error" onClick={()=>setRemoving(true)}>Remove</Button>

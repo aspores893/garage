@@ -20,7 +20,7 @@ import {wheelDemoEnabled} from './wheel-demo';
 import {settings} from './schema';
 import {wheelPart,wheelResultError} from '../domain/wheel-area';
 import {componentSnapshot,replacements,wheelObservationDate} from './component-history';
-import { deferrals, entries, historyImports, media, minderObservations, odometerReadings, readingMedia, reports, sessionAudit, sessions, stockMovements, vehicles } from './schema';
+import { deferrals, entries, historyImports, media, productDocuments, minderObservations, odometerReadings, readingMedia, reports, sessionAudit, sessions, stockMovements, vehicles } from './schema';
 import {historicalRotation,missingRecordFields,modeEvidence,needsStepResults,recordEvidence,recordValueError,taskMode} from '../domain/execution';
 import {availableNeeds,planningOverview,recordReading,resolveDeferrals,syncSessionReading} from './planning';
 
@@ -505,6 +505,7 @@ export async function wholeExport(){
     entries:await tx.select().from(entries), stockMovements:await tx.select().from(stockMovements), media:await tx.select().from(media),reports:await tx.select().from(reports),
     odometerReadings:await tx.select().from(odometerReadings), readingMedia:await tx.select().from(readingMedia), minderObservations:await tx.select().from(minderObservations),
     deferrals:await tx.select().from(deferrals), historyImports:await tx.select().from(historyImports),
+    productDocuments:await tx.select().from(productDocuments),
   }),{isolationLevel:'repeatable read',accessMode:'read only'});
 }
 export const reportLock=(id:string)=>sql`select pg_advisory_xact_lock(hashtextextended(${id}, 33))`;

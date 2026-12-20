@@ -1,4 +1,5 @@
 'use client';
+import { BrandTitle } from './brand';
 // Tools and parts as a list the owner can scan, each tool with the owner's own photo (owner, 2026-12-12): tap a tool
 // to see it large and to add or replace its photo. One photo per tool name, shared by both cars and every job.
 import { useRef,useState,type ReactNode } from 'react';
@@ -32,18 +33,18 @@ const headSx={fontSize:14,fontWeight:650,color:'text.secondary',pt:'14px',pb:'4p
 
 /** One tappable tool row. `trailing` replaces the chevron (Prepare's "Have it"); `extra` sits under the photo in its sheet
  * (the garage equipment details), and `open` replaces the sheet (an inventory item's own sheet). */
-export function ToolRow({name,detail,trailing,stockPhoto,extra,open:openOwn,products=false}:{name:string;stockPhoto?:string;detail?:ReactNode;trailing?:ReactNode;
+export function ToolRow({name,label=name,brand,detail,trailing,stockPhoto,extra,open:openOwn,products=false}:{name:string;label?:string;brand?:string;stockPhoto?:string;detail?:ReactNode;trailing?:ReactNode;
   extra?:(close:()=>void)=>ReactNode;open?:()=>void;products?:boolean}){
   const photoOf=useToolPhotos();
   const [open,setOpen]=useState(false);
   const photo=photoOf(name);
   return <>
     <Box sx={{...rowSx,pr:{xs:trailing?1:2,sm:0}}}>
-      <ButtonBase onClick={()=>openOwn?openOwn():setOpen(true)} aria-label={extra||openOwn?name:`${name}, ${photo?'see your photo':stockPhoto?'see photo':'add a photo'}`}
+      <ButtonBase onClick={()=>openOwn?openOwn():setOpen(true)} aria-label={extra||openOwn?label:`${label}, ${photo?'see your photo':stockPhoto?'see photo':'add a photo'}`}
         sx={{display:'flex',alignItems:'center',gap:1.5,flex:1,minWidth:0,minHeight:48,justifyContent:'flex-start',textAlign:'left',borderRadius:1}}>
         <ToolThumb photo={photo} stockPhoto={stockPhoto}/>
         <Box flex={1} minWidth={0}>
-          <Typography sx={{fontSize:16,lineHeight:1.3}}>{name}</Typography>
+          <Typography sx={{fontSize:16,lineHeight:1.3}}><BrandTitle brand={brand}>{label}</BrandTitle></Typography>
           {detail&&<Typography sx={{fontSize:14,color:'text.secondary'}}>{detail}</Typography>}
         </Box>
         {!trailing&&<ChevronRight sx={{color:'text.secondary',fontSize:20}}/>}

@@ -69,7 +69,11 @@ export function ownsTool(name:string,kit:Equipment,entries:Entry[],vid:VehicleId
 type Requirement={key:string;title:string;unit:'qt'|'each';quantity:number|null;kind:'tool'|'part'|'fluid'|'other';
   sku?:string;specLabel?:string;stockFitment?:StockFitment;needsBuildMonth?:boolean;detail?:string;torqueNm?:number;
   /** Needed only in a branch of the work (a top-up if low, a blade if worn, an optional tester): never "missing", never bought. */
-  optional?:boolean};
+  optional?:boolean;
+  /** Shown in place of the title, which stays the saved equipment name ("21 mm wheel nut socket"). */
+  label?:string;
+  /** The jobs (procedure ids) in this visit that use it, in visit order. */
+  tasks?:string[]};
 export type Material=Requirement & {onShelf?:Entry;shelfItems?:Entry[];available:number;needed:number|null;pending:number;
   /** Goes on the shopping list: toBuy in the planned unit, or 0 when the amount isn't known. */
   toBuy:number;buy:boolean;status:string};
@@ -95,15 +99,22 @@ const toolAliases:[RegExp,EquipmentName][]=[
   [/^tread(-| )depth gauge\b/i,'Tread-depth gauge'],
   [/^8 ?mm socket\b/i,'8 mm socket and ratchet'],
   [/^vacuum( cleaner)?\b/i,'Vacuum with nozzle'],
-  [/\bbattery tester\b/i,'Compatible 12V battery tester'],
+  [/\bbattery tester\b/i,'12V battery tester'],
   [/^(safety glasses|eye protection)\b/i,'Safety glasses'],
   [/^face shield\b/i,'Face shield'],
   [/^gloves\b/i,'Gloves'],
   [/^(clean )?funnel\b/i,'Funnel'],
   [/^phillips\b/i,'Phillips screwdriver'],
-  [/^drain pan\b/i,'Drain pan'],
+  // A clean pan and a small catch container are the drain pan too (owner, 2026-12-20: "is that not like... one thing").
+  [/^(clean )?drain pan\b|^small catch container\b/i,'Drain pan'],
 ];
 const optionalMark=/\s*\((optional|if needed)\)\s*$/i;
+/** Which socket of a set fits, in the row's name (owner, 2026-12-20: "14mm drain plug socket and 21mm wheel nut socket").
+ * Drain plug: the size the oil guides use. Wheel nuts: not in the manufacturer research; the commonly published sizes. */
+const socketSize:Record<string,Record<VehicleId,string>|undefined>={
+  'Wheel nut socket':{camry:'21 mm wheel nut socket',crv:'19 mm wheel nut socket'},
+  'Six-point drain plug socket':{camry:'14 mm drain plug socket',crv:'17 mm drain plug socket'},
+};
 const notEquipment=/^(hands?|vehicle controls|helper)\b/i;
 /**
  * Support equipment for work under a raised car: research T-LIFT / H-LIFT tool_plan "Rated floor jack ...", "Matched rated
@@ -191,9 +202,12 @@ const rounded=(amount:number)=>Number(amount.toFixed(3));
 export function preparation(vid:VehicleId,tasks:TaskSnapshot[],entries:Entry[],kit:Equipment=[],setup:InstalledSetup|null=null):Material[]{
   const materials=new Map<string,Requirement>();
   const stock=entries.filter(row=>row.purchase?.scope!=='unassigned'&&(row.vehicleId===vid||sharedStock(row)));
+  let current='';
   function add(item:Requirement){
     const prior=materials.get(item.key);
+    item.tasks=[...new Set([...prior?.tasks??[],current])];
     if(prior){
+      prior.tasks=item.tasks;
       // A required need covers the same item's optional branch; an optional line never changes a required quantity.
       if(item.optional&&!prior.optional)return;
       if(!item.optional&&!prior.optional&&item.kind!=='tool')item.quantity=prior.quantity===null||item.quantity===null?null:prior.quantity+item.quantity;
@@ -202,11 +216,14 @@ export function preparation(vid:VehicleId,tasks:TaskSnapshot[],entries:Entry[],k
     materials.set(item.key,item);
   }
   for(const {procedure} of tasks){
+    current=procedure.id;
     const lines=procedure.tools.filter(line=>!supportLine.test(line));
     const support=liftDependent(procedure)||lines.length<procedure.tools.length;
-    for(const line of [...lines,...support?supportTools:[]]){
+    // Safety glasses go out for every visit (owner, 2026-12-20).
+    for(const line of [...lines,...support?supportTools:[],'Safety glasses']){
       const tool=toolLine(line);
       if(tool)add({key:'tool/'+tool.name,title:tool.name,unit:'each',quantity:1,kind:'tool',optional:tool.optional,
+        ...socketSize[tool.name]&&{label:socketSize[tool.name]![vid]},
         torqueNm:tool.name==='Torque wrench'&&['oil','oil-filter'].includes(procedure.id)?maintenanceSpecs[vid].drainTorque.value:undefined});
     }
     const parts=taskParts[procedure.id]??[];
@@ -235,7 +252,9 @@ export function preparation(vid:VehicleId,tasks:TaskSnapshot[],entries:Entry[],k
       const needed=1-available;
       const pending=stock.some(row=>row.kind==='shopping'&&row.state!=='Received'&&row.title===item.title)?1:0;
       const buy=status==='Missing'&&!pending&&!item.optional;
-      return {...item,...onShelf&&{onShelf,shelfItems},available,needed,pending,toBuy:buy?1:0,buy,status};
+      // One drain pan per fluid drained in the visit ("2 drain pans" for oil and coolant).
+      const pans=item.title==='Drain pan'?new Set((item.tasks??[]).map(id=>taskFluids[id]??id)).size:1;
+      return {...item,...onShelf&&{onShelf,shelfItems},...pans>1&&{label:pans+' drain pans',quantity:pans},available,needed,pending,toBuy:buy?1:0,buy,status};
     }
     const counts=(kind:'inventory'|'shopping')=>stock.reduce((total,row)=>
       row.kind===kind&&row.state!=='Received'&&row.quantity!==null&&matched(vid,row,item)?total+(inPlannedUnits(row.quantity,row.unit,item.unit)??0):total,0);

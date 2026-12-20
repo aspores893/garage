@@ -1,5 +1,6 @@
 import { pgTable, text, jsonb, uuid, integer, timestamp, primaryKey, index, unique, numeric, date } from 'drizzle-orm/pg-core';
 import type { WheelAction } from '../domain/wheel-demo';
+import type { ProductDocumentData } from '../domain/documents';
 import type { Entry, Photo, ReadingPhoto, Session, ToolPhoto, TaskSnapshot, Vehicle, Work } from '../domain/model';
 
 export const vehicles=pgTable('vehicles',{
@@ -64,6 +65,12 @@ export const toolMedia=pgTable('tool_media',{
   id:uuid().primaryKey(), tool:text().notNull(), data:jsonb().$type<ToolPhoto>().notNull(), sha256:text().notNull(), size:integer().notNull(),
   createdAt:timestamp('created_at',{withTimezone:true,mode:'string'}).defaultNow().notNull(),
 },t=>[index('tool_media_tool').on(t.tool)]);
+// Migration 009: documentation for catalog products; the cached PDF is media <id>.pdf.
+export const productDocuments=pgTable('product_documents',{
+  id:uuid().primaryKey(), productKey:text('product_key').notNull(), data:jsonb().$type<ProductDocumentData>().notNull(),
+  revision:integer().default(0).notNull(), sha256:text(), size:integer(),
+  createdAt:timestamp('created_at',{withTimezone:true,mode:'string'}).defaultNow().notNull(),
+},t=>[index('product_documents_product').on(t.productKey)]);
 export const minderObservations=pgTable('minder_observations',{
   id:uuid().primaryKey(), vehicleId:text('vehicle_id').references(()=>vehicles.id).notNull(),
   observedOn:date('observed_on',{mode:'string'}).notNull(), miles:integer(),

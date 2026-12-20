@@ -4,7 +4,7 @@ const groups:[string,RegExp][]=[
   ['Lifting',/jack|\bstands?\b|chock|creeper|ramp/i],
   ['Hand tools',/wrench|socket|ratchet|screwdriver|pliers|hex key|torx|\bbit\b|fastener tool|square-drive|clip/i],
   ['Draining and filling',/drain pan|funnel|drain hose|extractor|pump|measuring container|catch|collection bottle|bleed hose|splash pad|oil container|tubing/i],
-  ['Gauges and testers',/gauge|tester|scan tool|techstream/i],
+  ['Gauges and testers',/gauge|tester|scan tool/i],
   ['Safety',/safety glasses|face shield|gloves/i],
 ];
 export const toolGroupNames=[...groups.map(([label])=>label),'Other tools'];

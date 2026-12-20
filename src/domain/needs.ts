@@ -705,6 +705,7 @@ function ownerRoutine(car: Vehicle, ctx: Ctx, sessions: Session[], items: NeedIt
 // --- Entry point ----------------------------------------------------------------------------------
 const order: NeedCategory[] = ['overdue', 'due', 'condition', 'upcoming', 'conditional', 'unknown', 'optional'];
 
+const filterTasks = new Set(['air-check', 'cabin-check', 'engine-filter', 'cabin-filter']);
 export function evaluateNeeds(input: NeedsInput, policyOverride: Partial<NeedsPolicy> = {}): NeedsResult {
   const policy = {...defaultNeedsPolicy, ...policyOverride};
   const {vehicle, asOf} = input;
@@ -739,6 +740,13 @@ export function evaluateNeeds(input: NeedsInput, policyOverride: Partial<NeedsPo
     items.push(item);
   }
   if (ctx) ownerRoutine(vehicle, ctx, sessions, items, base);
+  // The owner's schedule covers both air filters whatever the roads (owner, 2026-12-20: "you dont need to specify if
+  // dusty roads"): no driving-condition entries for the filters or their checks.
+  for (let i = items.length - 1; i >= 0; i--)
+    if ((items[i].category === 'conditional' || items[i].condition) && filterTasks.has(items[i].taskId)) items.splice(i, 1);
+  // The filter checks come with every oil change (owner, 2026-12-20: "every 3000 with oil").
+  const oil = items.find(item => item.taskId === 'oil-filter' && (['due', 'overdue'].includes(item.category) ||
+    item.basis === 'owner-routine' && item.category === 'unknown'));
   // Recommended care (care-policy.json): pre-selected once its interval is reached or with no record; omitted before
   // that. A due, overdue or open-finding item for the same task already covers it. The interval runs from the later of
   // the last itemized check and the last visit-level inspection (rule 5b).
@@ -760,7 +768,9 @@ export function evaluateNeeds(input: NeedsInput, policyOverride: Partial<NeedsPo
     const nextDate = anchor && row.everyMonths ? addMonths(anchor.date, row.everyMonths) : null;
     const byMiles = milesAgo !== null && milesAgo >= row.everyMiles;
     const byTime = !!nextDate && nextDate <= asOf;
-    if (anchor && !byMiles && !byTime) continue;
+    // Unless they were already done since the oil came due.
+    const withOil = !!oil && !!replacement && !(anchor?.odometer != null && oil.due.miles != null && anchor.odometer >= oil.due.miles);
+    if (anchor && !byMiles && !byTime && !withOil) continue;
     const research = rules.ownerCare.find(care => care.task === row.task);
     const item = base(row.task, `${vehicle.id}:owner-care:${row.task}`);
     Object.assign(item, {title: row.title, category: 'optional', basis: 'owner-care', recommended: true,
@@ -771,7 +781,7 @@ export function evaluateNeeds(input: NeedsInput, policyOverride: Partial<NeedsPo
       remaining: anchor ? {miles: nextMiles !== null && reading ? nextMiles - reading.miles : null, days: nextDate ? daysBetween(asOf, nextDate) : null} : null,
       reasons: [visit ? `Last ${inspectedBy([visit]).toLowerCase()} inspection ${monthYear(visit.date)}`
         : checked ? byMiles ? `Last checked ${mi(milesAgo!)} mi ago` : `Last checked ${monthsAgo(checked.date, asOf)}` : 'No record',
-        row.everyMonths===0 ? `Check every ${mi(row.everyMiles)} mi` : `Recommended every ${mi(row.everyMiles)} mi or ${plural(row.everyMonths, 'month')}`]});
+        replacement ? 'With every oil change' : row.everyMonths===0 ? `Check every ${mi(row.everyMiles)} mi` : `Recommended every ${mi(row.everyMiles)} mi or ${plural(row.everyMonths, 'month')}`]});
     items.push(item);
   }
   // Other research owner care: never pre-selected, cadence only as the research states it. Toyota tasks already on

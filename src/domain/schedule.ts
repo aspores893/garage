@@ -85,8 +85,6 @@ export function planHonda(v:Vehicle,history:Session[],asOf:string,raw=''){
   const rows:PlanRow[]=[];
   const flags=v.flags;
   const due:[string,number|null,number|null,string][]=[['oil',12,null,'Annual oil exception after the dashboard reset'],['brake-fluid',36,null,'Brake fluid exception after item 7 reset']];
-  if (flags.includes('dust'))due.push(['engine-filter',null,15000,'Dusty driving exception']);
-  if (flags.includes('soot'))due.push(['cabin-filter',null,15000,'High-soot urban driving exception']);
   if (flags.includes('mountain'))due.push(['cvt',null,25000,'Low-speed mountain driving or regular towing exception']);
   due.push(['idle-check',null,160000,'Idle speed inspection']);
   for(const [key,months,miles,reason] of due){

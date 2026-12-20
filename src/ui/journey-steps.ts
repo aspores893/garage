@@ -211,7 +211,7 @@ const jobNames:[string[],string][]=[
   [['cvt'],'CVT fluid change'],[['diff'],'Rear differential fluid change'],[['coolant-drain-fill'],'Coolant change'],
   [['engine-coolant'],'Coolant change'],[['inverter'],'Inverter coolant change'],[['transaxle'],'Transaxle fluid change'],
   [['brake-fluid'],'Brake fluid change'],[['engine-filter'],'Engine air filter change'],[['cabin-filter'],'Cabin air filter change'],
-  [['plugs'],'Spark plug change'],[['battery-replace'],'12 V battery change'],[['hv-clean'],'Hybrid filter cleaning'],
+  [['plugs'],'Spark plug change'],[['battery-replace'],'12 V battery change'],[['battery'],'12 V battery check'],[['hv-clean'],'Hybrid filter cleaning'],
 ];
 /** One job's short name: "Oil change", "Brake fluid change"; otherwise its title. */
 export const jobLabel=(procedure:{id:string;title:string})=>jobName([procedure.id])??procedure.title;

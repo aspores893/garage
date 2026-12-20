@@ -1,4 +1,5 @@
 'use client';
+import { ProductDocuments } from './documents';
 import { useState,useEffect,useRef,type ReactNode } from 'react';
 import {carOptions,genericTypes,StockList,stockCar,typeOptions,typeValue,type StockCar,type StockTypeValue} from './stock';
 import {ImportOrder} from './stock-order';
@@ -72,7 +73,8 @@ export function VehicleSettings({data,refresh,section}:{section?:string;data:Ove
           <TextField label="In-service date (optional)" type="date" value={car.inService??''} onChange={e=>field('inService',e.target.value||null)} slotProps={{inputLabel:{shrink:true}}}/>
         </Box>
         <Stack direction={{xs:'column',sm:'row'}} gap={1.5}><TextField label="VIN (optional)" value={car.vin} onChange={e=>field('vin',e.target.value.toUpperCase())} slotProps={{htmlInput:{maxLength:17}}}/>
-          <TextField label="Trim (optional)" value={car.trim} onChange={e=>field('trim',e.target.value)} slotProps={{htmlInput:{maxLength:80}}}/></Stack>
+          <TextField label="Trim (optional)" value={car.trim} onChange={e=>field('trim',e.target.value)} slotProps={{htmlInput:{maxLength:80}}}/>
+          <TextField label="License plate (optional)" value={car.plate??''} onChange={e=>field('plate',e.target.value.toUpperCase()||undefined)} slotProps={{htmlInput:{maxLength:12}}}/></Stack>
         <Divider/><Typography component="h2" variant="h6">Driving conditions</Typography>
         <Stack>{applicable.map(key=><FormControlLabel key={key} label={flagNames[key]} control={<Checkbox checked={car.flags.includes(key)} onChange={e=>field('flags',e.target.checked?[...car.flags,key]:car.flags.filter(flag=>flag!==key))}/>}/>)}</Stack>
         <Button variant="contained" type="submit" disabled={save.isPending} sx={{alignSelf:'start'}}>Save vehicle</Button>
@@ -218,6 +220,7 @@ function EntryForm({record,cancel,done,sessions=[],resolving=false,heading}:{rec
       <TextField label="Part number" value={input.sku} onChange={e=>field('sku',e.target.value)}/>
       {input.state==='Fluid'&&!input.purchase&&<NumberField label="Container size" decimal value={input.capacity??null} set={value=>field('capacity',value??undefined)} unit={input.unit}/>}
       <TextField label="Product link" type="url" value={input.link} onChange={e=>field('link',e.target.value)}/>
+      {input.kind==='inventory'&&record.revision>0&&<ProductDocuments row={record} editing/>}
     </>}
     {resolving?<TextField label="Repair note (optional)" value={repair} onChange={e=>setRepair(e.target.value)} multiline minRows={2} slotProps={{htmlInput:{maxLength:Math.max(0,5990-input.notes.length)}}}/>:<TextField label={input.kind==='diagnostic'?'Scan tool, freeze frame and observations':'Notes'} value={input.notes} onChange={e=>field('notes',e.target.value)} multiline minRows={2}/>}
     <Stack direction="row" gap={1}><Button type="submit" variant="contained" disabled={save.isPending}>{input.kind==='issue'&&input.state==='Resolved'?'Save resolution':'Save'}</Button><Button onClick={cancel}>Cancel</Button></Stack>

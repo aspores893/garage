@@ -642,20 +642,12 @@ test('a Maintenance reminder reset task never counts as a Minder reset', () => {
   assert.equal(item?.category, 'upcoming');
 });
 
-test('Honda conditions: unconfirmed dust is conditional; confirmed dust without history is unknown', () => {
+test('no driving-condition entries for the air filters, dusty or not (owner 2026-12-20)', () => {
   const minder = observation('', null, [], '2026-11-25', 70);
-  let item = find(evaluateNeeds(input({vehicle:crv, odometer:reading('crv', 60100), minder})), 'crv:branch:dust:engine-filter');
-  assert.equal(item?.category, 'conditional');
-  assert.equal(item?.condition, 'dust');
-  assert.deepEqual(item?.conditions, ['dust']);
-  assert.equal(item?.defaultSelected, false);
-  const dusty = {...crv, flags:['dust'] as Flag[]};
-  item = find(evaluateNeeds(input({vehicle:dusty, odometer:reading('crv', 60100), minder})), 'crv:branch:dust:engine-filter');
-  assert.equal(item?.category, 'unknown');
-  const filter = service('crv', '2026-01-01', 50000, ['engine-filter']);
-  item = find(evaluateNeeds(input({vehicle:dusty, odometer:reading('crv', 64500), minder, sessions:[filter]})), 'crv:branch:dust:engine-filter');
-  assert.equal(item?.category, 'due');
-  assert.equal(item?.due.miles, 65000);
+  for (const flags of [[], ['dust', 'soot']] as Flag[][]) {
+    const result = evaluateNeeds(input({vehicle:{...crv, flags}, odometer:reading('crv', 60100), minder}));
+    assert.ok(!result.items.some(item => item.condition && ['engine-filter', 'cabin-filter', 'air-check', 'cabin-check'].includes(item.taskId)));
+  }
 });
 
 test('an open finding is a condition item; a resolved one is not', () => {
@@ -728,13 +720,24 @@ test('recommended care: pre-selected when its interval is reached or unrecorded,
 
 test('engine and cabin checks recur at 3,000 miles from inspection or replacement, independently of time',()=>{
   for(const vehicle of [crv,camry]){
-    const sessions=[service(vehicle.id,'2026-02-01',60000,['engine-filter','cabin-filter'])];
+    const sessions=[service(vehicle.id,'2026-02-01',60000,['engine-filter','cabin-filter','oil-filter'])];
     const care=(miles:number)=>evaluateNeeds(input({vehicle,sessions,odometer:reading(vehicle.id,miles)})).items
       .filter(item=>item.recommended&&['air-check','cabin-check'].includes(item.taskId)).map(item=>item.taskId).sort();
     assert.deepEqual(care(62999),[]);
     assert.deepEqual(care(63000),['air-check','cabin-check']);
     sessions.push(service(vehicle.id,'2026-11-30',63000,['air-check']));
     assert.deepEqual(care(63001),['cabin-check']);
+  }
+});
+
+test('the filter checks come with every oil change (owner 2026-12-20)',()=>{
+  for(const vehicle of [crv,camry]){
+    // Filters checked at 61,000, oil and filters changed at 60,000: oil is due at 63,000 and the checks come with it.
+    const sessions=[service(vehicle.id,'2026-02-01',60000,['oil-filter','engine-filter','cabin-filter']),service(vehicle.id,'2026-03-01',61000,['air-check','cabin-check'])];
+    const care=(miles:number)=>evaluateNeeds(input({vehicle,sessions,odometer:reading(vehicle.id,miles)})).items
+      .filter(item=>item.recommended&&['air-check','cabin-check'].includes(item.taskId)).map(item=>item.taskId).sort();
+    assert.deepEqual(care(62000),[]);
+    assert.deepEqual(care(63000),['air-check','cabin-check']);
   }
 });
 
