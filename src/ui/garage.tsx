@@ -148,7 +148,7 @@ function TaskBar({chrome,car}:{chrome:Chrome;car?:ReactNode}){
   return <Box sx={{...barSx,...focus&&{fontFeatureSettings:'normal'}}}>
     <Stack direction="row" alignItems="center" gap={.5} sx={{minHeight:focus?58:56,px:focus?.5:{xs:.5,sm:2.5,lg:3.5},...focus&&{maxWidth:792,mx:'auto'}}}>
       {chrome.back&&<IconButton aria-label={chrome.lead==='close'?'Close':'Back'} onClick={chrome.back}>{chrome.lead==='close'?<Close/>:<ArrowBack/>}</IconButton>}
-      {chrome.openSteps?<ButtonBase aria-label="Service steps" aria-haspopup="dialog" aria-expanded={!!chrome.stepsOpen} onClick={chrome.openSteps}
+      {chrome.openSteps?<ButtonBase aria-label="Visit steps" aria-haspopup="dialog" aria-expanded={!!chrome.stepsOpen} onClick={chrome.openSteps}
         sx={{flex:1,minWidth:0,minHeight:56,px:1.5,py:.5,alignItems:'start',flexDirection:'column',textAlign:'left'}}>
         <Stack direction="row" alignItems="center" width="100%">
           <Typography noWrap sx={{fontSize:16,fontWeight:630,lineHeight:1.25}}>{chrome.title}</Typography>

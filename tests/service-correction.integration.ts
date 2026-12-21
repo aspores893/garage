@@ -54,7 +54,7 @@ test('edit past steps and save one revision, preserving tire evidence and refres
     const edit={click:async()=>{await more.click();await page.getByRole('menuitem',{name:'Edit service record'}).click();}};
     const chooseStep=async(name:RegExp)=>{
       await page.getByRole('button',{name:'Edit steps',exact:true}).click();
-      await page.getByRole('dialog',{name:'Service steps'}).getByRole('button',{name}).first().click();
+      await page.getByRole('dialog',{name:'Visit steps'}).getByRole('button',{name}).first().click();
     };
     await edit.click();
     await page.getByRole('button',{name:'Review changes',exact:true}).click();

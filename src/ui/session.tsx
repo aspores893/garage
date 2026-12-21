@@ -693,7 +693,7 @@ function StepSheet({open,model,steps,currentIndex,close,pick,review,editing}:{op
     </Box>;
   };
   return <>
-    <Sheet name="steps" open={open} close={close} title={model.status==='finished'?'Service steps':visitName} actions={<>
+    <Sheet name="steps" open={open} close={close} title={model.status==='finished'?'Visit steps':visitName} actions={<>
       {/* Finish is the main action only once the run reaches its last screen (owner review 2026-12-12). */}
       <Button variant={currentIndex>=steps.length-1?'contained':'outlined'} onClick={review} sx={{flex:1}}>
         {editing?'Review changes':model.status==='finished'?'Review':'Review and finish'}

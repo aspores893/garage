@@ -69,7 +69,7 @@ async function reviewPage(id:string,width=390,colorScheme:'light'|'dark'='light'
   return page;
 }
 async function showReview(page:Page){
-  await page.getByRole('button',{name:'Service steps',exact:true}).click();
+  await page.getByRole('button',{name:'Visit steps',exact:true}).click();
   await page.getByRole('dialog').getByRole('button',{name:'Review and finish',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Review',exact:true})).toBeVisible();
 }

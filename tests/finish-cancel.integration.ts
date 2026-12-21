@@ -45,7 +45,7 @@ test('Finish requires explicit job decisions and saves independent notes without
   await expect(page.getByRole('heading',{name:'Left front',exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Save and quit',exact:true})).toBeVisible();
   await shot(page,'step-390-light');
-  await page.getByRole('button',{name:'Service steps'}).click();
+  await page.getByRole('button',{name:'Visit steps'}).click();
   await page.getByRole('dialog').getByRole('button',{name:'Review and finish',exact:true}).click();
   const finish=page.getByRole('button',{name:'Finish',exact:true});
   await expect(finish).toHaveCount(0);
@@ -134,7 +134,7 @@ test('job note survives changes of outcome and Finish refuses an unreviewed requ
   assert.equal(withoutDecision.status,400);
   const page=await open('crv',draft.id,'dark');
   page.setDefaultTimeout(8000);
-  await page.getByRole('button',{name:'Service steps'}).click();
+  await page.getByRole('button',{name:'Visit steps'}).click();
   await page.getByRole('dialog').getByRole('button',{name:'Review and finish'}).click();
   await page.getByRole('button',{name:'Review job',exact:true}).click();
   const dialog=page.getByRole('dialog');
@@ -181,7 +181,7 @@ test('guided rotation requires separate confirmations and preserves partial torq
     await page.screenshot({path:'/tmp/garage-torque.png',animations:'disabled'});
     await tap(/^Previous step$/);
     await tap(/^Next:/);
-    await tap(/^Service steps$/);
+    await tap(/^Visit steps$/);
     await page.getByRole('dialog').getByRole('button',{name:/Set pressures/}).click();
     await tap(/^Review$/);
     await expect(page.getByRole('button',{name:/^Mark .+ complete$/})).toHaveCount(0);
@@ -215,14 +215,14 @@ test('oil and filter visit resumes the paused step, keeps notes and permits corr
     await tap(/^Next:/);
     await expect(page.getByRole('heading',{name:'Drain the oil'})).toBeVisible();
     await page.getByRole('checkbox').first().click();
-    await tap(/^Service steps$/);
+    await tap(/^Visit steps$/);
     await dialog.getByRole('button',{name:/Fit the new engine air filter/}).click();
     await tap(/^Review$/);
     await dialog.getByLabel('Job note').fill('Synthetic filter');
     await tap(/^Go to oil change$/);
     await expect(page.getByRole('heading',{name:'Drain the oil'})).toBeVisible();
     await expect(page.getByRole('checkbox').first()).toBeChecked();
-    await tap(/^Service steps$/);
+    await tap(/^Visit steps$/);
     await dialog.getByRole('button',{name:/Change the oil filter and refit the drain bolt/}).click();
     await expect(page.getByRole('heading',{name:'Change the oil filter and refit the drain bolt'})).toBeVisible();
     await page.evaluate(()=>document.fonts.ready);
@@ -237,7 +237,7 @@ test('oil and filter visit resumes the paused step, keeps notes and permits corr
     await page.screenshot({path:'/tmp/garage-oil-large.png',animations:'disabled'});
     await page.reload();
     await expect(page.getByRole('heading',{name:'Change the oil filter and refit the drain bolt'})).toBeVisible();
-    await tap(/^Service steps$/);
+    await tap(/^Visit steps$/);
     await dialog.getByRole('button',{name:/Read the dipstick/}).click();
     await tap(/^Review$/);
     await dialog.getByLabel('Job note').fill('Synthetic oil');
@@ -258,12 +258,12 @@ test('oil and filter visit resumes the paused step, keeps notes and permits corr
     const [previous]=(await sessionDetails(draft.id,'crv')).reports;
     await tap(/^More actions$/);
     await page.getByRole('menuitem',{name:'Edit service record'}).click();
-    await tap(/^Service steps$/);
+    await tap(/^Visit steps$/);
     await dialog.getByRole('button',{name:/Change the oil filter and refit the drain bolt/}).click();
     await expect(page.getByRole('heading',{name:'Change the oil filter and refit the drain bolt'})).toBeVisible();
     await page.waitForTimeout(500);
     await page.screenshot({path:'/tmp/garage-reopen.png',animations:'disabled'});
-    await expect(page.getByRole('button',{name:'Service steps'})).toBeVisible();
+    await expect(page.getByRole('button',{name:'Visit steps'})).toBeVisible();
     await tap(/^Review changes$/);
     await tap(/^Oil change.*Complete/i);
     await dialog.getByLabel('Job note').fill('Corrected oil');
@@ -311,7 +311,7 @@ test('a shared dipstick screen ends both jobs without deciding either',async()=>
   const dialog=page.getByRole('dialog');
   const tap=(name:RegExp)=>page.getByRole('button',{name}).click();
   try{
-    await tap(/^Service steps$/);
+    await tap(/^Visit steps$/);
     await dialog.getByRole('button',{name:/Read the dipstick/i}).click();
     await tap(/^Review$/);
     await expect(dialog).toBeVisible();

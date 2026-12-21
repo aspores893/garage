@@ -94,7 +94,7 @@ export async function openStepList(page:Page,step?:string){
   const list=page.getByRole('dialog').last();
   // The header button can take a moment to respond right after the screen loads: retry the tap.
   await expect(async()=>{
-    if(!await page.getByRole('dialog').count())await button(page,'Service steps').click({timeout:3000});
+    if(!await page.getByRole('dialog').count())await button(page,'Visit steps').click({timeout:3000});
     await expect(list).toBeVisible({timeout:4000});
   }).toPass({timeout:20_000});
   if(step)await list.getByRole('button',{name:new RegExp(`^${step}\\b`)}).first().click();

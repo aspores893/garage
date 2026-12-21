@@ -126,7 +126,10 @@ export function liveStep(session:Session,row:JourneyRow){
   if(session.status!=='draft'||row.covers?.length||row.split||row.built||row.corner||row.hood)return undefined;
   return currentStepGuide(session.vehicleId,row.procedure.id,row.step.id,row.procedure.steps.map(item=>item.id));
 }
-export const runStepLabel=(session:Session,row:JourneyRow)=>row.corner?`${row.position} wheel`:row.hood?'Under the hood':liveStep(session,row)?.label??row.step.label;
+// A job done without the guide is one record screen headed with the job's name; the step list says the same (spec triage
+// 2026-12-21: the list said "Raise the car").
+export const runStepLabel=(session:Session,row:JourneyRow)=>row.corner?`${row.position} wheel`:row.hood?'Under the hood'
+  :modeOf(session,row.procedure.id)==='record'?row.procedure.title:liveStep(session,row)?.label??row.step.label;
 /** The car's state for a screen of a lift-once service. */
 export const phaseNames:Record<RunPhase,string>={before:'Car on ground',raised:'Car raised',after:'Car lowered'};
 

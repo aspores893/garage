@@ -68,7 +68,7 @@ test('CR-V oil and rotation: one raise, the car state in the bar, the job above 
   // Both jobs share the one raise; the jobs' names sit above the step title.
   await expect(page.getByText('Tire rotation + Oil change',{exact:true})).toBeVisible();
   await shot(page,'raise-390-light');
-  await page.getByRole('button',{name:'Service steps'}).click();
+  await page.getByRole('button',{name:'Visit steps'}).click();
   const sheet=page.getByRole('dialog');
   for(const name of ['Car on ground','Car raised','Car lowered'])await expect(sheet.getByRole('heading',{name,exact:true})).toBeVisible();
   await expect(sheet.getByRole('button',{name:/Read the dipstick/})).toBeVisible();
