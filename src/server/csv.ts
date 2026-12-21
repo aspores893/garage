@@ -19,7 +19,7 @@ export async function csv(vid:VehicleId,kind:string){
       const values=serviceDetails(row,procedure);
       return values.length?[{procedure,values}]:[];
     });
-    if(kind==='history') records=[['Date','Mileage','Code','Performed by','Tasks','Recorded values','Notes','Cost cents'],...history.map(row=>[row.work.date,row.work.odometer,row.work.code,row.work.performedBy,row.tasks.map(item=>item.procedure.title+' ('+(row.work.jobDecisions?.[item.procedure.id]??row.work.taskStates[item.procedure.id]??'pending')+')').join(' | '),
+    if(kind==='history') records=[['Date','Mileage','Code','Performed by','Jobs','Recorded values','Notes','Cost cents'],...history.map(row=>[row.work.date,row.work.odometer,row.work.code,row.work.performedBy,row.tasks.map(item=>item.procedure.title+' ('+(row.work.jobDecisions?.[item.procedure.id]??row.work.taskStates[item.procedure.id]??'pending')+')').join(' | '),
       details(row).map(({procedure,values})=>`${procedure.title}: ${values.join(', ')}`).join(' | '),serviceNotes(row).join('\n'),row.work.cents])];
     else records=[['Date','Mileage','Category','Item','Position','Condition','Measurements','Notes'],...history.flatMap(row=>[
       ...reportRows({...row,vehicleId:vid}).filter(row=>row.readings.length||row.result.status!=='gray'||row.statusLabel).map(item=>[row.work.date,row.work.odometer,item.category,item.label,item.position,item.statusLabel??item.result.status,item.readings.join(' | '),item.result.notes]),

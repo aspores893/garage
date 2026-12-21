@@ -2,7 +2,7 @@ import {purchase} from './rockauto';
 import {stockFitment,supplyKey} from './supplies';
 import {componentInstances,wheelAccess,wheelCoverage} from './wheel-area';
 import { z } from 'zod';
-import {documentedTireMove,rotationRecord} from './rotation';
+import {documentedTireMove,rotationRecord,toolName} from './rotation';
 import {inspectionSet,tireCoverage,tirePhase} from './tire-inspection';
 
 export const profiles = {
@@ -142,7 +142,7 @@ export type OdometerReading = z.infer<typeof odometerReading>;
 export const readingPhoto = z.object({id:z.uuid(), vehicleId:z.enum(['camry','crv']), readingId:z.uuid(), observedOn:z.iso.date(), width:z.number().nullable(), height:z.number().nullable()});
 export type ReadingPhoto = z.infer<typeof readingPhoto>;
 /** The owner's photo of one of their tools (migration 008). `tool` is the normalized tool name (toolKey). */
-export const toolPhoto = z.object({id:z.uuid(), tool:z.string().min(1).max(120), name:z.string().max(120), width:z.number().nullable(), height:z.number().nullable()});
+export const toolPhoto = z.object({id:z.uuid(), tool:z.string().min(1).max(120).transform(toolName), name:z.string().max(120), width:z.number().nullable(), height:z.number().nullable()});
 export type ToolPhoto = z.infer<typeof toolPhoto>;
 /** One key per tool name, so "Floor jack" in any job finds the same photo. */
 export const toolKey = (name:string) => name.toLowerCase().replace(/\s+/g,' ').trim().slice(0,120);
@@ -171,6 +171,9 @@ export const work = z.object({
   notes:z.string().max(10000).default(''), cents:z.number().int().min(0).max(1e8).nullable().default(null),
   cursor:z.number().int().min(0).max(1000).default(0), resets:z.array(z.string().max(15)).max(9).default([]),
   pausedSteps:z.record(z.string(),z.number().int().nonnegative()).optional(),
+  /** What's ticked on screen: step lines (line numbers) and Prepare's get-out list (item keys). Saved with the visit so it
+   *  follows the owner to another device (cleanup plan chunk 6). Never a result: a tick records nothing as done. */
+  ticks:z.record(z.string().max(300),z.array(z.union([z.number().int().min(0).max(500),z.string().max(200)])).max(300)).optional(),
   stockUsed:z.array(z.object({task:z.string().min(1).max(100),key:supplyKey,inventoryId:uuid,
     name:z.string().min(1).max(350),unit:z.string().max(35),quantity:z.number().min(0).max(1e7).nullable()})).max(150).optional(),
   jobNotes:z.record(z.string(),z.string().max(1000)).optional(),
@@ -231,10 +234,10 @@ export type EntryKind = z.infer<typeof entryKinds>;
  */
 export const product = z.object({
   maker:z.string().trim().max(80), model:z.string().trim().max(80).optional(),
-  serves:z.array(z.string().trim().min(1).max(120)).max(12).optional(),
+  serves:z.array(z.string().trim().min(1).max(120).transform(toolName)).max(12).optional(),
   photo:z.string().regex(/^[a-f0-9]{64}$/).optional(), bought:z.number().positive().max(1e7).optional(),
   /** The requirements this is the owner's go-to product for: the one Prepare and Inventory show (owner, 2026-12-20). */
-  primary:z.array(z.string().trim().min(1).max(120)).max(12).optional(),
+  primary:z.array(z.string().trim().min(1).max(120).transform(toolName)).max(12).optional(),
 });
 export type Product = z.infer<typeof product>;
 export const entry = z.object({

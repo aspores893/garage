@@ -50,7 +50,9 @@ test('generated guided research and photo manifest are in sync with research',()
 
 test('long guide sections cover each original step in saved order',()=>{
   // Combined screens (guide.from) replace sections; a task built from them has none.
-  for(const task of Object.values(guided.tasks).filter(task=>task.steps.length>=5&&!task.steps.some(step=>step.guide.from))){
+  // The brake pad guides are parked half built (owner, 2026-12-18: "leave those for now"); check them once they resume.
+  const parked=new Set(['pads-front','pads-rear']);
+  for(const task of Object.values(guided.tasks).filter(task=>task.steps.length>=5&&!task.steps.some(step=>step.guide.from)&&!parked.has(task.taskId))){
     const procedure=catalog[task.vehicle][task.taskId];
     const phases=guidePhases(task.vehicle,procedure);
     assert(phases.length>1,`${task.vehicle} ${task.taskId}`);
@@ -186,7 +188,8 @@ test('oil, filter and plug walkthroughs carry research-sourced torque and quanti
   for(const key of ['camry:oil-filter','crv:oil','crv:oil-filter','camry:plugs','crv:plugs'])assert.equal(guided.tasks[key].mode,'guided',key);
   // Toyota's leak check is shown as information in the step, never as a block.
   const leak=covering('camry:oil-filter','leak-check');
-  assert.match(leak.instruction,/In Techstream, open Hybrid Control > Utility > Inspection Mode\./);
+  assert.match(leak.instruction,/Put the car in maintenance mode\./);
+  assert.doesNotMatch(leak.instruction,/Techstream/);
 });
 
 // Owner 2026-12-06: no common-sense reminders such as level ground or the driveway.
@@ -297,7 +300,7 @@ test('supplied step photos lead and factory diagrams fill the location gaps',()=
     assert(first,`${task} ${key}: expected a supplied photo first`);
     assert.match(assets[first.ref].locator??'',/^(research for garage|Photos-1-001)\.zip \/ /);
   }
-  // All three coolant videos enter maintenance mode with the pedal sequence; Techstream only reads the pump speed.
+  // All three coolant videos enter maintenance mode with the pedal sequence.
   assert.match(step('camry:engine-coolant','bleed').instruction,/press the accelerator to the floor twice/);
   assert(step('camry:inverter','open-cap').guide.refs.every(ref=>!assets[ref].locator?.includes('engine coolant.png')));
 });
@@ -382,7 +385,7 @@ test('oil and rotation walkthroughs carry tickable checklists and researched tim
   // The capacity is the line's spec; the step itself gives the first pour (owner video).
   assert.match(JSON.stringify(step('camry:oil-filter','refill').guide.specs),/4\.8 US qt \(4\.5 L\)/,'quarts first');
   assert.match(step('camry:oil-filter','refill').instruction,/Pour about 4\.5 US qt of 0W-16/);
-  assert(step('camry:oil-filter','leak-check').guide.checklist!.flatMap(lineText).some(text=>/^If you don’t have Techstream/.test(text)),'a leak check without Techstream');
+  assert(step('camry:oil-filter','leak-check').guide.checklist!.flatMap(lineText).some(text=>/^Check again after your first short drive/.test(text)),'a second leak check after a drive');
   for(const key of ['camry:oil-filter','crv:oil','crv:oil-filter']){
     assert(guided.tasks[key].steps.every((row:{measures:unknown[]})=>row.measures.length===0),`${key}: no oil quantity entry`);
     assert(!guided.tasks[key].record.some((field:{id:string})=>['amount-added','amount-drained'].includes(field.id)),`${key}: no oil quantity record field`);

@@ -2,6 +2,7 @@
 import { createContext,useCallback,useContext,useEffect,useRef,useState,type CSSProperties,type PointerEvent,type ReactNode,type Ref } from 'react';
 import { Box,Button,IconButton,Snackbar,SnackbarContent } from '@mui/material';
 import { Close } from '@mui/icons-material';
+import { setBeforeWrite } from './api';
 
 // One snackbar host above the bottom slot (UI overhaul §5). useUndo().run applies a change locally at once, offers
 // Undo for 8 s, then commits. A failed commit reverts and shows the server's message. Closing the tab before the
@@ -9,25 +10,30 @@ import { Close } from '@mui/icons-material';
 // (or ×) dismisses it at once; dismissing an Undo commits the change now.
 type Note={key:number;text:string;undo?:()=>void};
 type Undoable={label:string;apply:()=>void;commit:()=>Promise<unknown>;revert:()=>void};
-const Context=createContext<{show:(text:string)=>void;run:(change:Undoable)=>void}|null>(null);
+// flush() commits a change still waiting out its Undo window and resolves once it is saved, so a write that depends on
+// it (a new job right after "Job canceled") never races the server.
+const Context=createContext<{show:(text:string)=>void;run:(change:Undoable)=>void;flush:()=>Promise<void>}|null>(null);
 export const undoWindow=8000;
 
 export function SnackbarHost({children,offset='calc(72px + env(safe-area-inset-bottom, 0px))'}:{children:ReactNode;offset?:string}){
   const [note,setNote]=useState<Note|null>(null);
   const pending=useRef<{timer:ReturnType<typeof setTimeout>;commit:()=>void}|null>(null);
+  const saving=useRef<Promise<void>>(Promise.resolve());
   const settle=useCallback(()=>{const open=pending.current;pending.current=null;if(open){clearTimeout(open.timer);open.commit();}},[]);
   useEffect(()=>settle,[settle]);
   const show=useCallback((text:string)=>setNote({key:Date.now(),text}),[]);
   const run=useCallback(({label,apply,commit,revert}:Undoable)=>{
     settle();
     apply();
-    const finish=()=>{commit().catch((error:unknown)=>{revert();show(error instanceof Error?error.message:'Could not save');});};
+    const finish=()=>{saving.current=commit().then(()=>{},(error:unknown)=>{revert();show(error instanceof Error?error.message:'Could not save');});};
     const timer=setTimeout(()=>{pending.current=null;finish();setNote(current=>current?.undo?null:current);},undoWindow);
     pending.current={timer,commit:finish};
     setNote({key:Date.now(),text:label,undo:()=>{clearTimeout(timer);pending.current=null;revert();setNote(null);}});
   },[settle,show]);
   const dismiss=useCallback(()=>{settle();setNote(null);},[settle]);
-  return <Context.Provider value={{show,run}}>
+  const flush=useCallback(()=>{if(pending.current)setNote(current=>current?.undo?null:current);settle();return saving.current;},[settle]);
+  useEffect(()=>{setBeforeWrite(flush);return ()=>setBeforeWrite(null);},[flush]);
+  return <Context.Provider value={{show,run,flush}}>
     {children}
     <Snackbar key={note?.key} open={!!note} autoHideDuration={note?.undo?undoWindow:5000}
       onClose={(_event,reason)=>{if(reason!=='clickaway')setNote(null);}}

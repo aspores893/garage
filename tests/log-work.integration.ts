@@ -1,6 +1,6 @@
 // scripts/test-db.sh logwork node --import tsx --test tests/log-work.integration.ts
 // Log work (mockup r2 10): a sheet over Home with what is due as checklist rows, Other work for the rest, the date (Today),
-// the odometer with the last reading, Me / Shop, Photo and Note, and Save naming the count. Chromium loads the UI from :8030;
+// the odometer with the last reading, Photo and Note, and Save naming the count. Chromium loads the UI from :8031 (dev);
 // every API call is answered in this process against the disposable database, and only new records may write.
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
@@ -16,7 +16,7 @@ import {checkIn} from '../src/server/planning';
 import type {VehicleId} from '../src/domain/model';
 
 assert.equal(new URL(process.env.DATABASE_URL??'http://local').pathname,'/garage_logwork_test');
-const origin='http://127.0.0.1:8030';
+const origin=process.env.GARAGE_UI??'http://127.0.0.1:8031';
 const evidence='evidence/ui-progress/screens';
 const handlers={GET,POST,PUT,PATCH,DELETE} as const;
 let browser:Browser;
@@ -79,14 +79,15 @@ test('Camry: check two due rows, odometer, a photo and a note, Save 2 tasks',asy
   await page.context().close();
 });
 
-test('CR-V: Other work shows the rest and search; Shop asks for the shop name',async()=>{
+// The Me / Shop choice and the shop name were removed: no shop options for new work (owner decision).
+test('CR-V: Other work shows the rest and search; no shop choice',async()=>{
   const page=await open('crv','dark');
   await page.getByRole('button',{name:'Log work',exact:true}).click();
   const sheet=page.getByRole('dialog');
   await shot(page,'crv-390-dark');
   await sheet.getByRole('button',{name:/^Other work/}).click();
   await expect(sheet.getByLabel('Find other work')).toBeVisible();
-  await sheet.getByRole('button',{name:'Shop',exact:true}).click();
-  await expect(sheet.getByLabel('Shop name')).toBeVisible();
+  await expect(sheet.getByRole('button',{name:'Shop',exact:true})).toHaveCount(0);
+  await expect(sheet.getByLabel('Shop name')).toHaveCount(0);
   await page.context().close();
 });

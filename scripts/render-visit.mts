@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- dev render script: dynamic imports of app modules */
 // Synthetic visit render (Camry or CR-V). The visit exists only in this browser: added to GET responses, its saves answered in the browser, every other write aborted.
 // node --import tsx scripts/render-visit.mts <car> <tasks,comma> <stepRegex> <outName> [light|dark] [record-task]
 import { chromium } from '@playwright/test';

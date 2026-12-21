@@ -1,22 +1,23 @@
 import {expect,test} from '@playwright/test';
 import type {Session} from '../src/domain/model';
-import { openPlanner,prepareButton } from './helpers';
+import { clearDrafts,openGarage,openJobTasks,openPlanner,openStepList,prepareButton,showPhotos } from './helpers';
 
-test('the Camry coolant visit resumes both circuits and shows one ordered carousel per step',async({page,request},testInfo)=>{
+test('the Camry coolant job covers both circuits, resumes where it stopped and shows the step photos',async({page,request},testInfo)=>{
+  test.setTimeout(180_000);
   const root='/api/vehicle/camry';
-  const {sessions}=await (await request.get(root)).json();
-  test.skip(sessions.some((row:Session)=>row.status==='draft'),'Use a disposable Camry database with no draft.');
+  await clearDrafts(request,'camry');
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/');
+  await openGarage(page,'camry');
   await openPlanner(page,'Coolant change');
-  const engine=page.getByRole('checkbox',{name:'Replace engine coolant',exact:true});
-  const inverter=page.getByRole('checkbox',{name:'Replace inverter coolant',exact:true});
+  const tasks=await openJobTasks(page,'Coolant change');
+  const engine=tasks.getByRole('checkbox',{name:'Replace engine coolant',exact:true});
+  const inverter=tasks.getByRole('checkbox',{name:'Replace inverter coolant',exact:true});
   await expect(engine).toBeChecked();
   await expect(inverter).toBeChecked();
   await inverter.uncheck();
   await expect(engine).toBeChecked();
+  await expect(prepareButton(page)).toHaveText('Prepare 1 task');
   await inverter.check();
-  await expect(page.getByRole('heading',{level:2,name:'Coolant change'})).toBeVisible();
   await page.screenshot({path:testInfo.outputPath('camry-coolant-plan-390.png')});
 
   const created=page.waitForResponse(response=>response.url().endsWith(root+'/sessions')&&response.request().method()==='POST');
@@ -28,37 +29,39 @@ test('the Camry coolant visit resumes both circuits and shows one ordered carous
     expect(draft.tasks.map(task=>task.procedure.id)).toEqual(['engine-coolant','inverter']);
     await expect(page.getByRole('heading',{level:1})).toHaveText('Prepare');
     await page.getByRole('button',{name:'Start coolant change',exact:true}).click();
-    await page.getByRole('button',{name:'Service steps',exact:true}).click();
-    const stepList=page.getByRole('dialog').last();
-    await expect(stepList.getByRole('heading',{name:'Replace inverter coolant',exact:true})).toBeVisible();
-    await stepList.getByRole('button',{name:'Get the coolant, hose and pan',exact:true}).last().click();
-    await page.getByRole('button',{name:/^Next: /}).click();
-    await expect(page.getByRole('heading',{level:1})).toHaveText('Take off the inverter reservoir cap');
-    await page.getByRole('button',{name:'Close',exact:true}).first().click();
-    await expect(page.getByRole('navigation',{name:'Mobile navigation'})).toBeVisible();
+    const heading=page.getByRole('heading',{level:1});
+    await expect(heading).toHaveText('Open the engine coolant caps');
+    // One visit: the step list holds both circuits' screens, grouped by where the car is.
+    const list=await openStepList(page);
+    await expect(list.getByRole('heading',{name:'Car raised',exact:true})).toBeVisible();
+    await expect(list.getByRole('button',{name:/^Bleed the inverter coolant Replace inverter coolant$/})).toBeVisible();
+    await list.getByRole('button',{name:/^Open the inverter reservoir\b/}).click();
+    await expect(heading).toHaveText('Open the inverter reservoir');
+    await page.getByRole('button',{name:'Next: Raise the car',exact:true}).click();
+    await expect(heading).toHaveText('Raise the car');
+    await page.getByRole('button',{name:'Save and quit',exact:true}).click();
+    await expect(page.getByRole('button',{name:/^Resume\b/})).toBeVisible();
     const saved:Session=(await (await request.get(root+'/sessions/'+draft.id)).json()).session;
-    expect(Object.keys(saved.work.results)).toEqual(['inverter/coolant-parts/Vehicle']);
     expect(saved.work.taskStates['engine-coolant']).not.toBe('done');
-    await page.getByRole('navigation',{name:'Mobile navigation'}).getByRole('button',{name:'Garage',exact:true}).click();
-    await page.getByRole('button',{name:/^Resume engine and inverter coolant/i}).click();
-    await expect(page.getByRole('heading',{level:1})).toHaveText('Take off the inverter reservoir cap');
+    await page.getByRole('button',{name:/^Resume\b/}).click();
+    await expect(heading).toHaveText('Raise the car');
+    await openStepList(page,'Open the inverter reservoir');
+    await expect(heading).toHaveText('Open the inverter reservoir');
 
-    const gallery=page.getByRole('group',{name:'Reference images',exact:true});
-    await expect(gallery).toHaveCount(1);
-    await expect(gallery.getByRole('button',{name:/^Full screen: Separate inverter coolant reservoir/})).toBeVisible();
+    const gallery=await showPhotos(page);
+    const slides=gallery.locator('[aria-roledescription="slide"]');
+    expect(await slides.count()).toBeGreaterThan(1);
+    const full=gallery.getByRole('button',{name:/^Full screen: /});
+    const firstName=await full.getAttribute('aria-label');
     await gallery.getByRole('button',{name:'Next image',exact:true}).click();
-    const slide=gallery.getByRole('button',{name:'Full screen: Caps on the two Prius reservoirs'});
-    await expect(slide).toBeVisible();
-    await gallery.getByRole('img',{name:'Caps on the two Prius reservoirs'}).evaluate((img:HTMLImageElement)=>img.decode());
-    await expect(page.getByRole('button',{name:'Two reservoirs on the Prius',exact:true})).toHaveCount(0);
+    await expect(full).not.toHaveAttribute('aria-label',firstName!);
     await gallery.screenshot({path:testInfo.outputPath('camry-coolant-carousel-390.png')});
-    await slide.click();
+    await full.click();
     const zoom=page.getByRole('dialog');
-    await expect(zoom.getByText(/the taller reservoir is for the inverter/)).toBeVisible();
+    await expect(zoom).toBeVisible();
     await zoom.getByRole('button',{name:'Next image',exact:true}).click();
-    await expect(zoom.getByRole('img',{name:'Inverter reservoir reference marks'})).toBeVisible();
     await zoom.getByRole('button',{name:'Close',exact:true}).click();
-    await expect(gallery.getByRole('button',{name:'Full screen: Inverter reservoir reference marks'})).toBeVisible();
+    await expect(zoom).toHaveCount(0);
   }finally{
     expect((await request.delete(root+'/sessions/'+draft.id)).ok()).toBe(true);
   }

@@ -1302,7 +1302,6 @@
         "New drain plug washer"
       ],
       "prep": [
-        "The leak check runs the engine in Techstream Inspection Mode. Without Techstream, you check for drips again after your first short drive.",
         "Have a sealed container for the used oil and a bag for the old filter."
       ],
       "stop": "",
@@ -2008,7 +2007,7 @@
             "T-OIL-P01-STEP-01"
           ],
           "label": "Refill and check for oil leaks",
-          "instruction": "Pour about 4.5 US qt of 0W-16 into the oil filler. Turn the oil filler cap clockwise until it’s tight. In Techstream, open Hybrid Control > Utility > Inspection Mode. Press the brake pedal and the power button. The engine should start and keep running. Let the engine run for 15 to 30 seconds. Exit Inspection Mode. Press the power button to turn the power off. Look at the drain plug and the edge of the oil filter gasket. There should be no drips. If you don’t have Techstream, check for drips with the power off. Check again after your first short drive.",
+          "instruction": "Pour about 4.5 US qt of 0W-16 into the oil filler. Turn the oil filler cap clockwise until it’s tight. Put the car in maintenance mode. With your foot off the brake, press the power button twice. READY stays off. In P, press the accelerator to the floor twice. Press the brake, shift to N and press the accelerator to the floor twice. Press the brake, shift to P and press the accelerator to the floor twice. Press the brake and start the engine. In maintenance mode the engine runs the whole time. Let the engine run for 15 to 30 seconds. Press the power button to turn the power off. Look at the drain plug and the edge of the oil filter gasket. There should be no drips. Check again after your first short drive.",
           "location": "Engine bay, oil filler",
           "guide": {
             "researchId": "T-OIL-P01-STEP-09",
@@ -2105,22 +2104,21 @@
                 ]
               },
               {
-                "label": "Run the engine in Inspection Mode",
+                "label": "Run the engine in maintenance mode",
                 "from": [
                   "leak-check"
                 ],
                 "items": [
                   {
-                    "label": "In Techstream, open Hybrid Control > Utility > Inspection Mode."
+                    "label": "Put the car in maintenance mode.",
+                    "detail": "With your foot off the brake, press the power button twice. READY stays off. In P, press the accelerator to the floor twice. Press the brake, shift to N and press the accelerator to the floor twice. Press the brake, shift to P and press the accelerator to the floor twice."
                   },
                   {
-                    "label": "Press the brake pedal and the power button. The engine should start and keep running."
+                    "label": "Press the brake and start the engine.",
+                    "detail": "In maintenance mode the engine runs the whole time."
                   },
                   {
                     "label": "Let the engine run for 15 to 30 seconds."
-                  },
-                  {
-                    "label": "Exit Inspection Mode."
                   },
                   {
                     "label": "Press the power button to turn the power off."
@@ -2143,9 +2141,6 @@
                 "items": [
                   {
                     "label": "Look at the drain plug and the edge of the oil filter gasket. There should be no drips."
-                  },
-                  {
-                    "label": "If you don’t have Techstream, check for drips with the power off."
                   },
                   {
                     "label": "Check again after your first short drive."
@@ -8852,7 +8847,7 @@
           "researchId": "T-LAMPS-P01-STEP-01",
           "supportingResearchIds": [],
           "label": "Check the lights",
-          "instruction": "Park with the parking brake on. Have a helper stand off to the side, or watch the reflection in a window or garage door. Turn the lights on one at a time. Check the low and high beams, parking lights, side markers and tail lights. Check the daytime running lights and fog lights if the car has them. Then each turn signal, and the hazards.",
+          "instruction": "Have a helper stand off to the side, or watch the reflection in a window or garage door. Turn the lights on one at a time. Check the low and high beams. Check the parking lights, side markers and tail lights. Check the daytime running lights and fog lights if the car has them. Check each turn signal and the hazard lights. Check each lens for cracks and water inside.",
           "location": "Front, sides and rear",
           "guide": {
             "researchId": "T-LAMPS-P01-STEP-01",
@@ -8878,7 +8873,7 @@
           "researchId": "T-LAMPS-P01-STEP-01-02",
           "supportingResearchIds": [],
           "label": "Check brake and reverse lights",
-          "instruction": "From the driver’s seat, press the brake. Your helper checks both brake lights, the center brake light and the license plate light. For the reverse lights, keep your foot on the brake and shift to R with nobody behind the car. Don’t drive to test them.",
+          "instruction": "Press the brake pedal from the driver’s seat. Your helper checks both brake lights, the center brake light and the license plate light. Keep your foot on the brake and shift to R with nobody behind the car. Your helper checks both reverse lights. Shift back to P.",
           "location": "Rear",
           "guide": {
             "researchId": "T-LAMPS-P01-STEP-01-02",
@@ -8971,7 +8966,7 @@
           "researchId": "H-LAMPS-P01-STEP-01",
           "supportingResearchIds": [],
           "label": "Check the lights",
-          "instruction": "Park with the parking brake on. Have a helper stand off to the side, or watch the reflection in a window or garage door. Turn the lights on one at a time. Check the low and high beams, parking lights, side markers and tail lights. Check the daytime running lights and fog lights if the car has them. Then each turn signal, and the hazards.",
+          "instruction": "Have a helper stand off to the side, or watch the reflection in a window or garage door. Turn the lights on one at a time. Check the low and high beams. Check the parking lights, side markers and tail lights. Check the daytime running lights and fog lights if the car has them. Check each turn signal and the hazard lights. Check each lens for cracks and water inside.",
           "location": "Front, sides and rear",
           "guide": {
             "researchId": "H-LAMPS-P01-STEP-01",
@@ -8990,7 +8985,7 @@
           "researchId": "H-LAMPS-P01-STEP-01-02",
           "supportingResearchIds": [],
           "label": "Check brake and reverse lights",
-          "instruction": "From the driver’s seat, press the brake. Your helper checks both brake lights, the center brake light and the license plate light. For the reverse lights, keep your foot on the brake and shift to R with nobody behind the car. Don’t drive to test them.",
+          "instruction": "Press the brake pedal from the driver’s seat. Your helper checks both brake lights, the center brake light and the license plate light. Keep your foot on the brake and shift to R with nobody behind the car. Your helper checks both reverse lights. Shift back to P.",
           "location": "Rear",
           "guide": {
             "researchId": "H-LAMPS-P01-STEP-01-02",
@@ -9074,7 +9069,7 @@
           "researchId": "T-MAT-P01-STEP-01",
           "supportingResearchIds": [],
           "label": "Secure the mat",
-          "instruction": "With the car in P and fully off, take out loose items and any extra mat. The mat should be the one made for this car, right side up. Push each hook through its hole in the mat and turn the knob to lock it.",
+          "instruction": "With the car fully off, take out loose items and any extra mat. Check that the mat is the one made for this car and lies right side up. Find the two mat hooks in the floor near the seat. Push each hook through its hole in the mat. Turn each knob to lock the mat.",
           "location": "Driver’s footwell",
           "guide": {
             "researchId": "T-MAT-P01-STEP-01",
@@ -9099,7 +9094,7 @@
           "researchId": "T-MAT-P01-STEP-01-02",
           "supportingResearchIds": [],
           "label": "Check pedal travel",
-          "instruction": "Tug the mat to check both hooks hold. With the car in P, press each pedal all the way down and let it up. Neither pedal should touch the mat.",
+          "instruction": "Tug the mat to check that both hooks hold. Press each pedal all the way down and let it up. Neither pedal should touch the mat.",
           "location": "Driver’s footwell",
           "guide": {
             "researchId": "T-MAT-P01-STEP-01-02",
@@ -9182,7 +9177,7 @@
           "supportingResearchIds": [
             "T-HV-INTAKE-P01-STEP-01"
           ],
-          "label": "Clear the grille",
+          "label": "Clear the hybrid battery intake grille",
           "instruction": "Park in P and switch the hybrid system fully off so READY goes out. The intake grille is low on the right side of the rear seat. Look at the grille for dust, lint, hair and anything blocking it. If it’s dusty, vacuum it. Never blow air into the grille.",
           "location": "Intake grille",
           "guide": {
@@ -9251,7 +9246,7 @@
             "T-HV-INTAKE-P01-STEP-07",
             "T-HV-INTAKE-P01-STEP-08"
           ],
-          "label": "Clean the filter, if still dusty",
+          "label": "Clean the hybrid battery intake filter, if still dusty",
           "instruction": "If a warning is showing or dust is left after vacuuming, take out the clip with a Phillips screwdriver. Unclip the cover’s seven claws, starting at the upper right, and slide the cover forward. Unclip three of the filter’s claws, then the other two. Touch only the cover and the filter. Leave the service plug and the wiring alone. Vacuum the filter and the inside of the cover. Don’t use any liquid, a wire brush or compressed air. Look at the mesh again for clogs or damage.",
           "location": "Removed filter",
           "guide": {
@@ -9334,7 +9329,7 @@
             "T-HV-INTAKE-P01-STEP-10",
             "T-HV-INTAKE-P01-STEP-11"
           ],
-          "label": "Refit and check",
+          "label": "Refit the hybrid battery intake filter",
           "instruction": "Clip in two of the filter’s claws first, then the other three. Keep the filter flat. Slide the cover’s tab in, press its seven claws in and put the clip back. The cover should sit flush. If a warning was showing, start the car once everything is back together. The message can take up to about 20 minutes of normal driving to go away. If it stays on, call the dealer.",
           "location": "Intake cover",
           "guide": {
@@ -9461,7 +9456,7 @@
           "supportingResearchIds": [
             "T-HV-CLEAN-P01-STEP-01"
           ],
-          "label": "Clear the grille",
+          "label": "Clear the hybrid battery intake grille",
           "instruction": "Park in P and switch the hybrid system fully off so READY goes out. The intake grille is low on the right side of the rear seat. Look at the grille for dust, lint and hair. Vacuum it even if it looks clean. Never blow air into the grille.",
           "location": "Intake grille",
           "guide": {
@@ -9532,7 +9527,7 @@
             "T-HV-CLEAN-P01-STEP-07",
             "T-HV-CLEAN-P01-STEP-08"
           ],
-          "label": "Clean the filter, if still dusty",
+          "label": "Clean the hybrid battery intake filter, if still dusty",
           "instruction": "If a warning is showing or dust is left after vacuuming, take out the clip with a Phillips screwdriver. Unclip the cover’s seven claws, starting at the upper right, and slide the cover forward. Unclip three of the filter’s claws, then the other two. Touch only the cover and the filter. Leave the service plug and the wiring alone. Vacuum the filter and the inside of the cover. Don’t use any liquid, a wire brush or compressed air. Look at the mesh again for clogs or damage.",
           "location": "Removed filter",
           "guide": {
@@ -9619,7 +9614,7 @@
             "T-HV-CLEAN-P01-STEP-10",
             "T-HV-CLEAN-P01-STEP-11"
           ],
-          "label": "Refit and check",
+          "label": "Refit the hybrid battery intake filter",
           "instruction": "Clip in two of the filter’s claws first, then the other three. Keep the filter flat. Slide the cover’s tab in, press its seven claws in and put the clip back. The cover should sit flush. If a warning was showing, start the car once everything is back together. The message can take up to about 20 minutes of normal driving to go away. If it stays on, call the dealer.",
           "location": "Intake cover",
           "guide": {
@@ -9746,7 +9741,7 @@
           "supportingResearchIds": [
             "T-RESET-P01-STEP-02"
           ],
-          "label": "Reset the reminder",
+          "label": "Reset the maintenance reminder",
           "instruction": "Do this once everything due is done. Park and switch the power on. Use the buttons on the steering wheel. On the 4.2-inch display, go to Settings > Vehicle Settings and press OK. On the 7-inch display, go to Settings > the vehicle settings icon and press and hold OK. Then select Scheduled Maintenance, press OK, select Yes and press OK. The display should show a reset message. If the menu just closes, try again.",
           "location": "Steering-wheel switches and instrument display",
           "guide": {
@@ -10021,7 +10016,7 @@
             "T-PLUGS-P01-STEP-01",
             "T-PLUGS-P01-STEP-01-02"
           ],
-          "label": "Open up and remove the coils",
+          "label": "Open up and remove the ignition coils",
           "instruction": "With the car fully off, the key away and the engine cool, check you have four Denso FC16HR-Q8 plugs. Use your scan tool to read any stored codes and the fuel-trim learned values. The engine cover is the big plastic cover with the Toyota logo on top of the engine. Lift it straight up off its clips. The four coils are underneath. Unlock each coil connector and pull it off by its plastic body. Don’t pull on the wires. Take out each coil bolt with an 8 mm socket and lift the coils out. Keep them in order.",
           "location": "Coils on top of the engine",
           "guide": {
@@ -10139,7 +10134,7 @@
           "supportingResearchIds": [
             "T-PLUGS-P01-STEP-02-03"
           ],
-          "label": "Remove and check the plugs",
+          "label": "Remove and check the spark plugs",
           "instruction": "Clean the dirt from around each plug well first. Fit the spark plug socket and extension straight on. Loosen each plug and lift it out. Look at the ceramic, threads and electrodes on the old plugs. Check the gap on the new plugs. Never regap a used plug or bend the fine-wire electrode. Replace any plug that’s been dropped.",
           "location": "Plug wells",
           "guide": {
@@ -10245,7 +10240,7 @@
             "T-PLUGS-P01-STEP-03-03",
             "T-PLUGS-P01-STEP-04"
           ],
-          "label": "Install and check",
+          "label": "Install the spark plugs and check",
           "instruction": "Lower each new plug into its well in the spark plug socket. Thread it in by hand until it seats. Then torque it to 20 N·m. Don’t add any lubricant unless the plug’s instructions say to. Put the coils back and torque the bolts to 7.5 N·m. Push each connector on until it clicks. Press the engine cover back onto its clips. Start the car. The engine should run smoothly with no new warnings. Do the learning reset and idle learn with your scan tool if a code was stored before the job, a learned value was past ±20%, or the engine starts hard, idles rough or stalls. Disconnecting the battery doesn’t reset the learning.",
           "location": "Plug wells",
           "guide": {
@@ -10458,7 +10453,7 @@
           "supportingResearchIds": [
             "H-PLUGS-P01-STEP-01"
           ],
-          "label": "Open up and remove the coils",
+          "label": "Open up and remove the ignition coils",
           "instruction": "With the engine off and cool, check you have four NGK ILZKAR8J8SY plugs. Take off the intake resonator and anything else in the way of the coils. Leave everything else in place. Unlatch each coil connector and pull it off by its body. Don’t pull on the wires. Take out the coil bolts and lift the coils out. Keep them in order.",
           "location": "Coils on top of the engine",
           "guide": {
@@ -10535,7 +10530,7 @@
           "supportingResearchIds": [
             "H-PLUGS-P01-STEP-02"
           ],
-          "label": "Remove and check the plugs",
+          "label": "Remove and check the spark plugs",
           "instruction": "Clean around each plug well first. Fit the spark plug socket straight on and lift each plug out. Keep dirt from falling into the holes. Look at the insulator, gasket, threads and electrodes on the old plugs. Check the gap on the new plugs. Don’t regap iridium plugs or use a plug cleaner. Replace any plug that’s damaged or out of range.",
           "location": "Plug wells",
           "guide": {
@@ -10640,7 +10635,7 @@
             "H-PLUGS-P01-STEP-03-03",
             "H-PLUGS-P01-STEP-04"
           ],
-          "label": "Install and check",
+          "label": "Install the spark plugs and check",
           "instruction": "Put a little anti-seize on the threads of original-type plugs. If your plugs come with other instructions, follow those instead. Thread each plug in by hand until it seats. Then torque it to 22 N·m. Put the coils back and torque the bolts to 12 N·m. Push each connector on until it latches. Put the resonator and anything else you took off back on. Start the car. The engine should run smoothly with no warnings. Minder code 4 also covers valve clearance. Reset code 4 only once that’s done too.",
           "location": "Plug wells",
           "guide": {
@@ -10843,7 +10838,7 @@
           "supportingResearchIds": [
             "H-BATTERY-P01-STEP-01"
           ],
-          "label": "Disconnect the battery",
+          "label": "Disconnect the 12 V battery",
           "instruction": "Open the hood. The battery is on the driver’s side, just behind the airbox. Leave the sensor on the negative cable in place. Loosen the negative cable clamp and lift the cable off the terminal. Move the cable away from the battery. Flip open the red positive terminal cover. Loosen the clamp and lift the positive cable off. Free the cable from its holder.",
           "location": "Negative terminal",
           "guide": {
@@ -10905,7 +10900,7 @@
           "supportingResearchIds": [
             "H-BATTERY-P01-STEP-01"
           ],
-          "label": "Swap the battery",
+          "label": "Swap the 12 V battery",
           "instruction": "The hold-down is the bar across the top of the battery. Loosen the nuts on the J-bolts at each end and lift the hold-down off. Lift the old battery out. Move the heat shield over to the new battery. Set the new battery in the tray with its terminals the same way round as the old one.",
           "location": "Battery tray",
           "guide": {
@@ -10930,7 +10925,7 @@
                 "refs": []
               },
               {
-                "label": "Swap the battery",
+                "label": "Swap the 12 V battery",
                 "from": [
                   "swap-battery"
                 ],
@@ -10957,7 +10952,7 @@
           "supportingResearchIds": [
             "H-BATTERY-P01-STEP-02-02"
           ],
-          "label": "Secure the new battery",
+          "label": "Secure the new 12 V battery",
           "instruction": "Hook the J-bolts in at both ends and tighten the hold-down until the battery can’t move. Clean any corrosion off the inside of both cable clamps.",
           "location": "Battery hold-down",
           "guide": {
@@ -11005,7 +11000,7 @@
           "key": "connect-negative",
           "researchId": "H-BATTERY-P01-STEP-02-02",
           "supportingResearchIds": [],
-          "label": "Reconnect the battery",
+          "label": "Reconnect the 12 V battery",
           "instruction": "Press the positive clamp onto the terminal by hand. Don’t hammer it on. Tighten it and close the terminal cover. Press the negative clamp, with its sensor, onto the terminal and tighten it.",
           "location": "Negative terminal",
           "guide": {
@@ -11144,7 +11139,7 @@
           "supportingResearchIds": [
             "T-BATTERY-P01-STEP-01-02"
           ],
-          "label": "Disconnect the battery",
+          "label": "Disconnect the 12 V battery",
           "instruction": "Switch the power off and keep the key away from the car. Open the trunk. The 12 V battery is under a cover in the right corner. Unclip the cover. Pull the vent tube off the top of the battery. Loosen the negative cable clamp and lift the cable off. Wrap a rag around the clamp so it can’t touch metal. Open the terminal cover. Loosen the positive cable clamp and lift the cable off.",
           "location": "Negative terminal",
           "guide": {
@@ -11232,7 +11227,7 @@
           "supportingResearchIds": [
             "T-BATTERY-P01-STEP-01-02"
           ],
-          "label": "Swap the battery",
+          "label": "Swap the 12 V battery",
           "instruction": "The hold-down bolt is at the base of the battery. Take it out with the socket on the extension. The bolt is 12 mm or 14 mm, so check the size on your car first. Lift the hold-down out. Ease the cables aside and lift the old battery out. Set the new battery in the same way round. No cable or vent tube should be under it. Hook the hold-down in at the back. Start the hold-down bolt by hand and tighten it until the battery can’t move.",
           "location": "Battery tray",
           "guide": {
@@ -11258,7 +11253,7 @@
                 "refs": []
               },
               {
-                "label": "Swap the battery",
+                "label": "Swap the 12 V battery",
                 "from": [
                   "swap-battery"
                 ],
@@ -11298,7 +11293,7 @@
             "T-BATTERY-P01-STEP-01-02",
             "T-BATTERY-P01-STEP-01-03"
           ],
-          "label": "Reconnect the battery",
+          "label": "Reconnect the 12 V battery",
           "instruction": "Push the positive cable clamp fully down onto the terminal and tighten it. Close the terminal cover. Push the negative cable clamp fully down and tighten it. Push the vent tube back onto the battery. Fit the tabs on one side first, then press the cover in. After the first start, you may need to reset the radio and the power windows.",
           "location": "Negative terminal",
           "guide": {
@@ -11604,7 +11599,7 @@
               },
               {
                 "label": "Draw out the old fluid",
-                "detail": "Pump the old fluid into the bottle. Release the vacuum before the bottle fills, so no fluid reaches the pump. The level can go below MIN here as long as nobody presses the brake pedal or opens the driver’s door.",
+                "detail": "Pump the old fluid into the bottle. Stop before the level drops below MIN. Release the vacuum before the bottle fills, so no fluid reaches the pump.",
                 "views": [],
                 "from": [
                   "reservoir"
@@ -12030,7 +12025,7 @@
           "key": "brake-connect",
           "researchId": "H-BRAKE-FLUID-P01-STEP-02",
           "supportingResearchIds": [],
-          "label": "Connect the bleed hose",
+          "label": "Connect the brake bleed hose",
           "instruction": "Take the wheels off. Work in this order: left front, right front, right rear, left rear. The bleed screw is the small nipple at the back of each brake caliper. Fit the wrench on it, then push the clear hose on. If your hose has no one-way valve, keep its other end under clean brake fluid in the catch bottle.",
           "location": "Bleed screw at each caliper",
           "guide": {
@@ -12134,7 +12129,7 @@
           "key": "brake-close-bleeder",
           "researchId": "H-BRAKE-FLUID-P01-STEP-02-03",
           "supportingResearchIds": [],
-          "label": "Torque and cap the bleed screw",
+          "label": "Torque and cap the brake bleed screw",
           "instruction": "With the bleed screw closed, pull the hose off. Torque the screw, wipe up spilled fluid and put the dust cap back on. Repeat at each wheel in order.",
           "location": "",
           "guide": {
@@ -16308,7 +16303,7 @@
             "H-TRANS-FLUID-P01-STEP-11",
             "H-TRANS-FLUID-P01-STEP-18"
           ],
-          "label": "Run the pump and close up",
+          "label": "Run the CVT pump and close up",
           "instruction": "Do this after the first level check, with the filler cap and check bolt tight. Put the access panel back and lower the car. In P, hold the engine at about 3000 rpm until the cooling fan comes on.\n\nDrive normally with Auto Idle Stop on. At a safe stop in D, hold the brake and let Auto Idle Stop shut the engine off for at least 15 seconds in a row. If the engine restarts early, drive and stop again.\n\nThen raise the car level onto the stands again and take the access panel off. Repeat the shifter sequence and the level check. Put the check bolt back as in “Seal the check opening”. Check the filler cap, drain bolt and check bolt are tight and dry. Put the access panel back and lower the car. Start the car. It should run normally with no leaks or warning lights. Note the fluid and the level check result. If the dash showed Minder item 3, reset it now. If you changed the fluid before item 3 came up, the dealer resets it with the Honda Diagnostic System.",
           "location": "Driver’s seat and CVT check opening",
           "guide": {
@@ -16621,7 +16616,7 @@
             "T-LIFT-P01-STEP-11",
             "T-TRANS-FLUID-P01-STEP-01-02"
           ],
-          "label": "Raise and remove the covers",
+          "label": "Raise the car and remove the under covers",
           "instruction": "Take anything heavy out of the car. Put a chock in front of and behind each rear wheel. With your foot off the brake, press the power button twice. READY stays off. Press the brake pedal and shift to N. Release the parking brake. Center the jack saddle on the front center jack point. Raise the car until the stands fit under the front support points. Put a stand under each front support point, rubber pad up. Open the jack release slowly until the car rests on both stands. Center the jack saddle on the rear center jack point. Raise the car until the stands fit under the rear support points. Put a stand under each rear support point, rubber pad up. Open the jack release slowly until the car rests on all four stands. Take off the No. 1 and No. 2 engine under covers, the big plastic panels under the front of the car. If your car has extension pads at the front wheel openings, take those off too.",
           "location": "Front and rear central jack points; four side stand points",
           "guide": {
@@ -17082,7 +17077,7 @@
             "T-ROTATE-P01-STEP-12",
             "T-TRANS-FLUID-P01-STEP-01-02"
           ],
-          "label": "Fill and close up",
+          "label": "Fill the transaxle and close up",
           "instruction": "Push the pump hose a little way into the fill hole. A hose resting at the edge can give a false reading. Pump ATF WS in slowly until it overflows in a steady stream. A few drips that stop are only trapped air pushing fluid out. Keep filling. Pull the hose and let the extra run out until it’s down to a slow drip. That sets the level, 0–10 mm below the hole. Too much fluid leaks at the axle seals, and too little makes the transaxle run hot. Put a new gasket on the fill plug. Thread it in by hand and tighten it to 50 N·m. Wipe both plugs clean so any leak will show. Put the under covers and pads back. Take all tools out from under the car. Get people and tools out from under the car. Raise the car at the rear center jack point until the car lifts off both rear stands. Pull each rear stand out by its side. Open the jack release slowly until the rear tires are on the ground. Check that the chocks are still at the rear wheels. Raise the car at the front center jack point until the car lifts off both stands. Pull each stand out by its side. Open the jack release slowly until all four tires are on the ground. Press the brake pedal and shift to P. Set the parking brake. Take away the chocks.",
           "location": "Fill hole",
           "guide": {
@@ -17457,7 +17452,7 @@
           "key": "open-caps",
           "researchId": "T-ENGINE-COOLANT-P01-STEP-01-03",
           "supportingResearchIds": [],
-          "label": "Open the coolant caps",
+          "label": "Open the engine coolant caps",
           "instruction": "With the engine cold, take off the radiator cap and the engine reservoir cap. The radiator cap is the metal cap low at the front of the engine bay. The engine reservoir is the pink tank nearest the headlight. The coolant drains faster with the caps off.",
           "location": "Engine bay, radiator cap and engine reservoir",
           "guide": {
@@ -18004,7 +17999,7 @@
             "T-ENGINE-COOLANT-P01-STEP-02",
             "T-ENGINE-COOLANT-P01-STEP-02-03"
           ],
-          "label": "Fill with new coolant",
+          "label": "Fill with new engine coolant",
           "instruction": "The EGR valve is on top of the engine, just in front of the plastic engine cover. A short black coolant hose loops down beside the valve onto a metal pipe, held by a spring clamp. Tuck paper towels under the hose end. Squeeze the clamp with pliers and slide it back along the hose. Twist the hose to free it and pull it off the pipe. Leave the hose off while you fill so air can escape. Fit the spill-free funnel to the radiator filler. Pour Toyota Super Long Life Coolant slowly into the funnel. When coolant runs out of the EGR pipe, plug the funnel with its stopper. Push the hose back on and slide the spring clamp back over the pipe end. Take away the paper towels and unplug the funnel. Keep pouring until the level stops dropping and the funnel is at least half full. Then fill the engine reservoir to F. The 6.4 US qt (6.1 L) capacity is for reference only. Squeeze the No. 1 and No. 2 radiator hoses several times. These are the two big rubber hoses on the radiator. If the level in the funnel drops, top it up. Leave the funnel on the radiator for the bleed.",
           "location": "Radiator filler, EGR connector and engine reservoir",
           "guide": {
@@ -18182,8 +18177,8 @@
             "T-ENGINE-COOLANT-P01-STEP-03-02",
             "T-ENGINE-COOLANT-P01-STEP-04"
           ],
-          "label": "Bleed the air",
-          "instruction": "Do this outdoors with the car in P and the funnel on the radiator. Turn the heater and air conditioning off. Put the car in maintenance mode: with your foot off the brake, press the power button twice. READY stays off. In P, press the accelerator to the floor twice. Press the brake, shift to N and press the accelerator to the floor twice. Press the brake, shift to P and press the accelerator to the floor twice. Then press the brake and start the engine. In maintenance mode the engine runs the whole time. Don’t drive in maintenance mode. With Techstream, check that Electric Water Pump Speed in the Engine Data List rises when you raise the engine speed to 2500 rpm. Keep the funnel and the engine reservoir topped up while the engine runs. Let it run until the cooling fan has come on and gone off twice. Watch the temperature gauge, and keep your hands clear of the fan. Then switch the hybrid system fully off. With the hybrid system off, plug the funnel with its stopper and lift it off. Top up the engine reservoir to F. Put the radiator cap and the engine reservoir cap back on.",
+          "label": "Bleed air from the engine coolant",
+          "instruction": "Do this outdoors with the car in P and the funnel on the radiator. Turn the heater and air conditioning off. Put the car in maintenance mode: with your foot off the brake, press the power button twice. READY stays off. In P, press the accelerator to the floor twice. Press the brake, shift to N and press the accelerator to the floor twice. Press the brake, shift to P and press the accelerator to the floor twice. Then press the brake and start the engine. In maintenance mode the engine runs the whole time. Don’t drive in maintenance mode. Keep the funnel and the engine reservoir topped up while the engine runs. Let it run until the cooling fan has come on and gone off twice. Watch the temperature gauge, and keep your hands clear of the fan. Then switch the hybrid system fully off. With the hybrid system off, plug the funnel with its stopper and lift it off. Top up the engine reservoir to F. Put the radiator cap and the engine reservoir cap back on.",
           "location": "Driver’s seat, engine bay",
           "guide": {
             "researchId": "T-ENGINE-COOLANT-P01-STEP-03",
@@ -18238,10 +18233,6 @@
                   "bleed"
                 ],
                 "items": [
-                  {
-                    "label": "With Techstream, check the electric water pump.",
-                    "detail": "In Powertrain > Engine > Data List, Electric Water Pump Speed should rise when you raise the engine speed to 2500 rpm."
-                  },
                   {
                     "label": "Keep the funnel and the engine reservoir topped up."
                   },
@@ -18425,7 +18416,7 @@
           "key": "check-level",
           "researchId": "T-ENGINE-COOLANT-P01-STEP-04",
           "supportingResearchIds": [],
-          "label": "Read the cold level",
+          "label": "Read the cold engine coolant level",
           "instruction": "With the engine cold, read the engine reservoir. If the level is below L, fill to F. If it’s above F, take out the extra. Check it again cold after your next drive. If it has dropped below L, fill to F and bleed the air again. Take the old coolant to a disposal site.",
           "location": "Engine reservoir",
           "guide": {
@@ -18453,7 +18444,7 @@
             "photo": "Reservoir level after the change",
             "checklist": [
               {
-                "label": "Read the cold level",
+                "label": "Read the cold engine coolant level",
                 "from": [
                   "check-level"
                 ],
@@ -18572,8 +18563,7 @@
         "Toyota Super Long Life Coolant"
       ],
       "prep": [
-        "Use a clean pan and funnel kept just for this coolant.",
-        "Techstream runs the inverter pump to bleed the air out. Without Techstream, you bleed the air by switching between READY and off."
+        "Use a clean pan and funnel kept just for this coolant."
       ],
       "stop": "",
       "final": "Air bled out, coolant swirling, level at FULL, cap and cover back on.",
@@ -20190,7 +20180,7 @@
           "supportingResearchIds": [
             "H-ENGINE-COOLANT-P01-STEP-04"
           ],
-          "label": "Check the cold level",
+          "label": "Check the cold coolant level",
           "instruction": "The cold level should be at MAX and the drain should be dry. Check again before your next drive. Wipe up any spills. Take the old coolant to a disposal site in a closed, labeled container.",
           "location": "Expansion tank and radiator drain",
           "guide": {
@@ -20216,7 +20206,7 @@
             "photo": "Cold coolant level against the marks",
             "checklist": [
               {
-                "label": "Check the cold level",
+                "label": "Check the cold coolant level",
                 "from": [
                   "final-cold-check"
                 ],

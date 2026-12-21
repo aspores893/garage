@@ -1,6 +1,6 @@
 'use client';
 import { Alert,Box,Button,ButtonBase,Chip,Collapse,CircularProgress,Dialog,DialogActions,DialogContent,DialogTitle,IconButton,InputAdornment,InputBase,Menu,MenuItem,Paper,Stack,TextField,ToggleButton,ToggleButtonGroup,Typography } from '@mui/material';
-import { CheckCircleOutline, ChevronRight, ConstructionOutlined, ErrorOutline, ExpandMore, MoreVert, RemoveCircleOutline, ReportProblemOutlined, WarningAmberRounded } from '@mui/icons-material';
+import { Check, CheckCircleOutline, ChevronRight, Close, ConstructionOutlined, ErrorOutline, ExpandMore, MoreVert, RemoveCircleOutline, ReportProblemOutlined, WarningAmberRounded } from '@mui/icons-material';
 import { torqueText } from '../domain/units';
 import {ZodError} from 'zod';
 import {inputError} from '../domain/input-errors';
@@ -115,21 +115,34 @@ export function ChoiceChips<T extends string>({label,value,options,set,disabled}
  * A joined three- or four-way choice (mockup frame 10 condition rows), with no initial value. Tapping the chosen
  * segment again clears it.
  */
-export function Segmented<T extends string>({label,value,options,set,disabled,fit}:{label:string;value:T|null;options:readonly {value:T;label:ReactNode}[];
+type SegmentTone='primary'|'warning'|'error'|'neutral';
+const segmentFill:Record<Exclude<SegmentTone,'neutral'>,'primarySoft'|'warnSoft'|'errorSoft'>={primary:'primarySoft',warning:'warnSoft',error:'errorSoft'};
+export function Segmented<T extends string>({label,value,options,set,disabled,fit}:{label:string;value:T|null;
+  /** With an icon, the icon sits over a one-line label and the chosen segment takes its tone (mockup r3 .vd3). */
+  options:readonly {value:T;label:ReactNode;icon?:ReactNode;tone?:SegmentTone}[];
   set:(value:T|null)=>void;disabled?:boolean;
   /** Segments as wide as their words (long labels wrap between words, never inside one). */fit?:boolean}){
+  const iconic=options.some(option=>option.icon);
   return <ToggleButtonGroup exclusive fullWidth aria-label={label} value={value} disabled={disabled} onChange={(_event,next:T|null)=>set(next)}
-    sx={theme=>({mt:.75,borderRadius:'12px','& .MuiToggleButtonGroup-grouped':{minHeight:48,minWidth:0,flex:fit?'1 1 auto':1,px:fit?.75:{xs:.5,sm:1.25},
+    sx={theme=>({mt:.75,borderRadius:'12px','& .MuiToggleButtonGroup-grouped':{minHeight:iconic?58:48,minWidth:0,flex:fit&&!iconic?'1 1 auto':1,px:fit?.75:{xs:.5,sm:1.25},
       textAlign:'center',overflowWrap:fit?'normal':'anywhere',fontSize:{xs:14,sm:15},lineHeight:1.25,fontWeight:600,textTransform:'none',
       color:'text.secondary',...soft('fieldLine','borderColor')(theme),
       '&.Mui-selected,&.Mui-selected:hover':{...soft('primarySoft')(theme),color:'text.primary',fontWeight:700}},
       '& .MuiToggleButtonGroup-firstButton':{borderRadius:'12px 0 0 12px'},'& .MuiToggleButtonGroup-lastButton':{borderRadius:'0 12px 12px 0'}})}>
-    {options.map(option=><ToggleButton key={option.value} value={option.value}>{option.label}</ToggleButton>)}
+    {options.map(option=>{
+      const tone=option.tone;
+      return <ToggleButton key={option.value} value={option.value} sx={theme=>({
+        ...iconic&&{flexDirection:'column',justifyContent:'flex-start',gap:.25,py:.75,px:.25,fontSize:{xs:13,sm:14.5},lineHeight:1.15,overflowWrap:'normal','& svg':{fontSize:20,opacity:.7,flex:'none'}},
+        ...tone&&{'&&.Mui-selected,&&.Mui-selected:hover':{fontWeight:750,'& svg':{opacity:1},
+          ...tone==='neutral'?{bgcolor:'action.selected',color:'text.primary'}:{color:`${tone}.main`,...soft(segmentFill[tone])(theme)}}}})}>
+        {option.icon}{option.label}
+      </ToggleButton>;})}
   </ToggleButtonGroup>;
 }
 
 const surfaceFinding={clear:'green',monitor:'yellow',stop:'red',unseen:'gray'} as const;
-const surfaceOptions=(['clear','monitor','stop'] as const).map(value=>({value,label:conditions[surfaceFinding[value]].label}));
+const surfaceLook={clear:[<Check key="i"/>,'primary'],monitor:[<WarningAmberRounded key="i"/>,'warning'],stop:[<Close key="i"/>,'error']} as const;
+const surfaceOptions=(['clear','monitor','stop'] as const).map(value=>({value,label:conditions[surfaceFinding[value]].label,icon:surfaceLook[value][0],tone:surfaceLook[value][1]}));
 export function SurfaceFinding({label,value,set,readOnly}:{label:string;value:keyof typeof surfaceFinding;
   set:(value:keyof typeof surfaceFinding)=>void;readOnly:boolean}){
   return readOnly

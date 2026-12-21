@@ -3,7 +3,8 @@ import {sharedStock} from '../domain/stock';
 import { and,eq,sql } from 'drizzle-orm';
 import { db } from './db';
 import {normalizeImage,put,sha256} from './media';
-import { entries,media,sessions,stockMovements } from './schema';
+import { entries,media,productDocuments,sessions,stockMovements } from './schema';
+import {productKey} from '../domain/documents';
 import {mirroredObservation,recordMinder,recordReading,withdrawLoggedObservation} from './planning';
 import { vehicleEntries,currentTireSet,lockWheelSetup,RequestError } from './store';
 import { catalog } from '../content/catalog';
@@ -53,6 +54,14 @@ export async function saveEntry(input:Entry){
         throw new RequestError('Saved readings can’t be edited. Add a new one to correct it.');
       const revised={...input,revision:input.revision+1};
       await tx.update(entries).set({data:revised,revision:revised.revision}).where(eq(entries.id,input.id));
+      // Documents belong to the product (maker and model). Correcting the maker or model takes them along unless another
+      // row is still that product (cleanup plan chunk 4: the floor jack's documents stayed under its old maker).
+      const before=productKey(existing.data),after=productKey(revised);
+      if(existing.kind==='inventory'&&before!==after){
+        const others=await tx.select({data:entries.data}).from(entries).where(and(eq(entries.kind,'inventory'),sql`${entries.id}<>${input.id}`));
+        if(!others.some(row=>productKey(row.data)===before))
+          await tx.update(productDocuments).set({productKey:after}).where(eq(productDocuments.productKey,before));
+      }
       return revised;
     }
     if(input.kind==='replacement'){

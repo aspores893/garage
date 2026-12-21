@@ -358,7 +358,7 @@ export function HistoryView({data,open,refresh,initialFilter='service',initialHi
         {blank?<Stack gap={1} sx={{pt:2}}>
           <Typography component="h2" sx={{fontSize:24,fontWeight:750,lineHeight:1.25}}>Add your past service</Typography>
           <Typography color="text.secondary">Past oil changes, filters and fluids update what’s due.</Typography>
-          <Button variant="contained" size="large" onClick={()=>setHistorical(true)} sx={{mt:1.5,minHeight:56,fontSize:17}}>Log past service</Button>
+          <Button variant="contained" size="large" onClick={()=>setHistorical(true)} sx={{mt:1.5,minHeight:56,fontSize:17}}>Log past visit</Button>
         </Stack>:
           sessions.length?<VisitTimeline rows={sessions.slice(0,shown)} onOpen={openVisit}/>:!administrative.length&&<Empty title="No matches" action={<Button onClick={()=>setQuery('')}>Clear search</Button>}/>}
         {sessions.length>shown&&<Button onClick={()=>setShown(value=>value+40)} sx={{alignSelf:'center'}}>Show older visits</Button>}

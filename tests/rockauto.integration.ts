@@ -1,4 +1,4 @@
-// scripts/test-db.sh orders node --import tsx --test tests/rockauto.integration.ts
+// GARAGE_TEST_ORIGIN=http://127.0.0.1:8031 scripts/test-db.sh orders node --import tsx --test tests/rockauto.integration.ts
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chromium,expect} from '@playwright/test';
@@ -59,8 +59,10 @@ test('phone preview, stock per car, one shared tool, cached photos and retry aft
     await page.screenshot({path:'/tmp/garage-order-preview.png'});
     await page.getByRole('button',{name:'Add 4 items'}).click();
     await expect(page.getByText('Added 4 items and 4 photos.')).toBeVisible();
-    await expect(page.getByText('DEMO SYN001')).toBeVisible();
-    await expect(page.getByText('DEMO SYN002')).toHaveCount(0);
+    // The item reads as brand and part type, with the part number on its own line.
+    await expect(page.getByText('DEMO Oil Filter')).toBeVisible();
+    await expect(page.getByText('SYN001',{exact:true})).toBeVisible();
+    await expect(page.getByText('SYN002',{exact:true})).toHaveCount(0);
     await page.waitForTimeout(500);
     await page.screenshot({path:'/tmp/garage-order-stock.png'});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -72,7 +74,7 @@ test('phone preview, stock per car, one shared tool, cached photos and retry aft
     const parts=preparation('crv',[{procedure:catalog.crv['oil-filter'],reason:'',milestone:null}],crv.entries);
     const filter=parts.find(part=>part.key==='oil-filter')!;
     assert.equal(filter.onShelf?.id,item.id);
-    assert.equal(filter.status,'On hand');
+    assert.equal(filter.status,'In stock');
     await consume('crv',crypto.randomUUID(),item.id,1);
     assert.equal((await importOrder(order)).added,0);
     assert.equal((await getOverview('crv')).entries.find(e=>e.id===item.id)?.quantity,4);

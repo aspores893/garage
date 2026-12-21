@@ -1,5 +1,5 @@
 // scripts/test-db.sh review node --import tsx --test tests/review.integration.ts
-// Chromium uses the running UI on :8030. API handlers run in this process against the disposable database.
+// Chromium uses the running UI on :8031 (dev). API handlers run in this process against the disposable database.
 import assert from 'node:assert/strict';
 import {readFile,mkdir} from 'node:fs/promises';
 import test from 'node:test';
@@ -16,7 +16,7 @@ import {blankCoverage,tireStep} from '../src/domain/tire-inspection';
 import {cornerNames,corners} from '../src/domain/rotation';
 
 assert.equal(new URL(process.env.DATABASE_URL??'http://local').pathname,'/garage_review_test');
-const origin='http://127.0.0.1:8030',date='2026-12-06',car='crv';
+const origin=process.env.GARAGE_UI??'http://127.0.0.1:8031',date='2026-12-06',car='crv';
 const evidence='evidence/ui-progress/screens';
 let browser:Browser;
 test.before(async()=>{
@@ -39,7 +39,7 @@ async function reviewPage(id:string,width=390,colorScheme:'light'|'dark'='light'
     const response=await GET(new NextRequest(url),{params:Promise.resolve({path:url.pathname.slice(5).split('/')})});
     await route.fulfill({status:response.status,contentType:response.headers.get('content-type')??'application/json',body:Buffer.from(await response.arrayBuffer())});
   });
-  // The only writable destination is this synthetic session in garage_review_test. No mutation reaches :8030.
+  // The only writable destination is this synthetic session in garage_review_test. No mutation reaches the UI server.
   await context.exposeFunction('saveSyntheticSession',async(url:string,method:string,body?:string)=>{
     const target=new URL(url,origin);
     const report=method==='POST'&&target.pathname===path+'/report';
@@ -74,7 +74,7 @@ async function showReview(page:Page){
   await expect(page.getByRole('heading',{name:'Review',exact:true})).toBeVisible();
 }
 async function discard(page:Page){
-  await page.getByRole('button',{name:'Cancel job',exact:true}).click();
+  await page.getByRole('button',{name:'Cancel visit',exact:true}).click();
   await expect(page.getByRole('button',{name:'Undo',exact:true})).toBeVisible();
 }
 test('review keeps missing surfaces explicit and finishes with the entered odometer',async()=>{
@@ -103,7 +103,7 @@ test('review keeps missing surfaces explicit and finishes with the entered odome
     await page.screenshot({path:evidence+'/slice7-synthetic-review-'+width+'-'+theme+'.png',animations:'disabled'});
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     if(width===390&&theme==='light'){
-      await page.locator('summary').filter({hasText:'Not inspected'}).click();
+      await page.getByRole('button',{name:/^Not inspected \d+$/}).click();
       await expect(page.getByText('Inner sidewall',{exact:true}).first()).toBeVisible();
       // PDF reports are made only after Finish (owner, 2026-12-07); Review has no options menu (mockup r3 10).
       await expect(page.getByRole('button',{name:'Review options'})).toHaveCount(0);
@@ -113,14 +113,14 @@ test('review keeps missing surfaces explicit and finishes with the entered odome
       await page.getByRole('button',{name:'Review job',exact:true}).click();
       await page.getByRole('dialog').getByRole('button',{name:'Incomplete',exact:true}).click();
       await finish.click();
-      await expect(page.getByRole('button',{name:'View service record'})).toBeVisible();
+      await expect(page.getByRole('link',{name:'Open PDF report'})).toBeVisible({timeout:20000});
       const recap=page.getByRole('region',{name:'Tires and brakes'});
       await expect(recap.getByRole('heading',{name:'Right front',exact:true})).toBeVisible();
       await expect(recap.getByText('6 / 6 / 3 /32 in',{exact:true})).toBeVisible();
       await expect(recap.getByText('Not measured',{exact:true}).first()).toBeVisible();
       await expect(page.getByRole('region',{name:'Findings'}).getByRole('link',{name:'Synthetic review fixture using a reference photo'})).toBeVisible();
       await expect(page.getByRole('region',{name:'Findings'}).getByText('Valve stem',{exact:true})).toBeVisible();
-      await expect(page.getByRole('region',{name:'Still due'}).getByText('Incomplete, still due')).toBeVisible();
+      await expect(page.getByRole('region',{name:'Still due'}).getByText('Incomplete',{exact:true})).toBeVisible();
       await expect(page.getByRole('button',{name:'Share'})).toHaveCount(0);
       await page.screenshot({path:evidence+'/slice7-synthetic-done-390-light.png',animations:'disabled'});
       const saved=await getSession(draft.id,car);
@@ -130,7 +130,8 @@ test('review keeps missing surfaces explicit and finishes with the entered odome
       assert.equal(saved.work.results[resultKey('tires',tireStep,'Right rear')].status,'gray');
       await page.reload();
       await expect(page.getByRole('region',{name:'Tires and brakes'})).toBeVisible();
-      await page.getByRole('button',{name:'View service record'}).click();
+      await page.getByRole('button',{name:'More actions'}).click();
+      await page.getByRole('menuitem',{name:'View every step'}).click();
       await expect(page.getByRole('heading',{name:'Service record',exact:true})).toBeVisible();
     }
     await page.context().close();
@@ -163,7 +164,7 @@ test('cancel can be undone, rejects a changed draft, deletes after the undo wind
   await discard(page);
   await saveSession(draft.id,car,draft.revision,{...draft.work,notes:'Synthetic change from a second tab'},false,false);
   await expect(page.getByText('This job changed on another device before it could be canceled. Reload it and try again.')).toBeVisible({timeout:15000});
-  await expect(page.getByRole('button',{name:'Cancel job',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Cancel visit',exact:true})).toBeVisible();
   await page.context().close();
   const again=await reviewPage(draft.id);
   await again.getByRole('button',{name:'Save and quit'}).click();
@@ -177,10 +178,10 @@ test('cancel can be undone, rejects a changed draft, deletes after the undo wind
   await upload(new Request('http://local/',{method:'POST',body:form}),car,attached.id);
   const protectedPage=await reviewPage(attached.id);
   await protectedPage.getByRole('button',{name:'Save and quit'}).click();
-  await protectedPage.getByRole('button',{name:'Cancel job',exact:true}).click();
+  await protectedPage.getByRole('button',{name:'Cancel visit',exact:true}).click();
   const dialog=protectedPage.getByRole('dialog');
-  await expect(dialog.getByText('Any photos and documents added during this job will be deleted. This cannot be undone.')).toBeVisible();
-  await dialog.getByRole('button',{name:'Cancel job',exact:true}).click();
+  await expect(dialog.getByText('Any photos and documents added during this visit will be deleted. This cannot be undone.')).toBeVisible();
+  await dialog.getByRole('button',{name:'Cancel visit',exact:true}).click();
   await expect.poll(async()=>{try{await getSession(attached.id,car);return true;}catch{return false;}},{timeout:15000}).toBe(false);
   await protectedPage.context().close();
 });
@@ -209,18 +210,18 @@ test('cancel from Garage restores the resume card with Undo and protects new att
     return id;
   }
   const first=await attachDocument();
-  const cancel=page.getByRole('button',{name:'Cancel job',exact:true});
+  const cancel=page.getByRole('button',{name:'Cancel visit',exact:true});
   await cancel.click();
   const dialog=page.getByRole('dialog');
-  await expect(dialog.getByText('Any photos and documents added during this job will be deleted. This cannot be undone.')).toBeVisible();
+  await expect(dialog.getByText('Any photos and documents added during this visit will be deleted. This cannot be undone.')).toBeVisible();
   const second=await attachDocument();
-  await dialog.getByRole('button',{name:'Cancel job',exact:true}).click();
+  await dialog.getByRole('button',{name:'Cancel visit',exact:true}).click();
   await expect(dialog.getByText('This job’s photos or documents changed before it could be canceled. Review them and try again.')).toBeVisible();
   assert.deepEqual(new Set((await sessionDetails(draft.id,car)).photos.map(photo=>photo.id)),new Set([first,second]));
   await dialog.getByRole('button',{name:'Keep working'}).click();
   await expect(resume).toBeVisible();
   await cancel.click();
-  await dialog.getByRole('button',{name:'Cancel job',exact:true}).click();
+  await dialog.getByRole('button',{name:'Cancel visit',exact:true}).click();
   await expect(resume).toHaveCount(0);
   await assert.rejects(getSession(draft.id,car),{status:404});
   for(const id of [first,second])await assert.rejects(loadFile(id,'pdf'),{code:'ENOENT'});

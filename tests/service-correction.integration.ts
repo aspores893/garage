@@ -49,7 +49,9 @@ test('edit past steps and save one revision, preserving tire evidence and refres
     page.setDefaultTimeout(8000);
     await page.goto(`${origin}/?car=${vid}&view=history`);
     await page.getByRole('button',{name:/Cabin air filter/i}).first().click();
-    const edit=page.getByRole('button',{name:'Edit service record'});
+    // Editing lives in the record's top-bar menu (UI council M1).
+    const more=page.getByRole('button',{name:'More actions'});
+    const edit={click:async()=>{await more.click();await page.getByRole('menuitem',{name:'Edit service record'}).click();}};
     const chooseStep=async(name:RegExp)=>{
       await page.getByRole('button',{name:'Edit steps',exact:true}).click();
       await page.getByRole('dialog',{name:'Service steps'}).getByRole('button',{name}).first().click();
@@ -58,7 +60,7 @@ test('edit past steps and save one revision, preserving tire evidence and refres
     await page.getByRole('button',{name:'Review changes',exact:true}).click();
     await page.getByRole('textbox',{name:'Note',exact:true}).fill('Synthetic canceled edit');
     await page.getByRole('button',{name:'Discard changes',exact:true}).click();
-    await expect(edit).toBeVisible();
+    await expect(more).toBeVisible();
     assert.deepEqual(await getSession(original.id,vid),original);
 
     await edit.click();
@@ -73,7 +75,7 @@ test('edit past steps and save one revision, preserving tire evidence and refres
     await page.getByRole('button',{name:'Review changes',exact:true}).click();
     assert.deepEqual(await getSession(original.id,vid),original);
     await page.getByRole('button',{name:'Save changes',exact:true}).click();
-    await expect(edit).toBeVisible();
+    await expect(more).toBeVisible();
     const after=await sessionDetails(original.id,vid);
     assert.equal(after.session.status,'finished');
     assert.equal(after.session.revision,original.revision+1);
@@ -124,7 +126,8 @@ test('a manually logged visit opens its own work details and returns to History 
     const page=await (await serviceContext(browser,vid,original.id)).newPage();
     page.setDefaultTimeout(8000);
     await page.goto(`${origin}/?car=${vid}&view=history&visit=${original.id}`);
-    await page.getByRole('button',{name:'Edit service record'}).click();
+    await page.getByRole('button',{name:'More actions'}).click();
+    await page.getByRole('menuitem',{name:'Edit service record'}).click();
     await page.getByRole('textbox',{name:'Notes',exact:true}).fill('Synthetic invoice detail');
     await page.getByRole('button',{name:'Review changes',exact:true}).first().click();
     await page.getByRole('button',{name:'Save changes',exact:true}).click();
@@ -137,15 +140,18 @@ test('a manually logged visit opens its own work details and returns to History 
     assert.deepEqual(saved.work.taskStates,original.work.taskStates);
     assert.deepEqual(saved.tasks,original.tasks);
     await expect(page.getByRole('link',{name:'Open PDF report'})).toBeVisible();
-    await expect(page.getByRole('img',{name:'Dashboard'})).toBeVisible();
+    // The visit's dashboard photo leads its photo grid, linked to the full image.
+    await expect(page.getByRole('link',{name:'Dashboard, 60,199 mi'})).toBeVisible();
     await page.screenshot({path:'/tmp/garage-history-check.png',animations:'disabled'});
-    await page.getByRole('button',{name:'Remove from history'}).click();
+    await page.getByRole('button',{name:'More actions'}).click();
+    await page.getByRole('menuitem',{name:'Remove from history'}).click();
     await page.getByRole('button',{name:'Remove service'}).click();
-    await page.getByText('Dashboard photos (1)',{exact:true}).click();
+    // Disclosure rows show the count beside the title (UI council M8).
+    await page.getByRole('button',{name:/^Dashboard photos\s*1$/}).click();
     await expect(page.getByRole('img',{name:'Dashboard'})).toBeVisible();
-    await page.getByText('Removed services (1)',{exact:true}).click();
+    await page.getByRole('button',{name:/^Removed services\s*1$/}).click();
     await page.getByRole('button',{name:'Restore',exact:true}).click();
-    await expect(page.getByText('Removed services (1)',{exact:true})).toHaveCount(0);
+    await expect(page.getByRole('button',{name:/^Removed services/})).toHaveCount(0);
     assert.deepEqual((await getSession(original.id,vid)).work,saved.work);
   }finally{await browser.close();}
 });

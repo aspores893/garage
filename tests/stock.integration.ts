@@ -1,6 +1,6 @@
 // scripts/test-db.sh stock node --import tsx --test tests/stock.integration.ts
 import {NextRequest} from 'next/server';
-import {POST} from '../src/app/api/[[...path]]/route';
+import {POST,PUT} from '../src/app/api/[[...path]]/route';
 import {orderLine} from '../src/domain/rockauto';
 import {blankSetup} from '../src/domain/rotation';
 import {catalog} from '../src/content/catalog';
@@ -118,31 +118,39 @@ test('Both cars shares one brake fluid balance from inventory through service',a
   const browser=await chromium.launch({executablePath:process.env.GARAGE_CHROMIUM});
   try{
     const context=await serviceContext(browser,'camry','none');
-    const path='vehicle/camry/entries/'+fluid.id+'/assign';
-    await context.route('**/api/'+path,async route=>{
-      const response=await POST(new NextRequest(route.request().url(),{method:'POST',body:route.request().postData(),headers:{'content-type':'application/json'}}),
-        {params:Promise.resolve({path:path.split('/')})});
+    // An item changes car from its edit form: Save moves it (assign) and then saves the form.
+    const own=new RegExp('/api/vehicle/camry/entries(/'+fluid.id+'/assign)?$');
+    await context.route(own,async route=>{
+      const request=route.request(),url=new URL(request.url()),method=request.method();
+      if(method==='GET')return route.fallback();
+      const handler=method==='POST'?POST:PUT;
+      const response=await handler(new NextRequest(url,{method,body:request.postData(),headers:{'content-type':'application/json'}}),
+        {params:Promise.resolve({path:url.pathname.slice(5).split('/')})});
       await route.fulfill({status:response.status,json:await response.json()});
     });
     const page=await context.newPage();
     page.setDefaultTimeout(15000);
     await page.goto(origin+'/?view=inventory&car=camry');
     await page.getByText(line.title).click();
-    await page.getByRole('dialog').getByRole('combobox').click();
+    await page.getByRole('button',{name:'Edit',exact:true}).click();
+    await page.getByRole('combobox',{name:'Car'}).click();
     await page.getByRole('option',{name:'Both cars'}).click();
-    await expect(page.getByRole('dialog')).toHaveCount(0);
-    await page.getByRole('combobox').first().click();
-    await page.getByRole('option',{name:'Both cars'}).click();
+    await page.getByRole('button',{name:'Save',exact:true}).click();
+    await expect(page.getByRole('button',{name:'Save',exact:true})).toHaveCount(0);
+    // The car switch in the bar: "Both cars" filters Inventory.
+    await page.getByRole('button',{name:'Camry Hybrid, switch car',exact:true}).click();
+    await page.getByRole('menuitem',{name:'Both cars'}).click();
     await expect(page.getByText(line.title)).toHaveCount(1);
+    // Back from an unsaved edit keeps the filter and the saved item.
     await page.getByText(line.title).click();
     await page.getByRole('button',{name:'Edit',exact:true}).click();
-    await page.getByRole('textbox',{name:/Item name/}).fill('Unsaved edit');
+    await page.getByRole('textbox',{name:/^Name/}).fill('Unsaved edit');
     await page.getByRole('button',{name:'Back',exact:true}).click();
-    await expect(page.getByRole('combobox').first()).toHaveText('Both cars');
+    await expect(page.getByRole('button',{name:'Both cars, switch car',exact:true})).toBeVisible();
     await expect(page.getByText(line.title)).toBeVisible();
     await expect(page).toHaveURL(/view=inventory/);
-    await page.getByRole('combobox').first().click();
-    await page.getByRole('option',{name:'CR-V'}).click();
+    await page.getByRole('button',{name:'Both cars, switch car',exact:true}).click();
+    await page.getByRole('menuitem',{name:'CR-V'}).click();
     await expect(page.getByText(line.title)).toBeVisible();
   }finally{await browser.close();}
   for(const car of ['crv','camry'] as const){

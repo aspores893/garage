@@ -136,7 +136,7 @@ export async function renderReport(input:Report){
   const schedule=work.code?`Maintenance Minder ${work.code}`
     :session.tasks.find(task=>task.milestone)?.milestone?`Toyota schedule, ${session.tasks.find(task=>task.milestone)!.milestone!.toLocaleString('en-US')} mi`:'';
   const performer=performerLabel(session);
-  const facts:[string,string][]=([['Service',schedule],['Performed by',performer],['VIN',vehicle.vin],['License plate',vehicle.plate??''],
+  const facts:[string,string][]=([['Schedule',schedule],['Performed by',performer],['VIN',vehicle.vin],['License plate',vehicle.plate??''],
     ['Shop report',work.wheelReport??'']] as [string,string][]).filter(([,value])=>value);
   let fx=left;
   for(const [label,value] of facts){
@@ -388,7 +388,7 @@ export async function renderReport(input:Report){
       const owner=session.tasks.find(({procedure})=>procedure.id===photo.task)?.procedure;
       const step=owner?.steps.find(item=>item.id===photo.step);
       const part=step&&wheelPart(step.id)?upper(step.label.replace(/^Flexible /,'')):undefined;
-      const task=!owner?'Service photo':(owner.id==='tires'?'Tire':part??(owner.action==='inspect'?inspectionItemName(owner):owner.title));
+      const task=!owner?'Visit photo':(owner.id==='tires'?'Tire':part??(owner.action==='inspect'?inspectionItemName(owner):owner.title));
       return [...photo.notes?wrap(photo.notes,regular,9,w).map(line=>({line,size:9,color:inks.black})):[],
         ...wrap([task,positionLabel(photo.position)&&lower(positionLabel(photo.position))].filter(Boolean).join(', ')+(photo.evidence&&photo.evidence.moment!=='finding'?` (${lower(photoMoments[photo.evidence.moment])})`:''),regular,8.5,w).map(line=>({line,size:8.5,color:inks.muted}))];
     };

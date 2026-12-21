@@ -8,7 +8,7 @@ export type Bundle={title:string;areas:BundleArea[];comingUp:NeedItem[];conditio
 type Catalog=Record<VehicleId,Record<string,Pick<Procedure,'category'>>>;
 
 const areaNames:Record<string,string>={'Under hood':'Under the hood',Wheels:'Wheels and brakes',Underbody:'Underbody',Cabin:'Cabin',Finalize:'Finish'};
-export const areaOrder=['Under the hood','Wheels and brakes','Underbody','Cabin','Finish','Findings','Shop','Your tasks'];
+export const areaOrder=['Under the hood','Wheels and brakes','Underbody','Cabin','Finish','Findings','Shop','Your jobs'];
 /** A task's area on Garage and Plan: Shop for professional work, else its procedure category. */
 export const areaOf=(category:string|undefined,professional:boolean)=>professional?'Shop':category?areaNames[category]??category:'Findings';
 export const areaRank=(area:string)=>{const index=areaOrder.indexOf(area);return index<0?areaOrder.length:index;};

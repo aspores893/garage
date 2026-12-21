@@ -506,17 +506,44 @@ function hondaItems(ctx: Ctx | null, input: NeedsInput, policy: NeedsPolicy, ses
     const after = sessions.filter(row => row.work.date >= minder.observedOn);
     const doneAfter = (task: string) => creditsFor(task, after).length > 0;
     const codes = [...(minder.mainCode ? [minder.mainCode] : []), ...minder.subCodes];
+    // Work done before the reading that the owner's schedule says isn't due again yet (the CR-V's air filters at 51,000,
+    // still showing item 2 at 52,026): the item wasn't reset on the car, so ask for the reset, not the work (owner,
+    // 2026-12-21). Without the owner's interval for a task (the belt check), the Minder decides.
+    const intervals = serviceIntervals(vehicle);
+    const recent = (task: string, code: string) => {
+      const miles = intervals.find(row => row.tasks.includes(offeredTask(task)))?.miles;
+      const last = creditsFor(task, sessions.filter(row => row.work.date < minder.observedOn)).at(-1);
+      if (!miles || !last || last.odometer === null) return null;
+      const reset = sessions.some(row => row.work.date >= last.date && row.work.resets.includes(code));
+      const at = minder.miles ?? ctx?.odometer ?? null;
+      return !reset && at !== null && at - last.odometer < miles ? last : null;
+    };
     for (const code of codes) {
       const map = rules.codes[code];
       if (!map) continue;
+      const done = map.tasks.flatMap(task => { const last = recent(task, code); return last ? [{task, last}] : []; });
+      const open = map.tasks.filter(task => !doneAfter(task) && !done.some(row => row.task === task));
+      const part = (task: string) => (catalog.crv[offeredTask(task)]?.title ?? task).replace(/^Replace (\w)/, (_, letter: string) => letter.toUpperCase());
+      const doneText = done.map(({task, last}) => `${part(task)} last done ${lastText(last)}`);
+      if (done.length && !open.length && !doneAfter('reset')) {
+        const item = base('reset', `crv:minder:${code}:reset`);
+        item.category = 'due'; item.basis = 'honda-minder'; item.confidence = 'established';
+        item.title = `Reset Minder item ${code}`;
+        item.due = {miles: null, date: null, milestone: null, minderCode: code};
+        item.reasons = [`Maintenance Minder showed ${minder.rawCode.trim().toUpperCase() || code} on ${minder.observedOn}`, ...doneText];
+        item.sources = [minderSource];
+        items.push(item);
+        continue;
+      }
       // Owner (2026-12-12): every oil change includes the filter, so Minder A offers the oil and filter change.
-      for (const task of map.tasks.filter(task => !doneAfter(task) && !minderTasks.has(offeredTask(task)))) {
+      for (const task of open.filter(task => !minderTasks.has(offeredTask(task)))) {
         minderTasks.add(offeredTask(task));
         const item = base(offeredTask(task), `crv:minder:${code}:${task}`);
         item.category = 'due'; item.basis = 'honda-minder'; item.confidence = 'established';
         item.operationIds = map.operations.filter(id => rules.crosswalk[id] === task || (task === 'oil-filter' && rules.crosswalk[id] === 'oil'));
         item.due = {miles: null, date: null, milestone: null, minderCode: code};
-        item.reasons = [`Maintenance Minder showed ${minder.rawCode.trim().toUpperCase() || code} on ${minder.observedOn}`];
+        item.reasons = [`Maintenance Minder showed ${minder.rawCode.trim().toUpperCase() || code} on ${minder.observedOn}`,
+          ...(done.length ? [...doneText, `Reset item ${code} after this`] : [])];
         item.sources = [minderSource];
         items.push(item);
       }
@@ -624,7 +651,9 @@ function ownerRoutine(car: Vehicle, ctx: Ctx, sessions: Session[], items: NeedIt
     ...base(task, `${vehicle}:owner-routine:${task}`), basis: 'owner-routine', performer: 'diy', sources: [source],
     lastPerformed: last ? performed(last) : null, confidence: last ? 'established' : 'history-unknown', reasons: [cadence],
   });
-  const mileItem = (task: string, last: Credit | undefined, interval: number) => {
+  // Filters and fluids come due early by the same margin the Toyota schedule uses, so both cars fold them into the oil
+  // change before their mileage, never the one after it (cleanup plan chunk 3). Oil itself stays exact.
+  const mileItem = (task: string, last: Credit | undefined, interval: number, early = 0) => {
     const item = routine(task, last, `Every ${mi(interval)} mi on your schedule`);
     if (last?.odometer == null) {
       if (last) item.reasons.push('The last service has no mileage recorded.');
@@ -634,7 +663,7 @@ function ownerRoutine(car: Vehicle, ctx: Ctx, sessions: Session[], items: NeedIt
     item.due.miles = target;
     const remaining = target - ctx.odometer;
     item.remaining = {miles: remaining, days: null};
-    item.category = remaining > 0 ? 'upcoming' : -remaining > ctx.policy.overdueGraceMiles ? 'overdue' : 'due';
+    item.category = remaining > early ? 'upcoming' : -remaining > ctx.policy.overdueGraceMiles ? 'overdue' : 'due';
     return item;
   };
   const oilHistory = creditsFor('oil', sessions);
@@ -671,13 +700,13 @@ function ownerRoutine(car: Vehicle, ctx: Ctx, sessions: Session[], items: NeedIt
   // The rest of the owner's schedule (filters and fluids), from the last documented replacement. One row per task:
   // the owner's interval joins a row that already needs the work, or the one forecasting it (Honda time rules and
   // driving conditions still apply, whichever comes first). Once a documented replacement anchors it, it replaces the
-  // Toyota mileage forecast for the task.
+  // Toyota schedule for the task, due or not: a cabin filter changed at 78,000 is not asked for again at Toyota's 80,000.
   for (const rule of intervals) {
     const [task, ...also] = rule.tasks ?? [];
     if (!task || !catalog[vehicle][task]) continue;
     const family = [task, ...also];
     const last = family.flatMap(key => creditsFor(key, sessions)).sort((a, b) => a.date.localeCompare(b.date) || (a.odometer ?? -1) - (b.odometer ?? -1)).at(-1);
-    const item = mileItem(task, last, rule.miles);
+    const item = mileItem(task, last, rule.miles, ctx.policy.dueEarlyMiles);
     const ours = (row: NeedItem) => family.includes(row.taskId) && row.basis !== 'finding' && row.category !== 'conditional';
     const join = (row: NeedItem) => {
       row.reasons.push(...item.reasons); row.sources.push(source);
@@ -687,14 +716,14 @@ function ownerRoutine(car: Vehicle, ctx: Ctx, sessions: Session[], items: NeedIt
         row.remaining = {miles: item.remaining?.miles ?? null, days: row.remaining?.days ?? null};
       }
     };
+    if (item.category !== 'unknown')
+      for (let index = items.length - 1; index >= 0; index--)
+        if (ours(items[index]) && items[index].basis === 'toyota-schedule') items.splice(index, 1);
     const scheduled = items.find(row => ours(row) && needsWork(row));
     if (scheduled) {
       if (needsWork(item) || item.category === 'unknown') join(scheduled);
       continue;
     }
-    if (item.category !== 'unknown')
-      for (let index = items.length - 1; index >= 0; index--)
-        if (ours(items[index]) && items[index].basis === 'toyota-schedule' && ['upcoming', 'unknown'].includes(items[index].category)) items.splice(index, 1);
     const forecast = items.find(row => ours(row) && ['upcoming', 'unknown'].includes(row.category));
     if (forecast && (item.category === 'unknown' || item.category === 'upcoming')) { join(forecast); continue; }
     if (forecast) items.splice(items.indexOf(forecast), 1);

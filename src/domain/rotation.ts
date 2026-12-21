@@ -29,8 +29,14 @@ export const equipmentNames=['Flashlight','Phillips screwdriver','Flat-blade scr
   '8 mm socket and ratchet','Vacuum with nozzle','12V battery tester','Safety glasses','Face shield','Gloves','Funnel',
   'Six-point drain plug socket','14 mm spark plug socket','Rag'] as const;
 export type EquipmentName=typeof equipmentNames[number];
-/** Names saved before a rename read as the current one (owner, 2026-12-20: "just 12V battery tester"). */
-const renamedEquipment:Record<string,EquipmentName>={'Compatible 12V battery tester':'12V battery tester'};
+/**
+ * Tool names are the IDs saved equipment, products (`serves`, `primary`) and tool photos point at. A rename keeps the old
+ * name here, so saved links read as the new one (owner, 2026-12-20: "just 12V battery tester"); tests/tool-names.test.ts
+ * fails when a name disappears without one.
+ */
+export const renamedTools:Record<string,string>={'Compatible 12V battery tester':'12V battery tester'};
+export const toolName=(name:string)=>renamedTools[name]??name;
+const renamedEquipment=renamedTools as Record<string,EquipmentName>;
 export const equipment=z.array(z.object({name:z.preprocess(value=>typeof value==='string'?renamedEquipment[value]??value:value,z.enum(equipmentNames)),quantity:z.number().int().min(1).max(99),details:notes,
   condition:z.enum(['unknown','ready','service-due','unavailable']).optional(),
   torqueRange:z.object({min:z.number().nonnegative().max(2000),max:z.number().positive().max(2000)})

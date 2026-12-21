@@ -52,11 +52,11 @@ export function CancelJob({session}:{session:Session}){
   });
   const busy=begin.isPending||confirm.isPending;
   return <>
-    <Button color="inherit" disabled={busy} onClick={()=>begin.mutate()} sx={{minHeight:48,minWidth:0,px:1.5,fontWeight:650}}>Cancel job</Button>
-    <Confirm open={!!confirmation} title="Cancel this job?" text={confirmation?.photos.some(photo=>photo.kind!=='photo')
-      ?'Any photos and documents added during this job will be deleted. This cannot be undone.'
-      :'Any photos taken during this job will be deleted. This cannot be undone.'}
-      action="Cancel job" dismiss="Keep working" error={confirm.error} busy={confirm.isPending}
+    <Button color="inherit" disabled={busy} onClick={()=>begin.mutate()} sx={{minHeight:48,minWidth:0,px:1.5,fontWeight:650}}>Cancel visit</Button>
+    <Confirm open={!!confirmation} title="Cancel this visit?" text={confirmation?.photos.some(photo=>photo.kind!=='photo')
+      ?'Any photos and documents added during this visit will be deleted. This cannot be undone.'
+      :'Any photos taken during this visit will be deleted. This cannot be undone.'}
+      action="Cancel visit" dismiss="Keep working" error={confirm.error} busy={confirm.isPending}
       close={()=>{if(!confirm.isPending)setConfirmation(null);}} confirm={()=>{if(confirmation)confirm.mutate(confirmation);}}/>
   </>;
 }

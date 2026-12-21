@@ -1,5 +1,5 @@
 // scripts/test-db.sh capture node --import tsx --test tests/photo-capture.integration.ts
-// Slice 8 rendered acceptance. Chromium loads the UI from :8030, but every API call is answered in this process against
+// Slice 8 rendered acceptance. Chromium loads the UI from :8031 (dev), but every API call is answered in this process against
 // the disposable database, and writes are limited to the synthetic session or the disposable vehicle settings. Nothing reaches the app database.
 import assert from 'node:assert/strict';
 import {mkdir,readFile} from 'node:fs/promises';
@@ -14,7 +14,7 @@ import {work,resultKey} from '../src/domain/model';
 import {tireStep} from '../src/domain/tire-inspection';
 
 assert.equal(new URL(process.env.DATABASE_URL??'http://local').pathname,'/garage_capture_test');
-const origin='http://127.0.0.1:8030';
+const origin=process.env.GARAGE_UI??'http://127.0.0.1:8031';
 let car:'crv'|'camry'='crv';
 const evidence='/tmp/garage-photo-review';
 const handlers={GET,POST,PUT,PATCH,DELETE} as const;
@@ -88,9 +88,11 @@ test('configure pressure in Settings, confirm the target during service and resu
     await page.getByRole('button',{name:/Coolant change.*Review/i}).click({timeout:6000});
     await page.getByRole('button',{name:'Resume job'}).click();
     await expect(page.getByRole('heading',{name:'Left front',exact:true})).toBeHidden();
-    const {journeySteps}=await import('../src/ui/journey-steps');
+    const {journeySteps,screenJobs}=await import('../src/ui/journey-steps');
     const rows=journeySteps(draft);
-    await expect.poll(async()=>rows[(await sessionDetails(draft.id,car)).session.work.cursor].procedure.id).toBe('coolant-drain-fill');
+    const at=async()=>rows[(await sessionDetails(draft.id,car)).session.work.cursor];
+    // Resume lands on the coolant change's next screen, which may be a raise it shares with the rotation.
+    await expect.poll(async()=>screenJobs(await at()).map(job=>job.id)).toContain('coolant-drain-fill');
   }finally{
     await page.context().close();
     await deleteDraft(draft.id,car);
@@ -211,8 +213,9 @@ test('the rotation reads settings and keeps destination pressure separate at all
     await expect(page.getByRole('group',{name:'Rotation pattern'})).toBeVisible();
     await expect(page.getByText('Look for a rotation arrow')).toHaveCount(0);
     await expect(page.getByRole('button',{name:/practice/i})).toHaveCount(0);
-    await tap(/^Next:/);
-    await tap(/^Next:/);
+    // On to the wheels-off screen (an organized visit adds the loosen and raise screens).
+    const removed=page.getByRole('button',{name:'Confirm all four removed',exact:true});
+    for(let i=0;i<6&&!await removed.isVisible();i++){await tap(/^Next:/);await page.waitForTimeout(300);}
     await tap(/^Confirm all four removed$/);
     await tap(/^Confirm all four installed$/);
     await tap(/^Confirm car lowered$/);

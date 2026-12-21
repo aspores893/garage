@@ -334,7 +334,7 @@ export function PhotoGallery({row,existing,ready,refresh,uploads:shared,dashboar
   const remove=(photo:Photo)=>undo.run({label:'Photo removed',apply:()=>setHidden(list=>[...list,photo.id]),
     commit:async()=>{await request(path+'/'+photo.id,'DELETE');await changed();},revert:()=>setHidden(list=>list.filter(id=>id!==photo.id))});
   const save=async(patch:{location?:Location;notes?:string;moment?:keyof typeof photoMoments})=>{
-    if(!await ready())throw new Error('Save the service before assigning photos.');
+    if(!await ready())throw new Error('Save the visit before assigning photos.');
     try{
       await request(path,'PATCH',{photos:editing.map(photo=>({id:photo.id,revision:photo.revision??0})),...patch});
     }catch(error){

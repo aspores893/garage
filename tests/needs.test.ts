@@ -89,8 +89,11 @@ test('documented work is credited to the point current when it was done and keep
   const result = evaluateNeeds(input({vehicle:camry, odometer:reading('camry', 80000), sessions:[oil, cabin]}));
   assert.ok(!result.items.some(item => item.taskId === 'oil-filter' && ['due', 'overdue', 'unknown'].includes(item.category)));
   assert.equal(result.lastDocumented['oil-filter'].odometer, 79612);
-  const item = find(result, 'camry:toyota:cabin-filter');
-  assert.equal(item?.category, 'due');
+  // The owner's 10,000-mile schedule replaces Toyota's 80,000 point once a replacement is on record (cleanup chunk 3).
+  assert.equal(find(result, 'camry:toyota:cabin-filter'), undefined);
+  const item = find(result, 'camry:owner-routine:cabin-filter');
+  assert.equal(item?.category, 'upcoming');
+  assert.equal(item?.due.miles, 82041);
   assert.equal(item?.confidence, 'established');
   assert.deepEqual(item?.gaps, []);
   assert.equal(item?.lastPerformed?.qualifier, 'replaced-or-cleaned');
@@ -304,7 +307,6 @@ test('no task is gated: every job offers its walkthrough, performers are only su
 });
 
 test('guided oil changes come from research: support first, drain, filter, refill, leak check, lowering, final level', () => {
-  const keys = (vehicleId: 'camry' | 'crv', task: string) => catalog[vehicleId][task].steps.map(step => step.id);
   for (const [vehicleId, task] of [['camry', 'oil-filter'], ['crv', 'oil-filter'], ['crv', 'oil']] as const) {
     // A combined screen covers several researched steps (guide.from); a step's place is its first screen.
     const at = (id: string) => { const index = catalog[vehicleId][task].steps.findIndex(step => step.id === id || !!step.guide?.from?.includes(id)); assert.ok(index >= 0, `${vehicleId} ${task} ${id}`); return index; };
@@ -320,7 +322,7 @@ test('guided oil changes come from research: support first, drain, filter, refil
     for (const step of procedure.steps) for (const spec of step.guide?.specs ?? []) assert.match(spec.source, /^[TH]-[A-Z-]+-SPEC-\d+$/);
   }
   const camry = catalog.camry['oil-filter'];
-  assert.match(camry.steps.find(step => step.id === 'refill' && !!step.guide?.from?.includes('leak-check'))!.instruction, /In Techstream, open Hybrid Control > Utility > Inspection Mode\./);
+  assert.match(camry.steps.find(step => step.id === 'refill' && !!step.guide?.from?.includes('leak-check'))!.instruction, /Put the car in maintenance mode\./);
   assert.match(camry.steps.find(step => step.id === 'raise-support')!.instruction, /press the power button twice\. READY stays off\. Press the brake pedal and shift to N\. Release the parking brake\./);
   assert.ok(camry.specs.some(spec => /13\u00a0ft\u2011lbs/.test(spec.text)), 'filter torque from T-OIL-FILTER research, in ft-lbs first');
   assert.ok(catalog.crv['oil-filter'].steps.find(step => step.id === 'fit-filter')!.guide!.specs.some(spec => /8\.9\u00a0ft\u2011lbs/.test(spec.text)));
@@ -400,7 +402,7 @@ test('tire tread and pressure readings at all four corners count as a tire care 
   }));
   // The condition step was not completed, so the tires task is not done in this session.
   const measured = (miles: number, skip?: string, miss?: string) => service('crv', '2026-11-20', miles, [], {results:results(skip, miss)});
-  let result = evaluateNeeds(input({vehicle:crv, odometer, sessions:[measured(60000)]}));
+  const result = evaluateNeeds(input({vehicle:crv, odometer, sessions:[measured(60000)]}));
   assert.ok(!find(result, 'crv:owner-care:tires'), 'measured 100 mi ago');
   assert.equal(result.lastDocumented.tires, undefined, 'readings do not complete the tire inspection');
   // A missing pressure or a missing tread depth at one corner is not a full check.
@@ -479,9 +481,10 @@ test('engine coolant follows its explicit first and subsequent intervals', () =>
   result = evaluateNeeds(input({vehicle:camry, asOf:'2027-01-31', odometer:reading('camry', 140000, '2027-01-31'), sessions:[coolant]}));
   assert.ok(!find(result, 'camry:toyota:engine-coolant'));
   result = evaluateNeeds(input({vehicle:camry, asOf:'2027-01-31', odometer:reading('camry', 150500, '2027-01-31'), sessions:[coolant]}));
-  assert.equal(find(result, 'camry:toyota:engine-coolant')?.category, 'overdue', 'past the owner\'s 30,000-mile interval');
-  // Toyota's next interval ends at 151,000; the owner's 30,000-mile schedule (2026-12-12) brings it to 131,000.
-  assert.equal(find(result, 'camry:toyota:engine-coolant')?.due.miles, 131000);
+  // Toyota's next interval ends at 151,000; the owner's 30,000-mile schedule (2026-12-12) replaces it: due at 131,000.
+  assert.equal(find(result, 'camry:toyota:engine-coolant'), undefined);
+  assert.equal(find(result, 'camry:owner-routine:engine-coolant')?.category, 'overdue', 'past the owner\'s 30,000-mile interval');
+  assert.equal(find(result, 'camry:owner-routine:engine-coolant')?.due.miles, 131000);
 });
 
 const observation = (rawCode: string, mainCode: 'A' | 'B' | null, subCodes: MinderObservation['subCodes'], observedOn = '2026-11-25', oilLifePct: number | null = 10) =>
@@ -599,9 +602,37 @@ test('Honda B12 lists B, 1 and 2 work until a later finished session completes i
   const rest = service('crv', '2026-11-29', 60160, ['engine-filter', 'cabin-filter', 'belt']);
   const resolved = evaluateNeeds(input({vehicle:crv, odometer:reading('crv', 60160), minder, sessions:[partial, rest]}));
   assert.ok(!resolved.items.some(item => item.basis === 'honda-minder'));
+  // Work before the reading: inspections the Minder lists are asked again; replacements the owner's schedule says aren't
+  // due yet are not, and their item asks for the reset (owner, 2026-12-21).
   const earlier = service('crv', '2026-11-01', 59000, expected);
-  const unresolved = evaluateNeeds(input({vehicle:crv, odometer:reading('crv', 60160), minder, sessions:[earlier]}));
-  assert.equal(unresolved.items.filter(item => item.basis === 'honda-minder').length, expected.length, 'work before the observation does not clear it');
+  const unresolved = evaluateNeeds(input({vehicle:crv, odometer:reading('crv', 60160), minder, sessions:[earlier]})).items.filter(item => item.basis === 'honda-minder');
+  assert.ok(!unresolved.some(item => ['engine-filter', 'cabin-filter'].includes(item.taskId)));
+  assert.ok(unresolved.find(item => item.taskId === 'belt')?.reasons.includes('Reset item 2 after this'));
+});
+
+test('filters changed before the Minder reading ask for the item 2 reset, not the work again (owner 2026-12-21)', () => {
+  const minder = minderObservation.parse({id:uid(701), vehicleId:'crv', observedOn:'2026-12-15', miles:52026, rawCode:'B1237', mainCode:'B', subCodes:['1','2','3','7'], oilLifePct:90});
+  const filters = service('crv', '2026-12-03', 51000, ['cabin-filter', 'engine-filter']);
+  let items = evaluateNeeds(input({vehicle:crv, asOf:'2026-12-16', odometer:reading('crv', 52030, '2026-12-16'), minder, sessions:[filters]})).items;
+  assert.ok(!items.some(item => item.basis === 'honda-minder' && ['engine-filter', 'cabin-filter'].includes(item.taskId)));
+  assert.equal(items.find(item => item.requirementKey === 'crv:minder:2:belt')?.category, 'due', 'the belt check was not done');
+  const belt = service('crv', '2026-12-04', 51010, ['belt']);
+  items = evaluateNeeds(input({vehicle:crv, asOf:'2026-12-16', odometer:reading('crv', 52030, '2026-12-16'), minder, sessions:[filters, belt]})).items;
+  // The belt check has no owner interval, so the Minder still asks for it; the filters alone never trigger the reset.
+  assert.equal(items.find(item => item.requirementKey === 'crv:minder:2:belt')?.category, 'due');
+  const later = minderObservation.parse({...minder, miles:61500});
+  items = evaluateNeeds(input({vehicle:crv, asOf:'2026-12-16', odometer:reading('crv', 61500, '2026-12-16'), minder:later, sessions:[filters]})).items;
+  assert.ok(items.some(item => item.requirementKey === 'crv:minder:2:cabin-filter'), 'past the owner\'s 10,000 mi the cabin filter is asked again');
+});
+
+test('a Minder item whose replacements are all done asks only for its reset', () => {
+  const minder = minderObservation.parse({id:uid(702), vehicleId:'crv', observedOn:'2026-12-15', miles:52026, rawCode:'A7', mainCode:'A', subCodes:['7'], oilLifePct:10});
+  const fluid = service('crv', '2026-12-01', 51500, ['brake-fluid']);
+  const items = evaluateNeeds(input({vehicle:crv, asOf:'2026-12-16', odometer:reading('crv', 52030, '2026-12-16'), minder, sessions:[fluid]})).items;
+  const reset = items.find(item => item.requirementKey === 'crv:minder:7:reset');
+  assert.equal(reset?.title, 'Reset Minder item 7');
+  assert.equal(reset?.taskId, 'reset');
+  assert.ok(!items.some(item => item.requirementKey === 'crv:minder:7:brake-fluid'));
 });
 
 test('Honda oil life at 15% with no code is an estimated upcoming oil change', () => {

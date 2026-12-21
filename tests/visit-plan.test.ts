@@ -91,7 +91,7 @@ test('a CR-V 30,000-mile visit raises the car once, plus the CVT recheck after i
     assert.ok(run<at(rows,/^Drain the CVT fluid/)||run>at(rows,/^Fill through the top opening/),String(pattern));
   }
   // The cold coolant check comes after the coolant run, once the engine cools.
-  assert.ok(at(rows,/^Run until the fan/)<at(rows,/^Check the cold level/));
+  assert.ok(at(rows,/^Run until the fan/)<at(rows,/^Check the cold coolant level/));
 });
 
 test('the wheel nuts are loosened once for a rotation and a brake bleed', () => {
@@ -115,7 +115,7 @@ test('a Toyota oil and coolant change refills both on stands and checks the oil 
   assert.deepEqual([...finished].sort(),items.map(item=>item.key).sort());
   assert.equal(moves(rows,'raise-all')+moves(rows,'raise-front'),1);
   assert.equal(moves(rows,'lower'),1);
-  assert.equal(at(rows,/^Run the engine in Inspection Mode/),-1,'the coolant bleed is the oil leak run');
+  assert.equal(at(rows,/^Run the engine in maintenance mode/),-1,'the coolant bleed is the oil leak run');
   const lower=rows.findIndex(row=>row.move==='lower');
   assert.ok(at(rows,/^Remove the drain plug$|let the oil drain/)<lower&&at(rows,/^Drain the engine coolant/)<lower);
   assert.ok(at(rows,/^Refit the center under cover/)>0&&at(rows,/^Refit the center under cover/)<lower,'the oil under cover goes back before lowering');
@@ -354,7 +354,7 @@ test('the hood checks of every job share one screen, after any work that changes
   }
   // Coolant work comes first: the level checks read what that work left.
   const coolant=invariants('camry',['fluids','engine-coolant','cool-inspect']);
-  assert.ok(at(coolant,/^Check the cold level/)<coolant.findIndex(row=>row.hood));
+  assert.ok(at(coolant,/^Check the cold coolant level/)<coolant.findIndex(row=>row.hood));
   // A brake bleed reads the brake fluid level at its own final check, which completes the fluid check's reading; the hood
   // stop doesn't wait for the bleed (review board, 2026-12-18).
   for(const [car,ids,final] of [['crv',['fluids','brake-fluid','rotate'],'brake-fluid/brake-final-check/Vehicle'],

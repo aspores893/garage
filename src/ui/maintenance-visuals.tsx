@@ -1,4 +1,5 @@
 'use client';
+import {sentences} from '../domain/sentences';
 import type { ReactNode } from 'react';
 import { Box,Stack,Typography } from '@mui/material';
 
@@ -63,7 +64,13 @@ export function MaintenanceImages({vehicle,taskId,step,guide=step.guide,position
 
 export function StepInstructions({instruction,fallback,compact=false}:{instruction:string;fallback?:NonNullable<Step['guide']>['fallback'];compact?:boolean}){
   return <Stack gap={.9}>
-    {instruction.split('\n\n').map((text,index)=><Typography key={index} variant={compact?'body2':'body1'} sx={{whiteSpace:'pre-line'}}>{text}</Typography>)}
+    {instruction.split('\n\n').map((text,index)=>{
+      // Several sentences read as numbered steps, the way the manuals print them (owner, 2026-12-21).
+      const steps=text.includes('\n')?[text]:sentences(text);
+      return steps.length>1?<Box key={index} component="ol" sx={{m:0,pl:2.75,display:'grid',gap:.6,'& li::marker':{fontWeight:700,color:'text.secondary'}}}>
+        {steps.map((step,n)=><Typography key={n} component="li" variant={compact?'body2':'body1'} sx={{pl:.25}}>{step}</Typography>)}
+      </Box>:<Typography key={index} variant={compact?'body2':'body1'} sx={{whiteSpace:'pre-line'}}>{text}</Typography>;
+    })}
     {fallback&&<Disclosure small title={fallback.label}>
       <Typography variant={compact?'body2':'body1'}>{fallback.instruction}</Typography>
     </Disclosure>}

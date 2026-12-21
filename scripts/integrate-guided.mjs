@@ -670,7 +670,7 @@ const camryFilter=[
 const camryClose=[
   S('refill','T-OIL-P01-STEP-09','Add the new oil','Pour a little less than 4.8 US qt (4.5 L) of 0W-16 into the filler. Put the cap back on.',
     {location:'Engine bay, oil filler',specs:[['T-OIL-SPEC-2','Refill: 4.8 US qt (4.5 L)']],fitment:'engine-oil'}),
-  S('leak-check',['T-OIL-P01-STEP-10','T-OIL-FILTER-P01-STEP-07'],'Run the leak check','With Techstream, run the engine in Techstream Inspection Mode (Hybrid Control > Utility > Inspection Mode). Don’t use READY instead. Stay out from under the car while it runs. Exit Inspection Mode and switch the hybrid system fully off. Then check the drain plug and filter for drips. Without Techstream, check for drips now and again after your first short drive.',
+  S('leak-check',['T-OIL-P01-STEP-10','T-OIL-FILTER-P01-STEP-07'],'Run the leak check','Run the engine in maintenance mode for 15 to 30 seconds. Don’t use READY instead. Stay out from under the car while it runs. Switch the hybrid system fully off. Then check the drain plug and filter for drips, and again after your first short drive.',
     {location:'Driver’s seat, then drain plug and filter',stop:'If a warning light comes on or oil drips from the drain plug or filter, turn the power off.',normal:'The drain plug and filter should be dry, with no warning lights.',photo:'Dry drain plug and filter after the run'}),
   S('refit-undercover','T-OIL-P01-STEP-12','Refit the under cover','Put the center under cover back with its four screws. Take all tools out from under the car.',{location:'Under the engine, center'}),
   'lowerAll',
@@ -683,7 +683,7 @@ task('camry','oil-filter',{title:'Change oil and filter',ops:['T-OIL','T-OIL-FIL
   reason:'Scheduled oil and filter change.',
   tools:['Floor jack','Jack stands','Wheel chocks','Under-cover fastener tools','Drain pan','Six-point drain plug socket','Torque wrench','Filter wrench','Funnel','Gloves','Safety glasses'],
   supplies:['SAE 0W-16 engine oil','Oil filter matched to your car','New drain plug washer'],
-  prep:['The leak check runs the engine in Techstream Inspection Mode. Without Techstream, you check for drips again after your first short drive.','Have a sealed container for the used oil and a bag for the old filter.'],
+  prep:['Have a sealed container for the used oil and a bag for the old filter.'],
   
   final:'No leaks or warnings, cover and caps back on, car on the ground, final dipstick level recorded.',
   steps:[...camryOil,...camryFilter,...camryClose]});
@@ -883,9 +883,9 @@ task('crv','wipers',{title:'Check wipers and washers',ops:['H-WIPERS','H-WASHER'
 
 // Exterior lights.
 const lights=p=>[
-  S('lamps-front',`${p}-LAMPS-P01-STEP-01`,'Check the lights','Park with the parking brake on. Have a helper stand off to the side, or watch the reflection in a window or garage door. Turn the lights on one at a time. Check the low and high beams, parking lights, side markers and tail lights. Check the daytime running lights and fog lights if the car has them. Then each turn signal, and the hazards.',
+  S('lamps-front',`${p}-LAMPS-P01-STEP-01`,'Check the lights','Have a helper stand off to the side, or watch the reflection in a window or garage door. Turn the lights on one at a time. Check the low and high beams. Check the parking lights, side markers and tail lights. Check the daytime running lights and fog lights if the car has them. Check each turn signal and the hazard lights. Check each lens for cracks and water inside.',
     {location:'Front, sides and rear',normal:'Each light should work and match the one on the other side.',trouble:'A segment is dark or flickers, a lens is cracked or there’s water inside.',photo:'Any failed or damaged lamp'}),
-  S('lamps-brake',`${p}-LAMPS-P01-STEP-01-02`,'Check brake and reverse lights','From the driver’s seat, press the brake. Your helper checks both brake lights, the center brake light and the license plate light. For the reverse lights, keep your foot on the brake and shift to R with nobody behind the car. Don’t drive to test them.',
+  S('lamps-brake',`${p}-LAMPS-P01-STEP-01-02`,'Check brake and reverse lights','Press the brake pedal from the driver’s seat. Your helper checks both brake lights, the center brake light and the license plate light. Keep your foot on the brake and shift to R with nobody behind the car. Your helper checks both reverse lights. Shift back to P.',
     {location:'Rear',trouble:'A working tail light doesn’t mean the brake light on that side works.'}),
 ];
 task('camry','lights',{title:'Check exterior lights',ops:['T-LAMPS'],mode:'guided',reason:'Exterior light check.',tools:[],supplies:[],prep:['A helper makes this quicker.'],
@@ -897,9 +897,9 @@ task('crv','lights',{title:'Check exterior lights',ops:['H-LAMPS'],mode:'guided'
 task('camry','floor',{title:'Check driver’s floor mat',ops:['T-MAT'],mode:'guided',reason:'Floor mat check.',tools:[],supplies:[],prep:[],
   final:'One correct mat, hooked in, pedals clear.',
   steps:[
-    S('mat-anchor','T-MAT-P01-STEP-01','Secure the mat','With the car in P and fully off, take out loose items and any extra mat. The mat should be the one made for this car, right side up. Push each hook through its hole in the mat and turn the knob to lock it.',
+    S('mat-anchor','T-MAT-P01-STEP-01','Secure the mat','With the car fully off, take out loose items and any extra mat. Check that the mat is the one made for this car and lies right side up. Find the two mat hooks in the floor near the seat. Push each hook through its hole in the mat. Turn each knob to lock the mat.',
       {location:'Driver’s footwell',normal:'There should be one mat, with both hooks locked.',photo:'Mat retainers locked'}),
-    S('pedal-clearance','T-MAT-P01-STEP-01-02','Check pedal travel','Tug the mat to check both hooks hold. With the car in P, press each pedal all the way down and let it up. Neither pedal should touch the mat.',
+    S('pedal-clearance','T-MAT-P01-STEP-01-02','Check pedal travel','Tug the mat to check that both hooks hold. Press each pedal all the way down and let it up. Neither pedal should touch the mat.',
       {location:'Driver’s footwell',normal:'Both pedals should go all the way down and come back without touching the mat.',trouble:'A pedal touches the mat, or a hook doesn’t hold.',stop:'If a pedal touches the mat or the mat won’t hook in, take the mat out before driving.'}),
   ]});
 
@@ -995,7 +995,7 @@ task('crv','battery-replace',{title:'Replace 12 V battery',ops:['H-BATTERY'],mod
     S('disconnect-negative','H-BATTERY-P01-STEP-02-02','Disconnect the negative cable first','Loosen the negative cable clamp and lift the cable off the terminal. Move the cable away from the battery.',{location:'Negative terminal'}),
     S('disconnect-positive','H-BATTERY-P01-STEP-02-02','Disconnect the positive cable','Flip open the red positive terminal cover. Loosen the clamp and lift the positive cable off. Free the cable from its holder.',{location:'Positive terminal'}),
     S('remove-holddown','H-BATTERY-P01-STEP-01','Remove the hold-down','The hold-down is the bar across the top of the battery. Loosen the nuts on the J-bolts at each end and lift the hold-down off.',{location:'Battery hold-down'}),
-    S('swap-battery','H-BATTERY-P01-STEP-02-02','Swap the battery','Lift the old battery out. Move the heat shield over to the new battery. Set the new battery in the tray with its terminals the same way round as the old one.',
+    S('swap-battery','H-BATTERY-P01-STEP-02-02','Swap the 12 V battery','Lift the old battery out. Move the heat shield over to the new battery. Set the new battery in the tray with its terminals the same way round as the old one.',
       {location:'Battery tray',parts:['12 V battery of the specified type and size (Auto Idle Stop type if the car has it)']}),
     S('fit-holddown','H-BATTERY-P01-STEP-01','Refit the hold-down','Hook the J-bolts in at both ends and tighten the hold-down until the battery can’t move.',{location:'Battery hold-down'}),
     S('clean-terminals','H-BATTERY-P01-STEP-02-02','Clean the cable clamps','Clean any corrosion off the inside of both cable clamps.',{location:'Cable clamps'}),
@@ -1015,7 +1015,7 @@ task('camry','battery-replace',{title:'Replace 12 V battery',ops:['T-BATTERY'],m
       {location:'Negative terminal',stop:'Keep metal tools from touching both battery terminals at once.'}),
     S('disconnect-positive','T-BATTERY-P01-STEP-01','Disconnect the positive cable','Open the terminal cover. Loosen the positive cable clamp and lift the cable off.',{location:'Positive terminal'}),
     S('remove-holddown','T-BATTERY-P01-STEP-01-02','Remove the hold-down','The hold-down bolt is at the base of the battery. Take it out with the socket on the extension. The bolt is 12 mm or 14 mm, so check the size on your car first. Lift the hold-down out.',{location:'Base of the battery'}),
-    S('swap-battery','T-BATTERY-P01-STEP-01-03','Swap the battery','Ease the cables aside and lift the old battery out. Set the new battery in the same way round. No cable or vent tube should be under it.',
+    S('swap-battery','T-BATTERY-P01-STEP-01-03','Swap the 12 V battery','Ease the cables aside and lift the old battery out. Set the new battery in the same way round. No cable or vent tube should be under it.',
       {location:'Battery tray',parts:['12 V battery matching the type and rating on the old battery’s label']}),
     S('fit-holddown','T-BATTERY-P01-STEP-01-02','Refit the hold-down','Hook the hold-down in at the back. Start the hold-down bolt by hand and tighten it until the battery can’t move.',{location:'Base of the battery'}),
     S('connect-positive','T-BATTERY-P01-STEP-01','Connect the positive cable','Push the positive cable clamp fully down onto the terminal and tighten it. Close the terminal cover.',{location:'Positive terminal'}),
@@ -1070,7 +1070,7 @@ const camryBrakeText={
   'reservoir':{instruction:'Suck the old fluid out of the reservoir. Fill it to MAX with fresh fluid before you go to the wheels.',
     checklist:[
       {label:'Place the suction hose',detail:'Take the bleeder tip off the hose and feed the clear hose into the reservoir.',views:[],from:['reservoir']},
-      {label:'Draw out the old fluid',detail:'Pump the old fluid into the bottle. Release the vacuum before the bottle fills, so no fluid reaches the pump. The level can go below MIN here as long as nobody presses the brake pedal or opens the driver’s door.',views:[],from:['reservoir']},
+      {label:'Draw out the old fluid',detail:'Pump the old fluid into the bottle. Stop before the level drops below MIN. Release the vacuum before the bottle fills, so no fluid reaches the pump.',views:[],from:['reservoir']},
       {label:'Fill to MAX',detail:'Fill the reservoir to MAX with fresh fluid. Cap the new bottle between fills.',views:[],from:['reservoir']}]},
   'wheel-bleeder':{instruction:'Do the same at all four wheels. Keep the reservoir above MIN the whole time. Keep brake fluid off the wheels. It can damage the finish.',
     checklist:[
@@ -1128,7 +1128,7 @@ task('crv','brake-fluid',{title:'Replace brake fluid',ops:['H-BRAKE-FLUID'],mode
     S('brake-loosen-wheels','H-BRAKE-FLUID-P01-STEP-01','Loosen the wheel nuts',
       'Switch the engine off. With the tires on the ground, loosen each wheel nut a little. The wheels come off once the car is on stands.'),
     {...crvBrakeRaise,checklist:[{label:crvBrakeRaise.label,detail:crvBrakeRaise.instruction,state:'raise'}]},
-    S('brake-connect','H-BRAKE-FLUID-P01-STEP-02','Connect the bleed hose',
+    S('brake-connect','H-BRAKE-FLUID-P01-STEP-02','Connect the brake bleed hose',
       'Take the wheels off. Work in this order: left front, right front, right rear, left rear. The bleed screw is the small nipple at the back of each brake caliper. Fit the wrench on it, then push the clear hose on. If your hose has no one-way valve, keep its other end under clean brake fluid in the catch bottle.',
       {location:'Bleed screw at each caliper',refs:[],tools:[crvBrakeWrench,crvBrakeTube,'Wheel nut socket'],
         checklist:[
@@ -1147,7 +1147,7 @@ task('crv','brake-fluid',{title:'Replace brake fluid',ops:['H-BRAKE-FLUID'],mode
           crvBrakeLine('brake-bleed','Close the screw before releasing the pedal','When the pedal reaches the floor, your helper holds it there. Tighten the screw and say “closed”. Then they can let the pedal up.'),
           crvBrakeLine('brake-bleed','Top up after each wheel','Fill the reservoir back to MAX before you move to the next wheel. Never let it run low enough to uncover the bottom.'),
         ]}),
-    S('brake-close-bleeder','H-BRAKE-FLUID-P01-STEP-02-03','Torque and cap the bleed screw',
+    S('brake-close-bleeder','H-BRAKE-FLUID-P01-STEP-02-03','Torque and cap the brake bleed screw',
       'With the bleed screw closed, pull the hose off. Torque the screw, wipe up spilled fluid and put the dust cap back on. Repeat at each wheel in order.',
       {refs:[],tools:['Low-range torque wrench','Rag'],specs:[crvBleederTorque],
         checklist:[
@@ -1420,19 +1420,19 @@ task('camry','engine-coolant',{title:'Replace engine coolant',ops:['T-ENGINE-COO
       {location:'Radiator filler, EGR connector and engine reservoir',tools:['Spill-free funnel'],fitment:'engine-coolant',specs:['T-ENGINE-COOLANT-SPEC-1'],refs:['PR0292','PR0293']}),
     S('squeeze-hoses','T-ENGINE-COOLANT-P01-STEP-02-03','Squeeze the radiator hoses','Squeeze the No. 1 and No. 2 radiator hoses several times. These are the two big rubber hoses on the radiator. If the level in the funnel drops, top it up. Leave the funnel on the radiator for the bleed.',
       {location:'Radiator hoses',refs:['PR0292']}),
-    S('bleed',['T-ENGINE-COOLANT-P01-STEP-03','T-ENGINE-COOLANT-P01-STEP-03-02'],'Bleed the air','Do this outdoors with the car in P and the funnel on the radiator. Turn the heater and air conditioning off. Put the car in maintenance mode: with your foot off the brake, press the power button twice. READY stays off. In P, press the accelerator to the floor twice. Press the brake, shift to N and press the accelerator to the floor twice. Press the brake, shift to P and press the accelerator to the floor twice. Then press the brake and start the engine. In maintenance mode the engine runs the whole time. Don’t drive in maintenance mode. With Techstream, check that Electric Water Pump Speed in the Engine Data List rises when you raise the engine speed to 2500 rpm. Keep the funnel and the engine reservoir topped up while the engine runs. Let it run until the cooling fan has come on and gone off twice. Watch the temperature gauge, and keep your hands clear of the fan. Then switch the hybrid system fully off.',
+    S('bleed',['T-ENGINE-COOLANT-P01-STEP-03','T-ENGINE-COOLANT-P01-STEP-03-02'],'Bleed air from the engine coolant','Do this outdoors with the car in P and the funnel on the radiator. Turn the heater and air conditioning off. Put the car in maintenance mode: with your foot off the brake, press the power button twice. READY stays off. In P, press the accelerator to the floor twice. Press the brake, shift to N and press the accelerator to the floor twice. Press the brake, shift to P and press the accelerator to the floor twice. Then press the brake and start the engine. In maintenance mode the engine runs the whole time. Don’t drive in maintenance mode. Keep the funnel and the engine reservoir topped up while the engine runs. Let it run until the cooling fan has come on and gone off twice. Watch the temperature gauge, and keep your hands clear of the fan. Then switch the hybrid system fully off.',
       {location:'Driver’s seat, engine bay',tools:['Spill-free funnel'],stop:'If the engine overheats or the coolant drops out of sight, switch the hybrid system fully off.'}),
     S('caps-on','T-ENGINE-COOLANT-P01-STEP-04','Close the caps','With the hybrid system off, plug the funnel with its stopper and lift it off. Top up the engine reservoir to F. Put the radiator cap and the engine reservoir cap back on.',
       {location:'Radiator filler and engine reservoir',refs:['PR0292','PR0293']}),
     'lowerAll',
-    S('check-level','T-ENGINE-COOLANT-P01-STEP-04','Read the cold level','With the engine cold, read the engine reservoir. If the level is below L, fill to F. If it’s above F, take out the extra. Check it again cold after your next drive. If it has dropped below L, fill to F and bleed the air again. Take the old coolant to a disposal site.',
+    S('check-level','T-ENGINE-COOLANT-P01-STEP-04','Read the cold engine coolant level','With the engine cold, read the engine reservoir. If the level is below L, fill to F. If it’s above F, take out the extra. Check it again cold after your next drive. If it has dropped below L, fill to F and bleed the air again. Take the old coolant to a disposal site.',
       {location:'Engine reservoir',refs:['PR0293'],normal:'The cold level should be between F and L.',photo:'Reservoir level after the change'}),
   ]});
 task('camry','inverter',{title:'Replace inverter coolant',ops:['T-INVERTER-COOLANT'],mode:'guided',lift:'all',
   reason:'Scheduled inverter coolant replacement.',specs:['T-INVERTER-COOLANT-SPEC-3','T-INVERTER-COOLANT-SPEC-1'],
   tools:[...coolantJack,'Under-cover fastener tools','Drain hose, 9 mm inside diameter','Clean drain pan','Pliers','Measuring container','Funnel','Gloves','Safety glasses'],
   supplies:['Toyota Super Long Life Coolant'],
-  prep:['Use a clean pan and funnel kept just for this coolant.','Techstream runs the inverter pump to bleed the air out. Without Techstream, you bleed the air by switching between READY and off.'],
+  prep:['Use a clean pan and funnel kept just for this coolant.'],
   final:'Air bled out, coolant swirling, level at FULL, cap and cover back on.',
   // Order and method follow The Car Care Nut's hybrid coolant video (owner, 2026-12-14), with Toyota's locations and numbers.
   steps:[
@@ -1480,7 +1480,7 @@ task('crv','coolant-drain-fill',{title:'Replace engine coolant',ops:['H-ENGINE-C
       'Pour Honda Type 2 premix slowly into the coolant tank. Shine a light through the side of the tank to see the marks. Air bubbles out slowly and the level keeps dropping. It can take several fills. Wait for the bubbles to stop, then add more until the level holds at MAX.',
       {location:'Engine bay, expansion tank',tools:['Funnel','Flashlight'],fitment:'engine-coolant',
         parts:['Honda Long Life Antifreeze/Coolant Type 2 (premix)'],specs:[['H-ENGINE-COOLANT-SPEC-1','Honda Long Life Antifreeze/Coolant Type 2 premix']]}),
-    S('bleed-air','H-ENGINE-COOLANT-P01-STEP-03','Bleed the air',
+    S('bleed-air','H-ENGINE-COOLANT-P01-STEP-03','Bleed air from the engine coolant',
       'Take out the funnel and loosely install the tank cap. Outdoors, idle in P with the A/C off until the cooling fan comes on, stops, and comes on again. Keep your hands clear of the fans. Watch the temperature gauge. Switch the engine off after the fan has come on twice.',
       {location:'Driver’s seat',stop:'Switch the engine off if the temperature rises above normal, a warning appears or you see steam.'}),
     S('check-leaks','H-ENGINE-COOLANT-P01-STEP-03-02','Top up and check for leaks',
@@ -1488,7 +1488,7 @@ task('crv','coolant-drain-fill',{title:'Replace engine coolant',ops:['H-ENGINE-C
       {location:'Expansion tank and radiator drain',tools:['Flashlight','Funnel'],
         parts:['Honda Long Life Antifreeze/Coolant Type 2 (premix)'],photo:'Expansion tank after bleeding'}),
     'lowerAll',
-    S('final-cold-check',['H-COOL-LEVEL-P01-STEP-06','H-ENGINE-COOLANT-P01-STEP-04'],'Check the cold level',
+    S('final-cold-check',['H-COOL-LEVEL-P01-STEP-06','H-ENGINE-COOLANT-P01-STEP-04'],'Check the cold coolant level',
       'The cold level should be at MAX and the drain should be dry. Check again before your next drive. Wipe up any spills. Take the old coolant to a disposal site in a closed, labeled container.',
       {location:'Expansion tank and radiator drain',tools:['Flashlight','Rag'],trouble:'If the cold level keeps dropping, look for a leak.',photo:'Cold coolant level against the marks'}),
   ]});
@@ -1753,11 +1753,11 @@ const camryOilLists={
   'fit-filter':fitFilter('0W-16',false),
   'refill':['Pour about 4.5 US qt of 0W-16 into the oil filler.','Turn the oil filler cap clockwise until it’s tight.'],
   // Run time: owner, 2026-12-18 ("15 to 30 seconds"); Toyota's leak check gives none.
-  'leak-check':['In Techstream, open Hybrid Control > Utility > Inspection Mode.',
-    'Press the brake pedal and the power button. The engine should start and keep running.','Let the engine run for 15 to 30 seconds.',
-    'Exit Inspection Mode.','Press the power button to turn the power off.',
-    'Look at the drain plug and the edge of the oil filter gasket. There should be no drips.',
-    'If you don’t have Techstream, check for drips with the power off.','Check again after your first short drive.'],
+  // No Techstream (owner, 2026-12-20: "i will never own that"): the run uses maintenance mode, as the coolant bleed does.
+  'leak-check':[c('Put the car in maintenance mode.','With your foot off the brake, press the power button twice. READY stays off. In P, press the accelerator to the floor twice. Press the brake, shift to N and press the accelerator to the floor twice. Press the brake, shift to P and press the accelerator to the floor twice.'),
+    c('Press the brake and start the engine.','In maintenance mode the engine runs the whole time.'),'Let the engine run for 15 to 30 seconds.',
+    'Press the power button to turn the power off.',
+    'Look at the drain plug and the edge of the oil filter gasket. There should be no drips.','Check again after your first short drive.'],
   'refit-undercover':['Hold the center under cover in place.','Refit the four screws with a 10 mm socket.'],
   'final-level':['Wait at least 5 minutes with the power off.','Hold a rag under the end and pull the dipstick out.','Wipe the dipstick clean.',
     'Push the dipstick all the way back in.','Pull the dipstick out again.','Tilt the dipstick toward a light to see the fresh oil.',
@@ -1859,7 +1859,6 @@ const stepChecklists={
   'camry:engine-coolant:bleed':['Turn the heater and air conditioning off.',
     c('Put the car in maintenance mode.','With your foot off the brake, press the power button twice. READY stays off. In P, press the accelerator to the floor twice. Press the brake, shift to N and press the accelerator to the floor twice. Press the brake, shift to P and press the accelerator to the floor twice.'),
     c('Press the brake and start the engine.','Outdoors and in P. In maintenance mode the engine runs the whole time. Don’t drive in maintenance mode.'),
-    c('With Techstream, check the electric water pump.','In Powertrain > Engine > Data List, Electric Water Pump Speed should rise when you raise the engine speed to 2500 rpm.'),
     'Keep the funnel and the engine reservoir topped up.',
     c('Let the engine run until the cooling fan has come on and gone off twice.','Watch the temperature gauge. Keep your hands clear of the fan.'),
     'Switch the hybrid system fully off.'],
@@ -2045,8 +2044,8 @@ const screenPlans={
       ['Refit the drain plug with a new washer',[['drain-oil',[7,8,9,10]],'torque-drain'],undefined,{stop:'drain-oil'}]]},
     {key:'refill',label:'Refill and check for oil leaks',absorb:['oil-parts'],lines:[
       ['Add the new oil','refill'],
-      ['Run the engine in Inspection Mode',[['leak-check',[0,1,2,3,4]]],['provided-camry-oil-bolt#part']],
-      ['Check the drain plug and filter for drips',[['leak-check',[5,6,7]]],['provided-camry-oil-filter#part']]]},
+      ['Run the engine in maintenance mode',[['leak-check',[0,1,2,3]]],['provided-camry-oil-bolt#part']],
+      ['Check the drain plug and filter for drips',[['leak-check',[4,5]]],['provided-camry-oil-filter#part']]]},
     {key:'final-level',label:'Close up and check the oil level',lines:[
       ['Refit the center under cover','refit-undercover'],
       ...groupLines(lowerGroups('camry','all'),'lower-car'),
@@ -2120,8 +2119,8 @@ screenPlans['crv:coolant-drain-fill']=[
   {key:'check-leaks',label:'Check for coolant leaks',job:true,lines:[
     ['Top up and check for leaks','check-leaks']]},
   {key:'lower-car',label:'Lower the car',lines:groupLines(lowerGroups('crv','all'),'lower-car')},
-  {key:'final-cold-check',label:'Check the cold level',job:true,lines:[
-    ['Check the cold level','final-cold-check']]},
+  {key:'final-cold-check',label:'Check the cold coolant level',job:true,lines:[
+    ['Check the cold coolant level','final-cold-check']]},
 ];
 screenPlans['crv:diff']=[
   {key:'diff-lift',label:'Raise level and find the differential plugs',lines:[
@@ -2157,14 +2156,14 @@ screenPlans['crv:cvt']=[
     ['Cycle the selector, open the check port','cycle-selector'],
     ['Read the level','read-level'],
     ['Seal the check opening','seal-check']]},
-  {key:'bleed-auxiliary-pump',label:'Run the pump and close up',lines:[
+  {key:'bleed-auxiliary-pump',label:'Run the CVT pump and close up',lines:[
     ['Run the auxiliary pump','bleed-auxiliary-pump'],
     ['Refit the access panel',[['finish-cvt',[0,1]]],['crv-lid-car#lid','provided-crv-cvt-lid']],
     ...groupLines(lowerGroups('crv','all'),'finish-cvt',2),
     ['Check for leaks',[['finish-cvt',cvtFinish.map((_,i)=>2+groupItems(lowerGroups('crv','all')).length+i)]]]]},
 ];
 screenPlans['camry:transaxle']=[
-  {key:'raise-support-all',label:'Raise and remove the covers',lines:[
+  {key:'raise-support-all',label:'Raise the car and remove the under covers',lines:[
     ...groupLines(raiseGroups('camry','all'),'raise-support-all'),
     ['Remove the under covers','remove-covers']]},
   {key:'drain',label:'Drain the transaxle',lines:[
@@ -2172,7 +2171,7 @@ screenPlans['camry:transaxle']=[
     ['Take out the fill plug first','open-fill'],
     ['Drain the fluid','drain'],
     ['Refit the drain plug','drain-plug']]},
-  {key:'fill',label:'Fill and close up',absorb:['trans-parts'],lines:[
+  {key:'fill',label:'Fill the transaxle and close up',absorb:['trans-parts'],lines:[
     ['Fill until the fluid overflows','fill'],
     ['Refit the fill plug','fill-plug'],
     ['Refit the under covers','refit-covers'],
@@ -2199,7 +2198,7 @@ screenPlans['camry:inverter']=[
   {key:'lower-car',label:'Lower the car',lines:groupLines(lowerGroups('camry','all'),'lower-car')},
 ];
 screenPlans['camry:engine-coolant']=[
-  {key:'open-caps',label:'Open the coolant caps',job:true,lines:[['Take off the radiator and reservoir caps','open-caps',
+  {key:'open-caps',label:'Open the engine coolant caps',job:true,lines:[['Take off the radiator and reservoir caps','open-caps',
     ['provided-camry-own-radiator-cap#part','provided-camry-coolant-cap#part','camry-rm-engine-fill-points#cap','provided-camry-own-inverter-cap#part','provided-camry-inverter-tank#part']]]},
   {key:'raise-support',label:'Raise the car and lower the under cover',lines:[
     ...groupLines(raiseGroups('camry','all'),'raise-support'),
@@ -2209,18 +2208,18 @@ screenPlans['camry:engine-coolant']=[
     ['Drain the engine coolant','drain']]},
   {key:'refit-undercover',label:'Refit the under cover',lines:[
     ['Refit the No. 1 under cover','refit-undercover']]},
-  {key:'fill',label:'Fill with new coolant',lines:[
+  {key:'fill',label:'Fill with new engine coolant',lines:[
     ['Disconnect the EGR hose','egr-hose'],
     ['Fill the radiator and reservoir','fill',['provided-camry-own-radiator-cap#part','provided-camry-coolant-cap#part','camry-rm-engine-fill-points#cap','provided-camry-egr-connector#part','provided-camry-coolant-bottle']],
     ['Squeeze the radiator hoses','squeeze-hoses']]},
-  {key:'bleed',label:'Bleed the air',lines:[
+  {key:'bleed',label:'Bleed air from the engine coolant',lines:[
     ['Start in maintenance mode',[['bleed',[0,1,2]]]],
-    ['Keep it topped up until the fan cycles twice',[['bleed',[3,4,5]]]],
-    ['Switch fully off',[['bleed',[6]]]],
+    ['Keep it topped up until the fan cycles twice',[['bleed',[3,4]]]],
+    ['Switch fully off',[['bleed',[5]]]],
     ['Close the caps','caps-on']]},
   {key:'lower-car',label:'Lower the car',lines:groupLines(lowerGroups('camry','all'),'lower-car')},
-  {key:'check-level',label:'Read the cold level',lines:[
-    ['Read the cold level','check-level']]},
+  {key:'check-level',label:'Read the cold engine coolant level',lines:[
+    ['Read the cold engine coolant level','check-level']]},
 ];
 // Fluid checks (report: each recorded reading keeps a screen to itself).
 const coolantCheck={key:'engine-coolant-level',label:'Engine coolant',job:true,lines:[
@@ -2264,29 +2263,29 @@ screenPlans['crv:cabin-filter']=[
   {key:'remove-filter',label:'Remove the old cabin filter',lines:['remove-filter','inspect']},
   {key:'fit-new',label:'Fit the new cabin filter',lines:['fit-new','close','airflow']}];
 const hybridIntake=[
-  {key:'vacuum-grille',label:'Clear the grille',lines:['power-off','vacuum-grille']},
-  {key:'clean-filter',label:'Clean the filter, if still dusty',warn:'remove-cover',lines:['remove-cover','clean-filter']},
-  {key:'refit-filter',label:'Refit and check',lines:['refit-filter','warning-check']}];
+  {key:'vacuum-grille',label:'Clear the hybrid battery intake grille',lines:['power-off','vacuum-grille']},
+  {key:'clean-filter',label:'Clean the hybrid battery intake filter, if still dusty',warn:'remove-cover',lines:['remove-cover','clean-filter']},
+  {key:'refit-filter',label:'Refit the hybrid battery intake filter',lines:['refit-filter','warning-check']}];
 screenPlans['camry:hv-inspect']=hybridIntake;
 screenPlans['camry:hv-clean']=hybridIntake;
 // Camry plugs: the power-off warning holds until the engine cover is back on (the last screen).
 screenPlans['camry:plugs']=[
-  {key:'remove-coils',label:'Open up and remove the coils',job:true,lines:['plugs-check','remove-cover','remove-coils']},
-  {key:'remove-plugs',label:'Remove and check the plugs',job:true,lines:['remove-plugs','inspect-plugs']},
-  {key:'install-plugs',label:'Install and check',job:true,lines:['install-plugs','refit-coils','run-check']}];
+  {key:'remove-coils',label:'Open up and remove the ignition coils',job:true,lines:['plugs-check','remove-cover','remove-coils']},
+  {key:'remove-plugs',label:'Remove and check the spark plugs',job:true,lines:['remove-plugs','inspect-plugs']},
+  {key:'install-plugs',label:'Install the spark plugs and check',job:true,lines:['install-plugs','refit-coils','run-check']}];
 screenPlans['camry:battery-replace']=[
-  {key:'disconnect-negative',label:'Disconnect the battery',lines:['open-cover','disconnect-vent','disconnect-negative','disconnect-positive']},
-  {key:'swap-battery',label:'Swap the battery',lines:['remove-holddown','swap-battery','fit-holddown']},
-  {key:'connect-negative',label:'Reconnect the battery',lines:['connect-positive','connect-negative','connect-vent','close-cover']}];
+  {key:'disconnect-negative',label:'Disconnect the 12 V battery',lines:['open-cover','disconnect-vent','disconnect-negative','disconnect-positive']},
+  {key:'swap-battery',label:'Swap the 12 V battery',lines:['remove-holddown','swap-battery','fit-holddown']},
+  {key:'connect-negative',label:'Reconnect the 12 V battery',lines:['connect-positive','connect-negative','connect-vent','close-cover']}];
 screenPlans['crv:battery-replace']=[
-  {key:'disconnect-negative',label:'Disconnect the battery',lines:['locate','disconnect-negative','disconnect-positive']},
-  {key:'swap-battery',label:'Swap the battery',lines:['remove-holddown','swap-battery']},
-  {key:'fit-holddown',label:'Secure the new battery',lines:['fit-holddown','clean-terminals']},
-  {key:'connect-negative',label:'Reconnect the battery',lines:['connect-positive','connect-negative']}];
+  {key:'disconnect-negative',label:'Disconnect the 12 V battery',lines:['locate','disconnect-negative','disconnect-positive']},
+  {key:'swap-battery',label:'Swap the 12 V battery',lines:['remove-holddown','swap-battery']},
+  {key:'fit-holddown',label:'Secure the new 12 V battery',lines:['fit-holddown','clean-terminals']},
+  {key:'connect-negative',label:'Reconnect the 12 V battery',lines:['connect-positive','connect-negative']}];
 screenPlans['crv:plugs']=[
-  {key:'remove-coils',label:'Open up and remove the coils',lines:['plugs-check','remove-coils']},
-  {key:'remove-plugs',label:'Remove and check the plugs',lines:['remove-plugs','inspect-plugs']},
-  {key:'install-plugs',label:'Install and check',lines:['install-plugs','refit-coils','run-check']}];
+  {key:'remove-coils',label:'Open up and remove the ignition coils',lines:['plugs-check','remove-coils']},
+  {key:'remove-plugs',label:'Remove and check the spark plugs',lines:['remove-plugs','inspect-plugs']},
+  {key:'install-plugs',label:'Install the spark plugs and check',lines:['install-plugs','refit-coils','run-check']}];
 // 12 V battery: the terminal-spark warning leads the test screens; on the Camry the trunk's high-voltage parts lead the first.
 screenPlans['camry:battery']=[
   {key:'inspect',label:'Open and inspect',warn:'open-cover',lines:['open-cover','inspect']},
@@ -2300,7 +2299,7 @@ screenPlans['camry:wipers']=[
 screenPlans['crv:wipers']=[
   {key:'wet-test',label:'Spray and wipe',lines:['wet-test']},
   {key:'front-rubber',label:'Change the rubber, if needed',lines:['front-rubber','rear-rubber']}];
-screenPlans['camry:reset']=[{key:'reset-menu',label:'Reset the reminder',lines:['reset-menu','confirm']}];
+screenPlans['camry:reset']=[{key:'reset-menu',label:'Reset the maintenance reminder',lines:['reset-menu','confirm']}];
 // The Minder record stays first: reading the code before the reset is the one step that can't be redone.
 screenPlans['crv:reset']=[{key:'reset-items',label:'Reset the Minder',lines:['record-display','reset-items','confirm']}];
 screenPlans['camry:rotate']=rotatePlans('camry');

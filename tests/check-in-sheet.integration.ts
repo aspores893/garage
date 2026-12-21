@@ -1,6 +1,6 @@
 // scripts/test-db.sh checkin node --import tsx --test tests/check-in-sheet.integration.ts
 // Odometer and Minder sheet (mockup r2 01): the Minder code is tapped as chips, oil life sits beside the odometer, and an
-// optional photo of the display is saved with the reading. Chromium loads the UI from :8030; every API call is answered in
+// optional photo of the display is saved with the reading. Chromium loads the UI from :8031 (dev); every API call is answered in
 // this process against the disposable database, and only check-ins may write. Nothing reaches the app database.
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
@@ -16,7 +16,7 @@ import {checkIn} from '../src/server/planning';
 import type {VehicleId} from '../src/domain/model';
 
 assert.equal(new URL(process.env.DATABASE_URL??'http://local').pathname,'/garage_checkin_test');
-const origin='http://127.0.0.1:8030';
+const origin=process.env.GARAGE_UI??'http://127.0.0.1:8031';
 const evidence='evidence/ui-progress/screens';
 const handlers={GET,POST,PUT,PATCH,DELETE} as const;
 let browser:Browser;

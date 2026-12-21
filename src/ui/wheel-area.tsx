@@ -77,7 +77,7 @@ export function WheelAreaWorkspace({session,current,steps,component,result,photo
         {reported&&session.work.wheelReport&&<Typography variant="body2" color="text.secondary" mt={.5}>{session.work.wheelReport}</Typography>}
         {images&&<Box mt={1.5}>{images}</Box>}
         <Typography sx={{mt:1.5,fontSize:16,lineHeight:1.5}}>{reported?shopAccess:step.instruction}</Typography>
-        {result.status==='red'&&<Box mt={1.25}><Caution text={atWearLimit?'Pad lining at or below the service limit. Have the brakes checked before driving.':stop??'Have this part checked before driving.'}/></Box>}
+        {result.status==='red'&&<Box mt={1.25}><Caution text={atWearLimit?'Pad lining at or below the service limit. Replace the pads before driving.':stop??'Fix this part before driving.'}/></Box>}
         <FieldLabel>Condition</FieldLabel>
         {surfaces.map(surface=><Box key={surface.id} sx={{mt:1.5}}>
           <Typography sx={{fontSize:14,fontWeight:550,color:'text.secondary'}}>{surface.label}</Typography>

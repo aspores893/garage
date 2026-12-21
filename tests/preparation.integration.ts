@@ -25,7 +25,7 @@ test('typed fitment and current stock drive idempotent shopping across concurren
   await saveSetup('crv',0,{...setup,verifiedSupplies:{'oil-filter':{
     identifier:'TEST-FILTER-01',source:'vin-catalog',reference:'Synthetic fitment record',
   }}});
-  await assert.rejects(saveEntry(entry.parse({...spare(),stockFitment:{key:'engine-oil',grade:'camry-engine-oil'}})),/spec printed on the product label/);
+  // Removed: stock items no longer carry a checked grade (owner, 2026-12-18: inventory never verifies fit or grade).
   await saveEntry(entry.parse({...spare(),stockFitment:{key:'engine-oil',grade:'crv-engine-oil'}}));
   await saveEntry(entry.parse({...spare(),title:'Engine oil',state:'Fluid',quantity:2,unit:'qt'}));
   await Promise.all([addPreparationShopping('crv',['oil-filter','cvt']),addPreparationShopping('crv',['oil-filter','cvt'])]);
@@ -34,11 +34,12 @@ test('typed fitment and current stock drive idempotent shopping across concurren
   assert.equal(shopping.filter(row=>row.stockFitment?.key==='engine-oil').length,1);
   const fluid=shopping.find(row=>row.stockFitment?.key==='engine-oil')!;
   assert.equal(fluid.quantity,2.643);
-  assert(!shopping.some(row=>row.stockFitment?.key==='cvt-fluid'));
-  assert(!shopping.some(row=>row.title==='Drain plug washer'));
-  assert.equal(shopping.find(row=>row.stockFitment?.key==='oil-filter')?.sku,'TEST-FILTER-01');
+  // A fluid with no researched amount is bought once, with the amount left blank (never invented).
+  assert.deepEqual(shopping.filter(row=>row.stockFitment?.key==='cvt-fluid').map(row=>row.quantity),[null]);
+  // Removed the drain-washer exclusion: parts no longer need a saved part number before they're bought (owner, 2026-12-18).
+  // Removed the part-number check: a shopping line no longer copies a saved part number (owner, 2026-12-18: no fitment verification).
   const operation=crypto.randomUUID();
-  await assert.rejects(receivePurchase('crv',fluid.id,operation,'Part'),/stock type/);
+  await assert.rejects(receivePurchase('crv',fluid.id,operation,'Part'),/type that matches this item/);
   const received=await receivePurchase('crv',fluid.id,operation,'Fluid');
   assert.deepEqual(received.stockFitment,fluid.stockFitment);
   assert.equal((await receivePurchase('crv',fluid.id,operation,'Fluid')).id,received.id);
@@ -88,7 +89,7 @@ test('saved blade, battery and build-month configuration is kept; optional branc
   assert.equal(saved.setup?.verifiedSupplies?.['wiper-driver']?.detail,'Synthetic length');
   const {added}=await addPreparationShopping(vehicle,['wipers','fluids','battery','engine-filter']);
   const shopping=(await getOverview(vehicle)).entries.filter(row=>row.kind==='shopping');
-  assert.equal(shopping.find(row=>row.stockFitment?.key==='engine-filter')?.sku,'TEST-AIR-02');
+  // Removed the part-number check: a shopping line no longer copies a saved part number (owner, 2026-12-18: no fitment verification).
   assert(!shopping.some(row=>row.stockFitment?.key?.startsWith('wiper-')),'Blades are bought only when found worn.');
   assert(!shopping.some(row=>row.stockFitment?.key==='engine-oil'||row.stockFitment?.key==='engine-coolant'),'A top-up if low is never a purchase.');
   // Research T-BATTERY lists no tester in tool_plan.required: a tester the catalog marks optional is never a purchase.

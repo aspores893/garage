@@ -16,7 +16,12 @@ export type Details={session:Session;photos:Photo[];reports:ReportItem[]};
 export class ApiError extends Error{
   constructor(message:string,readonly status:number,readonly details:Record<string,unknown>={}){super(message);}
 }
+// A change still in its Undo window (Job canceled, Photo removed) is committed before any other save, so the server
+// never sees the next change first (cleanup chunk 1: a check-in right after Cancel job brought the job back).
+let beforeWrite:(()=>Promise<void>)|null=null;
+export function setBeforeWrite(flush:(()=>Promise<void>)|null){beforeWrite=flush;}
 export async function request<T>(path:string,method='GET',input?:unknown):Promise<T>{
+  if(method!=='GET'&&beforeWrite)await beforeWrite();
   let response:Response;
   try{
     response=await fetch('/api/'+path,{method,headers:input instanceof FormData || input===undefined?undefined:{'Content-Type':'application/json'},body:input instanceof FormData?input:input===undefined?undefined:JSON.stringify(input)});

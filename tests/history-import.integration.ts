@@ -114,14 +114,14 @@ test('synthetic history imports once, keeps owner data first, and credits needs'
   assert.deepEqual(corrected.work.provenance,record.work.provenance);
   assert.deepEqual(corrected.work.taskEvidence,record.work.taskEvidence);
   await assert.rejects(saveSession(record.id,'camry',corrected.revision,{...corrected.work,provenance:undefined},false,true),
-    (cause:unknown)=>cause instanceof RequestError&&/provenance/.test(cause.message));
+    (cause:unknown)=>cause instanceof RequestError&&/Imported history can’t be changed/.test(cause.message));
   await assert.rejects(saveSession(record.id,'camry',corrected.revision,{...corrected.work,notes:'x'},false,false),
     (cause:unknown)=>cause instanceof RequestError&&cause.status===409);
   // A correction never leaves an imported task pending or unstated.
   const {['cabin-filter']:_dropped,...withoutFilter}=corrected.work.taskStates;
   for(const taskStates of [{...corrected.work.taskStates,'cabin-filter':'pending' as const},withoutFilter])
     await assert.rejects(saveSession(record.id,'camry',corrected.revision,{...corrected.work,taskStates},false,true),
-      (cause:unknown)=>cause instanceof RequestError&&cause.status===400&&/Keep each task/.test(cause.message));
+      (cause:unknown)=>cause instanceof RequestError&&cause.status===400&&/has to be done, deferred or skipped/.test(cause.message));
   // An owner's mileage correction is the owner's reading, not the import's.
   assert.ok(corrected.work.odometer!==null);
   const remeasured=await saveSession(record.id,'camry',corrected.revision,{...corrected.work,odometer:corrected.work.odometer+1},false,true);

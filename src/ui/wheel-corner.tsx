@@ -148,10 +148,10 @@ export function WheelCornerWorkspace({session,current,parts,steps,photos,readOnl
               onChange={event=>update(measured!,{originalBrakeFit:event.target.checked})}/>} label="The brakes are the original factory parts"/>
             {reading.originalBrakeFit&&<Typography variant="body2">Pad lining limit {limit} mm.</Typography>}
           </>}
-          {red&&<Box mt={1}><Caution text={atLimit?'Pad lining at or below the service limit. Have the brakes checked before driving.':stop??'Have this part checked before driving.'}/></Box>}
+          {red&&<Box mt={1}><Caution text={atLimit?'Pad lining at or below the service limit. Replace the pads before driving.':stop??'Fix this part before driving.'}/></Box>}
           <Collapse in={expanded} unmountOnExit>
             <Stack gap={1.25} sx={{pt:1,pb:.5}}>
-              <Typography sx={{fontSize:16,lineHeight:1.5}}>{info.instruction}</Typography>
+              <Typography sx={{fontSize:16,lineHeight:1.5}}>{row.step.instruction}</Typography>
               {images&&<MaintenanceImages key={row.key} vehicle={session.vehicleId} taskId={row.procedure.id} step={row.step} position={position} variant="step"/>}
               <TextField label="Note" value={result(lead).notes} disabled={readOnly} onChange={event=>all(()=>({notes:event.target.value}))}
                 multiline minRows={1} slotProps={{htmlInput:{maxLength:5000}}}/>

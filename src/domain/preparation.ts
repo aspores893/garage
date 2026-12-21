@@ -266,7 +266,11 @@ export function preparation(vid:VehicleId,tasks:TaskSnapshot[],entries:Entry[],k
     const someOnHand=available>0||shelfItems.some(row=>(row.quantity??0)>0&&inPlannedUnits(row.quantity!,row.unit,item.unit)===null);
     const needed=item.quantity===null?null:Math.max(0,item.quantity-available);
     const short=needed===null?!someOnHand:needed>.001&&!(someOnHand&&available===0);
-    const buy=!item.optional&&short&&!(needed===null?pending>0:pending>=needed);
+    // Already on the shopping list: a line without an amount covers an item whose amount isn't known, and amounts compare
+    // as saved (rounded), so a repeat tap never adds the same thing twice (cleanup chunk 2).
+    const listed=stock.filter(row=>row.kind==='shopping'&&row.state!=='Received'&&matched(vid,row,item));
+    const covered=needed===null||listed.some(row=>row.quantity===null)?listed.length>0:rounded(pending)>=rounded(needed);
+    const buy=!item.optional&&short&&!covered;
     const toBuy=buy&&needed!==null?rounded(needed-pending):0;
     const status=item.optional?(someOnHand?'In stock':'If needed'):!short?'In stock':someOnHand?'Low':'Buy';
     return {...item,...onShelf&&{onShelf,shelfItems},status,available:rounded(available),pending:rounded(pending),needed:needed===null?null:rounded(needed),toBuy,buy};

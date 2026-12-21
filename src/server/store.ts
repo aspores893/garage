@@ -22,7 +22,7 @@ import {wheelPart,wheelResultError} from '../domain/wheel-area';
 import {componentSnapshot,replacements,wheelObservationDate} from './component-history';
 import { deferrals, entries, historyImports, media, productDocuments, minderObservations, odometerReadings, readingMedia, reports, sessionAudit, sessions, stockMovements, vehicles } from './schema';
 import {historicalRotation,missingRecordFields,modeEvidence,needsStepResults,recordEvidence,recordValueError,taskMode} from '../domain/execution';
-import {availableNeeds,planningOverview,recordReading,resolveDeferrals,syncSessionReading} from './planning';
+import {availableNeeds,planningOverview,recordReading,refreshOdometerCache,resolveDeferrals,syncSessionReading} from './planning';
 
 export class RequestError extends Error {
   /** details are added to the JSON error body, e.g. {conflict} for an out-of-order odometer reading. */
@@ -481,6 +481,7 @@ export async function setServiceRemoved(id:string,vid:VehicleId,revision:number,
     else delete work.removedAt;
     await tx.insert(sessionAudit).values({id,revision,data:current});
     await tx.update(sessions).set({work,revision:revision+1}).where(eq(sessions.id,id));
+    await refreshOdometerCache(tx,vid);
     return {ok:true};
   });
 }

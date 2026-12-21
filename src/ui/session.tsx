@@ -1,6 +1,7 @@
 'use client';
 import {ServiceStock} from './service-stock';
 import { useEffect,useRef,useState,type ReactNode } from 'react';
+import { TicksContext,type Ticks } from './step-aids';
 import { withTransition } from './motion';
 import { useMutation,useQuery } from '@tanstack/react-query';
 import { ArrowBack,ArrowForward,ImageOutlined,CheckCircle,PictureAsPdfOutlined,RadioButtonUnchecked } from '@mui/icons-material';
@@ -97,6 +98,9 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
     if(editing)setCorrection(saved=>saved&&({...saved,work:apply(saved.work)}));
     else draft.edit(work=>apply(withPressureTargets({...draft.model,work},data.setup).work));
   };
+  // On-screen ticks are saved with a draft visit (cleanup plan chunk 6); a finished record shows none.
+  const ticks:Ticks|null=model.status==='draft'&&!editing?{get:key=>model.work.ticks?.[key],
+    set:(key,value)=>edit(work=>{const rest=Object.fromEntries(Object.entries(work.ticks??{}).filter(([other])=>other!==key));return {...work,ticks:value&&value.length?{...rest,[key]:value}:rest};})}:null;
   const [includePhotos,setIncludePhotos]=useState(false);
   const [reportOpen,setReportOpen]=useState(false);
   const reportSection=useRef<HTMLDivElement>(null);
@@ -364,12 +368,12 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
     :done?{kind:'task',title:visitName,subtitle:recordMeta(model),back:close}
     :{kind:'task',title:editing?'Edit service record':'Service record',subtitle:profiles[model.vehicleId].short,
       back:editing?showStep:close});
-  if(model.status==='draft'&&model.work.stage!=='work')return <Stack gap={1}>
+  if(model.status==='draft'&&model.work.stage!=='work')return <TicksContext.Provider value={ticks}><Stack gap={1}>
     <ChromeActions>{quitButton}</ChromeActions>
     <PrepareView session={model} data={data} refresh={refresh} busy={changePlan.isPending||status==='Saving…'}
       start={()=>{edit(work=>({...work,stage:'work',cursor:0}));void flush();window.scrollTo({top:0});}}/>
     <Message error={changePlan.error??draft.error}/>
-  </Stack>;
+  </Stack></TicksContext.Provider>;
   if(done&&model.status==='finished')return <FinishedVisit data={data} close={close} refresh={refresh} session={model} photos={photos} report={reports[0]}
     editRecord={startEditing} openRecord={()=>{setDone(false);window.scrollTo({top:0});}}/>;
   const recordedTask=recorded&&!review?<RecordedTask key={current.procedure.id} model={model} data={data} current={current} mode={mode} viewOnly={viewOnly}
@@ -420,6 +424,8 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
     setFinishing(true);
     const finished=await draft.finish();
     setFinishFailed(!finished);
+    // The reason shows at the top of the review; Finish sits at the bottom of a long page (cleanup chunk 1).
+    if(!finished)window.scrollTo({top:0,behavior:'smooth'});
     if(finished){await refresh();setDone(true);window.scrollTo({top:0});}
     setFinishing(false);
   };
@@ -451,7 +457,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
   const offline=status.startsWith('Offline');
   const problem=status==='Save failed'||status==='Conflict'||status==='Can’t save on this device'||offline&&finishFailed;
   const focusTop=!viewOnly&&!review&&!tireCorner&&!spatial;
-  return <TrackStepUploads.Provider value={setStepUploads}>
+  return <TicksContext.Provider value={ticks}><TrackStepUploads.Provider value={setStepUploads}>
     {model.status==='draft'&&<ChromeActions>{quitButton}</ChromeActions>}
     {editing&&!review&&<ChromeActions><Button color="inherit" onClick={showReview} sx={{fontSize:15,fontWeight:560,px:1.5}}>Review changes</Button></ChromeActions>}
     {editing&&<Sheet name="visit-photos" open={gallery} close={()=>setGallery(false)} title="Service photos">
@@ -612,7 +618,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
       <SheetActions><Button variant="contained" onClick={moveDeferred}>Skip {lowerFirst(jobLabel(current.procedure))}</Button></SheetActions>
     </Sheet>
 
-  </TrackStepUploads.Provider>;
+  </TrackStepUploads.Provider></TicksContext.Provider>;
 }
 
 /** A step's label as the walkthrough shows it (drafts follow the current guide wording). */

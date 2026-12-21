@@ -3,7 +3,7 @@ import {MissingPressure} from './setup-hint';
 // One guided walkthrough step (any task without a dedicated workspace). Research-guided steps (step.guide) show their
 // spec, stop condition, vehicle references and condition cues in the step.
 import { useMemo,useRef,useState,type ReactNode,type RefObject } from 'react';
-import { EditNoteOutlined,ErrorOutlineRounded,HandymanOutlined,ChevronRight,PhotoCameraOutlined } from '@mui/icons-material';
+import { Block,Check,Close,EditNoteOutlined,ErrorOutlineRounded,HandymanOutlined,ChevronRight,PhotoCameraOutlined,WarningAmberRounded } from '@mui/icons-material';
 import { Alert,Box,Button,Stack,TextField,Typography } from '@mui/material';
 import { conditions,type Condition,type Photo,type Result,type Session } from '../domain/model';
 import { sources } from '../content/sources';
@@ -28,7 +28,7 @@ import { SourceRow } from './manual-page';
 import { sectionCitation } from '../content/manual-pages';
 import { MaintenanceImages,StepInstructions,stepGallery,type ShowView } from './maintenance-visuals';
 import { Caution,StepChecklist,StepTimer,lineSpec } from './step-aids';
-import { PartRow,ToolRow } from './tools';
+import { StepKitList } from './journey';
 import { MediaSwitch,VideoStage,clock } from './step-clip';
 
 type JourneyStep=ReturnType<typeof journeySteps>[number];
@@ -163,6 +163,10 @@ export function GuidedStep({model,data,current,steps,goStep,found,viewOnly,editi
     ...(index===0&&lone.stop&&{stop:lone.stop})})):[];
   const loneText=savedPattern?(direction==='directional'?'Keep directional tires on the same side. Swap front and rear.':'Move the front tires straight back. Cross the rear tires to the opposite front corners.')
     :lone&&!lone.items?.length?lone.detail:undefined;
+  // A lone line with no actions or text of its own (a line split off a longer step) is the whole screen: show its name
+  // when the title doesn't already say it, never the full step it came from (spec triage 2026-12-21: the CR-V
+  // differential's first screen listed every raise and drain action).
+  const loneBare=!savedPattern&&!!lone&&!lone.items?.length&&!lone.detail;
   // A timer that belongs to one line of a built screen sits in that line (owner review 2026-12-12: the dipstick wait
   // trailed the screen after "Cap on").
   const timer=guided?.timer?<StepTimer seconds={guided.timer.seconds} label={guided.timer.label} storageKey={`timer:${model.id}:${procedure.id}:${step.id}`}/>:null;
@@ -252,7 +256,8 @@ export function GuidedStep({model,data,current,steps,goStep,found,viewOnly,editi
     {/* A checklist is the step's text split into actions; showing both repeats it. */}
     {reference&&loneText&&<StepInstructions instruction={loneText}/>}
     {reference&&loneText&&lone?.stop&&<Caution text={lone.stop}/>}
-    {reference&&!loneText&&(checklist.length?<StepChecklist items={checklist} onShow={showLine} times={times} playing={playingLine} slot={timerLine>=0?{index:timerLine,node:timer}:undefined} storageKey={`checklist:${model.id}:${procedure.id}:${step.id}:${position}${revisedCoolantChecklist?':3':''}${guided?.from?':screen':''}${current.split?':'+current.split:''}${current.covers?.length?':run':''}${current.part?':v'+current.part:''}${lone?':lone':''}`}/>
+    {reference&&loneBare&&lone!.label!==title&&<StepInstructions instruction={lone!.label+'.'}/>}
+    {reference&&!loneText&&!loneBare&&(checklist.length?<StepChecklist items={checklist} onShow={showLine} times={times} playing={playingLine} slot={timerLine>=0?{index:timerLine,node:timer}:undefined} storageKey={`checklist:${model.id}:${procedure.id}:${step.id}:${position}${revisedCoolantChecklist?':3':''}${guided?.from?':screen':''}${current.split?':'+current.split:''}${current.covers?.length?':run':''}${current.part?':v'+current.part:''}${lone?':lone':''}`}/>
       :<StepInstructions instruction={instruction} fallback={guided?.fallback}/>)}
     {guided?<>
       {(timerLine<0||!reference)&&timer}
@@ -313,8 +318,7 @@ export function GuidedStep({model,data,current,steps,goStep,found,viewOnly,editi
       <PhotoPanel row={model} existing={photos} location={photoLocation} readOnly={editing} ready={flush} refresh={refresh} uploads={uploads}/>
     </Stack>}</Box>
     <Sheet name="kit" open={!!kit} close={()=>setKit(null)} title={kit==='kit'?kitTitle:guided?.trouble?'Signs of trouble':'What’s normal'}>
-      {kit==='kit'&&needTools.length>0&&<Box sx={{mx:-2}}><Typography sx={{px:2,fontWeight:700}}>Tools</Typography>{needTools.map(name=><ToolRow key={name} name={name}/>)}</Box>}
-      {kit==='kit'&&needParts.length>0&&<Box sx={{mx:-2}}><Typography sx={{px:2,fontWeight:700}}>Parts</Typography>{needParts.map(name=><PartRow key={name} name={name}/>)}</Box>}
+      {kit==='kit'&&<StepKitList session={model} procedureId={procedure.id} data={data} tools={needTools} parts={needParts} refresh={refresh}/>}
       {kit==='cues'&&cues}
     </Sheet>
     <Sheet name="spec" open={!!spec} close={()=>setOpenSpec(null)} title={spec?specReading(spec.text)?.label??'Spec':undefined}>
@@ -326,4 +330,6 @@ export function GuidedStep({model,data,current,steps,goStep,found,viewOnly,editi
       options={verdicts} set={value=>chooseCondition(value??'gray')}/>:undefined)}
   </Stack>;
 }
-const verdicts=(['green','yellow','red','na'] as const).map(value=>({value,label:conditions[value].label}));
+// Each finding with its icon and tone, as the wheel screens show them (mockup r3 .vd3; owner 2026-12-21: "need to look nicer").
+const verdictLook={green:[<Check key="i"/>,'primary'],yellow:[<WarningAmberRounded key="i"/>,'warning'],red:[<Close key="i"/>,'error'],na:[<Block key="i"/>,'neutral']} as const;
+const verdicts=(['green','yellow','red','na'] as const).map(value=>({value,label:conditions[value].label,icon:verdictLook[value][0],tone:verdictLook[value][1]}));

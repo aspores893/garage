@@ -101,30 +101,39 @@ export function ProductPhotoButton({row,refresh}:{row:Entry;refresh:()=>Promise<
   </Box>;
 }
 const groupNames={Fluid:'Fluids',Part:'Parts',Consumable:'Supplies',Tool:'Tools',Other:'Other'};
-function StockDetail({row,refresh,edit,close}:Props&{row:Entry;close:()=>void}){
-  const [removing,setRemoving]=useState(false);
+const detailLine=(label:string,value:string)=><Typography><Box component="span" color="text.secondary">{label}</Box> {value}</Typography>;
+/**
+ * One product as every sheet shows it (cleanup plan chunk 5, owner 2026-12-21: one item sheet): photo, maker and model,
+ * type, car, on hand, what it's used for and its documents. Inventory adds Edit and Remove; Prepare adds what the visit
+ * needs. `photo={false}` where the sheet already shows the product photo large (a tool's sheet).
+ */
+export function ProductSummary({row,photo=true}:{row:Entry;photo?:boolean}){
   const balance=measure(row.unit,row.quantity);
-  const remove=useMutation({mutationFn:()=>request('vehicle/'+row.vehicleId+'/entries/'+row.id,'DELETE'),onSuccess:async()=>{await refresh();close();}});
-  const car=stockCar(row);
-  const detail=(label:string,value:string)=><Typography><Box component="span" color="text.secondary">{label}</Box> {value}</Typography>;
-  return <Stack gap={1.75} py={1}>
+  return <Stack gap={1.25}>
     <Stack direction="row" alignItems="center" gap={2}>
-      <ProductPhoto row={row} size={88}/>
+      {photo&&<ProductPhoto row={row} size={88}/>}
       <Box flex={1} sx={{overflowWrap:'anywhere'}}>
         {productLine(row)&&<Typography fontWeight={650}><ProductLine row={row}/></Typography>}
-        {row.product&&row.vendor&&detail(row.vendor,row.sku||'')}
-        {detail('Type',stockType(row))}
-        {detail('Car',carNames[car])}
-        {detail('On hand',balance.quantity===null?'Not set':balance.unit==='each'?String(balance.quantity):balance.quantity+' '+balance.unit)}
+        {row.product&&row.vendor&&detailLine(row.vendor,row.sku||'')}
+        {detailLine('Type',stockType(row))}
+        {detailLine('Car',carNames[stockCar(row)])}
+        {detailLine('On hand',balance.quantity===null?'Not set':balance.unit==='each'?String(balance.quantity):balance.quantity+' '+balance.unit)}
       </Box>
       {remaining(row)!==undefined&&<Quantity row={row}/>}
     </Stack>
-    {!!row.product?.serves?.length&&detail('Used for',usedFor(row))}
-    {row.product?.bought&&detail('Bought',String(row.product.bought))}
+    {!!row.product?.serves?.length&&detailLine('Used for',usedFor(row))}
+    <ProductDocuments row={row}/>
+  </Stack>;
+}
+function StockDetail({row,refresh,edit,close}:Props&{row:Entry;close:()=>void}){
+  const [removing,setRemoving]=useState(false);
+  const remove=useMutation({mutationFn:()=>request('vehicle/'+row.vehicleId+'/entries/'+row.id,'DELETE'),onSuccess:async()=>{await refresh();close();}});
+  return <Stack gap={1.75} py={1}>
+    <ProductSummary row={row}/>
+    {row.product?.bought&&detailLine('Bought',String(row.product.bought))}
     <ProductPhotoButton row={row} refresh={refresh}/>
     {row.link&&<Button href={row.link} target="_blank" rel="noreferrer" sx={{alignSelf:'start',px:0}}>Product page</Button>}
     {row.notes&&<Typography variant="body2" sx={{whiteSpace:'pre-wrap'}}>{row.notes}</Typography>}
-    <ProductDocuments row={row}/>
     <Stack direction="row" gap={1}>
       <Button onClick={()=>{close();edit?.(row);window.scrollTo(0,0);}}>Edit</Button>
       <Button sx={{ml:'auto'}} color="error" onClick={()=>setRemoving(true)}>Remove</Button>

@@ -25,7 +25,10 @@ const asMinder=(row:MinderRow):MinderObservation=>minderObservation.parse({id:ro
 const asDeferral=(row:DeferralRow):Deferral=>deferral.parse({id:row.id,vehicleId:row.vehicleId,taskId:row.taskId,requirementKey:row.requirementKey,
   reason:row.reason,deferredOn:row.deferredOn,miles:row.miles,untilDate:row.untilDate,untilMiles:row.untilMiles,sessionId:row.sessionId,
   status:row.status,resolvedSessionId:row.resolvedSessionId,resolvedOn:row.resolvedOn,revision:row.revision});
-const effective=(vid:VehicleId)=>and(eq(odometerReadings.vehicleId,vid),isNull(odometerReadings.supersededBy));
+// A reading saved by a service removed from History stops counting, and counts again if the service is restored
+// (cleanup chunk 3: removed Camry visits kept their 80,020 mi reading).
+const effective=(vid:VehicleId)=>and(eq(odometerReadings.vehicleId,vid),isNull(odometerReadings.supersededBy),
+  sql`not exists (select 1 from service_sessions removed where removed.id=${odometerReadings.sessionId} and removed.work->>'removedAt' is not null)`);
 const miles=(value:number)=>value.toLocaleString('en-US')+' mi';
 /** Deterministic UUID for a record derived from another record (retries reuse it). */
 function derivedId(scope:string,id:string){
@@ -93,7 +96,7 @@ export async function recordReading(tx:Transaction,vid:VehicleId,input:ReadingIn
   await refreshOdometerCache(tx,vid);
   return value;
 }
-async function refreshOdometerCache(tx:Transaction,vid:VehicleId){
+export async function refreshOdometerCache(tx:Transaction,vid:VehicleId){
   const [car]=await tx.select().from(vehicles).where(eq(vehicles.id,vid)).for('update');
   const [latest]=await tx.select().from(odometerReadings).where(effective(vid))
     .orderBy(desc(odometerReadings.observedOn),desc(odometerReadings.miles),desc(odometerReadings.recordedAt)).limit(1);

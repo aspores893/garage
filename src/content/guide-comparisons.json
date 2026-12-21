@@ -267,7 +267,7 @@
     ]
   },
   "camry:engine-coolant:bleed": {
-    "note": "These frames are from a gas Camry. On your Camry, start Inspection Mode in Techstream and bleed with the spill-free funnel on the radiator.",
+    "note": "These frames are from a gas Camry. On your Camry, start maintenance mode and bleed with the spill-free funnel on the radiator.",
     "refs": [
       "PV1105",
       "PV1100",

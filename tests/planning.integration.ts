@@ -5,7 +5,7 @@ import test from 'node:test';
 import {and,eq,isNull,sql} from 'drizzle-orm';
 import {db} from '../src/server/db';
 import {checkIn,createDeferral,loadNeedsInput,needs,needsAvailable,withdrawDeferral} from '../src/server/planning';
-import {createSession,deleteDraft,getOverview,saveSession,saveVehicle,wholeExport,RequestError} from '../src/server/store';
+import {createSession,deleteDraft,getOverview,saveSession,saveVehicle,setServiceRemoved,wholeExport,RequestError} from '../src/server/store';
 import {performerLabel} from '../src/server/report';
 import {saveEntry} from '../src/server/records';
 import {deferrals,entries,minderObservations,odometerReadings,sessions,vehicles} from '../src/server/schema';
@@ -50,7 +50,7 @@ test('odometer readings are monotonic by date, idempotent, correctable, and keep
   const again=await checkIn('camry',{id:first,date:'2026-03-01',miles:50000});
   assert.deepEqual(again.reading,saved.reading);
   assert.equal((await db().select().from(odometerReadings).where(eq(odometerReadings.id,first))).length,1);
-  await rejects(checkIn('camry',{id:first,date:'2026-03-01',miles:50001}),409,/different values/);
+  await rejects(checkIn('camry',{id:first,date:'2026-03-01',miles:50001}),409,/already saved with different numbers/);
 
   await assert.rejects(checkIn('camry',{id:lower,date:'2026-04-01',miles:49000}),(cause:unknown)=>{
     assert(cause instanceof RequestError&&cause.status===409);
@@ -87,7 +87,7 @@ test('Honda Minder observations are parsed, normalized and stored with the readi
   assert((await getOverview('crv')).entries.some(row=>row.kind==='minder'&&row.title==='B12'&&row.quantity===15));
 
   const invalid=crypto.randomUUID();
-  await rejects(checkIn('crv',{id:invalid,date:'2026-05-02',miles:60050,minder:{rawCode:'C9',oilLifePct:null}}),400,/Maintenance Minder code/);
+  await rejects(checkIn('crv',{id:invalid,date:'2026-05-02',miles:60050,minder:{rawCode:'C9',oilLifePct:null}}),400,/Minder code as it shows/);
   assert.equal(await reading(invalid),undefined,'The reading rolls back with an invalid Minder code.');
   await rejects(checkIn('crv',{id:crypto.randomUUID(),date:'2026-05-02',miles:60050,minder:{rawCode:'',oilLifePct:null}}),400,/oil life/);
 
@@ -101,7 +101,7 @@ test('Honda Minder observations are parsed, normalized and stored with the readi
   await saveEntry(logged);
   const [observation]=await db().select().from(minderObservations).where(eq(minderObservations.id,logged.id));
   assert.deepEqual([observation.mainCode,observation.subCodes,observation.oilLifePct],['A',['1'],30]);
-  await rejects(saveEntry({...logged,title:'B1'}),400,/kept as recorded/);
+  await rejects(saveEntry({...logged,title:'B1'}),400,/Saved readings can’t be edited/);
 });
 
 test('historical records credit inspections as performed with results left undocumented',async()=>{
@@ -119,17 +119,17 @@ test('historical records credit inspections as performed with results left undoc
   const [row]=await db().select().from(odometerReadings).where(and(eq(odometerReadings.sessionId,own.id),isNull(odometerReadings.supersededBy)));
   assert.deepEqual([row.source,row.miles,row.observedOn],['record',59000,'2026-03-01']);
   assert.equal((await car('crv')).odometer,60100,'An older record does not move the current reading back.');
-  await rejects(createSession(crypto.randomUUID(),'crv',[task('wipers')],newWork('2026-03-02',70000),true),409,/contradicts/);
+  await rejects(createSession(crypto.randomUUID(),'crv',[task('wipers')],newWork('2026-03-02',70000),true),409,/doesn’t fit/);
   await rejects(createSession(crypto.randomUUID(),'crv',[task('wipers')],newWork('2026-03-02',null,{stage:'plan'}),true),400,/cannot be a plan/);
 });
 
 test('clients cannot assign task evidence or import provenance',async()=>{
   await rejects(createSession(crypto.randomUUID(),'camry',[task('wipers')],newWork('2026-04-20',null,{taskEvidence:{wipers:'import'}}),true),400,/empty work record/);
   const provenance={source:'import' as const,sourceId:'synthetic',importKey:'synthetic:key',provider:'Synthetic',items:[]};
-  await rejects(createSession(crypto.randomUUID(),'camry',[task('wipers')],newWork('2026-04-20',null,{provenance}),true),400,/history import/);
+  await rejects(createSession(crypto.randomUUID(),'camry',[task('wipers')],newWork('2026-04-20',null,{provenance}),true),400,/Imported history/);
   const draft=await start('camry',[task('wipers')],newWork('2026-04-20',null));
-  await rejects(saveSession(draft.id,'camry',0,{...draft.work,taskEvidence:{wipers:'guided'}},false,false),400,/assigned by the server/);
-  await rejects(saveSession(draft.id,'camry',0,{...draft.work,provenance},false,false),400,/provenance/);
+  await rejects(saveSession(draft.id,'camry',0,{...draft.work,taskEvidence:{wipers:'guided'}},false,false),400,/can’t be changed here/);
+  await rejects(saveSession(draft.id,'camry',0,{...draft.work,provenance},false,false),400,/Imported history can’t be changed/);
 });
 
 test('planned jobs move through plan, prepare and work before anything is recorded',async()=>{
@@ -163,7 +163,7 @@ test('nothing gates a guided walkthrough; records and shop work stay recordable;
   const steps=oil.steps.flatMap(step=>step.guide?.from??[step.id]);
   for(const id of ['raise-support','drain-oil','torque-drain','fit-filter','refill','leak-check','lower-car','final-level'])assert(steps.includes(id),id);
   const partial={...walked(oil)};
-  delete partial[resultKey('oil-filter','lower-car','Vehicle')];
+  delete partial[resultKey('oil-filter','final-level','Vehicle')];
   const brake=catalog.camry['brake-fluid'];
   const finishedGuided=await saveSession(guided.id,'camry',1,{...midway.work,taskStates:{'oil-filter':'done','brake-fluid':'done'},
     results:{...midway.work.results,...walked(brake)}},true,false);
@@ -191,7 +191,7 @@ test('nothing gates a guided walkthrough; records and shop work stay recordable;
   assert.equal((await car('camry')).odometer,50020);
 
   const stale=await start('camry',[task('wipers','record')],newWork('2026-05-10',40000));
-  await rejects(saveSession(stale.id,'camry',0,{...stale.work,taskStates:{wipers:'done'}},true,false),409,/contradicts/);
+  await rejects(saveSession(stale.id,'camry',0,{...stale.work,taskStates:{wipers:'done'}},true,false),409,/doesn’t fit/);
   assert.equal((await getOverview('camry')).sessions.find(row=>row.id===stale.id)?.status,'draft','A conflicting finish is not applied.');
   await rejects(saveSession(stale.id,'camry',0,{...stale.work,odometer:50100,taskStates:{wipers:'skipped'}},true,false),400,/done or deferred/);
 });
@@ -498,16 +498,16 @@ test('a finished record keeps every task accounted for; a done Camry reset is th
   const job=await start('camry',[task('wipers','record'),task('cabin-filter','record')],newWork(today,62100));
   const done=await saveSession(job.id,'camry',0,{...job.work,taskStates:{wipers:'done','cabin-filter':'done'}},true,false);
   for(const taskStates of [{wipers:'done','cabin-filter':'pending'},{wipers:'done'}] as Work['taskStates'][])
-    await rejects(saveSession(job.id,'camry',done.revision,{...done.work,taskStates},false,true),400,/Keep each task/);
+    await rejects(saveSession(job.id,'camry',done.revision,{...done.work,taskStates},false,true),400,/has to be done, deferred or skipped/);
   const deferred=await saveSession(job.id,'camry',done.revision,{...done.work,taskStates:{wipers:'done','cabin-filter':'deferred'},reasons:{'cabin-filter':'Synthetic'}},false,true);
   assert.equal(deferred.work.taskStates['cabin-filter'],'deferred');
 
   // A record entered after the fact: its reset is left unstated and may stay so, but no stated task can be cleared.
   const logged=await createSession(crypto.randomUUID(),'camry',[task('wipers'),task('reset')],newWork(today,null),true);
   assert.equal(logged.work.taskStates.reset,undefined);
-  await rejects(saveSession(logged.id,'camry',0,{...logged.work,taskStates:{wipers:'pending'}},false,true),400,/Keep each task/);
-  await rejects(saveSession(logged.id,'camry',0,{...logged.work,taskStates:{}},false,true),400,/Keep each task/);
-  await rejects(saveSession(logged.id,'camry',0,{...logged.work,taskStates:{wipers:'done',reset:'pending'}},false,true),400,/Keep each task/);
+  await rejects(saveSession(logged.id,'camry',0,{...logged.work,taskStates:{wipers:'pending'}},false,true),400,/has to be done, deferred or skipped/);
+  await rejects(saveSession(logged.id,'camry',0,{...logged.work,taskStates:{}},false,true),400,/has to be done, deferred or skipped/);
+  await rejects(saveSession(logged.id,'camry',0,{...logged.work,taskStates:{wipers:'done',reset:'pending'}},false,true),400,/has to be done, deferred or skipped/);
   const noted=await saveSession(logged.id,'camry',0,{...logged.work,notes:'Synthetic note'},false,true);
   assert.deepEqual([noted.work.taskStates.reset,noted.work.resets],[undefined,[]]);
   // Correcting it to a done reset records the scheduled reset; undoing the reset removes it with the reset.
@@ -578,19 +578,21 @@ test('record fields: known fields of the right kind and range, kept with a finis
   assert.deepEqual([logged.work.taskEvidence.oil,logged.work.recordFields.oil],['shop-document',{'drain-torque':40}]);
 });
 
-test('a guided fluid check finishes with the warm oil dipstick step; an unread dipstick leaves it unfinished',async()=>{
+test('a guided fluid check finishes with the oil dipstick step; an unread dipstick leaves it unfinished',async()=>{
   const today=localDate();
   const fluids=catalog.crv.fluids;
-  assert.deepEqual(fluids.steps.slice(-3).map(step=>step.id),['oil-warm-off','oil-dipstick','oil-top-up']);
+  // No warm-up step: the owner checks oil cold (owner decision), so the dipstick and top-up close the check.
+  assert.deepEqual(fluids.steps.slice(-2).map(step=>step.id),['oil-dipstick','oil-top-up']);
   const job=await start('crv',[task('fluids')],newWork(today,62300));
   const unread=walked(fluids);
   unread[resultKey('fluids','oil-dipstick','Vehicle')]={...unread[resultKey('fluids','oil-dipstick','Vehicle')],status:'gray'};
-  await rejects(saveSession(job.id,'crv',0,{...job.work,taskStates:{fluids:'done'},results:unread},true,false),400,/leave inaccessible positions uninspected/);
+  await rejects(saveSession(job.id,'crv',0,{...job.work,taskStates:{fluids:'done'},results:unread},true,false),400,/mark the ones you couldn’t reach as not inspected/);
   await rejects(saveSession(job.id,'crv',0,{...job.work,results:walked(fluids,'green',{'oil-top-up':{added:250}})},false,false),400,/does not belong to the selected step/);
   const done=await saveSession(job.id,'crv',0,{...job.work,taskStates:{fluids:'done'},results:walked(fluids,'green')},true,false);
   assert.deepEqual(done.work.taskEvidence,{fluids:'guided'});
   const rows=reportRows(done);
-  assert(!rows.some(row=>row.label===fluids.steps[0].label),'Action steps are not reported as inspections.');
+  const action=fluids.steps.find(step=>!observationStep(step))!;
+  assert(!rows.some(row=>row.label===action.label),'Action steps are not reported as inspections.');
   assert.equal(rows.find(row=>row.label===fluids.steps.find(step=>step.id==='oil-dipstick')!.label)?.result.status,'green');
 });
 
@@ -620,4 +622,19 @@ test('a guided rotation can record its tire moves against the current plan, and 
   const route=pattern(vid,plan.setup)!;
   const next=await planNow();
   for(const corner of ['LF','RF','LR','RR'] as const)assert.equal(next.tires[route[corner]],plan.tires[corner],'each tire follows the rotation pattern');
+});
+
+test('a service removed from History stops its odometer reading counting, and restoring it brings it back',async()=>{
+  // Cleanup chunk 3: removed Camry visits kept driving the odometer with their 80,020 mi reading.
+  const vid='crv',asOf=localDate(),latest=async()=>(await loadNeedsInput(vid,asOf)).odometer?.miles??null;
+  const before=await latest();
+  const record=await createSession(crypto.randomUUID(),vid,[task('wipers')],newWork(localDate(),99_000),true);
+  assert.equal(await latest(),99_000);
+  assert.equal((await car(vid)).odometer,99_000);
+  await setServiceRemoved(record.id,vid,record.revision,true);
+  assert.equal(await latest(),before,'A removed service no longer sets the current reading.');
+  assert.notEqual((await car(vid)).odometer,99_000,'The vehicle cache drops it too.');
+  await setServiceRemoved(record.id,vid,record.revision+1,false);
+  assert.equal(await latest(),99_000,'Restoring the service brings its reading back.');
+  assert.equal((await car(vid)).odometer,99_000);
 });

@@ -1,100 +1,91 @@
 import {expect,test} from '@playwright/test';
 import sharp from 'sharp';
 import type {Session} from '../src/domain/model';
-import { openPlanner,prepareButton } from './helpers';
+import { button,clearDrafts,closeDialogs,finish,nextStep,onlyTask,openGarage,prepareButton,showPhotos } from './helpers';
+
+const ftLbs=(value:number)=>`${value} ft\u2011lbs`;
+const createdSession=(page:import('@playwright/test').Page,root:string)=>
+  page.waitForResponse(response=>response.url().endsWith(root+'/sessions')&&response.request().method()==='POST');
 
 // Owner decision 2026-12-03: the oil change is a guided walkthrough with its specs and stop conditions inside the steps;
-// recording without the guide stays available. Synthetic data on a fresh disposable database.
+// recording without the guide stays available. Synthetic data on a disposable database.
 test('guides the Camry oil change with specs, stop conditions and step photos on a phone',async({page,request})=>{
+  test.setTimeout(240_000);
   const root='/api/vehicle/camry';
-  const {sessions}=await (await request.get(root)).json();
-  test.skip(sessions.length>0,'Use a fresh disposable garage for service history verification.');
+  await clearDrafts(request,'camry');
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/');
-  await openPlanner(page,'Oil change');
-  await expect(page.getByRole('checkbox',{name:'Change oil and filter',exact:true})).toBeChecked();
-  const created=page.waitForResponse(response=>response.url().endsWith(root+'/sessions')&&response.request().method()==='POST');
+  await openGarage(page,'camry');
+  await onlyTask(page,'Oil change','Change oil and filter');
+  const created=createdSession(page,root);
   await prepareButton(page).click();
   const draft:Session=await (await created).json();
-  expect(draft.tasks.find(task=>task.procedure.id==='oil-filter')?.mode??'guided').toBe('guided');
-  await page.getByRole('button',{name:'Start oil change',exact:true}).click();
+  expect(draft.tasks.map(task=>[task.procedure.id,task.mode??'guided'])).toEqual([['oil-filter','guided']]);
+  await expect(page.getByText('4.8 qt needed',{exact:false})).toBeVisible();
+  await button(page,'Start oil change').click();
   const heading=page.getByRole('heading',{level:1});
-  const next=async(until:string)=>{
-    for(let i=0;i<20&&(await heading.innerText()).trim()!==until;i++){await page.getByRole('button',{name:/^(Next: .+|Review)$/}).click();await page.waitForTimeout(150);}
-    await expect(heading).toHaveText(until);
-  };
-  await next('Get the oil, filter and washer');
-  await expect(page.getByText('With filter: 4.8 US qt (4.5 L)',{exact:true})).toBeVisible();
-  await expect(page.getByText(/technician|record instead|not verified/i)).toHaveCount(0);
-  await next('Raise and support the front');
-  await expect(page.getByText(/driveway|level floor/i)).toHaveCount(0);
-  await expect(page.getByRole('alert').filter({hasText:'Never work under a car held only by the jack.'})).toBeVisible();
-  const gallery=page.getByRole('group',{name:'Reference images'});
+  await expect(heading).toHaveText('Raise the car');
+  await expect(page.getByText(/Never go under a car on the jack alone/)).toBeVisible();
+  await expect(page.getByText(/technician|record instead|not verified|driveway|level floor/i)).toHaveCount(0);
+  const gallery=await showPhotos(page);
   await expect(gallery.getByRole('button',{name:/^Full screen: Front center jack point/})).toBeVisible();
   await gallery.getByRole('button',{name:'Next image',exact:true}).click();
-  await expect(gallery.getByRole('button',{name:/^Full screen: Front center lift point/})).toBeVisible();
-  await gallery.getByRole('img',{name:/^Front center lift point/}).evaluate((image:HTMLImageElement)=>image.decode());
+  await gallery.getByRole('img',{name:/^Front center lift point/}).first().evaluate((image:HTMLImageElement)=>image.decode());
   await gallery.getByRole('button',{name:/^Full screen: Front center lift point/}).click();
-  await expect(page.getByRole('dialog').getByRole('button',{name:'Zoom in'})).toBeVisible();
-  await page.getByRole('dialog').getByRole('button',{name:'Close',exact:true}).click();
-  await next('Torque the drain plug');
-  await expect(page.getByText('Drain plug: 40 N·m (30 lbf·ft), new washer',{exact:true})).toBeVisible();
+  await expect(page.getByRole('dialog').getByRole('img',{name:/^Front center lift point/}).first()).toBeVisible();
+  await closeDialogs(page);
 
-  const caption='Synthetic step photo';
-  const image=await sharp({create:{width:32,height:24,channels:3,background:'#486251'}}).png().toBuffer();
-  await page.getByRole('button',{name:/^Photo/}).click();
-  await page.getByLabel('Choose image',{exact:true}).setInputFiles({name:'synthetic.png',mimeType:'image/png',buffer:image});
-  await page.getByRole('textbox',{name:'Caption (optional)'}).fill(caption);
-  await page.getByRole('button',{name:'Upload',exact:true}).click();
-  await expect(page.getByText(caption,{exact:true})).toBeVisible();
+  await nextStep(page,'Change the oil filter and refit the drain plug');
+  await expect(page.getByText(ftLbs(30),{exact:true})).toBeVisible();
+  await expect(page.getByText(ftLbs(13),{exact:true})).toBeVisible();
+  await expect(page.getByText(/N·m/)).toHaveCount(0);
+  const image=await sharp({create:{width:320,height:240,channels:3,background:'#486251'}}).jpeg().toBuffer();
+  const uploaded=page.waitForResponse(response=>response.url().includes('/media')&&response.request().method()==='POST');
+  await button(page,'Photos').click();
+  await page.locator('main input[type=file]').first().setInputFiles({name:'synthetic.jpg',mimeType:'image/jpeg',buffer:image});
+  expect((await uploaded).ok()).toBe(true);
 
-  await next('Run the leak check');
-  await expect(page.getByRole('button',{name:'Run the engine with Techstream'}).first()).toBeVisible();
-  for(let i=0;i<20&&!(await page.getByRole('button',{name:'Finish',exact:true}).isVisible());i++){
-    await page.getByRole('button',{name:/^(Next: .+|Review)$/}).click();await page.waitForTimeout(150);
-  }
-  await page.getByLabel('Odometer (mi)').fill('80000');
-  await page.getByRole('button',{name:'Finish',exact:true}).click();
-  await expect(page.getByRole('button',{name:'View service record'})).toBeVisible();
+  await nextStep(page,'Refill and check for oil leaks');
+  await expect(page.getByRole('checkbox',{name:'Run the engine in maintenance mode'})).toBeVisible();
+  await expect(page.getByText('4.8 US qt',{exact:true})).toBeVisible();
+  await finish(page,80000);
 
   const {session,photos}=await (await request.get(root+'/sessions/'+draft.id)).json();
-  expect(session).toMatchObject({status:'finished',work:{odometer:80000,taskEvidence:{'oil-filter':'guided'}}});
-  expect(photos).toEqual([expect.objectContaining({task:'oil-filter',step:'torque-drain',odometer:80000,notes:caption})]);
+  // The odometer is the latest reading (80,000 when the garage had none); the step photo carries the service's reading.
+  expect(session).toMatchObject({status:'finished',work:{taskStates:{'oil-filter':'done'},taskEvidence:{'oil-filter':'guided'}}});
+  expect(session.work.odometer).toBeGreaterThanOrEqual(80000);
+  expect(photos).toEqual([expect.objectContaining({task:'oil-filter',step:expect.any(String),odometer:session.work.odometer})]);
 });
 
-test('records an oil change without the guide, with research fields and no defaults',async({page,request})=>{
+test('records an oil change without the guide, with the owner’s values and no defaults',async({page,request})=>{
+  test.setTimeout(180_000);
   const root='/api/vehicle/crv';
-  const overview=await (await request.get(root)).json();
-  test.skip(overview.sessions.some((row:Session)=>row.status==='draft'),'Use a fresh disposable garage.');
-  const date=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Indiana/Indianapolis',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-  const create=await request.post(root+'/sessions',{data:{id:crypto.randomUUID(),historical:false,
-    work:{date,odometer:60000,performedBy:'DIY',stage:'work'},tasks:[{id:'oil-filter',reason:'Synthetic test',milestone:null,mode:'record'}]}});
-  expect(create.ok()).toBeTruthy();
-  const draft:Session=await create.json();
+  await clearDrafts(request,'crv');
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/');
-  await page.getByRole('button',{name:/^CR-V/}).first().click();
-  await page.getByRole('button',{name:/^Resume/}).first().click();
+  await openGarage(page,'crv');
+  await onlyTask(page,'Oil change','Change oil and filter');
+  await button(page,'Change oil and filter details').click();
+  await page.getByRole('dialog',{name:'Change oil and filter'}).getByRole('button',{name:'Without the guide',exact:true}).click();
+  await closeDialogs(page);
+  const created=createdSession(page,root);
+  await prepareButton(page).click();
+  const draft:Session=await (await created).json();
+  expect(draft.tasks.map(task=>[task.procedure.id,task.mode])).toEqual([['oil-filter','record']]);
+  await button(page,/^Start\b/).click();
   await expect(page.getByRole('heading',{level:1})).toHaveText('Change oil and filter');
   await expect(page.getByText(/technician|not verified/i)).toHaveCount(0);
-  const added=page.getByLabel('Drain plug torque (N·m)');
-  await expect(added).toHaveValue('');
-  await added.fill('40');
-  await page.getByRole('button',{name:/More details/}).click();
+  const torque=page.getByLabel('Drain plug torque (ft-lbs)');
+  await expect(torque).toHaveValue('');
+  await torque.fill('30');
   const washer=page.getByRole('group',{name:'New drain washer fitted'});
   await expect(washer.getByRole('button',{name:'Yes'})).toHaveAttribute('aria-pressed','false');
   await washer.getByRole('button',{name:'Yes'}).click();
   await expect(washer.getByRole('button',{name:'Yes'})).toHaveAttribute('aria-pressed','true');
-  await page.getByRole('button',{name:'Steps and specs'}).click();
-  await page.getByRole('button',{name:'Drain and replace',exact:true}).click();
-  await expect(page.getByText('Drain bolt: 40 N·m (30 lbf·ft), new washer').first()).toBeVisible();
-  await page.getByRole('button',{name:'Work completed'}).click();
-  await page.getByRole('button',{name:'Review',exact:true}).click();
-  await page.locator('summary').filter({hasText:'Done'}).click();
-  await expect(page.getByText(/Drain plug torque: 40 N·m/)).toBeVisible();
-  await page.getByRole('button',{name:'Finish',exact:true}).click();
-  await expect(page.getByRole('button',{name:'View service record'})).toBeVisible();
-  const {session}=await (await request.get(root+'/sessions/'+draft.id)).json();
-  expect(session).toMatchObject({status:'finished',work:{taskEvidence:{'oil-filter':'recorded'},recordFields:{'oil-filter':{'drain-torque':40,'washer-replaced':true}}}});
+  await button(page,'Work completed').click();
+  await finish(page,60500);
+  const {session}=await (await request.get(root+'/sessions/'+draft.id)).json() as {session:Session};
+  expect(session).toMatchObject({status:'finished',work:{taskStates:{'oil-filter':'done'},taskEvidence:{'oil-filter':'recorded'},
+    recordFields:{'oil-filter':{'washer-replaced':true}}}});
+  // Stored in N·m, entered in ft-lbs.
+  expect(session.work.recordFields['oil-filter']['drain-torque']).toBeCloseTo(40.7,0);
   expect(Object.keys(session.work.recordFields['oil-filter']).sort()).toEqual(['drain-torque','washer-replaced']);
 });

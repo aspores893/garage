@@ -1,111 +1,87 @@
-import {expect,test} from '@playwright/test';
+import {expect,test,type Page} from '@playwright/test';
 import type {Session} from '../src/domain/model';
-import { closeTaskSheet,howItsDone,openPlanner,prepareButton } from './helpers';
+import { button,clearDrafts,closeDialogs,finish,howItsDone,openGarage,openJobTasks,openPlanner,openStepList,prepareButton,showPhotos } from './helpers';
 
 const endpoint='/api/vehicle/crv/sessions';
+const ftLbs=(value:number)=>`${value} ft\u2011lbs`;
 
-test('opens, illustrates and records the CR-V CVT drain and refill',async({page,request},testInfo)=>{
-  const overview=await (await request.get('/api/vehicle/crv')).json();
-  test.skip(overview.sessions.some((row:Session)=>row.status==='draft'),'Use an isolated CR-V without an open service.');
+async function openLibraryGuide(page:Page,query:string,title:string){
+  await button(page,'Search guides').click();
+  await page.getByRole('textbox',{name:'Search guides'}).fill(query);
+  await button(page,title).click();
+  const guide=page.getByRole('dialog',{name:title});
+  await expect(guide).toBeVisible();
+  return guide;
+}
+
+test('illustrates, guides and records the CR-V CVT drain and refill',async({page,request},testInfo)=>{
+  test.setTimeout(240_000);
+  await clearDrafts(request,'crv');
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/');
-  await page.getByRole('group',{name:'Choose a vehicle'}).getByRole('button',{name:/^CR-V/}).click();
-  const button=(name:string|RegExp)=>page.getByRole('button',{name,exact:typeof name==='string'});
-  const mobileNav=page.getByRole('navigation',{name:'Mobile navigation'});
-  await mobileNav.getByRole('button',{name:'Library',exact:true}).click();
-  await page.getByRole('textbox',{name:'Search guides'}).fill('CVT fluid');
-  await page.getByRole('button',{name:/^Replace CVT fluid/}).click();
-  await expect(page.getByRole('img',{name:'Finding the CVT filler cap below the intake'})).toBeVisible();
-  await page.getByRole('dialog').getByRole('button',{name:'Close',exact:true}).click();
-  await mobileNav.getByRole('button',{name:'Garage',exact:true}).click();
+  await openGarage(page,'crv');
+  const library=await openLibraryGuide(page,'CVT fluid','Replace CVT fluid');
+  await library.getByRole('img',{name:'Removing the lower access panel'}).first().evaluate((image:HTMLImageElement)=>image.decode());
+  await closeDialogs(page);
+  await openGarage(page,'crv');
 
   await openPlanner(page,'CVT fluid change');
-  await expect(page.getByRole('checkbox',{name:'Replace CVT fluid',exact:true})).toBeChecked();
+  await expect((await openJobTasks(page,'CVT fluid change')).getByRole('checkbox',{name:'Replace CVT fluid',exact:true})).toBeChecked();
   const preview=await howItsDone(page,'Replace CVT fluid');
-  await expect(preview.getByRole('img',{name:'Finding the CVT filler cap below the intake'})).toBeVisible();
-  await expect(preview.getByText('2017 CR-V FWD example').first()).toBeVisible();
-  await expect(preview.getByRole('button',{name:'Run the pump and finish',exact:true})).toHaveAttribute('aria-expanded','false');
-  await preview.getByRole('button',{name:'Close',exact:true}).click();
-  await closeTaskSheet(page,'Replace CVT fluid');
+  await expect(preview.getByText('This is a 2017 front-wheel-drive CR-V',{exact:false}).first()).toBeVisible();
+  await closeDialogs(page);
 
   const created=page.waitForResponse(res=>res.url().endsWith(endpoint)&&res.request().method()==='POST');
   await prepareButton(page).click();
   const started=await created;
   expect(started.ok(),await started.text()).toBe(true);
   const draft:Session=await started.json();
-  expect(draft.tasks.map(task=>[task.procedure.id,task.mode])).toEqual([['cvt','guided']]);
-  for(const supply of ['Level vehicle lift','CVT drain bolt washer','CVT check bolt seal']){
+  expect(draft.tasks.map(task=>[task.procedure.id,task.mode??'guided'])).toEqual([['cvt','guided']]);
+  for(const supply of ['CVT drain bolt washer','CVT check bolt seal','Honda HCF-2'])
     await expect(page.getByText(supply,{exact:true}).first()).toBeVisible();
-  }
-  await button('Start').click();
+  await button(page,'Start CVT fluid change').click();
   await page.setViewportSize({width:320,height:740});
   const heading=page.getByRole('heading',{level:1});
   const next=async(title:string)=>{
-    await button(/^Next: /).click();
+    await button(page,/^Next: /).click();
     await expect(heading).toHaveText(title);
   };
-  const gallery=page.getByRole('group',{name:'Reference images'});
-  await expect(heading).toHaveText('Gather the fluid and seals');
-  await button('Service steps').click();
-  const stepList=page.getByRole('dialog').last();
-  await expect(stepList.getByRole('heading',{name:'Refill and check the level',exact:true})).toBeVisible();
-  await expect(stepList.getByRole('button',{name:'Gather the fluid and seals',exact:true})).toHaveAttribute('aria-current','step');
-  await stepList.getByRole('button',{name:'Run the auxiliary transmission pump',exact:true}).click();
-  await expect(heading).toHaveText('Run the auxiliary transmission pump');
-  await button('Service steps').click();
-  await stepList.getByRole('button',{name:'Gather the fluid and seals',exact:true}).click();
-  await expect(heading).toHaveText('Gather the fluid and seals');
-  await next('Locate the filler cap');
-  await gallery.getByRole('img',{name:'Finding the CVT filler cap below the intake'}).evaluate((image:HTMLImageElement)=>image.decode());
-  await next('Raise level and remove the access panel');
-  await expect(page.getByRole('alert').filter({hasText:'Never work under a vehicle held only by a jack.'})).toBeVisible();
-  await next('Identify the drain and check bolts');
-  await expect(gallery.getByRole('button',{name:'Full screen: CVT drain bolt, square recess'})).toBeVisible();
-  await gallery.getByRole('button',{name:'Next image',exact:true}).click();
-  await expect(gallery.getByRole('button',{name:/Full screen: Level-check bolt beside/})).toBeVisible();
-  await gallery.getByRole('button',{name:/Full screen: Level-check bolt beside/}).click();
+  await expect(heading).toHaveText('Warm up the engine');
+  await expect(page.getByText(/white cap marked HCF-2/)).toBeVisible();
+  // The step list jumps ahead and back.
+  const list=await openStepList(page);
+  await expect(list.getByRole('button',{name:/^Run the CVT pump\b/})).toBeVisible();
+  await list.getByRole('button',{name:/^Drain the CVT\b/}).click();
+  await expect(heading).toHaveText('Drain the CVT');
+  await openStepList(page,'Warm up the engine');
+  await expect(heading).toHaveText('Warm up the engine');
+
+  await next('Raise the car');
+  await next('Remove the CVT access panel');
+  const gallery=await showPhotos(page);
+  const bolt=gallery.getByRole('button',{name:'Full screen: CVT drain bolt, square recess'});
+  for(let i=0;i<8&&!(await bolt.isVisible());i++)await gallery.getByRole('button',{name:'Next image',exact:true}).click();
+  await bolt.click();
   const full=page.getByRole('dialog');
-  await full.getByRole('img',{name:/Level-check bolt beside/}).evaluate((image:HTMLImageElement)=>image.decode());
+  await full.getByRole('img',{name:'CVT drain bolt, square recess'}).first().evaluate((image:HTMLImageElement)=>image.decode());
   await full.getByRole('button',{name:'Close',exact:true}).click();
   await page.screenshot({path:testInfo.outputPath('cvt-bolts-320.png')});
-  await next('Warm the engine and switch it off');
+
   await next('Drain the CVT');
   await expect(page.getByText('Drain time: at least 5 minutes',{exact:true})).toBeVisible();
-  await next('Clean the drain bolt magnet');
-  await next('Install the drain bolt');
-  await expect(page.getByText('CVT drain bolt: 49 N·m (36 lbf·ft)',{exact:true})).toBeVisible();
-  await next('Fill through the top opening');
-  await expect(page.getByText('AWD change reference in the owner’s manual: 4.5 US qt (4.3 L)',{exact:true})).toBeVisible();
-  await expect(page.getByText('AWD change reference in the service manual: 4.2 L',{exact:true})).toBeVisible();
-  await next('Cycle the selector and open the check port');
-  await gallery.getByRole('img',{name:'Selector movement in the donor CR-V'}).evaluate((image:HTMLImageElement)=>image.decode());
-  await expect(page.getByText(/Use a lift approved for stationary selector operation/)).toBeVisible();
-  const sequence=page.getByText(/Wait at least 3 seconds/);
-  await expect(sequence).toBeVisible();
-  const instruction=await sequence.boundingBox();
-  const clips=await gallery.boundingBox();
-  expect(instruction!.y).toBeLessThan(clips!.y);
-  await page.screenshot({path:testInfo.outputPath('cvt-selector-320.png')});
-  await next('Read the level at the check opening');
-  await expect(page.getByText(/A gradual drip is the correct level/)).toBeVisible();
-  await next('Seal the check opening');
-  await expect(page.getByText('CVT check bolt with separate washer: 20 N·m',{exact:true})).toBeVisible();
-  await next('Run the auxiliary transmission pump');
-  await expect(page.getByText('Tools needed:',{exact:true})).toHaveCount(0);
-  await expect(page.getByText(/Make sure you’ve done the first level check and the filler cap/)).toContainText('3000 rpm');
-  await expect(page.getByText(/Drive normally with Auto Idle Stop on/)).toContainText('15 seconds in a row');
-  await expect(page.getByText(/After the pump runs/)).toContainText('repeat the selector sequence and level check');
-  const fallback=page.getByText(/no more than 160 seconds at a time/);
-  await expect(fallback).toBeHidden();
-  await page.getByText('If Auto Idle Stop doesn’t work',{exact:true}).click();
-  await expect(fallback).toBeVisible();
-  await page.screenshot({path:testInfo.outputPath('cvt-pump-320.png')});
-  await next('Refit the panel and check for leaks');
+  await expect(page.getByText(ftLbs(36),{exact:true})).toBeVisible();
+  await expect(page.getByText(/N·m/)).toHaveCount(0);
+  await next('Fill and set the CVT level');
+  await expect(page.getByText('Owner’s manual AWD amount, for reference: 4.5 US qt (4.3 L)',{exact:true})).toBeVisible();
+  await expect(page.getByText('Service manual AWD amount, for reference: 4.2 L',{exact:true})).toBeVisible();
+  await expect(page.getByText(ftLbs(15),{exact:true})).toBeVisible();
+  await next('Lower the car');
+  await next('Run the CVT pump');
+  await expect(page.getByText(/at least 15 seconds in a row/)).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-  await button('Review').click();
-  await page.getByLabel('Odometer (mi)').fill('60200');
-  await button('Finish').click();
-  await expect(button('View service record')).toBeVisible();
+  await page.screenshot({path:testInfo.outputPath('cvt-pump-320.png')});
+  await next('Raise the car');
+  await next('Recheck the CVT level');
+  await finish(page,60200);
   const {session}=await (await request.get(`${endpoint}/${draft.id}`)).json();
   expect(session).toMatchObject({status:'finished',work:{taskStates:{cvt:'done'},taskEvidence:{cvt:'guided'},resets:[]}});
 });

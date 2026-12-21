@@ -133,7 +133,7 @@ shared.hoses={...shared.hoses,steps:{...shared.hoses.steps,'area-line':{all:{whe
 // on its four stands (owner, 2026-12-19). With an oil change in the same visit, the oil drains while the coolant does, and
 // the coolant bleed's engine run is the oil leak run: the drain plug and filter are checked after it.
 const oilWithCoolant={lines:[
-  {match:/^Run the engine in Inspection Mode/i,skip:true},
+  {match:/^Run the engine in maintenance mode/i,skip:true},
   {match:/^Check the drain plug and filter for drips/i,engine:'warm' as const,title:'Check the oil drain plug and filter for drips'},
 ]};
 
@@ -146,13 +146,13 @@ const rules:Record<string,JobRule>={
   'camry:oil-filter':{with:{'engine-coolant':oilWithCoolant,inverter:oilWithCoolant}},
   'camry:rotate':{lines:[{match:/^Initialize TPWS/i,runs:true}]},
   'camry:engine-coolant':{lines:[
-    {match:/^Take off the radiator and reservoir caps/i,engine:'cold',title:'Open the coolant caps'},
+    {match:/^Take off the radiator and reservoir caps/i,engine:'cold',title:'Open the engine coolant caps'},
     {match:/^Lower the No\. 1 under cover/i,ensure:'cover-off:no1'},
     {match:/^Drain the engine coolant/i,engine:'cold',drains:'coolant',waits:true,title:'Drain the engine coolant'},
     {match:/^Refit the No\. 1 under cover/i,ensure:'cover-on:no1'},
     {match:/^Fill the radiator/i,refills:'coolant'},
     {match:/^Start in maintenance mode/i,runs:true},
-    {match:/^Read the cold level/i,engine:'cold'},
+    {match:/^Read the cold engine coolant level/i,engine:'cold'},
   ]},
   'camry:inverter':{lines:[
     {match:/^Take off the inverter reservoir cap/i,engine:'cold',title:'Open the inverter reservoir'},
@@ -223,7 +223,7 @@ const rules:Record<string,JobRule>={
     {match:/^Fill the tank/i,refills:'coolant',car:'all'},
     {match:/^Run until the fan/i,runs:true,car:'all'},
     {match:/^Top up and check/i,engine:'cold',car:'all'},
-    {match:/^Check the cold level/i,engine:'cold',car:'level'},
+    {match:/^Check the cold coolant level/i,engine:'cold',car:'level'},
   ]},
   // Toyota bleeds at each wheel with the vacuum bleeder and the wheels on; with a rotation the wheels are off anyway.
   // The CR-V's 12 V battery is under the hood (the Camry's is in the trunk): its check is part of the under-the-hood stop.
@@ -236,7 +236,7 @@ const rules:Record<string,JobRule>={
   }},
   // Honda's bleed takes the wheels off (the connect step: "Take the wheels off."), so the wheel checks use that window.
   'crv:brake-fluid':{changes:['brake'],lines:[
-    {match:/^Follow the wheel order$/i,split:[{label:'Remove the wheels',detail:'Take the wheels off.',wheelsAlone:'off'},{wheelsOff:true,title:'Connect the bleed hose'}]},
+    {match:/^Follow the wheel order$/i,split:[{label:'Remove the wheels',detail:'Take the wheels off.',wheelsAlone:'off'},{wheelsOff:true,title:'Connect the brake bleed hose'}]},
   ],steps:{
     'brake-reservoir':{all:{car:'any'}},
     'brake-loosen-wheels':{all:{ensure:'loosen'}},

@@ -214,7 +214,13 @@ const jobNames:[string[],string][]=[
   [['plugs'],'Spark plug change'],[['battery-replace'],'12 V battery change'],[['battery'],'12 V battery check'],[['hv-clean'],'Hybrid filter cleaning'],
 ];
 /** One job's short name: "Oil change", "Brake fluid change"; otherwise its title. */
-export const jobLabel=(procedure:{id:string;title:string})=>jobName([procedure.id])??procedure.title;
+export const jobLabel=(procedure:{id:string;title:string})=>jobName([procedure.id])??checkName(procedure.title)??procedure.title;
+/** "Inspect engine drive belt" as a job's name: "Engine drive belt check", so "Skip engine drive belt check" reads as
+ *  English (owner, 2026-12-21). Titles that don't name a part straight after the verb keep their wording. */
+function checkName(title:string){
+  const part=/^(?:Inspect|Check) (?!and )(.+)$/.exec(title)?.[1];
+  return part&&!/ (for|with|from) /.test(part)?part[0].toUpperCase()+part.slice(1)+' check':null;
+}
 export function resumeJob(steps:JourneyRow[],work:Work,id:string){
   const belongs=(row:JourneyRow)=>row.tire?.procedure.id===id||screenJobs(row).some(job=>job.id===id);
   const paused=work.pausedSteps?.[id];
@@ -253,9 +259,9 @@ export function draftTitle(session:Session,left?:{rawCode:string}|null){
   const milestones=session.tasks.flatMap(task=>task.milestone?[task.milestone]:[]);
   return milestones.length?`${Math.max(...milestones).toLocaleString('en-US')}-mile service`:`${session.tasks.length} jobs`;
 }
-/** The Prepare button: "Start oil change" for a named job, "Start service" for a visit (TERMINOLOGY.md; the heading names it), else "Start". */
+/** The Prepare button: "Start oil change" for a named job, "Start visit" for a visit (TERMINOLOGY.md; the heading names it), else "Start". */
 export function startLabel(session:Session,verb:'Start'|'Resume'='Start'){
   const ids=session.tasks.map(task=>task.procedure.id);
   const name=jobName(ids)??(isCamryCoolantChange(session.vehicleId,ids)?'Coolant change':null);
-  return name?`${verb} ${lowerFirst(name)}`:session.tasks.length>1||verb==='Resume'?`${verb} service`:verb;
+  return name?`${verb} ${lowerFirst(name)}`:session.tasks.length>1||verb==='Resume'?`${verb} visit`:verb;
 }

@@ -36,7 +36,7 @@ const engineFilterPhases:PhaseStart[]=[
 ];
 const hybridFilterPhases:PhaseStart[]=[
   {title:'Access and clean',stepId:'power-off'},
-  {title:'Refit and check',stepId:'refit-filter'},
+  {title:'Refit the hybrid battery intake filter',stepId:'refit-filter'},
 ];
 const procedurePhaseStarts:Record<string,PhaseStart[]>={
   'camry:brake-fluid':[
@@ -70,13 +70,13 @@ const procedurePhaseStarts:Record<string,PhaseStart[]>={
   'hv-clean':hybridFilterPhases,
   plugs:[
     {title:'Access and remove the plugs',stepId:'plugs-check'},
-    {title:'Install and check',stepId:'install-plugs'},
+    {title:'Install the spark plugs and check',stepId:'install-plugs'},
   ],
   cvt:[
     {title:'Prepare and get access',stepId:'cvt-parts'},
     {title:'Drain and seal',stepId:'drain-cvt'},
     {title:'Refill and check the level',stepId:'fill-cvt'},
-    {title:'Run the pump and finish',stepId:'bleed-auxiliary-pump'},
+    {title:'Run the CVT pump and finish',stepId:'bleed-auxiliary-pump'},
   ],
   diff:[
     {title:'Prepare and find the plugs',stepId:'diff-parts'},
@@ -87,7 +87,7 @@ const procedurePhaseStarts:Record<string,PhaseStart[]>={
   transaxle:[
     {title:'Prepare and find the plugs',stepId:'trans-parts'},
     {title:'Open, drain and seal',stepId:'open-fill'},
-    {title:'Fill and close up',stepId:'fill'},
+    {title:'Fill the transaxle and close up',stepId:'fill'},
   ],
   'camry:engine-coolant':[
     {title:'Prepare and drain',stepId:'open-caps'},

@@ -1,5 +1,5 @@
 import { createElement } from 'react';
-import { CheckCircle,RadioButtonUnchecked } from '@mui/icons-material';
+import { CheckCircle,RadioButtonUnchecked,RemoveCircle } from '@mui/icons-material';
 import { createTheme,type Theme } from '@mui/material/styles';
 
 // Type and touch tokens (UI overhaul §5). Every control is at least 48 px; the main action of a page is 56 px.
@@ -54,7 +54,7 @@ export function buildTheme(){
       MuiTab:{styleOverrides:{root:{minHeight:touch.control,textTransform:'none'}}},
       MuiMenuItem:{styleOverrides:{root:{minHeight:touch.control}}},
       // Round tick boxes, a little larger than MUI's 24 px.
-      MuiCheckbox:{defaultProps:{icon:createElement(RadioButtonUnchecked),checkedIcon:createElement(CheckCircle)},styleOverrides:{root:{padding:10,minWidth:touch.control,minHeight:touch.control,'& .MuiSvgIcon-root':{fontSize:28}}}},
+      MuiCheckbox:{defaultProps:{icon:createElement(RadioButtonUnchecked),checkedIcon:createElement(CheckCircle),indeterminateIcon:createElement(RemoveCircle)},styleOverrides:{root:{padding:10,minWidth:touch.control,minHeight:touch.control,'& .MuiSvgIcon-root':{fontSize:28}}}},
       MuiRadio:{styleOverrides:{root:{padding:12,minWidth:touch.control,minHeight:touch.control}}},
       MuiTextField:{defaultProps:{size:'medium'}},
       MuiOutlinedInput:{styleOverrides:{root:{minHeight:touch.control}}},

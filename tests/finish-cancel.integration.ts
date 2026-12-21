@@ -1,6 +1,6 @@
 // scripts/test-db.sh finishui node --import tsx --test tests/finish-cancel.integration.ts
 // Save and quit leaves a resumable job. Cancel is available on Garage.
-// Chromium loads the UI from :8030; every API call is answered in this process against the disposable database, and
+// Chromium loads the UI from :8031 (dev); every API call is answered in this process against the disposable database, and
 // writes are allowed only under the synthetic session. Nothing reaches the app database.
 import {origin,serviceContext} from './service-context';
 import assert from 'node:assert/strict';
@@ -79,9 +79,9 @@ test('Cancel goes at once with Undo; with photos it asks first and deletes them'
   const first=await plan('camry',['wipers'],80100);
   const page=await open('camry',first.id,'dark');
   await page.getByRole('button',{name:'Save and quit',exact:true}).click();
-  await page.getByRole('button',{name:'Cancel job',exact:true}).click();
+  await page.getByRole('button',{name:'Cancel visit',exact:true}).click();
   await page.getByRole('button',{name:'Undo',exact:true}).click();
-  await page.getByRole('button',{name:'Cancel job',exact:true}).click();
+  await page.getByRole('button',{name:'Cancel visit',exact:true}).click();
   await expect.poll(async()=>getSession(first.id,'camry').then(()=>true,()=>false),{timeout:20000}).toBe(false);
   await page.context().close();
 
@@ -92,11 +92,11 @@ test('Cancel goes at once with Undo; with photos it asks first and deletes them'
   await expect.poll(async()=>(await sessionDetails(second.id,'camry')).photos.length,{timeout:15000}).toBe(1);
   await withPhoto.getByRole('button',{name:'Save and quit'}).click();
   await expect(withPhoto.getByRole('button',{name:/^Resume /})).toBeVisible();
-  await withPhoto.getByRole('button',{name:'Cancel job',exact:true}).click();
+  await withPhoto.getByRole('button',{name:'Cancel visit',exact:true}).click();
   const dialog=withPhoto.getByRole('dialog');
-  await expect(dialog.getByText('Any photos taken during this job will be deleted. This cannot be undone.')).toBeVisible();
+  await expect(dialog.getByText('Any photos taken during this visit will be deleted. This cannot be undone.')).toBeVisible();
   await shot(withPhoto,'confirm-390-dark');
-  await dialog.getByRole('button',{name:'Cancel job',exact:true}).click();
+  await dialog.getByRole('button',{name:'Cancel visit',exact:true}).click();
   await expect.poll(async()=>getSession(second.id,'camry').then(()=>true,()=>false),{timeout:15000}).toBe(false);
   await withPhoto.context().close();
 });
@@ -107,12 +107,12 @@ test('immediate quit persists the current step and a pending reading, then resum
   try{
     await page.getByRole('button',{name:/^Next: Right front/i}).click({timeout:12000});
     await expect(page.getByRole('heading',{name:'Right front',exact:true})).toBeVisible();
-    await expect(page.getByRole('button',{name:'Cancel job',exact:true})).toHaveCount(0);
+    await expect(page.getByRole('button',{name:'Cancel visit',exact:true})).toHaveCount(0);
     await page.getByLabel('Cold (psi)',{exact:true}).fill('31');
     await page.getByRole('button',{name:'Save and quit'}).click();
     const resume=page.getByRole('button',{name:/^Resume /});
     await expect(resume).toBeVisible();
-    await expect(page.getByRole('button',{name:'Cancel job',exact:true})).toBeVisible();
+    await expect(page.getByRole('button',{name:'Cancel visit',exact:true})).toBeVisible();
     const saved=await getSession(row.id,'camry');
     assert.equal(saved.status,'draft');
     assert.equal(saved.work.cursor,1);
@@ -146,7 +146,7 @@ test('job note survives changes of outcome and Finish refuses an unreviewed requ
   await page.screenshot({path:'/tmp/oil-live.png',animations:'disabled'});
   await dialog.getByRole('button',{name:/^Mark .+ complete$/}).click();
   await page.getByRole('button',{name:'Finish',exact:true}).click();
-  await expect(page.getByRole('button',{name:'View service record'})).toBeVisible({timeout:20000});
+  await expect(page.getByRole('link',{name:'Open PDF report'})).toBeVisible({timeout:20000});
   const saved=await getSession(draft.id,'crv');
   assert.equal(saved.work.jobDecisions?.['oil-filter'],'done');
   assert.equal(saved.work.jobNotes?.['oil-filter'],'Synthetic oil note');
@@ -167,8 +167,8 @@ test('guided rotation requires separate confirmations and preserves partial torq
   const tap=async(name:RegExp)=>page.getByRole('button',{name}).click();
   const saved=async()=> (await getSession(draft.id,'camry')).work.rotation;
   try{
-    for(const n of [1,2]){
-      await expect(page.getByText(n+' of 7',{exact:true})).toBeVisible({timeout:15000});
+    for(const n of [1,2,3]){
+      await expect(page.getByText(n+' of 8',{exact:true})).toBeVisible({timeout:15000});
       await tap(/^Next:/);
     }
     await tap(/^Confirm all four removed$/);
@@ -238,7 +238,7 @@ test('oil and filter visit resumes the paused step, keeps notes and permits corr
     await page.reload();
     await expect(page.getByRole('heading',{name:'Change the oil filter and refit the drain bolt'})).toBeVisible();
     await tap(/^Service steps$/);
-    await dialog.getByRole('button',{name:/Check the oil level/}).click();
+    await dialog.getByRole('button',{name:/Read the dipstick/}).click();
     await tap(/^Review$/);
     await dialog.getByLabel('Job note').fill('Synthetic oil');
     await tap(/^Mark .+ complete$/);
@@ -256,7 +256,8 @@ test('oil and filter visit resumes the paused step, keeps notes and permits corr
     const saved=await getSession(draft.id,'crv');
     assert.deepEqual(saved.work.jobDecisions,{'oil-filter':'done','engine-filter':'incomplete'});
     const [previous]=(await sessionDetails(draft.id,'crv')).reports;
-    await tap(/^Edit service record$/);
+    await tap(/^More actions$/);
+    await page.getByRole('menuitem',{name:'Edit service record'}).click();
     await tap(/^Service steps$/);
     await dialog.getByRole('button',{name:/Change the oil filter and refit the drain bolt/}).click();
     await expect(page.getByRole('heading',{name:'Change the oil filter and refit the drain bolt'})).toBeVisible();
@@ -279,6 +280,9 @@ test('coolant checklist stays in place through capture, folding and reopening',a
   page.setDefaultTimeout(8000);
   try{
     await page.setViewportSize({width:340,height:790});
+    // Fluid jobs start by raising the car (owner, 2026-12-19).
+    await expect(page.getByRole('heading',{name:'Raise the car'})).toBeVisible();
+    await page.getByRole('button',{name:'Next: Drain the radiator'}).click();
     const heading=page.getByRole('heading',{name:'Drain the radiator'});
     await expect(heading).toBeVisible();
     const row=page.locator('li button[aria-expanded]').last();

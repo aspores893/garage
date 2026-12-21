@@ -2,19 +2,41 @@
 // In-step aids for guided work: a tickable checklist of the step's actions and a countdown for researched waits.
 // Both are kept on this device only (localStorage). A ticked item is never recorded as a result and never blocks
 // moving on; the step itself is still saved with Save and next.
-import { useEffect,useRef,useState,type ReactNode } from 'react';
+import { createContext,useCallback,useContext,useEffect,useMemo,useRef,useState,useSyncExternalStore,type ReactNode } from 'react';
 import { Check,ExpandMore,GraphicEqRounded,TimerOutlined,WarningAmberRounded } from '@mui/icons-material';
 import { Box,Button,ButtonBase,Collapse,Stack,Typography,useMediaQuery } from '@mui/material';
 import { srOnly } from './theme';
 import { specReading } from './common';
 import { useWakeLock } from './wake-lock';
 
-function read<T>(key:string,fallback:T):T{
-  try{const raw=window.localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw) as T;}catch{return fallback;}
+// Ticks, open lines and timers live in localStorage, read through useSyncExternalStore so the server render and the
+// first client render agree. `memory` stands in when the browser refuses storage (private mode).
+const memory=new Map<string,string>(),listeners=new Set<()=>void>();
+function subscribe(listener:()=>void){
+  listeners.add(listener);window.addEventListener('storage',listener);
+  return ()=>{listeners.delete(listener);window.removeEventListener('storage',listener);};
+}
+function raw(key:string){
+  try{return window.localStorage.getItem(key);}catch{return memory.get(key)??null;}
 }
 function write(key:string,value:unknown){
+  if(value===null)memory.delete(key);else memory.set(key,JSON.stringify(value));
   try{if(value===null)window.localStorage.removeItem(key);else window.localStorage.setItem(key,JSON.stringify(value));}catch{/* private mode */}
+  listeners.forEach(listener=>listener());
 }
+function useStored<T>(key:string,fallback:T):[T,(value:T|null)=>void]{
+  const text=useSyncExternalStore(subscribe,()=>raw(key),()=>null);
+  const value=useMemo(()=>{
+    if(text===null)return fallback;
+    try{return JSON.parse(text) as T;}catch{return fallback;}
+  },[text,fallback]);
+  return [value,useCallback((next:T|null)=>write(key,next),[key])];
+}
+const none:boolean[]=[];
+
+/** The visit's saved ticks (work.ticks). Without it (a guide opened outside a visit) ticks stay on this device. */
+export type Ticks={get:(key:string)=>(number|string)[]|undefined;set:(key:string,value:(number|string)[]|null)=>void};
+export const TicksContext=createContext<Ticks|null>(null);
 
 export type ChecklistItem=string|{label:string;detail?:string;items?:{label:string;detail?:string}[];views?:string[];stop?:string;from?:string[];specs?:string[]};
 
@@ -68,18 +90,26 @@ function LineSpecs({specs,label}:{specs:string[];label:string}){
 export function StepChecklist({items,storageKey,onShow,slot,times,playing}:{items:ChecklistItem[];storageKey:string;onShow?:(index:number)=>void;slot?:{index:number;node:ReactNode};
   /** Each line's chapter time ("0:32"), when the screen has a video. */times?:(string|undefined)[];
   /** The line whose chapter is on screen in the video. */playing?:number}){
-  const [done,setDone]=useState<boolean[]>([]);
-  const [open,setOpen]=useState<number[]>([]);
+  const visit=useContext(TicksContext);
+  const [local,saveLocal]=useStored<boolean[]>(storageKey,none);
+  // Ticks saved with the visit win; ticks made on this device before they were saved with it still show.
+  const saved=visit?.get(storageKey);
+  const done=useMemo(()=>saved?items.map((_,index)=>saved.includes(index)):local,[saved,local,items]);
+  const saveDone=(next:boolean[]|null)=>{
+    if(!visit)return saveLocal(next);
+    visit.set(storageKey,next?next.flatMap((on,index)=>on?[index]:[]):null);
+    if(local.length)saveLocal(null);
+  };
   // A line that says where the part is opens by itself: the where is in its detail (owner, 2026-12-12: steps assumed
   // you know where to look).
   const where=items.flatMap((item,index)=>typeof item!=='string'&&(item.detail||item.items?.length)&&/^(Find|Locate|Identify)\b/.test(item.label)?[index]:[]);
   const whereKey=where.join(',');
-  useEffect(()=>{setDone(read<boolean[]>(storageKey,[]));setOpen(read<number[]>(storageKey+':open',whereKey?whereKey.split(',').map(Number):[]));},[storageKey,whereKey]);
+  const opened=useMemo(()=>whereKey?whereKey.split(',').map(Number):[],[whereKey]);
+  const [open,saveOpen]=useStored<number[]>(storageKey+':open',opened);
   const reduced=useMediaQuery('(prefers-reduced-motion: reduce)');
   const toggle=(index:number)=>{
     const next=items.map((_,i)=>i===index?!done[i]:!!done[i]);
-    write(storageKey,next.some(Boolean)?next:null);
-    setDone(next);
+    saveDone(next.some(Boolean)?next:null);
   };
   const rows=items.map(item=>typeof item==='string'?{label:item}:item);
   return <Box component="ul" sx={{m:0,p:0,listStyle:'none',display:'grid',gap:.5}}>
@@ -97,8 +127,7 @@ export function StepChecklist({items,storageKey,onShow,slot,times,playing}:{item
           <ButtonBase aria-label={label} aria-expanded={expandable?expanded:undefined} aria-controls={expandable?id:undefined} onClick={()=>{
             if(expandable){
               const visible=expanded?open.filter(i=>i!==index):[...open,index];
-              setOpen(visible);
-              write(storageKey+':open',visible);
+              saveOpen(visible);
             }
             if(!expanded||!expandable)onShow?.(index);
           }}
@@ -139,10 +168,9 @@ const clock=(seconds:number)=>`${Math.floor(seconds/60)}:${String(seconds%60).pa
 
 /** A countdown for a researched wait; it keeps running if the owner moves to another step. */
 export function StepTimer({seconds,label,storageKey}:{seconds:number;label:string;storageKey:string}){
-  const [end,setEnd]=useState<number|null>(null);
+  const [end,saveEnd]=useStored<number|null>(storageKey,null);
   const [now,setNow]=useState(()=>Date.now());
   const wasRunning=useRef(false);
-  useEffect(()=>{setEnd(read<number|null>(storageKey,null));setNow(Date.now());},[storageKey]);
   useEffect(()=>{
     if(end===null)return;
     const tick=window.setInterval(()=>setNow(Date.now()),250);
@@ -155,8 +183,8 @@ export function StepTimer({seconds,label,storageKey}:{seconds:number;label:strin
     if(running)wasRunning.current=true;
     if(finished&&wasRunning.current){wasRunning.current=false;navigator.vibrate?.([250,120,250]);chime();}
   },[running,finished]);
-  const start=()=>{const at=Date.now()+seconds*1000;write(storageKey,at);setEnd(at);setNow(Date.now());};
-  const clear=()=>{write(storageKey,null);setEnd(null);};
+  const start=()=>{const at=Date.now()+seconds*1000;saveEnd(at);setNow(Date.now());};
+  const clear=()=>saveEnd(null);
   return <Stack direction="row" alignItems="center" gap={1.25} role="timer" aria-live={finished?'assertive':'off'}
     sx={{p:1.25,borderRadius:2,border:1,borderColor:finished?'success.main':'divider',bgcolor:finished?'success.main':'action.hover',
       color:finished?'success.contrastText':'text.primary',transition:'background-color .2s'}}>
