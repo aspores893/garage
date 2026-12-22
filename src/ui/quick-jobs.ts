@@ -44,7 +44,7 @@ export function quickRows(vid:VehicleId,items:NeedItem[]):QuickRow[]{
   const covered=new Set(rows.flatMap(row=>row.tasks));
   const others=[...new Set(items.filter(item=>item.taskId&&inBundle(item)&&!covered.has(item.taskId)).map(item=>item.taskId))];
   return [...rows.filter(row=>row.due),...rows.filter(row=>!row.due),
-    ...others.length?[{key:'checks' as const,label:'Other checks',tasks:others,due:true,picture:others.includes('fluids')?'fluids':others[0]}]:[]];
+    ...others.length?[{key:'checks' as const,label:'Other checks',tasks:others,due:true,picture:undefined}]:[]];
 }
 const count=(n:number,word:string)=>`${n} ${word}${n===1?'':'s'}`;
 /** "5 jobs", "5 jobs and 16 checks", "3 checks". */

@@ -217,7 +217,7 @@ function TireRows({tire,session,readOnly,open,toggle,verdict,how}:{tire:CornerTi
     <Box component="li" sx={line}>
       <Stack direction="row" alignItems="center" gap={1}>
         <ButtonBase aria-expanded={open} onClick={toggle} sx={{flex:1,minWidth:0,minHeight:48,justifyContent:'flex-start',textAlign:'left',gap:1.25,borderRadius:1}}>
-          <JobThumb vehicle={session.vehicleId} task="tires" size={52}/>
+          <JobThumb vehicle={session.vehicleId} part="tire" size={52}/>
           <Typography sx={{flex:1,minWidth:0,fontSize:16,fontWeight:650,lineHeight:1.25}}>Tire</Typography>
           <ExpandMore sx={{color:'text.secondary',flex:'none',fontSize:20,ml:-1,transform:open?'rotate(180deg)':undefined,transition:'transform .2s'}}/>
         </ButtonBase>

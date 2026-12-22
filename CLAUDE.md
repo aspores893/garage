@@ -45,6 +45,7 @@ Scope (owner): "this is literally for common/scheduled/minder maintenance. it do
 - **Owner decision (2026-12-03): real images only, cached locally, interactive.**
   - No hand-drawn schematic SVGs in guided steps.
   - Every reference photo and manufacturer figure a step uses is downloaded for the owner's private use. This includes link-only and copyrighted ones, and figures cropped out of PDFs. Use `scripts/fetch-guided-photos.mjs`, which writes `scripts/guided-photo-cache.json`; the images go in gitignored `public/guide/local-guided/`. They are never committed or redistributed.
+  - Jobs in lists (Home, Plan, History, Library) have drawn icons, one set in `src/ui/job-icons.tsx` (owner, 2026-12-22). Guide steps, wheel parts, tools and products keep real photos.
   - Images appear in the step as interactive views (`src/content/photo-views.json`): cropped, with the step's part spotlit (the rest dims; nothing is drawn over the part, owner 2026-12-07), tappable marks and tap-to-zoom.
   - Place marks only where the image and the research agree.
   - Credits are hidden on screen for now; the data is kept.

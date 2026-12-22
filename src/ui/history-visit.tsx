@@ -13,7 +13,8 @@ import { taskMode } from '../domain/execution';
 import { recordedValues,serviceDetails,visitSummary as visitReport } from '../server/report-rows';
 import { type Details,type Overview,request } from './api';
 import { Loading } from './loading';
-import { Group,JobThumb,jobThumb,rowLine,thumbInset } from './group';
+import { Group,JobThumb,rowLine,thumbInset } from './group';
+import { hasJobIcon } from './job-icons';
 import { Confirm,Disclosure,Message,NumberField,Panel } from './common';
 import { useChrome } from './task-page';
 import {RecordMenu,VisitPdf,dashboardFor} from './visit-actions';
@@ -140,7 +141,7 @@ function listedAs(row:Session,imported:HistoryImport|undefined){
 // ---------------------------------------------------------------- timeline
 /** The job a visit's picture stands for: work done first, then its checks. */
 export function visitTask(row:Session){
-  const pictured=row.tasks.filter(({procedure})=>jobThumb(row.vehicleId,procedure.id)&&procedure.id!=='reset');
+  const pictured=row.tasks.filter(({procedure})=>hasJobIcon(procedure.id)&&procedure.id!=='reset');
   const rank=(id:string,action:string)=>(row.work.taskStates[id]==='done'?0:2)+(action==='inspect'?1:0);
   return pictured.sort((a,b)=>rank(a.procedure.id,a.procedure.action)-rank(b.procedure.id,b.procedure.action))[0]?.procedure.id;
 }

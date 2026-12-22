@@ -17,7 +17,8 @@ import {Loading} from './loading';
 import {opensAsVisit,shortDate,VisitRow} from './history-visit';
 import {carStateText,draftTitle,journeySteps,runStepLabel} from './journey-steps';
 import {quickRows,type QuickRow} from './quick-jobs';
-import {cardSx,Group,JobThumb,jobThumb,rowLine,thumbInset} from './group';
+import {cardSx,Group,JobThumb,rowLine,thumbInset} from './group';
+import {JobIcon} from './job-icons';
 import {LogWorkSheet} from './planner';
 import {checkInLabel,CheckInSheet,DisplayCamera,type CheckInStart,InServiceSheet,miles,shortReason,useNeeds} from './needs';
 import {Sheet} from './sheet';
@@ -120,7 +121,7 @@ function DueJobs({vid,rows,findings,named}:{vid:VehicleId;rows:QuickRow[];findin
   return <>
     {jobs.length>(named?0:1)&&<Box component="ul" sx={{display:'grid',gridTemplateColumns:'repeat(4,minmax(0,1fr))',gap:1,m:0,p:0,mt:1.5,listStyle:'none',maxWidth:{sm:400}}}>
       {jobs.slice(0,4).map(row=><Box component="li" key={row.key}>
-        <Box component="img" src={jobThumb(vid,row.picture)} alt="" loading="lazy" sx={{width:'100%',aspectRatio:'1',objectFit:'cover',borderRadius:'14px',display:'block',bgcolor:'action.hover'}}/>
+        <JobIcon vehicle={vid} task={row.picture} radius={14}/>
         <Typography sx={{fontSize:13,fontWeight:600,lineHeight:1.25,mt:.75,textWrap:'balance'}}>{row.label}</Typography>
       </Box>)}
     </Box>}

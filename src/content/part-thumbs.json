@@ -1,0 +1,14 @@
+{
+  "pads": ["local-guided/pr0015.webp", 0.45, 0.48, 1.9],
+  "rotor": ["rotor-scored.webp", 0.6, 0.5, 1],
+  "caliper": ["local-guided/pr0078.webp", 0.5, 0.65, 1.45],
+  "cv-outer": ["local-guided/pr0419.webp", 0.41, 0.52, 2],
+  "cv-inner": ["local-guided/pr0192.webp", 0.52, 0.5, 1.3],
+  "hose": ["local-guided/pr0107.webp", 0.6, 0.5, 1.3],
+  "damper": ["local-guided/pr0221.webp", 0.5, 0.6, 1],
+  "spring": ["local-guided/pr0214.webp", 0.5, 0.5, 1],
+  "arm": ["local-guided/pr0204.webp", 0.5, 0.5, 1],
+  "link": ["local-guided/pr0210.webp", 0.5, 0.5, 1.05],
+  "tie": ["local-guided/pr0177.webp", 0.6, 0.4, 1.3],
+  "tire": ["local-wheel/pr0009.webp", 0.55, 0.5, 1]
+}

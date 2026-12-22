@@ -4,6 +4,7 @@ import {catalog,pickable} from '../src/content/catalog';
 import {decisionFor,decideJob,keepRestDue,undoRestDue,unfinishedJobs} from '../src/domain/job-decisions';
 import {jobLabel} from '../src/domain/job-names';
 import type {Session,Work} from '../src/domain/model';
+import {hasJobIcon} from '../src/ui/job-icons';
 import {quickJobs} from '../src/ui/quick-jobs';
 import {jobName} from '../src/ui/journey-steps';
 
@@ -39,4 +40,7 @@ test('Keep the rest due leaves finished and decided jobs alone, and Undo puts th
   assert.deepEqual([back.taskStates,back.jobDecisions],[session.work.taskStates,session.work.jobDecisions]);
   const changed=decideJob(session,kept,'fluids','done');
   assert.equal(decisionFor(undoRestDue(changed,session.work,['tires','fluids']),'fluids'),'done');
+});
+test('every job the owner can pick has its own icon',()=>{
+  for(const car of ['camry','crv'] as const)assert.deepEqual(pickable(car).filter(job=>!hasJobIcon(job.id)).map(job=>job.id),[]);
 });

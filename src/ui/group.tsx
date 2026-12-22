@@ -2,8 +2,9 @@
 import { useState,type ReactNode } from 'react';
 import { Box,Stack,Typography } from '@mui/material';
 import { Check,ConstructionOutlined,PriorityHigh } from '@mui/icons-material';
-import recipe from '../content/job-thumbs.json';
+import parts from '../content/part-thumbs.json';
 import type { VehicleId } from '../domain/model';
+import { JobIcon } from './job-icons';
 
 // Grouped lists (design study, 2026-12-22): rows of one kind share a white card on the grey page. Each row leads with a
 // picture in a fixed slot and its line starts at the text, so names line up down the page.
@@ -30,19 +31,18 @@ export function Group({title,action,first,label,list,children}:{title?:ReactNode
   </Box>;
 }
 
-const jobs=recipe as unknown as Record<VehicleId|'parts',Record<string,unknown>>;
-/** A job's square picture (scripts/build-job-thumbs.mjs), cut from the private photo cache. */
-export const jobThumb=(vehicle:VehicleId,task:string|null|undefined)=>task&&jobs[vehicle][task]?`/guide/local-guided/jobs/${vehicle}-${task}.webp`:undefined;
-/** A wheel-area part's square picture, so a row shows what to look for. */
-export const partThumb=(part:string)=>jobs.parts[part]?`/guide/local-guided/jobs/parts-${part}.webp`:undefined;
+/** A wheel-area part's square photo (scripts/build-part-thumbs.mjs), so a row shows what to look for. */
+const partThumb=(part:string)=>part in parts?`/guide/local-guided/jobs/parts-${part}.webp`:undefined;
+/** What leads a row: a job's drawn icon, or a wheel part's photo. */
 export function JobThumb({vehicle,task,part,size=48,badge}:{vehicle:VehicleId;part?:string;task?:string|null;size?:number;/** How the job ended, on the picture's corner. */badge?:'done'|'due'}){
   const [failed,setFailed]=useState(false);
-  const path=part?partThumb(part):jobThumb(vehicle,task);
+  const photo=part&&!failed?partThumb(part):undefined;
   const Mark=badge==='due'?PriorityHigh:Check;
   return <Box aria-hidden sx={{position:'relative',flex:'none',width:size,height:size}}>
-    {path&&!failed?<Box component="img" src={path} alt="" loading="lazy" onError={()=>setFailed(true)}
+    {photo?<Box component="img" src={photo} alt="" loading="lazy" onError={()=>setFailed(true)}
       sx={{display:'block',width:'100%',height:'100%',objectFit:'cover',borderRadius:'11px',bgcolor:'action.hover'}}/>
-      :<Box sx={{width:'100%',height:'100%',borderRadius:'11px',display:'grid',placeItems:'center',bgcolor:'action.hover',color:'text.secondary'}}><ConstructionOutlined sx={{fontSize:22}}/></Box>}
+      :part?<Box sx={{width:'100%',height:'100%',borderRadius:'11px',display:'grid',placeItems:'center',bgcolor:'action.hover',color:'text.secondary'}}><ConstructionOutlined sx={{fontSize:22}}/></Box>
+      :<JobIcon vehicle={vehicle} task={task}/>}
     {badge&&<Box sx={{position:'absolute',right:-5,bottom:-5,width:21,height:21,borderRadius:'50%',display:'grid',placeItems:'center',border:2,borderColor:'background.paper',
       bgcolor:badge==='due'?'warning.main':'primary.main',color:'background.paper'}}><Mark sx={{fontSize:13,stroke:'currentColor',strokeWidth:1.5}}/></Box>}
   </Box>;

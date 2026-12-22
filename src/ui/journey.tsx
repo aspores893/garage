@@ -265,7 +265,7 @@ function Plan({data,needs,open,seed,go,intent}:{data:Overview;needs:NeedsResult;
       {own&&<Button onClick={addOwn} sx={{mt:1,ml:-1}}>Add “{own}” as your own job</Button>}
     </>:<>
       <Stack direction="row" alignItems="center" sx={{...cardSx,pl:2,pr:2.5,mt:.5}}>
-        <ButtonBase onClick={()=>setCheckIn(true)} sx={{...linkRowSx,borderTop:0,minHeight:68,flex:1,minWidth:0}}>
+        <ButtonBase onClick={()=>setCheckIn(true)} sx={{...linkRowSx,borderTop:0,minHeight:68,py:1.25,flex:1,minWidth:0}}>
           <Box flex={1} minWidth={0}><Typography fontWeight={600}>{checkInLabel(vid,!!reading)}</Typography>
             {last&&<Typography sx={{fontSize:14,color:'text.secondary'}}>Last: {last}</Typography>}</Box>
         </ButtonBase>
