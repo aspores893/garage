@@ -77,9 +77,9 @@ test('phone oil filter choice saves to the draft and check-in reads local pixels
       const ctx=c.getContext('2d')!;ctx.fillRect(0,0,850,300);ctx.fillStyle='white';ctx.font='70px Arial';ctx.fillText('ODO 60555 miles',100,180);
       return c.toDataURL().split(',')[1];
     });
-    await page.locator('input[type=file]').first().setInputFiles({name:'demo.png',mimeType:'image/png',buffer:Buffer.from(image,'base64')});
+    await page.getByRole('dialog').locator('input[type=file]').setInputFiles({name:'demo.png',mimeType:'image/png',buffer:Buffer.from(image,'base64')});
     await expect(page.getByLabel('Odometer (mi)',{exact:true})).toHaveValue('60,555',{timeout:22000});
-    await page.locator("input[type=file]").first().setInputFiles({name:"bad.png",mimeType:"image/png",buffer:Buffer.from("synthetic unreadable image")});
+    await page.getByRole('dialog').locator('input[type=file]').setInputFiles({name:"bad.png",mimeType:"image/png",buffer:Buffer.from("synthetic unreadable image")});
     await expect(page.getByText(/Couldn’t read the odometer/)).toBeVisible();
     await page.getByLabel('Odometer (mi)',{exact:true}).fill('60556');
     await expect(page.getByLabel('Odometer (mi)',{exact:true})).toHaveValue('60,556');

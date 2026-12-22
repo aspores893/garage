@@ -347,12 +347,12 @@ export function PhotoGallery({row,existing,ready,refresh,uploads:shared,dashboar
   };
   const tile={aspectRatio:'1',borderRadius:1.5,overflow:'hidden',display:'block',width:'100%',position:'relative',bgcolor:'action.hover'} as const;
   return <Box component="section" aria-label="Service photos">
-    <Stack direction="row" alignItems="center" gap={1} flexWrap="wrap">
-      <Typography component="h2" sx={{fontSize:17,fontWeight:700,mr:'auto'}}>Photos{photos.length+dashboard.length>0&&<Box component="span" sx={{color:'text.secondary',fontWeight:600,ml:.75}}>{photos.length+dashboard.length}</Box>}</Typography>
-      <Button component="label" startIcon={<PhotoLibraryOutlined/>} sx={{minHeight:48}}>
+    <Stack direction="row" alignItems="center" columnGap={2} flexWrap="wrap">
+      <Typography component="h2" sx={{fontSize:15,fontWeight:650,color:'text.secondary',mr:'auto'}}>Photos{photos.length+dashboard.length>0&&<Box component="span" sx={{color:'text.secondary',fontWeight:600,ml:.75}}>{photos.length+dashboard.length}</Box>}</Typography>
+      <Button component="label" startIcon={<PhotoLibraryOutlined/>} sx={{minHeight:48,px:0}}>
         Add photos<CaptureInput label="Add photos to service" camera={false} multiple onFiles={files=>uploads.add(files,unassignedPhoto)}/>
       </Button>
-      {(shown.length>1||selected)&&<Button onClick={()=>setSelected(selected?null:[])}>{selected?'Cancel':'Select'}</Button>}
+      {(shown.length>1||selected)&&<Button sx={{px:0,minWidth:0}} onClick={()=>setSelected(selected?null:[])}>{selected?'Cancel':'Select'}</Button>}
     </Stack>
     {(photos.length>0||unassigned)&&<Stack direction="row" gap={1} mb={1.25} flexWrap="wrap">
       <Button aria-pressed={!unassigned} variant={unassigned?'text':'outlined'} onClick={()=>{setSelected(null);setUnassigned(false);}}>All ({photos.length})</Button>

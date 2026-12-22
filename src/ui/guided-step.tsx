@@ -17,7 +17,8 @@ import { supplyKey,supplyNames,type SupplyKey } from '../domain/supplies';
 import { lastUsed } from '../domain/stock';
 import { positionLabel } from '../domain/labels';
 import { applicablePressures } from '../domain/tire-inspection';
-import { liveStep,type journeySteps } from './journey-steps';
+import { liveStep,lowerFirst,type journeySteps } from './journey-steps';
+import { useNeeds } from './needs';
 import type { Overview } from './api';
 import { shortDate } from './history-visit';
 import { ChoiceChips,ConditionChip,NumberField,Segmented,SpecReadings,specReading } from './common';
@@ -96,7 +97,9 @@ function SavedFitment({data,keys}:{data:Overview;keys:string[]}){
 
 /** The Minder code this service answers and which of its items can be reset from the work done so far. */
 function MinderStatus({model,data}:{model:Session;data:Overview}){
-  const code=model.work.code.trim();
+  // An open visit answers the code still left, as its title does: an item another visit finished is not still to do.
+  const left=useNeeds(model.vehicleId).data?.minder?.rawCode.trim();
+  const code=model.work.code.trim()&&(model.status==='draft'&&left||model.work.code.trim());
   let items:string[]=[];
   try{items=code?parseMinder(code):[];}catch{items=[];}
   const ready=code?resettable(code,model.work.taskStates):[];
@@ -109,11 +112,14 @@ function MinderStatus({model,data}:{model:Session;data:Overview}){
   </Box>;
   const states=model.work.taskStates;
     const title=(task:string)=>model.tasks.find(row=>row.procedure.id===task)?.procedure.title??catalog.crv[task]?.title??task;
-  const describe=(item:string)=>`${item}: ${hondaCodes[item].filter(task=>!(states[task]==='done'||task==='oil'&&states['oil-filter']==='done')).map(title).join(', ')}`;
+  const describe=(item:string)=>hondaCodes[item].filter(task=>!(states[task]==='done'||task==='oil'&&states['oil-filter']==='done')).map(title).reduce<string[]>((all,name,index,names)=>
+    names.length>4&&index===3?[...all,`${names.length-3} more`]:names.length>4&&index>3?all:[...all,index?lowerFirst(name):name],[]).join(', ');
   return <Box sx={{borderLeft:3,borderColor:'primary.main',pl:1.25}}>
     <Typography variant="body2" fontWeight={700}>Minder {code}{model.work.oilLife!==null?`, oil life ${model.work.oilLife}%`:''}</Typography>
     <Typography variant="body2">{ready.length?`Ready to reset: ${ready.join(', ')}`:'Nothing ready to reset yet'}</Typography>
-    {waiting.length>0&&<Typography variant="body2" color="text.secondary">Reset each item once all its work is done. Still to do: {waiting.map(describe).join('; ')}</Typography>}
+    {waiting.length>0&&<><Typography variant="body2" color="text.secondary">Reset each item once all its work is done. Still to do:</Typography>
+      <Box component="ul" sx={{m:0,mt:.5,p:0,listStyle:'none',display:'grid',gap:.5}}>{waiting.map(item=><Typography key={item} component="li" variant="body2" color="text.secondary"
+        sx={{display:'grid',gridTemplateColumns:'1.5em 1fr'}}><Box component="span" sx={{fontWeight:700,color:'text.primary'}}>{item}</Box><span>{describe(item)}</span></Typography>)}</Box></>}
   </Box>;
 }
 

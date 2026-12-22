@@ -154,13 +154,14 @@ function TaskBar({chrome,car}:{chrome:Chrome;car?:ReactNode}){
           <Typography noWrap sx={{fontSize:16,fontWeight:630,lineHeight:1.25}}>{chrome.title}</Typography>
           <KeyboardArrowDown sx={{fontSize:17,ml:.25}}/>
         </Stack>
-        {chrome.subtitle&&<Typography sx={{fontSize:13,color:'text.secondary',lineHeight:1.3,mt:'3px',fontWeight:450}}>{chrome.subtitle}</Typography>}
+        {(chrome.subtitle||chrome.counter)&&<Typography sx={{fontSize:13,color:'text.secondary',lineHeight:1.3,mt:'3px',fontWeight:450,fontVariantNumeric:'tabular-nums'}}>{chrome.subtitle||chrome.counter}</Typography>}
       </ButtonBase>:<Box sx={{minWidth:0,flex:1,pl:chrome.back?0:1.5}}>
         <Typography component={focus?'div':'h1'} noWrap sx={{fontSize:16,fontWeight:630,lineHeight:1.25}}>{chrome.title}</Typography>
         {chrome.subtitle&&<Typography noWrap sx={{fontSize:13,color:'text.secondary',lineHeight:1.3,mt:'3px',fontWeight:450}}>{chrome.subtitle}</Typography>}
       </Box>}
-      {/* A visit's count sits under its actions (Save and quit), level with the car's state (UI council, Theo 1). */}
-      {chrome.openSteps&&chrome.counter?<Stack alignItems="flex-end" sx={{flexShrink:0,alignSelf:'stretch',justifyContent:'center'}}>
+      {/* A visit's count sits under its actions (Save and quit), level with the car's state (UI council, Theo 1). With no
+          state to show, the count takes that line under the title and the action is centered. */}
+      {chrome.openSteps&&chrome.counter&&!chrome.subtitle?<ChromeActionsSlot/>:chrome.openSteps&&chrome.counter?<Stack alignItems="flex-end" sx={{flexShrink:0,alignSelf:'stretch',justifyContent:'center'}}>
         <ChromeActionsSlot/>
         <Typography sx={{fontSize:13,fontWeight:550,color:'text.secondary',fontVariantNumeric:'tabular-nums',pr:1.5,mt:'-4px'}}>{chrome.counter}</Typography>
       </Stack>:<>

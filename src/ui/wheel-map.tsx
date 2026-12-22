@@ -83,9 +83,9 @@ export function CornerStrip({active,onPick,states,disabledCorners}:{active?:Corn
       return <ButtonBase key={corner} disabled={disabledCorners?.includes(corner)||!onPick} onClick={()=>onPick?.(corner)}
         aria-pressed={now} aria-label={`${cornerNames[corner]}, ${now?'current':state?.text??'not recorded'}`}
         sx={theme=>({...place[corner],borderRadius:'12px',px:1.5,flexDirection:'column',alignItems:'flex-start',justifyContent:'center',textAlign:'left',
-          border:now?2:1,borderColor:now?'primary.main':'divider',...(now?soft('primarySoft')(theme):{bgcolor:'background.paper'}),
+          border:1,borderColor:now?'primary.main':'divider',...now&&{boxShadow:'inset 0 0 0 1px currentColor',color:'primary.main'},...(now?soft('primarySoft')(theme):{bgcolor:'background.paper'}),
           '&.Mui-disabled':{opacity:.45}})}>
-        <Typography component="span" sx={{fontSize:14,fontWeight:650,lineHeight:1.25}}>{cornerNames[corner]}</Typography>
+        <Typography component="span" sx={{fontSize:14,fontWeight:650,lineHeight:1.25,color:'text.primary'}}>{cornerNames[corner]}</Typography>
         <Typography component="span" sx={{fontSize:12.5,lineHeight:1.25,fontWeight:now||state&&state.tone!=='muted'?700:400,
           color:now?'primary.main':state?color[state.tone]:'text.secondary'}}>{text}</Typography>
       </ButtonBase>;

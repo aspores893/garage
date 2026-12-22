@@ -99,7 +99,7 @@ function Products({name,rows,edit,close,refresh}:{name:string;rows:Entry[];edit:
     {rows.map(row=><Stack key={row.id} direction="row" gap={1.5} sx={{py:1.25,borderTop:1,borderColor:'divider'}}>
       <ProductPhoto row={row} size={64}/>
       <Box flex={1} minWidth={0} sx={{overflowWrap:'anywhere'}}>
-        <Typography sx={{fontWeight:600,lineHeight:1.3}}><ProductName row={row}/></Typography>
+        <Typography sx={{fontWeight:650,lineHeight:1.3}}><ProductName row={row}/></Typography>
         <Typography variant="body2" color="text.secondary">{[row.product?.model,row.vendor&&row.vendor+(row.sku&&row.sku!==row.product?.model?' '+row.sku:''),
           (row.quantity??1)!==1&&'×'+row.quantity].filter(Boolean).join(', ')}</Typography>
         <Stack direction="row" gap={2} alignItems="center">

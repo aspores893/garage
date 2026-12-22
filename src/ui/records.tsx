@@ -47,7 +47,7 @@ function Appearance(){
   const {mode,setMode}=useColorScheme();
   const choices=[{value:'light',label:'Light'},{value:'dark',label:'Dark'},{value:'system',label:'System'}] as const;
   return <Box>
-    <Typography component="h3" sx={{fontSize:17,fontWeight:600,mb:1}}>Appearance</Typography>
+    <Typography component="h3" sx={{fontSize:17,fontWeight:600}}>Appearance</Typography>
     <Segmented label="Appearance" value={mode??null} options={choices} set={value=>{if(value)setMode(value);}}/>
   </Box>;
 }
@@ -290,7 +290,6 @@ export function Inventory({data,refresh,pick,initialTab='inventory'}:{data:Overv
   const records=rows.filter(row=>tab==='shopping'?row.kind==='shopping':row.kind==='inventory'&&(row.state==='Tool')===(tab==='tools'));
   const addLabel=tab==='tools'?'Add tool':tab==='inventory'?'Add part':'Add item';
   return <>
-    {!current&&tab==='inventory'&&<ImportOrder complete={setImported}/>}
     <Stack gap={1.4} sx={{pb:current?2:10}}>
       {!current&&tab==='inventory'&&imported&&<Alert severity="success" onClose={()=>setImported('')}>{imported}</Alert>}
       {!current&&<>
@@ -306,7 +305,7 @@ export function Inventory({data,refresh,pick,initialTab='inventory'}:{data:Overv
       {current&&<EntryForm key={current.id} record={current} heading={adding?addLabel:undefined} sessions={data.sessions} cancel={closeEditor} done={async()=>{await updateStock();closeEditor();}}/>}
       {!current&&active&&(tab==='shopping'?(records.length?<EntryList key={tab+car} data={active} sessions={[...data.sessions,...second.data?.sessions??[]]} records={records} edit={row=>{setAdding(false);setCurrent(row);}} refresh={updateStock}/>:<Empty title="Nothing to buy"/>):
         tab==='tools'?<ToolInventory key={car} data={data} stock={records} both={car==='both'} refresh={updateStock} edit={row=>{setAdding(false);setCurrent(row);}}/>:
-        <StockList key={tab+car} rows={records} data={data} other={second.data} both={car==='both'} edit={row=>{setAdding(false);setCurrent(row);}} refresh={updateStock} empty="No parts"/>)}
+        <StockList key={tab+car} rows={records} action={<ImportOrder complete={setImported}/>} data={data} other={second.data} both={car==='both'} edit={row=>{setAdding(false);setCurrent(row);}} refresh={updateStock} empty="No parts"/>)}
     </Stack>
   </>;
 }

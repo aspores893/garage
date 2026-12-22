@@ -4,7 +4,7 @@ import { useContext,useMemo,useState,type ReactNode } from 'react';
 import { TicksContext } from './step-aids';
 import { useMutation } from '@tanstack/react-query';
 import { ChevronRight,Close,ExpandMore,MenuBookOutlined,Search,ShoppingCartOutlined } from '@mui/icons-material';
-import { Alert,Box,Button,ButtonBase,Checkbox,Collapse,IconButton,InputAdornment,Stack,Step,StepLabel,Stepper,TextField,ToggleButton,ToggleButtonGroup,Typography } from '@mui/material';
+import { Alert,Box,Button,ButtonBase,Checkbox,Collapse,IconButton,InputAdornment,Stack,Step,StepLabel,Stepper,TextField,Typography } from '@mui/material';
 import { catalog,customProcedure,multipoint,pickable } from '../content/catalog';
 import { professionalOnly,taskMode } from '../domain/execution';
 import { localDate,work,type ExecutionMode,type Procedure,type Session,type VehicleId } from '../domain/model';
@@ -15,7 +15,7 @@ import { supplyKey } from '../domain/supplies';
 import { stockPhotoUrl } from '../domain/stock';
 import { BrandTitle,brandOf,productRest } from './brand';
 import { type Overview,request } from './api';
-import { DelayedSpinner,Message,SpecReading } from './common';
+import { DelayedSpinner,Message,Segmented,SpecReading } from './common';
 import { useUndo } from './snackbar';
 import { Sheet,SheetActions } from './sheet';
 import { ChromeActions,SlotBar } from './task-page';
@@ -86,19 +86,19 @@ const jobs:Record<VehicleId,[Intent,string][]>={
 // Jobs fold (owner, 2026-12-20: "i want them collapsable"): the row ticks the job, the chevron opens its tasks.
 function JobChips({vid,state,pick,due,tasks}:{vid:VehicleId;state:(intent:Intent)=>'on'|'mixed'|'off';pick:(intent:Intent)=>void;due:(intent:Intent)=>boolean;tasks:(intent:Intent)=>ReactNode}){
   const [open,setOpen]=useState<Intent[]>([]);
-  return <Box role="group" aria-label="Quick select" sx={{mx:{xs:-2,sm:0},mt:1,borderTop:1,borderColor:'divider'}}>
+  return <Box role="group" aria-label="Quick select" sx={{mx:{xs:-2,sm:0},borderTop:1,borderColor:'divider'}}>
     {jobs[vid].map(([key,label])=>{
       const now=state(key),on=now!=='off',expanded=open.includes(key);
       return <Box key={key} sx={{borderBottom:1,borderColor:'divider'}}><Stack direction="row" alignItems="stretch">
         <ButtonBase role="checkbox" aria-checked={now==='mixed'?'mixed':on} onClick={()=>pick(key)}
-        sx={{display:'flex',flex:1,minWidth:0,justifyContent:'start',textAlign:'left',minHeight:52,pl:'4px',pr:.5,gap:.5}}>
+        sx={{display:'flex',flex:1,minWidth:0,justifyContent:'start',textAlign:'left',minHeight:52,pl:'4px',gap:.5}}>
         <Checkbox checked={now==='on'} indeterminate={now==='mixed'} tabIndex={-1} disableRipple slotProps={{input:{'aria-hidden':true}}}
           sx={{p:'11px',pointerEvents:'none',color:'text.secondary','& .MuiSvgIcon-root':{fontSize:26}}}/>
         <Typography sx={{flex:1,minWidth:0,fontWeight:on?600:400}}>{label}</Typography>
         {due(key)&&<Typography component="span" sx={{fontSize:13,fontWeight:650,color:'primary.main'}}>Due</Typography>}
       </ButtonBase>
       <IconButton aria-label={`${label} tasks`} aria-expanded={expanded} onClick={()=>setOpen(expanded?open.filter(item=>item!==key):[...open,key])}
-        sx={{width:48,borderRadius:0,mr:.5}}>
+        sx={{width:48,height:48,alignSelf:'center',mr:.5}}>
         <ExpandMore sx={{color:'text.secondary',transform:expanded?'rotate(180deg)':undefined,transition:'transform .2s'}}/>
       </IconButton></Stack>
       {expanded&&tasks(key)}</Box>;
@@ -197,7 +197,7 @@ function Plan({data,needs,open,seed,go,intent}:{data:Overview;needs:NeedsResult;
     return [...groups].sort(([a],[b])=>areaRank(a)-areaRank(b));
   };
   const labels=picked.map(key=>jobs[vid].find(([item])=>item===key)?.[1]).filter((label):label is string=>!!label);
-  const job=labels.length===1?labels[0]:labels.length===2?labels[0]+' and '+lowerFirst(labels[1]):labels.length?labels.length+' jobs':undefined;
+  const job=labels.length===1?labels[0]:labels.length===2?labels[0]+' and '+lowerFirst(labels[1]):labels.length?`${selected.size} ${selected.size===1?'job':'jobs'}`:undefined;
   const scopeItems=inScope.flatMap(row=>row.item?[row.item]:[]);
   const findings=focused?[]:needs.items.filter(item=>!item.taskId&&inBundle(item));
   // Without a current reading (or Honda Minder code) "nothing due" would be a guess.
@@ -280,11 +280,10 @@ function Plan({data,needs,open,seed,go,intent}:{data:Overview;needs:NeedsResult;
         </ButtonBase>
         <DisplayCamera onPhoto={setCheckIn}/>
       </Stack>
-      <ToggleButtonGroup exclusive fullWidth size="small" value={advanced?'advanced':'quick'} aria-label="Plan mode"
-        onChange={(_,value)=>{if(value){setAdvanced(value==='advanced');setSearching(false);}}} sx={{mt:1}}>
-        <ToggleButton value="quick">Quick</ToggleButton><ToggleButton value="advanced">Advanced</ToggleButton>
-      </ToggleButtonGroup>
-      {!advanced&&<Stack direction="row" justifyContent="flex-end" sx={{mt:1}}>{(()=>{
+      <Box sx={{mt:2}}><Segmented label="Plan mode" value={advanced?'advanced':'quick'} options={[{value:'quick',label:'Quick'},{value:'advanced',label:'Advanced'}]}
+        set={value=>{if(value){setAdvanced(value==='advanced');setSearching(false);}}}/></Box>
+      {!advanced&&<Stack direction="row" alignItems="center" justifyContent="space-between" sx={{mt:1.5}}>
+        <Typography component="h2" sx={{fontSize:20,fontWeight:700}}>Jobs</Typography>{(()=>{
         const all=jobs[vid].every(([key])=>jobState(key)==='on');
         return <Button size="small" sx={{minWidth:0,px:1,mr:-1,fontWeight:600}} onClick={()=>{
           if(all){setPicked([]);setSelected(new Set());return;}
@@ -297,8 +296,8 @@ function Plan({data,needs,open,seed,go,intent}:{data:Overview;needs:NeedsResult;
         tasks={key=><Box sx={{mt:-.75,pb:.75}} role="group" aria-label={jobs[vid].find(([item])=>item===key)?.[1]}>
           {chipIds(key).flatMap(id=>{const item=byTask.get(id);return item?[row(item,key,()=>{if(!picked.includes(key))setPicked([...picked,key]);})]:[];})}</Box>}/>}
       {advanced?<>
-      {(title||inScope.length>1)&&<Stack direction="row" alignItems="baseline" justifyContent="space-between" gap={1} sx={{mt:3,mb:.5}}>
-        {title&&<Typography component="h2" sx={{fontSize:24,fontWeight:750,letterSpacing:'-.015em',lineHeight:1.25}}>{title}</Typography>}
+      {(title||inScope.length>1)&&<Stack direction="row" alignItems="center" justifyContent="space-between" gap={1} sx={{mt:1.5}}>
+        {title&&<Typography component="h2" sx={{fontSize:20,fontWeight:700,lineHeight:1.25}}>{title}</Typography>}
         {inScope.length>1&&allToggle(inScope,'')}
       </Stack>}
       {findings.length>0&&<Box component="section" aria-label="Findings"><Typography component="h3" sx={subSx}>Findings</Typography>
@@ -307,7 +306,7 @@ function Plan({data,needs,open,seed,go,intent}:{data:Overview;needs:NeedsResult;
       <AddMore initial={empty} conditions={needs.items.some(item=>item.category==='conditional')?()=>go('Settings'):undefined}>{areas(others,true)}</AddMore>
       </>:<>
         {/* Quick: tasks outside the picked jobs (a Home shortcut, an Advanced addition). */}
-        {loose.length>0&&<Typography component="h2" sx={{fontSize:20,fontWeight:700,mt:3}}>{picked.length?'Other jobs':'Jobs'}</Typography>}
+        {loose.length>0&&<Typography component="h2" sx={{fontSize:20,fontWeight:700,mt:3}}>Other jobs</Typography>}
         {findings.length>0&&<Box component="section" aria-label="Findings"><Typography component="h3" sx={subSx}>Findings</Typography>
           {findings.map(item=><NeedLine key={item.requirementKey} item={item}/>)}</Box>}
         {areas(loose,false)}
@@ -332,7 +331,7 @@ function AreaFold({area,rows,selected,setAll,children}:{area:string;rows:Row[];s
   const count=rows.filter(item=>selected.has(item.taskId)).length;
   const all=count===rows.length;
   return <Box component="section" aria-label={area} sx={{mx:{xs:-2,sm:0}}}>
-    <Stack direction="row" alignItems="stretch" sx={{borderBottom:1,borderColor:'divider',minHeight:60,pl:'4px',pr:1.5}}>
+    <Stack direction="row" alignItems="stretch" sx={{borderBottom:1,borderColor:'divider',minHeight:60,pl:'4px',pr:2}}>
       <Checkbox checked={all} indeterminate={count>0&&!all} onChange={()=>setAll(!all)} slotProps={{input:{'aria-label':`All jobs in ${area}`}}}
         sx={{p:'11px',alignSelf:'center',color:'text.secondary','& .MuiSvgIcon-root':{fontSize:26}}}/>
       <ButtonBase aria-expanded={open} onClick={()=>setOpen(!open)} sx={{flex:1,minWidth:0,justifyContent:'start',textAlign:'left',gap:1.5,pl:'3px'}}>
@@ -342,7 +341,7 @@ function AreaFold({area,rows,selected,setAll,children}:{area:string;rows:Row[];s
             {inline(rows.map(item=>item.title))}</Typography>}
         </Box>
         <Typography component="span" sx={{fontSize:13,fontWeight:600,flexShrink:0,color:'text.secondary'}}>{count} of {rows.length}</Typography>
-        <ExpandMore sx={{fontSize:22,color:'text.secondary',flexShrink:0,transform:open?'rotate(180deg)':undefined,transition:'transform .2s'}}/>
+        <ExpandMore sx={{color:'text.secondary',flexShrink:0,transform:open?'rotate(180deg)':undefined,transition:'transform .2s'}}/>
       </ButtonBase>
     </Stack>
     <Collapse in={open} unmountOnExit><Box sx={{pl:{xs:2,sm:2}}}>{children}</Box></Collapse>
@@ -368,7 +367,7 @@ function AddMore({initial,conditions,children}:{initial:boolean;conditions?:()=>
 function PlanRow({row,checked,toggle,label,details,nested}:{row:Row;checked:boolean;toggle:()=>void;label:{text:string;warn?:boolean;tone?:'due'}|null;details:()=>void;nested?:string}){
   const id='plan-'+(nested?nested+'-':'')+row.taskId;
   // Tasks inside a quick job have no lines of their own: one line closes the whole job (owner, 2026-12-20).
-  return <Stack direction="row" alignItems="stretch" sx={{borderBottom:nested?0:1,borderColor:'divider',minHeight:nested?44:52,pl:nested?'42px':'4px',pr:1.5}}>
+  return <Stack direction="row" alignItems="stretch" sx={{borderBottom:nested?0:1,borderColor:'divider',minHeight:nested?44:52,pl:nested?'42px':'4px',pr:2}}>
     <Checkbox checked={checked} onChange={toggle} slotProps={{input:{'aria-labelledby':id}}}
       sx={{p:nested?'8px':'11px',alignSelf:'center',color:'text.secondary','& .MuiSvgIcon-root':{fontSize:nested?22:26}}}/>
     <ButtonBase onClick={details} aria-haspopup="dialog" aria-label={`${row.title} details`}
@@ -377,7 +376,7 @@ function PlanRow({row,checked,toggle,label,details,nested}:{row:Row;checked:bool
         <Typography id={id} sx={{lineHeight:1.35,fontSize:nested?15:undefined}}>{row.title}</Typography>
       </Box>
       {label&&<Typography component="span" sx={{fontSize:13,fontWeight:650,flexShrink:0,color:label.warn?'warning.main':label.tone==='due'?'primary.main':'text.secondary'}}>{label.text}</Typography>}
-      <ChevronRight sx={{fontSize:20,color:'text.secondary',flexShrink:0}}/>
+      <ChevronRight sx={{color:'text.secondary',flexShrink:0}}/>
     </ButtonBase>
   </Stack>;
 }
@@ -425,14 +424,8 @@ function TaskSheet({vid,row,close,mode,setMode,deferrals,deferred}:{vid:VehicleI
           <Box aria-hidden sx={{width:44,height:58,borderRadius:'4px',border:1,borderColor:'divider',display:'grid',placeItems:'center',flex:'none',color:'text.secondary'}}><MenuBookOutlined/></Box>
           <Box minWidth={0}><Typography fontWeight={600}>{source.name.replace(/^(Toyota|Honda) (?=Warranty|Owner)/,'')}</Typography>{source.detail&&<Typography sx={{fontSize:14,color:'text.secondary'}}>{source.detail}</Typography>}</Box>
         </Stack>)}</Box>}
-      {!row.custom&&<ToggleButtonGroup exclusive fullWidth value={mode==='record'?'record':'guided'} aria-label="How you’ll do it"
-        onChange={(_,value:ExecutionMode|null)=>value&&setMode(value)}
-        sx={theme=>({mt:2,'& .MuiToggleButton-root':{height:48,fontSize:15,fontWeight:600,color:'text.secondary',...soft('fieldLine','borderColor')(theme)},
-          '& .MuiToggleButtonGroup-firstButton':{borderRadius:'14px 0 0 14px'},'& .MuiToggleButtonGroup-lastButton':{borderRadius:'0 14px 14px 0'},
-          '& .MuiToggleButton-root.Mui-selected, & .MuiToggleButton-root.Mui-selected:hover':{color:'text.primary',fontWeight:700,...soft('primarySoft')(theme)}})}>
-        <ToggleButton value="guided">With the guide</ToggleButton>
-        <ToggleButton value="record">Without the guide</ToggleButton>
-      </ToggleButtonGroup>}
+      {!row.custom&&<Box sx={{mt:2}}><Segmented<ExecutionMode> label="How you’ll do it" value={mode==='record'?'record':'guided'}
+        options={[{value:'guided',label:'With the guide'},{value:'record',label:'Without the guide'}]} set={value=>{if(value)setMode(value);}}/></Box>}
       <Box sx={{mt:2}}>
         {procedure&&<ButtonBase onClick={()=>setGuide(procedure)} sx={linkRowSx}><Typography fontWeight={600} flex={1}>How it’s done</Typography><ChevronRight sx={{color:'text.secondary'}}/></ButtonBase>}
         {canDefer&&<ButtonBase onClick={()=>setDeferring(true)} sx={linkRowSx}><Typography fontWeight={600} flex={1}>Defer</Typography><ChevronRight sx={{color:'text.secondary'}}/></ButtonBase>}
@@ -485,9 +478,9 @@ function supplySummary(item:Material){
 function SupplyRow({item,open,jobs,got}:{item:Material;open:()=>void;jobs?:string[];got:Got}){
   const {secondary,needed,label,attention,brand}=supplySummary(item);
   // The stock line sits under the name, so the name has the row's width (owner, 2026-12-20).
-  return <Box sx={{display:'flex',alignItems:'center',borderBottom:1,borderColor:'divider',pr:{xs:1,sm:0}}}>
+  return <Box sx={{display:'flex',alignItems:'center',borderBottom:1,borderColor:'divider',pr:{xs:1,sm:'var(--row-end,0px)'}}}>
     <ButtonBase onClick={open} aria-haspopup="dialog" sx={{flex:1,minWidth:0,textAlign:'left',gap:1.5,minHeight:66,py:1.25,
-      pl:{xs:2,sm:0},justifyContent:'flex-start'}}>
+      pl:{xs:'var(--row-inset,16px)',sm:'var(--row-inset,0px)'},justifyContent:'flex-start'}}>
       {item.onShelf?<ProductPhoto row={item.onShelf} size={44}/>:<ToolThumb part/>}
       <Box flex={1} minWidth={0} sx={{overflowWrap:'anywhere'}}>
         <Typography sx={{fontWeight:600,lineHeight:1.3}}><BrandTitle brand={brand}>{item.title}</BrandTitle></Typography>
@@ -610,8 +603,9 @@ export function StepKitList({session,procedureId,data,tools,parts,refresh}:{sess
         <SupplyRow key={item.key} item={item} open={()=>select(item.key)} got={got}/>):
       [kind==='tool'?<ToolRow key={name} name={name}/>:<PartRow key={name} name={name}/>]);
   };
-  const head={fontSize:14,fontWeight:650,color:'text.secondary',pt:'14px',pb:'4px',px:2} as const;
-  return <Box sx={{mx:-2}}>
+  const head={fontSize:14,fontWeight:650,color:'text.secondary',pt:'14px',pb:'4px',px:2.5} as const;
+  // The rows' lines run the sheet's full width; their content keeps the sheet's 20 px inset.
+  return <Box sx={{mx:-2.5,'--row-inset':'20px','--row-end':'8px'}}>
     {/* The sheet's title already says Tools or Parts when the step has only one kind. */}
     {tools.length>0&&<Box component="section" aria-label="Tools">{parts.length>0&&<Typography component="h2" sx={head}>Tools</Typography>}{list(tools,'tool')}</Box>}
     {parts.length>0&&<Box component="section" aria-label="Parts">{tools.length>0&&<Typography component="h2" sx={head}>Parts</Typography>}{list(parts,'part')}</Box>}

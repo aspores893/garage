@@ -47,7 +47,7 @@ export function ProcedureDetails({item,vehicle,working=false,includeSpecs=true}:
       <Typography variant="body2" mt={.5}><strong>Watch for </strong>{guide.cues[2]}</Typography>
     </Box>}
     {!working&&<GuideManual vehicle={vehicle} item={item}/>}
-    {includeSpecs&&item.specs.map(spec=><Box key={spec.text}><Typography variant="body2">{spec.text}</Typography><Typography component="a" href={sources[spec.source].url} target="_blank" rel="noreferrer" color="primary.main" variant="caption">{spec.section}</Typography></Box>)}
+    {includeSpecs&&item.specs.map(spec=><Box key={spec.text}><Typography variant="body2">{spec.text}</Typography><Typography component="a" href={sources[spec.source].url} target="_blank" rel="noreferrer" color="primary.main" sx={{fontSize:14}}>{/^[TH]-[A-Z]/.test(spec.section)?sources[spec.source].title:spec.section}</Typography></Box>)}
     <Typography variant="body2"><strong>When to stop </strong>{item.stop}</Typography>
     {item.final!=='Record what you observed, any inaccessible areas, and the follow-up you plan.'&&<Typography variant="body2"><strong>Final check </strong>{item.final}</Typography>}
     {item.disposal!=='No consumables expected.'&&<Typography variant="body2"><strong>Disposal </strong>{item.disposal}</Typography>}
@@ -140,14 +140,14 @@ function LogWork({data,refresh,done}:{data:Overview;refresh:()=>Promise<unknown>
   </ButtonBase>;
   const chip=(icon:ReactNode,label:string,extra?:ReactNode,onClick?:()=>void)=><ButtonBase component={onClick?'button':'label'} onClick={onClick}
     {...!onClick&&{role:'presentation',tabIndex:-1}} aria-pressed={onClick?noting:undefined}
-    sx={theme=>({minHeight:44,gap:1,pl:1.5,pr:1.75,borderRadius:'22px',border:1,...soft('fieldLine','borderColor')(theme),bgcolor:'background.paper',fontSize:15,fontWeight:600,
+    sx={theme=>({minHeight:44,gap:1,pl:1.5,pr:1.75,borderRadius:'22px',border:1,...soft('fieldLine','borderColor')(theme),bgcolor:'background.paper',fontSize:15,lineHeight:1.5,fontWeight:600,
       '&:has(input:focus-visible)':{outline:'2px solid',outlineColor:'primary.main'}})}>{icon}{label}{extra}</ButtonBase>;
   return <>
     <Stack>
       {shown.map(check)}
       {picked.map(check)}
-      {!more&&<ButtonBase onClick={()=>setMore(true)} sx={{width:'100%',minHeight:52,justifyContent:'flex-start',gap:2,borderBottom:1,borderColor:'divider',color:'primary.main',fontSize:17,fontWeight:700}}>
-        <Search sx={{fontSize:26}}/><span>Other work</span>
+      {!more&&<ButtonBase onClick={()=>setMore(true)} sx={{width:'100%',minHeight:52,justifyContent:'flex-start',gap:2,borderBottom:1,borderColor:'divider',color:'primary.main',fontSize:17,fontWeight:650}}>
+        <Search sx={{fontSize:30}}/><span>Other work</span>
         {due.length>4&&<Box component="span" sx={{ml:'auto',fontSize:15,fontWeight:600,color:'text.secondary'}}>+{due.length-4} due</Box>}
       </ButtonBase>}
       {more&&<Box sx={{pt:1.5}}><TaskSearch vid={vid} label="Find other work" pick={item=>{if(!has(item.id))setTasks(current=>[...current,item]);}}/></Box>}
@@ -188,14 +188,14 @@ function LogWork({data,refresh,done}:{data:Overview;refresh:()=>Promise<unknown>
     </Button></SheetActions>
   </>;
 }
-/** A procedure as a full-screen guide on phones (UI overhaul §4.9), with an optional action such as Add to service. */
+/** A procedure as a full-screen guide on phones (UI overhaul §4.9), with an optional action such as Add to visit. */
 export function GuideDialog({vehicle,item,close,action}:{vehicle:VehicleId;item:Procedure|null;close:()=>void;action?:{label:string;run:(item:Procedure)=>void}}){
   const theme=useTheme();
   const phone=useMediaQuery(theme.breakpoints.down('sm'));
   return <Dialog open={!!item} onClose={close} fullScreen={phone} fullWidth maxWidth="sm" scroll="paper" aria-labelledby="guide-title">
     {item&&<><DialogTitle id="guide-title">{item.title}</DialogTitle>
-      <DialogContent dividers><ProcedureDetails item={item} vehicle={vehicle}/></DialogContent>
-      <DialogActions><Button onClick={close}>Close</Button>
+      <DialogContent dividers sx={{pt:1,'& > .MuiStack-root > .MuiBox-root:first-of-type':{borderTop:0}}}><ProcedureDetails item={item} vehicle={vehicle}/></DialogContent>
+      <DialogActions sx={{px:3,py:1.25}}><Button onClick={close}>Close</Button>
         {action&&<Button variant="contained" startIcon={<Add/>} onClick={()=>{action.run(item);close();}}>{action.label}</Button>}</DialogActions></>}
   </Dialog>;
 }
@@ -220,11 +220,11 @@ export function LibraryView({id,showSpecs=false,add,setup}:{id:VehicleId;showSpe
   }).sort((a,b)=>chipRank(a.category)-chipRank(b.category)||routineRank(a)-routineRank(b)||a.title.localeCompare(b.title));
   const grouped=scope==='all';
   return <>
-    <LinkRow title="Quick reference" detail="Torque, fluids and tire pressure" onClick={()=>setQuick(true)}/>
+    <LinkRow first title="Quick reference" detail="Torque, fluids and tire pressure" onClick={()=>setQuick(true)}/>
     <QuickReferenceSheet open={quick} close={()=>setQuick(false)} vehicle={id} setup={setup}/>
     <Box sx={{height:12}}/>
-    <TextField label={specs?'Search specifications':'Search guides'} value={query} onChange={e=>setQuery(e.target.value)} fullWidth
-      slotProps={{input:{startAdornment:<InputAdornment position="start"><Search/></InputAdornment>}}}/>
+    <TextField placeholder={specs?'Search specifications':'Search guides'} value={query} onChange={e=>setQuery(e.target.value)} fullWidth
+      slotProps={{htmlInput:{'aria-label':specs?'Search specifications':'Search guides',enterKeyHint:'search'},input:{startAdornment:<InputAdornment position="start"><Search/></InputAdornment>}}}/>
     <Stack direction="row" gap={1} role="group" aria-label="Category" sx={{overflowX:'auto',mx:{xs:-2,sm:0},px:{xs:2,sm:0},py:1.25,scrollbarWidth:'none',...chipFade}}>
       {libraryChips.map(([key,label])=>{const on=scope===key;return <ButtonBase key={key} aria-pressed={on} onClick={()=>setScope(key)}
         sx={theme=>({height:40,px:2,borderRadius:'20px',flex:'none',fontSize:15,fontWeight:on?650:550,border:1,
@@ -240,7 +240,7 @@ export function LibraryView({id,showSpecs=false,add,setup}:{id:VehicleId;showSpe
       </Stack>
     </Box>:<Fragment key={item.id}>
       {grouped&&item.category!==procedures[index-1]?.category&&<Typography component="h2" sx={{fontSize:14,fontWeight:700,color:'text.secondary',
-        pt:index?2.5:1,pb:1,mx:{xs:-2,sm:0},px:{xs:2,sm:0},borderBottom:1,borderColor:'divider'}}>{areaLabel[item.category]??item.category}</Typography>}
+        pt:index?2.5:1,pb:1,borderBottom:1,borderColor:'divider'}}>{areaLabel[item.category]??item.category}</Typography>}
       <ButtonBase onClick={()=>setGuide(item)} sx={{width:'100%',minHeight:56,justifyContent:'flex-start',textAlign:'left',gap:1,py:1,borderBottom:1,borderColor:'divider'}}>
         {/* The title alone: skill level and minutes repeated on every row were noise (audit 2026-12-14). */}
         <Typography sx={{flex:1,minWidth:0,fontSize:16,fontWeight:600}}>{item.title}</Typography>
@@ -250,6 +250,6 @@ export function LibraryView({id,showSpecs=false,add,setup}:{id:VehicleId;showSpe
     <Box mt={2}><Disclosure title="Manuals and service information">
       {Object.values(sources).filter(item=>id==='camry'?!/Honda/.test(item.publisher):/Honda/.test(item.publisher)).map(item=><Typography key={item.url} component="a" href={item.url} target="_blank" rel="noreferrer" color="primary.main" variant="body2" sx={{display:'flex',alignItems:'center',minHeight:48}}>{item.title}</Typography>)}
     </Disclosure></Box>
-    <GuideDialog vehicle={id} item={guide} close={()=>setGuide(null)} action={add?{label:'Add to service',run:item=>add(item.id)}:undefined}/>
+    <GuideDialog vehicle={id} item={guide} close={()=>setGuide(null)} action={add?{label:'Add to visit',run:item=>add(item.id)}:undefined}/>
   </>;
 }

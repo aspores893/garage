@@ -27,7 +27,7 @@ export function ToolThumb({photo,part=false,stockPhoto}:{photo?:ToolPhoto;part?:
   </Box>;
 }
 
-const rowSx={display:'flex',alignItems:'center',gap:1.5,width:'100%',minHeight:56,py:.75,px:{xs:2,sm:0},textAlign:'left',
+const rowSx={display:'flex',alignItems:'center',gap:1.5,width:'100%',minHeight:56,py:.75,px:{xs:'var(--row-inset,16px)',sm:'var(--row-inset,0px)'},textAlign:'left',
   borderBottom:1,borderColor:'divider',justifyContent:'flex-start'} as const;
 const headSx={fontSize:14,fontWeight:650,color:'text.secondary',pt:'14px',pb:'4px',px:{xs:2,sm:0}} as const;
 
@@ -39,12 +39,12 @@ export function ToolRow({name,label=name,brand,detail,trailing,stockPhoto,extra,
   const [open,setOpen]=useState(false);
   const photo=photoOf(name);
   return <>
-    <Box sx={{...rowSx,pr:{xs:trailing?1:2,sm:0}}}>
+    <Box sx={{...rowSx,pr:{xs:trailing?1:2,sm:'var(--row-end,0px)'}}}>
       <ButtonBase onClick={()=>openOwn?openOwn():setOpen(true)} aria-label={extra||openOwn?label:`${label}, ${photo?'see your photo':stockPhoto?'see photo':'add a photo'}`}
         sx={{display:'flex',alignItems:'center',gap:1.5,flex:1,minWidth:0,minHeight:48,justifyContent:'flex-start',textAlign:'left',borderRadius:1}}>
         <ToolThumb photo={photo} stockPhoto={stockPhoto}/>
         <Box flex={1} minWidth={0}>
-          <Typography sx={{fontSize:16,lineHeight:1.3}}><BrandTitle brand={brand}>{label}</BrandTitle></Typography>
+          <Typography sx={{fontSize:16,fontWeight:600,lineHeight:1.3}}><BrandTitle brand={brand}>{label}</BrandTitle></Typography>
           {detail&&<Typography sx={{fontSize:14,color:'text.secondary'}}>{detail}</Typography>}
         </Box>
         {!trailing&&<ChevronRight sx={{color:'text.secondary',fontSize:20}}/>}
@@ -56,7 +56,7 @@ export function ToolRow({name,label=name,brand,detail,trailing,stockPhoto,extra,
 }
 
 export function PartRow({name}:{name:string}){
-  return <Box sx={rowSx}><ToolThumb part/><Typography sx={{fontSize:16,lineHeight:1.3}}>{name}</Typography></Box>;
+  return <Box sx={rowSx}><ToolThumb part/><Typography sx={{fontSize:16,fontWeight:600,lineHeight:1.3}}>{name}</Typography></Box>;
 }
 
 /** A step's tools and parts, each on its own row under its heading. */

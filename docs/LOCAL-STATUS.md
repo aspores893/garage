@@ -2,6 +2,15 @@
 
 Resume here after a new session or context compaction: read `CLAUDE.md`, `docs/PRODUCT-DIRECTION.md`, `docs/PLANNING-CONTRACTS.md`, then this queue.
 
+## Layout polish (2026-12-22)
+
+- Owner: "go through the general layouts and fix little things like centering, wrapping". Photographed 28 screens at 390 px in light, 16 of them in dark, some at 360 and 1200 px, and fixed what was off.
+- Shared: cameras, chevrons, "Due" and counts end on one right edge; Plan and the task sheet use the same `Segmented` as Inventory and Settings; `text-wrap: pretty` / `balance` in `print.css` stops lone last words; section headings, tool and part names share one size and weight; double dividers removed.
+- Plan: "Jobs" heading beside Select none; Advanced counts the ticked jobs, matching the Prepare button. Inventory: Import order sits on the first heading's line, so the title is no longer cut. Item sheet: Remove and Edit are equal buttons. Visit bar: with no car state to show, the count sits under the title. Step: "Skip" beside the job it skips; the disabled Back is readable. Library: search placeholder, "Add to visit", source names instead of source IDs.
+- Minder status on the closing step uses the code still left (as the title does), so an item another visit finished is not listed, and long lists stop at three names and a count.
+- Deployed 2026-12-22 through the journey check (2 passed), backup garage-pre-deploy-2026-12-22T161732Z.tar.gz; garage.home.arpa health 200.
+- Checks: tsc, eslint (0 errors), 175 fast tests, copy-scan 0 to check, and the integration tests rockauto, stock, step-clip, prepare-ui, run-order, check-in-sheet, log-work, finish-cancel, service-correction, review, photo-capture, wheel-session, history-refresh, setup-links, product-ids. `stock` had been failing since b766c84 (its selector picked Home's new camera input); the selector now targets the sheet.
+
 ## Prepare (2026-12-18)
 
 - Prepare lists parts and fluids once, with shortages first, stock photos and quantities, a tool ownership column and expandable service details. Opening a row shows the assigned products and saved selection. Imported categories remain distinct from confirmed fitment. A link or note is optional in Settings and omitted from the inventory shortcut.

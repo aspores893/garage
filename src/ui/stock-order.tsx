@@ -6,7 +6,6 @@ import {request} from './api';
 import {canShareStock,rockAutoNumber,type Assignment,type Preview} from '../domain/rockauto';
 import {Message} from './common';
 import {Sheet} from './sheet';
-import {ChromeActions} from './task-page';
 
 const labels={camry:'Camry',crv:'CR-V',shared:'Both cars',unassigned:'Unassigned'};
 type Review=Preview['lines'][number]&{include:boolean};
@@ -40,7 +39,7 @@ export function ImportOrder({complete}:{complete:(message:string)=>void}){
   const pending=preview.isPending||save.isPending;
   const order=preview.data;
   return <>
-    <ChromeActions><Button onClick={()=>setOpen(true)}>Import order</Button></ChromeActions>
+    <Button onClick={()=>setOpen(true)} sx={{px:0,flex:'none'}}>Import order</Button>
     <Sheet name="rockauto" title={order?'Review stock':'Import RockAuto order'} open={open} close={()=>{if(!pending)close();}} fit
       actions={order?rows.length>0&&<Button variant="contained" disabled={!selected.length||!date||pending} onClick={()=>save.mutate()}>
         {pending?'Adding stock…':`Add ${selected.length} ${selected.length===1?'item':'items'}`}

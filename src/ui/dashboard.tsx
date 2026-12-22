@@ -123,7 +123,7 @@ function Thumbs({vid,items}:{vid:VehicleId;items:NeedItem[]}){
   const found=[...new Set(items.flatMap(item=>{const path=item.taskId?taskThumb(vid,catalog[vid][item.taskId]):undefined;return path?[path]:[];}))];
   const paths=[...found.filter(path=>path.includes('/local-video/')),...found.filter(path=>!path.includes('/local-video/'))].slice(0,4);
   if(!paths.length)return null;
-  return <Box aria-hidden sx={{display:'grid',gridTemplateColumns:'repeat(4,minmax(0,1fr))',gap:1,mt:1.75,maxWidth:300}}>
+  return <Box aria-hidden sx={{display:'grid',gridTemplateColumns:'repeat(4,minmax(0,1fr))',gap:1,mt:1.75,maxWidth:{sm:300}}}>
     {paths.map(path=><Box key={path} component="img" src={path} alt="" loading="lazy" sx={{width:'100%',aspectRatio:'1',objectFit:'cover',borderRadius:'14px',display:'block',bgcolor:'action.hover'}}/>)}
   </Box>;
 }
@@ -176,10 +176,10 @@ function ReadingLine({vid,needs,photo,open,onPhoto}:{vid:VehicleId;needs?:NeedsR
   const minderDate=code&&minder&&reading&&minder.observedOn!==reading.observedOn?`Minder ${shortDate(minder.observedOn,false)}`:'';
   return <Stack direction="row" alignItems="center" gap={1}>
     <ButtonBase onClick={open} aria-label={[reading?`${miles(reading.miles)}, ${date}`:'Add odometer reading',code&&`Minder ${code}`].filter(Boolean).join('. ')}
-      sx={{flex:1,minWidth:0,display:'flex',alignItems:'center',justifyContent:'flex-start',flexWrap:'wrap',gap:1.25,minHeight:44,textAlign:'left'}}>
+      sx={{flex:1,minWidth:0,display:'flex',alignItems:'center',justifyContent:'flex-start',flexWrap:'wrap',columnGap:1.25,rowGap:.5,minHeight:44,textAlign:'left'}}>
       {code&&<Box component="span" sx={{display:'inline-flex',alignItems:'center',gap:.75,px:1.25,height:36,borderRadius:'10px',bgcolor:'#15241e',color:'#fff',fontWeight:750,fontSize:16}}>
         <BuildRounded sx={{fontSize:18,color:'#f2b84b'}}/>{code}</Box>}
-      <Typography component="span" sx={{fontSize:17,color:reading?'text.secondary':'primary.main',fontWeight:reading?400:650}}>
+      <Typography component="span" sx={{fontSize:16,color:reading?'text.secondary':'primary.main',fontWeight:reading?400:650}}>
         {reading?`${miles(reading.miles)}, ${date}`:'Add odometer reading'}
       </Typography>
       {vid==='crv'&&!minder&&<Typography component="span" sx={{fontSize:15,color:'primary.main',fontWeight:650,width:'100%'}}>Add Minder reading</Typography>}

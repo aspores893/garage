@@ -39,7 +39,7 @@ export function Disclosure({title,count,small=false,defaultOpen=false,open:shown
   </Box>;
 }
 export function Empty({title,description,action}:{title:string;description?:string;action?:ReactNode}){
-  return <Box sx={{py:2,borderTop:1,borderColor:'divider'}}>
+  return <Box sx={{py:2}}>
     <Typography component="h2" variant="h6">{title}</Typography>
     {description&&<Typography color="text.secondary" variant="body2" mt={.5}>{description}</Typography>}{action}
   </Box>;
@@ -205,8 +205,8 @@ export function FieldLabel({children,unit,action}:{children:ReactNode;unit?:stri
 }
 
 /** A full-width row that opens something: optional thumbnail, title, detail and a chevron. */
-export function LinkRow({title,detail,thumb,onClick}:{title:string;detail?:ReactNode;thumb?:string;onClick:()=>void}){
-  return <ButtonBase onClick={onClick} sx={{width:'100%',minHeight:64,gap:1.5,justifyContent:'flex-start',textAlign:'left',borderTop:1,borderColor:'divider',mt:2,py:1}}>
+export function LinkRow({title,detail,thumb,first,onClick}:{title:string;detail?:ReactNode;thumb?:string;/** Leads the page: the line goes below. */first?:boolean;onClick:()=>void}){
+  return <ButtonBase onClick={onClick} sx={{width:'100%',minHeight:64,gap:1.5,justifyContent:'flex-start',textAlign:'left',[first?'borderBottom':'borderTop']:1,borderColor:'divider',mt:first?0:2,py:1}}>
     {thumb&&<Box component="img" src={thumb} alt="" sx={{width:56,height:56,borderRadius:'10px',objectFit:'cover',flex:'none'}}/>}
     <Box sx={{flex:1,minWidth:0}}>
       <Typography sx={{fontWeight:600,fontSize:16}}>{title}</Typography>

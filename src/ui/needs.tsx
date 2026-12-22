@@ -242,9 +242,9 @@ export function MinderMeaning({code}:{code:string}){
 }
 
 /** The dash camera beside the odometer line on Home and Plan (owner, 2026-12-21): the photo opens the check-in with the
- * mileage read from it. */
+ * mileage read from it. The negative margin puts the icon, not its 48 px target, on the page's right edge. */
 export function DisplayCamera({onPhoto}:{onPhoto:(file:File)=>void}){
-  return <IconButton component="label" role="presentation" tabIndex={-1} sx={{flex:'none',width:48,height:48,color:'primary.main',position:'relative',
+  return <IconButton component="label" role="presentation" tabIndex={-1} sx={{flex:'none',width:48,height:48,mr:'-12px',color:'primary.main',position:'relative',
     '&:has(input:focus-visible)':{outline:'2px solid',outlineColor:'primary.main'}}}>
     <PhotoCameraOutlined/>
     <CaptureInput label="Take a photo of the display" onFiles={([file])=>{if(file)onPhoto(file);}}/>

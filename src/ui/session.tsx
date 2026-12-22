@@ -358,7 +358,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
   const visit=model.tasks.length>1;
   const nextStep=steps[following];
   const nextTitle=nextStep&&(nextStep.procedure.id==='tires'&&nextStep.position!=='Vehicle'?positionLabel(nextStep.position):stepLabel(model,nextStep));
-  useChrome(preparing?{kind:'task',title:'Prepare',subtitle:profiles[model.vehicleId].short+' / '+visitName,back:backToPlan}
+  useChrome(preparing?{kind:'task',title:'Prepare',subtitle:visitName,back:backToPlan}
     :model.status==='draft'&&review?{kind:'task',title:'Review',back:showStep}
     // One name and one count for the whole visit, and the car's state under the name (UI council, Theo 1).
     :(model.status==='draft'||editing&&!review)&&!done?{kind:'focus',title:hoodStop||visit?visitName:jobLabel(current.procedure),
@@ -395,7 +395,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
         bgcolor:'#194c84',color:'#fff',...theme.applyStyles('dark',{bgcolor:'#204f86'}),
         '& > .MuiButton-root':{borderRadius:0,color:'inherit',minHeight:56,minWidth:0,lineHeight:1.2,px:1,gap:1.25,fontWeight:720},
         '& > .MuiButton-root:first-child':{fontWeight:510},
-        '& > .Mui-disabled':{opacity:.45},'& > .MuiIconButton-root':{width:'100%',height:'100%',borderRadius:0,border:0,color:'inherit',bgcolor:'transparent',
+        '&& > .Mui-disabled':{opacity:.45,color:'inherit'},'& > .MuiIconButton-root':{width:'100%',height:'100%',borderRadius:0,border:0,color:'inherit',bgcolor:'transparent',
           '&::before,&::after':{content:'""',position:'absolute',height:28,width:'1px',bgcolor:'rgba(255,255,255,.28)'},'&::before':{left:0},'&::after':{right:0}}})}>
         <Button aria-label="Previous step" disabled={!index} onClick={()=>withTransition(()=>goStep(index-1),'back')}><ArrowBack fontSize="small"/>Back</Button>
         {serviceCamera}
@@ -445,12 +445,14 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
   // The job name, screen count and inline Skip stay with the step.
   const guidedScreen=!recorded&&!spatial&&!tireCorner&&!cornerParts&&!component&&!hoodStop;
   // In a visit the step's job name leads; the bar carries the count (a single job's title is its name).
+  const skipLabel=`Skip ${lowerFirst(jobLabel(current.procedure))}`;
   const jobRow=viewOnly?null:<Stack minHeight={44} direction="row" alignItems="center" gap={1} justifyContent="space-between">
     <Typography sx={{fontSize:14,color:visit?'success.main':'text.secondary',fontWeight:visit?650:550,flex:'1 1 50%',minWidth:0}}>
       {visit?onScreen.map(jobLabel).join(' + '):null}
     </Typography>
-    {!editing&&<Button onClick={openSkip} sx={{flex:'0 1 auto',maxWidth:'50%',minHeight:44,px:0,color:'text.secondary',textDecoration:'underline',textUnderlineOffset:'3px',fontSize:14,fontWeight:550,textAlign:'right',lineHeight:1.25}}>{model.work.taskStates[current.procedure.id]==='deferred'?'Edit deferral'
-      :`Skip ${lowerFirst(jobLabel(current.procedure))}`}</Button>}
+    {/* Beside the one job it skips, "Skip" says enough; a shared screen names the job. */}
+    {!editing&&<Button onClick={openSkip} aria-label={model.work.taskStates[current.procedure.id]==='deferred'?undefined:skipLabel} sx={{flex:'0 1 auto',maxWidth:'50%',minHeight:44,px:0,justifyContent:'flex-end',color:'text.secondary',textDecoration:'underline',textUnderlineOffset:'3px',fontSize:14,fontWeight:550,textAlign:'right',lineHeight:1.25}}>{model.work.taskStates[current.procedure.id]==='deferred'?'Edit deferral'
+      :onScreen.length===1&&visit?'Skip':skipLabel}</Button>}
   </Stack>;
   // Save status speaks only when something is wrong; screen readers still hear "Saved".
   // Offline saves retry by themselves; the owner only hears about it when finishing needs the server.

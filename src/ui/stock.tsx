@@ -1,7 +1,7 @@
 'use client';
 import { ProductDocuments } from './documents';
 import { BrandTitle,brandOf,modelRest,ProductLine } from './brand';
-import {useRef,useState} from 'react';
+import {useRef,useState,type ReactNode} from 'react';
 import {useMutation} from '@tanstack/react-query';
 import {Box,Button,ButtonBase,LinearProgress,ListSubheader,MenuItem,Stack,Typography} from '@mui/material';
 import {BuildOutlined,Inventory2Outlined,PhotoCameraOutlined,WaterDropOutlined} from '@mui/icons-material';
@@ -11,7 +11,7 @@ import {measure,productLine,remaining,sharedStock,stockPhotoUrl,stockType} from 
 import {applicableSupply,fluidNames,partNames,supplyNames,type SupplyKey} from '../domain/supplies';
 import {request,type Overview} from './api';
 import {Confirm,Empty,Message} from './common';
-import {Sheet} from './sheet';
+import {Sheet,SheetActions} from './sheet';
 
 /** An inventory item's car: one car, both cars (fluids, supplies, tools) or not set yet (an imported order line). */
 export type StockCar=VehicleId|'shared'|'unassigned';
@@ -51,19 +51,23 @@ function Quantity({row}:{row:Entry}){
     {percent!==undefined&&<LinearProgress variant="determinate" value={percent} sx={{height:5,mt:.5,borderRadius:1}}/>}
   </Box>;
 }
-type Props={data:Overview;other?:Overview;rows:Entry[];both:boolean;refresh:()=>Promise<unknown>;edit?:(row:Entry)=>void;empty?:string};
+type Props={data:Overview;other?:Overview;rows:Entry[];both:boolean;refresh:()=>Promise<unknown>;edit?:(row:Entry)=>void;empty?:string;/** On the first heading's line. */action?:ReactNode};
 export function StockList(props:Props){
   const {rows,both}=props;
   const toolsOnly=!props.edit;
   const [selected,select]=useState<Entry|null>(null);
-  if(!rows.length)return <Empty title={props.empty??'No items'}/>;
+  if(!rows.length)return <Empty title={props.empty??'No items'} action={props.action}/>;
+  const groupOf=(row:Entry)=>['Fluid','Part','Consumable','Tool'].includes(row.state)?row.state:'Other';
+  const groups=(['Fluid','Part','Consumable','Tool','Other'] as const).filter(group=>rows.some(row=>groupOf(row)===group));
+  const first=groups[0];
   return <Box>
-    {(['Fluid','Part','Consumable','Tool','Other'] as const).map(group=>{
-      const items=rows.filter(row=>(['Fluid','Part','Consumable','Tool'].includes(row.state)?row.state:'Other')===group)
+    {groups.map(group=>{
+      const items=rows.filter(row=>groupOf(row)===group)
         .sort((a,b)=>a.title.localeCompare(b.title)||a.vehicleId.localeCompare(b.vehicleId));
-      if(!items.length)return null;
       return <Box key={group} mb={2}>
-        {group!=='Tool'&&<Typography component="h2" fontSize={15} fontWeight={650} color="text.secondary">{groupNames[group]}</Typography>}
+        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{minHeight:props.action&&group===first?48:36}}>
+          <Typography component="h2" fontSize={14} fontWeight={650} color="text.secondary">{groupNames[group]}</Typography>{group===first&&props.action}
+        </Stack>
         {items.map(row=><ButtonBase key={row.id} component={toolsOnly?'div':'button'} disabled={toolsOnly} onClick={()=>select(row)} sx={{display:'flex',width:'100%',gap:1.5,py:1.4,textAlign:'left',borderBottom:1,borderColor:'divider'}}>
           <ProductPhoto row={row}/>
           <Box sx={{flex:1,minWidth:0,overflowWrap:'anywhere'}}>
@@ -94,7 +98,7 @@ export function ProductPhotoButton({row,refresh}:{row:Entry;refresh:()=>Promise<
   },onSuccess:refresh});
   return <Box>
     <input ref={input} type="file" accept="image/*" hidden onChange={event=>{const file=event.target.files?.[0];event.target.value='';if(file)upload.mutate(file);}}/>
-    <Button startIcon={<PhotoCameraOutlined/>} disabled={upload.isPending} onClick={()=>input.current?.click()} sx={{px:0}}>
+    <Button startIcon={<PhotoCameraOutlined/>} disabled={upload.isPending} onClick={()=>input.current?.click()} sx={{px:0,'& .MuiButton-startIcon':{ml:0}}}>
       {upload.isPending?'Saving photo…':stockPhotoUrl(row)?'Replace photo':'Add photo'}
     </Button>
     <Message error={upload.error}/>
@@ -131,13 +135,15 @@ function StockDetail({row,refresh,edit,close}:Props&{row:Entry;close:()=>void}){
   return <Stack gap={1.75} py={1}>
     <ProductSummary row={row}/>
     {row.product?.bought&&detailLine('Bought',String(row.product.bought))}
-    <ProductPhotoButton row={row} refresh={refresh}/>
-    {row.link&&<Button href={row.link} target="_blank" rel="noreferrer" sx={{alignSelf:'start',px:0}}>Product page</Button>}
-    {row.notes&&<Typography variant="body2" sx={{whiteSpace:'pre-wrap'}}>{row.notes}</Typography>}
-    <Stack direction="row" gap={1}>
-      <Button onClick={()=>{close();edit?.(row);window.scrollTo(0,0);}}>Edit</Button>
-      <Button sx={{ml:'auto'}} color="error" onClick={()=>setRemoving(true)}>Remove</Button>
+    <Stack direction="row" alignItems="center" justifyContent="space-between" flexWrap="wrap" columnGap={2}>
+      <ProductPhotoButton row={row} refresh={refresh}/>
+      {row.link&&<Button href={row.link} target="_blank" rel="noreferrer" sx={{px:0}}>Product page</Button>}
     </Stack>
+    {row.notes&&<Typography variant="body2" sx={{whiteSpace:'pre-wrap'}}>{row.notes}</Typography>}
+    <SheetActions>
+      <Button color="error" onClick={()=>setRemoving(true)}>Remove</Button>
+      <Button onClick={()=>{close();edit?.(row);window.scrollTo(0,0);}}>Edit</Button>
+    </SheetActions>
     <Confirm open={removing} close={()=>setRemoving(false)} title={'Remove '+row.title+'?'} text="This item will be removed from inventory. This cannot be undone."
       action="Remove" dismiss="Keep" busy={remove.isPending} error={remove.error} confirm={()=>remove.mutate()}/>
   </Stack>;

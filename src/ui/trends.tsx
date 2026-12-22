@@ -27,7 +27,7 @@ export function Trends({data}:{data:Overview}){
   const odometerRows=key==='odo'?data.entries.flatMap(row=>row.kind==='odometer'&&row.odometer!==null?[{id:row.id,date:row.date,miles:row.odometer,value:row.odometer}]:[]):[];
   const rows=[...serviceRows,...odometerRows].sort((a,b)=>a.date.localeCompare(b.date)).slice(-12);
   const max=Math.max(1,...rows.map(row=>row.value));
-  return <Box sx={{mt:1}}><Disclosure title="Trends"><Stack gap={1.4} sx={{pb:.5}}>
+  return <Box sx={{mt:'calc(-11.2px - 1px)'}}><Disclosure title="Trends"><Stack gap={1.4} sx={{pb:.5}}>
       <Stack direction={{xs:'column',sm:'row'}} gap={1.2}>
         <TextField select label="Measurement" value={key} onChange={e=>setKey(e.target.value as typeof key)} sx={{minWidth:220}}>
           {Object.entries(choices).map(([id,value])=><MenuItem key={id} value={id}>{value.title}</MenuItem>)}

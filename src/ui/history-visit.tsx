@@ -273,11 +273,11 @@ function Visit({data,refresh,details,close,imported,reload,editRecord}:{data:Ove
     {!!checked.length&&<Box component="section" aria-labelledby="visit-checked">
       <Stack direction="row" alignItems="baseline" justifyContent="space-between" gap={1} mb={.5}>
         <Typography id="visit-checked" component="h2" sx={{fontSize:15,fontWeight:650,color:'text.secondary'}}>Checked</Typography>
-        <Typography variant="caption" color="text.secondary">Results not recorded</Typography>
+        <Typography sx={{fontSize:14}} color="text.secondary">Results not recorded</Typography>
       </Stack>
       <ItemList items={checked}/>
     </Box>}
-    {row.work.notes&&open!=='note'&&<Box><Typography variant="overline" color="text.secondary">Notes</Typography>
+    {row.work.notes&&open!=='note'&&<Box><Typography component="h2" sx={{fontSize:15,fontWeight:650,color:'text.secondary',mb:.5}}>Notes</Typography>
       <Typography sx={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{row.work.notes}</Typography></Box>}
     <UsedStock session={row}/>
     <PhotoGallery row={row} existing={photos} ready={async()=>true} refresh={reload} dashboard={dashboardFor(data,row)}/>
