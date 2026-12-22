@@ -1,4 +1,5 @@
 'use client';
+import {jobLabel} from '../domain/job-names';
 import { ProductDocuments } from './documents';
 import { useState,useEffect,useRef,type ReactNode } from 'react';
 import {carOptions,genericTypes,StockList,stockCar,typeOptions,typeValue,type StockCar,type StockTypeValue} from './stock';
@@ -197,7 +198,7 @@ function EntryForm({record,cancel,done,sessions=[],resolving=false,heading}:{rec
     {input.kind==='issue'&&input.state==='Resolved'&&<Stack direction={{xs:'column',sm:'row'}} gap={1.3}>
       <TextField type="date" label="Date resolved" value={input.resolvedOn||localDate()} onChange={e=>field('resolvedOn',e.target.value)} slotProps={{inputLabel:{shrink:true}}}/>
       <TextField select label="Service that fixed it (optional)" value={input.resolutionSessionId??''} onChange={e=>field('resolutionSessionId',e.target.value||undefined)} sx={{flex:1}}>
-        <MenuItem value="">No service selected</MenuItem>{sessions.filter(row=>row.status==='finished').map(row=><MenuItem key={row.id} value={row.id}>{row.work.date} / {row.tasks.map(task=>task.procedure.title).join(', ')}</MenuItem>)}
+        <MenuItem value="">No service selected</MenuItem>{sessions.filter(row=>row.status==='finished').map(row=><MenuItem key={row.id} value={row.id}>{row.work.date} / {row.tasks.map(task=>jobLabel(task.procedure)).join(', ')}</MenuItem>)}
       </TextField>
     </Stack>}
     {stock&&<>
@@ -323,7 +324,7 @@ export function HistoryView({data,open,refresh,initialFilter='service',initialHi
   const search=query.trim().toLowerCase();
   const matches=(...text:(string|null|undefined)[])=>!search||text.join(' ').toLowerCase().includes(search);
   const sessions=data.sessions.filter(row=>row.status==='finished'&&matches(row.work.date,row.work.code,row.work.notes,row.work.performedBy,row.work.provider,...Object.values(row.work.taskProviders??{}),
-    visitSummary(row),...row.tasks.map(task=>task.procedure.title),...(row.work.provenance?.items.map(item=>item.text)??[])))
+    visitSummary(row),...row.tasks.flatMap(task=>[jobLabel(task.procedure),task.procedure.title]),...(row.work.provenance?.items.map(item=>item.text)??[])))
     .sort((a,b)=>b.work.date.localeCompare(a.work.date)||b.updatedAt.localeCompare(a.updatedAt));
   const administrative=data.imports.filter(row=>row.kind==='administrative'&&matches(row.eventDate,row.provider,...row.descriptions))
     .sort((a,b)=>b.eventDate.localeCompare(a.eventDate));

@@ -1,3 +1,4 @@
+import {jobLabel,lowerFirst} from '../domain/job-names';
 import {stockKey,stockName} from '../domain/stock';
 import {supplyType} from '../domain/supplies';
 import {jobSupplies} from '../domain/preparation';
@@ -48,7 +49,7 @@ export async function getOverview(id:VehicleId){
     getSetup(id),
   ]);
   return {vehicle:car.data,sessions:rows.filter(row=>!row.work.removedAt).map(row=>session.parse(row)),
-    removedServices:rows.filter(row=>row.work.removedAt).map(({id,revision,work,tasks})=>({id,revision,date:work.date,title:tasks.map(t=>t.procedure.title).join(', ')})), entries:records.map(row=>entry.parse(row.data)),wheelDemo:wheelDemoEnabled(),...configuration,
+    removedServices:rows.filter(row=>row.work.removedAt).map(({id,revision,work,tasks})=>({id,revision,date:work.date,title:tasks.map(t=>jobLabel(t.procedure)).join(', ')})), entries:records.map(row=>entry.parse(row.data)),wheelDemo:wheelDemoEnabled(),...configuration,
     ...await planningOverview(id)};
 }
 export async function getFleet(){
@@ -157,7 +158,7 @@ export async function createSession(id:string,vehicleId:VehicleId,tasks:z.infer<
 }
 function requireRecordFields(procedure:Procedure,work:Work){
   const missing=missingRecordFields(procedure,work);
-  if(missing.length)throw new RequestError(`${procedure.title}: enter ${missing.map(field=>field.label).join(', ')}.`);
+  if(missing.length)throw new RequestError(`${jobLabel(procedure)}: enter ${missing.map(field=>field.label).join(', ')}.`);
 }
 function validateWork(existing:Session,work:Work){
   if(existing.vehicleId==='camry' && work.code)throw new RequestError('Maintenance Minder codes apply only to the Honda.');
@@ -184,7 +185,7 @@ function validateWork(existing:Session,work:Work){
     if(!procedure)throw new RequestError('Unknown task.');
     for(const [fieldId,value] of Object.entries(values)){
       const field=procedure.record?.find(row=>row.id===fieldId);
-      if(!field)throw new RequestError(`This value does not belong to ${procedure.title}.`);
+      if(!field)throw new RequestError(`This value does not belong to ${lowerFirst(jobLabel(procedure))}.`);
       const error=recordValueError(field,value);
       if(error)throw new RequestError(error);
     }
@@ -384,7 +385,7 @@ export async function saveSession(id:string,vehicleId:VehicleId,revision:number,
       const state=work.taskStates[procedure.id];
       if(state!=='done'&&state!=='skipped')continue;
       if(!needsStepResults(task,work)){
-        if(state==='skipped')throw new RequestError(`Mark ${procedure.title} done or deferred.`);
+        if(state==='skipped')throw new RequestError(`Mark ${lowerFirst(jobLabel(procedure))} done or deferred.`);
         requireRecordFields(procedure,work);
         continue;
       }
@@ -394,10 +395,10 @@ export async function saveSession(id:string,vehicleId:VehicleId,revision:number,
         if(state==='done'&&procedure.id==='rotate'&&work.rotation&&rotationComplete(work.rotation)&&
           !results.some(({step})=>step.measures.some(metric=>metric.required)))continue;
         if(state==='done'&&markableDone(procedure)){partlyGuided.add(procedure.id);requireRecordFields(procedure,work);continue;}
-        throw new RequestError(`Complete the required steps of ${procedure.title} first.`);
+        throw new RequestError(`Complete the required steps of ${lowerFirst(jobLabel(procedure))} first.`);
       }
       const incomplete=results.some(({step,result})=>result&&incompleteInspection(step,result));
-      if(state==='done'&&procedure.action==='inspect'&&incomplete)throw new RequestError(`For ${procedure.title}, record each position or mark the ones you couldn’t reach as not inspected.`);
+      if(state==='done'&&procedure.action==='inspect'&&incomplete)throw new RequestError(`For ${lowerFirst(jobLabel(procedure))}, record each position or mark the ones you couldn’t reach as not inspected.`);
       if(state==='skipped'&&(procedure.action!=='inspect'||!incomplete))throw new RequestError('To skip this, mark at least one position as not inspected or not applicable. To do it later, use Defer.');
     }
     if(finish||current.status==='finished')work={...withScheduledReset(vehicleId,work),taskEvidence:evidenceFor(current,work,partlyGuided)};

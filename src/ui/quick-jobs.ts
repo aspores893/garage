@@ -24,8 +24,8 @@ export function seedFor(intent:Intent,vid:VehicleId,items:NeedItem[]):Seed|null{
 }
 /** Quick select (owner, 2026-12-20: "sets of common jobs … pick multiple, which quickly builds your job"). */
 export const quickJobs:Record<VehicleId,[Intent,string][]>={
-  camry:[['oil','Oil change'],['rotate','Rotate tires'],['filters','Air filters'],['wheel-area','Inspect wheel area'],['coolant','Coolant change'],['task:transaxle','Transaxle fluid change'],['task:brake-fluid','Brake fluid change']],
-  crv:[['oil','Oil change'],['rotate','Rotate tires'],['filters','Air filters'],['wheel-area','Inspect wheel area'],['task:cvt','CVT fluid change'],['task:diff','Rear differential fluid change'],['task:coolant-drain-fill','Coolant change'],['task:brake-fluid','Brake fluid change']],
+  camry:[['oil','Oil change'],['rotate','Tire rotation'],['filters','Air filter change'],['wheel-area','Wheel area check'],['coolant','Coolant change'],['task:transaxle','Transaxle fluid change'],['task:brake-fluid','Brake fluid change']],
+  crv:[['oil','Oil change'],['rotate','Tire rotation'],['filters','Air filter change'],['wheel-area','Wheel area check'],['task:cvt','CVT fluid change'],['task:diff','Rear differential fluid change'],['task:coolant-drain-fill','Coolant change'],['task:brake-fluid','Brake fluid change']],
 };
 /** The last row: due checks no quick job covers. */
 export type QuickKey=Intent|'checks';

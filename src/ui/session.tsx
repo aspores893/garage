@@ -1,4 +1,5 @@
 'use client';
+import {jobLabel,lowerFirst} from '../domain/job-names';
 import {ServiceStock} from './service-stock';
 import { useEffect,useRef,useState,type ReactNode } from 'react';
 import { TicksContext,type Ticks } from './step-aids';
@@ -15,7 +16,7 @@ import { correctObservation,observationStep,recordStep,withTaskState } from '../
 import { recordValueError } from '../domain/execution';
 import { supplyNames,type SupplyKey } from '../domain/supplies';
 import { lastUsed } from '../domain/stock';
-import { carStateText,draftTitle,isCamryCoolantChange,journeySteps,modeOf,jobProgress,jobLabel,lowerFirst,phaseNames,runStepLabel,resumeJob,screenJobs,nextServiceStep,screenSaved,screenSubSteps } from './journey-steps';
+import {carStateText,draftTitle,isCamryCoolantChange,journeySteps,modeOf,jobProgress,phaseNames,runStepLabel,resumeJob,screenJobs,nextServiceStep,screenSaved,screenSubSteps} from './journey-steps';
 import type { RunPhase } from '../domain/run-order';
 import { PrepareView,type Seed } from './journey';
 import { FinishedVisit } from './finished-visit';
@@ -542,7 +543,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
       {preview&&!editing&&<Panel><Stack className="print-preview" gap={1.2}><Typography variant="h5" component="h2">Service summary</Typography>
         <Typography>{profiles[model.vehicleId].name}, {recordMeta(model)}</Typography>
         {model.status==='draft'&&<Typography fontWeight={700}>In progress</Typography>}
-        {model.tasks.filter(({procedure})=>procedure.action!=='inspect'||model.work.taskStates[procedure.id]==='deferred').map(({procedure})=><Box key={procedure.id}><Typography>{procedure.title} / {model.work.jobDecisions?.[procedure.id]?decisionLabels[model.work.jobDecisions[procedure.id]]:workStatus[model.work.taskStates[procedure.id]??'pending']}</Typography>{model.work.reasons[procedure.id]&&<Typography variant="body2">{model.work.reasons[procedure.id]}</Typography>}
+        {model.tasks.filter(({procedure})=>procedure.action!=='inspect'||model.work.taskStates[procedure.id]==='deferred').map(({procedure})=><Box key={procedure.id}><Typography>{jobLabel(procedure)} / {model.work.jobDecisions?.[procedure.id]?decisionLabels[model.work.jobDecisions[procedure.id]]:workStatus[model.work.taskStates[procedure.id]??'pending']}</Typography>{model.work.reasons[procedure.id]&&<Typography variant="body2">{model.work.reasons[procedure.id]}</Typography>}
           {model.work.taskStates[procedure.id]==='done'&&taskValues(model,{procedure,reason:'',milestone:null})&&<Typography variant="body2">{taskValues(model,{procedure,reason:'',milestone:null})}</Typography>}</Box>)}
         {rotation&&route&&<Box>{corners.map(c=><Typography key={c} variant="body2">{cornerNames[c]} to {cornerNames[route[c]]} / {['On car','Removed','Moved','Installed','Torqued'][rotation.stages[c]]}</Typography>)}</Box>}
         {readings.map((row,i)=><Box key={i}><Typography fontWeight={700}>{[row.label,positionLabel(row.position),row.statusLabel??conditions[row.result.status].label].filter(Boolean).join(' / ')}</Typography><Typography variant="body2">{[...(detailed?row.readings:[]),row.result.notes,row.result.followUp].filter(Boolean).join(' / ')}</Typography></Box>)}
@@ -665,7 +666,7 @@ function StepSheet({open,model,steps,currentIndex,close,pick,review,editing}:{op
   const jobNames=(index:number)=>{
     const row=steps[index];
     const ids=[...new Set([row.procedure.id,...(row.covers??[]).map(item=>item.procedure.id)])];
-    return ids.map(id=>model.tasks.find(task=>task.procedure.id===id)?.procedure.title).filter(Boolean).join(', ');
+    return model.tasks.filter(task=>ids.includes(task.procedure.id)).map(task=>jobLabel(task.procedure)).join(', ');
   };
   const phased=!organized&&steps.some(row=>row.phase);
   const byPhase=phased?(['before','raised','after'] as const).map(phase=>{
@@ -692,7 +693,7 @@ function StepSheet({open,model,steps,currentIndex,close,pick,review,editing}:{op
         sx={theme=>({width:'100%',minHeight:48,justifyContent:'flex-start',textAlign:'left',gap:1.75,fontSize:16,color:here?'text.primary':'text.secondary',fontWeight:here?700:550,
           ...here&&{mx:-2.5,px:2.5,width:'calc(100% + 40px)',...soft('primarySoft')(theme)}})}>
         <TickIcon state={done&&!here?'on':'off'} aria-label={done&&!here?'Saved':undefined} sx={{color:done||here?'primary.main':'text.secondary'}}/>
-        <Box component="span" sx={{display:'flex',flexDirection:'column',py:.5}}><span>{first.procedure.title}</span>
+        <Box component="span" sx={{display:'flex',flexDirection:'column',py:.5}}><span>{jobLabel(first.procedure)}</span>
           {detail&&<Box component="span" sx={{fontSize:13,fontWeight:400}}>{detail}</Box>}</Box>
       </ButtonBase>
     </Box>;
@@ -721,7 +722,7 @@ function StepSheet({open,model,steps,currentIndex,close,pick,review,editing}:{op
         const remaining=entries.filter(entry=>!grouped.some(group=>group.entries.includes(entry)));
         const groups=remaining.length?[...grouped,{title:'',entries:remaining}]:grouped;
         return <Box key={procedure.id}>
-          {model.tasks.length>1&&<Typography component="h3" sx={{fontSize:16,fontWeight:700,pt:1.5}}>{procedure.title}</Typography>}
+          {model.tasks.length>1&&<Typography component="h3" sx={{fontSize:16,fontWeight:700,pt:1.5}}>{jobLabel(procedure)}</Typography>}
           {groups.map(group=><Box key={group.title}>
             {group.title&&heading(group.title)}
             <Box component="ol" sx={{m:0,p:0,listStyle:'none'}}>
@@ -836,7 +837,7 @@ function RecordedTask({model,data,current,mode,viewOnly,editing,photos,flush,ref
     return {...work,taskProviders:name?{...others,[procedure.id]:name}:others};
   });
   return <Stack gap={1.75} sx={{pt:1.5}} data-position={position}>
-    <Typography component="h1" ref={heading} tabIndex={-1} sx={{fontSize:26,fontWeight:750,letterSpacing:'-.02em',lineHeight:1.15,scrollMarginTop:90,outline:'none'}}>{procedure.title}</Typography>
+    <Typography component="h1" ref={heading} tabIndex={-1} sx={{fontSize:26,fontWeight:750,letterSpacing:'-.02em',lineHeight:1.15,scrollMarginTop:90,outline:'none'}}>{jobLabel(procedure)}</Typography>
     {rotation?(model.status==='draft'&&<RotationWorkspace session={model} data={data} embedded/>):
       <>
         {shopList.length>0&&<Box>

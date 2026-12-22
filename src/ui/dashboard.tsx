@@ -1,6 +1,7 @@
 'use client';
 // Garage home (round 4 frame C1): one feed per car. Now (the due work or the paused job), coming up, then done; the done
 // list is the history, one tap from each visit. The car name in the bar switches cars; search opens the guides; Log work heads the done list.
+import {lowerFirst} from '../domain/job-names';
 import {useState} from 'react';
 import {useQuery} from '@tanstack/react-query';
 import {Add,BuildRounded,ChevronRight,ExpandMore,Search} from '@mui/icons-material';
@@ -14,7 +15,7 @@ import {request,type Overview} from './api';
 import {CancelJob} from './cancel-job';
 import {Loading} from './loading';
 import {opensAsVisit,shortDate,VisitRow} from './history-visit';
-import {carStateText,draftTitle,journeySteps,lowerFirst,runStepLabel} from './journey-steps';
+import {carStateText,draftTitle,journeySteps,runStepLabel} from './journey-steps';
 import {quickRows,type QuickRow} from './quick-jobs';
 import {cardSx,Group,JobThumb,jobThumb,rowLine,thumbInset} from './group';
 import {LogWorkSheet} from './planner';

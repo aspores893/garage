@@ -2,6 +2,13 @@
 
 Resume here after a new session or context compaction: read `CLAUDE.md`, `docs/PRODUCT-DIRECTION.md`, `docs/PLANNING-CONTRACTS.md`, then this queue.
 
+## One name per job, and one tap for the rest in Review (2026-12-22)
+
+- Owner: "yes for the first two" of the choices left from the critiques.
+- **Names:** `src/domain/job-names.ts` holds the one name of every job, as short as the guides already had it: "Oil change", "Tire rotation", and "… check" for work that only looks or measures. The catalog takes its titles from it, so Home, Plan, Library, Prepare, the guides, Review, History, the PDF and the CSV agree. Screens name the jobs of saved visits by id, so old records read the same; their stored titles are unchanged. The owner's own work and unmapped imported lines keep their wording. History's past-tense lines ("Tires rotated") and the PDF's part names went. The Camry's two coolant loops are "Engine coolant change" and "Inverter coolant change", together "Coolant change".
+- **Review:** "Keep the rest due" beside "19 to review" settles every job without an outcome that isn't finished: Incomplete when some of it is recorded, else Deferred. Finished jobs still wait for their review. "Undo" takes its place. Measurements stay (`keepRestDue`, `undoRestDue` in `src/domain/job-decisions.ts`).
+- Checks: types and lint clean, 184 fast tests (`tests/job-names.test.ts` is new), copy scan, all 21 integration files; the screens at 390 px light, the button and its Undo on a 19-job dev visit, and a PDF. The browser specs (`tests/*.spec.ts`) were updated for the new names; of those only the journey was run. Journey passed for both cars; deployed, backup `garage-pre-deploy-2026-12-22T213010Z.tar.gz`; production checked read-only (Home for both cars, Plan, History, a visit).
+
 ## Two critiques, and the fixes (2026-12-22)
 
 - Owner: "spawn an agent or two to challenge you", then "fix all of that". One agent critiqued 27 screenshots cold, one compared the app with new examples (notes in the scratchpad only). Claims were checked before acting: the "missing" part photos in Prepare were a screenshot artifact (they load on scroll).
@@ -10,7 +17,7 @@ Resume here after a new session or context compaction: read `CLAUDE.md`, `docs/P
 - **Wheel screen:** each part row has a picture (`parts` in `src/content/job-thumbs.json`); where the part is moved into the opened row. The ball joint has no photo that shows it, so it gets a plain tile, and the Camry's ball joint job picture (an axle) is gone.
 - **Step photos:** frame at most 4:3 tall, no blurred bands; taller photos show whole inside it. Every slide in a gallery still has the same height.
 - **Review:** no pictures; a tick circle, the outcome and "19 to review". **Visit page:** deferred work is under "Still due", not "Checked". The belt photo's caption says which belt is damaged.
-- Not done, for the owner to choose: the next screen's name on the step button, plain checklist rows instead of the five tints, one tap to keep all unreviewed jobs due, one name per job everywhere ("Oil change" and "Change oil and filter").
+- Not done, for the owner to choose: the next screen's name on the step button, plain checklist rows instead of the five tints. The other two were built, see above.
 - Checks: types and lint clean, 180 fast tests, copy scan, `integrate-guided --check`; 21 integration files (`photo-capture` failed once beside the other lane, waiting for a button, and passed 4 of 4 alone); captures at 390 px light and dark and 360 px light without sideways overflow. Not checked on a real iPhone. Journey passed for both cars; deployed, backup `garage-pre-deploy-2026-12-22T210330Z.tar.gz`; production checked read-only (health, Home for both cars, Plan, a part picture).
 
 ## Appearance: pictures, cards and small moments (2026-12-22)

@@ -1,5 +1,6 @@
 'use client';
 // The central journey: Plan -> Prepare -> Do -> Done (docs/PLANNING-CONTRACTS.md §4, docs/PRODUCT-DIRECTION.md).
+import {jobLabel,lowerFirst} from '../domain/job-names';
 import { useContext,useMemo,useState,type ReactNode } from 'react';
 import { TicksContext } from './step-aids';
 import { useMutation } from '@tanstack/react-query';
@@ -34,7 +35,7 @@ import { PartRow,ToolRow,ToolThumb } from './tools';
 import { useToolOwnership,type Ownership } from './tool-list';
 import { SourceRow } from './manual-page';
 import {SetupHint} from './setup-hint';
-import { camryCoolantTitle,isCamryCoolantChange,jobLabel,jobName,lowerFirst,startLabel } from './journey-steps';
+import {camryCoolantTitle,isCamryCoolantChange,jobName,startLabel} from './journey-steps';
 import type { Intent } from './dashboard';
 
 // ------------------------------------------------------------------ stepper
@@ -677,7 +678,7 @@ export function PrepareView({session,data,start,refresh,busy}:{session:Session;d
       <Typography component="h2" sx={prepSub}>Shop</Typography>
       {shop.map(task=>{
         const ask=recordChecklist(task.procedure);
-        return <Box key={task.procedure.id} sx={{px:2,py:1.25,borderBottom:1,borderColor:'divider'}}><Typography>{task.procedure.title}</Typography>
+        return <Box key={task.procedure.id} sx={{px:2,py:1.25,borderBottom:1,borderColor:'divider'}}><Typography>{jobLabel(task.procedure)}</Typography>
           {ask.length>0&&<Typography sx={{fontSize:13,color:'text.secondary'}}>Ask the shop for {inline(ask).replace(/^[A-Z](?![A-Z0-9])/,letter=>letter.toLowerCase())}</Typography>}</Box>;
       })}
     </Box>}
@@ -691,7 +692,7 @@ export function PrepareView({session,data,start,refresh,busy}:{session:Session;d
       {specTasks.map(id=>{
         const group=specs.find(row=>row.task===id);
         const lines=[...notes.filter(row=>row.task===id).map(row=>row.text),...group?.specs.map(spec=>spec.text)??[]];
-        const title=session.tasks.find(task=>task.procedure.id===id)?.procedure.title;
+        const job=session.tasks.find(task=>task.procedure.id===id)?.procedure,title=job&&jobLabel(job);
         return <Box key={id} sx={{mt:1}}>
           {specTasks.length>1&&<Typography sx={{fontWeight:650,mb:.75}}>{title}</Typography>}
           <Box sx={{display:'grid',gridTemplateColumns:'repeat(auto-fill, minmax(150px, 1fr))',gap:1.5}}>{lines.map(line=><SpecReading key={line} text={line}/>)}</Box>
@@ -704,9 +705,9 @@ export function PrepareView({session,data,start,refresh,busy}:{session:Session;d
         const record=taskMode(task)==='record';
         const note=record?recordChecklist(task.procedure):[];
         return <Stack key={task.procedure.id} direction="row" alignItems="center" gap={1} sx={{px:2,py:.5,borderBottom:1,borderColor:'divider',minHeight:52}}>
-          <Box flex={1} minWidth={0}><Typography lineHeight={1.35}>{task.procedure.title}</Typography>
+          <Box flex={1} minWidth={0}><Typography lineHeight={1.35}>{jobLabel(task.procedure)}</Typography>
             {record&&<Typography sx={{fontSize:13,color:'text.secondary'}}><Box component="span" fontWeight={700}>Record only</Box>{note.length>0&&`. Write down ${inline(note).replace(/^./,letter=>letter.toLowerCase())}.`}</Typography>}</Box>
-          {catalog[vid][task.procedure.id]&&<Button size="small" onClick={()=>setGuide(task.procedure)} aria-label={`Guide for ${task.procedure.title}`} sx={{mr:-1}}>Guide</Button>}
+          {catalog[vid][task.procedure.id]&&<Button size="small" onClick={()=>setGuide(task.procedure)} aria-label={`Guide for ${lowerFirst(jobLabel(task.procedure))}`} sx={{mr:-1}}>Guide</Button>}
         </Stack>;
       })}
     </Box>}

@@ -19,14 +19,14 @@ test('illustrates, guides and records the CR-V CVT drain and refill',async({page
   await clearDrafts(request,'crv');
   await page.setViewportSize({width:390,height:844});
   await openGarage(page,'crv');
-  const library=await openLibraryGuide(page,'CVT fluid','Replace CVT fluid');
+  const library=await openLibraryGuide(page,'CVT fluid','CVT fluid change');
   await library.getByRole('img',{name:'Removing the lower access panel'}).first().evaluate((image:HTMLImageElement)=>image.decode());
   await closeDialogs(page);
   await openGarage(page,'crv');
 
   await openPlanner(page,'CVT fluid change');
-  await expect((await openJobTasks(page,'CVT fluid change')).getByRole('checkbox',{name:'Replace CVT fluid',exact:true})).toBeChecked();
-  const preview=await howItsDone(page,'Replace CVT fluid');
+  await expect((await openJobTasks(page,'CVT fluid change')).getByRole('checkbox',{name:'CVT fluid change',exact:true})).toBeChecked();
+  const preview=await howItsDone(page,'CVT fluid change');
   await expect(preview.getByText('This is a 2017 front-wheel-drive CR-V',{exact:false}).first()).toBeVisible();
   await closeDialogs(page);
 

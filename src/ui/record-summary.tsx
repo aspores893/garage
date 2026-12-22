@@ -1,6 +1,7 @@
 'use client';
 // What a finished service record did, in the same groups as the journey's Done summary: Done, Not done, Deferred,
 // Findings. Each task opens its own step results.
+import {jobLabel} from '../domain/job-names';
 import type { ReactNode } from 'react';
 import { ChevronRight } from '@mui/icons-material';
 import { Box,ButtonBase,Typography } from '@mui/material';
@@ -54,7 +55,7 @@ export function RecordSummary({session,entries,open}:{session:Session;entries:En
     return go?<ButtonBase key={key} onClick={go} sx={{...sx,justifyContent:'flex-start','&:hover':{bgcolor:'action.hover'},'&.Mui-focusVisible':{bgcolor:'action.focus'}}}>{body}</ButtonBase>:
       <Box key={key} sx={sx}>{body}</Box>;
   };
-  const task=(row:Session['tasks'][number],...extra:(string|undefined)[])=>line(row.procedure.id,row.procedure.title,note(row.procedure.id,...extra,session.work.jobNotes?.[row.procedure.id]),open&&(()=>open(row.procedure.id)));
+  const task=(row:Session['tasks'][number],...extra:(string|undefined)[])=>line(row.procedure.id,jobLabel(row.procedure),note(row.procedure.id,...extra,session.work.jobNotes?.[row.procedure.id]),open&&(()=>open(row.procedure.id)));
   const list=(title:string,rows:ReactNode[])=>rows.length>0&&<Section title={title} count={rows.length}>{rows}</Section>;
   return <>
     {list('Done',done.map(row=>task(row,row.procedure.action==='inspect'?conditionNote(session,row.procedure.id):undefined,taskValues(session,row))))}

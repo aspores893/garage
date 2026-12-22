@@ -1,4 +1,5 @@
 'use client';
+import {jobLabel,lowerFirst} from '../domain/job-names';
 import {TickIcon} from './tick';
 import {Box,ButtonBase,MenuItem,Stack,TextField,Typography} from '@mui/material';
 import type {Entry,Session,Work} from '../domain/model';
@@ -9,7 +10,7 @@ import {guidedStepExtras} from '../content/guided';
 import {NumberField} from './common';
 import {ProductPhoto} from './stock';
 import type {Overview} from './api';
-import {jobLabel,lowerFirst} from './journey-steps';
+
 
 // Pick at installation or refill. The saved fitment can also appear earlier, during removal.
 const installation:Partial<Record<SupplyKey,string[]>>={

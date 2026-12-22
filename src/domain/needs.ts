@@ -144,7 +144,7 @@ type Rules = {
 type OwnerCare = { task: string; operations: string[]; cadence: string | null; sources: SourceRef[] };
 export const scheduleRules = generated as unknown as Rules;
 type CarePolicy = { label: string; serviceRoutine: {oilMiles: number; intervals: {id: string; title: string; tasks: Record<VehicleId, string[]>; miles: number}[]};
-  items: { task: string; title: string; everyMiles: number; everyMonths: number; why: string; research: string }[] };
+  items: { task: string; everyMiles: number; everyMonths: number; why: string; research: string }[] };
 /** Owner-requested routine care intervals. App policy, not manufacturer intervals. */
 export const carePolicy = carePolicyFile as CarePolicy;
 
@@ -523,7 +523,7 @@ function hondaItems(ctx: Ctx | null, input: NeedsInput, policy: NeedsPolicy, ses
       if (!map) continue;
       const done = map.tasks.flatMap(task => { const last = recent(task, code); return last ? [{task, last}] : []; });
       const open = map.tasks.filter(task => !doneAfter(task) && !done.some(row => row.task === task));
-      const part = (task: string) => (catalog.crv[offeredTask(task)]?.title ?? task).replace(/^Replace (\w)/, (_, letter: string) => letter.toUpperCase());
+      const part = (task: string) => catalog.crv[offeredTask(task)]?.title ?? task;
       const doneText = done.map(({task, last}) => `${part(task)} last done ${lastText(last)}`);
       if (done.length && !open.length && !doneAfter('reset')) {
         const item = base('reset', `crv:minder:${code}:reset`);
@@ -636,7 +636,7 @@ function hondaItems(ctx: Ctx | null, input: NeedsInput, policy: NeedsPolicy, ses
 export function serviceIntervals(car: Pick<Vehicle, 'id' | 'intervals'>) {
   const {oilMiles, intervals} = carePolicy.serviceRoutine;
   const own = car.intervals ?? {};
-  return [{id: 'oil', title: 'Oil and filter', tasks: ['oil-filter'], standard: oilMiles},
+  return [{id: 'oil', title: 'Oil change', tasks: ['oil-filter'], standard: oilMiles},
     ...intervals.map(row => ({id: row.id, title: row.title, tasks: row.tasks[car.id], standard: row.miles}))]
     .map(row => ({...row, miles: own[row.id] ?? row.standard}));
 }
@@ -802,7 +802,7 @@ export function evaluateNeeds(input: NeedsInput, policyOverride: Partial<NeedsPo
     if (anchor && !byMiles && !byTime && !withOil) continue;
     const research = rules.ownerCare.find(care => care.task === row.task);
     const item = base(row.task, `${vehicle.id}:owner-care:${row.task}`);
-    Object.assign(item, {title: row.title, category: 'optional', basis: 'owner-care', recommended: true,
+    Object.assign(item, {category: 'optional', basis: 'owner-care', recommended: true,
       confidence: visit ? 'estimated' : checked ? 'established' : 'history-unknown', operationIds: research?.operations ?? [], cadence: research?.cadence ?? null,
       sources: [...(research?.sources ?? []), {id: 'care-policy', label: carePolicy.label}],
       lastPerformed: last ? performed(last) : null,

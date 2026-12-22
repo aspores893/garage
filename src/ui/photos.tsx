@@ -1,4 +1,5 @@
 'use client';
+import {jobLabel} from '../domain/job-names';
 import { createContext,useContext,useEffect,useId,useRef,useState,type ReactNode } from 'react';
 import { useQuery,useMutation,useQueryClient } from '@tanstack/react-query';
 import { AddAPhotoOutlined,Check,AttachFile,DeleteOutline,PhotoCameraOutlined,PhotoLibraryOutlined,Refresh,ZoomIn } from '@mui/icons-material';
@@ -284,7 +285,7 @@ export function ServicePhotos({row,existing,ready,refresh}:{
     <PhotoGallery row={row} existing={existing} ready={ready} refresh={refresh}/>
     <Stack direction={{xs:'column',sm:'row'}} gap={1}>
       <TextField label="Task" select fullWidth value={task} onChange={e=>{setTask(e.target.value);setPosition('Vehicle');setComponent('');}}>
-        {row.tasks.map(({procedure})=><MenuItem key={procedure.id} value={procedure.id}>{procedure.title}</MenuItem>)}
+        {row.tasks.map(({procedure})=><MenuItem key={procedure.id} value={procedure.id}>{jobLabel(procedure)}</MenuItem>)}
       </TextField>
       {!!areaSteps.length&&<TextField label="Part" select fullWidth value={component} onChange={event=>{
         setComponent(event.target.value);
@@ -305,7 +306,7 @@ function photoPlace(row:Session,photo:Photo){
   const procedure=row.tasks.find(item=>item.procedure.id===photo.task)?.procedure;
   if(!procedure)return 'Unassigned';
   const step=procedure.steps.find(item=>item.id===(photo.component??photo.step));
-  return [positionLabel(photo.position),step?.label??procedure.title].filter(Boolean).join(', ');
+  return [positionLabel(photo.position),step?.label??jobLabel(procedure)].filter(Boolean).join(', ');
 }
 
 /** Dashboard photos taken on the visit's date: shown first in the visit's photos, linked to the full image. */
@@ -426,7 +427,7 @@ function Assignment({row,photos,save,remove}:{row:Session;photos:Photo[];remove:
     });
     choices.unshift({location:{task:procedure.id,step:servicePhotoStep,position:'Vehicle'},label:'General photo',hint:undefined});
     return {procedure,choices:choices.filter(choice=>{
-      const text=[procedure.title,choice.label,choice.hint].join(' ').toLowerCase();
+      const text=[jobLabel(procedure),choice.label,choice.hint].join(' ').toLowerCase();
       return query.split(/\s+/).every(word=>text.includes(word));
     })};
   }).filter(group=>group.choices.length);
@@ -454,7 +455,7 @@ function Assignment({row,photos,save,remove}:{row:Session;photos:Photo[];remove:
     <Box>
       {!query&&photos.some(photo=>photo.task)&&choice(unassignedPhoto,'Unassigned')}
       {groups.map(({procedure,choices})=><Box key={`${procedure.id}-${!!query}`} sx={{mt:'-1px'}}>
-        <Disclosure title={procedure.title} defaultOpen={!!query||row.tasks.length===1||destination?.task===procedure.id}>
+        <Disclosure title={jobLabel(procedure)} defaultOpen={!!query||row.tasks.length===1||destination?.task===procedure.id}>
           {choices.map(item=>choice(item.location,item.label,item.hint))}
         </Disclosure>
       </Box>)}

@@ -1,3 +1,4 @@
+import {jobLabel} from './job-names';
 import {rankProducts,servesTool,sharedStock,stockKeys} from './stock';
 import type {Entry, Procedure, TaskSnapshot, VehicleId} from './model';
 import {equipmentNames,type Equipment,type EquipmentName,type InstalledSetup} from './rotation';
@@ -288,7 +289,7 @@ export function taskSpecs(tasks:TaskSnapshot[]):{task:string;title:string;specs:
       seen.add(key);
       return true;
     });
-    return specs.length?[{task:procedure.id,title:procedure.title,specs}]:[];
+    return specs.length?[{task:procedure.id,title:jobLabel(procedure),specs}]:[];
   });
 }
 /** What a record-only or shop entry captures (procedure.record), as labels for "note these" or "ask the shop for". */

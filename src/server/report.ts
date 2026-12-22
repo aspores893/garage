@@ -9,7 +9,8 @@ import { conditions, photoMoments, profiles, type Photo, type Procedure, type Se
 import {padNewThickness,padWearBands,padWearLimit,wheelPart} from '../domain/wheel-area';
 
 import {positionLabel} from '../domain/labels';
-import { inspectionItemName, visitSummary, type VisitTone } from './report-rows';
+import { jobLabel } from '../domain/job-names';
+import { visitSummary, type VisitTone } from './report-rows';
 import {taskMode} from '../domain/execution';
 
 /** Who did the work: the named shop; for a mixed DIY + shop visit, each task's shop ("DIY + Example Shop"). */
@@ -388,7 +389,7 @@ export async function renderReport(input:Report){
       const owner=session.tasks.find(({procedure})=>procedure.id===photo.task)?.procedure;
       const step=owner?.steps.find(item=>item.id===photo.step);
       const part=step&&wheelPart(step.id)?upper(step.label.replace(/^Flexible /,'')):undefined;
-      const task=!owner?'Visit photo':(owner.id==='tires'?'Tire':part??(owner.action==='inspect'?inspectionItemName(owner):owner.title));
+      const task=!owner?'Visit photo':(owner.id==='tires'?'Tire':part??jobLabel(owner));
       return [...photo.notes?wrap(photo.notes,regular,9,w).map(line=>({line,size:9,color:inks.black})):[],
         ...wrap([task,positionLabel(photo.position)&&lower(positionLabel(photo.position))].filter(Boolean).join(', ')+(photo.evidence&&photo.evidence.moment!=='finding'?` (${lower(photoMoments[photo.evidence.moment])})`:''),regular,8.5,w).map(line=>({line,size:8.5,color:inks.muted}))];
     };

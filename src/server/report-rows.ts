@@ -1,3 +1,4 @@
+import {jobLabel} from '../domain/job-names';
 import {missingWheelObservations,padWearBands,roadPositions,wheelPart,wheelParts} from '../domain/wheel-area';
 import {missingTireChecks,tireStep,tireSurfaces,treadZones,type TireCoverage} from '../domain/tire-inspection';
 import {observationStep} from '../domain/walkthrough';
@@ -45,7 +46,7 @@ export function reportRows(session:Session):ReportRow[]{
     const itemized=procedure.steps.some(step=>step.positions.some(position=>session.work.results[resultKey(procedure.id,step.id,position)]?.done));
     if(session.work.taskStates[procedure.id]==='done'&&evidence&&evidence!=='guided'&&!itemized){
       const values=recordedValues(procedure,session.work);
-      return [{category:procedure.category,label:procedure.title,taskId:procedure.id,position:'',result:emptyResult(),note:'',readings:values,otherReadings:values,
+      return [{category:procedure.category,label:jobLabel(procedure),taskId:procedure.id,position:'',result:emptyResult(),note:'',readings:values,otherReadings:values,
         statusLabel:values.length?recordedCheck:undocumentedCheck}];
     }
     // A guided walkthrough's action steps (warm up, top up) report only their measurements; observation steps report a condition.
@@ -81,13 +82,6 @@ type FindingTone='red'|'yellow';
 const hasFinding=(tone:Condition):tone is FindingTone=>tone==='red'||tone==='yellow';
 const upper=(text:string)=>text.charAt(0).toUpperCase()+text.slice(1);
 const lower=(text:string)=>text.charAt(0).toLowerCase()+text.slice(1);
-
-/** Inspection items read as parts in the visit and PDF. */
-export function inspectionItemName(procedure:Procedure){
-  if(procedure.id==='brakes')return 'Pads, rotors and calipers';
-  if(procedure.id==='brake-visual')return 'Pads and rotors (visual)';
-  return upper(procedure.title.replace(/^(Visually inspect|Inspect|Check)\s+(the\s+)?/i,''));
-}
 
 function inspectionStatus(rows:ReportRow[],allowAcceptable:boolean):Condition{
   const statuses=rows.map(row=>row.observationStatus??'gray');
@@ -151,12 +145,12 @@ export function visitSummary(session:Session,photos:Photo[]=[]){
     // Corner tiles carry tire and brake conditions. Preserve documented checks and other recorded measurements in the list.
     if(reported||!['tires','brakes','brake-visual'].includes(procedure.id)){
       const values=taskRows.filter(row=>row.result.done||row===reported).flatMap(row=>row.readings);
-      checks.push({taskId:procedure.id,title:inspectionItemName(procedure),detail:[reported?.statusLabel,...values].filter(Boolean).join(', '),status:reported?null:status});
+      checks.push({taskId:procedure.id,title:jobLabel(procedure),detail:[reported?.statusLabel,...values].filter(Boolean).join(', '),status:reported?null:status});
     }
     for(const row of observations){
       const position=positionLabel(row.position);
       const subject=procedure.id==='tires'?'Tire':row.label;
-      const title=position?`${subject}, ${lower(position)}`:row.label||inspectionItemName(procedure);
+      const title=position?`${subject}, ${lower(position)}`:row.label||jobLabel(procedure);
       const note=row.note??'';
       const next=row.result.followUp;
       const tone=row.observationStatus??'gray';
@@ -196,9 +190,9 @@ export function visitSummary(session:Session,photos:Photo[]=[]){
     return {position,tone,status,tread,pressure,pad,padValue,padTone,extra,psi:psi??null,after:after??null};
   }):[];
   const done=session.tasks.filter(({procedure})=>procedure.action!=='inspect'&&work.taskStates[procedure.id]==='done')
-    .map(({procedure})=>({id:procedure.id,title:procedure.title,details:recordedService(session,procedure)}));
+    .map(({procedure})=>({id:procedure.id,title:jobLabel(procedure),details:recordedService(session,procedure)}));
   const deferred=session.tasks.filter(({procedure})=>work.taskStates[procedure.id]!=='done').map(({procedure})=>({
-    id:procedure.id,title:procedure.title,detail:work.reasons[procedure.id],
+    id:procedure.id,title:jobLabel(procedure),detail:work.reasons[procedure.id],
     status:work.jobDecisions?.[procedure.id]?decisionLabels[work.jobDecisions[procedure.id]]+', still due':procedure.action==='inspect'
       ?rows.some(row=>row.taskId===procedure.id&&(row.readings.length||row.observationStatus&&row.observationStatus!=='gray'
         ||[...Object.values(row.result.wheelCoverage??{}),...Object.values(row.result.tireCoverage??{})].some(value=>value!=='unseen')))

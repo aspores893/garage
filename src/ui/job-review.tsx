@@ -1,11 +1,13 @@
 'use client';
+import {jobLabel,lowerFirst} from '../domain/job-names';
+import {useState} from 'react';
 import {Box,Button,Checkbox,Dialog,DialogContent,DialogTitle,FormControlLabel,IconButton,Stack,TextField,Typography} from '@mui/material';
 import {ChevronRight,Close} from '@mui/icons-material';
 import type {Session,Work} from '../domain/model';
-import {decideJob,decisionFor,decisionLabels,type JobDecision} from '../domain/job-decisions';
+import {decideJob,decisionFor,decisionLabels,keepRestDue,undoRestDue,unfinishedJobs,type JobDecision} from '../domain/job-decisions';
 import {rotationComplete} from '../domain/rotation';
 import {markableDone} from '../domain/walkthrough';
-import {jobLabel,lowerFirst,modeOf} from './journey-steps';
+import {modeOf} from './journey-steps';
 import {cardSx,rowLine,SectionHead} from './group';
 import {TickIcon} from './tick';
 
@@ -32,9 +34,14 @@ export function JobReview({session,checks,check,selected,select,edit,resume,next
   const canComplete=procedure&&(procedure.id==='rotate'&&modeOf(session,'rotate')==='guided'
     ?work.rotation&&rotationComplete(work.rotation):work.taskStates[procedure.id]==='done'||
     procedure.id!=='rotate'&&(modeOf(session,procedure.id)!=='guided'||markableDone(procedure)&&procedure.action!=='inspect'));
+  // One tap for the jobs left undone, with Undo in its place (owner, 2026-12-22).
+  const rest=unfinishedJobs(session);
+  const [kept,setKept]=useState<{ids:string[];before:Work}|null>(null);
+  const restAction=kept?<Button onClick={()=>{edit(previous=>undoRestDue(previous,kept.before,kept.ids));setKept(null);}}>Undo</Button>
+    :rest.length>1?<Button onClick={()=>{setKept({ids:rest,before:work});edit(previous=>keepRestDue(session,previous));}}>Keep the rest due</Button>:undefined;
   const open=ordered.filter(({procedure:item})=>!decisionFor(work,item.id)).length;
   return <>
-    {!atJobEnd&&session.status==='draft'&&<SectionHead first>{open?`${open} to review`:'All jobs reviewed'}</SectionHead>}
+    {!atJobEnd&&session.status==='draft'&&<SectionHead first action={restAction}>{open?`${open} to review`:'All jobs reviewed'}</SectionHead>}
     {!atJobEnd&&<Box sx={cardSx}>{ordered.map(({procedure:item})=>{
       const saved=session.status==='finished'?work.taskStates[item.id]:undefined;
       const choice=decisionFor(work,item.id)??(saved==='done'||saved==='skipped'||saved==='deferred'?saved:undefined);

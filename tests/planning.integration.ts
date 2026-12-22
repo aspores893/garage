@@ -555,7 +555,7 @@ test('record fields: known fields of the right kind and range, kept with a finis
   const values={'oil-grade':'0W-20 synthetic (synthetic test)','drain-torque':40,'washer-replaced':true,'leak-check':'Dry after the run'};
   const save=(recordFields:Work['recordFields'])=>saveSession(job.id,'crv',0,{...job.work,recordFields},false,false);
   await rejects(save({cvt:{fluid:'HCF-2'}}),400,/Unknown task/);
-  await rejects(save({'oil-filter':{'tire-pressure':32}}),400,/does not belong to Change oil and filter/);
+  await rejects(save({'oil-filter':{'tire-pressure':32}}),400,/does not belong to oil change/);
   await rejects(save({'oil-filter':{'drain-torque':'40'}}),400,/Drain plug torque: enter a number/);
   await rejects(save({'oil-filter':{'drain-torque':-1}}),400,/Drain plug torque: enter at least 0 ft-lbs/);
   await rejects(save({'oil-filter':{'washer-replaced':'yes'}}),400,/answer yes or no/);

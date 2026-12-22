@@ -10,8 +10,8 @@ test('the Camry coolant job covers both circuits, resumes where it stopped and s
   await openGarage(page,'camry');
   await openPlanner(page,'Coolant change');
   const tasks=await openJobTasks(page,'Coolant change');
-  const engine=tasks.getByRole('checkbox',{name:'Replace engine coolant',exact:true});
-  const inverter=tasks.getByRole('checkbox',{name:'Replace inverter coolant',exact:true});
+  const engine=tasks.getByRole('checkbox',{name:'Engine coolant change',exact:true});
+  const inverter=tasks.getByRole('checkbox',{name:'Inverter coolant change',exact:true});
   await expect(engine).toBeChecked();
   await expect(inverter).toBeChecked();
   await inverter.uncheck();
@@ -34,7 +34,7 @@ test('the Camry coolant job covers both circuits, resumes where it stopped and s
     // One visit: the step list holds both circuits' screens, grouped by where the car is.
     const list=await openStepList(page);
     await expect(list.getByRole('heading',{name:'Car raised',exact:true})).toBeVisible();
-    await expect(list.getByRole('button',{name:/^Bleed the inverter coolant Replace inverter coolant$/})).toBeVisible();
+    await expect(list.getByRole('button',{name:/^Bleed the inverter coolant Inverter coolant change$/})).toBeVisible();
     await list.getByRole('button',{name:/^Open the inverter reservoir\b/}).click();
     await expect(heading).toHaveText('Open the inverter reservoir');
     await page.getByRole('button',{name:'Next: Raise the car',exact:true}).click();

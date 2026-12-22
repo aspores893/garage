@@ -34,7 +34,7 @@ test('the Honda Minder code B167 decides the work, never the mileage',async({pag
   const doneToday=new Set(sessions.filter(row=>row.status==='finished'&&row.work.date>=localDate())
     .flatMap(row=>row.tasks.map(task=>task.procedure.id).filter(id=>row.work.taskStates[id]==='done')));
   const needs=await (await request.get('/api/vehicle/crv/needs')).json() as {items:{taskId:string|null;category:string;reasons:string[]}[]};
-  const jobs={'oil-filter':'Oil change',rotate:'Rotate tires',diff:'Rear differential fluid change','brake-fluid':'Brake fluid change'};
+  const jobs={'oil-filter':'Oil change',rotate:'Tire rotation',diff:'Rear differential fluid change','brake-fluid':'Brake fluid change'};
   const expected=Object.entries(jobs).filter(([task])=>!doneToday.has(task));
   expect(expected.length).toBeGreaterThan(0);
   for(const [task] of expected)expect(needs.items.find(item=>item.taskId===task&&['due','overdue'].includes(item.category))?.reasons.join(' ')

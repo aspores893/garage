@@ -4,6 +4,7 @@ import {guidedFields,guidedTask} from './guided';
 import {tireStep} from '../domain/tire-inspection';
 import { procedure, type Procedure, type Step, type VehicleId } from '../domain/model';
 import { ftlb,unit } from '../domain/units';
+import { jobLabel } from '../domain/job-names';
 
 const wheels = ['Left front','Right front','Left rear','Right rear'];
 const single = ['Vehicle'];
@@ -148,7 +149,8 @@ function build(id:VehicleId){
       id:step.id,label:index===2?'Refit the cabin air filter':index===1?'Inspect the cabin air filter':step.label,location:step.location,positions:step.positions,measures:[],
       instruction:step.instruction.replace(/the (old|new) filter/g,'the filter')
     }))});
-  return jobs;
+  // Every job is offered under its one name (src/domain/job-names.ts).
+  return Object.fromEntries(Object.entries(jobs).map(([key,job])=>[key,{...job,title:jobLabel(job)}]));
 }
 export const catalog:Record<VehicleId, Record<string,Procedure>> = {camry:build('camry'),crv:build('crv')};
 /** Jobs kept so old records still read, but never offered (owner, 2026-12-12: every oil change includes the filter). */

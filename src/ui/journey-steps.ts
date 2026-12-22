@@ -1,5 +1,6 @@
 // Step list for the Do stage. Guided tasks keep every walkthrough step; a task recorded from the owner's work or a shop's
 // report is one compact result step (docs/PLANNING-CONTRACTS.md §3).
+import {jobLabel,lowerFirst} from '../domain/job-names';
 import { rotationActionsRecorded } from '../domain/rotation';
 import { decisionFor } from '../domain/job-decisions';
 import { taskMode } from '../domain/execution';
@@ -129,7 +130,7 @@ export function liveStep(session:Session,row:JourneyRow){
 // A job done without the guide is one record screen headed with the job's name; the step list says the same (spec triage
 // 2026-12-21: the list said "Raise the car").
 export const runStepLabel=(session:Session,row:JourneyRow)=>row.corner?`${row.position} wheel`:row.hood?'Under the hood'
-  :modeOf(session,row.procedure.id)==='record'?row.procedure.title:liveStep(session,row)?.label??row.step.label;
+  :modeOf(session,row.procedure.id)==='record'?jobLabel(row.procedure):liveStep(session,row)?.label??row.step.label;
 /** The car's state for a screen of a lift-once service. */
 export const phaseNames:Record<RunPhase,string>={before:'Car on ground',raised:'Car raised',after:'Car lowered'};
 
@@ -196,34 +197,22 @@ export function nextServiceStep(steps:JourneyRow[],index:number,work:Pick<Work,'
 export function jobProgress(steps:JourneyRow[],index:number){
   const row=steps[index];
   const own=steps.flatMap((item,at)=>item.procedure.id===row.procedure.id?[at]:[]);
-  return {title:row.procedure.title,at:own.indexOf(index)+1,total:own.length};
+  return {title:jobLabel(row.procedure),at:own.indexOf(index)+1,total:own.length};
 }
 export function currentJourneyStep(session:Session){
   const steps=journeySteps(session);
   return steps[Math.min(session.work.cursor,steps.length-1)];
 }
 export const camryCoolantTasks=['engine-coolant','inverter'] as const;
-export const camryCoolantTitle='Engine and inverter coolant';
+export const camryCoolantTitle='Coolant change';
 export function isCamryCoolantChange(vehicle:VehicleId,tasks:readonly string[]){
   return vehicle==='camry'&&tasks.length===camryCoolantTasks.length&&camryCoolantTasks.every(id=>tasks.includes(id));
 }
-/** The one-job plans (the Plan chips) by their exact task set, named as a job: "Start oil change". */
-const jobNames:[string[],string][]=[
-  [['oil-filter'],'Oil change'],[['oil-filter','engine-filter'],'Oil change'],[['oil'],'Oil change'],[['oil','engine-filter'],'Oil change'],
-  [['tires'],'Tire inspection'],[['rotate','tires'],'Tire rotation'],[['rotate'],'Tire rotation'],[['tires','brake-visual'],'Wheel area inspection'],
-  [['cvt'],'CVT fluid change'],[['diff'],'Rear differential fluid change'],[['coolant-drain-fill'],'Coolant change'],
-  [['engine-coolant'],'Coolant change'],[['inverter'],'Inverter coolant change'],[['transaxle'],'Transaxle fluid change'],
-  [['brake-fluid'],'Brake fluid change'],[['engine-filter'],'Engine air filter change'],[['cabin-filter'],'Cabin air filter change'],
-  [['plugs'],'Spark plug change'],[['battery-replace'],'12 V battery change'],[['battery'],'12 V battery check'],[['hv-clean'],'Hybrid filter cleaning'],
+/** Jobs that are more than one task (the Plan rows), by their exact task set. A single task has its own name. */
+const bundleNames:[string[],string][]=[
+  [['oil-filter','engine-filter'],'Oil change'],[['oil','engine-filter'],'Oil change'],[['rotate','tires'],'Tire rotation'],
+  [['tires','brake-visual'],'Wheel area check'],[['engine-filter','cabin-filter'],'Air filter change'],[[...camryCoolantTasks],camryCoolantTitle],
 ];
-/** One job's short name: "Oil change", "Brake fluid change"; otherwise its title. */
-export const jobLabel=(procedure:{id:string;title:string})=>jobName([procedure.id])??checkName(procedure.title)??procedure.title;
-/** "Inspect engine drive belt" as a job's name: "Engine drive belt check", so "Skip engine drive belt check" reads as
- *  English (owner, 2026-12-21). Titles that don't name a part straight after the verb keep their wording. */
-function checkName(title:string){
-  const part=/^(?:Inspect|Check) (?!and )(.+)$/.exec(title)?.[1];
-  return part&&!/ (for|with|from) /.test(part)?part[0].toUpperCase()+part.slice(1)+' check':null;
-}
 export function resumeJob(steps:JourneyRow[],work:Work,id:string){
   const belongs=(row:JourneyRow)=>row.tire?.procedure.id===id||screenJobs(row).some(job=>job.id===id);
   const paused=work.pausedSteps?.[id];
@@ -244,19 +233,17 @@ export function screenJobs(row:JourneyRow){
   return all.filter((procedure,at)=>all.findIndex(other=>other.id===procedure.id)===at);
 }
 export function jobName(tasks:readonly string[]){
-  return jobNames.find(([ids])=>ids.length===tasks.length&&ids.every(id=>tasks.includes(id)))?.[1]??null;
+  if(tasks.length===1)return jobLabel({id:tasks[0],title:''})||null;
+  return bundleNames.find(([ids])=>ids.length===tasks.length&&ids.every(id=>tasks.includes(id)))?.[1]??null;
 }
-/** "Oil change" to "oil change"; acronyms ("CVT fluid change") and "Minder" keep their capital. */
-export const lowerFirst=(text:string)=>text.startsWith('Minder ')?text:text.replace(/^[A-Z](?![A-Z0-9])/,letter=>letter.toLowerCase());
 /**
  * Short name of a draft job for "Resume …". An open Minder visit takes the code still left (UI council M5, owner
  * "b237"): pass needs.minder, which is the stored reading minus finished jobs, never a code derived from mileage.
  */
 export function draftTitle(session:Session,left?:{rawCode:string}|null){
+  if(session.tasks.length===1)return jobLabel(session.tasks[0].procedure);
   const job=jobName(session.tasks.map(task=>task.procedure.id));
   if(job)return job;
-  if(session.tasks.length===1)return session.tasks[0].procedure.title;
-  if(isCamryCoolantChange(session.vehicleId,session.tasks.map(task=>task.procedure.id)))return camryCoolantTitle;
   if(session.work.code)return `Minder ${session.status==='draft'&&left?.rawCode.trim()?left.rawCode.trim():session.work.code} service`;
   // The highest milestone, as the plan names it (bundleTitle): an overdue 75,000-mile job doesn't rename the 80,000-mile service.
   const milestones=session.tasks.flatMap(task=>task.milestone?[task.milestone]:[]);
@@ -265,6 +252,6 @@ export function draftTitle(session:Session,left?:{rawCode:string}|null){
 /** The Prepare button: "Start oil change" for a named job, "Start visit" for a visit (TERMINOLOGY.md; the heading names it), else "Start". */
 export function startLabel(session:Session,verb:'Start'|'Resume'='Start'){
   const ids=session.tasks.map(task=>task.procedure.id);
-  const name=jobName(ids)??(isCamryCoolantChange(session.vehicleId,ids)?'Coolant change':null);
+  const name=jobName(ids);
   return name?`${verb} ${lowerFirst(name)}`:session.tasks.length>1||verb==='Resume'?`${verb} visit`:verb;
 }

@@ -15,11 +15,11 @@ test('guides an actual rotation and records each wheel at its new corner',async(
   expect(saved.ok(),await saved.text()).toBeTruthy();
   await page.setViewportSize({width:390,height:844});
   await openGarage(page,'crv');
-  await openPlanner(page,'Rotate tires');
-  const tasks=await openJobTasks(page,'Rotate tires');
+  await openPlanner(page,'Tire rotation');
+  const tasks=await openJobTasks(page,'Tire rotation');
   // The rotation alone: leave the suggested tire inspection out.
   await tasks.getByRole('checkbox',{name:'Check tire pressure and tread',exact:true}).uncheck();
-  await expect(tasks.getByRole('checkbox',{name:'Rotate tires',exact:true})).toBeChecked();
+  await expect(tasks.getByRole('checkbox',{name:'Tire rotation',exact:true})).toBeChecked();
   await startWork(page);
   const heading=page.getByRole('heading',{level:1});
   await expect(heading).toHaveText('Check the rotation pattern');

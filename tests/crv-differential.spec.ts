@@ -10,7 +10,7 @@ test('guides and records the CR-V rear differential fluid change',async({page,re
   await clearDrafts(request,'crv');
   await page.setViewportSize({width:390,height:844});
   await openGarage(page,'crv');
-  const title='Replace rear differential fluid';
+  const title='Rear differential fluid change';
   const housing='Rear differential housing between the rear axles';
 
   await button(page,'Search guides').click();

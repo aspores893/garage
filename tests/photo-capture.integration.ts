@@ -85,7 +85,7 @@ test('configure pressure in Settings, confirm the target during service and resu
     await expect.poll(async()=>(await sessionDetails(draft.id,car)).session.work.results[key]?.readings).toEqual({psi:30,after:34});
     await page.getByRole('button',{name:'Visit steps'}).click();
     await page.getByRole('button',{name:'Review and finish'}).click();
-    await page.getByRole('button',{name:/Coolant change.*Review/i}).click({timeout:6000});
+    await page.getByRole('button',{name:/coolant change.*Review/i}).click({timeout:6000});
     await page.getByRole('button',{name:'Resume job'}).click();
     await expect(page.getByRole('heading',{name:'Left front',exact:true})).toBeHidden();
     const {journeySteps,screenJobs}=await import('../src/ui/journey-steps');

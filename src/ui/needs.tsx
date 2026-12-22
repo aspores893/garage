@@ -261,7 +261,7 @@ export function CheckInSheet({start,close,data,needs}:{start:CheckInStart;close:
   </Sheet>;
 }
 /** What each Minder item means, short enough for a chip. */
-const minderChips:Record<string,string>={A:'Oil',B:'Oil, filter and inspections','1':'Rotate tires','2':'Air filters, belt','3':'CVT fluid',
+const minderChips:Record<string,string>={A:'Oil',B:'Oil, filter and inspections','1':'Tire rotation','2':'Air filters, belt','3':'CVT fluid',
   '4':'Plugs, valves','5':'Coolant','6':'Rear diff fluid','7':'Brake fluid'};
 function MinderChip({item,on,toggle}:{item:string;on:boolean;toggle:()=>void}){
   return <ButtonBase role="checkbox" aria-checked={on} onClick={toggle}

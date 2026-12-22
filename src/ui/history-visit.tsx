@@ -8,6 +8,7 @@ import { ChevronRight,DeleteOutline,EditNoteOutlined,EditOutlined,ReceiptLongOut
 import { Box,Button,ButtonBase,IconButton,Stack,TextField,Typography } from '@mui/material';
 import { localDate,resultKey,servicePhotoStep,type HistoryImport,type Photo,type Session,type Work,type VehicleId} from '../domain/model';
 import { workStatus } from '../domain/labels';
+import { jobLabel,lowerFirst } from '../domain/job-names';
 import { taskMode } from '../domain/execution';
 import { recordedValues,serviceDetails,visitSummary as visitReport } from '../server/report-rows';
 import { type Details,type Overview,request } from './api';
@@ -19,43 +20,14 @@ import {RecordMenu,VisitPdf,dashboardFor} from './visit-actions';
 import { PhotoGallery } from './photos';
 
 // ---------------------------------------------------------------- wording
-/** Completed work, as a line in the visit. */
-const doneLabels:Record<string,string>={
-  'oil-filter':'Oil and filter changed',oil:'Oil changed',rotate:'Tires rotated',
-  'cabin-filter':'Cabin air filter replaced','engine-filter':'Engine air filter replaced',plugs:'Spark plugs replaced',
-  'engine-coolant':'Engine coolant replaced','brake-fluid':'Brake fluid replaced','pads-replace':'Brake pads or rotors replaced',
-  'pads-front':'Front brake pads and rotors replaced','pads-rear':'Rear brake pads and rotors replaced',
-  'coolant-drain-fill':'Engine coolant replaced',
-  'battery-replace':'12V battery replaced','hv-clean':'Hybrid battery intake filter cleaned',inverter:'Inverter coolant replaced',
-  transaxle:'Hybrid transaxle fluid replaced',cvt:'CVT fluid replaced',diff:'Rear differential fluid replaced',
-  chassis:'Chassis and body fasteners checked',additive:'Fuel additive added',reset:'Maintenance reminder reset',
-};
-/** The same work in a one-line summary. */
-const summaryNouns:Record<string,string>={
-  'oil-filter':'oil and filter',oil:'oil change',rotate:'tire rotation','cabin-filter':'cabin air filter',
-  'engine-filter':'engine air filter',plugs:'spark plugs','engine-coolant':'coolant','coolant-drain-fill':'coolant','brake-fluid':'brake fluid',
-  'pads-replace':'brake pads','pads-front':'front brakes','pads-rear':'rear brakes','battery-replace':'12V battery','hv-clean':'hybrid battery intake filter',inverter:'inverter coolant',
-  transaxle:'transaxle fluid',cvt:'CVT fluid',diff:'rear differential fluid',chassis:'fastener check',additive:'fuel additive',
-};
-/** What an inspection looked at. */
-const checkLabels:Record<string,string>={
-  floor:'Floor mats',wipers:'Wipers and washers',lights:'Exterior lights',tires:'Tires and wheels',
-  'brake-visual':'Brakes',brakes:'Brakes, measured',hoses:'Brake hoses and lines',steering:'Steering',suspension:'Suspension',
-  ball:'Ball joints',cv:'Drive shaft boots',fluids:'Fluid levels','cool-inspect':'Cooling system',exhaust:'Exhaust system',
-  fuel:'Fuel lines','fuel-toyota':'Fuel tank straps, vent hoses and cap',underbody:'Underbody','trans-leak':'Transaxle leaks',
-  'cabin-check':'Cabin air filter','air-check':'Engine air filter',belt:'Drive belt',battery:'12V battery','hv-inspect':'Hybrid battery intake',
-  'awd-check':'AWD driveline',valves:'Valve clearance','idle-check':'Idle speed',
-};
 const capitalize=(text:string)=>text&&text[0].toUpperCase()+text.slice(1);
-/** Lower-case the first letter unless the word is an abbreviation (CVT, AWD). */
-const lowerFirst=(text:string)=>/^[A-Z][a-z]/.test(text)?text[0].toLowerCase()+text.slice(1):text;
 const normalize=(text:string)=>text.trim().replace(/\s+/g,' ').replace(/\.$/,'').toLowerCase();
 const milestoneService=/^(\d{1,3}(?:,\d{3})+|\d+) mile service performed$/;
 const checkedText=/^(.+?)\s+checked\.?$/i;
 /** Visit-level descriptions that say an inspection happened (results never listed). */
 const visitInspections:Record<string,string>={'maintenance inspection completed':'Maintenance inspection','pre-delivery inspection completed':'Pre-delivery inspection'};
 
-export type VisitItem={key:string;label:string;originals:string[];state?:string;visitLevel?:boolean;task?:string;notes?:string};
+export type VisitItem={key:string;label:string;originals:string[];state?:string;visitLevel?:boolean;task?:string;/** The owner's or the record's own wording, not a catalog job. */owner?:boolean;notes?:string};
 export type VisitItems={work:VisitItem[];checked:VisitItem[]};
 
 /** The service items of a finished visit, in natural language. Imported visits keep the order of the original record. */
@@ -91,17 +63,17 @@ export function visitItems(row:Session):VisitItems{
     if(procedure.skill==='Owner record'){
       // Unmapped imported descriptions and owner-defined work keep their own wording.
       const match=procedure.title.match(checkedText);
-      if(match)checked.push({...base,label:capitalize(match[1])});
-      else work.push({...base,label:capitalize(procedure.title.replace(/\.$/,''))});
+      if(match)checked.push({...base,owner:true,label:capitalize(match[1])});
+      else work.push({...base,owner:true,label:capitalize(procedure.title.replace(/\.$/,''))});
       continue;
     }
     if(procedure.action==='inspect'){
-      checked.push({...base,label:checkLabels[id]??procedure.title});
+      checked.push({...base,label:jobLabel(procedure)});
       continue;
     }
     const replacedOrCleaned=sources.some(item=>item.qualifier==='replaced-or-cleaned');
     const fullCoolant=id==='engine-coolant'&&procedure.title==='Complete engine coolant replacement';
-    const label=fullCoolant?procedure.title:doneLabels[id]??procedure.title;
+    const label=fullCoolant?procedure.title:jobLabel(procedure);
     work.push({...base,label:replacedOrCleaned&&id==='cabin-filter'?'Cabin air filter replaced or cleaned':label});
   }
   // "Vehicle serviced" says nothing more than the visit itself; it is shown only when the record lists nothing else.
@@ -121,11 +93,10 @@ export function visitSummary(row:Session){
   for(const item of work){
     if(item.task==='reset'||item.state)continue;
     if(item.task==='engine-coolant'&&item.label==='Complete engine coolant replacement')scheduled.push('complete engine coolant replacement');
-    else if(item.task&&summaryNouns[item.task])scheduled.push(summaryNouns[item.task]);
-    else other.push(lowerFirst(item.label));
+    else (item.owner?other:scheduled).push(lowerFirst(item.label));
   }
   const inspected=checked.filter(item=>!item.state);
-  if(inspected.length===1&&!scheduled.length&&!other.length)return inspected[0].visitLevel?inspected[0].label:`${inspected[0].label} checked`;
+  if(inspected.length===1&&!scheduled.length&&!other.length)return inspected[0].visitLevel||!inspected[0].owner?inspected[0].label:`${inspected[0].label} checked`;
   const parts=[...new Set([...scheduled,...inspected.length?['inspection']:[],...other])];
   if(!parts.length)return work[0]?.label??checked[0]?.label??'Service';
   const shown=parts.length>3?parts.slice(0,3):parts;

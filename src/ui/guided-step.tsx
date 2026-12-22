@@ -1,4 +1,5 @@
 'use client';
+import {lowerFirst} from '../domain/job-names';
 import {MissingPressure} from './setup-hint';
 // One guided walkthrough step (any task without a dedicated workspace). Research-guided steps (step.guide) show their
 // spec, stop condition, vehicle references and condition cues in the step.
@@ -17,7 +18,7 @@ import { supplyKey,supplyNames,type SupplyKey } from '../domain/supplies';
 import { lastUsed } from '../domain/stock';
 import { positionLabel } from '../domain/labels';
 import { applicablePressures } from '../domain/tire-inspection';
-import { liveStep,lowerFirst,type journeySteps } from './journey-steps';
+import {liveStep,type journeySteps} from './journey-steps';
 import { useNeeds } from './needs';
 import type { Overview } from './api';
 import { shortDate } from './history-visit';
@@ -111,7 +112,7 @@ function MinderStatus({model,data}:{model:Session;data:Overview}){
     <Typography variant="body2" color="text.secondary">Reset only the items you completed.</Typography>
   </Box>;
   const states=model.work.taskStates;
-    const title=(task:string)=>model.tasks.find(row=>row.procedure.id===task)?.procedure.title??catalog.crv[task]?.title??task;
+    const title=(task:string)=>catalog.crv[task]?.title??task;
   const describe=(item:string)=>hondaCodes[item].filter(task=>!(states[task]==='done'||task==='oil'&&states['oil-filter']==='done')).map(title).reduce<string[]>((all,name,index,names)=>
     names.length>4&&index===3?[...all,`${names.length-3} more`]:names.length>4&&index>3?all:[...all,index?lowerFirst(name):name],[]).join(', ');
   return <Box sx={{borderLeft:3,borderColor:'primary.main',pl:1.25}}>

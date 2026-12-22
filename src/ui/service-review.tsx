@@ -1,4 +1,5 @@
 'use client';
+import {jobLabel} from '../domain/job-names';
 import {ServiceStock} from './service-stock';
 import {useMutation} from '@tanstack/react-query';
 import {request} from './api';
@@ -42,7 +43,7 @@ export function reviewLines(session:Session,entries:Entry[],photos:Photo[],histo
     const result=session.work.results[key]??emptyResult();
     const state=session.work.taskStates[procedure.id];
     const first=observations.find(row=>row.procedure.id===procedure.id)?.key===key;
-    if(state==='deferred'&&first)deferred.push({index,title:procedure.title,detail:session.work.reasons[procedure.id]});
+    if(state==='deferred'&&first)deferred.push({index,title:jobLabel(procedure),detail:session.work.reasons[procedure.id]});
     const guided=modeOf(session,procedure.id)==='guided';
     const filedAsRecord=markableDone(procedure)&&!itemized.has(procedure.id)&&!observations.some(row=>row.procedure.id===procedure.id&&session.work.results[row.key]);
     if(procedure.action!=='inspect'||!guided||filedAsRecord){
@@ -50,8 +51,8 @@ export function reviewLines(session:Session,entries:Entry[],photos:Photo[],histo
         const values=taskValues(session,{procedure,milestone:null,reason:''});
         const detail=values||(procedure.action==='inspect'?undocumentedCheck:undefined);
         if(result.status==='red'||result.status==='yellow'){
-          attention.push({index,title:procedure.title,status:result.status,detail:[result.notes,values].filter(Boolean).join(', ')});
-        }else if(decisionFor(session.work,procedure.id)==='done'&&detail)done.push({index,title:procedure.title,detail});
+          attention.push({index,title:jobLabel(procedure),status:result.status,detail:[result.notes,values].filter(Boolean).join(', ')});
+        }else if(decisionFor(session.work,procedure.id)==='done'&&detail)done.push({index,title:jobLabel(procedure),detail});
       }
       continue;
     }

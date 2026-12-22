@@ -11,9 +11,9 @@ test('Plan and Library show local step photos and manufacturer diagrams on a pho
   await clearDrafts(request,'camry');
   await page.setViewportSize({width:390,height:844});
   await openGarage(page,'camry');
-  await openPlanner(page,'Air filters');
-  await openJobTasks(page,'Air filters');
-  const guide=await howItsDone(page,'Replace engine air filter');
+  await openPlanner(page,'Air filter change');
+  await openJobTasks(page,'Air filter change');
+  const guide=await howItsDone(page,'Engine air filter change');
   const gallery=guide.getByRole('group',{name:'Reference images',exact:true}).first();
   await decodesFirstImage(gallery);
   const full=gallery.getByRole('button',{name:/^Full screen: /});
@@ -26,8 +26,8 @@ test('Plan and Library show local step photos and manufacturer diagrams on a pho
   await openGarage(page,'crv');
   await button(page,'Search guides').click();
   await page.getByRole('textbox',{name:'Search guides'}).fill('drive belt');
-  await button(page,'Inspect engine drive belt').click();
-  const belt=page.getByRole('dialog',{name:'Inspect engine drive belt'});
+  await button(page,'Drive belt check').click();
+  const belt=page.getByRole('dialog',{name:'Drive belt check'});
   const photos=belt.getByRole('group',{name:'Reference images',exact:true}).first();
   await decodesFirstImage(photos);
   const tensioner=photos.getByRole('img',{name:'Honda 1.5T belt tensioner pointer and normal range'});
