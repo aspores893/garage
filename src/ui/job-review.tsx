@@ -6,7 +6,8 @@ import {decideJob,decisionFor,decisionLabels,type JobDecision} from '../domain/j
 import {rotationComplete} from '../domain/rotation';
 import {markableDone} from '../domain/walkthrough';
 import {jobLabel,lowerFirst,modeOf} from './journey-steps';
-import {cardSx,JobThumb,rowLine,thumbInset} from './group';
+import {cardSx,rowLine,SectionHead} from './group';
+import {TickIcon} from './tick';
 
 type Props={
   atJobEnd:boolean;finishReview:()=>void;
@@ -31,17 +32,19 @@ export function JobReview({session,checks,check,selected,select,edit,resume,next
   const canComplete=procedure&&(procedure.id==='rotate'&&modeOf(session,'rotate')==='guided'
     ?work.rotation&&rotationComplete(work.rotation):work.taskStates[procedure.id]==='done'||
     procedure.id!=='rotate'&&(modeOf(session,procedure.id)!=='guided'||markableDone(procedure)&&procedure.action!=='inspect'));
+  const open=ordered.filter(({procedure:item})=>!decisionFor(work,item.id)).length;
   return <>
-    {!atJobEnd&&<Box sx={{...cardSx,mt:1}}>{ordered.map(({procedure:item})=>{
+    {!atJobEnd&&session.status==='draft'&&<SectionHead first>{open?`${open} to review`:'All jobs reviewed'}</SectionHead>}
+    {!atJobEnd&&<Box sx={cardSx}>{ordered.map(({procedure:item})=>{
       const saved=session.status==='finished'?work.taskStates[item.id]:undefined;
       const choice=decisionFor(work,item.id)??(saved==='done'||saved==='skipped'||saved==='deferred'?saved:undefined);
-      return <Box key={item.id} sx={rowLine(thumbInset)}><Button color="inherit" fullWidth onClick={()=>select(item.id)} aria-label={`${jobLabel(item)}, ${choice?decisionLabels[choice]:'Review'}`}
-        sx={{textAlign:'left',minHeight:68,borderRadius:0,gap:1.5,px:2,py:1.25}}>
-        <JobThumb vehicle={session.vehicleId} task={item.id} badge={choice&&(choice==='done'?'done':'due')}/>
+      return <Box key={item.id} sx={rowLine(56)}><Button color="inherit" fullWidth onClick={()=>select(item.id)} aria-label={`${jobLabel(item)}, ${choice?decisionLabels[choice]:'Review'}`}
+        sx={{textAlign:'left',minHeight:60,borderRadius:0,gap:1.5,px:2,py:1}}>
+        <TickIcon state={choice==='done'?'on':'off'} sx={{fontSize:28,color:choice==='done'?'primary.main':'text.secondary'}}/>
         <Box flex={1} minWidth={0}><Typography fontWeight={600} lineHeight={1.3}>{jobLabel(item)}</Typography>
           {(work.jobNotes?.[item.id]||work.reasons[item.id])&&<Typography variant="body2" color="text.secondary" sx={{overflowWrap:'anywhere'}}>{work.jobNotes?.[item.id]||work.reasons[item.id]}</Typography>}
         </Box>
-        {choice&&choice!=='done'&&<Typography sx={{fontSize:14,fontWeight:600,color:'warning.main'}}>{decisionLabels[choice]}</Typography>}
+        {choice&&<Typography sx={{fontSize:14,fontWeight:600,color:choice==='done'?'text.secondary':'warning.main'}}>{decisionLabels[choice]}</Typography>}
         <ChevronRight sx={{color:'text.secondary',mr:-.75}}/>
       </Button>
       </Box>;

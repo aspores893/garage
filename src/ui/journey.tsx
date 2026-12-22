@@ -5,7 +5,7 @@ import { TicksContext } from './step-aids';
 import { useMutation } from '@tanstack/react-query';
 import { ChevronRight,Close,ExpandMore,MenuBookOutlined,Search,ShoppingCartOutlined } from '@mui/icons-material';
 import { Alert,Box,Button,ButtonBase,Checkbox,Collapse,IconButton,InputAdornment,Stack,Step,StepLabel,Stepper,TextField,Typography } from '@mui/material';
-import { catalog,customProcedure,multipoint,pickable } from '../content/catalog';
+import { catalog,customProcedure,pickable } from '../content/catalog';
 import { professionalOnly,taskMode } from '../domain/execution';
 import { localDate,work,type ExecutionMode,type Procedure,type Session,type VehicleId } from '../domain/model';
 import { RotationDemo } from './rotation';
@@ -16,6 +16,8 @@ import { stockPhotoUrl } from '../domain/stock';
 import { BrandTitle,brandOf,productRest } from './brand';
 import { type Overview,request } from './api';
 import { Loading } from './loading';
+import { airFilterWithOil,quickRows,seedFor,workCount,type QuickKey,type QuickRow,type Seed } from './quick-jobs';
+export type { Seed } from './quick-jobs';
 import { cardSx,Group,JobThumb,rowLine,SectionHead } from './group';
 import { Message,Segmented,SpecReading } from './common';
 import { useUndo } from './snackbar';
@@ -32,7 +34,7 @@ import { PartRow,ToolRow,ToolThumb } from './tools';
 import { useToolOwnership,type Ownership } from './tool-list';
 import { SourceRow } from './manual-page';
 import {SetupHint} from './setup-hint';
-import { camryCoolantTasks,camryCoolantTitle,isCamryCoolantChange,jobLabel,jobName,lowerFirst,startLabel } from './journey-steps';
+import { camryCoolantTitle,isCamryCoolantChange,jobLabel,jobName,lowerFirst,startLabel } from './journey-steps';
 import type { Intent } from './dashboard';
 
 // ------------------------------------------------------------------ stepper
@@ -45,9 +47,6 @@ export function JourneyStepper({active}:{active:typeof stages[number]}){
 }
 
 // ------------------------------------------------------------------ plan
-/** Tasks carried back into the plan (an intent or "Change plan"). */
-/** Tasks to tick on arrival. keepDefaults adds them to the recommended selection (the Library's Add to service). */
-export type Seed={tasks:{id:string;title?:string;mode?:ExecutionMode}[];keepDefaults?:boolean};
 type Row={taskId:string;title:string;reason:string;milestone:number|null;requirementKey:string|null;performer:NeedItem['performer'];item?:NeedItem;custom?:boolean};
 /** Performer from the generated schedule crosswalk; tasks outside it (custom work) are the owner's. */
 const fullHondaCoolant=(vid:VehicleId,task:string)=>vid==='crv'&&task==='engine-coolant';
@@ -60,51 +59,30 @@ function rowFor(item:NeedItem,vid:VehicleId):Row{
   return {taskId:item.taskId,title:item.title,reason:shortReason(item),milestone:item.due.milestone,requirementKey:item.requirementKey,
     performer:fullHondaCoolant(vid,item.taskId)?'professional':item.performer,item};
 }
-// Due the way the plan rows say it: missing history counts (owner, 2026-12-20: a "Due" filter replaces its check).
-const isDue=(items:NeedItem[],task:string)=>items.some(item=>item.taskId===task&&!item.deferral&&
-  (item.defaultSelected||['due','overdue','condition','unknown'].includes(item.category)));
-function airFilterWithOil(items:NeedItem[]){
-  return isDue(items,'engine-filter');
-}
-function seedFor(intent:Intent,vid:VehicleId,items:NeedItem[]):Seed|null{
-  if(vid==='crv'&&(intent==='task:cvt'||intent==='task:diff'))return {tasks:[{id:intent.slice(5),mode:'guided'}]};
-  // The air and cabin filter checks come with every oil change, or the filter itself when it's due (owner, 2026-12-20).
-  const due=(task:string)=>isDue(items,task);
-  const ids=intent==='oil'?['oil-filter',airFilterWithOil(items)?'engine-filter':'air-check',due('cabin-filter')?'cabin-filter':'cabin-check']:
-    intent==='coolant'&&vid==='camry'?camryCoolantTasks:
-    intent==='rotate'?['rotate','tires']:intent==='wheel-area'?['tires','brake-visual']:intent==='filters'?['engine-filter','cabin-filter']:
-    intent==='inspection'?multipoint(vid):intent.startsWith('task:')?[intent.slice(5)]:null;
-  return ids&&{tasks:ids.filter(id=>catalog[vid][id]).map(id=>({id}))};
-}
-/** Quick select (owner, 2026-12-20: "sets of common jobs … pick multiple, which quickly builds your job"). The first chip
- * replaces the due bundle with its job; more chips add theirs; turning every chip off restores the bundle. */
-const jobs:Record<VehicleId,[Intent,string][]>={
-  camry:[['oil','Oil change'],['rotate','Rotate tires'],['filters','Air filters'],['wheel-area','Inspect wheel area'],['coolant','Coolant change'],['task:brake-fluid','Brake fluid change']],
-  crv:[['oil','Oil change'],['rotate','Rotate tires'],['filters','Air filters'],['wheel-area','Inspect wheel area'],['task:cvt','CVT fluid change'],['task:diff','Rear differential fluid change'],['task:coolant-drain-fill','Coolant change'],['task:brake-fluid','Brake fluid change']],
-};
 /** Quick select as rows (owner, 2026-12-20: "give the quick selects rows instead of being chips"): a tick for each job
  * and "Due" when a task in it is due. */
 // Each picked job holds its own tasks, indented under it (owner, 2026-12-20), so the dash sits over the unticked task.
 // Jobs fold (owner, 2026-12-20: "i want them collapsable"): the row ticks the job, the chevron opens its tasks.
-function JobChips({vid,state,pick,due,tasks,thumbOf}:{vid:VehicleId;thumbOf:(intent:Intent)=>string|undefined;state:(intent:Intent)=>'on'|'mixed'|'off';pick:(intent:Intent)=>void;due:(intent:Intent)=>boolean;tasks:(intent:Intent)=>ReactNode}){
-  const [open,setOpen]=useState<Intent[]>([]);
+function JobChips({vid,rows,state,pick,tasks}:{vid:VehicleId;rows:QuickRow[];state:(key:QuickKey)=>'on'|'mixed'|'off';pick:(key:QuickKey)=>void;tasks:(row:QuickRow)=>ReactNode}){
+  const [open,setOpen]=useState<QuickKey[]>([]);
   return <Box role="group" aria-label="Quick select" sx={cardSx}>
-    {jobs[vid].map(([key,label])=>{
-      const now=state(key),on=now!=='off',expanded=open.includes(key);
+    {rows.map(item=>{
+      const {key,label}=item,now=state(key),on=now!=='off',expanded=open.includes(key);
       return <Box key={key} sx={rowLine(115)}><Stack direction="row" alignItems="stretch">
         <ButtonBase role="checkbox" aria-checked={now==='mixed'?'mixed':on} onClick={()=>pick(key)}
         sx={{display:'flex',flex:1,minWidth:0,justifyContent:'start',textAlign:'left',minHeight:68,pl:'4px',gap:.5}}>
         <Checkbox checked={now==='on'} indeterminate={now==='mixed'} tabIndex={-1} disableRipple slotProps={{input:{'aria-hidden':true}}}
           sx={{p:'11px',pointerEvents:'none',color:'text.secondary','& .MuiSvgIcon-root':{fontSize:26}}}/>
-        <JobThumb vehicle={vid} task={thumbOf(key)}/>
-        <Typography sx={{flex:1,minWidth:0,pl:1,fontWeight:600}}>{label}</Typography>
-        {due(key)&&<Typography component="span" sx={{fontSize:13,fontWeight:650,color:'primary.main'}}>Due</Typography>}
+        <JobThumb vehicle={vid} task={item.picture}/>
+        <Box sx={{flex:1,minWidth:0,pl:1}}><Typography sx={{fontWeight:600}}>{label}</Typography>
+          {key==='checks'&&<Typography sx={{fontSize:14,color:'text.secondary'}}>{workCount(0,item.tasks.length)}</Typography>}</Box>
+        {item.due&&<Typography component="span" sx={{fontSize:13,fontWeight:650,color:'primary.main'}}>Due</Typography>}
       </ButtonBase>
       <IconButton aria-label={`${label} tasks`} aria-expanded={expanded} onClick={()=>setOpen(expanded?open.filter(item=>item!==key):[...open,key])}
         sx={{width:48,height:48,alignSelf:'center',mr:.5}}>
         <ExpandMore sx={{color:'text.secondary',transform:expanded?'rotate(180deg)':undefined,transition:'transform .2s'}}/>
       </IconButton></Stack>
-      {expanded&&tasks(key)}</Box>;
+      {expanded&&tasks(item)}</Box>;
     })}
   </Box>;
 }
@@ -137,13 +115,14 @@ function Plan({data,needs,open,seed,go,intent}:{data:Overview;needs:NeedsResult;
     return {taskId:task.id,title:procedure?.title??task.title??task.id,reason:'Added',milestone:null,requirementKey:null,performer:performerOf(vid,task.id),custom:!procedure};
   }));
   const defaults=needs.items.flatMap(item=>inBundle(item)&&item.taskId?[item.taskId]:[]);
-  const dueTasks=new Set(needs.items.filter(item=>['due','overdue','condition','unknown'].includes(item.category)&&!item.deferral).map(item=>item.taskId));
+  const quick=useMemo(()=>quickRows(vid,needs.items),[vid,needs.items]);
   // Quick-select jobs picked; a chip intent from elsewhere (a Home shortcut) starts picked, otherwise every quick job with
   // a due task starts picked, easy to untick (owner, 2026-12-20).
-  const chipIds=(key:Intent)=>seedFor(key,vid,needs.items)?.tasks.map(task=>task.id)??[];
-  const startChip=jobs[vid].some(([key])=>key===intent);
-  const [picked,setPicked]=useState<Intent[]>(()=>startChip?[intent]:seed?[]:
-    jobs[vid].flatMap(([key])=>chipIds(key).some(id=>dueTasks.has(id))?[key]:[]));
+  // Other checks start unticked: their row says how many are due.
+  const chipIds=(key:QuickKey)=>quick.find(row=>row.key===key)?.tasks??[];
+  const startChip=quick.some(row=>row.key===intent);
+  const [picked,setPicked]=useState<QuickKey[]>(()=>startChip?[intent]:seed?[]:
+    quick.flatMap(row=>row.key!=='checks'&&row.due?[row.key]:[]));
   const [selected,setSelected]=useState(()=>new Set(seed?seed.tasks.map(task=>task.id):picked.flatMap(chipIds)));
   const [modes,setModes]=useState<Record<string,ExecutionMode>>(()=>Object.fromEntries((seed?.tasks??[]).flatMap(task=>task.mode?[[task.id,task.mode]]:[])));
   const [checkIn,setCheckIn]=useState<CheckInStart>(false);
@@ -170,11 +149,12 @@ function Plan({data,needs,open,seed,go,intent}:{data:Overview;needs:NeedsResult;
   const coolantShortcut=focused&&isCamryCoolantChange(vid,picked.length?pickedIds:seedIds);
   // A picked job with some of its tasks unticked shows a dash (owner, 2026-12-20); tapping it ticks them all again.
   // The tick follows the job's tasks: all ticked, some (a dash) or none. A task two jobs share counts in both.
-  const jobState=(key:Intent):'on'|'mixed'|'off'=>{
+  const jobState=(key:QuickKey):'on'|'mixed'|'off'=>{
     const ids=chipIds(key),count=ids.filter(id=>selected.has(id)).length;
     return count&&count===ids.length?'on':count?'mixed':'off';
   };
-  const pick=(key:Intent)=>{
+  const guidedIn=(key:QuickKey)=>key==='checks'?[]:seedFor(key,vid,needs.items)?.tasks.filter(task=>task.mode)??[];
+  const pick=(key:QuickKey)=>{
     const ids=chipIds(key);
     if(jobState(key)==='on'){
       const rest=picked.filter(item=>item!==key);
@@ -188,7 +168,7 @@ function Plan({data,needs,open,seed,go,intent}:{data:Overview;needs:NeedsResult;
     const fresh=!picked.length;
     if(!picked.includes(key))setPicked([...picked,key]);
     setSelected(current=>{const next=fresh?new Set<string>():new Set(current);for(const id of ids)next.add(id);return next;});
-    const guided=seedFor(key,vid,needs.items)?.tasks.filter(task=>task.mode)??[];
+    const guided=guidedIn(key);
     if(guided.length)setModes(current=>({...current,...Object.fromEntries(guided.map(task=>[task.id,task.mode!]))}));
   };
   const inScope=[...byTask.values()].filter(row=>scope.has(row.taskId));
@@ -199,7 +179,7 @@ function Plan({data,needs,open,seed,go,intent}:{data:Overview;needs:NeedsResult;
     for(const row of rows)groups.set(areaFor(row),[...groups.get(areaFor(row))??[],row]);
     return [...groups].sort(([a],[b])=>areaRank(a)-areaRank(b));
   };
-  const labels=picked.map(key=>jobs[vid].find(([item])=>item===key)?.[1]).filter((label):label is string=>!!label);
+  const labels=picked.map(key=>quick.find(row=>row.key===key)?.label).filter((label):label is string=>!!label);
   const job=labels.length===1?labels[0]:labels.length===2?labels[0]+' and '+lowerFirst(labels[1]):labels.length?`${selected.size} ${selected.size===1?'job':'jobs'}`:undefined;
   const scopeItems=inScope.flatMap(row=>row.item?[row.item]:[]);
   const findings=focused?[]:needs.items.filter(item=>!item.taskId&&inBundle(item));
@@ -208,8 +188,15 @@ function Plan({data,needs,open,seed,go,intent}:{data:Overview;needs:NeedsResult;
   const empty=!inScope.length&&!findings.length;
   const title=job??(coolantShortcut?camryCoolantTitle:focused?jobName([...scope])??bundleTitle(needs,scopeItems):empty?checkInFirst?null:'Nothing due':bundleTitle(needs,scopeItems));
   const queued=[...selected].flatMap(id=>{const row=byTask.get(id);return row?[row]:[];});
-  const quickIds=new Set(jobs[vid].flatMap(([key])=>chipIds(key)));
+  const quickIds=new Set(quick.flatMap(row=>row.tasks));
   const loose=queued.filter(row=>!quickIds.has(row.taskId));
+  // The button counts what the list shows ticked. A task two jobs share counts once, for the job that was picked.
+  const quickCount=()=>{
+    const seen=new Set<string>();
+    const rows=quick.filter(row=>row.key!=='checks').sort((a,b)=>Number(picked.includes(b.key))-Number(picked.includes(a.key)));
+    const ticked=rows.filter(row=>{const fresh=row.tasks.filter(id=>selected.has(id)&&!seen.has(id));fresh.forEach(id=>seen.add(id));return fresh.length>0;});
+    return workCount(ticked.length+loose.length,chipIds('checks').filter(id=>selected.has(id)).length);
+  };
   const toggle=(row:Row)=>setSelected(current=>{
     const next=new Set(current);
     if(next.has(row.taskId))next.delete(row.taskId);
@@ -286,17 +273,17 @@ function Plan({data,needs,open,seed,go,intent}:{data:Overview;needs:NeedsResult;
       <Box sx={{mt:2}}><Segmented label="Plan mode" value={advanced?'advanced':'quick'} options={[{value:'quick',label:'Quick'},{value:'advanced',label:'Advanced'}]}
         set={value=>{if(value){setAdvanced(value==='advanced');setSearching(false);}}}/></Box>
       {!advanced&&<SectionHead action={(()=>{
-        const all=jobs[vid].every(([key])=>jobState(key)==='on');
+        const all=quick.every(row=>jobState(row.key)==='on');
         return <Button size="small" sx={{minWidth:0,px:1,fontWeight:600}} onClick={()=>{
           if(all){setPicked([]);setSelected(new Set());return;}
-          setPicked(jobs[vid].map(([key])=>key));
-          setSelected(current=>new Set([...current,...jobs[vid].flatMap(([key])=>chipIds(key))]));
-          const guided=jobs[vid].flatMap(([key])=>seedFor(key,vid,needs.items)?.tasks.filter(task=>task.mode)??[]);
+          setPicked(quick.map(row=>row.key));
+          setSelected(current=>new Set([...current,...quick.flatMap(row=>row.tasks)]));
+          const guided=quick.flatMap(row=>guidedIn(row.key));
           if(guided.length)setModes(current=>({...current,...Object.fromEntries(guided.map(task=>[task.id,task.mode!]))}));
         }}>{all?'Select none':'Select all'}</Button>;})()}>Jobs</SectionHead>}
-      {!advanced&&<JobChips vid={vid} thumbOf={key=>key==='wheel-area'?'brakes':chipIds(key)[0]} state={jobState} pick={pick} due={key=>chipIds(key).some(id=>dueTasks.has(id))}
-        tasks={key=><Box sx={{mt:-.5,pb:1}} role="group" aria-label={jobs[vid].find(([item])=>item===key)?.[1]}>
-          {chipIds(key).flatMap(id=>{const item=byTask.get(id);return item?[row(item,key,()=>{if(!picked.includes(key))setPicked([...picked,key]);})]:[];})}</Box>}/>}
+      {!advanced&&<JobChips vid={vid} rows={quick} state={jobState} pick={pick}
+        tasks={({key,label,tasks})=><Box sx={{mt:-.5,pb:1}} role="group" aria-label={label}>
+          {tasks.flatMap(id=>{const item=byTask.get(id);return item?[row(item,key,()=>{if(!picked.includes(key))setPicked([...picked,key]);})]:[];})}</Box>}/>}
       {advanced?<>
       {(title||inScope.length>1)&&<SectionHead action={inScope.length>1&&allToggle(inScope,'')}>{title}</SectionHead>}
       {findings.length>0&&<Box component="section" aria-label="Findings"><Typography component="h3" sx={subSx}>Findings</Typography>
@@ -314,7 +301,7 @@ function Plan({data,needs,open,seed,go,intent}:{data:Overview;needs:NeedsResult;
     <SlotBar>
       {draft?<Button variant="contained" size="large" fullWidth onClick={()=>open(draft)}>{startLabel(draft,'Resume')}</Button>:
         <Button variant="contained" size="large" fullWidth disabled={!chosen.length||create.isPending} onClick={()=>create.mutate()}>
-          {chosen.length?`Prepare ${chosen.length} ${chosen.length===1?'job':'jobs'}`:'Prepare'}
+          {chosen.length?`Prepare ${advanced?workCount(chosen.length,0):quickCount()}`:'Prepare'}
         </Button>}
     </SlotBar>
     <CheckInSheet start={checkIn} close={()=>setCheckIn(false)} data={data} needs={needs}/>
@@ -463,7 +450,9 @@ function supplySummary(item:Material){
   const shelf=item.onShelf;
   const inStock=item.shelfItems?.filter(row=>(row.quantity??0)>0)??[];
   const one=inStock.length<=1&&shelf&&(shelf.quantity??0)>0?shelf:undefined;
-  const product=inStock.length>1?inStock.length+' items':one?[productRest(one),one.state==='Fluid'&&!one.product?one.title:undefined].filter(Boolean).join(' ')||undefined:undefined;
+  // The order's number, then the fluid's own name; a name that starts with the number says it already ("ESI6 brake fluid").
+  const own=one&&one.state==='Fluid'&&!one.product?one.title:undefined,rest=one&&productRest(one);
+  const product=inStock.length>1?inStock.length+' items':[own&&rest&&own.toLowerCase().startsWith(rest.toLowerCase())?undefined:rest,own].filter(Boolean).join(' ')||undefined;
   const spec=item.kind==='fluid'?item.specLabel?.split(' (')[0]:undefined;
   const qty=item.quantity!==null&&item.kind==='fluid'?amount(item.quantity,item.unit)+' needed':undefined;
   const secondary=product??spec;
@@ -658,26 +647,32 @@ export function PrepareView({session,data,start,refresh,busy}:{session:Session;d
     <SupplyRow key={item.key} item={item} open={()=>select(item.key)} jobs={jobsOf(item)} got={got}/>;
   // Prepare is the list of what to get out for the whole visit (owner, 2026-12-20): every tool open, grouped the way it
   // sits in the garage, then the parts and supplies the work uses up. Each row keeps its own status; nothing blocks Start.
-  const section=(label:string,items:Material[])=>items.length>0&&<Group key={label} title={label}>{items.map(row)}</Group>;
-  const needed=ordered.filter(item=>!item.optional);
+  // Each heading counts what has been got out.
+  const section=(label:string,items:Material[],counted=true)=>items.length>0&&<Group key={label} title={label} action={counted&&
+    <Typography component="span" sx={{fontSize:15,color:'text.secondary',fontVariantNumeric:'tabular-nums',pr:1.5}}>{items.filter(item=>got.has(item.key)).length} of {items.length}</Typography>}>{items.map(row)}</Group>;
+  // What still has to be found or bought leads the page, so it isn't scattered through the groups.
+  const lacking=(item:Material)=>!item.optional&&(item.kind==='tool'?item.status==='Missing':supplySummary(item).attention||item.pending>0&&!item.available);
+  const absent=ordered.filter(lacking);
+  const needed=ordered.filter(item=>!item.optional&&!lacking(item));
   const groups=toolGroupNames.map(label=>[label,needed.filter(item=>item.kind==='tool'&&toolGroup(item.title)===label)] as const);
   const used=[...needed.filter(item=>item.kind!=='tool'),...needed.filter(item=>item.kind==='tool'&&toolGroup(item.title)===null)];
   const reference=[specTasks.length>0&&'Specs',prep.length>0&&'notes','guides'].filter(Boolean).join(', ');
   return <Box sx={{maxWidth:760,mx:'auto',width:'100%'}}>
     {vid==='crv'&&guidedRotation&&(!data.setup||data.setup.direction==='unknown')&&
       <SetupHint vehicle={vid} setting="direction"/>}
+    {section('Missing',absent,false)}
+    {(missing||shopping.isSuccess)&&<Box sx={{my:1}}>
+      {missing&&<Button startIcon={<ShoppingCartOutlined/>} disabled={shopping.isPending} onClick={()=>shopping.mutate()}>Add missing items to shopping list</Button>}
+      <Message error={shopping.error}/>
+      {shopping.isSuccess&&<Typography role="status" variant="body2" mt={.5}>{shopping.data.added?`Added ${shopping.data.added} ${shopping.data.added===1?'item':'items'} to the shopping list.`:'Already on the shopping list.'}</Typography>}
+    </Box>}
     {groups.map(([label,items])=>section(label,items))}
     {section('Parts and supplies',used)}
     <Sheet fit open={!!selectedItem} name="supply" title={selectedItem?.title} close={()=>select(undefined)}>
       {selectedItem&&<SupplyDetails item={selectedItem} data={data}/>}
     </Sheet>
     <Message error={tool.error}/>
-    {(missing||shopping.isSuccess)&&<Box sx={{my:1}}>
-      {missing&&<Button startIcon={<ShoppingCartOutlined/>} disabled={shopping.isPending} onClick={()=>shopping.mutate()} sx={{ml:-1}}>Add missing items to shopping list</Button>}
-      <Message error={shopping.error}/>
-      {shopping.isSuccess&&<Typography role="status" variant="body2" mt={.5}>{shopping.data.added?`Added ${shopping.data.added} ${shopping.data.added===1?'item':'items'} to the shopping list.`:'Already on the shopping list.'}</Typography>}
-    </Box>}
-    {section('If needed',optional)}
+    {section('If needed',optional,false)}
     {shop.length>0&&<Box component="section" aria-label="Shop" sx={bleed}>
       <Typography component="h2" sx={prepSub}>Shop</Typography>
       {shop.map(task=>{

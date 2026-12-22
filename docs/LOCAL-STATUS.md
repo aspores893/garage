@@ -2,14 +2,25 @@
 
 Resume here after a new session or context compaction: read `CLAUDE.md`, `docs/PRODUCT-DIRECTION.md`, `docs/PLANNING-CONTRACTS.md`, then this queue.
 
+## Two critiques, and the fixes (2026-12-22)
+
+- Owner: "spawn an agent or two to challenge you", then "fix all of that". One agent critiqued 27 screenshots cold, one compared the app with new examples (notes in the scratchpad only). Claims were checked before acting: the "missing" part photos in Prepare were a screenshot artifact (they load on scroll).
+- **Home and Plan show the same work.** Home counted 22 due Camry jobs while Plan ticked 6 and never listed the rest. `src/ui/quick-jobs.ts` now feeds both: due jobs first, the Camry's transaxle fluid change as a job, and a last row "Other checks" for whatever is due and in no job (unticked, opens to its list). Home names the jobs under their pictures, then "Also …, 17 other checks". Plan's button counts the ticked rows ("Prepare 6 jobs and 17 checks"). `tests/quick-jobs.test.ts` fails if a due task is in no row.
+- **Prepare:** missing tools and low parts lead the page with the shopping-list button; every other heading counts what has been got out ("0 of 3"). "ESI6 ESI6 brake fluid" reads "ESI6 brake fluid".
+- **Wheel screen:** each part row has a picture (`parts` in `src/content/job-thumbs.json`); where the part is moved into the opened row. The ball joint has no photo that shows it, so it gets a plain tile, and the Camry's ball joint job picture (an axle) is gone.
+- **Step photos:** frame at most 4:3 tall, no blurred bands; taller photos show whole inside it. Every slide in a gallery still has the same height.
+- **Review:** no pictures; a tick circle, the outcome and "19 to review". **Visit page:** deferred work is under "Still due", not "Checked". The belt photo's caption says which belt is damaged.
+- Not done, for the owner to choose: the next screen's name on the step button, plain checklist rows instead of the five tints, one tap to keep all unreviewed jobs due, one name per job everywhere ("Oil change" and "Change oil and filter").
+- Checks: types and lint clean, 180 fast tests, copy scan, `integrate-guided --check`; 21 integration files (`photo-capture` failed once beside the other lane, waiting for a button, and passed 4 of 4 alone); captures at 390 px light and dark and 360 px light without sideways overflow. Not checked on a real iPhone. Journey passed for both cars; deployed, backup `garage-pre-deploy-2026-12-22T210330Z.tar.gz`; production checked read-only (health, Home for both cars, Plan, a part picture).
+
 ## Appearance: pictures, cards and small moments (2026-12-22)
 
 - Owner: "do 5" (loading, ticking off, empty screens, finishing), then study similar apps and Apple's guidelines and "use the examples to improve the app". Three studies (Apple's design guidance, car and maintenance apps, step-by-step apps) agreed on grouped white cards, one picture slot per row, a car photo on Home and no black photo bars.
 - Shared pieces: `src/ui/group.tsx` (`Group`, `SectionHead`, `JobThumb`, `cardSx`, `rowLine`), `tick.tsx` (one animated tick circle), `loading.tsx` (page-shaped loading). `Sheet` and MUI dialogs set `--group-bg`, so rows inside them stay flat.
 - Job pictures: recipe `src/content/job-thumbs.json`, car photos `src/content/car-photos.json` (source and credit). `node scripts/build-job-thumbs.mjs` writes 240 px squares to the gitignored `public/guide/local-guided/jobs/` and the cars to `cars/`; rerun it after changing either file, then restart `app`. No picture for Camry floor, chassis and additive: those show an icon.
 - The car photos are Wikimedia Commons (CC BY-SA 4.0), not the owner's cars: a US 2021 CR-V EX and an Asia-Pacific facelift Camry Hybrid LE. To swap one, replace `cars/source-<car>.jpg` and its crop.
-- Home: car photo, "Also due" and "Coming up" as picture rows, Log work beside Done instead of floating. Plan, Prepare, Inventory, Library, History, Review, Settings and visits use the cards. The add button in Inventory and History is the + in the bar. Review rows show the outcome only once it is chosen. Finishing a visit draws one tick over "Visit saved" (not on reopening).
-- Guide photos narrower than the frame sit on their own blurred copy. The closing Minder note folds what is left behind "Still to do: B, 2, 3, 7".
+- Home: car photo, "Also due" and "Coming up" as picture rows, Log work beside Done instead of floating. Plan, Prepare, Inventory, Library, History, Review, Settings and visits use the cards. The add button in Inventory and History is the + in the bar. Review rows show the outcome only once it is chosen. (Their pictures were removed the same day.) Finishing a visit draws one tick over "Visit saved" (not on reopening).
+- Guide photos narrower than the frame sat on their own blurred copy (replaced the same day, see above). The closing Minder note folds what is left behind "Still to do: B, 2, 3, 7".
 - Deployed 2026-12-22 through the journey check, backup garage-pre-deploy-2026-12-22T202301Z.tar.gz; live health 200.
 - Brand logos stay beside the item name (owner, 2026-12-20), although all three studies put them on the second line.
 - A Minder service has its code as the Home heading, with its jobs under it, like the mileage services. "Coming up" shows each job once; the sheet lists the rest.

@@ -30,12 +30,14 @@ export function Group({title,action,first,label,list,children}:{title?:ReactNode
   </Box>;
 }
 
-const jobs=recipe as unknown as Record<VehicleId,Record<string,unknown>>;
+const jobs=recipe as unknown as Record<VehicleId|'parts',Record<string,unknown>>;
 /** A job's square picture (scripts/build-job-thumbs.mjs), cut from the private photo cache. */
 export const jobThumb=(vehicle:VehicleId,task:string|null|undefined)=>task&&jobs[vehicle][task]?`/guide/local-guided/jobs/${vehicle}-${task}.webp`:undefined;
-export function JobThumb({vehicle,task,size=48,badge}:{vehicle:VehicleId;task:string|null|undefined;size?:number;/** How the job ended, on the picture's corner. */badge?:'done'|'due'}){
+/** A wheel-area part's square picture, so a row shows what to look for. */
+export const partThumb=(part:string)=>jobs.parts[part]?`/guide/local-guided/jobs/parts-${part}.webp`:undefined;
+export function JobThumb({vehicle,task,part,size=48,badge}:{vehicle:VehicleId;part?:string;task?:string|null;size?:number;/** How the job ended, on the picture's corner. */badge?:'done'|'due'}){
   const [failed,setFailed]=useState(false);
-  const path=jobThumb(vehicle,task);
+  const path=part?partThumb(part):jobThumb(vehicle,task);
   const Mark=badge==='due'?PriorityHigh:Check;
   return <Box aria-hidden sx={{position:'relative',flex:'none',width:size,height:size}}>
     {path&&!failed?<Box component="img" src={path} alt="" loading="lazy" onError={()=>setFailed(true)}

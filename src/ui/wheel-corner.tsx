@@ -24,6 +24,7 @@ import {MaintenanceImages} from './maintenance-visuals';
 import {Caution} from './step-aids';
 import {CornerStrip,type CornerTone} from './wheel-map';
 import {soft} from './theme';
+import {JobThumb} from './group';
 import {HowToCheck,useTreadVideo} from './tire-inspection';
 
 export type Finding='clear'|'monitor'|'stop';
@@ -34,7 +35,7 @@ const choices:{value:Finding;label:string;icon:ReactNode;tone:'primary'|'warning
 ];
 /** Acceptable, Monitor, Needs service as three icon buttons; tapping the chosen one again clears it (not inspected). */
 export function Verdict({part,value,set,readOnly}:{part:string;value:Finding|'unseen';set:(value:Finding|'unseen')=>void;readOnly:boolean}){
-  return <Stack direction="row" gap={.5} role="group" aria-label={`${part} condition`} sx={{flex:'none'}}>
+  return <Stack direction="row" gap={.75} role="group" aria-label={`${part} condition`} sx={{flex:'none'}}>
     {choices.map(choice=>{const on=value===choice.value;return <ButtonBase key={choice.value} aria-label={choice.label} aria-pressed={on} disabled={readOnly&&!on}
       onClick={()=>!readOnly&&set(on?'unseen':choice.value)}
       sx={theme=>({width:44,height:44,borderRadius:'10px',border:1,color:'text.secondary',bgcolor:'background.paper',...soft('fieldLine','borderColor')(theme),
@@ -125,12 +126,10 @@ export function WheelCornerWorkspace({session,current,parts,steps,photos,readOnl
         return <Box component="li" key={row.key} sx={{borderBottom:1,borderColor:'divider',py:1}}>
           <Stack direction="row" alignItems="center" gap={1}>
             <ButtonBase aria-expanded={expanded} onClick={()=>setOpen(expanded?null:row.key)}
-              sx={{flex:1,minWidth:0,minHeight:48,justifyContent:'flex-start',textAlign:'left',gap:.5,borderRadius:1}}>
-              <Box minWidth={0}>
-                <Typography sx={{fontSize:16.5,fontWeight:650,lineHeight:1.25}}>{info.label}</Typography>
-                <Typography sx={{fontSize:13.5,color:'text.secondary',lineHeight:1.3}}>{info.location}</Typography>
-              </Box>
-              <ExpandMore sx={{color:'text.secondary',flex:'none',transform:expanded?'rotate(180deg)':undefined,transition:'transform .2s'}}/>
+              sx={{flex:1,minWidth:0,minHeight:48,justifyContent:'flex-start',textAlign:'left',gap:1.25,borderRadius:1}}>
+              <JobThumb vehicle={session.vehicleId} part={component} size={52}/>
+              <Typography sx={{flex:1,minWidth:0,fontSize:16,fontWeight:650,lineHeight:1.25}}>{info.label}</Typography>
+              <ExpandMore sx={{color:'text.secondary',flex:'none',fontSize:20,ml:-1,transform:expanded?'rotate(180deg)':undefined,transition:'transform .2s'}}/>
             </ButtonBase>
             <Verdict part={info.label} readOnly={readOnly} value={verdictOf(lead)}
               set={next=>all(part=>({wheelCoverage:Object.fromEntries(wheelParts[part.component].surfaces.map(surface=>[surface.id,next]))}))}/>
@@ -151,6 +150,7 @@ export function WheelCornerWorkspace({session,current,parts,steps,photos,readOnl
           {red&&<Box mt={1}><Caution text={atLimit?'Pad lining at or below the service limit. Replace the pads before driving.':stop??'Fix this part before driving.'}/></Box>}
           <Collapse in={expanded} unmountOnExit>
             <Stack gap={1.25} sx={{pt:1,pb:.5}}>
+              <Typography sx={{fontSize:15,color:'text.secondary'}}>{info.location}</Typography>
               <Typography sx={{fontSize:16,lineHeight:1.5}}>{row.step.instruction}</Typography>
               {images&&<MaintenanceImages key={row.key} vehicle={session.vehicleId} taskId={row.procedure.id} step={row.step} position={position} variant="step"/>}
               <TextField label="Note" value={result(lead).notes} disabled={readOnly} onChange={event=>all(()=>({notes:event.target.value}))}
@@ -216,9 +216,10 @@ function TireRows({tire,session,readOnly,open,toggle,verdict,how}:{tire:CornerTi
     </Stack>}</Box>
     <Box component="li" sx={line}>
       <Stack direction="row" alignItems="center" gap={1}>
-        <ButtonBase aria-expanded={open} onClick={toggle} sx={{flex:1,minWidth:0,minHeight:48,justifyContent:'flex-start',textAlign:'left',gap:.5,borderRadius:1}}>
-          {title('Tire','Tread face, both sidewalls, valve stem')}
-          <ExpandMore sx={{color:'text.secondary',flex:'none',transform:open?'rotate(180deg)':undefined,transition:'transform .2s'}}/>
+        <ButtonBase aria-expanded={open} onClick={toggle} sx={{flex:1,minWidth:0,minHeight:48,justifyContent:'flex-start',textAlign:'left',gap:1.25,borderRadius:1}}>
+          <JobThumb vehicle={session.vehicleId} task="tires" size={52}/>
+          <Typography sx={{flex:1,minWidth:0,fontSize:16,fontWeight:650,lineHeight:1.25}}>Tire</Typography>
+          <ExpandMore sx={{color:'text.secondary',flex:'none',fontSize:20,ml:-1,transform:open?'rotate(180deg)':undefined,transition:'transform .2s'}}/>
         </ButtonBase>
         <Verdict part="Tire" readOnly={readOnly} value={verdict}
           set={next=>update({tireCoverage:Object.fromEntries(Object.keys(tireSurfaces).map(key=>[key,next])) as TireCoverage})}/>

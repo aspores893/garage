@@ -261,9 +261,9 @@ function Visit({data,refresh,details,close,imported,reload,editRecord}:{data:Ove
   const [notes,setNotes]=useState(row.work.notes);
   const [removal,setRemoval]=useState<Photo|null>(null);
   const items=visitItems(row);
-  const {work:done,checked}=items;
+  const done=items.work.filter(item=>!item.state),checked=items.checked.filter(item=>!item.state),left=[...items.work,...items.checked].filter(item=>item.state);
   // What a photo or photographed receipt is filed under: the visit's own items, never a catalog title.
-  const subjects=[...done,...checked].filter(item=>item.task);
+  const subjects=[...items.work,...items.checked].filter(item=>item.task);
   const fallback=subjects[0]?.task??row.tasks[0]?.procedure.id;
   const save=useMutation({mutationFn:(next:Work)=>request<Session>(`vehicle/${row.vehicleId}/sessions/${row.id}`,'PUT',{revision:row.revision,work:next,correct:true}),
     onSuccess:async()=>{setOpen(null);await reload();}});
@@ -280,6 +280,7 @@ function Visit({data,refresh,details,close,imported,reload,editRecord}:{data:Ove
     {!!done.length&&<Group title="Done" list first><ItemList vehicle={row.vehicleId} items={done}/></Group>}
     {!!checked.length&&<Group title="Checked" list first={!done.length} action={<Typography sx={{fontSize:14,pr:1.5}} color="text.secondary">Results not recorded</Typography>}>
       <ItemList vehicle={row.vehicleId} items={checked}/></Group>}
+    {!!left.length&&<Group title="Still due" list first={!done.length&&!checked.length}><ItemList vehicle={row.vehicleId} items={left}/></Group>}
     {row.work.notes&&open!=='note'&&<Group title="Notes"><Typography sx={{whiteSpace:'pre-wrap',overflowWrap:'anywhere',px:2,py:1.75}}>{row.work.notes}</Typography></Group>}
     <UsedStock session={row}/>
     <PhotoGallery row={row} existing={photos} ready={async()=>true} refresh={reload} dashboard={dashboardFor(data,row)}/>

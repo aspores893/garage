@@ -1596,7 +1596,7 @@
   },
   "PR0287": {
     "id": "PR0287",
-    "title": "New versus extensively damaged multi-rib belt",
+    "title": "Damaged belt on the left, new belt on the right",
     "creator": "Car Care Total",
     "sourcePage": "https://carcaretotal.com/serpentine-belt-symptoms/",
     "directUrl": "https://s.carcaretotal.com/static/uploads/2026/04/serpentine-belt-symptoms-01_750x500.webp",
@@ -1611,7 +1611,7 @@
     "sourceSha256": "202a61891c7ea36729d30d0db8d63f49ff0d9384c41536fcdff5e39d413df80c",
     "cachedSha256": "8ce914db8917f8a9d18daedfc151f6554dbd54f5cf783e88175b66950c76fdbf",
     "checkedOn": "2026-12-04",
-    "fallback": "New versus extensively damaged multi-rib belt. Open the source to view it."
+    "fallback": "Damaged belt on the left, new belt on the right. Open the source to view it."
   },
   "PR0288": {
     "id": "PR0288",

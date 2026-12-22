@@ -7,7 +7,7 @@ import { guidePhases } from '../content/guided';
 import { maintenanceReferenceIds } from '../content/maintenance-references';
 import sourceGalleries from '../content/guide-comparisons.json';
 import type { Procedure,Step,VehicleId } from '../domain/model';
-import { StepViews,cachedRefs,gallerySize,leadPath,viewRefs } from './photo-view';
+import { StepViews,cachedRefs,gallerySize,viewRefs } from './photo-view';
 import { ReferencePhotos } from './reference-photo';
 import { stepClips,type StepClip } from '../content/step-clips';
 import { ClipFrame } from './step-clip';
@@ -35,18 +35,6 @@ function references(vehicle:VehicleId,taskId:string,step:Step,guide=step.guide,p
 export function stepGallery(vehicle:VehicleId,taskId:string,step:Step,guide=step.guide,position?:string){
   const {views,refs}=references(vehicle,taskId,step,guide,position);
   return gallerySize(views,refs);
-}
-/** One picture for a job (home feed, round 4 frame C1): a frame from the video of its middle step, else its first photo. */
-export function taskThumb(vehicle:VehicleId,procedure:Pick<Procedure,'id'|'steps'>|undefined):string|undefined{
-  if(!procedure)return undefined;
-  const filmed=procedure.steps.map(step=>stepClips(vehicle,procedure.id,step.id)).filter(list=>list.length);
-  if(filmed.length)return filmed[Math.floor(filmed.length/2)][0].poster;
-  for(const step of procedure.steps){
-    const {views,refs}=references(vehicle,procedure.id,step);
-    const path=leadPath(views,refs);
-    if(path)return path;
-  }
-  return undefined;
 }
 /** A request to bring one photo view to the front; at changes on every request, so asking twice works. */
 export type ShowView={view:string;at:number;label?:string;from?:string[]};

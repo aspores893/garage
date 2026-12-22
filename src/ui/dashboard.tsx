@@ -15,6 +15,7 @@ import {CancelJob} from './cancel-job';
 import {Loading} from './loading';
 import {opensAsVisit,shortDate,VisitRow} from './history-visit';
 import {carStateText,draftTitle,journeySteps,lowerFirst,runStepLabel} from './journey-steps';
+import {quickRows,type QuickRow} from './quick-jobs';
 import {cardSx,Group,JobThumb,jobThumb,rowLine,thumbInset} from './group';
 import {LogWorkSheet} from './planner';
 import {checkInLabel,CheckInSheet,DisplayCamera,type CheckInStart,InServiceSheet,miles,shortReason,useNeeds} from './needs';
@@ -47,6 +48,9 @@ export function Dashboard({data,go,open,openVisit,refresh}:{data:Overview;go:(sc
   const due=bundle?bundle.areas.flatMap(area=>area.items):[];
   // With a job paused, the due work it doesn't cover.
   const alsoDue=draft?due.filter(item=>!draft.tasks.some(task=>task.procedure.id===item.taskId)):[];
+  const named=!!bundle&&/^Minder .* service$|-mile service$/.test(bundle.title);
+  // The rows Plan shows as due, in Plan's order and words.
+  const jobs=needs.data?quickRows(id,needs.data.items).filter(row=>row.due):[];
   const upcoming=bundle?[...bundle.comingUp,...bundle.conditional]:[];
   // Home shows a job once, at its first due point; the sheet lists its other conditions too.
   const soon=upcoming.filter((item,index)=>upcoming.findIndex(row=>row.taskId===item.taskId)===index);
@@ -59,12 +63,11 @@ export function Dashboard({data,go,open,openVisit,refresh}:{data:Overview;go:(sc
       {draft?<ResumeCard key={draft.id} session={draft} reading={reading} resume={()=>open(draft)}/>:
         <Box sx={visitSx}><CarPhoto car={id}/>
           {reading}
-          {/* A milestone or Minder code names the service and lists its jobs under it; otherwise the jobs are the heading. */}
+          {/* A milestone or Minder code names the service; otherwise its first job does. */}
           <Typography component="h2" sx={{fontSize:24,fontWeight:750,letterSpacing:'-.02em',lineHeight:1.2,mt:1.5}}>
-            {!due.length?'Nothing due':/^Minder .* service$|-mile service$/.test(bundle.title)?bundle.title:dueLine(due)}</Typography>
-          {due.length>0&&/^Minder .* service$|-mile service$/.test(bundle.title)&&<Typography sx={{fontSize:17,color:'text.secondary',mt:.5}}>{dueLine(due)}</Typography>}
+            {!due.length?'Nothing due':named?bundle.title:jobs.length&&jobs[0].key!=='checks'?jobs[0].label:'Checks due'}</Typography>
           {checkInFirst&&!due.length&&<Typography color="text.secondary" mt={.5}>Add a current odometer reading to see what’s due.</Typography>}
-          {due.length>0&&<Thumbs vid={id} items={due}/>}
+          {due.length>0&&<DueJobs vid={id} rows={jobs} findings={due.filter(item=>!item.taskId).map(item=>item.title)} named={named}/>}
           <Stack gap={1} mt={2}>
             {checkInFirst&&<Button variant="contained" onClick={()=>setCheckIn(true)} sx={{minHeight:56}}>{checkInLabel(id,!!needs.data.odometer)}</Button>}
             <Button variant={checkInFirst||!due.length?'outlined':'contained'} onClick={()=>go('Service')} sx={{minHeight:56}}>
@@ -99,13 +102,6 @@ export function Dashboard({data,go,open,openVisit,refresh}:{data:Overview;go:(sc
   </Stack>;
 }
 
-/** The due jobs as one sentence: "Change engine oil and filter, rotate tires, check fluid levels + 4 more". */
-function dueLine(items:NeedItem[]){
-  const names=[...new Set(items.map(item=>item.title))];
-  const shown=names.slice(0,3).map((name,index)=>index?lowerFirst(name):name);
-  return shown.join(', ')+(names.length>3?` + ${names.length-3} more`:'');
-}
-
 const carPhoto=(car:VehicleId)=>`/guide/local-guided/cars/${car}.webp`;
 /** The car across the top of its card (src/content/car-photos.json); nothing when the private cache lacks it. */
 function CarPhoto({car}:{car:VehicleId}){
@@ -115,13 +111,20 @@ function CarPhoto({car}:{car:VehicleId}){
     sx={{display:'block',width:'calc(100% + 32px)',maxWidth:'none',m:-2,mb:1.5,aspectRatio:'2',maxHeight:280,objectFit:'cover',objectPosition:'50% 60%',bgcolor:'action.hover'}}/>;
 }
 
-/** A picture per due job, up to four. */
-function Thumbs({vid,items}:{vid:VehicleId;items:NeedItem[]}){
-  const paths=[...new Set(items.flatMap(item=>jobThumb(vid,item.taskId)??[]))].slice(0,4);
-  if(!paths.length)return null;
-  return <Box aria-hidden sx={{display:'grid',gridTemplateColumns:'repeat(4,minmax(0,1fr))',gap:1,mt:1.75,maxWidth:{sm:360}}}>
-    {paths.map(path=><Box key={path} component="img" src={path} alt="" loading="lazy" sx={{width:'100%',aspectRatio:'1',objectFit:'cover',borderRadius:'14px',display:'block',bgcolor:'action.hover'}}/>)}
-  </Box>;
+/** The due jobs, up to four with their pictures and names, then the rest in words: the jobs Plan opens with. */
+function DueJobs({vid,rows,findings,named}:{vid:VehicleId;rows:QuickRow[];findings:string[];named:boolean}){
+  const jobs=rows.filter(row=>row.key!=='checks'),checks=rows.find(row=>row.key==='checks')?.tasks.length??0;
+  const rest=[...jobs.slice(4).map(row=>row.label),...findings,...checks?[`${checks} ${jobs.length?'other ':''}check${checks===1?'':'s'}`]:[]]
+    .map((text,index)=>jobs.length&&!index||index?lowerFirst(text):text);
+  return <>
+    {jobs.length>(named?0:1)&&<Box component="ul" sx={{display:'grid',gridTemplateColumns:'repeat(4,minmax(0,1fr))',gap:1,m:0,p:0,mt:1.5,listStyle:'none',maxWidth:{sm:400}}}>
+      {jobs.slice(0,4).map(row=><Box component="li" key={row.key}>
+        <Box component="img" src={jobThumb(vid,row.picture)} alt="" loading="lazy" sx={{width:'100%',aspectRatio:'1',objectFit:'cover',borderRadius:'14px',display:'block',bgcolor:'action.hover'}}/>
+        <Typography sx={{fontSize:13,fontWeight:600,lineHeight:1.25,mt:.75,textWrap:'balance'}}>{row.label}</Typography>
+      </Box>)}
+    </Box>}
+    {rest.length>0&&<Typography sx={{fontSize:16,color:'text.secondary',mt:1.25}}>{jobs.length?'Also ':''}{rest.join(', ')}</Typography>}
+  </>;
 }
 
 /** The car's name in the bar (home only); the menu switches cars and says which one needs attention. */
