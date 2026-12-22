@@ -1,0 +1,16 @@
+{
+  "camry": {
+    "source": "local-guided/cars/source-camry.jpg",
+    "crop": [0.04, 0.27, 0.92],
+    "url": "https://commons.wikimedia.org/wiki/File:Toyota_Camry_Hybrid_LE_XV70_FL_Platinum_White_Pearl_Mica_(1).jpg",
+    "credit": "Damian B Oh, Wikimedia Commons, CC BY-SA 4.0",
+    "shows": "Facelift Camry Hybrid LE, Asia-Pacific market"
+  },
+  "crv": {
+    "source": "local-guided/cars/source-crv.jpg",
+    "crop": [0, 0, 1],
+    "url": "https://commons.wikimedia.org/wiki/File:2021_Honda_CR-V_EX_(facelift),_front_3.24.23.jpg",
+    "credit": "Kevauto, Wikimedia Commons, CC BY-SA 4.0",
+    "shows": "2021 CR-V EX, US market"
+  }
+}

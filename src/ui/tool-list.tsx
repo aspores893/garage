@@ -18,6 +18,7 @@ import { sharedStock } from '../domain/stock';
 import { request,type Overview } from './api';
 import { Message,NumberField } from './common';
 import { ToolRow } from './tools';
+import { Group } from './group';
 import { carNames,ProductPhoto,ProductPhotoButton,stockCar } from './stock';
 
 const isEquipment=(name:string):name is EquipmentName=>(equipmentNames as readonly string[]).includes(name);
@@ -79,7 +80,6 @@ function EquipmentDetails({vid,data,name,refresh,close}:{vid:VehicleId;data:Over
   </Stack>;
 }
 
-const head={fontSize:14,fontWeight:650,color:'text.secondary',pt:'14px',pb:'4px',px:{xs:2,sm:0}} as const;
 const same=(a:string,b:string)=>a.toLowerCase()===b.toLowerCase();
 
 /** The products under one tool: photo, maker and name, model and store, with Edit and Add photo. */
@@ -145,23 +145,20 @@ export function ToolInventory({data,stock,both,refresh,edit}:{data:Overview;stoc
       </>}
       trailing={<Stack direction="row" alignItems="center" gap={1}>
         {quantity(products.length===1?products[0].quantity:products.length?undefined:saved?.quantity)}
-        {flag?<Typography sx={{fontSize:14,fontWeight:650,color:'warning.main',textAlign:'right',pr:{xs:1,sm:0}}}>{flag}</Typography>:
+        {flag?<Typography sx={{fontSize:14,fontWeight:650,color:'warning.main',textAlign:'right',pr:1}}>{flag}</Typography>:
           equipment?<HaveIt own={own} title={name}/>:<Box sx={{width:8}}/>}
       </Stack>}/>;
   };
   const extraRow=(row:Entry)=><ToolRow key={row.id} name={row.title} brand={brandOf(row)||undefined} open={()=>edit(row)} stockPhoto={stockPhotoUrl(row)}
     detail={modelRest(row)||carLine(row)?<>{modelRest(row)}{carLine(row)}</>:undefined}
-    trailing={<Box sx={{pr:{xs:2,sm:0}}}>{quantity(row.quantity)}</Box>}/>;
+    trailing={<Box sx={{pr:1}}>{quantity(row.quantity)}</Box>}/>;
   const all=[...equipmentNames.filter(name=>name!=='Other tools and supplies'),...served];
-  return <Box sx={{mx:{xs:-2,sm:0}}}>
+  return <Box>
     {[...toolGroupNames,'Supplies'].map(label=>{
       const group=(title:string)=>toolGroup(title)??'Supplies';
       const rows=all.filter(name=>group(name)===label),more=extras.filter(row=>group(row.title)===label);
       if(!rows.length&&!more.length)return null;
-      return <Box key={label} component="section" aria-label={label}>
-        <Typography component="h2" sx={head}>{label}</Typography>
-        {rows.map(toolRow)}{more.map(extraRow)}
-      </Box>;
+      return <Group key={label} title={label}>{rows.map(toolRow)}{more.map(extraRow)}</Group>;
     })}
     <Message error={tool.error}/>
   </Box>;

@@ -6,7 +6,7 @@ import { ThemeProvider } from '@mui/material/styles';
 import { ArrowBack,KeyboardArrowDown,AutoStoriesOutlined,Close,GarageOutlined,History,Inventory2Outlined,MoreVert,SettingsOutlined } from '@mui/icons-material';
 import { profiles,type Session,type VehicleId,vehicleId } from '../domain/model';
 import { ApiError,request,type Overview } from './api';
-import { DelayedSpinner } from './common';
+import { Loading } from './loading';
 import { CarChip,CarOption,CarTitle,Dashboard,type Intent,type Screen } from './dashboard';
 import { PlanView,type Seed } from './journey';
 import { draftTitle } from './journey-steps';
@@ -87,7 +87,7 @@ function App(){
     :screen==='Library'?{kind:'task',title:'Library',back:()=>leave(home)}
     :{kind:'primary',title:screen};
 
-  const page=!ready||data.isPending?<DelayedSpinner label="Loading garage"/>:data.error?<Alert severity="error" action={<Button onClick={()=>data.refetch()}>Retry</Button>}>{data.error.message}</Alert>:
+  const page=!ready||data.isPending?<Loading shape={session?'step':screen==='Garage'?'home':'list'} label="Loading"/>:data.error?<Alert severity="error" action={<Button onClick={()=>data.refetch()}>Retry</Button>}>{data.error.message}</Alert>:
     session?<SessionView key={session} id={session} data={data.data} close={closeSession} editOnOpen={intent==='edit-record'} home={()=>{go('Garage');void refresh();}} replan={replan} refresh={refresh}/>:
     screen==='Garage'?<Dashboard key={selected} refresh={refresh} data={data.data} go={go} open={open} openVisit={id=>{navigate({screen:'History',visit:id,session:null});top();}}/>:
     screen==='Service'?<PlanView key={`${selected}-${intent}-${seed?.version??0}`} intent={intent} seed={seed?.value} data={data.data} open={open} go={go}
@@ -181,6 +181,6 @@ function TaskBar({chrome,car}:{chrome:Chrome;car?:ReactNode}){
           bgcolor:i<Math.round(chrome.progress!*chrome.stepCount!)?'primary.main':'divider'}}/>)}
       </Box>
     </Box>:chrome.progress!==undefined&&<Box role="progressbar" aria-label="Progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(chrome.progress*100)}
-      sx={{height:4,bgcolor:'divider'}}><Box sx={{height:'100%',width:`${chrome.progress*100}%`,bgcolor:'primary.main',borderRadius:'0 2px 2px 0'}}/></Box>}
+      sx={{height:4,bgcolor:'divider'}}><Box sx={{height:'100%',transform:`scaleX(${chrome.progress})`,transformOrigin:'0 50%',transition:'transform 250ms cubic-bezier(.77,0,.175,1)',bgcolor:'primary.main'}}/></Box>}
   </Box>;
 }

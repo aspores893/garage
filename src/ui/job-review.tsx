@@ -1,11 +1,12 @@
 'use client';
 import {Box,Button,Checkbox,Dialog,DialogContent,DialogTitle,FormControlLabel,IconButton,Stack,TextField,Typography} from '@mui/material';
-import {CheckBox,CheckBoxOutlineBlank,ChevronRight,Close} from '@mui/icons-material';
+import {ChevronRight,Close} from '@mui/icons-material';
 import type {Session,Work} from '../domain/model';
 import {decideJob,decisionFor,decisionLabels,type JobDecision} from '../domain/job-decisions';
 import {rotationComplete} from '../domain/rotation';
 import {markableDone} from '../domain/walkthrough';
 import {jobLabel,lowerFirst,modeOf} from './journey-steps';
+import {cardSx,JobThumb,rowLine,thumbInset} from './group';
 
 type Props={
   atJobEnd:boolean;finishReview:()=>void;
@@ -31,19 +32,20 @@ export function JobReview({session,checks,check,selected,select,edit,resume,next
     ?work.rotation&&rotationComplete(work.rotation):work.taskStates[procedure.id]==='done'||
     procedure.id!=='rotate'&&(modeOf(session,procedure.id)!=='guided'||markableDone(procedure)&&procedure.action!=='inspect'));
   return <>
-    {!atJobEnd&&ordered.map(({procedure:item})=>{
+    {!atJobEnd&&<Box sx={{...cardSx,mt:1}}>{ordered.map(({procedure:item})=>{
       const saved=session.status==='finished'?work.taskStates[item.id]:undefined;
       const choice=decisionFor(work,item.id)??(saved==='done'||saved==='skipped'||saved==='deferred'?saved:undefined);
-      return <Box key={item.id}><Button color="inherit" fullWidth onClick={()=>select(item.id)}
-        sx={{textAlign:'left',minHeight:54,borderBottom:1,borderColor:'divider',borderRadius:0,gap:1,px:0}}>
-        <Box flex={1}><Typography fontWeight={650}>{jobLabel(item)}</Typography>
+      return <Box key={item.id} sx={rowLine(thumbInset)}><Button color="inherit" fullWidth onClick={()=>select(item.id)} aria-label={`${jobLabel(item)}, ${choice?decisionLabels[choice]:'Review'}`}
+        sx={{textAlign:'left',minHeight:68,borderRadius:0,gap:1.5,px:2,py:1.25}}>
+        <JobThumb vehicle={session.vehicleId} task={item.id} badge={choice&&(choice==='done'?'done':'due')}/>
+        <Box flex={1} minWidth={0}><Typography fontWeight={600} lineHeight={1.3}>{jobLabel(item)}</Typography>
           {(work.jobNotes?.[item.id]||work.reasons[item.id])&&<Typography variant="body2" color="text.secondary" sx={{overflowWrap:'anywhere'}}>{work.jobNotes?.[item.id]||work.reasons[item.id]}</Typography>}
         </Box>
-        <Typography color={choice?'text.secondary':'primary'}>{choice?decisionLabels[choice]:'Review'}</Typography>
-        <ChevronRight fontSize="small"/>
+        {choice&&choice!=='done'&&<Typography sx={{fontSize:14,fontWeight:600,color:'warning.main'}}>{decisionLabels[choice]}</Typography>}
+        <ChevronRight sx={{color:'text.secondary',mr:-.75}}/>
       </Button>
       </Box>;
-    })}
+    })}</Box>}
     <Dialog open={!!procedure} onClose={close} maxWidth={false} aria-labelledby="review-job-title"
       sx={{'& .MuiBackdrop-root':{bgcolor:'#0b101999'}}}
       slotProps={{paper:{sx:theme=>({m:0,width:'min(90%,390px)',maxHeight:'86dvh',borderRadius:'16px',fontFeatureSettings:'normal',
@@ -59,16 +61,16 @@ export function JobReview({session,checks,check,selected,select,edit,resume,next
               const key=procedure.id+'/'+step.id;
               return <FormControlLabel key={key} label={step.label} sx={{minHeight:48,m:0,py:1,gap:1.5,
                 '& + .MuiFormControlLabel-root':{borderTop:1,borderColor:'divider'},'& .MuiFormControlLabel-label':{fontSize:15,lineHeight:1.35}}}
-                control={<Checkbox icon={<CheckBoxOutlineBlank/>} checkedIcon={<CheckBox/>} sx={{p:0,minWidth:21,minHeight:21}} checked={!!checks[key]}
+                control={<Checkbox sx={{p:0,minWidth:28,minHeight:28}} checked={!!checks[key]}
                 onChange={event=>check(key,event.target.checked)}/>}/>;
             })}
-            <TextField fullWidth size="small" multiline maxRows={4} placeholder="Note" sx={{mt:1.25,mb:1,'& .MuiOutlinedInput-root':{minHeight:42,bgcolor:'background.default',borderRadius:1}}}
+            <TextField fullWidth size="small" multiline maxRows={4} placeholder="Note" sx={{mt:1.25,mb:1,'& .MuiOutlinedInput-root':{minHeight:42,borderRadius:'11px'}}}
               slotProps={{htmlInput:{maxLength:1000,'aria-label':'Job note'}}} value={work.jobNotes?.[procedure.id]??''}
               onChange={event=>{
                 const value=event.target.value;
                 edit(previous=>({...previous,jobNotes:{...previous.jobNotes,[procedure.id]:value}}));
               }}/>
-            {!locked&&canComplete&&<Button variant="contained" sx={theme=>({mt:1,minHeight:48,borderRadius:'9px',color:'#fff',bgcolor:'#194c84',...theme.applyStyles('dark',{bgcolor:'#204f86'})})} onClick={()=>decide('done')}>Mark {lowerFirst(jobLabel(procedure))} complete</Button>}
+            {!locked&&canComplete&&<Button variant="contained" sx={theme=>({mt:1,minHeight:48,borderRadius:'14px',color:'#fff',bgcolor:'primary.main',...theme.applyStyles('dark',{bgcolor:'#204f86'})})} onClick={()=>decide('done')}>Mark {lowerFirst(jobLabel(procedure))} complete</Button>}
             {next&&<Button onClick={next.go}>Go to {next.title}</Button>}
             {(!next||!canComplete)&&<Button variant={canComplete?'text':'contained'} sx={{minHeight:48}} onClick={()=>{close();resume(procedure.id);}}>{session.status==='finished'?'Edit steps':'Resume job'}</Button>}
             {!locked&&<Stack direction="row" justifyContent="space-between" sx={{borderTop:1,borderColor:'divider',mt:1,'& .MuiButton-root':{flex:1,fontSize:14,fontWeight:550,color:'text.secondary',px:0}}}>

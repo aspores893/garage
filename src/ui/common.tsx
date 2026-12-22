@@ -1,10 +1,10 @@
 'use client';
-import { Alert,Box,Button,ButtonBase,Chip,Collapse,CircularProgress,Dialog,DialogActions,DialogContent,DialogTitle,IconButton,InputAdornment,InputBase,Menu,MenuItem,Paper,Stack,TextField,ToggleButton,ToggleButtonGroup,Typography } from '@mui/material';
+import { Alert,Box,Button,ButtonBase,Chip,Collapse,Dialog,DialogActions,DialogContent,DialogTitle,IconButton,InputAdornment,InputBase,Menu,MenuItem,Paper,Stack,TextField,ToggleButton,ToggleButtonGroup,Typography } from '@mui/material';
 import { Check, CheckCircleOutline, ChevronRight, Close, ConstructionOutlined, ErrorOutline, ExpandMore, MoreVert, RemoveCircleOutline, ReportProblemOutlined, WarningAmberRounded } from '@mui/icons-material';
 import { torqueText } from '../domain/units';
 import {ZodError} from 'zod';
 import {inputError} from '../domain/input-errors';
-import {useEffect,useId,useState,type ReactNode} from 'react';
+import {useId,useState,type ReactNode} from 'react';
 import { soft,type } from './theme';
 import { conditions,type Condition } from '../domain/model';
 
@@ -26,9 +26,10 @@ export function Disclosure({title,count,small=false,defaultOpen=false,open:shown
   const [own,setOwn]=useState(defaultOpen);
   const open=shown??own;
   const id=useId();
-  return <Box sx={small?undefined:{borderTop:1,borderBottom:1,borderColor:'divider','& + &':{mt:'-1px'}}}>
+  return <Box sx={small?undefined:{bgcolor:'var(--group-bg, var(--mui-palette-background-paper))',borderRadius:'calc(var(--group-pad, 16px) * 1.25)',px:'var(--group-pad, 16px)',
+    borderTop:'1px solid var(--group-line, transparent)',borderBottom:'1px solid var(--group-line, transparent)'}}>
     <ButtonBase aria-expanded={open} aria-controls={id} onClick={()=>{setOwn(!open);toggle?.(!open);}}
-      sx={{width:'100%',minHeight:small?44:52,gap:1,justifyContent:'flex-start',textAlign:'left',color:small?'text.secondary':'text.primary'}}>
+      sx={{width:'100%',minHeight:small?44:56,gap:1,justifyContent:'flex-start',textAlign:'left',color:small?'text.secondary':'text.primary'}}>
       {small&&<ChevronRight aria-hidden sx={{fontSize:20,transform:open?'rotate(90deg)':undefined,transition:'transform .15s'}}/>}
       {icon}
       <Typography component="span" sx={{flex:small?undefined:1,fontSize:small?15:16,fontWeight:small?500:650}}>{title}</Typography>
@@ -38,11 +39,14 @@ export function Disclosure({title,count,small=false,defaultOpen=false,open:shown
     <Collapse in={open} unmountOnExit><Box id={id} sx={{pb:small?1:1.5}}>{children}</Box></Collapse>
   </Box>;
 }
-export function Empty({title,description,action}:{title:string;description?:string;action?:ReactNode}){
-  return <Box sx={{py:2}}>
-    <Typography component="h2" variant="h6">{title}</Typography>
-    {description&&<Typography color="text.secondary" variant="body2" mt={.5}>{description}</Typography>}{action}
-  </Box>;
+/** A page or list with nothing in it: its icon, one line and at most one action, centred in the space it leaves. */
+export function Empty({title,description,icon,action}:{title:string;description?:string;icon?:ReactNode;action?:ReactNode}){
+  return <Stack alignItems="center" textAlign="center" sx={{minHeight:'min(52svh,420px)',justifyContent:'center',px:3,py:4}}>
+    {icon&&<Box aria-hidden sx={{display:'grid',placeItems:'center',width:72,height:72,borderRadius:'50%',bgcolor:'action.hover',color:'text.secondary',mb:2,'& svg':{fontSize:34}}}>{icon}</Box>}
+    <Typography component="h2" sx={{fontSize:20,fontWeight:700,letterSpacing:'-.01em',lineHeight:1.25}}>{title}</Typography>
+    {description&&<Typography color="text.secondary" mt={.5} sx={{maxWidth:300}}>{description}</Typography>}
+    {action&&<Box mt={2}>{action}</Box>}
+  </Stack>;
 }
 const icons={green:CheckCircleOutline,yellow:ReportProblemOutlined,red:ErrorOutline,gray:RemoveCircleOutline,na:RemoveCircleOutline};
 const palette={green:'success',yellow:'warning',red:'error',gray:'default',na:'default'} as const;
@@ -85,13 +89,6 @@ export function Confirm({open,title,text,close,confirm,busy,action='Remove',dism
 }
 export function TaskIcon({category}:{category:string}){
   return <Box sx={{width:42,height:42,borderRadius:2,bgcolor:'action.hover',display:'grid',placeItems:'center',flexShrink:0}}><ConstructionOutlined color="primary" fontSize="small" titleAccess={category}/></Box>;
-}
-
-/** A page loader that shows nothing for the first 600 ms, so fast loads never flash a spinner. */
-export function DelayedSpinner({label,delay=600}:{label:string;delay?:number}){
-  const [shown,setShown]=useState(false);
-  useEffect(()=>{const timer=setTimeout(()=>setShown(true),delay);return ()=>clearTimeout(timer);},[delay]);
-  return <Stack alignItems="center" py={6} aria-busy>{shown&&<CircularProgress aria-label={label}/>}</Stack>;
 }
 
 /** A large tabular value: a spec, target or timer. last is the previous reading, shown beneath. */
@@ -206,7 +203,7 @@ export function FieldLabel({children,unit,action}:{children:ReactNode;unit?:stri
 
 /** A full-width row that opens something: optional thumbnail, title, detail and a chevron. */
 export function LinkRow({title,detail,thumb,first,onClick}:{title:string;detail?:ReactNode;thumb?:string;/** Leads the page: the line goes below. */first?:boolean;onClick:()=>void}){
-  return <ButtonBase onClick={onClick} sx={{width:'100%',minHeight:64,gap:1.5,justifyContent:'flex-start',textAlign:'left',[first?'borderBottom':'borderTop']:1,borderColor:'divider',mt:first?0:2,py:1}}>
+  return <ButtonBase onClick={onClick} sx={{width:'100%',minHeight:64,gap:1.5,justifyContent:'flex-start',textAlign:'left',...(first?{bgcolor:'background.paper',borderRadius:'20px',px:2}:{borderTop:1,borderColor:'divider',mt:2}),py:1}}>
     {thumb&&<Box component="img" src={thumb} alt="" sx={{width:56,height:56,borderRadius:'10px',objectFit:'cover',flex:'none'}}/>}
     <Box sx={{flex:1,minWidth:0}}>
       <Typography sx={{fontWeight:600,fontSize:16}}>{title}</Typography>

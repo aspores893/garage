@@ -117,8 +117,9 @@ export function BayPhoto({id,numbers,active,choose}:{id:string;numbers:Record<st
   if(!base||!manifest[base.ref]?.path)return null;
   const view={...base,marks:base.marks.filter(mark=>numbers[mark.id]!==undefined)};
   const frame=(big:boolean)=><Frame id={id} view={view} active={active} choose={choose} failed={failed} onError={()=>setFailed(true)} square={!big} numbers={numbers}/>;
-  return <Box sx={{position:'relative',mx:{xs:-2,sm:0},bgcolor:'#000',borderRadius:{xs:0,sm:1.5}}}>
-    <Box onClick={()=>!failed&&setZoom(true)} sx={{width:`min(100%, calc(min(45svh, 420px) * ${ratioOf(view)}))`,mx:'auto',cursor:'zoom-in'}}>{frame(false)}</Box>
+  return <Box sx={{position:'relative',mx:{xs:-2,sm:0},overflow:'hidden',borderRadius:{xs:0,sm:1.5}}}>
+    {!failed&&<Box component="img" aria-hidden alt="" src={manifest[base.ref].path} sx={{position:'absolute',inset:'-10%',width:'120%',height:'120%',objectFit:'cover',filter:'blur(22px) brightness(.72)'}}/>}
+    <Box onClick={()=>!failed&&setZoom(true)} sx={{position:'relative',width:`min(100%, calc(min(45svh, 420px) * ${ratioOf(view)}))`,mx:'auto',cursor:'zoom-in'}}>{frame(false)}</Box>
     <Dialog fullScreen open={zoom} onClose={()=>setZoom(false)} slotProps={{paper:{sx:{bgcolor:'#111'}}}}>
       <IconButton aria-label="Close" onClick={()=>setZoom(false)} sx={{position:'fixed',top:8,right:8,zIndex:2,...touchControl,bgcolor:'rgba(255,255,255,.9)','&:hover':{bgcolor:'#fff'}}}><Close/></IconButton>
       <Box sx={{overflow:'auto',width:'100%',height:'100%',display:'flex',alignItems:'center',touchAction:'pan-x pan-y pinch-zoom'}}>
@@ -274,8 +275,11 @@ export function StepViews({list,refs,notes,variant,overlay,show,clips=[],lines=[
           '&::-webkit-scrollbar':{display:'none'},borderRadius:step?{xs:0,sm:1.5}:1.5,bgcolor:step?'#000':'action.hover'}}>
         {slides.map((slide,position)=><Box key={slide.key} role="group" aria-roledescription="slide" aria-label={`${position+1} of ${slides.length}`}
           onClick={()=>{if(!missing.includes(slide.view.ref)){go(position);setZoom(1);}}}
-          sx={{flex:'0 0 100%',scrollSnapAlign:'center',scrollSnapStop:'always',display:'flex',justifyContent:'center',cursor:'zoom-in'}}>
-          <Box sx={{width:`min(100%, calc(${photoHeight} * ${ratioOf(slide.view)}))`}}>
+          sx={{flex:'0 0 100%',height:'100%',position:'relative',overflow:'hidden',scrollSnapAlign:'center',scrollSnapStop:'always',display:'flex',justifyContent:'center',alignItems:'center',cursor:'zoom-in'}}>
+          {/* A slide shorter than the frame sits on its own blurred copy, not on black bars. */}
+          {step&&ratioOf(slide.view)>tallest+.02&&!missing.includes(slide.view.ref)&&<Box component="img" aria-hidden alt="" src={manifest[slide.view.ref].path} loading="lazy"
+            sx={{position:'absolute',inset:'-10%',width:'120%',height:'120%',objectFit:'cover',filter:'blur(22px) brightness(.72)'}}/>}
+          <Box sx={{position:'relative',width:`min(100%, calc(${photoHeight} * ${ratioOf(slide.view)}))`}}>
             <Frame id={slide.id} view={slide.view} focus={slide.mark} active={position===index?active:slide.mark} choose={position===index?choose:undefined}
               failed={missing.includes(slide.view.ref)} onError={()=>markMissing(slide.view.ref)} lazy={position!==index} square={step}/>
           </Box>

@@ -9,7 +9,7 @@ import {tireInstance,tireStep} from '../domain/tire-inspection';
 import {wheelInstance,wheelPart} from '../domain/wheel-area';
 import {cornerNames} from '../domain/rotation';
 import { ApiError,formatMiles,request } from './api';
-import { ChoiceChips,Disclosure,Message } from './common';
+import { ChoiceChips,Disclosure,Empty,Message } from './common';
 import { Sheet,SheetActions } from './sheet';
 import { useUndo } from './snackbar';
 import { srOnly } from './theme';
@@ -348,7 +348,7 @@ export function PhotoGallery({row,existing,ready,refresh,uploads:shared,dashboar
   const tile={aspectRatio:'1',borderRadius:1.5,overflow:'hidden',display:'block',width:'100%',position:'relative',bgcolor:'action.hover'} as const;
   return <Box component="section" aria-label="Service photos">
     <Stack direction="row" alignItems="center" columnGap={2} flexWrap="wrap">
-      <Typography component="h2" sx={{fontSize:15,fontWeight:650,color:'text.secondary',mr:'auto'}}>Photos{photos.length+dashboard.length>0&&<Box component="span" sx={{color:'text.secondary',fontWeight:600,ml:.75}}>{photos.length+dashboard.length}</Box>}</Typography>
+      <Typography component="h2" sx={{fontSize:20,fontWeight:700,letterSpacing:'-.015em',px:.5,mr:'auto'}}>Photos{photos.length+dashboard.length>0&&<Box component="span" sx={{color:'text.secondary',fontWeight:600,ml:.75}}>{photos.length+dashboard.length}</Box>}</Typography>
       <Button component="label" startIcon={<PhotoLibraryOutlined/>} sx={{minHeight:48,px:0}}>
         Add photos<CaptureInput label="Add photos to service" camera={false} multiple onFiles={files=>uploads.add(files,unassignedPhoto)}/>
       </Button>
@@ -489,7 +489,7 @@ export function TirePhotoHistory({sessions,refresh,open}:{
   }
   const instance=identities.has(selected)?selected:identities.keys().next().value;
   const tire=instance?identities.get(instance):undefined;
-  if(!tire)return <Typography color="text.secondary">No tire history yet.</Typography>;
+  if(!tire)return <Empty icon={<PhotoLibraryOutlined/>} title="No tire photos yet"/>;
   return <Stack gap={1.5}>
     <TextField select label="Tire last recorded at" value={instance} onChange={e=>setSelected(e.target.value)}>
       {[...identities].map(([id,{row,position}])=><MenuItem key={id} value={id}>{position}, {row.work.date}</MenuItem>)}
@@ -521,7 +521,7 @@ export function WheelComponentHistory({sessions,refresh,open}:{
   }
   const active=instances.has(selected)?selected:instances.keys().next().value;
   const component=active?instances.get(active):undefined;
-  if(!component)return <Typography color="text.secondary">No wheel component history yet.</Typography>;
+  if(!component)return <Empty icon={<PhotoLibraryOutlined/>} title="No wheel parts recorded yet"/>;
   const row=component.observations[0].row;
   return <Stack gap={1.5}>
     <TextField select label="Component last inspected" value={active} onChange={event=>setSelected(event.target.value)}>

@@ -27,7 +27,7 @@ export function Sheet({open,close,title,name,actions,children,labelledBy,fit}:{o
   },[open,name,id]);
   return <SwipeableDrawer anchor="bottom" open={open} onClose={close} onOpen={()=>{}} disableDiscovery disableSwipeToOpen ModalProps={{keepMounted:false}}
     slotProps={{paper:{role:'dialog','aria-modal':true,'aria-labelledby':title?titleId:undefined,sx:{
-      borderTopLeftRadius:28,borderTopRightRadius:28,maxHeight:'92svh',minHeight:fit?undefined:'min(50svh, 100%)',mx:'auto',width:'100%',maxWidth:640,
+      borderTopLeftRadius:28,borderTopRightRadius:28,maxHeight:'92svh',minHeight:fit?undefined:'min(50svh, 100%)',mx:'auto',width:'100%',maxWidth:640,'--group-bg':'transparent','--group-pad':'0px','--group-line':'var(--mui-palette-divider)',
       overscrollBehavior:'contain',pb:'env(safe-area-inset-bottom, 0px)'}}}}>
     <Box aria-hidden sx={{width:36,height:4,borderRadius:2,bgcolor:'divider',mx:'auto',mt:'10px',mb:'6px',flex:'none'}}/>
     <Stack direction="row" alignItems="center" gap={1} sx={{pl:2.5,pr:1}}>

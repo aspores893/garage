@@ -12,6 +12,7 @@ import {applicableSupply,fluidNames,partNames,supplyNames,type SupplyKey} from '
 import {request,type Overview} from './api';
 import {Confirm,Empty,Message} from './common';
 import {Sheet,SheetActions} from './sheet';
+import {Group,rowLine} from './group';
 
 /** An inventory item's car: one car, both cars (fluids, supplies, tools) or not set yet (an imported order line). */
 export type StockCar=VehicleId|'shared'|'unassigned';
@@ -56,7 +57,7 @@ export function StockList(props:Props){
   const {rows,both}=props;
   const toolsOnly=!props.edit;
   const [selected,select]=useState<Entry|null>(null);
-  if(!rows.length)return <Empty title={props.empty??'No items'} action={props.action}/>;
+  if(!rows.length)return <Empty icon={<Inventory2Outlined/>} title={props.empty??'No items'} action={props.action}/>;
   const groupOf=(row:Entry)=>['Fluid','Part','Consumable','Tool'].includes(row.state)?row.state:'Other';
   const groups=(['Fluid','Part','Consumable','Tool','Other'] as const).filter(group=>rows.some(row=>groupOf(row)===group));
   const first=groups[0];
@@ -64,20 +65,17 @@ export function StockList(props:Props){
     {groups.map(group=>{
       const items=rows.filter(row=>groupOf(row)===group)
         .sort((a,b)=>a.title.localeCompare(b.title)||a.vehicleId.localeCompare(b.vehicleId));
-      return <Box key={group} mb={2}>
-        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{minHeight:props.action&&group===first?48:36}}>
-          <Typography component="h2" fontSize={14} fontWeight={650} color="text.secondary">{groupNames[group]}</Typography>{group===first&&props.action}
-        </Stack>
-        {items.map(row=><ButtonBase key={row.id} component={toolsOnly?'div':'button'} disabled={toolsOnly} onClick={()=>select(row)} sx={{display:'flex',width:'100%',gap:1.5,py:1.4,textAlign:'left',borderBottom:1,borderColor:'divider'}}>
+      return <Group key={group} title={groupNames[group]} first={group===first} action={group===first?props.action:undefined}>
+        {items.map(row=><ButtonBase key={row.id} component={toolsOnly?'div':'button'} disabled={toolsOnly} onClick={()=>select(row)} sx={{display:'flex',width:'100%',gap:1.5,py:1.4,px:2,minHeight:72,textAlign:'left',...rowLine(82)}}>
           <ProductPhoto row={row}/>
           <Box sx={{flex:1,minWidth:0,overflowWrap:'anywhere'}}>
             <Typography fontWeight={650} lineHeight={1.25}><BrandTitle brand={brandOf(row)||undefined}>{row.title}</BrandTitle></Typography>
             {modelRest(row)&&<Typography variant="body2" color="text.secondary">{modelRest(row)}</Typography>}
-            {(both||toolsOnly||sharedStock(row)||row.purchase?.scope==='unassigned')&&<Typography variant="body2" color="primary.main">{stockCar(row)==='unassigned'?'Car: Not set':carNames[stockCar(row)]}</Typography>}
+            {(both||toolsOnly||sharedStock(row)||row.purchase?.scope==='unassigned')&&<Typography variant="body2" color="text.secondary">{stockCar(row)==='unassigned'?'Car: Not set':carNames[stockCar(row)]}</Typography>}
           </Box>
           <Quantity row={row}/>
         </ButtonBase>)}
-      </Box>;
+      </Group>;
     })}
     <Sheet fit name="stock" open={!!selected} title={selected?.title} close={()=>select(null)}>
       {selected&&<StockDetail {...props} row={selected} close={()=>select(null)}/>}

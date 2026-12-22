@@ -1,6 +1,6 @@
 import { createElement } from 'react';
-import { CheckCircle,RadioButtonUnchecked,RemoveCircle } from '@mui/icons-material';
 import { createTheme,type Theme } from '@mui/material/styles';
+import { TickIcon } from './tick';
 
 // Type and touch tokens (UI overhaul §5). Every control is at least 48 px; the main action of a page is 56 px.
 export const type={
@@ -32,8 +32,8 @@ export function buildTheme(){
   return createTheme({
     cssVariables:{colorSchemeSelector:'class'},
     colorSchemes:{
-      light:{palette:{primary:{main:'#205998',contrastText:'#fff'},secondary:{main:'#455970'},background:{default:'#f7f7f5',paper:'#fff'},text:{primary:'#242526',secondary:'#5c5e60'},divider:'#dedfe1',warning:{main:'#875100'},error:{main:'#a32137'},success:{main:'#17623f'}}},
-      dark:{palette:{primary:{main:'#93c5ff',contrastText:'#102840'},secondary:{main:'#b8cde4'},background:{default:'#1e1f20',paper:'#2b2c2e'},text:{primary:'#f5f5f3',secondary:'#c3c4c5'},divider:'#47494c',warning:{main:'#ffd086'},error:{main:'#ff9ea5'},success:{main:'#9be6b9'}}},
+      light:{palette:{primary:{main:'#205998',contrastText:'#fff'},secondary:{main:'#455970'},background:{default:'#f2f2f0',paper:'#fff'},text:{primary:'#242526',secondary:'#5c5e60'},divider:'#dedfe1',warning:{main:'#875100'},error:{main:'#a32137'},success:{main:'#17623f'}}},
+      dark:{palette:{primary:{main:'#93c5ff',contrastText:'#102840'},secondary:{main:'#b8cde4'},background:{default:'#151617',paper:'#242628'},text:{primary:'#f5f5f3',secondary:'#c3c4c5'},divider:'#47494c',warning:{main:'#ffd086'},error:{main:'#ff9ea5'},success:{main:'#9be6b9'}}},
     },
     typography:{
       fontFamily:'var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
@@ -48,21 +48,23 @@ export function buildTheme(){
     },
     shape:{borderRadius:8},
     components:{
-      MuiButton:{defaultProps:{disableElevation:true},styleOverrides:{root:{minHeight:touch.control,borderRadius:14,fontWeight:650},sizeSmall:{minHeight:touch.control},sizeLarge:{minHeight:touch.primary,fontSize:17}}},
+      MuiButton:{defaultProps:{disableElevation:true},styleOverrides:{root:{minHeight:touch.control,borderRadius:14,fontWeight:650,
+        // A press answers under the finger.
+        transition:'background-color .15s, border-color .15s, color .15s, transform 160ms cubic-bezier(.23,1,.32,1)','&:active':{transform:'scale(.98)'}},sizeSmall:{minHeight:touch.control},sizeLarge:{minHeight:touch.primary,fontSize:17}}},
       MuiIconButton:{styleOverrides:{root:{minHeight:touch.control,minWidth:touch.control}}},
-      MuiToggleButton:{styleOverrides:{root:{minHeight:touch.control,textTransform:'none'}}},
+      MuiToggleButton:{styleOverrides:{root:{'&:not(.Mui-selected)':{backgroundColor:'var(--mui-palette-background-paper)'},minHeight:touch.control,textTransform:'none',transition:'background-color .15s, color .15s'}}},
       MuiTab:{styleOverrides:{root:{minHeight:touch.control,textTransform:'none'}}},
       MuiMenuItem:{styleOverrides:{root:{minHeight:touch.control}}},
       // Round tick boxes, a little larger than MUI's 24 px.
-      MuiCheckbox:{defaultProps:{icon:createElement(RadioButtonUnchecked),checkedIcon:createElement(CheckCircle),indeterminateIcon:createElement(RemoveCircle)},styleOverrides:{root:{padding:10,minWidth:touch.control,minHeight:touch.control,'& .MuiSvgIcon-root':{fontSize:28}}}},
+      MuiCheckbox:{defaultProps:{icon:createElement(TickIcon),checkedIcon:createElement(TickIcon,{state:'on'}),indeterminateIcon:createElement(TickIcon,{state:'some'})},styleOverrides:{root:{padding:10,minWidth:touch.control,minHeight:touch.control,'& .MuiSvgIcon-root':{fontSize:28}}}},
       MuiRadio:{styleOverrides:{root:{padding:12,minWidth:touch.control,minHeight:touch.control}}},
       MuiTextField:{defaultProps:{size:'medium'}},
-      MuiOutlinedInput:{styleOverrides:{root:{minHeight:touch.control}}},
+      MuiOutlinedInput:{styleOverrides:{root:{minHeight:touch.control,backgroundColor:'var(--mui-palette-background-paper)'}}},
       MuiPaper:{styleOverrides:{root:{backgroundImage:'none'}}},
       // Bare ButtonBase rows and pills take the page's type (browsers give <button> their own font).
       MuiButtonBase:{styleOverrides:{root:{fontFamily:'inherit'}}},
       MuiDrawer:{styleOverrides:{paper:{overscrollBehavior:'contain'}}},
-      MuiDialog:{styleOverrides:{paper:{overscrollBehavior:'contain'}}},
+      MuiDialog:{styleOverrides:{paper:{overscrollBehavior:'contain','--group-bg':'transparent','--group-pad':'0px','--group-line':'var(--mui-palette-divider)'}}},
     },
   });
 }

@@ -3,9 +3,10 @@
 // Both are kept on this device only (localStorage). A ticked item is never recorded as a result and never blocks
 // moving on; the step itself is still saved with Save and next.
 import { createContext,useCallback,useContext,useEffect,useMemo,useRef,useState,useSyncExternalStore,type ReactNode } from 'react';
-import { Check,ExpandMore,GraphicEqRounded,TimerOutlined,WarningAmberRounded } from '@mui/icons-material';
+import { ExpandMore,GraphicEqRounded,TimerOutlined,WarningAmberRounded } from '@mui/icons-material';
 import { Box,Button,ButtonBase,Collapse,Stack,Typography,useMediaQuery } from '@mui/material';
 import { srOnly } from './theme';
+import { TickIcon } from './tick';
 import { specReading } from './common';
 import { sentences } from '../domain/sentences';
 import { useWakeLock } from './wake-lock';
@@ -49,10 +50,7 @@ export function Caution({text}:{text:string}){
   </Stack>;
 }
 
-const box=(ticked:boolean)=><Box aria-hidden sx={{flex:'0 0 auto',width:26,height:26,borderRadius:'50%',border:2,display:'grid',placeItems:'center',color:'background.default',
-  borderColor:'var(--tone)',bgcolor:ticked?'var(--tone)':'transparent',transition:'background-color .15s'}}>
-  {ticked&&<Check sx={{fontSize:20,strokeWidth:1,stroke:'currentColor'}}/>}
-</Box>;
+const box=(ticked:boolean)=><TickIcon aria-hidden state={ticked?'on':'off'} sx={{flex:'0 0 auto',fontSize:32,color:'var(--tone)'}}/>;
 const tones=[['#ae4352','#ff98a2'],['#b15a24','#ffae7c'],['#886b12','#eed074'],['#257359','#86d6b5'],
   ['#286ab1','#80bcff'],['#5756ae','#aca9ff'],['#88499d','#d5a0ee']];
 
@@ -133,7 +131,7 @@ export function StepChecklist({items,storageKey,onShow,slot,times,playing}:{item
             if(!expanded||!expandable)onShow?.(index);
           }}
             sx={{flex:1,minWidth:0,minHeight:51,justifyContent:'space-between',alignItems:'center',textAlign:'left',gap:1,py:'7px',flexWrap:'wrap','& > .MuiTypography-root':{flex:'1 1 105px'}}}>
-            <Typography sx={{color:'text.primary',fontWeight:480,lineHeight:1.26,letterSpacing:'-.2px',fontSize:16,'@media(max-width:380px)':{fontSize:14},minWidth:0}}>{label}</Typography>
+            <Typography sx={{color:ticked?'text.secondary':'text.primary',transition:'color .15s',fontWeight:480,lineHeight:1.26,letterSpacing:'-.2px',fontSize:16,'@media(max-width:380px)':{fontSize:14},minWidth:0}}>{label}</Typography>
             <Stack direction="row" alignItems="center" gap={1} sx={{flex:'none'}}>
               <LineSpecs specs={specs} label={label}/>
               {time?<Box component="span" sx={{display:'flex',alignItems:'center',gap:.5,fontSize:13,'@media(max-width:380px)':{fontSize:12},fontWeight:550,fontVariantNumeric:'tabular-nums',

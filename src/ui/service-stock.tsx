@@ -1,5 +1,5 @@
 'use client';
-import {CheckBox,CheckBoxOutlineBlank} from '@mui/icons-material';
+import {TickIcon} from './tick';
 import {Box,ButtonBase,MenuItem,Stack,TextField,Typography} from '@mui/material';
 import type {Entry,Session,Work} from '../domain/model';
 import {jobSupplies} from '../domain/preparation';
@@ -41,7 +41,7 @@ function Picker({rows,task,supply,selected,edit,job}:{rows:Entry[];task:string;s
     {rows.length===1&&!missing?<ButtonBase aria-label={label} aria-pressed={!!selected} onClick={()=>pick(selected?undefined:rows[0])}
       sx={{textAlign:'left',gap:.75,py:.75,px:1,borderRadius:'10px',border:1,borderColor:selected?'primary.main':'divider'}}>
       <Box flex={1}><Typography variant="caption" color="text.secondary">{label}</Typography><Product item={rows[0]}/></Box>
-      {selected?<CheckBox color="primary"/>:<CheckBoxOutlineBlank color="action"/>}
+      <TickIcon state={selected?'on':'off'} color={selected?'primary':'action'} sx={{fontSize:28}}/>
     </ButtonBase>:<TextField select fullWidth label={label} value={selected?.inventoryId??''}
       onChange={e=>pick(rows.find(row=>row.id===e.target.value))} sx={{'& .MuiSelect-select':{py:1.25}}}>
       <MenuItem value="">No stock used</MenuItem>

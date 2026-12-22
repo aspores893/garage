@@ -4,7 +4,7 @@ import { useEffect,useRef,useState,type ReactNode } from 'react';
 import { TicksContext,type Ticks } from './step-aids';
 import { withTransition } from './motion';
 import { useMutation,useQuery } from '@tanstack/react-query';
-import { ArrowBack,ArrowForward,ImageOutlined,CheckCircle,PictureAsPdfOutlined,RadioButtonUnchecked } from '@mui/icons-material';
+import { ArrowBack,ArrowForward,ImageOutlined,PictureAsPdfOutlined } from '@mui/icons-material';
 import { Alert,Box,Button,ButtonBase,Checkbox,FormControlLabel,IconButton,MenuItem,Stack,TextField,Typography } from '@mui/material';
 import { conditions,emptyResult,profiles,servicePhotoStep,unassignedPhoto,type Condition,type Entry,type Photo,type Procedure,type RecordField,type ReportItem,type Result,type Session,type Work } from '../domain/model';
 import { guidePhases,guidedTask } from '../content/guided';
@@ -25,7 +25,9 @@ import { RecordSummary,recordMeta,taskValues } from './record-summary';
 import { TrackStepUploads } from './photos';
 import { useUndo } from './snackbar';
 import { useNeeds } from './needs';
-import { DelayedSpinner,Disclosure,Message,NumberField,Panel } from './common';
+import { Loading } from './loading';
+import { TickIcon } from './tick';
+import { Disclosure,Message,NumberField,Panel } from './common';
 import { ChromeActions,SlotBar,useChrome } from './task-page';
 import { soft,srOnly } from './theme';
 import {ServiceReview} from './service-review';
@@ -51,7 +53,7 @@ import {corners,cornerNames,pattern,rotationActionsRecorded} from '../domain/rot
 
 export function SessionView({id,data,close,refresh,replan,home,editOnOpen=false}:{id:string;data:Overview;close:()=>void;refresh:()=>Promise<unknown>;replan?:(seed:Seed)=>void;home?:()=>void;editOnOpen?:boolean}){
   const saved=useQuery({queryKey:['session',id],queryFn:()=>request<Details>(`vehicle/${data.vehicle.id}/sessions/${id}`)});
-  if(saved.isPending)return <DelayedSpinner label="Loading service"/>;
+  if(saved.isPending)return <Loading shape="step" label="Loading visit"/>;
   if(!saved.data)return <Stack gap={2}><Message error={saved.error}/><Button onClick={close}>Back</Button></Stack>;
   const row=saved.data.session;
   const editingLog=editOnOpen&&row.status==='finished'&&!row.work.provenance;
@@ -111,6 +113,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
   const [gallery,setGallery]=useState(false);
   const [finishing,setFinishing]=useState(false);
   const [finishFailed,setFinishFailed]=useState(false);
+  const [justFinished,setJustFinished]=useState(false);
   const [reviewJob,setReviewJob]=useState<string|null>(null);
   const [reviewChecks,setReviewChecks]=useState<Record<string,boolean>>({});
   const [outline,setOutline]=useState(false);
@@ -374,7 +377,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
       start={()=>{edit(work=>({...work,stage:'work',cursor:0}));void flush();window.scrollTo({top:0});}}/>
     <Message error={changePlan.error??draft.error}/>
   </Stack></TicksContext.Provider>;
-  if(done&&model.status==='finished')return <FinishedVisit data={data} close={close} refresh={refresh} session={model} photos={photos} report={reports[0]}
+  if(done&&model.status==='finished')return <FinishedVisit fresh={justFinished} data={data} close={close} refresh={refresh} session={model} photos={photos} report={reports[0]}
     editRecord={startEditing} openRecord={()=>{setDone(false);window.scrollTo({top:0});}}/>;
   const recordedTask=recorded&&!review?<RecordedTask key={current.procedure.id} model={model} data={data} current={current} mode={mode} viewOnly={viewOnly}
     editing={editing} photos={photos} flush={flush} refresh={refresh} edit={edit}
@@ -391,8 +394,8 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
     if(model.status==='draft'||editing)return <SlotBar joined>
       <UploadErrors uploads={uploads}/>
       {above&&<Box sx={{mb:1}}>{above}</Box>}
-      <Box sx={theme=>({display:'grid',gridTemplateColumns:'1fr clamp(68px,22%,88px) 1fr',borderRadius:'13px',overflow:'hidden',
-        bgcolor:'#194c84',color:'#fff',...theme.applyStyles('dark',{bgcolor:'#204f86'}),
+      <Box sx={theme=>({display:'grid',gridTemplateColumns:'1fr clamp(68px,22%,88px) 1fr',borderRadius:'14px',overflow:'hidden',
+        bgcolor:'primary.main',color:'#fff',...theme.applyStyles('dark',{bgcolor:'#204f86'}),
         '& > .MuiButton-root':{borderRadius:0,color:'inherit',minHeight:56,minWidth:0,lineHeight:1.2,px:1,gap:1.25,fontWeight:720},
         '& > .MuiButton-root:first-child':{fontWeight:510},
         '&& > .Mui-disabled':{opacity:.45,color:'inherit'},'& > .MuiIconButton-root':{width:'100%',height:'100%',borderRadius:0,border:0,color:'inherit',bgcolor:'transparent',
@@ -426,7 +429,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
     setFinishFailed(!finished);
     // The reason shows at the top of the review; Finish sits at the bottom of a long page (cleanup chunk 1).
     if(!finished)window.scrollTo({top:0,behavior:'smooth'});
-    if(finished){await refresh();setDone(true);window.scrollTo({top:0});}
+    if(finished){await refresh();setJustFinished(true);setDone(true);window.scrollTo({top:0});}
     setFinishing(false);
   };
   // A shared final action can end two jobs. Each still needs its own outcome.
@@ -642,7 +645,7 @@ function StepSheet({open,model,steps,currentIndex,close,pick,review,editing}:{op
       <ButtonBase ref={now?(node:HTMLButtonElement|null)=>node?.scrollIntoView({block:'center'}):undefined} aria-current={now?'step':undefined} onClick={()=>pick(index)}
         sx={theme=>({width:'100%',minHeight:48,justifyContent:'flex-start',textAlign:'left',gap:1.75,fontSize:16,color:now?'text.primary':'text.secondary',fontWeight:now?700:400,
           ...now&&{mx:-2.5,px:2.5,width:'calc(100% + 40px)',...soft('primarySoft')(theme)}})}>
-        {saved(index)?<CheckCircle sx={{color:'primary.main'}} aria-label="Saved"/>:<RadioButtonUnchecked sx={{color:now?'primary.main':'text.secondary'}}/>}
+        <TickIcon state={saved(index)?'on':'off'} aria-label={saved(index)?'Saved':undefined} sx={{color:saved(index)||now?'primary.main':'text.secondary'}}/>
         <Box component="span" sx={{display:'flex',flexDirection:'column',py:.5}}><span>{label}</span>
           {detail&&<Box component="span" sx={{fontSize:13,fontWeight:400}}>{detail}</Box>}</Box>
       </ButtonBase>
@@ -688,7 +691,7 @@ function StepSheet({open,model,steps,currentIndex,close,pick,review,editing}:{op
       <ButtonBase ref={here?(node:HTMLButtonElement|null)=>node?.scrollIntoView({block:'center'}):undefined} aria-current={here?'step':undefined} onClick={()=>pick(open)}
         sx={theme=>({width:'100%',minHeight:48,justifyContent:'flex-start',textAlign:'left',gap:1.75,fontSize:16,color:here?'text.primary':'text.secondary',fontWeight:here?700:550,
           ...here&&{mx:-2.5,px:2.5,width:'calc(100% + 40px)',...soft('primarySoft')(theme)}})}>
-        {done&&!here?<CheckCircle sx={{color:'primary.main'}} aria-label="Saved"/>:<RadioButtonUnchecked sx={{color:here?'primary.main':'text.secondary'}}/>}
+        <TickIcon state={done&&!here?'on':'off'} aria-label={done&&!here?'Saved':undefined} sx={{color:done||here?'primary.main':'text.secondary'}}/>
         <Box component="span" sx={{display:'flex',flexDirection:'column',py:.5}}><span>{first.procedure.title}</span>
           {detail&&<Box component="span" sx={{fontSize:13,fontWeight:400}}>{detail}</Box>}</Box>
       </ButtonBase>

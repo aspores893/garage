@@ -2,6 +2,19 @@
 
 Resume here after a new session or context compaction: read `CLAUDE.md`, `docs/PRODUCT-DIRECTION.md`, `docs/PLANNING-CONTRACTS.md`, then this queue.
 
+## Appearance: pictures, cards and small moments (2026-12-22)
+
+- Owner: "do 5" (loading, ticking off, empty screens, finishing), then study similar apps and Apple's guidelines and "use the examples to improve the app". Three studies (Apple's design guidance, car and maintenance apps, step-by-step apps) agreed on grouped white cards, one picture slot per row, a car photo on Home and no black photo bars.
+- Shared pieces: `src/ui/group.tsx` (`Group`, `SectionHead`, `JobThumb`, `cardSx`, `rowLine`), `tick.tsx` (one animated tick circle), `loading.tsx` (page-shaped loading). `Sheet` and MUI dialogs set `--group-bg`, so rows inside them stay flat.
+- Job pictures: recipe `src/content/job-thumbs.json`, car photos `src/content/car-photos.json` (source and credit). `node scripts/build-job-thumbs.mjs` writes 240 px squares to the gitignored `public/guide/local-guided/jobs/` and the cars to `cars/`; rerun it after changing either file, then restart `app`. No picture for Camry floor, chassis and additive: those show an icon.
+- The car photos are Wikimedia Commons (CC BY-SA 4.0), not the owner's cars: a US 2021 CR-V EX and an Asia-Pacific facelift Camry Hybrid LE. To swap one, replace `cars/source-<car>.jpg` and its crop.
+- Home: car photo, "Also due" and "Coming up" as picture rows, Log work beside Done instead of floating. Plan, Prepare, Inventory, Library, History, Review, Settings and visits use the cards. The add button in Inventory and History is the + in the bar. Review rows show the outcome only once it is chosen. Finishing a visit draws one tick over "Visit saved" (not on reopening).
+- Guide photos narrower than the frame sit on their own blurred copy. The closing Minder note folds what is left behind "Still to do: B, 2, 3, 7".
+- Deployed 2026-12-22 through the journey check, backup garage-pre-deploy-2026-12-22T202301Z.tar.gz; live health 200.
+- Brand logos stay beside the item name (owner, 2026-12-20), although all three studies put them on the second line.
+- A Minder service has its code as the Home heading, with its jobs under it, like the mileage services. "Coming up" shows each job once; the sheet lists the rest.
+- Checks: tsc, eslint (0 errors), 175 fast tests, copy-scan 0 to check, all 21 integration files (photo-capture timed out once with two lanes running, then passed 4 of 4 alone), 390 px light and dark, three screens at 360 px, and the journey check (2 passed) before each deploy. Also looked at 1200 px on the live app: the Prepare bar sits about 30 px left of the list there (left as is). Not checked: a real iPhone.
+
 ## Layout polish (2026-12-22)
 
 - Owner: "go through the general layouts and fix little things like centering, wrapping". Photographed 28 screens at 390 px in light, 16 of them in dark, some at 360 and 1200 px, and fixed what was off.

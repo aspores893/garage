@@ -21,7 +21,7 @@ import { liveStep,lowerFirst,type journeySteps } from './journey-steps';
 import { useNeeds } from './needs';
 import type { Overview } from './api';
 import { shortDate } from './history-visit';
-import { ChoiceChips,ConditionChip,NumberField,Segmented,SpecReadings,specReading } from './common';
+import { ChoiceChips,ConditionChip,NumberField,Disclosure,Segmented,SpecReadings,specReading } from './common';
 import { Sheet } from './sheet';
 import { PhotoPanel,StepCamera,usePhotoUploads } from './photos';
 import { GuideManual } from './planner';
@@ -117,9 +117,9 @@ function MinderStatus({model,data}:{model:Session;data:Overview}){
   return <Box sx={{borderLeft:3,borderColor:'primary.main',pl:1.25}}>
     <Typography variant="body2" fontWeight={700}>Minder {code}{model.work.oilLife!==null?`, oil life ${model.work.oilLife}%`:''}</Typography>
     <Typography variant="body2">{ready.length?`Ready to reset: ${ready.join(', ')}`:'Nothing ready to reset yet'}</Typography>
-    {waiting.length>0&&<><Typography variant="body2" color="text.secondary">Reset each item once all its work is done. Still to do:</Typography>
-      <Box component="ul" sx={{m:0,mt:.5,p:0,listStyle:'none',display:'grid',gap:.5}}>{waiting.map(item=><Typography key={item} component="li" variant="body2" color="text.secondary"
-        sx={{display:'grid',gridTemplateColumns:'1.5em 1fr'}}><Box component="span" sx={{fontWeight:700,color:'text.primary'}}>{item}</Box><span>{describe(item)}</span></Typography>)}</Box></>}
+    {waiting.length>0&&<Disclosure small title={`Still to do: ${waiting.join(', ')}`}>
+      <Box component="ul" sx={{m:0,p:0,listStyle:'none',display:'grid',gap:.5}}>{waiting.map(item=><Typography key={item} component="li" variant="body2" color="text.secondary"
+        sx={{display:'grid',gridTemplateColumns:'1.5em 1fr'}}><Box component="span" sx={{fontWeight:700,color:'text.primary'}}>{item}</Box><span>{describe(item)}</span></Typography>)}</Box></Disclosure>}
   </Box>;
 }
 

@@ -18,10 +18,11 @@ import {taskValues} from './record-summary';
 import {undocumentedCheck} from '../server/report-rows';
 import {PhotoPanel,PhotoGallery,type PhotoUploads} from './photos';
 import type {Overview} from './api';
+import {cardSx,rowLine,SectionHead} from './group';
 
 /** One review group as the app's chevron row (UI council M8); stacked groups share their dividers. */
 function ReviewGroup({label,count,children}:{label:string;count?:number;children:ReactNode}){
-  return <Box sx={{mt:'-1px'}}><Disclosure title={label} count={count}>{children}</Disclosure></Box>;
+  return <Box sx={{mt:1.5}}><Disclosure title={label} count={count}>{children}</Disclosure></Box>;
 }
 
 type FollowUp={component:string;position:string;notes:string};
@@ -122,22 +123,22 @@ export function ServiceReview({session,data,photos,uploads,pick,edit,flush,refre
     const body=<>{line.photo&&<Box component="img" alt="" src={'/api/file/'+line.photo.id+'/thumb'} sx={{width:56,height:56,flexShrink:0,borderRadius:'10px',objectFit:'cover'}}/>}
       <Box flex={1} minWidth={0}><Typography fontWeight={650}>{line.title}</Typography>{line.detail&&<Typography variant="body2" color="text.secondary">{line.detail}</Typography>}</Box>
       {line.status&&<FindingChip status={line.status}/>}</>;
-    const sx={display:'flex',alignItems:'center',width:'100%',justifyContent:'start',gap:1.5,textAlign:'left',color:'text.primary',px:0,py:1,minHeight:56};
+    const sx={display:'flex',alignItems:'center',width:'100%',justifyContent:'start',gap:1.5,textAlign:'left',color:'text.primary',px:0,py:1,minHeight:56,borderRadius:0};
     return line.index<0?<Box key={i} sx={sx}>{body}</Box>:<Button key={i} onClick={()=>pick(line.index)} sx={sx}>{body}</Button>;
   };
   const findings=attention.every(line=>line.status==='red')?'Needs service':attention.every(line=>line.status!=='red')?'Monitor':'Findings';
-  const heading=(text:string)=><Typography component="h2" sx={{fontSize:15,fontWeight:650,color:'text.secondary',pt:1.5}}>{text}</Typography>;
+  const heading=(text:string)=><SectionHead>{text}</SectionHead>;
   return <Box>
-    {attention.length>0&&<Box sx={{pb:.5,borderBottom:1,borderColor:'divider'}}>{heading(findings)}{attention.map((line,i)=><Box key={i}>
+    {attention.length>0&&<Box>{heading(findings)}<Box sx={cardSx}>{attention.map((line,i)=><Box key={i} sx={{px:2,...rowLine()}}>
       {row(line,i)}
       {line.issue&&!editing&&<Button disabled={track.isPending} onClick={()=>track.mutate(line)} sx={{px:0}}>Track issue</Button>}
-    </Box>)}<Message error={track.error}/></Box>}
+    </Box>)}</Box><Message error={track.error}/></Box>}
     {unseen.length>0&&<ReviewGroup label="Not inspected" count={unseen.length}>{unseen.map(row)}</ReviewGroup>}
     {done.length>0&&<ReviewGroup label="Done" count={done.length}>{done.map(row)}</ReviewGroup>}
     <ServiceStock session={session} data={data} edit={edit}/>
     {/* The reading confirmed at the start carries over (mockup r3 10); the pencil opens the date and odometer. */}
     {session.work.odometer!==null&&!editReading?<ButtonBase onClick={()=>setEditReading(true)} aria-label={`Date and odometer: ${session.work.odometer.toLocaleString('en-US')} mi, ${shortDate(session.work.date)}. Edit`}
-      sx={{width:'100%',minHeight:56,justifyContent:'space-between',gap:1.5,borderBottom:1,borderColor:'divider',fontSize:17,textAlign:'left'}}>
+      sx={{...cardSx,width:'100%',minHeight:60,px:2,mt:1.5,justifyContent:'space-between',gap:1.5,fontSize:17,textAlign:'left'}}>
       <span><Box component="span" sx={{fontWeight:700}}>{session.work.odometer.toLocaleString('en-US')} mi</Box><Box component="span" sx={{color:'text.secondary'}}>, {shortDate(session.work.date)}</Box></span>
       <EditOutlined sx={{color:'text.secondary',fontSize:22}}/>
     </ButtonBase>:<Box sx={{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:1.25,mt:3}}>

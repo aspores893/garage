@@ -6,12 +6,14 @@ import { useState,type ReactNode } from 'react';
 import { useMutation,useQuery } from '@tanstack/react-query';
 import { ChevronRight,DeleteOutline,EditNoteOutlined,EditOutlined,ReceiptLongOutlined } from '@mui/icons-material';
 import { Box,Button,ButtonBase,IconButton,Stack,TextField,Typography } from '@mui/material';
-import { localDate,resultKey,servicePhotoStep,type HistoryImport,type Photo,type Session,type Work } from '../domain/model';
+import { localDate,resultKey,servicePhotoStep,type HistoryImport,type Photo,type Session,type Work,type VehicleId} from '../domain/model';
 import { workStatus } from '../domain/labels';
 import { taskMode } from '../domain/execution';
 import { recordedValues,serviceDetails,visitSummary as visitReport } from '../server/report-rows';
 import { type Details,type Overview,request } from './api';
-import { Confirm,DelayedSpinner,Disclosure,Message,NumberField,Panel } from './common';
+import { Loading } from './loading';
+import { Group,JobThumb,jobThumb,rowLine,thumbInset } from './group';
+import { Confirm,Disclosure,Message,NumberField,Panel } from './common';
 import { useChrome } from './task-page';
 import {RecordMenu,VisitPdf,dashboardFor} from './visit-actions';
 import { PhotoGallery } from './photos';
@@ -165,23 +167,33 @@ function listedAs(row:Session,imported:HistoryImport|undefined){
 }
 
 // ---------------------------------------------------------------- timeline
+/** The job a visit's picture stands for: work done first, then its checks. */
+export function visitTask(row:Session){
+  const pictured=row.tasks.filter(({procedure})=>jobThumb(row.vehicleId,procedure.id)&&procedure.id!=='reset');
+  const rank=(id:string,action:string)=>(row.work.taskStates[id]==='done'?0:2)+(action==='inspect'?1:0);
+  return pictured.sort((a,b)=>rank(a.procedure.id,a.procedure.action)-rank(b.procedure.id,b.procedure.action))[0]?.procedure.id;
+}
+/** A finished visit: its main job's picture, what was done, then the date and mileage. The corner mark is amber when a job
+ * was deferred or skipped (owner, 2026-12-14); "1 still due" says the same in words. */
 export function VisitRow({row,onOpen}:{row:Session;onOpen:()=>void}){
-  const muted={variant:'body2',color:'text.secondary',component:'span'} as const;
-  const due=visitReport(row,[]).deferred.length;
-  const status=due?`, ${due} still due`:'';
-  return <Box component="li" sx={{borderBottom:1,borderColor:'divider'}}><ButtonBase onClick={onOpen} sx={{
-    width:'100%',textAlign:'left',px:{xs:0,sm:1},py:1.25,minHeight:64,
-    display:'grid',alignItems:'center',columnGap:{xs:1.25,sm:2},rowGap:.25,
-    gridTemplateColumns:{xs:'52px minmax(0,1fr) 20px',md:'64px minmax(0,1fr) minmax(0,240px) 150px 20px'},
-    gridTemplateAreas:{xs:'"date summary chev" "date meta chev"',md:'"date summary provider miles chev"'},
+  const report=visitReport(row,[]);
+  const due=report.deferred.length;
+  const finding=report.findings.find(item=>item.tone==='red')??report.findings.find(item=>item.tone==='yellow');
+  const complete=row.tasks.every(({procedure})=>row.work.taskStates[procedure.id]==='done');
+  const who=visitProvider(row);
+  const when=shortDate(row.work.date,row.work.date.slice(0,4)!==localDate().slice(0,4));
+  return <Box component="li" sx={rowLine(thumbInset)}><ButtonBase onClick={onOpen} sx={{
+    width:'100%',textAlign:'left',px:2,py:1.5,minHeight:76,gap:1.5,justifyContent:'flex-start',alignItems:'center',
     '&:hover':{bgcolor:'action.hover'},'&.Mui-focusVisible':{bgcolor:'action.focus'},
   }}>
-    <Typography {...muted} sx={{gridArea:'date',alignSelf:{xs:'start',md:'center'},pt:{xs:.15,md:0},whiteSpace:'nowrap'}}>{shortDate(row.work.date,false)}</Typography>
-    <Typography component="span" fontWeight={720} sx={{gridArea:'summary',overflowWrap:'anywhere'}}>{visitSummary(row)}</Typography>
-    <Typography {...muted} sx={{gridArea:'meta',display:{md:'none'},overflowWrap:'anywhere',minWidth:0}}>{visitProvider(row)}, {visitMiles(row.work.odometer)}{status}</Typography>
-    <Typography {...muted} sx={{gridArea:'provider',display:{xs:'none',md:'block'},overflowWrap:'anywhere',minWidth:0}}>{visitProvider(row)}</Typography>
-    <Typography {...muted} sx={{gridArea:'miles',display:{xs:'none',md:'block'},textAlign:'right',whiteSpace:'nowrap'}}>{visitMiles(row.work.odometer)}{status}</Typography>
-    <ChevronRight fontSize="small" sx={{gridArea:'chev',color:'text.secondary'}} aria-hidden/>
+    <JobThumb vehicle={row.vehicleId} task={visitTask(row)} badge={complete?'done':'due'}/>
+    <Box flex={1} minWidth={0} sx={{overflowWrap:'anywhere'}}>
+      <Typography component="span" display="block" sx={{fontWeight:650,lineHeight:1.3}}>{visitSummary(row)}</Typography>
+      <Typography component="span" display="block" sx={{fontSize:14,color:'text.secondary',mt:.25}}>{[when,visitMiles(row.work.odometer),who!=='DIY'&&who].filter(Boolean).join(', ')}</Typography>
+      {(due>0||finding)&&<Typography component="span" display="block" sx={{fontSize:14,fontWeight:600,color:finding?.tone==='red'?'error.main':'warning.main'}}>
+        {[due>0&&`${due} still due`,finding&&(due>0?lowerFirst(finding.title):finding.title)].filter(Boolean).join(', ')}</Typography>}
+    </Box>
+    <ChevronRight sx={{color:'text.secondary',mr:-.75}} aria-hidden/>
   </ButtonBase></Box>;
 }
 
@@ -190,10 +202,9 @@ export function VisitTimeline({rows,onOpen}:{rows:Session[];onOpen:(row:Session)
   const years=new Map<string,Session[]>();
   for(const row of rows)years.set(row.work.date.slice(0,4),[...(years.get(row.work.date.slice(0,4))??[]),row]);
   return <Box>
-    {[...years].map(([year,items])=><Box key={year} component="section" aria-label={year}>
-      <Typography component="h2" sx={{fontSize:14,fontWeight:650,color:'text.secondary',pt:1,pb:.25}}>{year}</Typography>
-      <Box component="ul" sx={{m:0,p:0,listStyle:'none'}}>{items.map(row=><VisitRow key={row.id} row={row} onOpen={()=>onOpen(row)}/>)}</Box>
-    </Box>)}
+    {[...years].map(([year,items],index)=><Group key={year} title={year} list first={!index}>
+      {items.map(row=><VisitRow key={row.id} row={row} onOpen={()=>onOpen(row)}/>)}
+    </Group>)}
   </Box>;
 }
 
@@ -214,7 +225,7 @@ export function AdministrativeHistory({rows,defaultExpanded=false}:{rows:History
 type Open='note'|'correct'|null;
 export function HistoryVisit({data,id,close,refresh,editRecord}:{data:Overview;id:string;close:()=>void;refresh:()=>Promise<unknown>;editRecord:()=>void}){
   const details=useQuery({queryKey:['session',id],queryFn:()=>request<Details>(`vehicle/${data.vehicle.id}/sessions/${id}`)});
-  if(details.isPending)return <DelayedSpinner label="Loading visit"/>;
+  if(details.isPending)return <Loading label="Loading visit"/>;
   if(details.error)return <Message error={details.error}/>;
   return <Visit data={data} refresh={refresh} key={details.data.session.revision} details={details.data} close={close} editRecord={editRecord} imported={data.imports.find(row=>row.sessionId===id)}
     reload={async()=>{await details.refetch();await refresh();}}/>;
@@ -266,19 +277,10 @@ function Visit({data,refresh,details,close,imported,reload,editRecord}:{data:Ove
   return <Stack gap={2} sx={{maxWidth:760,mx:'auto',width:'100%'}}>
     <VisitPdf session={row} report={details.reports[0]} refresh={reload}/>
     <RecordMenu session={row} edit={!provenance&&row.tasks.length>0?editRecord:undefined} close={()=>{close();void refresh();}}/>
-    {!!done.length&&<Box component="section" aria-labelledby="visit-work">
-      <Typography id="visit-work" component="h2" sx={{fontSize:15,fontWeight:650,color:'text.secondary',mb:.5}}>Done</Typography>
-      <ItemList items={done}/>
-    </Box>}
-    {!!checked.length&&<Box component="section" aria-labelledby="visit-checked">
-      <Stack direction="row" alignItems="baseline" justifyContent="space-between" gap={1} mb={.5}>
-        <Typography id="visit-checked" component="h2" sx={{fontSize:15,fontWeight:650,color:'text.secondary'}}>Checked</Typography>
-        <Typography sx={{fontSize:14}} color="text.secondary">Results not recorded</Typography>
-      </Stack>
-      <ItemList items={checked}/>
-    </Box>}
-    {row.work.notes&&open!=='note'&&<Box><Typography component="h2" sx={{fontSize:15,fontWeight:650,color:'text.secondary',mb:.5}}>Notes</Typography>
-      <Typography sx={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{row.work.notes}</Typography></Box>}
+    {!!done.length&&<Group title="Done" list first><ItemList vehicle={row.vehicleId} items={done}/></Group>}
+    {!!checked.length&&<Group title="Checked" list first={!done.length} action={<Typography sx={{fontSize:14,pr:1.5}} color="text.secondary">Results not recorded</Typography>}>
+      <ItemList vehicle={row.vehicleId} items={checked}/></Group>}
+    {row.work.notes&&open!=='note'&&<Group title="Notes"><Typography sx={{whiteSpace:'pre-wrap',overflowWrap:'anywhere',px:2,py:1.75}}>{row.work.notes}</Typography></Group>}
     <UsedStock session={row}/>
     <PhotoGallery row={row} existing={photos} ready={async()=>true} refresh={reload} dashboard={dashboardFor(data,row)}/>
     {!!documents.length&&<Stack>{documents.map(item=><Stack key={item.id} direction="row" alignItems="center" gap={.5}>
@@ -312,14 +314,15 @@ function Visit({data,refresh,details,close,imported,reload,editRecord}:{data:Ove
   </Stack>;
 }
 
-function ItemList({items}:{items:VisitItem[]}){
-  return <Box component="ul" sx={{m:0,p:0,listStyle:'none'}}>{items.map((item,i)=><Box component="li" key={item.key} sx={{py:1.1,borderTop:i?1:0,borderColor:'divider',display:'flex',gap:1,alignItems:'baseline'}}>
+function ItemList({vehicle,items}:{vehicle:VehicleId;items:VisitItem[]}){
+  return <>{items.map(item=><Box component="li" key={item.key} sx={{...rowLine(thumbInset),px:2,py:1.25,minHeight:68,display:'flex',gap:1.5,alignItems:'center'}}>
+    <JobThumb vehicle={vehicle} task={item.task} badge={item.state?'due':undefined}/>
     <Box sx={{flex:1,minWidth:0,overflowWrap:'anywhere'}}>
-      <Typography fontWeight={650}>{item.label}</Typography>
+      <Typography fontWeight={600} lineHeight={1.3}>{item.label}</Typography>
       {item.notes&&<Typography variant="body2" color="text.secondary" sx={{whiteSpace:'pre-wrap',mt:.25}}>{item.notes}</Typography>}
     </Box>
-    {item.state&&<Typography variant="body2" color="text.secondary">{item.state}</Typography>}
-  </Box>)}</Box>;
+    {item.state&&<Typography variant="body2" sx={{color:'warning.main',fontWeight:600}}>{item.state}</Typography>}
+  </Box>)}</>;
 }
 
 function Correction({row,save,error,busy,cancel}:{row:Session;save:(work:Work)=>void;error:unknown;busy:boolean;cancel:()=>void}){

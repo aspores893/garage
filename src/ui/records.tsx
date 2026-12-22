@@ -4,8 +4,8 @@ import { useState,useEffect,useRef,type ReactNode } from 'react';
 import {carOptions,genericTypes,StockList,stockCar,typeOptions,typeValue,type StockCar,type StockTypeValue} from './stock';
 import {ImportOrder} from './stock-order';
 import { useMutation,useQuery } from '@tanstack/react-query';
-import { Add,Close,CloudDownloadOutlined,DeleteOutline,EditOutlined,ExpandMore,Search } from '@mui/icons-material';
-import { Alert,Box,Button,ButtonBase,Collapse,Divider,Fab,FormControlLabel,Checkbox,IconButton,InputAdornment,MenuItem,Stack,TextField,Typography } from '@mui/material';
+import { Add,Close,CloudDownloadOutlined,DeleteOutline,EditOutlined,ExpandMore,History,PlaylistAddCheck,Search,SearchOff,ShoppingCartOutlined } from '@mui/icons-material';
+import { Alert,Box,Button,ButtonBase,Collapse,Divider,FormControlLabel,Checkbox,IconButton,InputAdornment,MenuItem,Stack,TextField,Typography } from '@mui/material';
 import {wheelPart,wheelParts,wheelPartPositions,wheelResearch,type WheelPart} from '../domain/wheel-area';
 import {supplyNames,supplyType,type SupplyKey} from '../domain/supplies';
 import {shortDate} from './needs';
@@ -19,6 +19,7 @@ import { formatMiles,request,type Overview } from './api';
 import { CarChip } from './dashboard';
 import { chipFade,Confirm,Empty,Message,NumberField,Panel,Segmented } from './common';
 import { useColorScheme } from '@mui/material/styles';
+import { Group,rowLine,SectionHead } from './group';
 import { ChromeActions,useChrome } from './task-page';
 import { Sheet } from './sheet';
 import {TirePhotoHistory,WheelComponentHistory} from './photos';
@@ -41,13 +42,12 @@ const kinds={
   minder:{title:'Maintenance Minder code',states:['Observed']},
 } satisfies Record<EntryKind,{title:string;states:string[]}>;
 
-const groupSx={fontSize:14,fontWeight:700,color:'text.secondary',pb:.5} as const;
 /** Light, dark or the device setting; kept on this device. */
 function Appearance(){
   const {mode,setMode}=useColorScheme();
   const choices=[{value:'light',label:'Light'},{value:'dark',label:'Dark'},{value:'system',label:'System'}] as const;
   return <Box>
-    <Typography component="h3" sx={{fontSize:17,fontWeight:600}}>Appearance</Typography>
+    <SectionHead first>Appearance</SectionHead>
     <Segmented label="Appearance" value={mode??null} options={choices} set={value=>{if(value)setMode(value);}}/>
   </Box>;
 }
@@ -61,8 +61,7 @@ export function VehicleSettings({data,refresh,section}:{section?:string;data:Ove
   // Two groups (UI council M7): this car's settings, then the ones for both cars, Appearance last.
   return <>
     <Stack gap={1}>
-      <Box>
-      <Typography component="h2" sx={groupSx}>{profiles[car.id].short}</Typography>
+      <Group title={profiles[car.id].short} first>
       <SettingsSection title="Odometer and identification" detail={[car.odometer!==null?formatMiles(car.odometer):'',car.trim].filter(Boolean).join(', ')}>
       <Stack gap={2} component="form" onSubmit={e=>{e.preventDefault();save.mutate();}}>
         <Message error={save.error}/>{feedback&&<Alert severity="success">Vehicle settings saved.</Alert>}
@@ -83,17 +82,16 @@ export function VehicleSettings({data,refresh,section}:{section?:string;data:Ove
         <ServiceIntervals data={data} refresh={refresh}/></SettingsSection>
       <SettingsSection linked={section==='setup-tires'} title="Tires and wheels" detail={data.setup?.frontSize}><TireSetup id={car.id} data={data} refresh={refresh} compact/></SettingsSection>
       {car.id==='camry'&&<SettingsSection linked={section==='setup-oil'} title="Build month" detail={data.setup?.buildMonth}><BuildMonth data={data} refresh={refresh}/></SettingsSection>}
-      </Box>
-      <Box sx={{mt:2.5}}>
-      <Typography component="h2" sx={groupSx}>Both cars</Typography>
+      </Group>
+      <Group title="Both cars">
       <SettingsSection title="Export" detail="JSON backup and CSV files">
         <Stack gap={1.4}><Typography color="text.secondary" variant="body2">The JSON file has both cars. Photos and PDFs are in the media folder, so back that up too.</Typography>
         <Stack direction="row" gap={1} flexWrap="wrap"><Button href="/api/export" startIcon={<CloudDownloadOutlined/>}>Download JSON</Button>
           <Button href={`/api/vehicle/${car.id}/csv/history`}>Service CSV</Button><Button href={`/api/vehicle/${car.id}/csv/measurements`}>Measurements CSV</Button>
           <Button href={`/api/vehicle/${car.id}/csv/inventory`}>Inventory CSV</Button></Stack>
       </Stack></SettingsSection>
-      <Box sx={{mt:2.5}}><Appearance/></Box>
-      </Box>
+      </Group>
+      <Box sx={{mt:3}}><Appearance/></Box>
     </Stack>
   </>;
 }
@@ -123,15 +121,15 @@ function SettingsSection({title,detail,children,linked=false}:{linked?:boolean;t
     const frame=requestAnimationFrame(()=>section.current?.scrollIntoView({block:'start'}));
     return ()=>cancelAnimationFrame(frame);
   },[linked]);
-  return <Box ref={section} sx={{scrollMarginTop:72,borderBottom:1,borderColor:'divider'}}>
-    <ButtonBase aria-expanded={open} onClick={()=>setOpen(!open)} sx={{width:'100%',minHeight:64,gap:1,justifyContent:'flex-start',textAlign:'left',py:1}}>
+  return <Box ref={section} sx={{scrollMarginTop:72,...rowLine()}}>
+    <ButtonBase aria-expanded={open} onClick={()=>setOpen(!open)} sx={{width:'100%',minHeight:68,gap:1,px:2,justifyContent:'flex-start',textAlign:'left',py:1}}>
       <Box sx={{flex:1,minWidth:0}}>
         <Typography component="h3" sx={{fontSize:17,fontWeight:600}}>{title}</Typography>
         {detail&&<Typography sx={{fontSize:14,color:'text.secondary'}}>{detail}</Typography>}
       </Box>
       <ExpandMore sx={{color:'text.secondary',transform:open?'rotate(180deg)':undefined,transition:'transform .2s'}}/>
     </ButtonBase>
-    <Collapse in={open} unmountOnExit><Box sx={{pb:2.5}}>{children}</Box></Collapse>
+    <Collapse in={open} unmountOnExit><Box sx={{px:2,pt:.5,pb:2.5}}>{children}</Box></Collapse>
   </Box>;
 }
 function fresh(kind:EntryKind,vid:Vehicle['id']):Entry{
@@ -290,20 +288,18 @@ export function Inventory({data,refresh,pick,initialTab='inventory'}:{data:Overv
   const records=rows.filter(row=>tab==='shopping'?row.kind==='shopping':row.kind==='inventory'&&(row.state==='Tool')===(tab==='tools'));
   const addLabel=tab==='tools'?'Add tool':tab==='inventory'?'Add part':'Add item';
   return <>
-    <Stack gap={1.4} sx={{pb:current?2:10}}>
+    <Stack gap={1.4} sx={{pb:2}}>
       {!current&&tab==='inventory'&&imported&&<Alert severity="success" onClose={()=>setImported('')}>{imported}</Alert>}
       {!current&&<>
         {/* The car switch sits in the bar (UI council M7): another car switches the app, "Both cars" filters here. */}
-        <ChromeActions><CarChip car={car} both pick={id=>id==='both'?choose('both'):id===data.vehicle.id?choose(id):pick(id)}/></ChromeActions>
-        <Fab variant="extended" color="primary" disabled={!active} onClick={()=>{setAdding(true);setCurrent({...fresh(tab==='shopping'?'shopping':'inventory',active!.vehicle.id),
-            ...tab!=='shopping'&&{state:tab==='tools'?'Tool':'Part',quantity:1,unit:'each'}});}}
-          sx={{position:'fixed',right:{xs:16,md:32},bottom:'calc(var(--garage-slot, 72px) + 16px)',height:56,px:2.5,borderRadius:'16px',textTransform:'none',fontSize:16,fontWeight:650,gap:1,zIndex:6}}>
-          <Add/>{addLabel}</Fab>
+        <ChromeActions><CarChip car={car} both pick={id=>id==='both'?choose('both'):id===data.vehicle.id?choose(id):pick(id)}/>
+          <IconButton aria-label={addLabel} color="primary" disabled={!active} onClick={()=>{setAdding(true);setCurrent({...fresh(tab==='shopping'?'shopping':'inventory',active!.vehicle.id),
+            ...tab!=='shopping'&&{state:tab==='tools'?'Tool':'Part',quantity:1,unit:'each'}});}}><Add/></IconButton></ChromeActions>
         <Segmented label="Show" value={tab} options={[{value:'inventory',label:'Parts'},{value:'tools',label:'Tools'},{value:'shopping',label:'Shopping list'}]} set={value=>{if(value)setTab(value);}}/>
         {car!==data.vehicle.id&&<Message error={second.error}/>}
       </>}
       {current&&<EntryForm key={current.id} record={current} heading={adding?addLabel:undefined} sessions={data.sessions} cancel={closeEditor} done={async()=>{await updateStock();closeEditor();}}/>}
-      {!current&&active&&(tab==='shopping'?(records.length?<EntryList key={tab+car} data={active} sessions={[...data.sessions,...second.data?.sessions??[]]} records={records} edit={row=>{setAdding(false);setCurrent(row);}} refresh={updateStock}/>:<Empty title="Nothing to buy"/>):
+      {!current&&active&&(tab==='shopping'?(records.length?<EntryList key={tab+car} data={active} sessions={[...data.sessions,...second.data?.sessions??[]]} records={records} edit={row=>{setAdding(false);setCurrent(row);}} refresh={updateStock}/>:<Empty icon={<ShoppingCartOutlined/>} title="Nothing to buy"/>):
         tab==='tools'?<ToolInventory key={car} data={data} stock={records} both={car==='both'} refresh={updateStock} edit={row=>{setAdding(false);setCurrent(row);}}/>:
         <StockList key={tab+car} rows={records} action={<ImportOrder complete={setImported}/>} data={data} other={second.data} both={car==='both'} edit={row=>{setAdding(false);setCurrent(row);}} refresh={updateStock} empty="No parts"/>)}
     </Stack>
@@ -344,8 +340,9 @@ export function HistoryView({data,open,refresh,initialFilter='service',initialHi
     sx={theme=>({height:40,px:2,borderRadius:'20px',flex:'none',fontSize:15,fontWeight:on?650:550,border:1,gap:.5,
       borderColor:on?'transparent':'divider',...(on?soft('primarySoft')(theme):{bgcolor:'background.paper'}),color:'text.primary'})}>{label}{icon}</ButtonBase>;
   return <>
-    <ChromeActions><IconButton aria-label="Search history" aria-pressed={searching} onClick={()=>{if(searching)setQuery('');setSearching(!searching);}}>{searching?<Close/>:<Search/>}</IconButton></ChromeActions>
-    <Stack gap={1.5} sx={{pb:fab?10:2}}>
+    <ChromeActions><IconButton aria-label="Search history" aria-pressed={searching} onClick={()=>{if(searching)setQuery('');setSearching(!searching);}}>{searching?<Close/>:<Search/>}</IconButton>
+      {!record&&fab&&<IconButton aria-label={fab} color="primary" onClick={()=>{setResolving(false);if(filter==='service')setHistorical(true);else setRecord(fresh(filter as EntryKind,data.vehicle.id));}}><Add/></IconButton>}</ChromeActions>
+    <Stack gap={1.5} sx={{pb:2}}>
       {!record&&<Stack direction="row" gap={1} role="group" aria-label="Show" sx={{overflowX:'auto',mx:{xs:-2,sm:0},px:{xs:2,sm:0},py:.5,scrollbarWidth:'none',...chipFade}}>
         {main.map(([key,label])=>chip(key,label,filter===key,()=>pick(key)))}
         {chip('more',moreChosen?.[1]??'More',!!moreChosen,()=>setMoreOpen(true),<ExpandMore sx={{fontSize:18}}/>)}
@@ -354,24 +351,18 @@ export function HistoryView({data,open,refresh,initialFilter='service',initialHi
         slotProps={{input:{startAdornment:<InputAdornment position="start"><Search/></InputAdornment>}}}/>}
       {record&&<EntryForm resolving={resolving} record={record} sessions={data.sessions} key={record.id} cancel={()=>setRecord(null)} done={async()=>{await refresh();setRecord(null);}}/>}
       {!record&&(filter==='tire-photos'?<TirePhotoHistory sessions={data.sessions} refresh={refresh} open={open}/>:filter==='wheel-components'?<WheelComponentHistory sessions={data.sessions} refresh={refresh} open={open}/>:filter==='service'?<>
-        {blank?<Stack gap={1} sx={{pt:2}}>
-          <Typography component="h2" sx={{fontSize:24,fontWeight:750,lineHeight:1.25}}>Add your past service</Typography>
-          <Typography color="text.secondary">Past oil changes, filters and fluids update what’s due.</Typography>
-          <Button variant="contained" size="large" onClick={()=>setHistorical(true)} sx={{mt:1.5,minHeight:56,fontSize:17}}>Log past visit</Button>
-        </Stack>:
-          sessions.length?<VisitTimeline rows={sessions.slice(0,shown)} onOpen={openVisit}/>:!administrative.length&&<Empty title="No matches" action={<Button onClick={()=>setQuery('')}>Clear search</Button>}/>}
+        {blank?<Empty icon={<History/>} title="Add your past service" description="Past oil changes, filters and fluids update what’s due."
+          action={<Button variant="contained" size="large" onClick={()=>setHistorical(true)} sx={{px:4}}>Log past visit</Button>}/>:
+          sessions.length?<VisitTimeline rows={sessions.slice(0,shown)} onOpen={openVisit}/>:!administrative.length&&<Empty icon={<SearchOff/>} title="No matches" action={<Button onClick={()=>setQuery('')}>Clear search</Button>}/>}
         {sessions.length>shown&&<Button onClick={()=>setShown(value=>value+40)} sx={{alignSelf:'center'}}>Show older visits</Button>}
         <AdministrativeHistory key={search?'search':'all'} rows={administrative} defaultExpanded={!!search}/>
         {/* Dashboard photos show on the visit of their date (UI council M8); here only those no visit holds. */}
         {!search&&<DashboardPhotos data={data} skip={visitDays}/>}
       </>:
-      records.length?<EntryList key={filter+'-'+query} data={data} open={open} records={records} edit={(row,resolve=false)=>{setResolving(resolve);setRecord(row);window.scrollTo({top:0});}} refresh={refresh}/>:<Empty title={query?'No matches':filter==='issue'?'No findings yet':`No ${kinds[filter as EntryKind].title.toLowerCase()} entries yet`} action={query&&<Button onClick={()=>setQuery('')}>Clear search</Button>}/>)}
+      records.length?<EntryList key={filter+'-'+query} data={data} open={open} records={records} edit={(row,resolve=false)=>{setResolving(resolve);setRecord(row);window.scrollTo({top:0});}} refresh={refresh}/>:<Empty icon={query?<SearchOff/>:<PlaylistAddCheck/>} title={query?'No matches':filter==='issue'?'No findings yet':`No ${kinds[filter as EntryKind].title.toLowerCase()} entries yet`} action={query&&<Button onClick={()=>setQuery('')}>Clear search</Button>}/>)}
       {!record&&!search&&(filter==='service'?sessions.length>0:filter==='odometer'&&data.entries.some(row=>row.kind==='odometer'))&&<Trends data={data}/>}
       {!record&&filter==='service'&&!search&&<RemovedVisits data={data} refresh={refresh}/>}
     </Stack>
-    {!record&&fab&&<Fab variant="extended" color="primary" onClick={()=>{setResolving(false);if(filter==='service')setHistorical(true);else setRecord(fresh(filter as EntryKind,data.vehicle.id));}}
-      sx={{position:'fixed',right:{xs:16,md:32},bottom:'calc(var(--garage-slot, 72px) + 16px)',height:56,px:2.5,borderRadius:'16px',textTransform:'none',fontSize:16,fontWeight:650,gap:1,zIndex:6}}>
-      <Add/>{fab}</Fab>}
     <LogWorkSheet open={historical} close={()=>setHistorical(false)} data={data} refresh={refresh} saved={openVisit}/>
     <Sheet name="history-more" open={moreOpen} close={()=>setMoreOpen(false)} title="Show">
       <Stack>{more.map(([key,label])=><ButtonBase key={key} onClick={()=>pick(key)} aria-pressed={filter===key}

@@ -11,6 +11,7 @@ import { request } from './api';
 import { Message } from './common';
 import { Sheet,SheetActions } from './sheet';
 import { soft } from './theme';
+import { rowLine } from './group';
 
 export function useToolPhotos(){
   const query=useQuery({queryKey:['tool-photos'],queryFn:()=>request<ToolPhoto[]>('tools/photos'),staleTime:60_000});
@@ -18,17 +19,17 @@ export function useToolPhotos(){
   return (name:string)=>byTool.get(toolKey(name));
 }
 
-/** A 44 px square: the owner's photo of the tool, else a tool or part icon. */
+/** A 48 px square: the owner's photo of the tool, else a tool or part icon. */
 export function ToolThumb({photo,part=false,stockPhoto}:{photo?:ToolPhoto;part?:boolean;stockPhoto?:string}){
-  return <Box sx={theme=>({width:44,height:44,flex:'none',borderRadius:'10px',overflow:'hidden',display:'grid',placeItems:'center',
+  return <Box sx={theme=>({width:48,height:48,flex:'none',borderRadius:'11px',overflow:'hidden',display:'grid',placeItems:'center',
     color:'text.secondary',...soft('primarySoft')(theme)})}>
     {photo?<Box component="img" src={`/api/file/${photo.id}/thumb`} alt="" sx={{width:'100%',height:'100%',objectFit:'cover'}}/>:
-      stockPhoto?<Box component="img" src={stockPhoto} alt="" sx={{width:44,height:44,bgcolor:"white",objectFit:"contain"}}/>:part?<Inventory2Outlined sx={{fontSize:22}}/>:<BuildOutlined sx={{fontSize:22}}/>}
+      stockPhoto?<Box component="img" src={stockPhoto} alt="" sx={{width:48,height:48,p:"3px",bgcolor:"white",objectFit:"contain"}}/>:part?<Inventory2Outlined sx={{fontSize:22}}/>:<BuildOutlined sx={{fontSize:22}}/>}
   </Box>;
 }
 
-const rowSx={display:'flex',alignItems:'center',gap:1.5,width:'100%',minHeight:56,py:.75,px:{xs:'var(--row-inset,16px)',sm:'var(--row-inset,0px)'},textAlign:'left',
-  borderBottom:1,borderColor:'divider',justifyContent:'flex-start'} as const;
+const rowSx={display:'flex',alignItems:'center',gap:1.5,width:'100%',minHeight:64,py:1,px:'var(--row-inset,16px)',textAlign:'left',justifyContent:'flex-start',
+  ...rowLine('calc(var(--row-inset,16px) + 60px)')} as const;
 const headSx={fontSize:14,fontWeight:650,color:'text.secondary',pt:'14px',pb:'4px',px:{xs:2,sm:0}} as const;
 
 /** One tappable tool row. `trailing` replaces the chevron (Prepare's "Have it"); `extra` sits under the photo in its sheet
@@ -39,7 +40,7 @@ export function ToolRow({name,label=name,brand,detail,trailing,stockPhoto,extra,
   const [open,setOpen]=useState(false);
   const photo=photoOf(name);
   return <>
-    <Box sx={{...rowSx,pr:{xs:trailing?1:2,sm:'var(--row-end,0px)'}}}>
+    <Box sx={{...rowSx,pr:trailing?'var(--row-end,8px)':'var(--row-inset,16px)'}}>
       <ButtonBase onClick={()=>openOwn?openOwn():setOpen(true)} aria-label={extra||openOwn?label:`${label}, ${photo?'see your photo':stockPhoto?'see photo':'add a photo'}`}
         sx={{display:'flex',alignItems:'center',gap:1.5,flex:1,minWidth:0,minHeight:48,justifyContent:'flex-start',textAlign:'left',borderRadius:1}}>
         <ToolThumb photo={photo} stockPhoto={stockPhoto}/>

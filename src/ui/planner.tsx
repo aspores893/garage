@@ -1,7 +1,7 @@
 'use client';
-import { Fragment,useEffect,useMemo,useState,type ReactNode } from 'react';
+import { useEffect,useMemo,useState,type ReactNode } from 'react';
 import { useMutation } from '@tanstack/react-query';
-import { Add,CheckCircle,ChevronRight,Close,EditNoteOutlined,OpenInNew,PhotoCameraOutlined,RadioButtonUnchecked,Search } from '@mui/icons-material';
+import { Add,ChevronRight,Close,EditNoteOutlined,OpenInNew,PhotoCameraOutlined,Search,SearchOff } from '@mui/icons-material';
 import { Autocomplete,Box,Button,ButtonBase,Dialog,DialogActions,DialogContent,DialogTitle,IconButton,InputAdornment,MenuItem,Stack,TextField,Typography,useMediaQuery } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { catalog,customProcedure,pickable } from '../content/catalog';
@@ -11,6 +11,8 @@ import { SourceRow } from './manual-page';
 import { fieldGuide } from '../content/field-guide';
 import { localDate,servicePhotoStep,type Photo,type Procedure,type Session,type VehicleId,work } from '../domain/model';
 import { type Overview,request } from './api';
+import { TickIcon } from './tick';
+import { cardSx,Group,JobThumb,rowLine,thumbInset } from './group';
 import { chipFade,DateBox,Disclosure,Empty,LinkRow,Message,ReadingField } from './common';
 import { CaptureInput } from './photos';
 import { Sheet,SheetActions } from './sheet';
@@ -135,7 +137,7 @@ function LogWork({data,refresh,done}:{data:Overview;refresh:()=>Promise<unknown>
   },onSuccess:async row=>{await Promise.all([refresh(),refreshPlanning()]);done(row);}});
   const check=(item:Procedure)=><ButtonBase key={item.id} role="checkbox" aria-checked={has(item.id)} onClick={()=>toggle(item)}
     sx={{width:'100%',minHeight:52,justifyContent:'flex-start',gap:2,textAlign:'left',borderBottom:1,borderColor:'divider',fontSize:17}}>
-    {has(item.id)?<CheckCircle sx={{color:'primary.main',fontSize:30}}/>:<RadioButtonUnchecked sx={{color:'text.secondary',fontSize:30}}/>}
+    <TickIcon state={has(item.id)?'on':'off'} sx={{color:has(item.id)?'primary.main':'text.secondary',fontSize:30}}/>
     <span>{item.title}</span>
   </ButtonBase>;
   const chip=(icon:ReactNode,label:string,extra?:ReactNode,onClick?:()=>void)=><ButtonBase component={onClick?'button':'label'} onClick={onClick}
@@ -230,23 +232,23 @@ export function LibraryView({id,showSpecs=false,add,setup}:{id:VehicleId;showSpe
         sx={theme=>({height:40,px:2,borderRadius:'20px',flex:'none',fontSize:15,fontWeight:on?650:550,border:1,
           borderColor:on?'transparent':'divider',...(on?soft('primarySoft')(theme):{bgcolor:'background.paper'}),color:'text.primary'})}>{label}</ButtonBase>;})}
     </Stack>
-    {!procedures.length&&<Empty title="No matches" action={<Button onClick={()=>{setQuery('');setScope('all');}}>Clear filters</Button>}/>}
-    {procedures.map((item,index)=>specs?<Box component="section" key={item.id} sx={{py:1.5,borderBottom:1,borderColor:'divider'}}>
+    {!procedures.length&&<Empty icon={<SearchOff/>} title="No matches" action={<Button onClick={()=>{setQuery('');setScope('all');}}>Clear filters</Button>}/>}
+    {specs?procedures.map(item=><Box component="section" key={item.id} sx={{...cardSx,px:2,py:1.5,mt:1.5}}>
       <Typography component="h2" sx={{fontSize:17,fontWeight:650}}>{item.title}</Typography>
       <Box component="ul" sx={{pl:2.3,my:.8}}>{item.specs.map(spec=><li key={spec.text}><Typography variant="body2">{spec.text}</Typography></li>)}</Box>
       <Stack direction="row" gap={1} flexWrap="wrap" alignItems="center">
         {[...new Set(item.specs.map(spec=>spec.source))].map(source=><Typography component="a" variant="caption" color="primary.main" key={source} href={sources[source].url} target="_blank" rel="noreferrer">{sources[source].title}</Typography>)}
         <Button size="small" onClick={()=>setGuide(item)} sx={{ml:'auto'}}>Guide</Button>
       </Stack>
-    </Box>:<Fragment key={item.id}>
-      {grouped&&item.category!==procedures[index-1]?.category&&<Typography component="h2" sx={{fontSize:14,fontWeight:700,color:'text.secondary',
-        pt:index?2.5:1,pb:1,borderBottom:1,borderColor:'divider'}}>{areaLabel[item.category]??item.category}</Typography>}
-      <ButtonBase onClick={()=>setGuide(item)} sx={{width:'100%',minHeight:56,justifyContent:'flex-start',textAlign:'left',gap:1,py:1,borderBottom:1,borderColor:'divider'}}>
-        {/* The title alone: skill level and minutes repeated on every row were noise (audit 2026-12-14). */}
-        <Typography sx={{flex:1,minWidth:0,fontSize:16,fontWeight:600}}>{item.title}</Typography>
-        <ChevronRight sx={{color:'text.secondary'}}/>
-      </ButtonBase>
-    </Fragment>)}
+    </Box>):[...new Set(procedures.map(item=>grouped?item.category:''))].map((category,index)=><Group key={category} first={!index} title={category&&(areaLabel[category]??category)}>
+      {/* The picture and the title alone: skill level and minutes repeated on every row were noise (audit 2026-12-14). */}
+      {procedures.filter(item=>!category||item.category===category).map(item=><ButtonBase key={item.id} onClick={()=>setGuide(item)}
+        sx={{...rowLine(thumbInset),width:'100%',minHeight:68,justifyContent:'flex-start',textAlign:'left',gap:1.5,py:1,px:2}}>
+        <JobThumb vehicle={id} task={item.id}/>
+        <Typography sx={{flex:1,minWidth:0,fontWeight:600,lineHeight:1.3}}>{item.title}</Typography>
+        <ChevronRight sx={{color:'text.secondary',mr:-.75}}/>
+      </ButtonBase>)}
+    </Group>)}
     <Box mt={2}><Disclosure title="Manuals and service information">
       {Object.values(sources).filter(item=>id==='camry'?!/Honda/.test(item.publisher):/Honda/.test(item.publisher)).map(item=><Typography key={item.url} component="a" href={item.url} target="_blank" rel="noreferrer" color="primary.main" variant="body2" sx={{display:'flex',alignItems:'center',minHeight:48}}>{item.title}</Typography>)}
     </Disclosure></Box>
