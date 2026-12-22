@@ -16,7 +16,7 @@ test('Advanced plan search starts an off-schedule task on its own',async({page,r
   await page.getByRole('textbox',{name:'Search jobs'}).fill('spark plugs');
   const plugs=page.getByRole('checkbox',{name:'Replace spark plugs',exact:true});
   await plugs.check();
-  await expect(prepareButton(page)).toHaveText('Prepare 1 task');
+  await expect(prepareButton(page)).toHaveText('Prepare 1 job');
   await page.screenshot({path:testInfo.outputPath('off-schedule-plan-390.png')});
   const created=page.waitForResponse(response=>response.url().endsWith(root+'/sessions')&&response.request().method()==='POST');
   await prepareButton(page).click();

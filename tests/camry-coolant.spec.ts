@@ -16,7 +16,7 @@ test('the Camry coolant job covers both circuits, resumes where it stopped and s
   await expect(inverter).toBeChecked();
   await inverter.uncheck();
   await expect(engine).toBeChecked();
-  await expect(prepareButton(page)).toHaveText('Prepare 1 task');
+  await expect(prepareButton(page)).toHaveText('Prepare 1 job');
   await inverter.check();
   await page.screenshot({path:testInfo.outputPath('camry-coolant-plan-390.png')});
 

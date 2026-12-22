@@ -48,7 +48,7 @@ async function shot(page:Page,name:string){
   await page.screenshot({path:`${evidence}/log-work-${name}.png`,animations:'disabled'});
 }
 
-test('Camry: check two due rows, odometer, a photo and a note, Save 2 tasks',async()=>{
+test('Camry: check two due rows, odometer, a photo and a note, Save 2 jobs',async()=>{
   const page=await open('camry');
   await page.getByRole('button',{name:'Log work',exact:true}).click();
   const sheet=page.getByRole('dialog');
@@ -67,7 +67,7 @@ test('Camry: check two due rows, odometer, a photo and a note, Save 2 tasks',asy
   await sheet.getByRole('button',{name:'Note',exact:true}).click();
   await sheet.getByLabel('Note',{exact:true}).fill('Synthetic Log work acceptance');
   await shot(page,'camry-filled-390-light');
-  await sheet.getByRole('button',{name:'Save 2 tasks'}).click();
+  await sheet.getByRole('button',{name:'Save 2 jobs'}).click();
   await expect(sheet).toBeHidden({timeout:15000});
   const saved=(await db().select().from(sessions).where(eq(sessions.vehicleId,'camry'))).find(row=>row.work.notes==='Synthetic Log work acceptance');
   assert.ok(saved);

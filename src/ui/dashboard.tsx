@@ -18,7 +18,7 @@ import {opensAsVisit,shortDate,visitMiles,visitSummary} from './history-visit';
 import {carStateText,draftTitle,journeySteps,lowerFirst,runStepLabel} from './journey-steps';
 import {taskThumb} from './maintenance-visuals';
 import {LogWorkSheet} from './planner';
-import {checkInLabel,CheckInSheet,InServiceSheet,miles,shortReason,useNeeds} from './needs';
+import {checkInLabel,CheckInSheet,DisplayCamera,type CheckInStart,InServiceSheet,miles,shortReason,useNeeds} from './needs';
 import {Sheet} from './sheet';
 import {ChromeActions} from './task-page';
 
@@ -36,7 +36,7 @@ export function Dashboard({data,go,open,openVisit,refresh}:{data:Overview;go:(sc
   openVisit:(id:string)=>void;refresh:()=>Promise<unknown>}){
   const id=data.vehicle.id;
   const needs=useNeeds(id);
-  const [checkIn,setCheckIn]=useState(false);
+  const [checkIn,setCheckIn]=useState<CheckInStart>(false);
   const [inService,setInService]=useState(false);
   const [comingUp,setComingUp]=useState(false);
   const [logging,setLogging]=useState(false);
@@ -51,7 +51,7 @@ export function Dashboard({data,go,open,openVisit,refresh}:{data:Overview;go:(sc
   const alsoDue=draft?due.filter(item=>!draft.tasks.some(task=>task.procedure.id===item.taskId)):[];
   const upcoming=bundle?[...bundle.comingUp,...bundle.conditional]:[];
   const finished=data.sessions.filter(row=>row.status==='finished').sort((a,b)=>b.work.date.localeCompare(a.work.date)||b.updatedAt.localeCompare(a.updatedAt));
-  const reading=<ReadingLine vid={id} needs={needs.data} photo={(data.readingPhotos??[]).find(row=>row.readingId===data.readings[0]?.id)} open={()=>setCheckIn(true)}/>;
+  const reading=<ReadingLine vid={id} needs={needs.data} photo={(data.readingPhotos??[]).find(row=>row.readingId===data.readings[0]?.id)} open={()=>setCheckIn(true)} onPhoto={setCheckIn}/>;
   return <Stack sx={{maxWidth:640,pb:10}}>
     <ChromeActions><IconButton aria-label="Search guides" onClick={()=>go('Library')}><Search/></IconButton></ChromeActions>
     {needs.isPending?<DelayedSpinner label="Loading maintenance needs"/>:needs.error?
@@ -104,7 +104,7 @@ export function Dashboard({data,go,open,openVisit,refresh}:{data:Overview;go:(sc
     <Fab variant="extended" color="primary" onClick={()=>setLogging(true)}
       sx={{position:'fixed',right:{xs:16,md:32},bottom:'calc(env(safe-area-inset-bottom, 0px) + 16px)',height:56,px:2.5,borderRadius:'16px',textTransform:'none',fontSize:16,fontWeight:650,gap:1,zIndex:6}}>
       <Add/>Log work</Fab>
-    <CheckInSheet open={checkIn} close={()=>setCheckIn(false)} data={data} needs={needs.data}/>
+    <CheckInSheet start={checkIn} close={()=>setCheckIn(false)} data={data} needs={needs.data}/>
     <LogWorkSheet open={logging} close={()=>setLogging(false)} data={data} refresh={refresh} saved={row=>opensAsVisit(row)?openVisit(row.id):open(row)}/>
     {serviceBlocker&&<InServiceSheet open={inService} close={()=>setInService(false)} data={data} hint={serviceBlocker.kind==='in-service-unknown'?serviceBlocker.hint:null}/>}
   </Stack>;
@@ -168,7 +168,7 @@ export function CarOption({vid}:{vid:VehicleId}){
 }
 
 /** Odometer and date; the CR-V adds the owner-entered Minder code and oil life as a chip. Opens the check-in sheet. */
-function ReadingLine({vid,needs,photo,open}:{vid:VehicleId;needs?:NeedsResult;photo?:ReadingPhoto;open:()=>void}){
+function ReadingLine({vid,needs,photo,open,onPhoto}:{vid:VehicleId;needs?:NeedsResult;photo?:ReadingPhoto;open:()=>void;onPhoto:(file:File)=>void}){
   const reading=needs?.odometer;
   const minder=vid==='crv'?needs?.minder:undefined;
   const code=minder?[minder.rawCode,minder.oilLifePct!==null&&`${minder.oilLifePct}%`].filter(Boolean).join(' '):'';
@@ -188,6 +188,7 @@ function ReadingLine({vid,needs,photo,open}:{vid:VehicleId;needs?:NeedsResult;ph
     {photo&&<Box component="a" href={`/api/file/${photo.id}/full`} target="_blank" rel="noreferrer" aria-label="Photo of the display"
       sx={{flex:'none',width:44,height:44,borderRadius:'10px',overflow:'hidden',display:'block'}}>
       <Box component="img" src={`/api/file/${photo.id}/thumb`} alt="" sx={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/></Box>}
+    <DisplayCamera onPhoto={onPhoto}/>
   </Stack>;
 }
 

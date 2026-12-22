@@ -54,8 +54,8 @@ export async function openJobTasks(page:Page,job:string){
   return page.getByRole('group',{name:'Quick select'}).getByRole('group',{name:job});
 }
 
-/** The plan's bottom button: "Prepare 3 tasks". */
-export const prepareButton=(page:Page)=>button(page,/^Prepare \d+ tasks?$/);
+/** The plan's bottom button: "Prepare 3 jobs". */
+export const prepareButton=(page:Page)=>button(page,/^Prepare \d+ jobs?$/);
 /** From the plan: Prepare, then Start the work ("Start oil change"). */
 export async function startWork(page:Page){
   await prepareButton(page).click();
@@ -157,5 +157,5 @@ export async function onlyTask(page:Page,job:string,task:string){
     if(name!==task&&await box.isChecked())await box.uncheck();
   }
   await expect(tasks.getByRole('checkbox',{name:task,exact:true})).toBeChecked();
-  await expect(prepareButton(page)).toHaveText('Prepare 1 task');
+  await expect(prepareButton(page)).toHaveText('Prepare 1 job');
 }

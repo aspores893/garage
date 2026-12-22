@@ -90,3 +90,25 @@ test('Camry: the odometer alone',async()=>{
   await shot(page,'camry-390-dark');
   await page.context().close();
 });
+
+test('Home and Plan: a photo of the display opens the check-in with the mileage read from it',async()=>{
+  const page=await open('camry');
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400"><rect width="1000" height="400" fill="#fff"/><text x="120" y="240" font-family="DejaVu Sans, sans-serif" font-size="110" fill="#000">ODO 80312 mi</text></svg>';
+  const file={name:'display.jpg',mimeType:'image/jpeg',buffer:await sharp(Buffer.from(svg)).jpeg().toBuffer()};
+  const sheet=page.getByRole('dialog');
+  await page.getByLabel('Take a photo of the display').setInputFiles(file);
+  await expect(sheet.getByRole('heading',{name:'Odometer',exact:true})).toBeVisible();
+  await expect(sheet.getByText('Check the mileage before saving.')).toBeVisible({timeout:25000});
+  await expect(sheet.getByLabel('Odometer (mi)')).toHaveValue('80,312');
+  await shot(page,'camry-photo-390-light');
+  await page.goto(origin+'/?car=camry&view=service');
+  await page.getByLabel('Take a photo of the display').setInputFiles(file);
+  await expect(sheet.getByLabel('Odometer (mi)')).toHaveValue('80,312',{timeout:25000});
+  await sheet.getByRole('button',{name:'Save',exact:true}).click();
+  await expect(sheet).toBeHidden({timeout:15000});
+  const [reading]=await db().select().from(odometerReadings).where(eq(odometerReadings.miles,80312));
+  assert.equal((await db().select().from(readingMedia).where(eq(readingMedia.readingId,reading.id))).length,1);
+  await expect(page.getByText(/Last: 80,312 mi/)).toBeVisible();
+  await shot(page,'camry-plan-390-light');
+  await page.context().close();
+});

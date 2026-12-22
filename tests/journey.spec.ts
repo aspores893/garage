@@ -50,7 +50,7 @@ async function plan(page:Page){
   await fold.click();
   await button(page,'Advanced').click();
   await button(page,'Quick').click();
-  const prepare=button(page,/^Prepare \d+ tasks?$/);
+  const prepare=button(page,/^Prepare \d+ jobs?$/);
   await expect(prepare).toBeEnabled();
   await prepare.click();
   await expect(page.getByRole('heading',{level:1,name:'Prepare'})).toBeVisible();

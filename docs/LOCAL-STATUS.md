@@ -1679,3 +1679,10 @@ Owner: the numbered oil text read "like AI" with an empty feeling; research in `
 - Open: in the step list, a record-mode (without the guide) CR-V oil job is named "Raise the car / Change oil and filter" while the screen heading says "Change oil and filter" (from the spec triage).
 - Checklist lines whose text runs several sentences open as numbered substeps (owner: CR-V differential "most substeps should be numbered, not big paragraphs"); `StepChecklist` splits with `sentences()`. Rendered at 390 px on the CVT pump screen. 175/175 fast tests; journey check passed; deployed.
 - Step list names a "without the guide" screen after its job, as its heading does; the steps sheet is "Visit steps". Integration run-order 3, review 4, service-correction 2; journey check passed; deployed.
+
+### 2026-12-22
+
+- Dash camera (owner: "where do i take a pic of the dash"): a camera button beside the odometer line on Home and on Plan opens the check-in with the mileage read from the photo; the photo saves with the reading. Plan's odometer row now always shows. The photo button leads the check-in sheet. `DisplayCamera`, `CheckInStart` in `src/ui/needs.tsx`.
+- Guide text: about 50 lines that opened with a description now read "Find…" or "Check that…", one action per sentence (CR-V differential, coolant, CVT, brake fluid, batteries, filters; Camry transaxle, fluids, plugs, filters, hybrid intake). Facts and torque unchanged. The cabin filter check uses the replacement job's text directly (`cabinCheckWording` removed).
+- "Prepare N jobs", "Save N jobs".
+- Ran: tsc clean, 175/175 fast tests, integration check-in-sheet 3 (new: photo from Home and Plan), log-work 2, step-clip 6, finish-cancel 8, run-order 3, prepare-ui 1; copy-scan 0 to check. Home, Plan and the check-in sheet viewed at 390 px.

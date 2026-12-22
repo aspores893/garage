@@ -74,7 +74,7 @@ export function TaskSearch({vid,label,pick}:{vid:VehicleId;label:string;pick:(pr
       getOptionLabel={option=>typeof option==='string'?option:option.title} onChange={(_,choice)=>commit(choice)}
       filterOptions={(list,state)=>list.filter(option=>matches(option,state.inputValue))}
       renderInput={params=><TextField {...params} label={label} placeholder="Spark plugs, wiper blades…"/>}/>
-    {own&&!options.some(option=>matches(option,own))&&<Button size="small" onClick={()=>commit(own)} sx={{mt:.5}}>Add “{own}” as your own task</Button>}
+    {own&&!options.some(option=>matches(option,own))&&<Button size="small" onClick={()=>commit(own)} sx={{mt:.5}}>Add “{own}” as your own job</Button>}
   </Box>;
 }
 /** Log work (mockup r2 10), a sheet over Home or History. */
@@ -184,7 +184,7 @@ function LogWork({data,refresh,done}:{data:Overview;refresh:()=>Promise<unknown>
       </Stack></Disclosure></Box>}
     <Message error={create.error}/>
     <SheetActions><Button variant="contained" size="large" sx={{flex:1}} disabled={!tasks.length||!date||create.isPending||tireMove!==null&&!tireMove.success} onClick={()=>create.mutate()}>
-      {tasks.length?`Save ${tasks.length} ${tasks.length===1?'task':'tasks'}`:'Save'}
+      {tasks.length?`Save ${tasks.length} ${tasks.length===1?'job':'jobs'}`:'Save'}
     </Button></SheetActions>
   </>;
 }

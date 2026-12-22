@@ -360,7 +360,7 @@ test('the CR-V coolant guide is the radiator drain-and-fill from the owner video
   assert(!partial.record.some(field=>field.kind==='number'));
   assert.doesNotMatch(JSON.stringify(partial.steps.map(step=>step.instruction)),/block drain|6\.2|6\.3|80 N|new washer/);
   assert.match(covering('crv:coolant-drain-fill','drain-radiator').instruction,/leaving the tank and hoses installed/);
-  assert.match(covering('crv:coolant-drain-fill','bleed-air').instruction,/loosely install.*A\/C off.*comes on, stops, and comes on again/);
+  assert.match(covering('crv:coolant-drain-fill','bleed-air').instruction,/[Ll]oosely install.*A\/C off.*comes on, stops, and comes on again/);
   assert.equal(partial.steps[1].guide.views?.[0].id,'provided-crv-coolant-window');
   assert(partial.steps[1].guide.refs.includes('PV1103'),'Honda undertray window figure');
   assert(partial.steps.at(-1)?.guide.refs.includes('PV1104'),'Honda MIN/MAX figure');

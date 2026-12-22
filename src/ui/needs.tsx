@@ -7,7 +7,7 @@ import { useEffect,useState,type ReactNode } from 'react';
 import { sourceCitation,type ManualCitation } from '../content/manual-pages';
 import { useMutation,useQuery,useQueryClient } from '@tanstack/react-query';
 import { ChevronRight,ExpandMore,PhotoCameraOutlined } from '@mui/icons-material';
-import { Alert,Box,Button,ButtonBase,Chip,Collapse,Stack,TextField,Typography } from '@mui/material';
+import { Alert,Box,Button,ButtonBase,Chip,Collapse,IconButton,Stack,TextField,Typography } from '@mui/material';
 import type { NeedItem,NeedsResult } from '../domain/needs';
 import { localDate,type OdometerReading,type VehicleId } from '../domain/model';
 import { parseMinder } from '../domain/schedule';
@@ -241,11 +241,23 @@ export function MinderMeaning({code}:{code:string}){
   </Box>;
 }
 
+/** The dash camera beside the odometer line on Home and Plan (owner, 2026-12-21): the photo opens the check-in with the
+ * mileage read from it. */
+export function DisplayCamera({onPhoto}:{onPhoto:(file:File)=>void}){
+  return <IconButton component="label" role="presentation" tabIndex={-1} sx={{flex:'none',width:48,height:48,color:'primary.main',position:'relative',
+    '&:has(input:focus-visible)':{outline:'2px solid',outlineColor:'primary.main'}}}>
+    <PhotoCameraOutlined/>
+    <CaptureInput label="Take a photo of the display" onFiles={([file])=>{if(file)onPhoto(file);}}/>
+  </IconButton>;
+}
+/** The check-in as Home and Plan open it: by hand (true) or from a photo of the display. */
+export type CheckInStart=boolean|File;
+
 /** Odometer (and Honda Minder) check-in (mockup r2 01). A conflicting reading can be confirmed as a correction. */
-export function CheckInSheet({open,close,data,needs}:{open:boolean;close:()=>void;data:Overview;needs?:NeedsResult}){
+export function CheckInSheet({start,close,data,needs}:{start:CheckInStart;close:()=>void;data:Overview;needs?:NeedsResult}){
   const vid=data.vehicle.id;
-  return <Sheet name="check-in" open={open} close={close} title={vid==='crv'?'Odometer and Minder':'Odometer'}>
-    {open&&<CheckInForm vid={vid} close={close} data={data} needs={needs}/>}
+  return <Sheet name="check-in" open={!!start} close={close} title={vid==='crv'?'Odometer and Minder':'Odometer'}>
+    {start&&<CheckInForm first={start===true?undefined:start} vid={vid} close={close} data={data} needs={needs}/>}
   </Sheet>;
 }
 /** What each Minder item means, short enough for a chip. */
@@ -259,7 +271,7 @@ function MinderChip({item,on,toggle}:{item:string;on:boolean;toggle:()=>void}){
     <Box component="span" sx={{fontSize:14,lineHeight:1.25,color:'text.primary'}}>{minderChips[item]}</Box>
   </ButtonBase>;
 }
-function CheckInForm({vid,close,data,needs}:{vid:VehicleId;close:()=>void;data:Overview;needs?:NeedsResult}){
+function CheckInForm({first,vid,close,data,needs}:{first?:File;vid:VehicleId;close:()=>void;data:Overview;needs?:NeedsResult}){
   const refresh=useRefreshPlanning(vid);
   const [id]=useState(()=>crypto.randomUUID());
   // Starts empty: the owner reads the dash, not a guess. The last reading sits beneath for reference.
@@ -272,8 +284,8 @@ function CheckInForm({vid,close,data,needs}:{vid:VehicleId;close:()=>void;data:O
   const code=[letter??'',...[...items].sort()].join('');
   const toggle=(item:string)=>setItems(list=>list.includes(item)?list.filter(row=>row!==item):[...list,item]);
   // Optional photo of the display, saved with the reading. If only the photo fails, Save retries just the photo.
-  const [photo,setPhoto]=useState<{id:string;file:File;url:string}|null>(null);
-  const [scan,setScan]=useState<'reading'|'check'|'manual'|'failed'>('manual');
+  const [photo,setPhoto]=useState<{id:string;file:File;url:string}|null>(()=>first?{id:crypto.randomUUID(),file:first,url:URL.createObjectURL(first)}:null);
+  const [scan,setScan]=useState<'reading'|'check'|'manual'|'failed'>(first?'reading':'manual');
   useEffect(()=>{
     if(!photo||scan!=='reading')return;
     const controller=new AbortController();
@@ -286,7 +298,6 @@ function CheckInForm({vid,close,data,needs}:{vid:VehicleId;close:()=>void;data:O
     return ()=>{clearTimeout(timer);controller.abort();};
   },[photo,lastMiles,scan]);
   const [saved,setSaved]=useState<string|null>(null);
-  useEffect(()=>()=>{if(photo)URL.revokeObjectURL(photo.url);},[photo]);
   const save=useMutation({mutationFn:async(correction:boolean)=>{
     const reading=saved??(await request<{reading:OdometerReading}>(`vehicle/${vid}/check-in`,'POST',{
       id,date:localDate(),miles:odometer,correction,...(vid==='crv'&&(code||oil!==null)&&{minder:{rawCode:code,oilLifePct:oil}}),
@@ -302,6 +313,17 @@ function CheckInForm({vid,close,data,needs}:{vid:VehicleId;close:()=>void;data:O
   const last=lastMiles!==null?`Last ${miles(lastMiles)}${needs?.odometer?`, ${shortDate(needs.odometer.observedOn)}`:''}`:undefined;
   return <>
     <Stack gap={1} pt={.5}>
+      <ButtonBase component="label" role="presentation" tabIndex={-1} sx={theme=>({alignSelf:'start',mb:.5,minHeight:48,gap:1,pl:photo?.5:1.5,pr:1.75,borderRadius:'22px',border:1,...soft('fieldLine','borderColor')(theme),
+        bgcolor:'background.paper',fontSize:15,fontWeight:600,'&:has(input:focus-visible)':{outline:'2px solid',outlineColor:'primary.main'}})}>
+        {photo?<Box component="img" src={photo.url} alt="" sx={{width:36,height:36,borderRadius:'18px',objectFit:'cover'}}/>:<PhotoCameraOutlined sx={{fontSize:20}}/>}
+        Photo of the display
+        <CaptureInput label={photo?'Retake the photo of the display':'Photo of the display'} onFiles={([file])=>{if(file){
+          if(!saved&&(odometer===null||scan==='check')){setOdometer(null);setScan('reading');}
+          if(photo)URL.revokeObjectURL(photo.url);
+          setPhoto({id:crypto.randomUUID(),file,url:URL.createObjectURL(file)});save.reset();
+        }}}/>
+      </ButtonBase>
+      {scan!=='manual'&&<Typography role="status" variant="body2" color="text.secondary">{scan==='reading'?'Reading odometer…':scan==='check'?'Check the mileage before saving.':'Couldn’t read the odometer. Enter the mileage.'}</Typography>}
       <Box sx={{display:'grid',gridTemplateColumns:vid==='crv'?'1fr 1fr':'1fr',gap:1.25}}>
         <ReadingField label="Odometer" unit="mi" decimal={false} grouped value={odometer} set={value=>{setScan('manual');setOdometer(value);save.reset();}} last={last}/>
         {vid==='crv'&&<ReadingField label="Oil life" unit="%" suffix="%" decimal={false} max={100} value={oil} set={setOil}/>}
@@ -319,16 +341,6 @@ function CheckInForm({vid,close,data,needs}:{vid:VehicleId;close:()=>void;data:O
           {['1','2','3','4','5','6','7'].map(item=><MinderChip key={item} item={item} on={items.includes(item)} toggle={()=>toggle(item)}/>)}
         </Box>
       </Box>}
-      <ButtonBase component="label" role="presentation" tabIndex={-1} sx={theme=>({alignSelf:'start',mt:1.5,minHeight:44,gap:1,pl:photo?.5:1.5,pr:1.75,borderRadius:'22px',border:1,...soft('fieldLine','borderColor')(theme),
-        bgcolor:'background.paper',fontSize:15,fontWeight:600,'&:has(input:focus-visible)':{outline:'2px solid',outlineColor:'primary.main'}})}>
-        {photo?<Box component="img" src={photo.url} alt="" sx={{width:36,height:36,borderRadius:'18px',objectFit:'cover'}}/>:<PhotoCameraOutlined sx={{fontSize:20}}/>}
-        Photo of the display
-        <CaptureInput label={photo?'Retake the photo of the display':'Photo of the display'} onFiles={([file])=>{if(file){
-          if(!saved&&(odometer===null||scan==='check')){setOdometer(null);setScan('reading');}
-          setPhoto({id:crypto.randomUUID(),file,url:URL.createObjectURL(file)});save.reset();
-        }}}/>
-      </ButtonBase>
-      {scan!=='manual'&&<Typography role="status" variant="body2" color="text.secondary">{scan==='reading'?'Reading odometer…':scan==='check'?'Check the mileage before saving.':'Couldn’t read the odometer. Enter the mileage.'}</Typography>}
       {conflict?<Alert severity="warning">
         Saved reading: {miles(conflict.miles)} on {shortDate(conflict.observedOn)}. Save correction to replace that reading.
       </Alert>:<Message error={save.error}/>}

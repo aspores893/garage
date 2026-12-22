@@ -136,14 +136,6 @@ function tailor(def:Def, id:VehicleId):Procedure {
   if (def.id==='brake-fluid') shaped.specs=id==='camry'?[{text:'Brake fluid: FMVSS No. 116 DOT 3 or DOT 4, or SAE J1703 or J1704.',source:'O',section:'p. 561 / Brakes'}]:[{text:'Honda Heavy Duty Brake Fluid DOT 3.',source:'H',section:'Specifications / Brake Fluid'}];
   return procedure.parse(withResearch(procedure.parse(shaped),id));
 }
-/** The cabin filter check reuses the replacement job's screens; these keep each sentence one action or check. */
-const cabinCheckWording:[string,string][] = [
-  ['The whole glove box stays in. Only the small panel inside it comes out. Unclip the right side of the inner panel.','Leave the glove box in place. Unclip the right side of the small panel inside it.'],
-  ['Pull the filter case straight out. Keep it level so the debris stays in it. Note the UP marks. Then unhook','Keep the filter case level as you pull it straight out. Find the UP marks on the filter and the case. Unhook'],
-  ['Pull the filter straight out. Keep it level so debris doesn’t spill. Note which way its arrow or UP mark points.','Keep the filter level as you pull it straight out. Check which way the filter’s arrow or UP mark points.'],
-  ['The filter lid is the narrow cover behind it. Squeeze the tabs at both ends of the lid and pull it out.','Squeeze the tabs at both ends of the narrow filter lid behind the glove box. Pull the lid out.'],
-  ['A charcoal filter is dark even when it’s fine.','Don’t judge a charcoal filter by its dark color.'],
-];
 function build(id:VehicleId){
   const only = id==='camry' ? toyota : honda;
   // Owner 2026-12-07: the CR-V's engine coolant job is its radiator drain-and-fill (coolant-drain-fill), which clears Minder 5.
@@ -154,7 +146,7 @@ function build(id:VehicleId){
     steps:[check('filter','Cabin air filter','Behind the glove box','Check the cabin air filter for debris and damage.')]},id),
     sources:cabin.sources,tools:cabin.tools,steps:cabin.steps.map((step,index)=>({
       id:step.id,label:index===2?'Refit the cabin air filter':index===1?'Inspect the cabin air filter':step.label,location:step.location,positions:step.positions,measures:[],
-      instruction:cabinCheckWording.reduce((text,[from,to])=>text.replace(from,to),step.instruction.replace(/the (old|new) filter/g,'the filter'))
+      instruction:step.instruction.replace(/the (old|new) filter/g,'the filter')
     }))});
   return jobs;
 }

@@ -21,7 +21,7 @@ import { Sheet,SheetActions } from './sheet';
 import { ChromeActions,SlotBar } from './task-page';
 import { soft } from './theme';
 import { areaOf,areaRank,bundleTitle,inBundle } from '../domain/bundle';
-import { checkInLabel,CheckInSheet,groupNeeds,Limited,miles,minderReadingText,MoreRow,moreSummary,NeedLine,readingText,Section,shortDate,shortReason,sourceParts,useNeeds,useRefreshPlanning,type NeedGroups } from './needs';
+import { checkInLabel,CheckInSheet,DisplayCamera,type CheckInStart,groupNeeds,Limited,miles,minderReadingText,MoreRow,moreSummary,NeedLine,readingText,Section,shortDate,shortReason,sourceParts,useNeeds,useRefreshPlanning,type NeedGroups } from './needs';
 import { GuideDialog } from './planner';
 import { toolGroup,toolGroupNames } from './tool-groups';
 import {lastUsed} from "../domain/stock";
@@ -143,7 +143,7 @@ function Plan({data,needs,open,seed,go,intent}:{data:Overview;needs:NeedsResult;
     jobs[vid].flatMap(([key])=>chipIds(key).some(id=>dueTasks.has(id))?[key]:[]));
   const [selected,setSelected]=useState(()=>new Set(seed?seed.tasks.map(task=>task.id):picked.flatMap(chipIds)));
   const [modes,setModes]=useState<Record<string,ExecutionMode>>(()=>Object.fromEntries((seed?.tasks??[]).flatMap(task=>task.mode?[[task.id,task.mode]]:[])));
-  const [checkIn,setCheckIn]=useState(false);
+  const [checkIn,setCheckIn]=useState<CheckInStart>(false);
   const [sheet,setSheet]=useState<string|null>(null);
   const [searching,setSearching]=useState(false);
   const [query,setQuery]=useState('');
@@ -270,14 +270,16 @@ function Plan({data,needs,open,seed,go,intent}:{data:Overview;needs:NeedsResult;
       <TextField autoFocus fullWidth placeholder="Search jobs" value={query} onChange={event=>setQuery(event.target.value)} sx={{mt:1}}
         slotProps={{htmlInput:{maxLength:160,'aria-label':'Search jobs',enterKeyHint:'search'},input:{startAdornment:<InputAdornment position="start"><Search/></InputAdornment>}}}/>
       <Box sx={{mx:{xs:-2,sm:0},mt:1}}>{(own?matches:[]).map(item=>row(item))}</Box>
-      {own&&!matches.length&&<Typography color="text.secondary" sx={{py:1.5}}>No matching task.</Typography>}
-      {own&&<Button onClick={addOwn} sx={{mt:1,ml:-1}}>Add “{own}” as your own task</Button>}
+      {own&&!matches.length&&<Typography color="text.secondary" sx={{py:1.5}}>No matching job.</Typography>}
+      {own&&<Button onClick={addOwn} sx={{mt:1,ml:-1}}>Add “{own}” as your own job</Button>}
     </>:<>
-      {checkInFirst&&<ButtonBase onClick={()=>setCheckIn(true)} sx={{...linkRowSx,borderTop:0,borderBottom:1,borderColor:'divider',mb:1}}>
-        <Box flex={1} minWidth={0}><Typography fontWeight={600}>{checkInLabel(vid,!!reading)}</Typography>
-          {last&&<Typography sx={{fontSize:14,color:'text.secondary'}}>Last: {last}</Typography>}</Box>
-        <ChevronRight sx={{fontSize:20,color:'text.secondary'}}/>
-      </ButtonBase>}
+      <Stack direction="row" alignItems="center" sx={{borderBottom:1,borderColor:'divider',mb:1}}>
+        <ButtonBase onClick={()=>setCheckIn(true)} sx={{...linkRowSx,borderTop:0,flex:1,minWidth:0}}>
+          <Box flex={1} minWidth={0}><Typography fontWeight={600}>{checkInLabel(vid,!!reading)}</Typography>
+            {last&&<Typography sx={{fontSize:14,color:'text.secondary'}}>Last: {last}</Typography>}</Box>
+        </ButtonBase>
+        <DisplayCamera onPhoto={setCheckIn}/>
+      </Stack>
       <ToggleButtonGroup exclusive fullWidth size="small" value={advanced?'advanced':'quick'} aria-label="Plan mode"
         onChange={(_,value)=>{if(value){setAdvanced(value==='advanced');setSearching(false);}}} sx={{mt:1}}>
         <ToggleButton value="quick">Quick</ToggleButton><ToggleButton value="advanced">Advanced</ToggleButton>
@@ -314,10 +316,10 @@ function Plan({data,needs,open,seed,go,intent}:{data:Overview;needs:NeedsResult;
     <SlotBar>
       {draft?<Button variant="contained" size="large" fullWidth onClick={()=>open(draft)}>{startLabel(draft,'Resume')}</Button>:
         <Button variant="contained" size="large" fullWidth disabled={!chosen.length||create.isPending} onClick={()=>create.mutate()}>
-          {chosen.length?`Prepare ${chosen.length} ${chosen.length===1?'task':'tasks'}`:'Prepare'}
+          {chosen.length?`Prepare ${chosen.length} ${chosen.length===1?'job':'jobs'}`:'Prepare'}
         </Button>}
     </SlotBar>
-    <CheckInSheet open={checkIn} close={()=>setCheckIn(false)} data={data} needs={needs}/>
+    <CheckInSheet start={checkIn} close={()=>setCheckIn(false)} data={data} needs={needs}/>
     <TaskSheet vid={vid} row={open_} close={()=>setSheet(null)} mode={open_?modeOf(open_):'guided'}
       setMode={mode=>{if(!open_)return;setModes(current=>({...current,[open_.taskId]:mode}));if(!selected.has(open_.taskId))toggle(open_);}}
       deferrals={data.deferrals} deferred={()=>open_&&setSelected(current=>{const next=new Set(current);next.delete(open_.taskId);return next;})}/>
