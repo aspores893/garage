@@ -13,6 +13,7 @@ import { draftTitle } from './journey-steps';
 import { needsKey } from './needs';
 import { useNav } from './nav';
 import { LibraryView } from './planner';
+import { appear,installImageFade } from './motion';
 import { installProbe } from './probe';
 import { HistoryView,Inventory,VehicleSettings } from './records';
 import { SessionView } from './session';
@@ -42,6 +43,7 @@ function App(){
   const {nav,ready,navigate,leave}=useNav(rememberedCar);
   const {car:selected,screen,session,visit,job:intent,seed}=nav;
   useEffect(()=>installProbe(),[]);
+  useEffect(()=>installImageFade(),[]);
   useEffect(()=>{if(ready)remember('garage.vehicle',selected);},[ready,selected]);
   useEffect(()=>{
     const changed=(event:StorageEvent)=>{
@@ -59,17 +61,16 @@ function App(){
     }
   },[ready,cache]);
   const data=useQuery({queryKey:['overview',selected],queryFn:()=>request<Overview>('vehicle/'+selected),enabled:ready});
-  const top=()=>window.scrollTo({top:0});
   const pick=(id:VehicleId)=>navigate({car:id,session:null,visit:null,job:'schedule'},{replace:true});
   const go=(next:Screen,action:Intent='schedule')=>{
     // Choosing the current place again returns it to its start without adding a Back step.
     const same=next===screen&&action===intent&&!session&&!visit&&!seed;
-    navigate({screen:next,job:action,seed:null,session:null,visit:null,stamp:nav.stamp+1},{replace:same});top();
+    navigate({screen:next,job:action,seed:null,session:null,visit:null,stamp:nav.stamp+1},{replace:same,top:true});
   };
   const home={screen:'Garage' as Screen,job:'schedule' as Intent,seed:null,session:null,visit:null};
-  const replan=(value:Seed)=>{navigate({seed:{value,version:(seed?.version??0)+1},job:'schedule',screen:'Service',session:null,visit:null});top();};
+  const replan=(value:Seed)=>{navigate({seed:{value,version:(seed?.version??0)+1},job:'schedule',screen:'Service',session:null,visit:null},{top:true});};
   // A session opened from the plan replaces it: the plan is spent once the draft exists, so Back and Pause land on Garage.
-  const open=(row:Session)=>{navigate({screen:row.status==='draft'?'Service':'History',session:row.id,visit:null},{replace:screen==='Service'&&!session});top();};
+  const open=(row:Session)=>{navigate({screen:row.status==='draft'?'Service':'History',session:row.id,visit:null},{replace:screen==='Service'&&!session,top:true});};
   const refresh=()=>Promise.all([cache.invalidateQueries({queryKey:['overview']}),cache.invalidateQueries({queryKey:needsKey(selected)}),cache.invalidateQueries({queryKey:['fleet']})]);
   const closeSession=()=>{leave(intent==='edit-record'?{session:null,visit:session,job:'schedule'}:{session:null});void refresh();};
   // A session or visit that no longer exists (discarded elsewhere, or an old link) drops out of the URL.
@@ -89,23 +90,25 @@ function App(){
 
   const page=!ready||data.isPending?<Loading shape={session?'step':screen==='Garage'?'home':'list'} label="Loading"/>:data.error?<Alert severity="error" action={<Button onClick={()=>data.refetch()}>Retry</Button>}>{data.error.message}</Alert>:
     session?<SessionView key={session} id={session} data={data.data} close={closeSession} editOnOpen={intent==='edit-record'} home={()=>{go('Garage');void refresh();}} replan={replan} refresh={refresh}/>:
-    screen==='Garage'?<Dashboard key={selected} refresh={refresh} data={data.data} go={go} open={open} openVisit={id=>{navigate({screen:'History',visit:id,session:null});top();}}/>:
+    screen==='Garage'?<Dashboard key={selected} refresh={refresh} data={data.data} go={go} open={open} openVisit={id=>{navigate({screen:'History',visit:id,session:null},{top:true});}}/>:
     screen==='Service'?<PlanView key={`${selected}-${intent}-${seed?.version??0}`} intent={intent} seed={seed?.value} data={data.data} open={open} go={go}
       choose={job=>navigate({job,seed:null,stamp:nav.stamp+1},{replace:true})}/>:
     screen==='History'?<HistoryView initialHistorical={intent==='past'} initialFilter={intent==='issues'?'issue':'service'} key={`${selected}-${nav.stamp}`} data={data.data} open={open} refresh={refresh}
-      visit={visit} openVisit={id=>{navigate({visit:id});top();}} closeVisit={()=>{leave({visit:null});top();}}
-      editVisit={id=>{navigate({session:id,visit:null,job:'edit-record'});top();}}/>:
+      visit={visit} openVisit={id=>navigate({visit:id},{top:true})} closeVisit={()=>leave({visit:null})}
+      editVisit={id=>{navigate({session:id,visit:null,job:'edit-record'},{top:true});}}/>:
     screen==='Inventory'?<Inventory pick={pick} initialTab={intent==='shopping'?'shopping':'inventory'} key={selected} data={data.data} refresh={refresh}/>:
     screen==='Library'?<LibraryView showSpecs={intent==='specifications'} key={selected} id={selected} setup={data.data.setup} add={taskId=>replan({tasks:[{id:taskId}],keepDefaults:true})}/>:
     <VehicleSettings key={selected+intent} section={intent} data={data.data} refresh={refresh}/>;
 
-  return <SnackbarHost><ChromeHost fallback={fallback} page={page} render={(chrome,content)=><BottomSlot fallback={null}>
+  // The page fades in over its loading outline; after that, screens change through withTransition.
+  const loaded=ready&&!data.isPending;
+  return <SnackbarHost><ChromeHost fallback={fallback} page={loaded?<Box sx={appear}>{page}</Box>:page} render={(chrome,content)=><BottomSlot fallback={null} rail={chrome.kind!=='focus'}>
     <Box component="a" href="#main" sx={{position:'fixed',top:-100,left:10,zIndex:2000,p:2,bgcolor:'background.paper','&:focus':{top:8}}}>Skip to content</Box>
     <Box sx={{display:'grid',gridTemplateColumns:{xs:'minmax(0,1fr)',md:chrome.kind==='focus'?'minmax(0,1fr)':'216px minmax(0,1fr)'},minHeight:'100dvh'}}>
       {chrome.kind!=='focus'&&<Box component="nav" aria-label="Main navigation" sx={{display:{xs:'none',md:'block'},bgcolor:'background.paper',borderRight:1,borderColor:'divider',p:2}}>
         <Stack gap={.75} position="sticky" top={16}>
-          <Stack direction="row" alignItems="center" gap={1.25} sx={{px:.5,pb:2}}>
-            <Box component="img" src="/icon.svg?v=2" alt="" width={36} height={36}/><Typography sx={{fontSize:16,fontWeight:750,whiteSpace:'nowrap'}}>Homebase Garage</Typography>
+          <Stack direction="row" alignItems="center" gap={1} sx={{px:.5,pb:2}}>
+            <Box component="img" src="/icon.svg?v=2" alt="" width={32} height={32}/><Typography sx={{fontSize:15,fontWeight:750,letterSpacing:'-.01em',whiteSpace:'nowrap'}}>Homebase Garage</Typography>
           </Stack>
           {rail.map(({key,icon:Icon})=><Button key={key} aria-current={screen===key&&!session?'page':undefined} startIcon={<Icon/>} onClick={()=>go(key)}
             sx={{justifyContent:'flex-start',pl:1.5,color:screen===key?'primary.main':'text.secondary',bgcolor:screen===key&&!session?'action.selected':undefined}}>{key}</Button>)}
@@ -114,20 +117,22 @@ function App(){
       <Box sx={{minWidth:0}}>
         {chrome.kind==='primary'&&<PrimaryBar title={chrome.title??screen} car={selected} pick={pick} go={go}/>}
         {(chrome.kind==='task'||chrome.kind==='focus'&&chrome.title)&&<TaskBar chrome={chrome} car={chrome.carSwitch?<CarChip car={selected} pick={id=>{if(id!=='both')pick(id);}}/>:null}/>}
-        <Box id="main" component="main" sx={{width:'100%',maxWidth:1360,mx:'auto',px:{xs:2,sm:3.5,lg:4.5},pt:chrome.kind==='focus'?0:{xs:1.5,sm:3},
+        <Box id="main" component="main" sx={{...columnSx,px:{xs:2,sm:3.5,lg:4.5},pt:chrome.kind==='focus'?0:{xs:1.5,sm:3},
           pb:{xs:`calc(var(--garage-slot, 0px) + ${chrome.kind==='focus'?24:32}px)`,md:'calc(var(--garage-slot, 0px) + 40px)'}}}>{content}</Box>
       </Box>
     </Box>
   </BottomSlot>}/></SnackbarHost>;
 }
 
+// One column for every page and job step: 760 px of content plus the page's side padding (owner, 2026-12-23).
+const columnSx={width:'100%',maxWidth:{sm:816,lg:832},mx:'auto'} as const;
 const barSx={position:'sticky',top:0,zIndex:15,bgcolor:'background.default',viewTransitionName:'garage-top'} as const;
 /** Primary page bar: the title, a car chip where the page is per car, and the overflow menu (phone only; the rail has it on desktop). */
 function PrimaryBar({title,car,pick,go}:{title:string;car:VehicleId;pick:(id:VehicleId)=>void;go:(screen:Screen)=>void}){
   const [menu,setMenu]=useState<HTMLElement|null>(null);
   const [cars,setCars]=useState<HTMLElement|null>(null);
   const home=title==='Garage';
-  return <Stack direction="row" alignItems="center" gap={1} sx={{...barSx,minHeight:60,pl:{xs:2,sm:3.5,lg:4.5},pr:{xs:.5,sm:3.5,lg:4.5}}}>
+  return <Stack direction="row" alignItems="center" gap={1} sx={{...barSx,...columnSx,minHeight:60,pl:{xs:2,sm:3.5,lg:4.5},pr:{xs:.5,sm:2.5,lg:3.5}}}>
     <Box sx={{flex:1,minWidth:0}}>{home?<CarTitle car={car} open={setCars}/>:<Typography component="h1" sx={{...type.pageTitle}} noWrap>{title}</Typography>}</Box>
     <Menu anchorEl={cars} open={!!cars} onClose={()=>setCars(null)}>
       {vehicleId.options.map(id=><MenuItem key={id} selected={id===car} onClick={()=>{setCars(null);pick(id);}} sx={{minWidth:200}}><CarOption vid={id}/></MenuItem>)}
@@ -146,7 +151,7 @@ function TaskBar({chrome,car}:{chrome:Chrome;car?:ReactNode}){
   const phases=chrome.carPhases?.runs??(['before','raised','after'] as const);
   const activePhase=chrome.carPhases?chrome.carPhases.at:chrome.carPhase?phases.indexOf(chrome.carPhase):-1;
   return <Box sx={{...barSx,...focus&&{fontFeatureSettings:'normal'}}}>
-    <Stack direction="row" alignItems="center" gap={.5} sx={{minHeight:focus?68:56,px:focus?.5:{xs:.5,sm:2.5,lg:3.5},...focus&&{maxWidth:792,mx:'auto'}}}>
+    <Stack direction="row" alignItems="center" gap={.5} sx={{minHeight:focus?68:56,...columnSx,...focus?{px:.5,maxWidth:792}:{px:{xs:.5,sm:2.5,lg:3.5}}}}>
       {chrome.back&&<IconButton aria-label={chrome.lead==='close'?'Close':'Back'} onClick={chrome.back}>{chrome.lead==='close'?<Close/>:<ArrowBack/>}</IconButton>}
       {chrome.openSteps?<ButtonBase aria-label="Visit steps" aria-haspopup="dialog" aria-expanded={!!chrome.stepsOpen} onClick={chrome.openSteps}
         sx={{flex:1,minWidth:0,minHeight:64,px:1.5,py:1.25,alignItems:'start',flexDirection:'column',textAlign:'left'}}>

@@ -4,6 +4,7 @@ import {readDashboard} from './odometer';
 import { importance,importanceLabels } from '../content/job-importance';
 import { retiredTasks } from '../content/catalog';
 import { useEffect,useState,type ReactNode } from 'react';
+import { withTransition } from './motion';
 import { sourceCitation,type ManualCitation } from '../content/manual-pages';
 import { useMutation,useQuery,useQueryClient } from '@tanstack/react-query';
 import { ChevronRight,ExpandMore,PhotoCameraOutlined } from '@mui/icons-material';
@@ -176,7 +177,7 @@ export function Limited<T>({rows,limit=6,render}:{rows:T[];limit?:number;render:
   const shown=all||rows.length<=limit+1?rows:rows.slice(0,limit);
   return <>
     {shown.map(render)}
-    {shown.length<rows.length&&<Button onClick={()=>setAll(true)} sx={{alignSelf:'start',minHeight:48}}>{rows.length-shown.length} more</Button>}
+    {shown.length<rows.length&&<Button onClick={()=>withTransition(()=>setAll(true),'swap')} sx={{alignSelf:'start',minHeight:48}}>{rows.length-shown.length} more</Button>}
   </>;
 }
 export function Section({title,count,children,action}:{title:string;count?:number;children:ReactNode;action?:ReactNode}){

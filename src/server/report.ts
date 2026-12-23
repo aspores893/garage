@@ -1,4 +1,5 @@
 import {usedLine} from '../domain/stock';
+import { carShapes,carWheel } from '../content/car-top';
 import {serviceNotes} from '../domain/job-decisions';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -258,16 +259,14 @@ export async function renderReport(input:Report){
       const k=carW/100;
       const car={x:cx0,y:ctop-6,scale:k};
       const wheelAt:Record<string,{x:number;y:number}>={};
+      const partLook={body:{color:inks.white,borderColor:inks.black,borderWidth:1.1},glass:{color:inks.panel,borderColor:inks.muted,borderWidth:.7},
+        lamp:{color:inks.faint},line:{borderColor:inks.faint,borderWidth:.7}};
+      for(const {part,d} of carShapes[vid])page.drawSvgPath(d,{...car,...partLook[part]});
       for(const [i,{position,tone}] of corners.entries()){
-        const wx=cx0+(i%2?88:0)*k, wy=ctop-6-(i<2?34:138)*k;
-        page.drawRectangle({x:wx,y:wy-34*k,width:12*k,height:34*k,color:tone==='gray'?inks.faint:tones[tone].ink});
-        wheelAt[position]={x:i%2?wx+12*k:wx,y:wy-17*k};
+        const wx=cx0+(i%2?carWheel.right:carWheel.left)*k, wy=ctop-6-(i<2?carWheel.front:carWheel.rear)*k,h=carWheel.height*k,w=carWheel.width*k;
+        page.drawRectangle({x:wx,y:wy-h,width:w,height:h,color:tone==='gray'?inks.faint:tones[tone].ink,borderColor:inks.white,borderWidth:1.2});
+        wheelAt[position]={x:i%2?wx+w:wx,y:wy-h/2};
       }
-      page.drawSvgPath('M24,6 Q50,-3 76,6 Q90,12 91,36 L92,168 Q92,190 76,194 Q50,199 24,194 Q8,190 8,168 L9,36 Q10,12 24,6 Z',{...car,color:inks.white,borderColor:inks.black,borderWidth:1.1});
-      page.drawSvgPath('M17,66 Q50,54 83,66 L77,94 Q50,87 23,94 Z',{...car,color:inks.panel,borderColor:inks.muted,borderWidth:.7});
-      page.drawSvgPath('M24,98 L76,98 L76,148 L24,148 Z',{...car,borderColor:inks.faint,borderWidth:.7});
-      page.drawSvgPath('M23,152 Q50,158 77,152 L80,172 Q50,180 20,172 Z',{...car,color:inks.panel,borderColor:inks.muted,borderWidth:.7});
-      page.drawSvgPath('M9,70 L2,74 L3,80 L10,78 Z M91,70 L98,74 L97,80 L90,78 Z',{...car,color:inks.white,borderColor:inks.black,borderWidth:.8});
       let lowestPanel=ctop-carH;
       for(const [i,corner] of corners.entries()){
         const {position,tone,status}=corner;

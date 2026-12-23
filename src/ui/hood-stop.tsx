@@ -3,7 +3,8 @@
 // bay photo with numbered marks leads; each check is a row with the same number and three condition buttons, and its name
 // opens how to check it, its photos and a note. Washer fluid is topped up at every visit, so its row is a tick. Each check
 // keeps its own result; a row left unset is saved as not inspected, never as passed.
-import {useRef,useState,type ReactNode} from 'react';
+import {useState,type ReactNode} from 'react';
+import {Reveal,usePhotoPanel} from './common';
 import {Box,ButtonBase,Collapse,Stack,TextField,Typography,Button} from '@mui/material';
 import {Check} from '@mui/icons-material';
 import {emptyResult,type Photo,type Result,type Session} from '../domain/model';
@@ -27,8 +28,7 @@ type Props={session:Session;current:JourneyRow;photos:Photo[];readOnly:boolean;e
 export function HoodStop({session,current,photos,readOnly,editing,update,flush,refresh,actionBar}:Props){
   const car=session.vehicleId,bay=hoodBay[car];
   const [open,setOpen]=useState<string|null>(null);
-  const [showPhotos,setShowPhotos]=useState(false);
-  const photoPanel=useRef<HTMLDivElement>(null);
+  const {showPhotos,photoPanel,photosShown,togglePhotos}=usePhotoPanel();
   const uploads=usePhotoUploads({row:session,ready:flush,refresh});
   const items:Covered[]=current.finishes?.length?current.finishes:[{procedure:current.procedure,step:current.step,key:current.key}];
   const lines=(current.step.guide?.checklist??[]).filter((line):line is Line=>typeof line!=='string');
@@ -58,7 +58,6 @@ export function HoodStop({session,current,photos,readOnly,editing,update,flush,r
   const target=openRow?.item??items[0];
   const location={task:target.procedure.id,step:target.step.id,position:current.position};
   const targetPhotos=photos.filter(photo=>photo.kind==='photo'&&photo.task===location.task&&photo.step===location.step).length;
-  const openPhotos=()=>{setShowPhotos(true);requestAnimationFrame(()=>photoPanel.current?.scrollIntoView({behavior:'smooth',block:'center'}));};
   const badge=(number:number,done:boolean)=><Box aria-hidden sx={theme=>({width:32,height:32,flex:'none',borderRadius:'50%',display:'grid',placeItems:'center',
     fontSize:15,fontWeight:800,border:2,borderColor:done?'primary.main':'text.secondary',color:done?'primary.contrastText':'text.secondary',
     ...done&&{bgcolor:'primary.main'},...!done&&soft('fieldLine','borderColor')(theme)})}>{number}</Box>;
@@ -112,21 +111,21 @@ export function HoodStop({session,current,photos,readOnly,editing,update,flush,r
       <Stack gap={1.25} sx={{pt:1,pb:.5}}>{details(washer,'')}</Stack>
     </Collapse>
   </Box>;
-  return <Stack sx={{maxWidth:640,mx:'auto',width:'100%'}}>
-    <Typography component="h1" sx={{fontSize:26,fontWeight:750,letterSpacing:'-.02em',lineHeight:1.15,mb:1.25}}>Under the hood</Typography>
+  return <Stack sx={{maxWidth:760,mx:'auto',width:'100%'}}>
+    <Typography component="h1" sx={{fontSize:26,fontWeight:750,letterSpacing:'-.02em',lineHeight:1.15,mb:2}}>Under the hood</Typography>
     {Object.keys(numbers).length>0&&<BayPhoto id={bay} numbers={numbers} active={openRow?.mark}
       choose={mark=>{const row=rows.find(item=>item.mark===mark);if(row)setOpen(open===row.item.key?null:row.item.key);}}/>}
-    {caution&&<Box mt={1.25}><Caution text={caution}/></Box>}
-    <Box component="ul" sx={{listStyle:'none',m:0,p:0,mt:.5}}>
+    {caution&&<Box mt={2}><Caution text={caution}/></Box>}
+    <Box component="ul" sx={{listStyle:'none',m:0,p:0,mt:1}}>
       {order.map(entry=>entry==='washer'?washerRow:checkRow(rows.find(row=>row.item===entry)!))}
     </Box>
     {!readOnly&&unset.length>0&&<Button onClick={()=>unset.forEach(row=>update(row.item,{status:'green'}))}
       sx={{alignSelf:'start',mt:1,px:0,minHeight:48,fontSize:16,fontWeight:700}}>Mark the rest Acceptable</Button>}
-    {(open||targetPhotos>0)&&<Button aria-expanded={showPhotos} onClick={()=>showPhotos?setShowPhotos(false):openPhotos()} sx={{alignSelf:'start'}}>
+    {(open||targetPhotos>0)&&<Button aria-expanded={showPhotos} onClick={togglePhotos} sx={{alignSelf:'start'}}>
       Photos{targetPhotos>0?' ('+targetPhotos+')':''}
     </Button>}
-    <Box ref={photoPanel} sx={{mt:1.25}}>{showPhotos&&<PhotoPanel key={target.key} row={session} existing={photos} readOnly={readOnly||editing} ready={flush} refresh={refresh}
-      location={location} uploads={uploads}/>}</Box>
+    <Reveal open={showPhotos} panel={photoPanel} entered={photosShown}><PhotoPanel key={target.key} row={session} existing={photos} readOnly={readOnly||editing} ready={flush} refresh={refresh}
+      location={location} uploads={uploads}/></Reveal>
     {actionBar?.()}
   </Stack>;
 }

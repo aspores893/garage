@@ -5,6 +5,7 @@ import { Check } from '@mui/icons-material';
 import { alpha } from '@mui/material/styles';
 import type { VehicleId } from '../domain/model';
 import { cornerNames, corners, type Corner } from '../domain/rotation';
+import { CarTop } from './car-top';
 import {soft} from './theme';
 
 type Props={
@@ -17,7 +18,6 @@ const points:Record<Corner,readonly [number,number]>={LF:[49,67],RF:[271,67],LR:
 
 export function WheelMap({vehicle,active,onPick,statuses,route,movement,disabledCorners,done}:Props){
   const marker=useId();
-  const sedan=vehicle==='camry';
   const routes=route?(movement?[movement]:corners):[];
   const mapDescription=routes.map(from=>`${cornerNames[from]} to ${cornerNames[route![from]].toLowerCase()}`).join(', ');
   return <Box role="group" aria-label={routes.length?'Rotation pattern':'Wheel positions'} aria-description={mapDescription||undefined}
@@ -27,20 +27,7 @@ export function WheelMap({vehicle,active,onPick,statuses,route,movement,disabled
     <Typography variant="caption" aria-hidden sx={{position:'absolute',top:5,left:'50%',transform:'translateX(-50%)',fontWeight:800,letterSpacing:1.7,color:'text.secondary'}}>FRONT</Typography>
     <Box component="svg" viewBox="0 0 320 205" aria-hidden sx={{width:'100%',height:'100%',color:'primary.main'}}>
       <defs><marker id={marker} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-      <g stroke="currentColor" strokeWidth="1.5">
-        <path d={sedan?'M127 27Q160 18 193 27L201 45L198 168Q193 185 181 188H139Q127 185 122 168L119 45Z':
-          'M127 24Q160 20 193 24Q203 28 205 44V173Q205 189 193 190H127Q115 189 115 173V44Q117 28 127 24Z'} fill="currentColor" fillOpacity=".14"/>
-        <path d={sedan?'M131 71Q160 60 189 71L185 101H135Z M136 137H184L190 159Q160 174 130 159Z':
-          'M125 61Q160 54 195 61L190 87H130Z M130 148H190L195 172Q160 180 125 172Z'} fill="currentColor" fillOpacity=".20"/>
-        <path d={sedan?'M131 43Q160 35 189 43M133 178H187M122 76L110 80M198 76L210 80':
-          'M124 39H196M124 182H196M121 102H199M115 68L106 72M205 68L214 72'} fill="none" opacity=".7"/>
-        <path d={sedan?'M138 106H182V132H138Z':'M134 92H186V143H134Z'} fill="currentColor" fillOpacity=".08"/>
-        {corners.map(c=>{
-          const left=c.startsWith('L'), front=c.endsWith('F');
-          return <rect key={c} x={left?sedan?112:107:sedan?196:201} y={front?54:149} width={sedan?12:13} height={26} rx="3"
-            fill="currentColor" fillOpacity={c===active?.9:.23}/>;
-        })}
-      </g>
+      <g transform="translate(117 20) scale(.86)"><CarTop vehicle={vehicle} wheels={Object.fromEntries([...done??[],...active?[active]:[]].map(corner=>[corner,'currentColor']))}/></g>
       {routes.map(from=>{
         const to=route![from], [x1,y1]=points[from], [x2,y2]=points[to];
         const downward=y2>y1, start=y1+(downward?23:-23), end=y2+(downward?-24:24);
@@ -65,17 +52,19 @@ export function WheelMap({vehicle,active,onPick,statuses,route,movement,disabled
 
 export type CornerTone='ok'|'warn'|'error'|'muted';
 /**
- * The phone corner strip (UI overhaul §4.6, mockup frame 10): four tappable corners around a car outline. Each shows the
+ * The phone corner strip (UI overhaul §4.6, mockup frame 10): four tappable corners around the car from above. Each shows the
  * corner's result once recorded, "—" while untouched, and the corner being worked on is highlighted.
  */
-export function CornerStrip({active,onPick,states,disabledCorners}:{active?:Corner;onPick?:(corner:Corner)=>void;
+export function CornerStrip({vehicle,active,onPick,states,disabledCorners}:{vehicle:VehicleId;active?:Corner;onPick?:(corner:Corner)=>void;
   states:Partial<Record<Corner,{text:string;tone:CornerTone}>>;disabledCorners?:Corner[]}){
   const place:Record<Corner,{gridColumn:number;gridRow:number}>={LF:{gridColumn:1,gridRow:1},RF:{gridColumn:3,gridRow:1},LR:{gridColumn:1,gridRow:2},RR:{gridColumn:3,gridRow:2}};
   const color={ok:'primary.main',warn:'warning.main',error:'error.main',muted:'text.secondary'} as const;
   return <Box role="group" aria-label="Wheel positions" sx={{display:'grid',gridTemplateColumns:'1fr 64px 1fr',gridTemplateRows:'48px 48px',gap:'6px'}}>
-    <Box aria-hidden sx={theme=>({gridColumn:2,gridRow:'1 / 3',border:'1.5px solid',...soft('fieldLine','borderColor')(theme),
-      borderRadius:'22px 22px 14px 14px',display:'flex',justifyContent:'center',pt:.75})}>
-      <Typography component="span" sx={{fontSize:10,fontWeight:700,letterSpacing:'.08em',color:'text.secondary'}}>FRONT</Typography>
+    {/* The car itself: the wheel being worked on is lit, a finished wheel takes its result's color. */}
+    <Box component="svg" aria-hidden viewBox="0 0 100 200" sx={{gridColumn:2,gridRow:'1 / 3',width:'100%',height:102,color:'primary.main'}}>
+      <CarTop vehicle={vehicle} wheels={Object.fromEntries(corners.flatMap(corner=>{const state=states[corner];
+        const tone=corner===active?'primary':state&&state.tone!=='muted'?{ok:'primary',warn:'warning',error:'error'}[state.tone]:null;
+        return tone?[[corner,`var(--mui-palette-${tone}-main)`]]:[];}))}/>
     </Box>
     {corners.map(corner=>{
       const now=corner===active,state=states[corner];

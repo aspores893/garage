@@ -1,3 +1,4 @@
+import { toolName } from './rotation';
 import {canShareStock} from './rockauto';
 import type {Entry,Session,VehicleId,Work} from './model';
 import {applicableSupply,supplyKey,supplyNames,supplyType,type SupplyKey} from './supplies';
@@ -22,7 +23,7 @@ export function stockPhotoUrl(row:Entry){
 }
 /** Whether an inventory tool is, or serves as, the named tool. */
 export function servesTool(row:Entry,name:string){
-  const want=name.trim().toLowerCase();
+  const want=toolName(name).trim().toLowerCase();
   return row.title.trim().toLowerCase()===want||!!row.product?.serves?.some(item=>item.trim().toLowerCase()===want);
 }
 /** Whether the owner marked this product as their go-to one for the named tool. */

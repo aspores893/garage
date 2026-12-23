@@ -38,6 +38,9 @@ test('saved links under an old tool name read as the new one',()=>{
   const old=Object.keys(renamedTools)[0],now=renamedTools[old];
   assert.equal(equipment.parse([{name:old,quantity:1,details:''}])[0].name,now);
   assert.deepEqual(product.parse({maker:'Synthetic',serves:[old,'Rag'],primary:[old]}).serves,[now,'Rag']);
+  // One pump saved under both of its names lists one.
+  assert.deepEqual(product.parse({maker:'Synthetic',serves:['Dedicated fluid pump and hose','Fluid pump with hose']}).serves,['Fluid pump with hose']);
+  assert.equal(toolPhoto.parse({id:crypto.randomUUID(),tool:old.toLowerCase(),name:'',width:null,height:null}).tool,now);
   assert.equal(toolPhoto.parse({id:crypto.randomUUID(),tool:old,name:'',width:null,height:null}).tool,now);
 });
 

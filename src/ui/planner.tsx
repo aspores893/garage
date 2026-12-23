@@ -1,5 +1,6 @@
 'use client';
 import { useEffect,useMemo,useState,type ReactNode } from 'react';
+import { Held,withTransition } from './motion';
 import { useMutation } from '@tanstack/react-query';
 import { Add,ChevronRight,Close,EditNoteOutlined,OpenInNew,PhotoCameraOutlined,Search,SearchOff } from '@mui/icons-material';
 import { Autocomplete,Box,Button,ButtonBase,Dialog,DialogActions,DialogContent,DialogTitle,IconButton,InputAdornment,MenuItem,Stack,TextField,Typography,useMediaQuery } from '@mui/material';
@@ -149,7 +150,7 @@ function LogWork({data,refresh,done}:{data:Overview;refresh:()=>Promise<unknown>
     <Stack>
       {shown.map(check)}
       {picked.map(check)}
-      {!more&&<ButtonBase onClick={()=>setMore(true)} sx={{width:'100%',minHeight:52,justifyContent:'flex-start',gap:2,borderBottom:1,borderColor:'divider',color:'primary.main',fontSize:17,fontWeight:650}}>
+      {!more&&<ButtonBase onClick={()=>withTransition(()=>setMore(true),'swap')} sx={{width:'100%',minHeight:52,justifyContent:'flex-start',gap:2,borderBottom:1,borderColor:'divider',color:'primary.main',fontSize:17,fontWeight:650}}>
         <Search sx={{fontSize:30}}/><span>Other work</span>
         {due.length>4&&<Box component="span" sx={{ml:'auto',fontSize:15,fontWeight:600,color:'text.secondary'}}>+{due.length-4} due</Box>}
       </ButtonBase>}
@@ -196,10 +197,10 @@ export function GuideDialog({vehicle,item,close,action}:{vehicle:VehicleId;item:
   const theme=useTheme();
   const phone=useMediaQuery(theme.breakpoints.down('sm'));
   return <Dialog open={!!item} onClose={close} fullScreen={phone} fullWidth maxWidth="sm" scroll="paper" aria-labelledby="guide-title">
-    {item&&<><DialogTitle id="guide-title">{item.title}</DialogTitle>
+    <Held open={!!item}>{item&&<><DialogTitle id="guide-title">{item.title}</DialogTitle>
       <DialogContent dividers sx={{pt:1,'& > .MuiStack-root > .MuiBox-root:first-of-type':{borderTop:0}}}><ProcedureDetails item={item} vehicle={vehicle}/></DialogContent>
       <DialogActions sx={{px:3,py:1.25}}><Button onClick={close}>Close</Button>
-        {action&&<Button variant="contained" startIcon={<Add/>} onClick={()=>{action.run(item);close();}}>{action.label}</Button>}</DialogActions></>}
+        {action&&<Button variant="contained" startIcon={<Add/>} onClick={()=>{action.run(item);close();}}>{action.label}</Button>}</DialogActions></>}</Held>
   </Dialog>;
 }
 // The Plan's area names and order (UI council M5/M6).
@@ -228,8 +229,8 @@ export function LibraryView({id,showSpecs=false,add,setup}:{id:VehicleId;showSpe
     <Box sx={{height:12}}/>
     <TextField placeholder={specs?'Search specifications':'Search guides'} value={query} onChange={e=>setQuery(e.target.value)} fullWidth
       slotProps={{htmlInput:{'aria-label':specs?'Search specifications':'Search guides',enterKeyHint:'search'},input:{startAdornment:<InputAdornment position="start"><Search/></InputAdornment>}}}/>
-    <Stack direction="row" gap={1} role="group" aria-label="Category" sx={{overflowX:'auto',mx:{xs:-2,sm:0},px:{xs:2,sm:0},py:1.25,scrollbarWidth:'none',...chipFade}}>
-      {libraryChips.map(([key,label])=>{const on=scope===key;return <ButtonBase key={key} aria-pressed={on} onClick={()=>setScope(key)}
+    <Stack direction="row" gap={1} role="group" aria-label="Category" sx={{overflowX:'auto',mx:{xs:-2,sm:0},px:{xs:2,sm:0},pt:1.5,pb:2,flexWrap:{sm:'wrap'},scrollbarWidth:'none',...chipFade}}>
+      {libraryChips.map(([key,label])=>{const on=scope===key;return <ButtonBase key={key} aria-pressed={on} onClick={()=>withTransition(()=>setScope(key),'swap')}
         sx={theme=>({height:40,px:2,borderRadius:'20px',flex:'none',fontSize:15,fontWeight:on?650:550,border:1,
           borderColor:on?'transparent':'divider',...(on?soft('primarySoft')(theme):{bgcolor:'background.paper'}),color:'text.primary'})}>{label}</ButtonBase>;})}
     </Stack>

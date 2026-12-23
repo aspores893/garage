@@ -16,7 +16,7 @@ import { ToolIcon } from './tool-icons';
 
 export function useToolPhotos(){
   const query=useQuery({queryKey:['tool-photos'],queryFn:()=>request<ToolPhoto[]>('tools/photos'),staleTime:60_000});
-  const byTool=new Map((query.data??[]).map(photo=>[photo.tool,photo]));
+  const byTool=new Map((query.data??[]).map(photo=>[toolKey(photo.tool),photo]));
   return (name:string)=>byTool.get(toolKey(name));
 }
 

@@ -2,6 +2,7 @@
 // The central journey: Plan -> Prepare -> Do -> Done (docs/PLANNING-CONTRACTS.md §4, docs/PRODUCT-DIRECTION.md).
 import {jobLabel,lowerFirst} from '../domain/job-names';
 import { useContext,useMemo,useState,type ReactNode } from 'react';
+import { useArrival,withTransition } from './motion';
 import { TicksContext } from './step-aids';
 import { useMutation } from '@tanstack/react-query';
 import { ChevronRight,Close,ExpandMore,MenuBookOutlined,Search,ShoppingCartOutlined } from '@mui/icons-material';
@@ -20,7 +21,7 @@ import { Loading } from './loading';
 import { airFilterWithOil,quickRows,seedFor,workCount,type QuickKey,type QuickRow,type Seed } from './quick-jobs';
 export type { Seed } from './quick-jobs';
 import { cardSx,Group,JobThumb,rowLine,SectionHead } from './group';
-import { Message,Segmented,SpecReading } from './common';
+import { Message,Segmented,SpecReadings } from './common';
 import { useUndo } from './snackbar';
 import { Sheet,SheetActions } from './sheet';
 import { ChromeActions,SlotBar } from './task-page';
@@ -83,15 +84,16 @@ function JobChips({vid,rows,state,pick,tasks}:{vid:VehicleId;rows:QuickRow[];sta
         sx={{width:48,height:48,alignSelf:'center',mr:.5}}>
         <ExpandMore sx={{color:'text.secondary',transform:expanded?'rotate(180deg)':undefined,transition:'transform .2s'}}/>
       </IconButton></Stack>
-      {expanded&&tasks(item)}</Box>;
+      <Collapse in={expanded} timeout={200} unmountOnExit>{tasks(item)}</Collapse></Box>;
     })}
   </Box>;
 }
 export function PlanView({data,open,intent='schedule',seed,go}:{data:Overview;open:(session:Session)=>void;intent?:Intent;seed?:Seed|null;go:(screen:'History'|'Settings',intent?:Intent)=>void;choose:(intent:Intent)=>void}){
   const needs=useNeeds(data.vehicle.id);
+  const arrival=useArrival(needs.isPending);
   if(needs.isPending)return <Loading label="Loading jobs"/>;
   if(needs.error)return <Alert severity="error" action={<Button onClick={()=>needs.refetch()}>Retry</Button>}>{needs.error.message}</Alert>;
-  return <Plan data={data} needs={needs.data} open={open} seed={seed??seedFor(intent,data.vehicle.id,needs.data.items)} go={go} intent={intent}/>;
+  return <Box sx={arrival}><Plan data={data} needs={needs.data} open={open} seed={seed??seedFor(intent,data.vehicle.id,needs.data.items)} go={go} intent={intent}/></Box>;
 }
 
 /** The row's one label, only where it applies (UI overhaul §4.3). */
@@ -254,7 +256,7 @@ function Plan({data,needs,open,seed,go,intent}:{data:Overview;needs:NeedsResult;
   const planMinder=vid==='crv'?minderReadingText(needs.minder,needs.odometer?.observedOn):null;
   const last=[reading,planMinder].filter(Boolean).join(', ');
   const open_=sheet?byTask.get(sheet)??null:null;
-  return <Box sx={{maxWidth:760}}>
+  return <Box>
     {advanced&&<ChromeActions><IconButton aria-label={searching?'Close search':'Search jobs'} aria-pressed={searching}
       onClick={()=>{setSearching(!searching);setQuery('');}}>{searching?<Close/>:<Search/>}</IconButton></ChromeActions>}
     {advanced&&searching?<>
@@ -264,7 +266,7 @@ function Plan({data,needs,open,seed,go,intent}:{data:Overview;needs:NeedsResult;
       {own&&!matches.length&&<Typography color="text.secondary" sx={{py:1.5}}>No matching job.</Typography>}
       {own&&<Button onClick={addOwn} sx={{mt:1,ml:-1}}>Add “{own}” as your own job</Button>}
     </>:<>
-      <Stack direction="row" alignItems="center" sx={{...cardSx,pl:2,pr:2.5,mt:.5}}>
+      <Stack direction="row" alignItems="center" sx={{...cardSx,pl:2,pr:2.5}}>
         <ButtonBase onClick={()=>setCheckIn(true)} sx={{...linkRowSx,borderTop:0,minHeight:68,py:1.25,flex:1,minWidth:0}}>
           <Box flex={1} minWidth={0}><Typography fontWeight={600}>{checkInLabel(vid,!!reading)}</Typography>
             {last&&<Typography sx={{fontSize:14,color:'text.secondary'}}>Last: {last}</Typography>}</Box>
@@ -272,7 +274,7 @@ function Plan({data,needs,open,seed,go,intent}:{data:Overview;needs:NeedsResult;
         <DisplayCamera onPhoto={setCheckIn}/>
       </Stack>
       <Box sx={{mt:2}}><Segmented label="Plan mode" value={advanced?'advanced':'quick'} options={[{value:'quick',label:'Quick'},{value:'advanced',label:'Advanced'}]}
-        set={value=>{if(value){setAdvanced(value==='advanced');setSearching(false);}}}/></Box>
+        set={value=>{if(value)withTransition(()=>{setAdvanced(value==='advanced');setSearching(false);},'swap');}}/></Box>
       {!advanced&&<SectionHead action={(()=>{
         const all=quick.every(row=>jobState(row.key)==='on');
         return <Button size="small" sx={{minWidth:0,px:1,fontWeight:600}} onClick={()=>{
@@ -696,7 +698,7 @@ export function PrepareView({session,data,start,refresh,busy,resuming=false}:{se
         const job=session.tasks.find(task=>task.procedure.id===id)?.procedure,title=job&&jobLabel(job);
         return <Box key={id} sx={{mt:1}}>
           {specTasks.length>1&&<Typography sx={{fontWeight:650,mb:.75}}>{title}</Typography>}
-          <Box sx={{display:'grid',gridTemplateColumns:'repeat(auto-fill, minmax(150px, 1fr))',gap:1.5}}>{lines.map(line=><SpecReading key={line} text={line}/>)}</Box>
+          <SpecReadings specs={lines}/>
         </Box>;
       })}
     </Box>}
@@ -714,9 +716,9 @@ export function PrepareView({session,data,start,refresh,busy,resuming=false}:{se
     </Box>}
     {guidedRotation&&data.wheelDemo&&<Button onClick={()=>setPractice(true)}>Practice tire rotation</Button>}
     </MoreRow></Box>}
-    {practice&&<Sheet name="rotation-practice" open close={()=>setPractice(false)} title="Tire rotation">
-      <RotationDemo vehicle={vid} onLeave={()=>setPractice(false)}/>
-    </Sheet>}
+    <Sheet name="rotation-practice" open={practice} close={()=>setPractice(false)} title="Tire rotation">
+      {practice&&<RotationDemo vehicle={vid} onLeave={()=>setPractice(false)}/>}
+    </Sheet>
     <SlotBar><Button variant="contained" size="large" fullWidth disabled={busy} onClick={start}>{startLabel(session,resuming?'Resume':'Start')}</Button></SlotBar>
     <GuideDialog vehicle={vid} item={guide} close={()=>setGuide(null)}/>
   </Box>;

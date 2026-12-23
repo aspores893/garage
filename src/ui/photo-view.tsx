@@ -2,6 +2,7 @@
 // The step's reference images in procedural order. Interactive views mark the parts to identify. Swipe or use the
 // arrows to navigate and tap an image for full-screen zoom.
 import { useEffect,useId,useRef,useState,type ReactNode } from 'react';
+import { Held,smoothScroll } from './motion';
 import { ChevronLeft,ChevronRight,Close,ZoomIn,ZoomOut } from '@mui/icons-material';
 import { Box,ButtonBase,Dialog,IconButton,Stack,Typography } from '@mui/material';
 import views from '../content/photo-views.json';
@@ -173,6 +174,14 @@ export function StepViews({list,refs,notes,variant,overlay,show,clips=[],lines=[
   const track=useRef<HTMLDivElement>(null);
   const scroller=useRef<HTMLDivElement>(null);
   const swipe=useRef<{x:number;y:number;dy:number}|null>(null);
+  // Where a dot or an arrow is sliding the track to: the places it passes aren't choices. A finger on the track ends it.
+  const gliding=useRef<number|null>(null);
+  const glide=(to:number)=>{
+    const box=track.current;if(!box)return;
+    const left=to*box.clientWidth,next=Math.abs(box.scrollLeft-left)<=box.clientWidth*1.05&&smoothScroll()==='smooth';
+    gliding.current=next&&Math.abs(box.scrollLeft-left)>1?to:null;
+    box.scrollTo({left,behavior:next?'smooth':'instant'});
+  };
   const current=slides.length?slides[Math.min(index,slides.length-1)]:undefined;
   // A checklist line asked for its photo: switch now, then move the track to it.
   // A line names a view as id or id#mark; a figure shown once is keyed by its id alone.
@@ -184,8 +193,7 @@ export function StepViews({list,refs,notes,variant,overlay,show,clips=[],lines=[
   // A line tapped while the video is open moves the video to that line's chapter; otherwise it shows the line's photo.
   if(show&&show.at!==shown){setShown(show.at);if(watching)setJump({label:show.label,at:show.at});else{setLineSelected(true);if(target>=0)setIndex(target);}}
   useEffect(()=>{
-    const box=track.current;
-    if(target>=0&&!watching)box?.scrollTo({left:target*box.clientWidth,behavior:'instant'});
+    if(target>=0&&!watching)glide(target);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[show?.at]);
   const active=current?chosen[current.key]??current.mark:undefined;
@@ -212,10 +220,8 @@ export function StepViews({list,refs,notes,variant,overlay,show,clips=[],lines=[
   const go=(to:number)=>{
     setLineSelected(false);
     const next=(to+slides.length)%slides.length;
-    const box=track.current;
-    // Arrow and dot navigation moves the image and caption together. A smooth scroll emits
-    // intermediate positions that the swipe handler would otherwise treat as new selections.
-    box?.scrollTo({left:next*box.clientWidth,behavior:'instant'});
+    // The caption changes at once and the image slides to it.
+    glide(next);
     setIndex(next);
     // Moving the carousel stops a playing clip and shows the chosen image.
     setWatching(false);
@@ -266,7 +272,9 @@ export function StepViews({list,refs,notes,variant,overlay,show,clips=[],lines=[
   };
   return <Stack gap={.75} role="group" aria-roledescription="carousel" aria-label="Reference images">
     <Box sx={{position:'relative',...step&&{mx:{xs:-2,sm:0}}}}>
-      <Box ref={track} onScroll={event=>{const box=event.currentTarget;const at=Math.round(box.scrollLeft/box.clientWidth);if(at!==index&&at<slides.length){setLineSelected(false);setWatching(false);setIndex(at);}}}
+      <Box ref={track} onPointerDown={()=>{gliding.current=null;}} onScroll={event=>{const box=event.currentTarget;const at=Math.round(box.scrollLeft/box.clientWidth);
+        if(gliding.current!==null){if(Math.abs(box.scrollLeft-gliding.current*box.clientWidth)<=1)gliding.current=null;return;}
+        if(at!==index&&at<slides.length){setLineSelected(false);setWatching(false);setIndex(at);}}}
         sx={{display:'flex',alignItems:'center',width:'100%',aspectRatio:String(tallest),maxHeight:photoHeight,
           overflowX:'auto',overflowY:'hidden',scrollSnapType:'x mandatory',overscrollBehaviorX:'contain',scrollbarWidth:'none',
           '&::-webkit-scrollbar':{display:'none'},borderRadius:step?{xs:0,sm:1.5}:1.5,bgcolor:'action.hover'}}>
@@ -304,10 +312,11 @@ export function StepViews({list,refs,notes,variant,overlay,show,clips=[],lines=[
       {slides.map((slide,position)=>{
         const live=position===index;
         return <Stack key={slide.key} gap={.75} aria-hidden={!live||undefined} inert={!live||undefined}
-          sx={{gridArea:'1 / 1',minWidth:0,...!live&&{visibility:'hidden'}}}>{footer(slide,live)}</Stack>;
+          sx={{gridArea:'1 / 1',minWidth:0,transition:'opacity .2s, visibility .2s',...!live&&{visibility:'hidden',opacity:0}}}>{footer(slide,live)}</Stack>;
       })}
     </Box>
     <Dialog fullScreen open={zoom>0} onClose={()=>setZoom(0)} slotProps={{paper:{sx:{bgcolor:'#111'}}}}>
+      <Held open={zoom>0}>
       <Stack direction="row" gap={.5} alignItems="center" sx={{position:'fixed',top:8,right:8,zIndex:2}}>
         {many&&<Box sx={{px:1,py:.25,mr:.5,borderRadius:5,fontSize:13,fontWeight:750,color:'#fff',bgcolor:'rgba(0,0,0,.6)'}}>{index+1} / {slides.length}</Box>}
         <IconButton aria-label="Zoom out" disabled={zoom<=1} onClick={()=>setZoom(zoom-1)} sx={{...touchControl,bgcolor:'rgba(255,255,255,.9)','&:hover':{bgcolor:'#fff'}}}><ZoomOut/></IconButton>
@@ -337,6 +346,7 @@ export function StepViews({list,refs,notes,variant,overlay,show,clips=[],lines=[
         {caption}
         {note&&<Typography variant="caption">{note}</Typography>}
       </Box>}
+      </Held>
     </Dialog>
   </Stack>;
 }

@@ -1,7 +1,7 @@
 'use client';
 // One wheel-area part at one corner, in the tire screen's pattern (UI overhaul §4.6): the corner strip, the part, its reference
 // photo and one condition row per surface. A surface left unselected stays "not inspected"; hidden surfaces wait for a shop.
-import {useRef,useState,type ReactNode} from 'react';
+import {useState,type ReactNode} from 'react';
 import {Box,ButtonBase,Checkbox,Collapse,FormControlLabel,Link,Stack,TextField,Typography} from '@mui/material';
 import {ExpandMore} from '@mui/icons-material';
 import {conditions,type Photo,type Result,type Session} from '../domain/model';
@@ -10,7 +10,7 @@ import {cornerAt,tireStep} from '../domain/tire-inspection';
 import {padWearLimit,shopAccess,wheelInstance,wheelPart,wheelParts,wheelResearch,type WheelPart} from '../domain/wheel-area';
 import type {WalkthroughStep} from '../domain/walkthrough';
 import { maintenanceReferenceIds } from '../content/maintenance-references';
-import {FieldLabel,NotePhotos,NumberField,SurfaceFinding} from './common';
+import {FieldLabel,NotePhotos,NumberField,Reveal,SurfaceFinding,usePhotoPanel} from './common';
 import {PhotoPanel,StepCamera,usePhotoUploads} from './photos';
 import {MaintenanceImages} from './maintenance-visuals';
 import {Caution} from './step-aids';
@@ -27,8 +27,8 @@ export function WheelAreaWorkspace({session,current,steps,component,result,photo
   const part=wheelParts[component],source=wheelResearch(session.vehicleId,component);
   const at=cornerAt(position),reported=session.work.wheelAccess==='shop-report';
   const instance=wheelInstance(session,component,position);
-  const [showNotes,setShowNotes]=useState(!!result.notes),[showPhotos,setShowPhotos]=useState(false),[showStop,setShowStop]=useState(false);
-  const photoPanel=useRef<HTMLDivElement>(null);
+  const [showNotes,setShowNotes]=useState(!!result.notes),[showStop,setShowStop]=useState(false);
+  const {showPhotos,photoPanel,photosShown,openPhotos,togglePhotos}=usePhotoPanel();
   const uploads=usePhotoUploads({row:session,ready:flush,refresh});
   const location={task:current.procedure.id,step:step.id,position,instance};
   const scoped=steps.filter(row=>row.step.id===tireStep||!!wheelPart(row.step.id));
@@ -57,16 +57,15 @@ export function WheelAreaWorkspace({session,current,steps,component,result,photo
   const stop=part.stop??source?.stop;
   const surfaces=part.surfaces;
   const stepPhotos=photos.filter(photo=>photo.kind==='photo'&&photo.task===current.procedure.id&&photo.step===step.id&&photo.position===position).length;
-  const openPhotos=()=>{setShowPhotos(true);requestAnimationFrame(()=>photoPanel.current?.scrollIntoView({behavior:'smooth',block:'center'}));};
   const camera=!readOnly&&!editing&&<StepCamera label="Take a photo of this part" count={stepPhotos}
     onFiles={files=>{if(files.length){uploads.add(files,location);openPhotos();}}}/>;
-  return <Stack sx={{maxWidth:850,mx:'auto',width:'100%'}}>
-    {at&&<Box sx={{display:{xs:'block',md:'none'}}}><CornerStrip active={at} onPick={readOnly?undefined:pick} states={states} disabledCorners={disabledCorners}/></Box>}
+  return <Stack sx={{maxWidth:760,mx:'auto',width:'100%'}}>
+    {at&&<Box sx={{display:{xs:'block',md:'none'}}}><CornerStrip vehicle={session.vehicleId} active={at} onPick={readOnly?undefined:pick} states={states} disabledCorners={disabledCorners}/></Box>}
     <Box sx={{display:'grid',gridTemplateColumns:{xs:'minmax(0,1fr)',md:at?'minmax(240px,1fr) minmax(320px,1.2fr)':'minmax(0,1fr)'},alignItems:'start',gap:{md:3}}}>
       {at&&<Box sx={{display:{xs:'none',md:'block'},position:'sticky',top:96}}><WheelMap vehicle={session.vehicleId} active={at}
         onPick={readOnly?undefined:pick} disabledCorners={disabledCorners} statuses={Object.fromEntries(corners.map(c=>[c,states[c]?.text??'']))}/></Box>}
       <Box minWidth={0}>
-        <Stack direction="row" alignItems="center" justifyContent="space-between" gap={1} sx={{mt:1.75}}>
+        <Stack direction="row" alignItems="center" justifyContent="space-between" gap={1} sx={{mt:2}}>
           <Box minWidth={0}>
             <Typography component="h1" sx={{fontSize:26,fontWeight:750,letterSpacing:'-.02em',lineHeight:1.15}}>{step.label}</Typography>
             <Typography sx={{fontSize:15,color:'text.secondary',mt:.5}}>{step.location}</Typography>
@@ -74,11 +73,11 @@ export function WheelAreaWorkspace({session,current,steps,component,result,photo
           {!actionBar&&camera}
         </Stack>
         {reported&&session.work.wheelReport&&<Typography variant="body2" color="text.secondary" mt={.5}>{session.work.wheelReport}</Typography>}
-        {images&&<Box mt={1.5}>{images}</Box>}
-        <Typography sx={{mt:1.5,fontSize:16,lineHeight:1.5}}>{reported?shopAccess:step.instruction}</Typography>
-        {result.status==='red'&&<Box mt={1.25}><Caution text={atWearLimit?'Pad lining at or below the service limit. Replace the pads before driving.':stop??'Fix this part before driving.'}/></Box>}
+        {images&&<Box mt={2}>{images}</Box>}
+        <Typography sx={{mt:2,fontSize:16,lineHeight:1.5}}>{reported?shopAccess:step.instruction}</Typography>
+        {result.status==='red'&&<Box mt={2}><Caution text={atWearLimit?'Pad lining at or below the service limit. Replace the pads before driving.':stop??'Fix this part before driving.'}/></Box>}
         <FieldLabel>Condition</FieldLabel>
-        {surfaces.map(surface=><Box key={surface.id} sx={{mt:1.5}}>
+        {surfaces.map((surface,index)=><Box key={surface.id} sx={{mt:index?2:1}}>
           <Typography sx={{fontSize:14,fontWeight:550,color:'text.secondary'}}>{surface.label}</Typography>
           <SurfaceFinding label={surface.label} readOnly={readOnly} value={result.wheelCoverage?.[surface.id]??'unseen'}
             set={value=>update({wheelCoverage:{...result.wheelCoverage,[surface.id]:value}})}/>
@@ -97,18 +96,18 @@ export function WheelAreaWorkspace({session,current,steps,component,result,photo
           {result.originalBrakeFit&&<Typography variant="body2">Pad lining limit {limit} mm.</Typography>}
         </>}
         {reported&&component==='rotor'&&step.measures.length>0&&<Typography variant="body2" mt={1}>Use the limit for the installed rotor from the shop report.</Typography>}
-        {result.status!=='red'&&stop&&<Box sx={{mt:1.5}}>
+        {result.status!=='red'&&stop&&<Box sx={{mt:2}}>
           <ButtonBase aria-expanded={showStop} onClick={()=>setShowStop(!showStop)} sx={{minHeight:48,width:'100%',justifyContent:'space-between',fontSize:15,fontWeight:600,color:'text.secondary'}}>
             When to stop<ExpandMore sx={{transform:showStop?'rotate(180deg)':undefined,transition:'transform .2s'}}/>
           </ButtonBase>
           <Collapse in={showStop} unmountOnExit><Typography variant="body2">{stop}</Typography></Collapse>
         </Box>}
         <Box mt={2}><NotePhotos noted={!!result.notes} notesOpen={showNotes} toggleNotes={()=>setShowNotes(!showNotes)}
-          photos={stepPhotos} photosOpen={showPhotos} togglePhotos={()=>showPhotos?setShowPhotos(false):openPhotos()}/></Box>
-        {showNotes&&<TextField label="Notes" value={result.notes} disabled={readOnly} onChange={event=>update({notes:event.target.value})}
-          multiline minRows={2} slotProps={{htmlInput:{maxLength:5000}}} sx={{mt:1.25}}/>}
-        <Box ref={photoPanel} sx={showPhotos?{mt:1.5}:undefined}>{showPhotos&&<PhotoPanel key={current.key} row={session} existing={photos} readOnly={readOnly||editing} ready={flush} refresh={refresh}
-          location={location} uploads={uploads}/>}</Box>
+          photos={stepPhotos} photosOpen={showPhotos} togglePhotos={togglePhotos}/></Box>
+        <Reveal open={showNotes}><TextField fullWidth label="Notes" value={result.notes} disabled={readOnly} onChange={event=>update({notes:event.target.value})}
+          multiline minRows={2} slotProps={{htmlInput:{maxLength:5000}}}/></Reveal>
+        <Reveal open={showPhotos} panel={photoPanel} entered={photosShown}><PhotoPanel key={current.key} row={session} existing={photos} readOnly={readOnly||editing} ready={flush} refresh={refresh}
+          location={location} uploads={uploads}/></Reveal>
         {source&&<Link href={source.manual.url} target="_blank" rel="noreferrer" sx={{display:'inline-block',mt:1}} variant="body2">Owner’s manual</Link>}
       </Box>
     </Box>

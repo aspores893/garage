@@ -3,12 +3,16 @@ import { createContext,useCallback,useContext,useEffect,useRef,useState,type CSS
 import { Box,Button,IconButton,Snackbar,SnackbarContent } from '@mui/material';
 import { Close } from '@mui/icons-material';
 import { setBeforeWrite } from './api';
+import { withTransition } from './motion';
 
 // One snackbar host above the bottom slot (UI overhaul §5). useUndo().run applies a change locally at once, offers
 // Undo for 8 s, then commits. A failed commit reverts and shows the server's message. Closing the tab before the
 // commit leaves the stored data as it was, which is the safe failure. Like other phone apps, a swipe down or sideways
 // (or ×) dismisses it at once; dismissing an Undo commits the change now.
-type Note={key:number;text:string;undo?:()=>void};
+// A closed note keeps its text while it fades.
+type Note={key:number;text:string;open:boolean;undo?:()=>void};
+const closed=(note:Note|null)=>note&&{...note,open:false};
+const undoClosed=(note:Note|null)=>note?.undo?closed(note):note;
 type Undoable={label:string;apply:()=>void;commit:()=>Promise<unknown>;revert:()=>void};
 // flush() commits a change still waiting out its Undo window and resolves once it is saved, so a write that depends on
 // it (a new job right after "Job canceled") never races the server.
@@ -21,26 +25,26 @@ export function SnackbarHost({children,offset='calc(72px + env(safe-area-inset-b
   const saving=useRef<Promise<void>>(Promise.resolve());
   const settle=useCallback(()=>{const open=pending.current;pending.current=null;if(open){clearTimeout(open.timer);open.commit();}},[]);
   useEffect(()=>settle,[settle]);
-  const show=useCallback((text:string)=>setNote({key:Date.now(),text}),[]);
+  const show=useCallback((text:string)=>setNote({key:Date.now(),text,open:true}),[]);
   const run=useCallback(({label,apply,commit,revert}:Undoable)=>{
     settle();
-    apply();
+    withTransition(apply,'swap');
     const finish=()=>{saving.current=commit().then(()=>{},(error:unknown)=>{revert();show(error instanceof Error?error.message:'Could not save');});};
-    const timer=setTimeout(()=>{pending.current=null;finish();setNote(current=>current?.undo?null:current);},undoWindow);
+    const timer=setTimeout(()=>{pending.current=null;finish();setNote(undoClosed);},undoWindow);
     pending.current={timer,commit:finish};
-    setNote({key:Date.now(),text:label,undo:()=>{clearTimeout(timer);pending.current=null;revert();setNote(null);}});
+    setNote({key:Date.now(),text:label,open:true,undo:()=>{clearTimeout(timer);pending.current=null;withTransition(revert,'swap');setNote(closed);}});
   },[settle,show]);
-  const dismiss=useCallback(()=>{settle();setNote(null);},[settle]);
-  const flush=useCallback(()=>{if(pending.current)setNote(current=>current?.undo?null:current);settle();return saving.current;},[settle]);
+  const dismiss=useCallback(()=>{settle();setNote(closed);},[settle]);
+  const flush=useCallback(()=>{if(pending.current)setNote(undoClosed);settle();return saving.current;},[settle]);
   useEffect(()=>{setBeforeWrite(flush);return ()=>setBeforeWrite(null);},[flush]);
   return <Context.Provider value={{show,run,flush}}>
     {children}
-    <Snackbar key={note?.key} open={!!note} autoHideDuration={note?.undo?undoWindow:5000}
-      onClose={(_event,reason)=>{if(reason!=='clickaway')setNote(null);}}
-      anchorOrigin={{vertical:'bottom',horizontal:'center'}} sx={{bottom:{xs:offset,md:24}}}>
+    <Snackbar key={note?.key} open={!!note?.open} autoHideDuration={note?.undo?undoWindow:5000}
+      onClose={(_event,reason)=>{if(reason!=='clickaway')setNote(closed);}}
+      anchorOrigin={{vertical:'bottom',horizontal:'center'}} sx={{bottom:{xs:offset,md:24},left:{md:'calc(50% + var(--garage-rail, 0px) / 2)'},...!note?.open&&{pointerEvents:'none'}}}>
       <Swipe onDismiss={dismiss}>
         <SnackbarContent message={note?.text} sx={{flexWrap:'nowrap'}} action={<>
-          {note?.undo&&<Button color="inherit" onClick={note.undo}>Undo</Button>}
+          {note?.undo&&<Button color="inherit" onClick={note.open?note.undo:undefined}>Undo</Button>}
           <IconButton color="inherit" aria-label="Dismiss" onClick={dismiss} sx={{ml:.5}}><Close fontSize="small"/></IconButton>
         </>}/>
       </Swipe>
@@ -57,7 +61,7 @@ function Swipe({onDismiss,children,ref,...transition}:{onDismiss:()=>void;childr
   const end=(event:PointerEvent)=>{
     if(!start.current||start.current.id!==event.pointerId)return;
     start.current=null;setDragging(false);
-    if(offset.y>40||Math.abs(offset.x)>90)onDismiss();
+    if(offset.y>40||Math.abs(offset.x)>90){onDismiss();return;}
     setOffset({x:0,y:0});
   };
   return <Box ref={ref} {...transition}><Box sx={{touchAction:'none',transform:`translate(${offset.x}px,${offset.y}px)`,opacity:1-Math.min(.6,Math.max(offset.y/120,Math.abs(offset.x)/240)),

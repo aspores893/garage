@@ -62,7 +62,7 @@ export function buildTheme(){
       MuiOutlinedInput:{styleOverrides:{root:{minHeight:touch.control,backgroundColor:'var(--mui-palette-background-paper)'}}},
       MuiPaper:{styleOverrides:{root:{backgroundImage:'none'}}},
       // Bare ButtonBase rows and pills take the page's type (browsers give <button> their own font).
-      MuiButtonBase:{styleOverrides:{root:{fontFamily:'inherit'}}},
+      MuiButtonBase:{styleOverrides:{root:{fontFamily:'inherit',transition:'background-color .15s, border-color .15s, color .15s'}}},
       MuiDrawer:{styleOverrides:{paper:{overscrollBehavior:'contain'}}},
       MuiDialog:{styleOverrides:{paper:{overscrollBehavior:'contain','--group-bg':'transparent','--group-pad':'0px','--group-line':'var(--mui-palette-divider)'}}},
     },

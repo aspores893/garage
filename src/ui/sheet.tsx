@@ -2,6 +2,7 @@
 import { useEffect,useId,useRef,type ReactNode } from 'react';
 import { Box,IconButton,Stack,SwipeableDrawer,Typography } from '@mui/material';
 import { Close } from '@mui/icons-material';
+import { Held } from './motion';
 import { pushSheet,sheetOnTop } from './nav';
 
 // Bottom sheet (UI overhaul §5): a grabber, a visible Close, about half the screen and taller when the content needs it.
@@ -28,7 +29,8 @@ export function Sheet({open,close,title,name,actions,children,labelledBy,fit}:{o
   return <SwipeableDrawer anchor="bottom" open={open} onClose={close} onOpen={()=>{}} disableDiscovery disableSwipeToOpen ModalProps={{keepMounted:false}}
     slotProps={{paper:{role:'dialog','aria-modal':true,'aria-labelledby':title?titleId:undefined,sx:{
       borderTopLeftRadius:28,borderTopRightRadius:28,maxHeight:'92svh',minHeight:fit?undefined:'min(50svh, 100%)',mx:'auto',width:'100%',maxWidth:640,'--group-bg':'transparent','--group-pad':'0px','--group-line':'var(--mui-palette-divider)',
-      overscrollBehavior:'contain',pb:'env(safe-area-inset-bottom, 0px)'}}}}>
+      overscrollBehavior:'contain',pb:'env(safe-area-inset-bottom, 0px)',...!open&&{pointerEvents:'none'}}}}}>
+    <Held open={open}>
     <Box aria-hidden sx={{width:36,height:4,borderRadius:2,bgcolor:'divider',mx:'auto',mt:'10px',mb:'6px',flex:'none'}}/>
     <Stack direction="row" alignItems="center" gap={1} sx={{pl:2.5,pr:1}}>
       {title&&<Typography id={titleId} component="h2" sx={{flex:1,fontSize:21,fontWeight:700,letterSpacing:'-.01em',lineHeight:1.25}}>{title}</Typography>}
@@ -36,6 +38,7 @@ export function Sheet({open,close,title,name,actions,children,labelledBy,fit}:{o
     </Stack>
     <Box sx={{px:2.5,pb:2,overflowY:'auto',overscrollBehavior:'contain'}}>{children}</Box>
     {actions&&<Stack direction="row" gap={1.5} sx={{px:2.5,pb:2,pt:1.5,...actionRowSx}}>{actions}</Stack>}
+    </Held>
   </SwipeableDrawer>;
 }
 /** The action row at the end of a sheet's content, for sheets whose actions live inside their form. */

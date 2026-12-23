@@ -3,6 +3,7 @@
 // list is the history, one tap from each visit. The car name in the bar switches cars; search opens the guides; Log work heads the done list.
 import {lowerFirst} from '../domain/job-names';
 import {useState} from 'react';
+import { useArrival } from './motion';
 import {useQuery} from '@tanstack/react-query';
 import {Add,BuildRounded,ChevronRight,ExpandMore,Search} from '@mui/icons-material';
 import {Alert,Box,Button,ButtonBase,IconButton,LinearProgress,Link,Menu,MenuItem,Stack,Typography} from '@mui/material';
@@ -37,6 +38,7 @@ export function Dashboard({data,go,open,openVisit,refresh}:{data:Overview;go:(sc
   openVisit:(id:string)=>void;refresh:()=>Promise<unknown>}){
   const id=data.vehicle.id;
   const needs=useNeeds(id);
+  const arrival=useArrival(needs.isPending);
   const [checkIn,setCheckIn]=useState<CheckInStart>(false);
   const [inService,setInService]=useState(false);
   const [comingUp,setComingUp]=useState(false);
@@ -58,7 +60,7 @@ export function Dashboard({data,go,open,openVisit,refresh}:{data:Overview;go:(sc
   const soon=upcoming.filter((item,index)=>upcoming.findIndex(row=>row.taskId===item.taskId)===index);
   const finished=data.sessions.filter(row=>row.status==='finished').sort((a,b)=>b.work.date.localeCompare(a.work.date)||b.updatedAt.localeCompare(a.updatedAt));
   const reading=<ReadingLine vid={id} needs={needs.data} photo={(data.readingPhotos??[]).find(row=>row.readingId===data.readings[0]?.id)} open={()=>setCheckIn(true)} onPhoto={setCheckIn}/>;
-  return <Stack sx={{maxWidth:640,pb:3}}>
+  return <Stack sx={{pb:3,...arrival&&{'& > :not([role=status])':arrival}}}>
     <ChromeActions><IconButton aria-label="Search guides" onClick={()=>go('Library')}><Search/></IconButton></ChromeActions>
     {needs.isPending?<Loading shape="home" label="Loading"/>:needs.error?
       <Alert severity="error" action={<Button onClick={()=>needs.refetch()}>Retry</Button>}>{needs.error.message}</Alert>:bundle&&<>
@@ -147,7 +149,7 @@ export function CarChip({car,pick,both}:{car:VehicleId|'both';pick:(id:VehicleId
   const choose=(id:VehicleId|'both')=>{setAnchor(null);if(id!==car)pick(id);};
   return <>
     <ButtonBase onClick={event=>setAnchor(event.currentTarget)} aria-haspopup="menu" aria-label={`${label}, switch car`}
-      sx={{flexShrink:0,height:40,pl:1.75,pr:1,mr:{xs:1,sm:0},gap:.25,borderRadius:'20px',border:1,borderColor:'divider',bgcolor:'background.paper',fontSize:15,fontWeight:650}}>
+      sx={{flexShrink:0,height:40,pl:1.75,pr:1,mr:1,gap:.25,borderRadius:'20px',border:1,borderColor:'divider',bgcolor:'background.paper',fontSize:15,fontWeight:650}}>
       {label}<ExpandMore sx={{fontSize:20,color:'text.secondary'}}/>
     </ButtonBase>
     <Menu anchorEl={anchor} open={!!anchor} onClose={()=>setAnchor(null)}>

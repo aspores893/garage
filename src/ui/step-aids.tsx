@@ -56,7 +56,7 @@ const tones=[['#ae4352','#ff98a2'],['#b15a24','#ffae7c'],['#886b12','#eed074'],[
 
 /** A combined line's own actions, numbered in order as plain sentences; the method follows in secondary text (owner, 2026-12-14). */
 function LineItems({items}:{items:{label:string;detail?:string}[]}){
-  return <Box component="ol" sx={{m:0,pl:'60px',pr:1,pb:1.25,display:'grid',gap:.9,'& > li::marker':{color:'text.secondary'}}}>
+  return <Box component="ol" sx={{m:0,pl:'62px',pr:1,pb:1.25,display:'grid',gap:.9,'& > li::marker':{color:'text.secondary'}}}>
     {items.map((item,index)=><Box component="li" key={index+item.label} sx={{pl:.5}}>
       <Typography sx={{lineHeight:1.4}}>{item.label}</Typography>
       {item.detail&&<Typography color="text.secondary" sx={{lineHeight:1.45}}>{item.detail}</Typography>}
@@ -157,13 +157,13 @@ export function StepChecklist({items,storageKey,onShow,slot,times,playing,moving
           </ButtonBase>
         </Box>
         {expandable&&<Collapse in={expanded} id={id} timeout={reduced?0:210} unmountOnExit>
-          {stop&&<Box sx={{pl:'42px',pr:1,pb:1}}><Caution text={stop}/></Box>}
+          {stop&&<Box sx={{pl:'44px',pr:1,pb:1}}><Caution text={stop}/></Box>}
           {lines?.length?<LineItems items={lines}/>
             // A line's method of several sentences reads as numbered substeps, like a line's own actions (owner,
             // 2026-12-21: "most substeps should be numbered, not big paragraphs").
             :detail&&(sentences(detail).length>1?<LineItems items={sentences(detail).map(label=>({label}))}/>
-              :<Typography color="text.secondary" sx={{pl:'42px',pr:1,pb:1.25,lineHeight:1.45}}>{detail}</Typography>)}
-          {slot?.index===index&&<Box sx={{pl:'42px',pb:1.25}}>{slot.node}</Box>}
+              :<Typography color="text.secondary" sx={{pl:'44px',pr:1,pb:1.25,lineHeight:1.45}}>{detail}</Typography>)}
+          {slot?.index===index&&<Box sx={{pl:'44px',pb:1.25}}>{slot.node}</Box>}
         </Collapse>}
       </Box>;
     })}

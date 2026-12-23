@@ -1,6 +1,7 @@
 'use client';
 import {jobLabel,lowerFirst} from '../domain/job-names';
 import {useState} from 'react';
+import { Held } from './motion';
 import {Box,Button,Checkbox,Dialog,DialogContent,DialogTitle,FormControlLabel,IconButton,Stack,TextField,Typography} from '@mui/material';
 import {ChevronRight,Close} from '@mui/icons-material';
 import type {Session,Work} from '../domain/model';
@@ -61,7 +62,7 @@ export function JobReview({session,checks,check,selected,select,edit,resume,next
       sx={{'& .MuiBackdrop-root':{bgcolor:'#0b101999'}}}
       slotProps={{paper:{sx:theme=>({m:0,width:'min(90%,390px)',maxHeight:'86dvh',borderRadius:'16px',fontFeatureSettings:'normal',
         boxShadow:'none',...theme.applyStyles('dark',{bgcolor:'#393b3d'})})}}}>
-      {procedure&&<>
+      <Held open={!!procedure}>{procedure&&<>
         <DialogTitle id="review-job-title" sx={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:1,fontSize:16,fontWeight:700,p:'10px 10px 0 22px'}}>
           Review {lowerFirst(jobLabel(procedure))}
           <IconButton aria-label="Close review" onClick={close}><Close/></IconButton>
@@ -91,7 +92,7 @@ export function JobReview({session,checks,check,selected,select,edit,resume,next
             </Stack>}
           </Stack>
         </DialogContent>
-      </>}
+      </>}</Held>
     </Dialog>
   </>;
 }

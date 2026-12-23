@@ -34,8 +34,10 @@ export type EquipmentName=typeof equipmentNames[number];
  * name here, so saved links read as the new one (owner, 2026-12-20: "just 12V battery tester"); tests/tool-names.test.ts
  * fails when a name disappears without one.
  */
-export const renamedTools:Record<string,string>={'Compatible 12V battery tester':'12V battery tester'};
-export const toolName=(name:string)=>renamedTools[name]??name;
+export const renamedTools:Record<string,string>={'Compatible 12V battery tester':'12V battery tester','Dedicated fluid pump and hose':'Fluid pump with hose'};
+// Tool photos are kept under the lowercase name.
+const renamedKeys=new Map(Object.entries(renamedTools).map(([old,now])=>[old.toLowerCase(),now]));
+export const toolName=(name:string)=>renamedKeys.get(name.trim().toLowerCase())??name;
 const renamedEquipment=renamedTools as Record<string,EquipmentName>;
 export const equipment=z.array(z.object({name:z.preprocess(value=>typeof value==='string'?renamedEquipment[value]??value:value,z.enum(equipmentNames)),quantity:z.number().int().min(1).max(99),details:notes,
   condition:z.enum(['unknown','ready','service-due','unavailable']).optional(),

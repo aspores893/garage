@@ -87,7 +87,7 @@ test('configure pressure in Settings, confirm the target during service and resu
     await page.getByRole('button',{name:'Review and finish'}).click();
     await page.getByRole('button',{name:/coolant change.*Review/i}).click({timeout:6000});
     await page.getByRole('button',{name:'Resume job'}).click();
-    await expect(page.getByRole('heading',{name:'Left front',exact:true})).toBeHidden();
+    await expect(page.getByRole('heading',{name:'Left front tire',exact:true})).toBeHidden();
     const {journeySteps,screenJobs}=await import('../src/ui/journey-steps');
     const rows=journeySteps(draft);
     const at=async()=>rows[(await sessionDetails(draft.id,car)).session.work.cursor];
@@ -103,7 +103,7 @@ test('the camera uploads at once; caption and moment are edited afterwards; remo
   const draft=await createSession(crypto.randomUUID(),car,['tires','coolant-drain-fill','rotate','reset'].map(id=>({id,reason:'Synthetic capture acceptance',milestone:null})),
     work.parse({date:'2026-12-06',odometer:60100,performedBy:'DIY',stage:'work'}),false);
   const page=await open(draft.id);
-  await expect(page.getByRole('heading',{name:'Left front',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Left front tire',exact:true})).toBeVisible();
   const image=await readFile('public/guide/local-wheel/pr0001.webp');
   const camera=page.getByLabel('Take a service photo');
   await expect(camera).toHaveAttribute('capture','environment');
@@ -118,7 +118,7 @@ test('the camera uploads at once; caption and moment are edited afterwards; remo
   assert.equal(uploaded.task,'');
   assert.equal(uploaded.instance,'untracked');
   assert.equal(uploaded.evidence?.resultKey,null);
-  await expect(page.getByRole('heading',{name:'Left front',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Left front tire',exact:true})).toBeVisible();
   await expect(camera).toHaveAccessibleDescription('1 saved photo');
   await page.getByRole('button',{name:'Visit steps'}).click();
   await page.getByRole('button',{name:'Review and finish'}).click();
@@ -183,13 +183,13 @@ test('a failed upload stays on screen with Retry',async()=>{
   const draft=await createSession(crypto.randomUUID(),car,[{id:'tires',reason:'Synthetic capture failure',milestone:null}],
     work.parse({date:'2026-12-06',odometer:80100,performedBy:'DIY',stage:'work'}),false);
   const page=await open(draft.id,'dark');
-  await expect(page.getByRole('heading',{name:'Left front',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Left front tire',exact:true})).toBeVisible();
   await page.context().route('**/media',route=>route.abort());
   await page.getByLabel('Take a service photo').setInputFiles({name:'synthetic.webp',mimeType:'image/webp',buffer:await readFile('public/guide/local-wheel/pr0001.webp')});
   await expect(page.getByRole('button',{name:'Retry',exact:true})).toBeVisible();
   await shot(page,'failed-390-dark');
   await expect(page.getByRole('button',{name:'Save and quit',exact:true})).toBeDisabled();
-  await expect(page.getByRole('heading',{name:'Left front',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Left front tire',exact:true})).toBeVisible();
   await page.context().unroute('**/media');
   await page.getByRole('button',{name:'Retry',exact:true}).click();
   await expect.poll(async()=>(await photos(draft.id)).length,{timeout:15000}).toBe(1);
@@ -214,12 +214,12 @@ test('the rotation reads settings and keeps destination pressure separate at all
     await expect(page.getByText('Look for a rotation arrow')).toHaveCount(0);
     await expect(page.getByRole('button',{name:/practice/i})).toHaveCount(0);
     // On to the wheels-off screen (an organized visit adds the loosen and raise screens).
-    const removed=page.getByRole('button',{name:'Confirm all four removed',exact:true});
+    const removed=page.getByRole('button',{name:'Confirm all four wheels removed',exact:true});
     for(let i=0;i<6&&!await removed.isVisible();i++){await tap(/^Next:/);await page.waitForTimeout(300);}
-    await tap(/^Confirm all four removed$/);
-    await tap(/^Confirm all four installed$/);
+    await tap(/^Confirm all four wheels removed$/);
+    await tap(/^Confirm all four wheels installed$/);
     await tap(/^Confirm car lowered$/);
-    await tap(/^Confirm all four torqued$/);
+    await tap(/^Confirm all four wheels torqued$/);
     for(const [name,psi] of [['Left front',34],['Right front',34],['Left rear',32],['Right rear',32]]){
       await tap(new RegExp('^'+name+'$'));
       await tap(new RegExp('^Cold at '+psi+' psi$'));

@@ -11,7 +11,7 @@ const row=(key:number,thumb:boolean)=><Stack key={key} direction="row" alignItem
  * fades in after 200 ms, so a fast load never flashes it.
  */
 export function Loading({label,shape='list'}:{label:string;shape?:'home'|'list'|'step'}){
-  return <Box role="status" aria-label={label} aria-busy sx={{maxWidth:shape==='step'?760:640,width:'100%',mx:shape==='step'?'auto':0,animation:'garage-fade-in 200ms ease-out 200ms both'}}>
+  return <Box role="status" aria-label={label} aria-busy sx={{maxWidth:760,width:'100%',mx:'auto',animation:'garage-fade-in 200ms ease-out 200ms both'}}>
     {shape==='home'&&<Stack gap={1.75} sx={{p:2,borderRadius:'20px',bgcolor:'background.paper',mb:3}}>
       {bar('45%')}{bar('72%',26)}{bar('88%')}<Skeleton variant="rounded" height={56} sx={{borderRadius:'14px',mt:.5}}/>
     </Stack>}

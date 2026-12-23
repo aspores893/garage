@@ -1,5 +1,5 @@
 'use client';
-import {jobLabel,lowerFirst} from '../domain/job-names';
+import {jobLabel} from '../domain/job-names';
 import {TickIcon} from './tick';
 import {Box,ButtonBase,MenuItem,Stack,TextField,Typography} from '@mui/material';
 import type {Entry,Session,Work} from '../domain/model';
@@ -19,7 +19,7 @@ const installation:Partial<Record<SupplyKey,string[]>>={
   'cvt-check-seal':['fill-cvt'],'cvt-drain-washer':['drain-cvt'],'engine-coolant':['fill','fill-to-max'],
 };
 type Props={session:Session;data:Overview;edit:(update:(work:Work)=>Work)=>void;task?:string;step?:string};
-function Product({item,label}:{item:Entry;/** Over the name: "Oil filter used". */label?:string}){
+function Product({item,label}:{item:Entry;/** Over the name: "Oil filter". */label?:string}){
   return <Stack direction="row" alignItems="center" gap={1.5} width="100%" minWidth={0}>
     <ProductPhoto row={item} size={44}/>
     <Box flex={1} minWidth={0}>
@@ -30,10 +30,10 @@ function Product({item,label}:{item:Entry;/** Over the name: "Oil filter used". 
     </Box>
   </Stack>;
 }
-function Picker({rows,task,supply,selected,edit,job}:{rows:Entry[];task:string;supply:SupplyKey;selected?:Usage;edit:Props['edit'];
-  /** The job's name, when two jobs in the visit use the same supply (the Camry's engine and inverter coolant). */job?:string}){
+function Picker({rows,task,supply,selected,edit,name=supplyNames[supply]}:{rows:Entry[];task:string;supply:SupplyKey;selected?:Usage;edit:Props['edit'];
+  /** What the item is in this job, when two jobs in the visit use the same supply (the Camry's engine and inverter coolant). */name?:string}){
   const part=supplyType(supply)==='Part';
-  const label=supplyNames[supply]+' used'+(job?' for the '+lowerFirst(job):'');
+  const label=name+' used';
   const change=(value?:Usage)=>edit(work=>{
     const rest=(work.stockUsed??[]).filter(item=>item.task!==task||item.key!==supply);
     return {...work,stockUsed:value?[...rest,value]:rest};
@@ -44,7 +44,8 @@ function Picker({rows,task,supply,selected,edit,job}:{rows:Entry[];task:string;s
   return <Stack gap={1.25}>
     {rows.length===1&&!missing?<ButtonBase aria-label={label} aria-pressed={!!selected} onClick={()=>pick(selected?undefined:rows[0])}
       sx={{textAlign:'left',gap:1.5,py:1.25,px:1.5,borderRadius:'14px',border:1,bgcolor:'background.paper',borderColor:selected?'primary.main':'divider'}}>
-      <Product item={rows[0]} label={label}/>
+      <Product item={rows[0]} label={name}/>
+      <Typography aria-hidden sx={{fontSize:14,fontWeight:600,color:selected?'primary.main':'text.secondary',mr:-.75}}>Used</Typography>
       <TickIcon state={selected?'on':'off'} color={selected?'primary':'action'} sx={{fontSize:28}}/>
     </ButtonBase>:<TextField select fullWidth label={label} value={selected?.inventoryId??''}
       onChange={e=>pick(rows.find(row=>row.id===e.target.value))} sx={{'& .MuiSelect-select':{py:1.25}}}>
@@ -72,10 +73,10 @@ export function ServiceStock({session,data,edit,task,step}:Props){
       const selected=session.work.stockUsed?.find(item=>item.task===id&&item.key===key);
       const rows=data.entries.filter(row=>stockKey(row,car)===key&&((row.quantity??0)>0||selected?.inventoryId===row.id));
       if(!rows.length&&!selected)return [];
-      return [<Picker key={id+'/'+key} task={id} rows={rows} supply={key} selected={selected} edit={edit} job={shared.has(key)?jobLabel(procedure):undefined}/>];
+      return [<Picker key={id+'/'+key} task={id} rows={rows} supply={key} selected={selected} edit={edit} name={shared.has(key)?jobLabel(procedure).replace(/ change$/,''):undefined}/>];
     });
   });
-  return fields.length?<Stack gap={1.25} my={.5}>{fields}</Stack>:null;
+  return fields.length?<Stack gap={1.25}>{fields}</Stack>:null;
 }
 export function UsedStock({session}:{session:Session}){
   if(!session.work.stockUsed?.length)return null;

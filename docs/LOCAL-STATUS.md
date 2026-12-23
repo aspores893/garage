@@ -2,6 +2,33 @@
 
 Resume here after a new session or context compaction: read `CLAUDE.md`, `docs/PRODUCT-DIRECTION.md`, `docs/PLANNING-CONTRACTS.md`, then this queue.
 
+## Spacing, second pass (2026-12-23)
+
+- Owner, from a desktop screenshot of a job step: "look for more spacing inconsistencies … at the bottom of a job the notes pill and the photo pill look strange". Checked at 1432 px dark and 390 px.
+- **Note and Photos** are two equal halves across the step. "N tools and parts" and "Signs of trouble" are full-width rows. Text under a line starts at the line's title.
+- **One column:** every page and step is 760 px wide on a wide screen (Home was 640, Inventory and History 1136, tire and wheel screens 850), centered beside the side menu with its bar, bottom button and messages (`columnSx` in `garage.tsx`, `--garage-rail`).
+- **One rhythm:** content starts at the same height on the pages with a back button, section headings sit 24 px under the card above and 8 px over their own, with or without a button (`SectionHead`), and the first heading is 20 px under the tabs or chips. Parts and Tools use the same 48 px pictures and text edge.
+- A photo or video no longer touches the header on a wide screen (it still runs edge to edge on a phone). The Library's filters wrap instead of being cut off.
+- **Inside a step** (owner: "we really need CONSISTENT SPACING"): 16 px between every section, measured on 12 steps; the sections carry no margins of their own. The wheel, tire and hood screens use the same 16 between sections and 8 under a heading. "N tools and parts" is a card like the ones under it.
+- **Specs are one table** (`SpecReadings`), name on the left and value on the right, replacing the tiles and loose lines in steps, the quick card, its step sheet and Prepare (owner: "i really hate the way these SPECIFICATIONS are displayed"). Reference amounts stay quiet, their note under the name.
+- **One car drawing** per car, from above (`src/content/car-top.ts`, `car-top.tsx`): sedan for the Camry, SUV with roof rails for the CR-V. The wheel strip, the wheel map, the old position buttons and the PDF share it; each wheel takes its result's color.
+- **Titles** fill the first line before wrapping. A step shared by several jobs shows their names on one line; when they do not fit a phone, the first and "+ 2 more", and a tap shows all; a wide screen shows them all.
+- **Specific words:** "Confirm all four wheels removed" (was "all four removed"), "0 of 4 wheels off", "Left front tire", and the product card reads "Engine coolant" with "Used" at its circle (was "Engine coolant used for the engine coolant change").
+- Left as is: the video's captions over its progress bar (owner: "dont worry about the captions").
+- Checks for this and the transitions: type check, lint (0 errors), 190 fast tests, copy scan (0 to check) and guide check. All 21 integration files pass in one run (`run-order` now expects the one-line job names). Deployed with `scripts/journey-check.sh --deploy`, both cars' journeys passing on a copy of production. Not checked on a real iPhone.
+
+## Soft transitions (2026-12-23)
+
+- Owner: "good software has soft transitions where it isnt pertinent to have an instant one". Screens already faded and steps already slid (`src/ui/motion.ts`, `src/app/print.css`); this covers what still snapped. Typing, ticks and readings still answer at once.
+- **Within a screen** (`withTransition(…, 'swap')`): tabs, filters, "N more", wheel to wheel, Quick and Advanced, light and dark, and a row that is removed or comes back with Undo crossfade in 180 ms. The header and the bottom bar hold still, and a second tap lands while it fades.
+- **Screens:** Prepare to the first step, Review and back, the steps list, Finish and the editors now fade or slide like the rest. The page no longer jumps to its top before it fades (`navigate(…, {top:true})`).
+- **Sheets and dialogs** keep their content while they close (`Held`); they used to empty on the way out. The message at the bottom fades out instead of vanishing.
+- A closing sheet or dialog takes no taps (`inert` in `Held`). The first deploy was stopped by the journey check, which pressed "Mark … complete" again on a review that was fading out; a double tap there could have pressed Skip job.
+- **Note and Photos** unfold (`Reveal`, `usePhotoPanel`), and the photo panel comes into view after it opens. Dots and arrows slide to the next photo. A picture that had to load fades in; one already on the phone shows at once (`installImageFade`). Loaded content fades in over its outline (`useArrival`).
+- Browsers without view transitions change at once, as before. Reduced motion keeps the fades and drops the movement.
+- **One pump:** Inventory > Tools listed the owner's transfer pump twice, because the Camry transaxle and CR-V differential guides named the same tool differently. Both now say "Fluid pump with hose"; the old name reads as the new one in saved products, photos and visits (`renamedTools`). The differential step still says to keep a clean pump only for DPSF-II.
+- Checks: with the spacing pass below.
+
 ## Spacing, a photo gallery, and the video opens its line (2026-12-23)
 
 - **Spacing** (owner: the Note and Photos pills, the job header, under the video, "fix the other weird spacing"). Every page and every step of a CR-V and a Camry visit was photographed before and after at 390 px. The header is taller, the Video/Photos switch no longer touches the progress line, blocks in a step are 12 px apart, several jobs' names no longer touch the video or the title, Note and Photos are one shared pair (`NotePhotos`), the "… used" card has the stock under the name and a centered tick, Normal and Signs of trouble have room, the photo count sits on the camera icon, spec tiles are no longer pill-shaped, the visit and Prepare pages have even section gaps, and "Mark … complete" and the choices under it fit in the review dialog.

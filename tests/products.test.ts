@@ -19,7 +19,8 @@ test('a bought product serves the generic requirement it names, and several can 
   assert.equal(tool('Filter wrench').status,'Ready');
   assert.equal(tool('Filter wrench').onShelf?.id,pliers.id);
   assert.deepEqual(tool('Drain pan').shelfItems?.map(row=>row.id).sort(),[light.id,lamp.id].sort());
-  assert.equal(tool('Dedicated fluid pump and hose').status,'Ready');
+  // Saved under the CR-V differential's old name for the same pump (owner, 2026-12-23: it showed twice).
+  assert.equal(tool('Fluid pump with hose').status,'Ready');
 });
 
 test('one washer pack stocks every seal it serves; an unrelated tool never counts', ()=>{

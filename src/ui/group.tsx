@@ -19,9 +19,10 @@ export const thumbInset=76;
 
 /** The one heading for a part of a page, with at most one action at its right. */
 export function SectionHead({children,action,first}:{children:ReactNode;action?:ReactNode;/** Leads the page. */first?:boolean}){
-  return <Stack direction="row" alignItems="center" justifyContent="space-between" gap={1} sx={{minHeight:action?48:undefined,mt:first?.5:action?2:3,mb:action?.25:1,px:.5}}>
+  return <Stack direction="row" alignItems="center" justifyContent="space-between" gap={1} sx={{mt:first?.5:3,mb:1,px:.5}}>
     <Typography component="h2" sx={{fontSize:20,fontWeight:700,letterSpacing:'-.015em',lineHeight:1.25}}>{children}</Typography>
-    {action&&<Box sx={{flex:'none',mr:-1}}>{action}</Box>}
+    {/* The button is taller than the heading but takes no extra height, so every heading sits at the same distance. */}
+    {action&&<Box sx={{flex:'none',height:25,display:'flex',alignItems:'center',mr:-1}}>{action}</Box>}
   </Stack>;
 }
 export function Group({title,action,first,label,list,children}:{title?:ReactNode;action?:ReactNode;first?:boolean;label?:string;/** Rows are list items. */list?:boolean;children:ReactNode}){

@@ -14735,7 +14735,7 @@
       "tools": [
         "Level vehicle lift",
         "3/8 in square-drive ratchet",
-        "Dedicated fluid pump and hose",
+        "Fluid pump with hose",
         "Drain pan",
         "Torque wrench",
         "Rag",
@@ -15280,7 +15280,7 @@
                   "provided-crv-diff-overflow"
                 ],
                 "tools": [
-                  "Dedicated fluid pump and hose",
+                  "Fluid pump with hose",
                   "Drain pan",
                   "Gloves"
                 ],
@@ -15328,7 +15328,7 @@
               }
             ],
             "tools": [
-              "Dedicated fluid pump and hose",
+              "Fluid pump with hose",
               "Drain pan",
               "Gloves",
               "3/8 in square-drive ratchet",

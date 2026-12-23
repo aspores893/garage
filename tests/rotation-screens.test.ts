@@ -23,19 +23,19 @@ test('combined screens require distinct physical confirmations, including the la
     work={...work,rotation:next!.rotation};
   }
   for(const id of ['mount-wheels','torque-nuts','set-pressure'])assert.equal(action(id),undefined);
-  confirm('remove-wheels','Confirm all four removed');
+  confirm('remove-wheels','Confirm all four wheels removed');
   assert.equal(action('remove-wheels'),undefined);
-  confirm('mount-wheels','Confirm all four installed');
+  confirm('mount-wheels','Confirm all four wheels installed');
   confirm('torque-nuts','Confirm car lowered');
   assert.deepEqual(Object.values(work.rotation!.stages),[3,3,3,3]);
-  assert.equal(action('torque-nuts')?.label,'Confirm all four torqued');
+  assert.equal(action('torque-nuts')?.label,'Confirm all four wheels torqued');
   for(const [corner,count] of [['LF',3],['LR',2],['RR',1]] as const){
     work.rotation!.stages[corner]=4;
-    if(count>1)assert.equal(action('torque-nuts')?.label,`Confirm ${count} remaining torqued`);
+    if(count>1)assert.equal(action('torque-nuts')?.label,`Confirm ${count} remaining wheels torqued`);
     assert.equal(action('set-pressure'),undefined);
   }
   assert.equal(work.rotation!.stages.RF,3);
-  confirm('torque-nuts','Confirm right rear torqued');
+  confirm('torque-nuts','Confirm right rear wheel torqued');
   assert.equal(action('torque-nuts'),undefined);
   assert.equal(work.rotation!.tpms,false);
   confirm('set-pressure','Confirm TPMS calibration started');

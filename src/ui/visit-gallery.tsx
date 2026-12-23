@@ -2,6 +2,7 @@
 // The Photos view in History (owner, 2026-12-23): every photo on the visit it was taken in, under its job. The grouping is
 // src/domain/photo-gallery.ts; the visit's name opens the visit, a photo opens large with the ones before and after it.
 import { useEffect,useId,useRef,useState } from 'react';
+import { appear,Held,useArrival,withTransition } from './motion';
 import { useQuery } from '@tanstack/react-query';
 import { ChevronLeft,ChevronRight,Close,PhotoLibraryOutlined,PriorityHigh,SearchOff,SpeedOutlined } from '@mui/icons-material';
 import { Box,Button,ButtonBase,Dialog,IconButton,Stack,Typography } from '@mui/material';
@@ -27,6 +28,7 @@ export function VisitGallery({data,query,clear,open}:{data:Overview;query:string
   const titleOf=(group:GalleryGroup)=>!group.session?'Dashboard':group.session.status==='draft'?draftTitle(group.session,minder):visitSummary(group.session);
   const [count,setCount]=useState(page);
   const [large,setLarge]=useState<string|null>(null);
+  const arrival=useArrival(photos.isPending);
   if(photos.isPending)return <Loading label="Loading photos"/>;
   if(photos.error)return <Message error={photos.error}/>;
   const groups=filterGallery(photoGallery(data.sessions,photos.data,data.readingPhotos??[]),query,group=>titleOf(group)+' '+whenOf(group));
@@ -34,7 +36,7 @@ export function VisitGallery({data,query,clear,open}:{data:Overview;query:string
     :<Empty icon={<PhotoLibraryOutlined/>} title="No photos yet"/>;
   const shown=groups.slice(0,count);
   const all:Shown[]=shown.flatMap(group=>group.jobs.flatMap(job=>job.items.map(item=>({...item,job:job.title,when:whenOf(group)}))));
-  return <Stack gap={2}>
+  return <Stack gap={2} sx={arrival}>
     {shown.map(group=>{
       const {session}=group,name=<>
         <Box flex={1} minWidth={0} sx={{overflowWrap:'anywhere'}}>
@@ -70,7 +72,7 @@ export function VisitGallery({data,query,clear,open}:{data:Overview;query:string
         </Stack>
       </Box>;
     })}
-    {groups.length>count&&<Button onClick={()=>setCount(count+page)} sx={{alignSelf:'center'}}>Show older photos</Button>}
+    {groups.length>count&&<Button onClick={()=>withTransition(()=>setCount(count+page),'swap')} sx={{alignSelf:'center'}}>Show older photos</Button>}
     <LargePhoto photos={all} id={large} go={setLarge} close={()=>setLarge(null)}/>
   </Stack>;
 }
@@ -92,7 +94,7 @@ function LargePhoto({photos,id,go,close}:{photos:Shown[];id:string|null;go:(id:s
   const arrow={position:'absolute',top:'50%',transform:'translateY(-50%)',width:48,height:48,color:'#fff',bgcolor:'rgba(0,0,0,.6)','&:hover':{bgcolor:'rgba(0,0,0,.78)'},'&.Mui-disabled':{display:'none'}} as const;
   return <Dialog fullScreen open={open} onClose={close} aria-label="Photo" slotProps={{paper:{sx:{bgcolor:'#111',color:'#fff'}}}}
     onKeyDown={event=>{if(event.key==='ArrowLeft')move(-1);if(event.key==='ArrowRight')move(1);}}>
-    {photo&&<Stack sx={{height:'100%'}}>
+    <Held open={open}>{photo&&<Stack sx={{height:'100%'}}>
       <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{minHeight:56,pl:2,pr:.5,pt:'env(safe-area-inset-top)'}}>
         <Typography sx={{fontSize:14,fontWeight:650,fontVariantNumeric:'tabular-nums'}}>{index+1} of {photos.length}</Typography>
         <IconButton aria-label="Close" color="inherit" onClick={close}><Close/></IconButton>
@@ -102,7 +104,7 @@ function LargePhoto({photos,id,go,close}:{photos:Shown[];id:string|null;go:(id:s
         onTouchEnd={event=>{const start=from.current;from.current=null;if(!start)return;
           const dx=event.changedTouches[0].clientX-start.x,dy=event.changedTouches[0].clientY-start.y;
           if(dy>90&&dy>Math.abs(dx))close();else if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1);}}>
-        <Box component="img" key={photo.id} src={`/api/file/${photo.id}/full`} alt={photo.caption||photo.job} sx={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'contain'}}/>
+        <Box component="img" key={photo.id} src={`/api/file/${photo.id}/full`} alt={photo.caption||photo.job} sx={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'contain',...appear}}/>
         <IconButton aria-label="Previous photo" disabled={index===0} onClick={()=>move(-1)} sx={{...arrow,left:8}}><ChevronLeft/></IconButton>
         <IconButton aria-label="Next photo" disabled={index===photos.length-1} onClick={()=>move(1)} sx={{...arrow,right:8}}><ChevronRight/></IconButton>
       </Box>
@@ -112,6 +114,6 @@ function LargePhoto({photos,id,go,close}:{photos:Shown[];id:string|null;go:(id:s
         {photo.finding&&<Typography sx={{fontSize:14,fontWeight:650,mt:.5,color:photo.finding==='red'?'#ff98a2':'#ffc284'}}>{conditions[photo.finding].label}</Typography>}
         {photo.notes&&photo.notes!==photo.caption&&<Typography sx={{fontSize:15,mt:.75}}>{photo.notes}</Typography>}
       </Box>
-    </Stack>}
+    </Stack>}</Held>
   </Dialog>;
 }

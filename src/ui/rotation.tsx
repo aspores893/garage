@@ -60,7 +60,7 @@ function DemoControls({id,demo,pending,run}:{
   return <Stack gap={1.6}>
     <Stack direction="row" alignItems="baseline" justifyContent="space-between" gap={1}>
       <Typography component="h2" variant="h5">{phaseTitles[phase]}</Typography>
-      {perCorner&&<Typography variant="body2" fontWeight={700} color="text.secondary">{corners.filter(done).length} of 4</Typography>}
+      {perCorner&&<Typography variant="body2" fontWeight={700} color="text.secondary">{corners.filter(done).length} of 4 wheels</Typography>}
     </Stack>
     {(perCorner||phase==='ground')&&<WheelMap vehicle={id} active={perCorner?active:undefined} statuses={statuses}
       onPick={perCorner?corner=>setSelection({revision:demo.revision,corner}):undefined} route={phase==='move'?route:undefined} movement={active}/>}
@@ -157,8 +157,8 @@ export function rotationConfirmation(session:Session,data:Overview,steps:string[
   const all=(stage:number)=>corners.every(c=>record.stages[c]>=stage);
   const wheels=(stage:number,verb:string)=>{
     const remaining=corners.filter(c=>record.stages[c]<stage);
-    const subject=remaining.length===4?'all four':remaining.length===1
-      ?cornerNames[stage===1?remaining[0]:route[remaining[0]]].toLowerCase():remaining.length+' remaining';
+    const subject=remaining.length===4?'all four wheels':remaining.length===1
+      ?cornerNames[stage===1?remaining[0]:route[remaining[0]]].toLowerCase()+' wheel':remaining.length+' remaining wheels';
     const stages={...record.stages};
     for(const c of remaining)stages[c]=stage;
     return {label:`Confirm ${subject} ${verb}`,rotation:{...record,stages}};
@@ -182,7 +182,7 @@ export function rotationConfirmation(session:Session,data:Overview,steps:string[
  * bar keeps the only primary. Never blocks: the owner can go on with any number marked.
  */
 function WheelTaps({vehicle,done,count,complete,onDo,onUndo,readOnly}:{vehicle:VehicleId;done:(c:Corner)=>boolean;
-  /** "2 of 4 off". */count:(n:number)=>string;complete:string;onDo:(c:Corner)=>void;onUndo:(c:Corner)=>void;readOnly:boolean}){
+  /** "2 of 4 wheels off". */count:(n:number)=>string;complete:string;onDo:(c:Corner)=>void;onUndo:(c:Corner)=>void;readOnly:boolean}){
   const n=corners.filter(done).length;
   return <Stack gap={1}>
     <Typography component="h3" variant="subtitle1" fontWeight={800}>{n===4?complete:count(n)}</Typography>
@@ -200,7 +200,7 @@ function WheelSequence({vehicle,done,title,actionText,status,onDo,onUndo,readOnl
   return <Stack gap={1}>
     <Stack direction="row" justifyContent="space-between" alignItems="baseline" gap={1}>
       <Typography component="h3" variant="subtitle1" fontWeight={800}>{active?title(active):complete}</Typography>
-      <Typography variant="body2" fontWeight={700} color="text.secondary">{corners.filter(done).length} of 4</Typography>
+      <Typography variant="body2" fontWeight={700} color="text.secondary">{corners.filter(done).length} of 4 wheels</Typography>
     </Stack>
     <WheelMap vehicle={vehicle} active={active} route={route} movement={route&&active?active:undefined}
       statuses={Object.fromEntries(corners.map(c=>[c,status(c)]))} onPick={readOnly?undefined:setPicked}/>
@@ -248,7 +248,7 @@ export function RotationStep({session,data,stepId,from:covers,edit,readOnly}:{se
   if(stepId==='plan-pattern')return <WheelMap vehicle={id} route={route}/>;
   const stage=(c:Corner)=>record?.stages[c]??0;
   if(stepId==='remove-wheels')return <WheelTaps vehicle={id} readOnly={readOnly} done={c=>stage(c)>=1}
-    count={n=>`${n} of 4 off`} complete="All four wheels off"
+    count={n=>`${n} of 4 wheels off`} complete="All four wheels off"
     onDo={c=>setRecord(r=>({...r,stages:{...r.stages,[c]:Math.max(r.stages[c],1)}}))}
     onUndo={c=>setRecord(r=>r.stages[c]===1&&!corners.some(t=>route[t]===c&&r.stages[t]>=3)?{...r,stages:{...r.stages,[c]:0}}:r)}/>;
   if(stepId==='mount-wheels'&&corners.some(c=>stage(c)<1))return <Typography>Confirm wheel removal before recording installation.</Typography>;

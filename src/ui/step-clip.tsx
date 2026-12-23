@@ -6,6 +6,7 @@
 // checklist line. As on YouTube, the time and the current chapter's name sit just above the bar; tapping the name opens the
 // chapter list, and a tap on a chapter plays from there (docs/reviews/2026-12-14-clip-player/research.md).
 import { useEffect,useMemo,useRef,useState,type ReactNode } from 'react';
+import { appear } from './motion';
 import { ChevronRight,Close,Fullscreen,FullscreenExit,ImageOutlined,OndemandVideoOutlined,Pause,PlayArrow,PlayArrowRounded } from '@mui/icons-material';
 import { Box,ButtonBase,IconButton,Slider,Stack } from '@mui/material';
 import { clipChapters,clipSources,labelAt,photoClipStart,sourceAt,type StepClip } from '../content/step-clips';
@@ -351,7 +352,7 @@ export function VideoStage({clips,lines,ratio,request,onChapter,onMoving,onOpen,
     const chapter=hidden?undefined:chapters.find(row=>row.title===request.label);
     if(chapter){if(open)setJump({label:request.label,at:request.at});else setOpen(clipAt(clips,chapter.at));}
   }
-  return <Box sx={{position:'relative',width:'100%',aspectRatio:String(ratio??16/9),maxHeight:'min(45svh, 420px)',bgcolor:'#000',overflow:'hidden',display:hidden?'none':'block'}}>
+  return <Box sx={{position:'relative',width:'100%',aspectRatio:String(ratio??16/9),maxHeight:'min(45svh, 420px)',bgcolor:'#000',overflow:'hidden',display:hidden?'none':'block',...appear}}>
     <Box component="img" alt="" src={clips[0]?.poster} sx={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'contain',pointerEvents:'none'}}/>
     <ButtonBase aria-label="Play video" onClick={()=>setOpen({index:0,seconds:0})} sx={{position:'absolute',inset:0,color:'#fff'}}>
       <Box sx={{width:66,height:66,borderRadius:'50%',bgcolor:'rgba(0,0,0,.6)',display:'grid',placeItems:'center'}}><PlayArrowRounded sx={{fontSize:48}}/></Box>

@@ -153,12 +153,12 @@ export function ToolInventory({data,stock,both,refresh,edit}:{data:Overview;stoc
     detail={modelRest(row)||carLine(row)?<>{modelRest(row)}{carLine(row)}</>:undefined}
     trailing={<Box sx={{pr:1}}>{quantity(row.quantity)}</Box>}/>;
   const all=[...equipmentNames.filter(name=>name!=='Other tools and supplies'),...served];
+  const group=(title:string)=>toolGroup(title)??'Supplies';
+  const shown=[...toolGroupNames,'Supplies'].filter(label=>all.some(name=>group(name)===label)||extras.some(row=>group(row.title)===label));
   return <Box>
-    {[...toolGroupNames,'Supplies'].map(label=>{
-      const group=(title:string)=>toolGroup(title)??'Supplies';
+    {shown.map((label,index)=>{
       const rows=all.filter(name=>group(name)===label),more=extras.filter(row=>group(row.title)===label);
-      if(!rows.length&&!more.length)return null;
-      return <Group key={label} title={label}>{rows.map(toolRow)}{more.map(extraRow)}</Group>;
+      return <Group key={label} title={label} first={!index}>{rows.map(toolRow)}{more.map(extraRow)}</Group>;
     })}
     <Message error={tool.error}/>
   </Box>;

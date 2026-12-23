@@ -3,6 +3,7 @@ import {UsedStock} from './service-stock';
 // Service history: one timeline row per finished visit (imported, shop, DIY) and the visit view for records that
 // carry no step results (imported visits, logged past work). Guided sessions keep the full session view.
 import { useState,type ReactNode } from 'react';
+import { appear,useArrival,withTransition } from './motion';
 import { useMutation,useQuery } from '@tanstack/react-query';
 import { ChevronRight,DeleteOutline,EditNoteOutlined,EditOutlined,ReceiptLongOutlined } from '@mui/icons-material';
 import { Box,Button,ButtonBase,IconButton,Stack,TextField,Typography } from '@mui/material';
@@ -197,10 +198,11 @@ export function AdministrativeHistory({rows,defaultExpanded=false}:{rows:History
 type Open='note'|'correct'|null;
 export function HistoryVisit({data,id,close,refresh,editRecord}:{data:Overview;id:string;close:()=>void;refresh:()=>Promise<unknown>;editRecord:()=>void}){
   const details=useQuery({queryKey:['session',id],queryFn:()=>request<Details>(`vehicle/${data.vehicle.id}/sessions/${id}`)});
+  const arrival=useArrival(details.isPending);
   if(details.isPending)return <Loading label="Loading visit"/>;
   if(details.error)return <Message error={details.error}/>;
-  return <Visit data={data} refresh={refresh} key={details.data.session.revision} details={details.data} close={close} editRecord={editRecord} imported={data.imports.find(row=>row.sessionId===id)}
-    reload={async()=>{await details.refetch();await refresh();}}/>;
+  return <Box sx={arrival}><Visit data={data} refresh={refresh} key={details.data.session.revision} details={details.data} close={close} editRecord={editRecord} imported={data.imports.find(row=>row.sessionId===id)}
+    reload={async()=>{await details.refetch();await refresh();}}/></Box>;
 }
 
 const imageTypes='image/jpeg,image/png,image/webp,image/heic,image/heif';
@@ -237,13 +239,15 @@ function Visit({data,refresh,details,close,imported,reload,editRecord}:{data:Ove
   // What a photo or photographed receipt is filed under: the visit's own items, never a catalog title.
   const subjects=[...items.work,...items.checked].filter(item=>item.task);
   const fallback=subjects[0]?.task??row.tasks[0]?.procedure.id;
+  const show=(next:Open)=>withTransition(()=>setOpen(next),'swap');
   const save=useMutation({mutationFn:(next:Work)=>request<Session>(`vehicle/${row.vehicleId}/sessions/${row.id}`,'PUT',{revision:row.revision,work:next,correct:true}),
-    onSuccess:async()=>{setOpen(null);await reload();}});
+    onSuccess:async()=>{show(null);await reload();}});
   const receipt=useMutation({mutationFn:(file:File)=>isPdf(file)?send(row,file,{kind:'document'}):
     fallback?send(row,file,{kind:'photo',task:fallback,notes:'Receipt'}):Promise.reject(new Error('Choose a PDF receipt.')),onSuccess:reload});
   const discard=useMutation({mutationFn:(id:string)=>request(`vehicle/${row.vehicleId}/sessions/${row.id}/media/${id}`,'DELETE'),
     onSuccess:async()=>{setRemoval(null);await reload();}});
-  const toggle=(next:Open)=>{save.reset();setOpen(open===next?null:next);};
+  // The note's field opens at once, so the phone's keyboard comes up with it.
+  const toggle=(next:Open)=>{save.reset();if(open!==next&&next==='note')setOpen(next);else show(open===next?null:next);};
   const documents=photos.filter(photo=>photo.kind==='document');
   const provenance=row.work.provenance;
   return <Stack gap={2} sx={{maxWidth:760,mx:'auto',width:'100%','& > section + section[aria-label]':{mt:-1.5}}}>
@@ -267,12 +271,12 @@ function Visit({data,refresh,details,close,imported,reload,editRecord}:{data:Ove
         pick={([file])=>{receipt.reset();receipt.mutate(file);}}/>
       {(provenance||!row.tasks.length)&&<Button variant={open==='correct'?'contained':'outlined'} aria-expanded={open==='correct'} startIcon={<EditOutlined/>} onClick={()=>toggle('correct')}>Correct details</Button>}
     </Box>
-    {open==='note'&&<Stack gap={1} component="form" onSubmit={event=>{event.preventDefault();save.mutate({...row.work,notes});}}>
+    {open==='note'&&<Stack gap={1} sx={appear} component="form" onSubmit={event=>{event.preventDefault();save.mutate({...row.work,notes});}}>
       <Message error={save.error}/>
       <TextField autoFocus multiline minRows={3} label="Note" value={notes} onChange={event=>setNotes(event.target.value)} slotProps={{htmlInput:{maxLength:10000}}}/>
-      <Stack direction="row" gap={1}><Button type="submit" variant="contained" disabled={save.isPending||notes===row.work.notes}>Save note</Button><Button onClick={()=>setOpen(null)}>Cancel</Button></Stack>
+      <Stack direction="row" gap={1}><Button type="submit" variant="contained" disabled={save.isPending||notes===row.work.notes}>Save note</Button><Button onClick={()=>show(null)}>Cancel</Button></Stack>
     </Stack>}
-    {open==='correct'&&<Correction row={row} save={work=>save.mutate(work)} error={save.error} busy={save.isPending} cancel={()=>setOpen(null)}/>}
+    {open==='correct'&&<Correction row={row} save={work=>save.mutate(work)} error={save.error} busy={save.isPending} cancel={()=>show(null)}/>}
     {provenance&&<Disclosure small title="Original record">
       <Stack gap={1} pb={1}>
         <Typography variant="body2" color="text.secondary">From {sourceName(provenance.sourceId)}{listedAs(row,imported)}</Typography>

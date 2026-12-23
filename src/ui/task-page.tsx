@@ -9,7 +9,7 @@ import { Box } from '@mui/material';
 const Slot=createContext<{claim:(owner:symbol,bar:ReactNode)=>void;release:(owner:symbol)=>void}|null>(null);
 const useIsoLayoutEffect=typeof window==='undefined'?useEffect:useLayoutEffect;
 
-export function BottomSlot({fallback,children}:{fallback:ReactNode;children:ReactNode}){
+export function BottomSlot({fallback,rail=false,children}:{fallback:ReactNode;/** The side menu shows on wide screens: the bar and messages center on the page beside it. */rail?:boolean;children:ReactNode}){
   const [bar,setBar]=useState<{owner:symbol;node:ReactNode}|null>(null);
   const ref=useRef<HTMLDivElement>(null);
   const [api]=useState(()=>({
@@ -25,9 +25,10 @@ export function BottomSlot({fallback,children}:{fallback:ReactNode;children:Reac
     const observer=new ResizeObserver(publish);observer.observe(element);
     return ()=>observer.disconnect();
   },[shown]);
+  useIsoLayoutEffect(()=>{document.documentElement.style.setProperty('--garage-rail',rail?'216px':'0px');},[rail]);
   return <Slot.Provider value={api}>
     {children}
-    <Box ref={ref} sx={{position:'fixed',left:0,right:0,bottom:0,zIndex:20,viewTransitionName:'garage-bottom',pb:shown?'env(safe-area-inset-bottom, 0px)':0,bgcolor:shown?'background.paper':undefined}}>{shown}</Box>
+    <Box ref={ref} sx={{position:'fixed',left:{xs:0,md:rail?216:0},right:0,bottom:0,zIndex:20,viewTransitionName:'garage-bottom',pb:shown?'env(safe-area-inset-bottom, 0px)':0,bgcolor:shown?'background.paper':undefined}}>{shown}</Box>
   </Slot.Provider>;
 }
 /** Put this page's action bar in the bottom slot while it is mounted. */

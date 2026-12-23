@@ -12,7 +12,7 @@ import {applicableSupply,fluidNames,partNames,supplyNames,type SupplyKey} from '
 import {request,type Overview} from './api';
 import {Confirm,Empty,Message} from './common';
 import {Sheet,SheetActions} from './sheet';
-import {Group,rowLine} from './group';
+import {Group,rowLine,thumbInset} from './group';
 import {ToolIcon} from './tool-icons';
 
 /** An inventory item's car: one car, both cars (fluids, supplies, tools) or not set yet (an imported order line). */
@@ -37,12 +37,12 @@ export function typeOptions(car:StockCar,current:Entry){
 }
 export const typeValue=(row:Entry):StockTypeValue=>row.stockFitment?.key??(row.state in genericTypes?row.state as keyof typeof genericTypes:'Part');
 
-export function ProductPhoto({row,size=54}:{row:Entry;size?:number}){
+export function ProductPhoto({row,size=48}:{row:Entry;size?:number}){
   const Icon=row.state==='Fluid'?WaterDropOutlined:Inventory2Outlined;
-  const sx={width:size,height:size,flexShrink:0,borderRadius:'8px'};
+  const sx={width:size,height:size,flexShrink:0,borderRadius:'11px'};
   const photo=stockPhotoUrl(row);
   return photo?<Box component="img" src={photo} loading="lazy" alt=""
-    sx={{...sx,objectFit:'contain',bgcolor:'white',p:.4}}/>:row.state==='Tool'?<Box aria-hidden sx={sx}><ToolIcon name={row.product?.serves?.[0]??row.title} radius={8}/></Box>:<Box sx={{...sx,display:'grid',placeItems:'center',bgcolor:'action.hover',color:'text.secondary'}}><Icon/></Box>;
+    sx={{...sx,objectFit:'contain',bgcolor:'white',p:.4}}/>:row.state==='Tool'?<Box aria-hidden sx={sx}><ToolIcon name={row.product?.serves?.[0]??row.title} radius={11}/></Box>:<Box sx={{...sx,display:'grid',placeItems:'center',bgcolor:'action.hover',color:'text.secondary'}}><Icon/></Box>;
 }
 function Quantity({row}:{row:Entry}){
   const percent=remaining(row);
@@ -67,7 +67,7 @@ export function StockList(props:Props){
       const items=rows.filter(row=>groupOf(row)===group)
         .sort((a,b)=>a.title.localeCompare(b.title)||a.vehicleId.localeCompare(b.vehicleId));
       return <Group key={group} title={groupNames[group]} first={group===first} action={group===first?props.action:undefined}>
-        {items.map(row=><ButtonBase key={row.id} component={toolsOnly?'div':'button'} disabled={toolsOnly} onClick={()=>select(row)} sx={{display:'flex',width:'100%',gap:1.5,py:1.4,px:2,minHeight:72,textAlign:'left',...rowLine(82)}}>
+        {items.map(row=><ButtonBase key={row.id} component={toolsOnly?'div':'button'} disabled={toolsOnly} onClick={()=>select(row)} sx={{display:'flex',width:'100%',gap:1.5,py:1.25,px:2,minHeight:68,alignItems:'center',textAlign:'left',...rowLine(thumbInset)}}>
           <ProductPhoto row={row}/>
           <Box sx={{flex:1,minWidth:0,overflowWrap:'anywhere'}}>
             <Typography fontWeight={650} lineHeight={1.25}><BrandTitle brand={brandOf(row)||undefined}>{row.title}</BrandTitle></Typography>

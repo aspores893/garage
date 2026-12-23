@@ -2,6 +2,7 @@
 import {jobLabel} from '../domain/job-names';
 import { ProductDocuments } from './documents';
 import { useState,useEffect,useRef,type ReactNode } from 'react';
+import { appear,toTop,withTransition } from './motion';
 import {carOptions,genericTypes,StockList,stockCar,typeOptions,typeValue,type StockCar,type StockTypeValue} from './stock';
 import {ImportOrder} from './stock-order';
 import { useMutation,useQuery } from '@tanstack/react-query';
@@ -50,7 +51,7 @@ function Appearance(){
   const choices=[{value:'light',label:'Light'},{value:'dark',label:'Dark'},{value:'system',label:'System'}] as const;
   return <Box>
     <SectionHead first>Appearance</SectionHead>
-    <Segmented label="Appearance" value={mode??null} options={choices} set={value=>{if(value)setMode(value);}}/>
+    <Segmented label="Appearance" value={mode??null} options={choices} set={value=>{if(value)withTransition(()=>setMode(value),'swap');}}/>
   </Box>;
 }
 export function VehicleSettings({data,refresh,section}:{section?:string;data:Overview;refresh:()=>Promise<unknown>}){
@@ -278,8 +279,9 @@ export function Inventory({data,refresh,pick,initialTab='inventory'}:{data:Overv
   const [imported,setImported]=useState('');
   const updateStock=refresh;
   const [current,setCurrent]=useState<Entry|null>(null);
-  const closeEditor=()=>{setCurrent(null);setAdding(false);};
   const [adding,setAdding]=useState(false);
+  const closeEditor=()=>withTransition(()=>{setCurrent(null);setAdding(false);});
+  const edit=(row:Entry,add=false)=>withTransition(()=>{setAdding(add);setCurrent(row);},'fade',toTop);
   useChrome(current?{kind:'task',title:'Inventory',back:closeEditor}:null);
   const [tab,setTab]=useState<'inventory'|'shopping'|'tools'>(initialTab==='expense'?'inventory':initialTab);
   const [car,choose]=useState<Vehicle['id']|'both'>(data.vehicle.id);
@@ -290,20 +292,20 @@ export function Inventory({data,refresh,pick,initialTab='inventory'}:{data:Overv
   const records=rows.filter(row=>tab==='shopping'?row.kind==='shopping':row.kind==='inventory'&&(row.state==='Tool')===(tab==='tools'));
   const addLabel=tab==='tools'?'Add tool':tab==='inventory'?'Add part':'Add item';
   return <>
-    <Stack gap={1.4} sx={{pb:2}}>
+    <Stack gap={2} sx={{pb:2}}>
       {!current&&tab==='inventory'&&imported&&<Alert severity="success" onClose={()=>setImported('')}>{imported}</Alert>}
       {!current&&<>
         {/* The car switch sits in the bar (UI council M7): another car switches the app, "Both cars" filters here. */}
-        <ChromeActions><CarChip car={car} both pick={id=>id==='both'?choose('both'):id===data.vehicle.id?choose(id):pick(id)}/>
-          <IconButton aria-label={addLabel} color="primary" disabled={!active} onClick={()=>{setAdding(true);setCurrent({...fresh(tab==='shopping'?'shopping':'inventory',active!.vehicle.id),
-            ...tab!=='shopping'&&{state:tab==='tools'?'Tool':'Part',quantity:1,unit:'each'}});}}><Add/></IconButton></ChromeActions>
-        <Segmented label="Show" value={tab} options={[{value:'inventory',label:'Parts'},{value:'tools',label:'Tools'},{value:'shopping',label:'Shopping list'}]} set={value=>{if(value)setTab(value);}}/>
+        <ChromeActions><CarChip car={car} both pick={id=>id==='both'||id===data.vehicle.id?withTransition(()=>choose(id),'swap'):pick(id)}/>
+          <IconButton aria-label={addLabel} color="primary" disabled={!active} onClick={()=>edit({...fresh(tab==='shopping'?'shopping':'inventory',active!.vehicle.id),
+            ...tab!=='shopping'&&{state:tab==='tools'?'Tool':'Part',quantity:1,unit:'each'}},true)}><Add/></IconButton></ChromeActions>
+        <Box sx={{mt:-.75}}><Segmented label="Show" value={tab} options={[{value:'inventory',label:'Parts'},{value:'tools',label:'Tools'},{value:'shopping',label:'Shopping list'}]} set={value=>{if(value)withTransition(()=>setTab(value),'swap');}}/></Box>
         {car!==data.vehicle.id&&<Message error={second.error}/>}
       </>}
       {current&&<EntryForm key={current.id} record={current} heading={adding?addLabel:undefined} sessions={data.sessions} cancel={closeEditor} done={async()=>{await updateStock();closeEditor();}}/>}
-      {!current&&active&&(tab==='shopping'?(records.length?<EntryList key={tab+car} data={active} sessions={[...data.sessions,...second.data?.sessions??[]]} records={records} edit={row=>{setAdding(false);setCurrent(row);}} refresh={updateStock}/>:<Empty icon={<ShoppingCartOutlined/>} title="Nothing to buy"/>):
-        tab==='tools'?<ToolInventory key={car} data={data} stock={records} both={car==='both'} refresh={updateStock} edit={row=>{setAdding(false);setCurrent(row);}}/>:
-        <StockList key={tab+car} rows={records} action={<ImportOrder complete={setImported}/>} data={data} other={second.data} both={car==='both'} edit={row=>{setAdding(false);setCurrent(row);}} refresh={updateStock} empty="No parts"/>)}
+      {!current&&active&&(tab==='shopping'?(records.length?<EntryList key={tab+car} data={active} sessions={[...data.sessions,...second.data?.sessions??[]]} records={records} edit={edit} refresh={updateStock}/>:<Empty icon={<ShoppingCartOutlined/>} title="Nothing to buy"/>):
+        tab==='tools'?<ToolInventory key={car} data={data} stock={records} both={car==='both'} refresh={updateStock} edit={edit}/>:
+        <StockList key={tab+car} rows={records} action={<ImportOrder complete={setImported}/>} data={data} other={second.data} both={car==='both'} edit={edit} refresh={updateStock} empty="No parts"/>)}
     </Stack>
   </>;
 }
@@ -318,7 +320,7 @@ export function HistoryView({data,open,refresh,initialFilter='service',initialHi
   const [searching,setSearching]=useState(false);
   const [moreOpen,setMoreOpen]=useState(false);
   const car=profiles[data.vehicle.id].short;
-  useChrome(record?{kind:'task',title:resolving?'Resolve finding':kinds[record.kind].title,subtitle:car,back:()=>setRecord(null)}:null);
+  useChrome(record?{kind:'task',title:resolving?'Resolve finding':kinds[record.kind].title,subtitle:car,back:()=>withTransition(()=>setRecord(null))}:null);
   const openVisit=(row:Session)=>{if(opensAsVisit(row))show(row.id);else open(row);};
   // A record saved from Log work opens here, in the same visit view as imported visits.
   if(visit)return <HistoryVisit data={data} id={visit} close={closeVisit} refresh={refresh} editRecord={()=>editVisit(visit)}/>;
@@ -333,7 +335,8 @@ export function HistoryView({data,open,refresh,initialFilter='service',initialHi
   const main=[['service','Visits'],['photos','Photos'],['issue','Findings'],['tire-photos','Tire photos'],['wheel-components','Wheel parts']] as const;
   const more:(readonly [EntryKind,string])[]=[['diagnostic','Diagnostics'],['replacement','Replacements'],['odometer','Odometer'],...(data.vehicle.id==='crv'?[['minder','Minder'] as const]:[])];
   const moreChosen=more.find(([key])=>key===filter);
-  const pick=(key:string)=>{setFilter(key);setRecord(null);setQuery('');setShown(40);setMoreOpen(false);};
+  const pick=(key:string)=>withTransition(()=>{setFilter(key);setRecord(null);setQuery('');setShown(40);setMoreOpen(false);},'swap');
+  const closeRecord=()=>withTransition(()=>setRecord(null));
   // Nothing logged yet: History opens on one action, logging past service (UI council M3); no competing button.
   const blank=filter==='service'&&!query&&!sessions.length&&!administrative.length;
   const fab=blank||filter==='photos'||filter==='tire-photos'||filter==='wheel-components'?null:filter==='service'?'Log work':'Add '+kinds[filter as EntryKind].title.toLowerCase();
@@ -343,25 +346,25 @@ export function HistoryView({data,open,refresh,initialFilter='service',initialHi
       borderColor:on?'transparent':'divider',...(on?soft('primarySoft')(theme):{bgcolor:'background.paper'}),color:'text.primary'})}>{label}{icon}</ButtonBase>;
   return <>
     <ChromeActions><IconButton aria-label="Search history" aria-pressed={searching} onClick={()=>{if(searching)setQuery('');setSearching(!searching);}}>{searching?<Close/>:<Search/>}</IconButton>
-      {!record&&fab&&<IconButton aria-label={fab} color="primary" onClick={()=>{setResolving(false);if(filter==='service')setHistorical(true);else setRecord(fresh(filter as EntryKind,data.vehicle.id));}}><Add/></IconButton>}</ChromeActions>
-    <Stack gap={1.5} sx={{pb:2}}>
-      {!record&&<Stack direction="row" gap={1} role="group" aria-label="Show" sx={{overflowX:'auto',mx:{xs:-2,sm:0},px:{xs:2,sm:0},py:.5,scrollbarWidth:'none',...chipFade}}>
+      {!record&&fab&&<IconButton aria-label={fab} color="primary" onClick={()=>{setResolving(false);if(filter==='service')setHistorical(true);else withTransition(()=>setRecord(fresh(filter as EntryKind,data.vehicle.id)),'fade',toTop);}}><Add/></IconButton>}</ChromeActions>
+    <Stack gap={2} sx={{pb:2}}>
+      {!record&&<Stack direction="row" gap={1} role="group" aria-label="Show" sx={{overflowX:'auto',mx:{xs:-2,sm:0},px:{xs:2,sm:0},scrollbarWidth:'none',...chipFade}}>
         {main.map(([key,label])=>chip(key,label,filter===key,()=>pick(key)))}
         {chip('more',moreChosen?.[1]??'More',!!moreChosen,()=>setMoreOpen(true),<ExpandMore sx={{fontSize:18}}/>)}
       </Stack>}
-      {!record&&searching&&<TextField autoFocus label="Search history" value={query} onChange={e=>{setQuery(e.target.value);setShown(40);}}
+      {!record&&searching&&<TextField sx={appear} autoFocus label="Search history" value={query} onChange={e=>{setQuery(e.target.value);setShown(40);}}
         slotProps={{input:{startAdornment:<InputAdornment position="start"><Search/></InputAdornment>}}}/>}
-      {record&&<EntryForm resolving={resolving} record={record} sessions={data.sessions} key={record.id} cancel={()=>setRecord(null)} done={async()=>{await refresh();setRecord(null);}}/>}
+      {record&&<EntryForm resolving={resolving} record={record} sessions={data.sessions} key={record.id} cancel={closeRecord} done={async()=>{await refresh();closeRecord();}}/>}
       {!record&&(filter==='photos'?<VisitGallery data={data} query={query} clear={()=>setQuery('')} open={row=>row.status==='draft'?open(row):openVisit(row)}/>:filter==='tire-photos'?<TirePhotoHistory sessions={data.sessions} refresh={refresh} open={open}/>:filter==='wheel-components'?<WheelComponentHistory sessions={data.sessions} refresh={refresh} open={open}/>:filter==='service'?<>
         {blank?<Empty icon={<History/>} title="Add your past service" description="Past oil changes, filters and fluids update what’s due."
           action={<Button variant="contained" size="large" onClick={()=>setHistorical(true)} sx={{px:4}}>Log past visit</Button>}/>:
           sessions.length?<VisitTimeline rows={sessions.slice(0,shown)} onOpen={openVisit}/>:!administrative.length&&<Empty icon={<SearchOff/>} title="No matches" action={<Button onClick={()=>setQuery('')}>Clear search</Button>}/>}
-        {sessions.length>shown&&<Button onClick={()=>setShown(value=>value+40)} sx={{alignSelf:'center'}}>Show older visits</Button>}
+        {sessions.length>shown&&<Button onClick={()=>withTransition(()=>setShown(value=>value+40),'swap')} sx={{alignSelf:'center'}}>Show older visits</Button>}
         <AdministrativeHistory key={search?'search':'all'} rows={administrative} defaultExpanded={!!search}/>
         {/* Dashboard photos show on the visit of their date (UI council M8); here only those no visit holds. */}
         {!search&&<DashboardPhotos data={data} skip={visitDays}/>}
       </>:
-      records.length?<EntryList key={filter+'-'+query} data={data} open={open} records={records} edit={(row,resolve=false)=>{setResolving(resolve);setRecord(row);window.scrollTo({top:0});}} refresh={refresh}/>:<Empty icon={query?<SearchOff/>:<PlaylistAddCheck/>} title={query?'No matches':filter==='issue'?'No findings yet':`No ${kinds[filter as EntryKind].title.toLowerCase()} entries yet`} action={query&&<Button onClick={()=>setQuery('')}>Clear search</Button>}/>)}
+      records.length?<EntryList key={filter+'-'+query} data={data} open={open} records={records} edit={(row,resolve=false)=>withTransition(()=>{setResolving(resolve);setRecord(row);},'fade',toTop)} refresh={refresh}/>:<Empty icon={query?<SearchOff/>:<PlaylistAddCheck/>} title={query?'No matches':filter==='issue'?'No findings yet':`No ${kinds[filter as EntryKind].title.toLowerCase()} entries yet`} action={query&&<Button onClick={()=>setQuery('')}>Clear search</Button>}/>)}
       {!record&&!search&&(filter==='service'?sessions.length>0:filter==='odometer'&&data.entries.some(row=>row.kind==='odometer'))&&<Trends data={data}/>}
       {!record&&filter==='service'&&!search&&<RemovedVisits data={data} refresh={refresh}/>}
     </Stack>

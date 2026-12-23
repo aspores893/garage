@@ -3,7 +3,7 @@ import {MissingPressure} from './setup-hint';
 import {PressureTarget} from './pressure-target';
 // One tire corner on one stacked screen (UI overhaul §4.6, mockup frame 10): the corner strip, tread depth, cold pressure and
 // condition rows. A surface left unselected stays "not inspected"; How to check holds the method and the reference photos.
-import { useRef,useState,type ReactNode } from 'react';
+import { useState,type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { OndemandVideoOutlined } from '@mui/icons-material';
 import { Box,Button,Link,Stack,TextField,Typography } from '@mui/material';
@@ -13,7 +13,7 @@ import { conditions, resultKey, type Photo, type Result, type Session } from '..
 import { cornerNames, corners, type Corner } from '../domain/rotation';
 import { blankCoverage, missingTireChecks, tireInstance, tireStep, tireSurfaces, tireTarget, treadZones, type TireCoverage } from '../domain/tire-inspection';
 import { request,type Overview } from './api';
-import { ChoiceChips,FieldLabel,LinkRow,NotePhotos,ReadingField,SurfaceFinding } from './common';
+import { ChoiceChips,FieldLabel,LinkRow,NotePhotos,ReadingField,Reveal,SurfaceFinding,usePhotoPanel } from './common';
 import { PhotoPanel,StepCamera,usePhotoUploads } from './photos';
 import { Sheet } from './sheet';
 import { Caution } from './step-aids';
@@ -109,8 +109,8 @@ export function TireInspectionWorkspace({session,data,corner,result,photos,go,re
   const guide=wheelGuide(session.vehicleId), target=tireTarget(session,corner);
   const diy=session.work.performedBy==='DIY';
   const [howOpen,setHowOpen]=useState(false);
-  const [showNotes,setShowNotes]=useState(!!result.notes),[showPhotos,setShowPhotos]=useState(false);
-  const photoPanel=useRef<HTMLDivElement>(null);
+  const [showNotes,setShowNotes]=useState(!!result.notes);
+  const {showPhotos,photoPanel,photosShown,openPhotos,togglePhotos}=usePhotoPanel();
   const uploads=usePhotoUploads({row:session,ready:flush,refresh});
   const key=(c:Corner)=>resultKey('tires',tireStep,cornerNames[c]);
   const surface=result.tireCoverage??blankCoverage;
@@ -118,7 +118,6 @@ export function TireInspectionWorkspace({session,data,corner,result,photos,go,re
   const location={task:'tires',step:tireStep,position:cornerNames[corner],instance:currentInstance};
   const showAfter=result.readings.after!=null||result.readings.psi!=null&&result.readings.psi!==target;
   const stepPhotos=photos.filter(photo=>photo.kind==='photo'&&photo.task==='tires'&&photo.position===cornerNames[corner]).length;
-  const openPhotos=()=>{setShowPhotos(true);requestAnimationFrame(()=>photoPanel.current?.scrollIntoView({behavior:'smooth',block:'center'}));};
   const camera=!readOnly&&!editing&&<StepCamera label="Take a photo of this tire" count={stepPhotos}
     onFiles={files=>{if(files.length){uploads.add(files,location);openPhotos();}}}/>;
   function reading(name:string,value:number|null){
@@ -133,27 +132,27 @@ export function TireInspectionWorkspace({session,data,corner,result,photos,go,re
   const video=useTreadVideo();
   const states=Object.fromEntries(corners.map(c=>[c,cornerState(session.work.results[key(c)],diy)]));
   const adjusted=result.readings.after!==undefined&&result.readings.after!==result.readings.psi;
-  return <Stack sx={{maxWidth:850,mx:'auto',width:'100%'}}>
-    <Box sx={{display:{xs:'block',md:'none'}}}><CornerStrip active={corner} onPick={readOnly?undefined:go} states={states}/></Box>
+  return <Stack sx={{maxWidth:760,mx:'auto',width:'100%'}}>
+    <Box sx={{display:{xs:'block',md:'none'}}}><CornerStrip vehicle={session.vehicleId} active={corner} onPick={readOnly?undefined:go} states={states}/></Box>
     <Box sx={{display:'grid',gridTemplateColumns:{xs:'minmax(0,1fr)',md:'minmax(260px,1fr) minmax(330px,1.15fr)'},gap:{md:3},alignItems:'start'}}>
       <Box sx={{display:{xs:'none',md:'block'},position:'sticky',top:96}}>
         <WheelMap vehicle={session.vehicleId} active={corner} onPick={readOnly?undefined:go}
           statuses={Object.fromEntries(corners.map(c=>[c,states[c]?.text??'']))}/>
       </Box>
       <Box minWidth={0}>
-        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{mt:1.75}}>
-          <Typography component="h1" sx={{fontSize:28,fontWeight:750,letterSpacing:'-.02em',lineHeight:1.15}}>{cornerNames[corner]}</Typography>
+        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{mt:2}}>
+          <Typography component="h1" sx={{fontSize:28,fontWeight:750,letterSpacing:'-.02em',lineHeight:1.15}}>{cornerNames[corner]} tire</Typography>
           {!actionBar&&camera}
         </Stack>
-        {serious?<Box mt={1.25}><Caution text="Don’t drive on a tire with a bulge, exposed cords, separated tread or no air."/></Box>
-          :worn?<Box mt={1.25}><Caution text={`Tread at ${guide.treadLimit}/32 in or less. Replace the tire.`}/></Box>:null}
+        {serious?<Box mt={2}><Caution text="Don’t drive on a tire with a bulge, exposed cords, separated tread or no air."/></Box>
+          :worn?<Box mt={2}><Caution text={`Tread at ${guide.treadLimit}/32 in or less. Replace the tire.`}/></Box>:null}
         <FieldLabel unit="/32 in" action={video.available&&<Box sx={{mr:-1}}>{video.button}</Box>}>Tread depth</FieldLabel>
         {video.sheet}
         <Box sx={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:1.25,mt:1}}>
           {treadZones.map(zone=><ReadingField key={zone} label={zone[0].toUpperCase()+zone.slice(1)} unit="/32" max={40} disabled={readOnly}
             value={result.readings[zone]??null} set={v=>reading(zone,v)}/>)}
         </Box>
-        <Typography sx={{fontSize:13,color:'text.secondary',mt:.75}}>Replace at {guide.treadLimit}/32 in or less.</Typography>
+        <Typography sx={{fontSize:13,color:'text.secondary',mt:1}}>Replace at {guide.treadLimit}/32 in or less.</Typography>
         <FieldLabel unit="psi" action={target!==null&&<PressureTarget target={target} cold={result.readings.psi} after={result.readings.after} adjustable readOnly={readOnly} set={reading}/>}>Pressure</FieldLabel>
         {target===null&&session.status==='draft'&&<MissingPressure vehicle={session.vehicleId} setup={data.setup}/>}
         <Box sx={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:1.25,mt:1}}>
@@ -164,18 +163,18 @@ export function TireInspectionWorkspace({session,data,corner,result,photos,go,re
           After setting all four, <Link href={guide.ownerManual.url} target="_blank" rel="noreferrer">{session.vehicleId==='camry'?'initialize the TPWS':'calibrate the TPMS'}</Link>.
         </Typography>}
         <FieldLabel>Condition</FieldLabel>
-        {visible.map(part=><Box key={part} sx={{mt:1.5}}>
+        {visible.map((part,index)=><Box key={part} sx={{mt:index?2:1}}>
           <Typography sx={{fontSize:14,fontWeight:550,color:'text.secondary'}}>{tireSurfaces[part]}</Typography>
           <SurfaceFinding label={tireSurfaces[part]} readOnly={readOnly}
             value={surface[part]} set={value=>update({tireCoverage:{...surface,[part]:value}})}/>
         </Box>)}
         <LinkRow title="How to check" thumb={references.PR0009.path} onClick={()=>setHowOpen(true)}/>
         <Box mt={2}><NotePhotos noted={!!result.notes} notesOpen={showNotes} toggleNotes={()=>setShowNotes(!showNotes)}
-          photos={stepPhotos} photosOpen={showPhotos} togglePhotos={()=>showPhotos?setShowPhotos(false):openPhotos()}/></Box>
-        {showNotes&&<TextField label="Notes" multiline minRows={2} value={result.notes} disabled={readOnly} onChange={e=>update({notes:e.target.value})}
-          slotProps={{htmlInput:{maxLength:5000}}} sx={{mt:1.25}}/>}
-        <Box ref={photoPanel} sx={showPhotos?{mt:1.5}:undefined}>{showPhotos&&<PhotoPanel key={corner} row={session} existing={photos} readOnly={readOnly||editing} ready={flush} refresh={refresh}
-          location={location} uploads={uploads}/>}</Box>
+          photos={stepPhotos} photosOpen={showPhotos} togglePhotos={togglePhotos}/></Box>
+        <Reveal open={showNotes}><TextField fullWidth label="Notes" multiline minRows={2} value={result.notes} disabled={readOnly} onChange={e=>update({notes:e.target.value})}
+          slotProps={{htmlInput:{maxLength:5000}}}/></Reveal>
+        <Reveal open={showPhotos} panel={photoPanel} entered={photosShown}><PhotoPanel key={corner} row={session} existing={photos} readOnly={readOnly||editing} ready={flush} refresh={refresh}
+          location={location} uploads={uploads}/></Reveal>
       </Box>
     </Box>
     <HowToCheck session={session} corner={corner} instance={currentInstance} open={howOpen} close={()=>setHowOpen(false)}/>

@@ -83,6 +83,8 @@ async function work(page:Page){
     if(await page.getByRole('heading',{name:'Review',exact:true}).isVisible())return seen;
     const dialog=page.getByRole('dialog');
     if(await dialog.count()){
+      // A closing sheet keeps its content while it fades, but takes no taps.
+      if(await dialog.last().locator('[data-closing]').count()){await expect(page.locator('[data-closing]')).toHaveCount(0);continue;}
       const mark=dialog.last().getByRole('button',{name:/^Mark .* complete$/});
       if(await mark.waitFor({timeout:3000}).then(()=>true,()=>false)){await mark.click();continue;}
       // A sheet still closing after the last job: wait for it, then look again.

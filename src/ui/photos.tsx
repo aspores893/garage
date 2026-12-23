@@ -1,6 +1,7 @@
 'use client';
 import {jobLabel} from '../domain/job-names';
 import { createContext,useContext,useEffect,useId,useRef,useState,type ReactNode } from 'react';
+import { Held } from './motion';
 import { useQuery,useMutation,useQueryClient } from '@tanstack/react-query';
 import { AddAPhotoOutlined,Check,AttachFile,DeleteOutline,PhotoCameraOutlined,PhotoLibraryOutlined,Refresh,ZoomIn } from '@mui/icons-material';
 import { Box,Button,ButtonBase,Dialog,DialogContent,DialogTitle,IconButton,LinearProgress,MenuItem,Stack,TextField,Typography } from '@mui/material';
@@ -257,13 +258,13 @@ export function PhotoPanel({row,existing,location,ready,refresh,readOnly=false,l
     <PhotoSheet photo={editing} editable={row.status==='draft'} removable={!!editing&&mine(editing)} save={editing?save(editing):async()=>{}}
       remove={remove} zoom={item=>{setScale(1);setZoom(item);}} close={()=>setEditing(null)}/>
     <Dialog open={!!zoom} onClose={()=>setZoom(null)} fullWidth maxWidth="md" aria-labelledby="photo-zoom-title">
-      <DialogTitle id="photo-zoom-title">{zoom&&[positionLabel(zoom.position),zoom.date].filter(Boolean).join(' / ')}</DialogTitle><DialogContent>
+      <Held open={!!zoom}><DialogTitle id="photo-zoom-title">{zoom&&[positionLabel(zoom.position),zoom.date].filter(Boolean).join(' / ')}</DialogTitle><DialogContent>
         <Stack direction="row" justifyContent="space-between" gap={1} mb={1}><Button disabled={scale===1} onClick={()=>setScale(scale-.5)}>Zoom out</Button>
           <Button disabled={scale===3} onClick={()=>setScale(scale+.5)}>Zoom in</Button><Button onClick={()=>setZoom(null)}>Close</Button></Stack>
         <Box sx={{overflow:'auto',maxHeight:'68vh'}}>
           {zoom&&<Box component="img" alt={zoom.notes||zoom.position} src={`/api/file/${zoom.id}/full`} sx={{display:'block',width:(scale*100)+'%',maxWidth:'none'}}/>}
         </Box>
-      </DialogContent>
+      </DialogContent></Held>
     </Dialog>
   </Stack>;
 }

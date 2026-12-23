@@ -4,7 +4,8 @@ import { Check, CheckCircleOutline, ChevronRight, Close, ConstructionOutlined, E
 import { torqueText } from '../domain/units';
 import {ZodError} from 'zod';
 import {inputError} from '../domain/input-errors';
-import {useId,useState,type ReactNode} from 'react';
+import {useId,useRef,useState,type ReactNode,type Ref} from 'react';
+import { Held,smoothScroll } from './motion';
 import { soft,type } from './theme';
 import { conditions,type Condition } from '../domain/model';
 
@@ -78,13 +79,14 @@ export function NumberField({label,value,set,unit,min=0,max=2_000_000,decimal=fa
 }
 export function Confirm({open,title,text,close,confirm,busy,action='Remove',dismiss='Cancel',error}:{open:boolean;title:string;text?:string;close:()=>void;confirm:()=>void;busy?:boolean;action?:string;dismiss?:string;error?:unknown}){
   const id=useId();
-  return <Dialog open={open} onClose={close} aria-labelledby={`${id}-title`} aria-describedby={text?`${id}-description`:undefined}>
+  return <Dialog open={open} onClose={close} aria-labelledby={`${id}-title`} aria-describedby={text?`${id}-description`:undefined}
+    slotProps={{paper:{sx:open?undefined:{pointerEvents:'none'}}}}><Held open={open}>
     <DialogTitle id={`${id}-title`}>{title}</DialogTitle>
     {(text||!!error)&&<DialogContent><Stack gap={1.5}>
       {text&&<Typography id={`${id}-description`}>{text}</Typography>}
       <Message error={error}/>
     </Stack></DialogContent>}
-    <DialogActions><Button onClick={close}>{dismiss}</Button><Button onClick={confirm} color="error" disabled={busy}>{action}</Button></DialogActions>
+    <DialogActions><Button onClick={close}>{dismiss}</Button><Button onClick={confirm} color="error" disabled={busy}>{action}</Button></DialogActions></Held>
   </Dialog>;
 }
 export function TaskIcon({category}:{category:string}){
@@ -194,7 +196,7 @@ export function DateBox({label='Date',value,display,set,max}:{label?:string;valu
 
 /** A field group heading: "Tread depth /32 in", with an optional action at the right. */
 export function FieldLabel({children,unit,action}:{children:ReactNode;unit?:string;action?:ReactNode}){
-  return <Stack direction="row" alignItems="baseline" gap={.75} sx={{mt:2.25}}>
+  return <Stack direction="row" alignItems="baseline" gap={.75} sx={{mt:2}}>
     <Typography component="h2" sx={{fontSize:15,fontWeight:650}}>{children}</Typography>
     {unit&&<Typography component="span" sx={{fontSize:14,color:'text.secondary'}}>{unit}</Typography>}
     {action&&<Box sx={{ml:'auto'}}>{action}</Box>}
@@ -204,15 +206,29 @@ export function FieldLabel({children,unit,action}:{children:ReactNode;unit?:stri
 /** A small round button in a step (mockup .chipbtn). */
 export const pillSx={minHeight:44,pl:1.75,pr:2,borderRadius:'22px',border:1,borderColor:'divider',bgcolor:'background.paper',color:'text.primary',fontSize:15,fontWeight:600,
   '& .MuiButton-startIcon':{ml:0,mr:1}} as const;
-/** Note and Photos at the end of a step, one shape and width on every step screen (owner, 2026-12-23). */
+/** Note and Photos at the end of a step: one row, its edges on the edges of the lines above and the bar below (owner, 2026-12-23). */
 export function NotePhotos({noted,notesOpen,toggleNotes,photos,photosOpen,togglePhotos}:{noted:boolean;notesOpen:boolean;toggleNotes:()=>void;
   photos:number;photosOpen:boolean;togglePhotos:()=>void}){
-  return <Stack direction="row" gap={1.25} alignItems="center" sx={{'& > .MuiButton-root':{minWidth:112}}}>
-    <Button aria-expanded={notesOpen} onClick={toggleNotes} startIcon={<EditNoteOutlined/>} sx={pillSx}>{noted?'Notes':'Note'}</Button>
-    <Button aria-expanded={photosOpen} onClick={togglePhotos} startIcon={<PhotoCameraOutlined/>} sx={pillSx}>
+  return <Box sx={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:1,'& > .MuiButton-root':{...pillSx,minHeight:48,borderRadius:'12px'}}}>
+    <Button aria-expanded={notesOpen} onClick={toggleNotes} startIcon={<EditNoteOutlined/>}>{noted?'Notes':'Note'}</Button>
+    <Button aria-expanded={photosOpen} onClick={togglePhotos} startIcon={<PhotoCameraOutlined/>}>
       Photos{photos>0&&<Box component="span" sx={{ml:.75,color:'text.secondary',fontVariantNumeric:'tabular-nums'}}>{photos}</Box>}
     </Button>
-  </Stack>;
+  </Box>;
+}
+
+/** Notes or photos that unfold under their button. */
+export function Reveal({open,panel,entered,children}:{open:boolean;panel?:Ref<HTMLDivElement>;entered?:()=>void;children:ReactNode}){
+  return <Collapse ref={panel} in={open} timeout={200} unmountOnExit onEntered={entered}><Box sx={{pt:1.5}}>{children}</Box></Collapse>;
+}
+/** A step's photo panel: it unfolds, then comes into view. A photo taken while it's open brings it into view at once. */
+export function usePhotoPanel(){
+  const [showPhotos,setShowPhotos]=useState(false);
+  const photoPanel=useRef<HTMLDivElement>(null);
+  const photosShown=()=>photoPanel.current?.scrollIntoView({behavior:smoothScroll(),block:'center'});
+  const openPhotos=()=>{if(showPhotos)photosShown();else setShowPhotos(true);};
+  const togglePhotos=()=>setShowPhotos(!showPhotos);
+  return {showPhotos,photoPanel,photosShown,openPhotos,togglePhotos};
 }
 
 /** A full-width row that opens something: optional thumbnail, title, detail and a chevron. */
@@ -251,27 +267,30 @@ export function specReading(text:string){
     return {label,number:String(Math.round(Number(number)/.946353*10)/10),unit:'US qt',note:[`${number} L`,rest].filter(Boolean).join(', ')};
   return {label,number,unit:unit.join(' '),note:[converted,rest].filter(Boolean).join(', ')};
 }
-/** A spec as a reading tile (mockup frame 08); reference amounts ("not a refill amount") and text specs read as one quiet line. */
-export function SpecReading({text,onClick,compact}:{text:string;onClick?:()=>void;
-  /** Three across on a phone (quick card, round 4 frame B4). */compact?:boolean}){
+/** One line of the spec table: the name on the left, the value on the right. A name-only spec fills the line; reference amounts stay quiet. */
+function SpecRow({text,onClick}:{text:string;onClick?:()=>void}){
   const reading=specReading(text);
-  const reference=!reading||/^not\b|reference/i.test(reading.note)||/reference/i.test(reading.label);
+  const named=reading?null:/^([^:]{2,60}):\s+(.+)$/.exec(text);
+  const reference=/reference|^not\b/i.test(reading?`${reading.label} ${reading.note}`:text);
+  // A few words belong with the value ("internal hex", "new washer"); a sentence goes under the name.
+  const long=!!reading&&reading.note.length>24;
+  const small={fontSize:14,color:'text.secondary',lineHeight:1.35} as const;
+  const value={fontSize:17,fontWeight:reference?500:700,color:reference?'text.secondary':'text.primary',lineHeight:1.3,fontVariantNumeric:'tabular-nums'} as const;
   const tap=onClick?{component:ButtonBase,onClick,'aria-haspopup':'dialog' as const}:{};
-  if(reference)return <Box {...tap} sx={{gridColumn:'1 / -1',display:'block',textAlign:'left',width:'100%',py:.25}}>
-    <Typography sx={reading?{fontSize:14,color:'text.secondary'}:{fontSize:18,fontWeight:600,lineHeight:1.35}}>{text}</Typography>
-  </Box>;
-  return <Box {...tap} sx={{display:'block',textAlign:'left',p:compact?'10px 12px':'12px 14px',borderRadius:'14px',bgcolor:'background.paper',border:1,borderColor:'divider',minWidth:0,width:'100%'}}>
-    <Typography component="div" sx={{fontSize:13,fontWeight:600,color:'text.secondary',lineHeight:1.35}}>{reading.label}</Typography>
-    <Typography component="div" sx={{fontSize:compact?26:32,fontWeight:800,letterSpacing:'-.02em',lineHeight:1.15,fontVariantNumeric:'tabular-nums'}}>
-      {reading.number}{reading.unit&&<Box component="span" sx={{fontSize:16,fontWeight:650,letterSpacing:0,ml:.5}}>{reading.unit}</Box>}
-    </Typography>
-    {reading.note&&<Typography sx={{fontSize:14,color:'text.secondary',lineHeight:1.35}}>{reading.note}</Typography>}
+  return <Box {...tap} sx={{display:'flex',alignItems:'center',justifyContent:'space-between',textAlign:'left',gap:2,width:'100%',minHeight:48,px:'14px',py:1,
+    '&:not(:last-child)':{borderBottom:1,borderColor:'divider'}}}>
+    {reading||named?<>
+      <Box minWidth={0}><Typography sx={{fontSize:15,fontWeight:500,color:'text.secondary',lineHeight:1.35}}>{reading?.label??named![1]}</Typography>
+        {long&&<Typography sx={small}>{reading.note[0].toUpperCase()+reading.note.slice(1)}</Typography>}</Box>
+      <Box sx={{textAlign:'right',flex:reading?'none':'0 1 auto',minWidth:0,maxWidth:'70%'}}><Typography sx={value}>{reading?[reading.number,reading.unit].filter(Boolean).join('\u00a0'):named![2]}</Typography>
+        {!long&&reading?.note&&<Typography sx={small}>{reading.note}</Typography>}</Box>
+    </>:<Typography sx={reference?small:value}>{text}</Typography>}
   </Box>;
 }
-/** Readings in two columns; quiet reference lines span the row. */
+/** A screen's specs as one table, as a service manual prints them (owner, 2026-12-23, replacing the tiles and loose lines). */
 export function SpecReadings({specs,open}:{specs:string[];open?:(text:string)=>void}){
-  return <Box sx={{display:'grid',gridTemplateColumns:'repeat(auto-fill, minmax(150px, 1fr))',gap:1.5}}>
-    {specs.map(text=><SpecReading key={text} text={text} onClick={open&&(()=>open(text))}/>)}
+  return <Box role="group" aria-label="Specifications" sx={{borderRadius:'14px',border:1,borderColor:'divider',bgcolor:'background.paper',overflow:'hidden'}}>
+    {specs.map(text=><SpecRow key={text} text={text} onClick={open&&(()=>open(text))}/>)}
   </Box>;
 }
 

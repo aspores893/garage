@@ -234,10 +234,10 @@ export type EntryKind = z.infer<typeof entryKinds>;
  */
 export const product = z.object({
   maker:z.string().trim().max(80), model:z.string().trim().max(80).optional(),
-  serves:z.array(z.string().trim().min(1).max(120).transform(toolName)).max(12).optional(),
+  serves:z.array(z.string().trim().min(1).max(120).transform(toolName)).max(12).transform(names=>[...new Set(names)]).optional(),
   photo:z.string().regex(/^[a-f0-9]{64}$/).optional(), bought:z.number().positive().max(1e7).optional(),
   /** The requirements this is the owner's go-to product for: the one Prepare and Inventory show (owner, 2026-12-20). */
-  primary:z.array(z.string().trim().min(1).max(120).transform(toolName)).max(12).optional(),
+  primary:z.array(z.string().trim().min(1).max(120).transform(toolName)).max(12).transform(names=>[...new Set(names)]).optional(),
 });
 export type Product = z.infer<typeof product>;
 export const entry = z.object({

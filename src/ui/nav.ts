@@ -1,6 +1,6 @@
 'use client';
 import { useCallback,useEffect,useRef,useState } from 'react';
-import { withTransition } from './motion';
+import { toTop,withTransition } from './motion';
 import { vehicleId,type VehicleId } from '../domain/model';
 import type { Intent,Screen } from './dashboard';
 import type { Seed } from './journey';
@@ -71,9 +71,9 @@ export function useNav(remembered:()=>VehicleId|null){
     window.addEventListener('popstate',read);
     return ()=>window.removeEventListener('popstate',read);
   },[remembered,apply]);
-  const navigate=useCallback((patch:Partial<Nav>,options:{replace?:boolean}={})=>{
+  const navigate=useCallback((patch:Partial<Nav>,options:{replace?:boolean;/** Start the next screen at its top. */top?:boolean}={})=>{
     const next={...latest.current,...patch};
-    writeNav(next,options.replace);withTransition(()=>apply(next));
+    writeNav(next,options.replace);withTransition(()=>apply(next),'fade',options.top?toTop:undefined);
   },[apply]);
   /** Leave a task page: Back if this tab came from inside the app, otherwise replace the entry with the fallback. */
   const leave=useCallback((patch:Partial<Nav>)=>{

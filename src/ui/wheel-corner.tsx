@@ -7,7 +7,7 @@ import {PressureTarget} from './pressure-target';
 // result, and a part left unset stays not inspected. The owner checks every part and measures the pads; nothing waits for a
 // shop (owner, 2026-12-14). Two jobs that check the same part (the CR-V visual brake check and the brake measurement) share
 // its row: the choice and note go to both, the pad readings to the job that measures.
-import {useRef,useState,type ReactNode} from 'react';
+import {useState,type ReactNode} from 'react';
 import {Box,Button,ButtonBase,Checkbox,Collapse,FormControlLabel,InputBase,Link,Stack,TextField,Typography} from '@mui/material';
 import {Check,Close,ExpandMore,WarningAmberRounded} from '@mui/icons-material';
 import {conditions,emptyResult,type Photo,type Result,type Session} from '../domain/model';
@@ -18,7 +18,7 @@ import {wheelGuide} from '../content/wheels';
 import {padWearLimit,wheelInstance,wheelPart,wheelParts,wheelResearch,type WheelPart} from '../domain/wheel-area';
 import type {WalkthroughStep} from '../domain/walkthrough';
 import {maintenanceReferenceIds} from '../content/maintenance-references';
-import {NumberField} from './common';
+import {NumberField,Reveal,usePhotoPanel} from './common';
 import {PhotoPanel,usePhotoUploads} from './photos';
 import {MaintenanceImages} from './maintenance-visuals';
 import {Caution} from './step-aids';
@@ -62,8 +62,7 @@ type Props={session:Session;current:WalkthroughStep;parts:CornerPart[];steps:(Wa
 export function WheelCornerWorkspace({session,current,parts,steps,photos,readOnly,editing,go,update,flush,refresh,actionBar,tire}:Props){
   const position=current.position,at=cornerAt(position);
   const [open,setOpen]=useState<string|null>(null);
-  const [showPhotos,setShowPhotos]=useState(false);
-  const photoPanel=useRef<HTMLDivElement>(null);
+  const {showPhotos,photoPanel,photosShown,togglePhotos}=usePhotoPanel();
   const uploads=usePhotoUploads({row:session,ready:flush,refresh});
   const result=(part:CornerPart)=>session.work.results[part.row.key]??emptyResult();
   // One row per part, in visit order.
@@ -83,7 +82,6 @@ export function WheelCornerWorkspace({session,current,parts,steps,photos,readOnl
   const location=tire&&(tireOpen||!parts.some(part=>part.row.key===open))?{task:tire.row.procedure.id,step:tire.row.step.id,position,instance:session.work.inspectionSet?.tires[at!]}
     :{task:target.row.procedure.id,step:target.row.step.id,position,instance:wheelInstance(session,target.component,position)};
   const targetPhotos=photos.filter(photo=>photo.kind==='photo'&&photo.task===location.task&&photo.step===location.step&&photo.position===position).length;
-  const openPhotos=()=>{setShowPhotos(true);requestAnimationFrame(()=>photoPanel.current?.scrollIntoView({behavior:'smooth',block:'center'}));};
   // The corner strip: each wheel's worst saved result, or how many of its checks are saved.
   const atCorner=(corner:Corner)=>steps.flatMap(row=>row.corner?[...row.corner,...row.tire?[row.tire]:[]]:wheelPart(row.step.id)?[row]:[])
     .filter(row=>row.position===cornerNames[corner]);
@@ -106,9 +104,9 @@ export function WheelCornerWorkspace({session,current,parts,steps,photos,readOnl
   }));
   const screenAt=(corner:Corner)=>steps.findIndex(row=>row.corner&&row.position===cornerNames[corner]);
   const disabledCorners=corners.filter(corner=>screenAt(corner)<0);
-  return <Stack sx={{maxWidth:640,mx:'auto',width:'100%'}}>
-    {at&&<CornerStrip active={at} onPick={readOnly?undefined:corner=>{const next=screenAt(corner);if(next>=0)go(next);}} states={states} disabledCorners={disabledCorners}/>}
-    <Typography component="h1" sx={{fontSize:26,fontWeight:750,letterSpacing:'-.02em',lineHeight:1.15,mt:1.75}}>{positionLabel(position)} wheel</Typography>
+  return <Stack sx={{maxWidth:760,mx:'auto',width:'100%'}}>
+    {at&&<CornerStrip vehicle={session.vehicleId} active={at} onPick={readOnly?undefined:corner=>{const next=screenAt(corner);if(next>=0)go(next);}} states={states} disabledCorners={disabledCorners}/>}
+    <Typography component="h1" sx={{fontSize:26,fontWeight:750,letterSpacing:'-.02em',lineHeight:1.15,mt:2}}>{positionLabel(position)} wheel</Typography>
     <Box component="ul" sx={{listStyle:'none',m:0,p:0,mt:1}}>
       {tire&&<TireRows tire={tire} session={session} readOnly={readOnly} open={tireOpen} toggle={()=>setOpen(tireOpen?null:tire.row.key)}
         verdict={tireVerdict} how={()=>setHowOpen(true)}/>}
@@ -162,11 +160,11 @@ export function WheelCornerWorkspace({session,current,parts,steps,photos,readOnl
     </Box>
     {!readOnly&&!editing&&restUnset&&<Button onClick={markRest} sx={{alignSelf:'start',mt:1,px:0,minHeight:48,fontSize:16,fontWeight:700}}>Mark the rest Acceptable</Button>}
     {tire&&at&&<HowToCheck session={session} corner={at} instance={session.work.inspectionSet?.tires[at]} open={howOpen} close={()=>setHowOpen(false)}/>}
-    {(open||targetPhotos>0)&&<Button aria-expanded={showPhotos} onClick={()=>showPhotos?setShowPhotos(false):openPhotos()} sx={{alignSelf:'start'}}>
+    {(open||targetPhotos>0)&&<Button aria-expanded={showPhotos} onClick={togglePhotos} sx={{alignSelf:'start'}}>
       Photos{targetPhotos>0?' ('+targetPhotos+')':''}
     </Button>}
-    <Box ref={photoPanel} sx={{mt:1.25}}>{showPhotos&&<PhotoPanel key={target.row.key} row={session} existing={photos} readOnly={readOnly||editing} ready={flush} refresh={refresh}
-      location={location} uploads={uploads}/>}</Box>
+    <Reveal open={showPhotos} panel={photoPanel} entered={photosShown}><PhotoPanel key={target.row.key} row={session} existing={photos} readOnly={readOnly||editing} ready={flush} refresh={refresh}
+      location={location} uploads={uploads}/></Reveal>
     {actionBar?.()}
   </Stack>;
 }

@@ -42,7 +42,7 @@ const plan=(car:'crv'|'camry',ids:string[],odometer:number)=>createSession(crypt
 test('Finish requires explicit job decisions and saves independent notes without requiring checks',async()=>{
   const draft=await plan('crv',['tires','wipers'],60100);
   const page=await open('crv',draft.id);
-  await expect(page.getByRole('heading',{name:'Left front',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Left front tire',exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Save and quit',exact:true})).toBeVisible();
   await shot(page,'step-390-light');
   await page.getByRole('button',{name:'Visit steps'}).click();
@@ -87,7 +87,7 @@ test('Cancel goes at once with Undo; with photos it asks first and deletes them'
 
   const second=await plan('camry',['tires'],80100);
   const withPhoto=await open('camry',second.id,'dark');
-  await expect(withPhoto.getByRole('heading',{name:'Left front',exact:true})).toBeVisible();
+  await expect(withPhoto.getByRole('heading',{name:'Left front tire',exact:true})).toBeVisible();
   await withPhoto.getByLabel('Take a service photo').setInputFiles({name:'synthetic.webp',mimeType:'image/webp',buffer:await readFile('public/guide/local-wheel/pr0001.webp')});
   await expect.poll(async()=>(await sessionDetails(second.id,'camry')).photos.length,{timeout:15000}).toBe(1);
   await withPhoto.getByRole('button',{name:'Save and quit'}).click();
@@ -106,7 +106,7 @@ test('immediate quit persists the current step and a pending reading, then resum
   const page=await open('camry',row.id);
   try{
     await page.getByRole('button',{name:/^Next: Right front/i}).click({timeout:12000});
-    await expect(page.getByRole('heading',{name:'Right front',exact:true})).toBeVisible();
+    await expect(page.getByRole('heading',{name:'Right front tire',exact:true})).toBeVisible();
     await expect(page.getByRole('button',{name:'Cancel visit',exact:true})).toHaveCount(0);
     await page.getByLabel('Cold (psi)',{exact:true}).fill('31');
     await page.getByRole('button',{name:'Save and quit'}).click();
@@ -118,7 +118,7 @@ test('immediate quit persists the current step and a pending reading, then resum
     assert.equal(saved.work.cursor,1);
     assert.ok(Object.values(saved.work.results).some(item=>item.readings.psi===31));
     await resume.click();
-    await expect(page.getByRole('heading',{name:'Right front',exact:true})).toBeVisible();
+    await expect(page.getByRole('heading',{name:'Right front tire',exact:true})).toBeVisible();
     await expect(page.getByLabel('Cold (psi)',{exact:true})).toHaveValue('31');
     await page.waitForTimeout(500);
     await page.screenshot({path:'/tmp/garage-save-quit.png'});
@@ -171,13 +171,13 @@ test('guided rotation requires separate confirmations and preserves partial torq
       await expect(page.getByText(n+' of 8',{exact:true})).toBeVisible({timeout:15000});
       await tap(/^Next:/);
     }
-    await tap(/^Confirm all four removed$/);
-    await tap(/^Confirm all four installed$/);
+    await tap(/^Confirm all four wheels removed$/);
+    await tap(/^Confirm all four wheels installed$/);
     await tap(/^Confirm car lowered$/);
     await expect.poll(async()=> (await saved())?.grounded).toBe(true);
     assert.deepEqual(Object.values((await saved())!.stages),[3,3,3,3]);
     for(const name of ['left front','right front','left rear'])await tap(new RegExp('^Confirm torque, '+name+'$'));
-    await expect(page.getByRole('button',{name:'Confirm right rear torqued'})).toBeVisible();
+    await expect(page.getByRole('button',{name:'Confirm right rear wheel torqued'})).toBeVisible();
     await page.screenshot({path:'/tmp/garage-torque.png',animations:'disabled'});
     await tap(/^Previous step$/);
     await tap(/^Next:/);
@@ -187,12 +187,12 @@ test('guided rotation requires separate confirmations and preserves partial torq
     await expect(page.getByRole('button',{name:/^Mark .+ complete$/})).toHaveCount(0);
     assert.equal((await saved())?.stages.RF,3);
     await tap(/^Resume job$/);
-    await expect(page.getByRole('button',{name:'Confirm right rear torqued'})).toBeVisible();
+    await expect(page.getByRole('button',{name:'Confirm right rear wheel torqued'})).toBeVisible();
     await tap(/^Left front, Torqued$/);
     await tap(/^Undo$/);
-    await expect(page.getByRole('button',{name:'Confirm 2 remaining torqued'})).toBeVisible();
+    await expect(page.getByRole('button',{name:'Confirm 2 remaining wheels torqued'})).toBeVisible();
     await tap(/^Confirm torque, left front$/);
-    await tap(/^Confirm right rear torqued$/);
+    await tap(/^Confirm right rear wheel torqued$/);
     await tap(/^Confirm TPWS initialization started$/);
     await expect(page.getByRole('dialog')).toBeVisible();
     await expect.poll(async()=> (await saved())?.tpms).toBe(true);

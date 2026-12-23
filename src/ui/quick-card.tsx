@@ -8,7 +8,7 @@ import { Box,ButtonBase,Checkbox,Stack,Typography } from '@mui/material';
 import type { Session,Step } from '../domain/model';
 import { currentStepGuide } from '../content/guided';
 import { clipChapters,runClips,type ClipScreen } from '../content/step-clips';
-import { SpecReading,specReading } from './common';
+import { SpecReadings,specReading } from './common';
 import { Sheet } from './sheet';
 import { MaintenanceImages,stepGallery,type ShowView } from './maintenance-visuals';
 import { Caution,StepChecklist,lineSpec } from './step-aids';
@@ -47,10 +47,7 @@ export function QuickCard({session,procedure,readOnly}:{session:Session;procedur
   const shown=steps.find(step=>step.id===open);
   if(!steps.length)return null;
   return <Stack gap={1.5}>
-    {numbers.length>0&&<Box sx={{display:'grid',gridTemplateColumns:'repeat(auto-fill, minmax(104px, 1fr))',gap:1}}>
-      {numbers.map(text=><SpecReading key={text} text={text} compact/>)}
-    </Box>}
-    {others.length>0&&<Box>{others.map(text=><Typography key={text} sx={{fontSize:15,color:'text.secondary',lineHeight:1.45}}>{text}</Typography>)}</Box>}
+    {specs.length>0&&<SpecReadings specs={[...numbers,...others]}/>}
     <Box component="ol" aria-label="Steps" sx={{m:0,p:0,listStyle:'none'}}>
       {steps.map((step,index)=>{
         const done=ticks.includes(step.id),video=clips[index]?.length>0;
@@ -108,7 +105,7 @@ function QuickStep({session,procedure,step,clips}:{session:Session;procedure:Pro
       {!(mode==='video'&&hasVideo)&&<Box sx={{px:2}}><MaintenanceImages vehicle={session.vehicleId} taskId={procedure.id} step={step} guide={guide} variant="step" show={show}/></Box>}
     </Box>
     {stop&&<Caution text={stop}/>}
-    {rest.length>0&&<Box sx={{display:'grid',gridTemplateColumns:'repeat(auto-fill, minmax(150px, 1fr))',gap:1}}>{rest.map(spec=><SpecReading key={spec.text} text={spec.text}/>)}</Box>}
+    {rest.length>0&&<SpecReadings specs={rest.map(spec=>spec.text)}/>}
     {checklist.length>0&&<StepChecklist items={checklist} onShow={showLine} times={times} playing={playingLine} moving={moving} follow={reachedLine} storageKey={`checklist:${session.id}:${procedure.id}:${step.id}:quick`}/>}
   </Stack>;
 }

@@ -3,7 +3,7 @@ import {jobLabel,lowerFirst} from '../domain/job-names';
 import {ServiceStock} from './service-stock';
 import { useEffect,useRef,useState,type ReactNode } from 'react';
 import { TicksContext,type Ticks } from './step-aids';
-import { withTransition } from './motion';
+import { toTop,useArrival,withTransition } from './motion';
 import { useMutation,useQuery } from '@tanstack/react-query';
 import { ArrowBack,ArrowForward,ImageOutlined,PictureAsPdfOutlined } from '@mui/icons-material';
 import { Alert,Box,Button,ButtonBase,Checkbox,FormControlLabel,IconButton,MenuItem,Stack,TextField,Typography } from '@mui/material';
@@ -55,6 +55,7 @@ import {corners,cornerNames,pattern,rotationActionsRecorded} from '../domain/rot
 
 export function SessionView({id,data,close,refresh,replan,home,editOnOpen=false}:{id:string;data:Overview;close:()=>void;refresh:()=>Promise<unknown>;replan?:(seed:Seed)=>void;home?:()=>void;editOnOpen?:boolean}){
   const saved=useQuery({queryKey:['session',id],queryFn:()=>request<Details>(`vehicle/${data.vehicle.id}/sessions/${id}`)});
+  const arrival=useArrival(saved.isPending);
   if(saved.isPending)return <Loading shape="step" label="Loading visit"/>;
   if(!saved.data)return <Stack gap={2}><Message error={saved.error}/><Button onClick={close}>Back</Button></Stack>;
   const row=saved.data.session;
@@ -66,7 +67,7 @@ export function SessionView({id,data,close,refresh,replan,home,editOnOpen=false}
   const initial=logged?{...row,tasks:row.tasks.map(task=>({...task,
     mode:task.mode??(row.work.taskEvidence[task.procedure.id]==='shop-document'?'professional' as const:'record' as const),
   }))}:row;
-  return <Workspace key={id} data={data} initial={initial} editOnOpen={editingLog} history={data.sessions} entries={data.entries} photos={saved.data.photos} reports={saved.data.reports} close={close} home={home??close} replan={replan} refresh={async()=>{await saved.refetch();await refresh();}}/>;
+  return <Box sx={arrival}><Workspace key={id} data={data} initial={initial} editOnOpen={editingLog} history={data.sessions} entries={data.entries} photos={saved.data.photos} reports={saved.data.reports} close={close} home={home??close} replan={replan} refresh={async()=>{await saved.refetch();await refresh();}}/></Box>;
 }
 /** Dashboard resets the work allows: Honda codes whose items are all done; Toyota's one scheduled reset with its task. */
 const allowedResets=(vehicle:Session['vehicleId'],work:Work)=>vehicle==='crv'?resettable(work.code,work.taskStates):work.taskStates.reset==='done'?['scheduled']:[];
@@ -359,6 +360,8 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
   const openSkip=()=>{setSkipNote(model.work.jobNotes?.[current.procedure.id]??model.work.reasons[current.procedure.id]??'');setDefer(true);};
   const preparing=model.status==='draft'&&(model.work.stage!=='work'||checkingKit);
   const openKit=()=>{setCheckingKit(true);window.scrollTo({top:0});};
+  // Moving straight to a screen (a wheel, a task from the list) crossfades.
+  const jump=(to:number)=>withTransition(()=>goStep(to),'swap');
   const back=()=>withTransition(()=>index?goStep(index-1):openKit(),'back');
   // Prepare's back arrow is Change plan: the draft goes and the planner reopens with its tasks (UI overhaul §4.4).
   const backToPlan=()=>{if(replan)changePlan.mutate();else void pause();};
@@ -367,8 +370,8 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
   const visit=model.tasks.length>1;
   const nextStep=steps[following];
   const nextTitle=nextStep&&(nextStep.procedure.id==='tires'&&nextStep.position!=='Vehicle'?positionLabel(nextStep.position):stepLabel(model,nextStep));
-  useChrome(preparing?{kind:'task',title:'Prepare',subtitle:visitName,back:checkingKit?()=>setCheckingKit(false):backToPlan}
-    :model.status==='draft'&&review?{kind:'task',title:'Review',back:showStep}
+  useChrome(preparing?{kind:'task',title:'Prepare',subtitle:visitName,back:checkingKit?()=>withTransition(()=>setCheckingKit(false),'forward'):backToPlan}
+    :model.status==='draft'&&review?{kind:'task',title:'Review',back:()=>withTransition(showStep,'back')}
     // One name and one count for the whole visit, and the car's state under the name (UI council, Theo 1).
     :(model.status==='draft'||editing&&!review)&&!done?{kind:'focus',title:hoodStop||visit?visitName:jobLabel(current.procedure),
       subtitle:editing?(visit?`Editing job ${jobNumber} of ${model.tasks.length}`:'Editing service'):carStateText(model.vehicleId,current.state)||undefined,
@@ -376,15 +379,17 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
       openSteps:()=>setOutline(true),stepsOpen:outline}
     :done?{kind:'task',title:visitName,subtitle:recordMeta(model),back:close}
     :{kind:'task',title:editing?'Edit service record':'Service record',subtitle:profiles[model.vehicleId].short,
-      back:editing?showStep:close});
+      back:editing?()=>withTransition(showStep,'back'):close});
   if(preparing)return <TicksContext.Provider value={ticks}><Stack gap={1}>
     <ChromeActions>{quitButton}</ChromeActions>
     <PrepareView session={model} data={data} refresh={refresh} resuming={checkingKit} busy={!checkingKit&&(changePlan.isPending||status==='Saving…')}
-      start={()=>{if(checkingKit){setCheckingKit(false);return;}edit(work=>({...work,stage:'work',cursor:0}));void flush();window.scrollTo({top:0});}}/>
+      start={()=>{
+        if(checkingKit){withTransition(()=>setCheckingKit(false),'forward');return;}
+        withTransition(()=>{edit(work=>({...work,stage:'work',cursor:0}));void flush();},'forward',toTop);}}/>
     <Message error={changePlan.error??draft.error}/>
   </Stack></TicksContext.Provider>;
   if(done&&model.status==='finished')return <FinishedVisit fresh={justFinished} data={data} close={close} refresh={refresh} session={model} photos={photos} report={reports[0]}
-    editRecord={startEditing} openRecord={()=>{setDone(false);window.scrollTo({top:0});}}/>;
+    editRecord={()=>withTransition(startEditing)} openRecord={()=>withTransition(()=>setDone(false),'fade',toTop)}/>;
   const recordedTask=recorded&&!review?<RecordedTask key={current.procedure.id} model={model} data={data} current={current} mode={mode} viewOnly={viewOnly}
     editing={editing} photos={photos} flush={flush} refresh={refresh} edit={edit}
     heading={stepHeading} position={`Task ${model.tasks.findIndex(task=>task.procedure.id===current.procedure.id)+1} of ${model.tasks.length}`}/>:null;
@@ -409,7 +414,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
         <Button aria-label={index||editing?'Previous step':undefined} disabled={!index&&editing} onClick={back}><ArrowBack fontSize="small"/>{index||editing?'Back':'Prepare'}</Button>
         {serviceCamera}
         <Button aria-label={confirmation?.label??(!endsJob&&title?`Next: ${title}`:undefined)}
-          onClick={()=>endsJob||!title?advance(confirmation):withTransition(()=>advance(confirmation),'forward')} sx={{fontSize:confirmation?14:16}}>
+          onClick={()=>endsJob?advance(confirmation):withTransition(()=>advance(confirmation),'forward')} sx={{fontSize:confirmation?14:16}}>
           {confirmation?.label??(endsJob||!title?'Review':<>Next<ArrowForward fontSize="small"/></>)}
         </Button>
       </Box>
@@ -435,7 +440,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
     setFinishFailed(!finished);
     // The reason shows at the top of the review; Finish sits at the bottom of a long page (cleanup chunk 1).
     if(!finished)window.scrollTo({top:0,behavior:'smooth'});
-    if(finished){await refresh();setJustFinished(true);setDone(true);window.scrollTo({top:0});}
+    if(finished){await refresh();withTransition(()=>{setJustFinished(true);setDone(true);},'fade',toTop);}
     setFinishing(false);
   };
   // A shared final action can end two jobs. Each still needs its own outcome.
@@ -456,12 +461,10 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
   // In a visit the step's job name leads; the bar carries the count (a single job's title is its name).
   const skipLabel=`Skip ${lowerFirst(jobLabel(current.procedure))}`;
   const jobRow=viewOnly?null:<Stack minHeight={44} direction="row" alignItems="center" gap={2} justifyContent="space-between">
-    <Typography sx={{fontSize:14,lineHeight:1.4,py:1.25,color:visit?'success.main':'text.secondary',fontWeight:visit?650:550,flex:'1 1 50%',minWidth:0}}>
-      {visit?onScreen.map(jobLabel).join(' + '):null}
-    </Typography>
-    {/* Beside the one job it skips, "Skip" says enough; a shared screen names the job. */}
+    {visit?<JobNames key={selectedKey} names={[...onScreen].sort((x,y)=>Number(y.id===current.procedure.id)-Number(x.id===current.procedure.id)).map(jobLabel)}/>:<span/>}
+    {/* Beside the one job it skips, "Skip" says enough; a shared screen names it where there's room, and the question that follows always does. */}
     {!editing&&<Button onClick={openSkip} aria-label={model.work.taskStates[current.procedure.id]==='deferred'?undefined:skipLabel} sx={{flex:'0 1 auto',maxWidth:'50%',minHeight:44,px:0,justifyContent:'flex-end',color:'text.secondary',textDecoration:'underline',textUnderlineOffset:'3px',fontSize:14,fontWeight:550,textAlign:'right',lineHeight:1.25}}>{model.work.taskStates[current.procedure.id]==='deferred'?'Edit deferral'
-      :onScreen.length===1&&visit?'Skip':skipLabel}</Button>}
+      :onScreen.length===1&&visit?'Skip':visit?<><Box component="span" sx={{display:{sm:'none'}}}>Skip</Box><Box component="span" sx={{display:{xs:'none',sm:'inline'}}}>{skipLabel}</Box></>:skipLabel}</Button>}
   </Stack>;
   // Save status speaks only when something is wrong; screen readers still hear "Saved".
   // Offline saves retry by themselves; the owner only hears about it when finishing needs the server.
@@ -474,7 +477,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
     {editing&&<Sheet name="visit-photos" open={gallery} close={()=>setGallery(false)} title="Service photos">
       {photoCount?<PhotoPanel row={model} existing={photos} ready={flush} refresh={refresh} library readOnly/>:<Typography>No photos saved.</Typography>}
     </Sheet>}
-    <Stack gap={1.25} inert={savingEdit||quitting} sx={{maxWidth:!review&&spatial?640:!review&&(tireCorner||component)?850:!review||model.status==='draft'||editing?760:undefined,mx:'auto',pt:review||focusTop&&guidedScreen?0:hoodStop||cornerParts||viewOnly?2:1,...focusTop&&{fontFeatureSettings:'normal'}}}>
+    <Stack gap={1.25} inert={savingEdit||quitting} sx={{maxWidth:!review||model.status==='draft'||editing?760:undefined,mx:'auto',pt:review||focusTop&&guidedScreen?0:hoodStop||cornerParts||viewOnly?2:1,...focusTop&&{fontFeatureSettings:'normal'}}}>
       {!editing&&<Box role="status" aria-live="polite" sx={problem?{color:'warning.main',fontSize:14,fontWeight:600,pt:1}:srOnly}>{status==='Pending'?'Saving…':status==='Conflict'?'Changed on another device':offline&&finishFailed?'Can’t finish offline. Your work is saved on this device.':status}</Box>}
       {model.status==='finished'&&(!editing||review)&&<Stack direction="row" gap={1} flexWrap="wrap">
         <Button onClick={()=>setOutline(true)} variant={editing&&review?'outlined':'text'}>{editing&&review?'Edit steps':review?'View steps':'Steps'}</Button>
@@ -482,7 +485,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
       </Stack>}
       {lockedStep&&!review&&<Typography variant="body2" color="text.secondary">Tire positions are fixed on a completed record.</Typography>}
       <StepSheet open={outline} model={model} steps={steps} currentIndex={index} close={()=>setOutline(false)}
-        pick={index=>{setOutline(false);goStep(index,true);}} review={showReview} editing={editing}/>
+        pick={index=>withTransition(()=>{setOutline(false);goStep(index,true);})} review={()=>withTransition(showReview)} editing={editing}/>
       {editing&&<Message error={reloadEdit.error??saveEdit.error}/>}
       <Message error={(!draft.conflict&&!status.startsWith('Offline')?draft.error:null)??makeReport.error}/>
       {draft.conflict?<Alert severity="warning"><Typography>Choose which version to keep.</Typography>
@@ -491,9 +494,9 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
       {!viewOnly&&(atJobEnd||review)&&
         <JobReview session={model} checks={reviewChecks} check={(key,value)=>setReviewChecks(previous=>({...previous,[key]:value}))} selected={reviewJob} select={id=>{setAtJobEnd(false);setReviewJob(id);}} edit={edit}
           next={onward} atJobEnd={atJobEnd} finishReview={showReview}
-          resume={id=>goStep(resumeJob(steps,model.work,id),true,id)}/>}
+          resume={id=>withTransition(()=>goStep(resumeJob(steps,model.work,id),true,id),'back')}/>}
       {review?<>{!viewOnly?<>
-        <ServiceReview uploads={uploads} session={model} data={data} photos={photos} pick={goStep} edit={edit} flush={flush} refresh={refresh}
+        <ServiceReview uploads={uploads} session={model} data={data} photos={photos} pick={jump} edit={edit} flush={flush} refresh={refresh}
           resetOptions={allowedReset} toggleReset={(id,checked)=>edit(work=>{
             return {...work,resets:[...work.resets.filter(item=>item!==id),...(checked?[id]:[])]};
           })}/>
@@ -562,7 +565,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
       {!guidedScreen&&!cornerParts&&!hoodStop&&jobRow}
       {recordedTask??(spatial?<RotationWorkspace session={model} data={data}/>:
         tireCorner?<TireInspectionWorkspace key={tireCorner} session={model} data={data} corner={tireCorner} result={found} photos={photos}
-          go={corner=>goStep(steps.findIndex(s=>s.step.id===tireStep&&s.position===cornerNames[corner]))} readOnly={viewOnly} editing={editing}
+          go={corner=>jump(steps.findIndex(s=>s.step.id===tireStep&&s.position===cornerNames[corner]))} readOnly={viewOnly} editing={editing}
           update={patch=>edit(work=>{
             const value=work.results[selectedKey]??emptyResult();
             const result={...value,...patch};
@@ -580,7 +583,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
             return value.done&&work.taskStates[item.procedure.id]!=='deferred'?recordStep(model,next,current,steps,work.cursor):next;
           })}/>:
         cornerParts?<WheelCornerWorkspace key={selectedKey} session={model} current={current} parts={cornerParts} steps={steps} photos={photos}
-          readOnly={viewOnly} editing={editing} go={goStep} flush={flush} refresh={refresh} actionBar={viewOnly?undefined:actionBar}
+          readOnly={viewOnly} editing={editing} go={jump} flush={flush} refresh={refresh} actionBar={viewOnly?undefined:actionBar}
           update={({row,component:part},patch)=>edit(work=>{
             const value=work.results[row.key]??emptyResult();
             const result={...value,...patch};
@@ -602,7 +605,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
               })};
           })():undefined}/>:
         component?<WheelAreaWorkspace key={selectedKey} session={model} current={current} steps={steps} component={component}
-          result={found} photos={photos} readOnly={viewOnly} editing={editing} go={goStep}
+          result={found} photos={photos} readOnly={viewOnly} editing={editing} go={jump}
           update={patch=>edit(work=>{
             const value=work.results[selectedKey]??emptyResult();
             const result={...value,...patch};
@@ -612,7 +615,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
             return value.done&&work.taskStates[current.procedure.id]!=='deferred'?recordStep(model,next,current,steps,work.cursor):next;
           })} flush={flush} refresh={refresh}
           actionBar={viewOnly?undefined:actionBar}/>:
-        <GuidedStep key={current.part?`${selectedKey}#${current.part}`:selectedKey} model={model} data={data} current={current} steps={steps} goStep={goStep} found={found} viewOnly={viewOnly} editing={editing}
+        <GuidedStep key={current.part?`${selectedKey}#${current.part}`:selectedKey} model={model} data={data} current={current} steps={steps} goStep={jump} found={found} viewOnly={viewOnly} editing={editing}
           photos={photos} flush={flush} refresh={refresh} heading={stepHeading} validationMessage={validationMessage} changeResult={changeResult}
           chooseCondition={chooseCondition}
           concerning={concerningReading} previous={previous&&previousResult?{date:previous.work.date,result:previousResult}:undefined}
@@ -893,4 +896,18 @@ function RecordedTask({model,data,current,mode,viewOnly,editing,photos,flush,ref
     <PhotoPanel row={model} existing={photos} location={{task:procedure.id,step:servicePhotoStep,position:'Vehicle'}} readOnly={viewOnly||editing} ready={flush} refresh={refresh}/>
     {mode==='professional'&&<PhotoPanel row={model} existing={photos} readOnly={viewOnly||editing} ready={flush} refresh={refresh}/>}
   </Stack>;
+}
+
+/** The jobs a step belongs to, on one line so the step isn't pushed down: when they don't fit a phone, the first by name and the rest a tap away. */
+function JobNames({names}:{names:string[]}){
+  const [open,setOpen]=useState(false);
+  const sx={fontSize:14,lineHeight:1.4,py:1.25,color:'success.main',fontWeight:650,flex:'1 1 50%',minWidth:0} as const;
+  const all=names.join(' + ');
+  // Up to 38 letters fit beside Skip on a 360 px phone.
+  if(names.length<2||all.length<=38)return <Typography sx={sx}>{all}</Typography>;
+  return <>
+    <ButtonBase aria-expanded={open} aria-label={all} onClick={()=>setOpen(!open)} sx={{...sx,display:{xs:'block',sm:'none'},textAlign:'left',borderRadius:1,
+      ...!open&&{overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}}>{open?all:`${names[0]} + ${names.length-1} more`}</ButtonBase>
+    <Typography sx={{...sx,display:{xs:'none',sm:'block'}}}>{all}</Typography>
+  </>;
 }

@@ -125,7 +125,11 @@ test('Camry coolant and inverter: saving the merged raise also saves the inverte
   const {id,run,cursor}=await atRaise('camry',['engine-coolant','inverter'],80100);
   const page=await open('camry',id,'dark');
   await expect(page.getByRole('heading',{level:1,name:run[cursor].step.label})).toBeVisible();
-  await expect(page.getByText('Engine coolant change + Inverter coolant change',{exact:true})).toBeVisible();
+  // Two long names don't fit a phone's line: the first shows, a tap shows both.
+  const jobs=page.getByRole('button',{name:'Engine coolant change + Inverter coolant change',exact:true});
+  await expect(jobs).toHaveText('Engine coolant change + 1 more');
+  await jobs.click();
+  await expect(jobs).toHaveText('Engine coolant change + Inverter coolant change');
   await shot(page,'raise-390-dark');
   await page.getByRole('button',{name:/^Next:/}).click();
   await expect(page.getByRole('heading',{level:1,name:run[cursor+1].step.label})).toBeVisible();

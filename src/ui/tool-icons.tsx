@@ -78,7 +78,7 @@ const icons:Record<string,ReactNode>={
   'Brake caliper piston tool':<><path d="M6 8h7v32H6ZM35 8h7v32h-7Z" fill={soft}/><path d="M13 21h22v6H13Z" fill={amber}/><path d="M18 21v6M23 21v6M28 21v6M24 27v14M18 41h12"/></>,
   'Brake cleaner':<><path d="M13 18c0-4 4-6 4-6h12s4 2 4 6v24a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2Z" fill={red}/><path d="M13 24h20v11H13Z" fill={tile}/><path d="M19 5h8v7h-8Z" fill={soft}/><path d="M32 7h1M37 4h1M37 10h1M42 7h1"/></>,
   'Clear bleed hose and catch bottle':bottleAndHose(straw),'Collection bottle and clear hoses':bottleAndHose(amber),
-  'Dedicated fluid pump and hose':pump,'Fluid pump with hose':pump,
+  'Fluid pump with hose':pump,
   'Drain hose, 8.3 mm inside diameter':drainHose,'Drain hose, 9 mm inside diameter':drainHose,
   'Fluid extractor':turned(<><path d="M17 11h14v24H17Z" fill={tile}/><path d="M17 23h14v12H17Z" fill={straw}/><path d="M13 11h22M24 11V1M18 1h12M17 17h4M17 23h5M17 29h4M20 35h8l-2 5h-4ZM24 40v8"/></>),
   'Hook or wire to hang the caliper':<><path d="M24 4c9 0 9 11 0 11v18c0 11-14 11-14 1" strokeWidth={6.800}/><path d="M24 4c9 0 9 11 0 11v18c0 11-14 11-14 1" stroke={amber} strokeWidth={2.600}/></>,

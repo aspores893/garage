@@ -1223,7 +1223,7 @@ for(const vehicle of ['camry','crv'])for(const axle of ['front','rear'])padJob(v
 
 const diffLift='Level vehicle lift';
 const diffDrive='3/8 in square-drive ratchet';
-const diffPump='Dedicated fluid pump and hose';
+const diffPump='Fluid pump with hose';
 const diffDrainSeal='New differential drain plug washer';
 const diffFillSeal='New differential fill plug washer';
 const diffFluid=['H-DIFF-FLUID-SPEC-1','Honda DPSF-II rear differential fluid'];
