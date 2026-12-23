@@ -2,6 +2,25 @@
 
 Resume here after a new session or context compaction: read `CLAUDE.md`, `docs/PRODUCT-DIRECTION.md`, `docs/PLANNING-CONTRACTS.md`, then this queue.
 
+## Spacing, a photo gallery, and the video opens its line (2026-12-23)
+
+- **Spacing** (owner: the Note and Photos pills, the job header, under the video, "fix the other weird spacing"). Every page and every step of a CR-V and a Camry visit was photographed before and after at 390 px. The header is taller, the Video/Photos switch no longer touches the progress line, blocks in a step are 12 px apart, several jobs' names no longer touch the video or the title, Note and Photos are one shared pair (`NotePhotos`), the "… used" card has the stock under the name and a centered tick, Normal and Signs of trouble have room, the photo count sits on the camera icon, spec tiles are no longer pill-shaped, the visit and Prepare pages have even section gaps, and "Mark … complete" and the choices under it fit in the review dialog.
+- A product name that ends in a number ("Honda Heavy Duty Brake Fluid DOT 3") was shown as a reading of "3"; it now shows as text (`specReading`).
+- The owner says the renders in `docs/ui-mockups/` are old: the running app is the reference for looks.
+- **History > Photos** (owner: "a gallery intelligently mapped to the service history"): each visit with photos, newest first, and in it the photos under the job they were taken in, in step order, with the step and wheel. A finding is marked from the visit's final result. A dashboard photo joins the visit of its day, or stands on its own day. The visit's name opens the visit; a photo opens large, with next and previous. The history search reads photos too. `src/domain/photo-gallery.ts`, `src/ui/visit-gallery.tsx`, `GET /api/vehicle/<car>/gallery`. Tire photos and Wheel parts stay.
+- **Video:** the sound bars move while the video plays and rest when it is paused. The line the video reaches opens by itself and closes when the video moves on; a line the owner opened stays open, and one closed by hand stays closed until the video reaches another.
+- **Prepare** opens again from a visit's first step (the left button). The visit stays started; Prepare's back arrow and "Resume visit" return to the step.
+- Checks: type check, lint (0 errors), 190 fast tests (`tests/photo-gallery.test.ts` is new), copy scan, the guide check, and all 21 integration files (`media` failed once because its new gallery test sent an image as a receipt; the test was fixed and that file rerun). The gallery in the browser at 390 light and 360 dark. The changed step screens again at 390 light, five Camry steps at 360 dark. The journey passed for both cars; deployed, backup `garage-pre-deploy-2026-12-23T070432Z.tar.gz`; production checked read-only (Home and History > Photos for both cars, Plan, the Camry visit's Prepare, Tools, Library; the CR-V's photos in dark).
+- Not seen: the "Under the hood" and whole-wheel screens with their new top gap (neither visit had them), and a real iPhone. At 360 px "Acceptable" fits its button with about 3 px on each side.
+
+## Drawn icons for tools, and in the visit lists (2026-12-23)
+
+- Owner, after three before-and-after pictures: "1 and 2. i wanted the colors". The colored lines in a guide step stay: the owner wants them.
+- **Tools:** `src/ui/tool-icons.tsx` draws all 54 tool names the guides use, in the job icons' style. A tool shows the owner's photo, else its product's photo, else its drawing (Prepare, Inventory > Tools, a step's tools, the tool sheet). A tool the owner adds gets its family's drawing by name, else a wrench. `tests/tool-names.test.ts` fails when a named tool has no drawing.
+- **Job icons** now lead the rows of Visit steps, Review and Log work too, beside the tick. This replaces "Review: no pictures" of 2026-12-22, which was about the photos.
+- Parts and fluids without a photo still show the plain box.
+- Checks: with the section above; released together.
+
 ## Drawn icons for jobs (2026-12-22)
 
 - Owner: "what do you think of all the pictures next to the jobs … maybe we could make SVGs for them instead?", then yes to a side-by-side sample. `src/ui/job-icons.tsx` draws every job either car offers on one 48-unit grid: one line weight, one accent, fluids in their own color (pink Toyota coolant, blue Honda), light and dark. Several checks together and the owner's own work get a clipboard.
@@ -27,7 +46,7 @@ Resume here after a new session or context compaction: read `CLAUDE.md`, `docs/P
 - **Wheel screen:** each part row has a picture (`src/content/part-thumbs.json`); where the part is moved into the opened row. The ball joint has no photo that shows it, so it gets a plain tile, and the Camry's ball joint job picture (an axle) is gone.
 - **Step photos:** frame at most 4:3 tall, no blurred bands; taller photos show whole inside it. Every slide in a gallery still has the same height.
 - **Review:** no pictures; a tick circle, the outcome and "19 to review". **Visit page:** deferred work is under "Still due", not "Checked". The belt photo's caption says which belt is damaged.
-- Not done, for the owner to choose: the next screen's name on the step button, plain checklist rows instead of the five tints. The other two were built, see above.
+- Not done, for the owner to choose: the next screen's name on the step button. (Plain checklist rows instead of the tints: no, the owner wants the colors, 2026-12-23.) The other two were built, see above.
 - Checks: types and lint clean, 180 fast tests, copy scan, `integrate-guided --check`; 21 integration files (`photo-capture` failed once beside the other lane, waiting for a button, and passed 4 of 4 alone); captures at 390 px light and dark and 360 px light without sideways overflow. Not checked on a real iPhone. Journey passed for both cars; deployed, backup `garage-pre-deploy-2026-12-22T210330Z.tar.gz`; production checked read-only (health, Home for both cars, Plan, a part picture).
 
 ## Appearance: pictures, cards and small moments (2026-12-22)

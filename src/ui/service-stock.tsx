@@ -19,12 +19,15 @@ const installation:Partial<Record<SupplyKey,string[]>>={
   'cvt-check-seal':['fill-cvt'],'cvt-drain-washer':['drain-cvt'],'engine-coolant':['fill','fill-to-max'],
 };
 type Props={session:Session;data:Overview;edit:(update:(work:Work)=>Work)=>void;task?:string;step?:string};
-function Product({item}:{item:Entry}){
-  return <Stack direction="row" alignItems="center" gap={1} width="100%">
-    <ProductPhoto row={item} size={38}/>
-    <Typography flex={1} variant="body2" fontWeight={600} sx={{overflowWrap:'anywhere',whiteSpace:'normal'}}>{stockName(item)}</Typography>
-    {/* What's on the shelf, not what was used (cleanup plan chunk 5: "×10" read as ten washers used). */}
-    <Typography variant="body2" color="text.secondary" sx={{whiteSpace:'nowrap'}}>{item.state==='Fluid'?measure(item.unit,item.quantity).quantity+' '+measure(item.unit,item.quantity).unit:item.quantity} in stock</Typography>
+function Product({item,label}:{item:Entry;/** Over the name: "Oil filter used". */label?:string}){
+  return <Stack direction="row" alignItems="center" gap={1.5} width="100%" minWidth={0}>
+    <ProductPhoto row={item} size={44}/>
+    <Box flex={1} minWidth={0}>
+      {label&&<Typography sx={{fontSize:13,color:'text.secondary',lineHeight:1.35}}>{label}</Typography>}
+      <Typography sx={{fontSize:15,fontWeight:600,lineHeight:1.35,overflowWrap:'anywhere',whiteSpace:'normal'}}>{stockName(item)}</Typography>
+      {/* What's on the shelf, not what was used (cleanup plan chunk 5: "×10" read as ten washers used). */}
+      <Typography sx={{fontSize:13,color:'text.secondary',lineHeight:1.35}}>{item.state==='Fluid'?measure(item.unit,item.quantity).quantity+' '+measure(item.unit,item.quantity).unit:item.quantity} in stock</Typography>
+    </Box>
   </Stack>;
 }
 function Picker({rows,task,supply,selected,edit,job}:{rows:Entry[];task:string;supply:SupplyKey;selected?:Usage;edit:Props['edit'];
@@ -38,10 +41,10 @@ function Picker({rows,task,supply,selected,edit,job}:{rows:Entry[];task:string;s
   const pick=(row?:Entry)=>change(row&&{task,key:supply,inventoryId:row.id,name:stockName(row),unit:row.unit,quantity:part&&supply!=='spark-plugs'?1:null});
   const used=measure(selected?.unit??'',selected?.quantity??null);
   const missing=selected&&!rows.some(row=>row.id===selected.inventoryId);
-  return <Stack gap={1} my={1.25}>
+  return <Stack gap={1.25}>
     {rows.length===1&&!missing?<ButtonBase aria-label={label} aria-pressed={!!selected} onClick={()=>pick(selected?undefined:rows[0])}
-      sx={{textAlign:'left',gap:.75,py:.75,px:1,borderRadius:'10px',border:1,borderColor:selected?'primary.main':'divider'}}>
-      <Box flex={1}><Typography variant="caption" color="text.secondary">{label}</Typography><Product item={rows[0]}/></Box>
+      sx={{textAlign:'left',gap:1.5,py:1.25,px:1.5,borderRadius:'14px',border:1,bgcolor:'background.paper',borderColor:selected?'primary.main':'divider'}}>
+      <Product item={rows[0]} label={label}/>
       <TickIcon state={selected?'on':'off'} color={selected?'primary':'action'} sx={{fontSize:28}}/>
     </ButtonBase>:<TextField select fullWidth label={label} value={selected?.inventoryId??''}
       onChange={e=>pick(rows.find(row=>row.id===e.target.value))} sx={{'& .MuiSelect-select':{py:1.25}}}>
@@ -72,7 +75,7 @@ export function ServiceStock({session,data,edit,task,step}:Props){
       return [<Picker key={id+'/'+key} task={id} rows={rows} supply={key} selected={selected} edit={edit} job={shared.has(key)?jobLabel(procedure):undefined}/>];
     });
   });
-  return fields.length?<Box>{fields}</Box>:null;
+  return fields.length?<Stack gap={1.25} my={.5}>{fields}</Stack>:null;
 }
 export function UsedStock({session}:{session:Session}){
   if(!session.work.stockUsed?.length)return null;

@@ -9,7 +9,7 @@ import { z } from 'zod';
 import { db } from '@/server/db';
 import {demoCommand,getWheelDemo,saveWheelDemo,startWheelDemo,wheelDemoEnabled} from '@/server/wheel-demo';
 import {saveSetup} from '@/server/setup';
-import { assignPhotos,photoAssignment,createReport,deleteMedia,deleteToolPhoto,toolPhotos,uploadToolPhoto,saveAndReport,reportSavedService,refreshServiceReport,mediaPatch,priorPhotos,reportOptions,updateMedia,upload,uploadReadingPhoto,viewMedia,viewReport } from '@/server/files';
+import { assignPhotos,photoAssignment,createReport,deleteMedia,deleteToolPhoto,toolPhotos,uploadToolPhoto,saveAndReport,reportSavedService,refreshServiceReport,mediaPatch,priorPhotos,visitPhotos,reportOptions,updateMedia,upload,uploadReadingPhoto,viewMedia,viewReport } from '@/server/files';
 import { readLimited } from '@/server/media';
 import { cacheDocument,deleteDocument,listDocuments,saveDocument,uploadDocumentFile,viewDocument } from '@/server/documents';
 import { csv } from '@/server/csv';
@@ -117,6 +117,7 @@ async function dispatch(request:NextRequest,{params}:Context){
     return json(await receivePurchase(vid,uuid.parse(sub),value.id,value.state),201);
   }
   if(kind==='entries' && method==='DELETE'){await deleteEntry(uuid.parse(sub),vid);return json({ok:true});}
+  if(kind==='gallery' && !mutation)return json(await visitPhotos(vid));
   if(kind==='photos' && !mutation){
     const values=(name:string)=>z.string().max(100).parse(request.nextUrl.searchParams.get(name));
     const offset=z.coerce.number().int().min(0).max(100000).default(0).parse(request.nextUrl.searchParams.get('offset')??undefined);

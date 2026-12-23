@@ -42,7 +42,7 @@ export function JobThumb({vehicle,task,part,size=48,badge}:{vehicle:VehicleId;pa
     {photo?<Box component="img" src={photo} alt="" loading="lazy" onError={()=>setFailed(true)}
       sx={{display:'block',width:'100%',height:'100%',objectFit:'cover',borderRadius:'11px',bgcolor:'action.hover'}}/>
       :part?<Box sx={{width:'100%',height:'100%',borderRadius:'11px',display:'grid',placeItems:'center',bgcolor:'action.hover',color:'text.secondary'}}><ConstructionOutlined sx={{fontSize:22}}/></Box>
-      :<JobIcon vehicle={vehicle} task={task}/>}
+      :<JobIcon vehicle={vehicle} task={task} radius={Math.round(size*.23)}/>}
     {badge&&<Box sx={{position:'absolute',right:-5,bottom:-5,width:21,height:21,borderRadius:'50%',display:'grid',placeItems:'center',border:2,borderColor:'background.paper',
       bgcolor:badge==='due'?'warning.main':'primary.main',color:'background.paper'}}><Mark sx={{fontSize:13,stroke:'currentColor',strokeWidth:1.5}}/></Box>}
   </Box>;

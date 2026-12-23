@@ -471,7 +471,7 @@ function SupplyRow({item,open,jobs,got}:{item:Material;open:()=>void;jobs?:strin
   return <Box sx={{display:'flex',alignItems:'center',pr:'var(--row-end,8px)',...rowLine('calc(var(--row-inset,16px) + 60px)')}}>
     <ButtonBase onClick={open} aria-haspopup="dialog" sx={{flex:1,minWidth:0,textAlign:'left',gap:1.5,minHeight:66,py:1.25,
       pl:'var(--row-inset,16px)',justifyContent:'flex-start'}}>
-      {item.onShelf?<ProductPhoto row={item.onShelf} size={48}/>:<ToolThumb part/>}
+      {item.onShelf?<ProductPhoto row={item.onShelf} size={48}/>:<ToolThumb/>}
       <Box flex={1} minWidth={0} sx={{overflowWrap:'anywhere'}}>
         <Typography sx={{fontWeight:600,lineHeight:1.3}}><BrandTitle brand={brand}>{item.title}</BrandTitle></Typography>
         {secondary&&<Typography variant="body2" color="text.secondary" sx={{mt:.25}}>{secondary}</Typography>}
@@ -616,7 +616,7 @@ function distinctLines(lines:string[]){
 /** Checklist labels inline: "Oil grade, quantity added (qt), drain washer replaced". */
 const inline=(labels:string[])=>labels.map((label,index)=>index?label.replace(/^[A-Z](?![A-Z0-9])/,letter=>letter.toLowerCase()):label).join(', ');
 const prepSub={...subSx,px:{xs:2,sm:0}} as const;
-export function PrepareView({session,data,start,refresh,busy}:{session:Session;data:Overview;start:()=>void;refresh:()=>Promise<unknown>;busy:boolean}){
+export function PrepareView({session,data,start,refresh,busy,resuming=false}:{session:Session;data:Overview;/** Opened again from the visit's first step. */resuming?:boolean;start:()=>void;refresh:()=>Promise<unknown>;busy:boolean}){
   const vid=session.vehicleId;
   const own=useMemo(()=>session.tasks.filter(task=>taskMode(task)!=='professional'),[session.tasks]);
   const shop=session.tasks.filter(task=>taskMode(task)==='professional');
@@ -649,7 +649,7 @@ export function PrepareView({session,data,start,refresh,busy}:{session:Session;d
   // Prepare is the list of what to get out for the whole visit (owner, 2026-12-20): every tool open, grouped the way it
   // sits in the garage, then the parts and supplies the work uses up. Each row keeps its own status; nothing blocks Start.
   // Each heading counts what has been got out.
-  const section=(label:string,items:Material[],counted=true)=>items.length>0&&<Group key={label} title={label} action={counted&&
+  const section=(label:string,items:Material[],counted=true)=>items.length>0&&<Group key={label} title={label} first={label===lead} action={counted&&
     <Typography component="span" sx={{fontSize:15,color:'text.secondary',fontVariantNumeric:'tabular-nums',pr:1.5}}>{items.filter(item=>got.has(item.key)).length} of {items.length}</Typography>}>{items.map(row)}</Group>;
   // What still has to be found or bought leads the page, so it isn't scattered through the groups.
   const lacking=(item:Material)=>!item.optional&&(item.kind==='tool'?item.status==='Missing':supplySummary(item).attention||item.pending>0&&!item.available);
@@ -657,6 +657,7 @@ export function PrepareView({session,data,start,refresh,busy}:{session:Session;d
   const needed=ordered.filter(item=>!item.optional&&!lacking(item));
   const groups=toolGroupNames.map(label=>[label,needed.filter(item=>item.kind==='tool'&&toolGroup(item.title)===label)] as const);
   const used=[...needed.filter(item=>item.kind!=='tool'),...needed.filter(item=>item.kind==='tool'&&toolGroup(item.title)===null)];
+  const lead=absent.length?'Missing':[...groups,['Parts and supplies',used] as const].find(([,items])=>items.length)?.[0];
   const reference=[specTasks.length>0&&'Specs',prep.length>0&&'notes','guides'].filter(Boolean).join(', ');
   return <Box sx={{maxWidth:760,mx:'auto',width:'100%'}}>
     {vid==='crv'&&guidedRotation&&(!data.setup||data.setup.direction==='unknown')&&
@@ -716,7 +717,7 @@ export function PrepareView({session,data,start,refresh,busy}:{session:Session;d
     {practice&&<Sheet name="rotation-practice" open close={()=>setPractice(false)} title="Tire rotation">
       <RotationDemo vehicle={vid} onLeave={()=>setPractice(false)}/>
     </Sheet>}
-    <SlotBar><Button variant="contained" size="large" fullWidth disabled={busy} onClick={start}>{startLabel(session)}</Button></SlotBar>
+    <SlotBar><Button variant="contained" size="large" fullWidth disabled={busy} onClick={start}>{startLabel(session,resuming?'Resume':'Start')}</Button></SlotBar>
     <GuideDialog vehicle={vid} item={guide} close={()=>setGuide(null)}/>
   </Box>;
 }

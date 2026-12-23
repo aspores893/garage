@@ -79,8 +79,12 @@ export const hasJobIcon=(task:string)=>task in icons;
 export function JobIcon({task,vehicle,radius=11}:{task?:string|null;vehicle:VehicleId;radius?:number}){
   // Honda's coolant is blue, Toyota's pink; both cars' records can carry this task.
   const icon=vehicle==='crv'&&task==='engine-coolant'?icons['coolant-drain-fill']:task?icons[task]:undefined;
+  return <DrawnIcon radius={radius}>{icon??clipboard}</DrawnIcon>;
+}
+/** The tile every drawn icon sits on, jobs and tools alike. */
+export function DrawnIcon({radius=11,children}:{radius?:number;children:ReactNode}){
   return <Box component="svg" viewBox="-7 -7 62 62" aria-hidden focusable="false" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round"
     sx={theme=>({display:'block',width:'100%',aspectRatio:'1',borderRadius:`${radius}px`,bgcolor:tile,
       color:'#1f4f86','--icon-tile':'#e3eefb','--icon-soft':'#b9d4f1','--icon-paper':'#f3dd8c',
-      ...theme.applyStyles('dark',{color:'#cfe3fb','--icon-tile':'#243d59','--icon-soft':'#3f6892','--icon-paper':'#8a7430'})})}>{icon??clipboard}</Box>;
+      ...theme.applyStyles('dark',{color:'#cfe3fb','--icon-tile':'#243d59','--icon-soft':'#3f6892','--icon-paper':'#8a7430'})})}>{children}</Box>;
 }

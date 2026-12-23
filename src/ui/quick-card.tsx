@@ -77,6 +77,7 @@ function QuickStep({session,procedure,step,clips}:{session:Session;procedure:Pro
   const [failed,setFailed]=useState(false);
   const [media,setMedia]=useState<'video'|'photos'>();
   const [playing,setPlaying]=useState<string|null>(null);
+  const [moving,setMoving]=useState(false);
   const [videoOpen,setVideoOpen]=useState(false);
   const [show,setShow]=useState<ShowView>();
   const hasVideo=clips.length>0&&!failed;
@@ -86,7 +87,9 @@ function QuickStep({session,procedure,step,clips}:{session:Session;procedure:Pro
   const chapters=hasVideo?clipChapters(clips,lines):[];
   const labelOf=(line:(typeof checklist)[number])=>typeof line==='string'?line:line.label;
   const times=mode==='video'&&chapters.length?checklist.map(line=>{const chapter=chapters.find(row=>row.title===labelOf(line));return chapter?clock(chapter.at):undefined;}):undefined;
-  const playingLine=mode==='video'&&videoOpen&&playing?checklist.findIndex(line=>labelOf(line)===playing):-1;
+  // The line the video has reached stays open while Photos is shown; only the video's own view marks it.
+  const reachedLine=videoOpen&&playing?checklist.findIndex(line=>labelOf(line)===playing):-1;
+  const playingLine=mode==='video'?reachedLine:-1;
   const photos=stepGallery(session.vehicleId,procedure.id,step,guide).count;
   const lowOilLife=session.work.oilLife!==null&&session.work.oilLife<=15;
   const stop=guide.stop&&!(lowOilLife&&/^Oil life above 15%/.test(guide.stop))?guide.stop:null;
@@ -101,11 +104,11 @@ function QuickStep({session,procedure,step,clips}:{session:Session;procedure:Pro
   return <Stack gap={1.5} sx={{pb:1}}>
     {hasVideo&&photos>0&&<MediaSwitch value={mode} set={setMedia} photos={photos}/>}
     <Box sx={{position:'relative',mx:-2,overflow:'hidden'}}>
-      {hasVideo&&<VideoStage clips={clips} lines={lines} request={show} onChapter={setPlaying} onOpen={setVideoOpen} failed={()=>setFailed(true)} hidden={mode!=='video'}/>}
+      {hasVideo&&<VideoStage clips={clips} lines={lines} request={show} onChapter={setPlaying} onMoving={setMoving} onOpen={setVideoOpen} failed={()=>setFailed(true)} hidden={mode!=='video'}/>}
       {!(mode==='video'&&hasVideo)&&<Box sx={{px:2}}><MaintenanceImages vehicle={session.vehicleId} taskId={procedure.id} step={step} guide={guide} variant="step" show={show}/></Box>}
     </Box>
     {stop&&<Caution text={stop}/>}
     {rest.length>0&&<Box sx={{display:'grid',gridTemplateColumns:'repeat(auto-fill, minmax(150px, 1fr))',gap:1}}>{rest.map(spec=><SpecReading key={spec.text} text={spec.text}/>)}</Box>}
-    {checklist.length>0&&<StepChecklist items={checklist} onShow={showLine} times={times} playing={playingLine} storageKey={`checklist:${session.id}:${procedure.id}:${step.id}:quick`}/>}
+    {checklist.length>0&&<StepChecklist items={checklist} onShow={showLine} times={times} playing={playingLine} moving={moving} follow={reachedLine} storageKey={`checklist:${session.id}:${procedure.id}:${step.id}:quick`}/>}
   </Stack>;
 }

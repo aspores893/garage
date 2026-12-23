@@ -5,7 +5,7 @@ import {PressureTarget} from './pressure-target';
 // condition rows. A surface left unselected stays "not inspected"; How to check holds the method and the reference photos.
 import { useRef,useState,type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { EditNoteOutlined,OndemandVideoOutlined,PhotoCameraOutlined } from '@mui/icons-material';
+import { OndemandVideoOutlined } from '@mui/icons-material';
 import { Box,Button,Link,Stack,TextField,Typography } from '@mui/material';
 import { wheelGuide } from '../content/wheels';
 import references from '../content/wheel-photo-assets.json';
@@ -13,7 +13,7 @@ import { conditions, resultKey, type Photo, type Result, type Session } from '..
 import { cornerNames, corners, type Corner } from '../domain/rotation';
 import { blankCoverage, missingTireChecks, tireInstance, tireStep, tireSurfaces, tireTarget, treadZones, type TireCoverage } from '../domain/tire-inspection';
 import { request,type Overview } from './api';
-import { ChoiceChips,FieldLabel,LinkRow,ReadingField,SurfaceFinding } from './common';
+import { ChoiceChips,FieldLabel,LinkRow,NotePhotos,ReadingField,SurfaceFinding } from './common';
 import { PhotoPanel,StepCamera,usePhotoUploads } from './photos';
 import { Sheet } from './sheet';
 import { Caution } from './step-aids';
@@ -30,7 +30,6 @@ const comparisons={
   cords:{title:'Exposed cords',id:'PR0007',caption:'Don’t drive on a tire with exposed cords. Trailer tire shown.'},
 } as const;
 type Example=keyof typeof comparisons;
-const chipSx={minHeight:44,px:1.75,pl:1.5,borderRadius:'22px',border:1,borderColor:'divider',bgcolor:'background.paper',color:'text.primary',fontSize:15,fontWeight:600} as const;
 
 function ReferencePhoto({id,alt}:{id:ReferenceId;alt:string}){
   const item=references[id];
@@ -171,16 +170,11 @@ export function TireInspectionWorkspace({session,data,corner,result,photos,go,re
             value={surface[part]} set={value=>update({tireCoverage:{...surface,[part]:value}})}/>
         </Box>)}
         <LinkRow title="How to check" thumb={references.PR0009.path} onClick={()=>setHowOpen(true)}/>
-        <Stack direction="row" gap={1} alignItems="center" sx={{mt:1}}>
-          <Button aria-expanded={showNotes} onClick={()=>setShowNotes(!showNotes)} startIcon={<EditNoteOutlined/>} sx={chipSx}>{result.notes?'Notes':'Note'}</Button>
-          <Button aria-expanded={showPhotos} onClick={()=>showPhotos?setShowPhotos(false):openPhotos()} startIcon={<PhotoCameraOutlined/>} sx={chipSx}>
-            Photos{stepPhotos>0&&<Box component="span" sx={{ml:.75,color:'text.secondary',fontVariantNumeric:'tabular-nums'}}>{stepPhotos}</Box>}
-          </Button>
-          <Box flex={1}/>
-        </Stack>
+        <Box mt={2}><NotePhotos noted={!!result.notes} notesOpen={showNotes} toggleNotes={()=>setShowNotes(!showNotes)}
+          photos={stepPhotos} photosOpen={showPhotos} togglePhotos={()=>showPhotos?setShowPhotos(false):openPhotos()}/></Box>
         {showNotes&&<TextField label="Notes" multiline minRows={2} value={result.notes} disabled={readOnly} onChange={e=>update({notes:e.target.value})}
           slotProps={{htmlInput:{maxLength:5000}}} sx={{mt:1.25}}/>}
-        <Box ref={photoPanel} sx={{mt:1.25}}>{showPhotos&&<PhotoPanel key={corner} row={session} existing={photos} readOnly={readOnly||editing} ready={flush} refresh={refresh}
+        <Box ref={photoPanel} sx={showPhotos?{mt:1.5}:undefined}>{showPhotos&&<PhotoPanel key={corner} row={session} existing={photos} readOnly={readOnly||editing} ready={flush} refresh={refresh}
           location={location} uploads={uploads}/>}</Box>
       </Box>
     </Box>

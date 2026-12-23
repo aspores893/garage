@@ -108,11 +108,13 @@ export function StepCamera({label,count,onFiles,overPhoto=false}:{label:string;c
       ...(overPhoto?{bgcolor:'rgba(0,0,0,.62)',color:'#fff','&:hover':{bgcolor:'rgba(0,0,0,.78)'}}
         :{bgcolor:'background.paper',color:'text.primary'}),
       '&:has(input:focus-visible)':{outline:'2px solid',outlineColor:'primary.main',outlineOffset:2}}}>
-    <PhotoCameraOutlined/>
+    {/* The count sits on the icon's corner, whatever the button's width (the step bar's is wide). */}
+    <Box component="span" sx={{position:'relative',display:'flex'}}><PhotoCameraOutlined/>
+      {count>0&&<Box component="span" aria-hidden sx={{position:'absolute',bottom:12,left:14,minWidth:19,height:19,px:.5,borderRadius:10,
+        display:'grid',placeItems:'center',bgcolor:'var(--count-bg, var(--mui-palette-primary-main))',color:'var(--count-text, var(--mui-palette-primary-contrastText))',fontSize:12,lineHeight:1,fontWeight:700,
+        fontVariantNumeric:'tabular-nums',pointerEvents:'none'}}>{count}</Box>}
+    </Box>
     {count>0&&<>
-      <Box component="span" aria-hidden sx={{position:'absolute',top:3,right:1,minWidth:20,height:20,px:.4,borderRadius:10,
-        display:'grid',placeItems:'center',bgcolor:'primary.main',color:'primary.contrastText',fontSize:12,fontWeight:700,
-        fontVariantNumeric:'tabular-nums',pointerEvents:'none'}}>{count}</Box>
       <Box component="span" id={countId} sx={srOnly}>{count} saved {count===1?'photo':'photos'}</Box>
     </>}
     <CaptureInput label={label} describedBy={count>0?countId:undefined} onFiles={onFiles}/>
@@ -491,13 +493,13 @@ export function TirePhotoHistory({sessions,refresh,open}:{
   const instance=identities.has(selected)?selected:identities.keys().next().value;
   const tire=instance?identities.get(instance):undefined;
   if(!tire)return <Empty icon={<PhotoLibraryOutlined/>} title="No tire photos yet"/>;
-  return <Stack gap={1.5}>
+  return <Stack gap={2} pt={1}>
     <TextField select label="Tire last recorded at" value={instance} onChange={e=>setSelected(e.target.value)}>
       {[...identities].map(([id,{row,position}])=><MenuItem key={id} value={id}>{position}, {row.work.date}</MenuItem>)}
     </TextField>
     <PhotoPanel key={instance} row={tire.row} existing={[]} location={{task:'tires',step:tireStep,position:tire.position,instance}}
       ready={async()=>true} refresh={refresh} readOnly/>
-    <Button onClick={()=>open(tire.row)} sx={{alignSelf:'start'}}>Open last inspection</Button>
+    <Button onClick={()=>open(tire.row)} sx={{alignSelf:'start',px:0}}>Open last inspection</Button>
   </Stack>;
 }
 

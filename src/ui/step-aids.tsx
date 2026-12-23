@@ -2,8 +2,8 @@
 // In-step aids for guided work: a tickable checklist of the step's actions and a countdown for researched waits.
 // Both are kept on this device only (localStorage). A ticked item is never recorded as a result and never blocks
 // moving on; the step itself is still saved with Save and next.
-import { createContext,useCallback,useContext,useEffect,useMemo,useRef,useState,useSyncExternalStore,type ReactNode } from 'react';
-import { ExpandMore,GraphicEqRounded,TimerOutlined,WarningAmberRounded } from '@mui/icons-material';
+import { createContext,useCallback,useContext,useEffect,useMemo,useRef,useState,useSyncExternalStore,type CSSProperties,type ReactNode } from 'react';
+import { ExpandMore,TimerOutlined,WarningAmberRounded } from '@mui/icons-material';
 import { Box,Button,ButtonBase,Collapse,Stack,Typography,useMediaQuery } from '@mui/material';
 import { srOnly } from './theme';
 import { TickIcon } from './tick';
@@ -85,10 +85,22 @@ function LineSpecs({specs,label}:{specs:string[];label:string}){
   </Stack>;
 }
 
+/** Sound bars on the line whose chapter is showing: they move while the video plays and rest while it's paused. */
+function PlayingBars({moving}:{moving:boolean}){
+  return <Box component="svg" role="img" aria-label={moving?'Playing':'Paused'} viewBox="0 0 18 18" sx={{width:18,height:18,flex:'none',fill:'currentColor',
+    '& rect':{transformOrigin:'9px 9px',transform:'scaleY(var(--rest))'},
+    '@keyframes playing-bar':{'0%,100%':{transform:'scaleY(.25)'},'50%':{transform:'scaleY(1)'}},
+    ...moving&&{'@media (prefers-reduced-motion: no-preference)':{'& rect':{animation:'playing-bar var(--beat) ease-in-out var(--from) infinite'}}}}}>
+    {[[.35,.9,-.2],[.7,.7,-.5],[1,1.05,-.35],[.6,.8,-.1],[.35,.95,-.6]].map(([rest,beat,from],index)=><rect key={index} x={1+index*3.4} y={2} width={2.2} height={14} rx={1.1}
+      style={{'--rest':rest,'--beat':beat+'s','--from':from+'s'} as CSSProperties}/>)}
+  </Box>;
+}
+
 /** `slot` puts extra content (a countdown) under one line's detail, so it shows where that line is read. */
-export function StepChecklist({items,storageKey,onShow,slot,times,playing}:{items:ChecklistItem[];storageKey:string;onShow?:(index:number)=>void;slot?:{index:number;node:ReactNode};
+export function StepChecklist({items,storageKey,onShow,slot,times,playing,moving=false,follow=-1}:{items:ChecklistItem[];storageKey:string;onShow?:(index:number)=>void;slot?:{index:number;node:ReactNode};
   /** Each line's chapter time ("0:32"), when the screen has a video. */times?:(string|undefined)[];
-  /** The line whose chapter is on screen in the video. */playing?:number}){
+  /** The line whose chapter is on screen in the video. */playing?:number;/** The video is playing, not paused. */moving?:boolean;
+  /** The line the open video has reached: it opens by itself and closes when the video moves on (owner, 2026-12-23). */follow?:number}){
   const visit=useContext(TicksContext);
   const [local,saveLocal]=useStored<boolean[]>(storageKey,none);
   // Ticks saved with the visit win; ticks made on this device before they were saved with it still show.
@@ -105,6 +117,10 @@ export function StepChecklist({items,storageKey,onShow,slot,times,playing}:{item
   const whereKey=where.join(',');
   const opened=useMemo(()=>whereKey?whereKey.split(',').map(Number):[],[whereKey]);
   const [open,saveOpen]=useStored<number[]>(storageKey+':open',opened);
+  // Closing the line the video opened keeps it closed until the video reaches another line.
+  const [reached,setReached]=useState(follow);
+  const [dismissed,setDismissed]=useState(false);
+  if(reached!==follow){setReached(follow);setDismissed(false);}
   const reduced=useMediaQuery('(prefers-reduced-motion: reduce)');
   const toggle=(index:number)=>{
     const next=items.map((_,i)=>i===index?!done[i]:!!done[i]);
@@ -114,7 +130,7 @@ export function StepChecklist({items,storageKey,onShow,slot,times,playing}:{item
   return <Box component="ul" sx={{m:0,p:0,listStyle:'none',display:'grid',gap:.5}}>
     {rows.map((row,index)=>{
       const {label,detail}=row,lines='items' in row?row.items:undefined,stop='stop' in row?row.stop:undefined,specs='specs' in row?row.specs??[]:[];
-      const ticked=!!done[index],expanded=open.includes(index),id=`${storageKey}:${index}`;
+      const ticked=!!done[index],expanded=open.includes(index)||follow===index&&!dismissed,id=`${storageKey}:${index}`;
       const expandable=!!(detail||lines?.length||stop||slot?.index===index);
       const now=playing===index,time=times?.[index];
       const [light,dark]=tones[index%tones.length];
@@ -125,8 +141,8 @@ export function StepChecklist({items,storageKey,onShow,slot,times,playing}:{item
             sx={{flex:'0 0 auto',minWidth:44,minHeight:51}}>{box(ticked)}</ButtonBase>
           <ButtonBase aria-label={label} aria-expanded={expandable?expanded:undefined} aria-controls={expandable?id:undefined} onClick={()=>{
             if(expandable){
-              const visible=expanded?open.filter(i=>i!==index):[...open,index];
-              saveOpen(visible);
+              saveOpen(expanded?open.filter(i=>i!==index):[...open,index]);
+              if(follow===index)setDismissed(expanded);
             }
             if(!expanded||!expandable)onShow?.(index);
           }}
@@ -135,7 +151,7 @@ export function StepChecklist({items,storageKey,onShow,slot,times,playing}:{item
             <Stack direction="row" alignItems="center" gap={1} sx={{flex:'none'}}>
               <LineSpecs specs={specs} label={label}/>
               {time?<Box component="span" sx={{display:'flex',alignItems:'center',gap:.5,fontSize:13,'@media(max-width:380px)':{fontSize:12},fontWeight:550,fontVariantNumeric:'tabular-nums',
-                color:now?'primary.main':'text.secondary'}}>{now&&<GraphicEqRounded aria-label="Playing" sx={{fontSize:18}}/>}{time}</Box>
+                color:now?'primary.main':'text.secondary'}}>{now&&<PlayingBars moving={moving}/>}{time}</Box>
                 :expandable&&<ExpandMore aria-hidden sx={{color:'text.secondary',transform:expanded?'rotate(180deg)':'none',transition:'transform .15s'}}/>}
             </Stack>
           </ButtonBase>

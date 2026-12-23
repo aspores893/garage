@@ -26,6 +26,12 @@ export async function priorPhotos(vid:VehicleId,task:string,step:string,position
     .orderBy(desc(sql`${media.data}->>'date'`),sql`${media.data}->'evidence'->>'attachedAt' desc nulls last`,desc(media.id)).offset(offset).limit(limit);
   return rows.map(row=>row.data);
 }
+/** Every photo of the car's visits, for the gallery in History. */
+export async function visitPhotos(vid:VehicleId){
+  const rows=await db().select({data:media.data}).from(media).innerJoin(sessions,eq(media.sessionId,sessions.id))
+    .where(and(eq(media.vehicleId,vid),sql`${media.data}->>'kind'='photo'`,sql`${sessions.work}->>'removedAt' is null`));
+  return rows.map(row=>row.data);
+}
 // Both direct capture and later assignment resolve against the visit's own saved parts and positions.
 async function photoContext(tx:Transaction,current:Session,fields:z.infer<typeof photoLocation>,assignment:boolean){
   const {id:sessionId,vehicleId:vid}=current;

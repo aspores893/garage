@@ -4,7 +4,7 @@ import { BrandTitle,brandOf,modelRest,ProductLine } from './brand';
 import {useRef,useState,type ReactNode} from 'react';
 import {useMutation} from '@tanstack/react-query';
 import {Box,Button,ButtonBase,LinearProgress,ListSubheader,MenuItem,Stack,Typography} from '@mui/material';
-import {BuildOutlined,Inventory2Outlined,PhotoCameraOutlined,WaterDropOutlined} from '@mui/icons-material';
+import {Inventory2Outlined,PhotoCameraOutlined,WaterDropOutlined} from '@mui/icons-material';
 import type {Entry,VehicleId} from '../domain/model';
 import {canShareStock} from '../domain/rockauto';
 import {measure,productLine,remaining,sharedStock,stockPhotoUrl,stockType} from '../domain/stock';
@@ -13,6 +13,7 @@ import {request,type Overview} from './api';
 import {Confirm,Empty,Message} from './common';
 import {Sheet,SheetActions} from './sheet';
 import {Group,rowLine} from './group';
+import {ToolIcon} from './tool-icons';
 
 /** An inventory item's car: one car, both cars (fluids, supplies, tools) or not set yet (an imported order line). */
 export type StockCar=VehicleId|'shared'|'unassigned';
@@ -37,11 +38,11 @@ export function typeOptions(car:StockCar,current:Entry){
 export const typeValue=(row:Entry):StockTypeValue=>row.stockFitment?.key??(row.state in genericTypes?row.state as keyof typeof genericTypes:'Part');
 
 export function ProductPhoto({row,size=54}:{row:Entry;size?:number}){
-  const Icon=row.state==='Fluid'?WaterDropOutlined:row.state==='Tool'?BuildOutlined:Inventory2Outlined;
+  const Icon=row.state==='Fluid'?WaterDropOutlined:Inventory2Outlined;
   const sx={width:size,height:size,flexShrink:0,borderRadius:'8px'};
   const photo=stockPhotoUrl(row);
   return photo?<Box component="img" src={photo} loading="lazy" alt=""
-    sx={{...sx,objectFit:'contain',bgcolor:'white',p:.4}}/>:<Box sx={{...sx,display:'grid',placeItems:'center',bgcolor:'action.hover',color:'text.secondary'}}><Icon/></Box>;
+    sx={{...sx,objectFit:'contain',bgcolor:'white',p:.4}}/>:row.state==='Tool'?<Box aria-hidden sx={sx}><ToolIcon name={row.product?.serves?.[0]??row.title} radius={8}/></Box>:<Box sx={{...sx,display:'grid',placeItems:'center',bgcolor:'action.hover',color:'text.secondary'}}><Icon/></Box>;
 }
 function Quantity({row}:{row:Entry}){
   const percent=remaining(row);

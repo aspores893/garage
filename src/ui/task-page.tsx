@@ -40,7 +40,7 @@ export function useBottomBar(bar:ReactNode|null){
 
 /** A page's action bar, rendered into the bottom slot. Usable below early returns because it is a component. */
 export function SlotBar({children,joined=false}:{children:ReactNode;joined?:boolean}){
-  useBottomBar(<Box sx={{borderTop:1,borderColor:'divider',px:2,pt:joined?1:1.5,pb:joined?1.25:1.5}}>
+  useBottomBar(<Box sx={{borderTop:1,borderColor:'divider',px:2,pt:joined?1.25:1.5,pb:1.5}}>
     <Box sx={{maxWidth:760,mx:'auto'}}>{children}</Box></Box>);
   return null;
 }

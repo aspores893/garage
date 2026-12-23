@@ -72,7 +72,7 @@ export function CornerStrip({active,onPick,states,disabledCorners}:{active?:Corn
   states:Partial<Record<Corner,{text:string;tone:CornerTone}>>;disabledCorners?:Corner[]}){
   const place:Record<Corner,{gridColumn:number;gridRow:number}>={LF:{gridColumn:1,gridRow:1},RF:{gridColumn:3,gridRow:1},LR:{gridColumn:1,gridRow:2},RR:{gridColumn:3,gridRow:2}};
   const color={ok:'primary.main',warn:'warning.main',error:'error.main',muted:'text.secondary'} as const;
-  return <Box role="group" aria-label="Wheel positions" sx={{display:'grid',gridTemplateColumns:'1fr 64px 1fr',gridTemplateRows:'48px 48px',gap:'6px',pt:1.5}}>
+  return <Box role="group" aria-label="Wheel positions" sx={{display:'grid',gridTemplateColumns:'1fr 64px 1fr',gridTemplateRows:'48px 48px',gap:'6px'}}>
     <Box aria-hidden sx={theme=>({gridColumn:2,gridRow:'1 / 3',border:'1.5px solid',...soft('fieldLine','borderColor')(theme),
       borderRadius:'22px 22px 14px 14px',display:'flex',justifyContent:'center',pt:.75})}>
       <Typography component="span" sx={{fontSize:10,fontWeight:700,letterSpacing:'.08em',color:'text.secondary'}}>FRONT</Typography>

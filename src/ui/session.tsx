@@ -28,6 +28,7 @@ import { useUndo } from './snackbar';
 import { useNeeds } from './needs';
 import { Loading } from './loading';
 import { TickIcon } from './tick';
+import { JobThumb } from './group';
 import { Disclosure,Message,NumberField,Panel } from './common';
 import { ChromeActions,SlotBar,useChrome } from './task-page';
 import { soft,srOnly } from './theme';
@@ -118,6 +119,8 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
   const [reviewJob,setReviewJob]=useState<string|null>(null);
   const [reviewChecks,setReviewChecks]=useState<Record<string,boolean>>({});
   const [outline,setOutline]=useState(false);
+  // Prepare opened again from the visit's first step (owner, 2026-12-23): only shown, so the visit stays started.
+  const [checkingKit,setCheckingKit]=useState(false);
   const [defer,setDefer]=useState(false);
   const [skipNote,setSkipNote]=useState('');
   const [validationMessage,setValidationMessage]=useState('');
@@ -145,7 +148,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
   const endsJob=ending.length>0;
   // Scroll is local to this device. The service cursor and a paused job's step travel with the draft.
   useEffect(()=>{
-    if(review||model.status!=='draft'||model.work.stage!=='work')return;
+    if(review||checkingKit||model.status!=='draft'||model.work.stage!=='work')return;
     const key=`garage-scroll:${model.id}:${index}`;
     let top=0;
     try{top=Number(localStorage.getItem(key))||0;}catch{}
@@ -153,7 +156,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
     const remember=()=>{try{localStorage.setItem(key,String(window.scrollY));}catch{}};
     window.addEventListener('scroll',remember,{passive:true});
     return ()=>{cancelAnimationFrame(restore);window.removeEventListener('scroll',remember);};
-  },[index,review,model.id,model.status,model.work.stage]);
+  },[index,review,checkingKit,model.id,model.status,model.work.stage]);
   const destination=endsJob||following<0?index:following;
   function afterStep(){
     if(endsJob){setAtJobEnd(true);setReviewJob(ending[0].id);}
@@ -354,7 +357,9 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
   const quitButton=<Button color="inherit" disabled={quitting||finishing||changePlan.isPending||stepUploads>0||uploads.pending.length>0} onClick={saveAndQuit}
     sx={{minHeight:48,minWidth:0,px:1.5,fontSize:15,fontWeight:560,whiteSpace:'nowrap'}}>{quitting?'Saving…':'Save and quit'}</Button>;
   const openSkip=()=>{setSkipNote(model.work.jobNotes?.[current.procedure.id]??model.work.reasons[current.procedure.id]??'');setDefer(true);};
-  const preparing=model.status==='draft'&&model.work.stage!=='work';
+  const preparing=model.status==='draft'&&(model.work.stage!=='work'||checkingKit);
+  const openKit=()=>{setCheckingKit(true);window.scrollTo({top:0});};
+  const back=()=>withTransition(()=>index?goStep(index-1):openKit(),'back');
   // Prepare's back arrow is Change plan: the draft goes and the planner reopens with its tasks (UI overhaul §4.4).
   const backToPlan=()=>{if(replan)changePlan.mutate();else void pause();};
   const jobOrder=[...new Set(steps.flatMap(screenJobs).map(job=>job.id))];
@@ -362,7 +367,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
   const visit=model.tasks.length>1;
   const nextStep=steps[following];
   const nextTitle=nextStep&&(nextStep.procedure.id==='tires'&&nextStep.position!=='Vehicle'?positionLabel(nextStep.position):stepLabel(model,nextStep));
-  useChrome(preparing?{kind:'task',title:'Prepare',subtitle:visitName,back:backToPlan}
+  useChrome(preparing?{kind:'task',title:'Prepare',subtitle:visitName,back:checkingKit?()=>setCheckingKit(false):backToPlan}
     :model.status==='draft'&&review?{kind:'task',title:'Review',back:showStep}
     // One name and one count for the whole visit, and the car's state under the name (UI council, Theo 1).
     :(model.status==='draft'||editing&&!review)&&!done?{kind:'focus',title:hoodStop||visit?visitName:jobLabel(current.procedure),
@@ -372,10 +377,10 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
     :done?{kind:'task',title:visitName,subtitle:recordMeta(model),back:close}
     :{kind:'task',title:editing?'Edit service record':'Service record',subtitle:profiles[model.vehicleId].short,
       back:editing?showStep:close});
-  if(model.status==='draft'&&model.work.stage!=='work')return <TicksContext.Provider value={ticks}><Stack gap={1}>
+  if(preparing)return <TicksContext.Provider value={ticks}><Stack gap={1}>
     <ChromeActions>{quitButton}</ChromeActions>
-    <PrepareView session={model} data={data} refresh={refresh} busy={changePlan.isPending||status==='Saving…'}
-      start={()=>{edit(work=>({...work,stage:'work',cursor:0}));void flush();window.scrollTo({top:0});}}/>
+    <PrepareView session={model} data={data} refresh={refresh} resuming={checkingKit} busy={!checkingKit&&(changePlan.isPending||status==='Saving…')}
+      start={()=>{if(checkingKit){setCheckingKit(false);return;}edit(work=>({...work,stage:'work',cursor:0}));void flush();window.scrollTo({top:0});}}/>
     <Message error={changePlan.error??draft.error}/>
   </Stack></TicksContext.Provider>;
   if(done&&model.status==='finished')return <FinishedVisit fresh={justFinished} data={data} close={close} refresh={refresh} session={model} photos={photos} report={reports[0]}
@@ -394,14 +399,14 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
     const title=model.status==='finished'?(index===steps.length-1?undefined:stepLabel(model,steps[index+1])):nextTitle;
     if(model.status==='draft'||editing)return <SlotBar joined>
       <UploadErrors uploads={uploads}/>
-      {above&&<Box sx={{mb:1}}>{above}</Box>}
+      {above&&<Box sx={{mt:-.75,mb:1.5}}>{above}</Box>}
       <Box sx={theme=>({display:'grid',gridTemplateColumns:'1fr clamp(68px,22%,88px) 1fr',borderRadius:'14px',overflow:'hidden',
-        bgcolor:'primary.main',color:'#fff',...theme.applyStyles('dark',{bgcolor:'#204f86'}),
+        bgcolor:'primary.main',color:'#fff','--count-bg':'#fff','--count-text':'#1b4a80',...theme.applyStyles('dark',{bgcolor:'#204f86'}),
         '& > .MuiButton-root':{borderRadius:0,color:'inherit',minHeight:56,minWidth:0,lineHeight:1.2,px:1,gap:1.25,fontWeight:720},
         '& > .MuiButton-root:first-child':{fontWeight:510},
         '&& > .Mui-disabled':{opacity:.45,color:'inherit'},'& > .MuiIconButton-root':{width:'100%',height:'100%',borderRadius:0,border:0,color:'inherit',bgcolor:'transparent',
           '&::before,&::after':{content:'""',position:'absolute',height:28,width:'1px',bgcolor:'rgba(255,255,255,.28)'},'&::before':{left:0},'&::after':{right:0}}})}>
-        <Button aria-label="Previous step" disabled={!index} onClick={()=>withTransition(()=>goStep(index-1),'back')}><ArrowBack fontSize="small"/>Back</Button>
+        <Button aria-label={index||editing?'Previous step':undefined} disabled={!index&&editing} onClick={back}><ArrowBack fontSize="small"/>{index||editing?'Back':'Prepare'}</Button>
         {serviceCamera}
         <Button aria-label={confirmation?.label??(!endsJob&&title?`Next: ${title}`:undefined)}
           onClick={()=>endsJob||!title?advance(confirmation):withTransition(()=>advance(confirmation),'forward')} sx={{fontSize:confirmation?14:16}}>
@@ -450,8 +455,8 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
   const guidedScreen=!recorded&&!spatial&&!tireCorner&&!cornerParts&&!component&&!hoodStop;
   // In a visit the step's job name leads; the bar carries the count (a single job's title is its name).
   const skipLabel=`Skip ${lowerFirst(jobLabel(current.procedure))}`;
-  const jobRow=viewOnly?null:<Stack minHeight={44} direction="row" alignItems="center" gap={1} justifyContent="space-between">
-    <Typography sx={{fontSize:14,color:visit?'success.main':'text.secondary',fontWeight:visit?650:550,flex:'1 1 50%',minWidth:0}}>
+  const jobRow=viewOnly?null:<Stack minHeight={44} direction="row" alignItems="center" gap={2} justifyContent="space-between">
+    <Typography sx={{fontSize:14,lineHeight:1.4,py:1.25,color:visit?'success.main':'text.secondary',fontWeight:visit?650:550,flex:'1 1 50%',minWidth:0}}>
       {visit?onScreen.map(jobLabel).join(' + '):null}
     </Typography>
     {/* Beside the one job it skips, "Skip" says enough; a shared screen names the job. */}
@@ -469,7 +474,7 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
     {editing&&<Sheet name="visit-photos" open={gallery} close={()=>setGallery(false)} title="Service photos">
       {photoCount?<PhotoPanel row={model} existing={photos} ready={flush} refresh={refresh} library readOnly/>:<Typography>No photos saved.</Typography>}
     </Sheet>}
-    <Stack gap={1.25} inert={savingEdit||quitting} sx={{maxWidth:!review&&spatial?640:!review&&(tireCorner||component)?850:!review||model.status==='draft'||editing?760:undefined,mx:'auto',pt:focusTop||review?0:2,...focusTop&&{fontFeatureSettings:'normal'}}}>
+    <Stack gap={1.25} inert={savingEdit||quitting} sx={{maxWidth:!review&&spatial?640:!review&&(tireCorner||component)?850:!review||model.status==='draft'||editing?760:undefined,mx:'auto',pt:review||focusTop&&guidedScreen?0:hoodStop||cornerParts||viewOnly?2:1,...focusTop&&{fontFeatureSettings:'normal'}}}>
       {!editing&&<Box role="status" aria-live="polite" sx={problem?{color:'warning.main',fontSize:14,fontWeight:600,pt:1}:srOnly}>{status==='Pending'?'Saving…':status==='Conflict'?'Changed on another device':offline&&finishFailed?'Can’t finish offline. Your work is saved on this device.':status}</Box>}
       {model.status==='finished'&&(!editing||review)&&<Stack direction="row" gap={1} flexWrap="wrap">
         <Button onClick={()=>setOutline(true)} variant={editing&&review?'outlined':'text'}>{editing&&review?'Edit steps':review?'View steps':'Steps'}</Button>
@@ -640,6 +645,8 @@ function StepSheet({open,model,steps,currentIndex,close,pick,review,editing}:{op
   const visitName=draftTitle(model,useNeeds(model.vehicleId).data?.minder);
   const current=steps[currentIndex];
   const saved=(index:number)=>screenSaved(steps,index,model.work);
+  // On the current row's tint the icon's tile turns white, so it still shows.
+  const jobIcon=(task:string,here:boolean)=><Box component="span" sx={here?{'& svg':{'--icon-tile':'var(--mui-palette-background-paper)'}}:undefined}><JobThumb vehicle={model.vehicleId} task={task} size={36}/></Box>;
   const row=(index:number,label:string,detail?:string)=>{
     const now=index===currentIndex;
     return <Box component="li" key={index}>
@@ -647,6 +654,7 @@ function StepSheet({open,model,steps,currentIndex,close,pick,review,editing}:{op
         sx={theme=>({width:'100%',minHeight:48,justifyContent:'flex-start',textAlign:'left',gap:1.75,fontSize:16,color:now?'text.primary':'text.secondary',fontWeight:now?700:400,
           ...now&&{mx:-2.5,px:2.5,width:'calc(100% + 40px)',...soft('primarySoft')(theme)}})}>
         <TickIcon state={saved(index)?'on':'off'} aria-label={saved(index)?'Saved':undefined} sx={{color:saved(index)||now?'primary.main':'text.secondary'}}/>
+        {detail&&jobIcon(steps[index].procedure.id,now)}
         <Box component="span" sx={{display:'flex',flexDirection:'column',py:.5}}><span>{label}</span>
           {detail&&<Box component="span" sx={{fontSize:13,fontWeight:400}}>{detail}</Box>}</Box>
       </ButtonBase>
@@ -693,6 +701,7 @@ function StepSheet({open,model,steps,currentIndex,close,pick,review,editing}:{op
         sx={theme=>({width:'100%',minHeight:48,justifyContent:'flex-start',textAlign:'left',gap:1.75,fontSize:16,color:here?'text.primary':'text.secondary',fontWeight:here?700:550,
           ...here&&{mx:-2.5,px:2.5,width:'calc(100% + 40px)',...soft('primarySoft')(theme)}})}>
         <TickIcon state={done&&!here?'on':'off'} aria-label={done&&!here?'Saved':undefined} sx={{color:done||here?'primary.main':'text.secondary'}}/>
+        {jobIcon(first.procedure.id,here)}
         <Box component="span" sx={{display:'flex',flexDirection:'column',py:.5}}><span>{jobLabel(first.procedure)}</span>
           {detail&&<Box component="span" sx={{fontSize:13,fontWeight:400}}>{detail}</Box>}</Box>
       </ButtonBase>
@@ -722,7 +731,7 @@ function StepSheet({open,model,steps,currentIndex,close,pick,review,editing}:{op
         const remaining=entries.filter(entry=>!grouped.some(group=>group.entries.includes(entry)));
         const groups=remaining.length?[...grouped,{title:'',entries:remaining}]:grouped;
         return <Box key={procedure.id}>
-          {model.tasks.length>1&&<Typography component="h3" sx={{fontSize:16,fontWeight:700,pt:1.5}}>{jobLabel(procedure)}</Typography>}
+          {model.tasks.length>1&&<Stack direction="row" alignItems="center" gap={1.5} sx={{pt:1.5}}>{jobIcon(procedure.id,false)}<Typography component="h3" sx={{fontSize:16,fontWeight:700}}>{jobLabel(procedure)}</Typography></Stack>}
           {groups.map(group=><Box key={group.title}>
             {group.title&&heading(group.title)}
             <Box component="ol" sx={{m:0,p:0,listStyle:'none'}}>

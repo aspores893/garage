@@ -58,12 +58,13 @@ const pill={px:1,borderRadius:1,color:'#fff',bgcolor:'rgba(0,0,0,.75)',fontSize:
  * As on YouTube (owner, 2026-12-14): a tap on the video shows the controls, which hide again after a few seconds of playback;
  * play and pause sit in the middle. No Close: the video stays where it is on the screen.
  */
-export function ClipPlayer({clips,failed,swipe,start=0,seconds=0,lines=[],jump,onChapter,autoplay=true,active=true,remember}:{clips:StepClip[];
+export function ClipPlayer({clips,failed,swipe,start=0,seconds=0,lines=[],jump,onChapter,onMoving,autoplay=true,active=true,remember}:{clips:StepClip[];
   failed:()=>void;start?:number;seconds?:number;
   /** Start playing on open (false: open paused where it was left). */autoplay?:boolean;
   /** false while Photos is shown: the video pauses, and plays on again when it comes back if it was playing. */active?:boolean;
   /** Where to keep the place when the player closes (the screen's key). */remember?:string;
   /** The chapter on screen while the player is open (null when it closes or plays the full video): its line is lit. */onChapter?:(title:string|null)=>void;
+  /** Playing or paused, for the moving mark on the lit line. */onMoving?:(moving:boolean)=>void;
   /** The screen's checklist lines: the chapters. */lines?:readonly {label:string;from?:readonly string[]}[];
   /** A checklist line tapped while the video is open: go to its chapter without stopping (owner, 2026-12-14). */jump?:{label?:string;at:number};
   /** A sideways swipe on the video: close it and move the photo carousel (1 next, -1 previous). */swipe?:(direction:1|-1)=>void}){
@@ -169,6 +170,8 @@ export function ClipPlayer({clips,failed,swipe,start=0,seconds=0,lines=[],jump,o
   const shownChapter=source||!chapters.length?null:chapters[Math.max(0,chapters.findLastIndex(row=>row.at<=(drag??position)+.05))]?.title??null;
   useEffect(()=>{onChapter?.(shownChapter);},[shownChapter,onChapter]);
   useEffect(()=>()=>onChapter?.(null),[onChapter]);
+  const moving=playing&&active&&!full;
+  useEffect(()=>{onMoving?.(moving);return ()=>onMoving?.(false);},[moving,onMoving]);
   const play=()=>{want.current=true;setPlaying(true);void video.current?.play().catch(()=>{});};
   const wake=()=>{setShown(true);setPoke(count=>count+1);};
   const toggle=()=>{
@@ -327,8 +330,8 @@ export function MediaSwitch({value,set,photos}:{value:'video'|'photos';set:(valu
   </Stack>;
 }
 
-export function VideoStage({clips,lines,ratio,request,onChapter,onOpen,failed,hidden=false}:{clips:StepClip[];lines:readonly {label:string;from?:readonly string[]}[];
-  ratio?:number;request?:{label?:string;at:number};onChapter:(title:string|null)=>void;
+export function VideoStage({clips,lines,ratio,request,onChapter,onMoving,onOpen,failed,hidden=false}:{clips:StepClip[];lines:readonly {label:string;from?:readonly string[]}[];
+  ratio?:number;request?:{label?:string;at:number};onChapter:(title:string|null)=>void;onMoving?:(moving:boolean)=>void;
   /** The player opened or closed. */onOpen?:(open:boolean)=>void;failed:()=>void;
   /** Photos shown instead: the player stays, paused, and plays on when it comes back (owner, 2026-12-14). */hidden?:boolean}){
   const key=clips.map(clip=>clip.id).join('|');
@@ -354,7 +357,7 @@ export function VideoStage({clips,lines,ratio,request,onChapter,onOpen,failed,hi
       <Box sx={{width:66,height:66,borderRadius:'50%',bgcolor:'rgba(0,0,0,.6)',display:'grid',placeItems:'center'}}><PlayArrowRounded sx={{fontSize:48}}/></Box>
       <Box component="span" sx={{position:'absolute',left:12,bottom:10,fontSize:14,fontWeight:650,fontVariantNumeric:'tabular-nums',textShadow:'0 1px 3px rgba(0,0,0,.9)'}}>{clock(total(clips))}</Box>
     </ButtonBase>
-    {open&&<ClipPlayer clips={clips} lines={lines} jump={jump} start={open.index} seconds={open.seconds} onChapter={onChapter}
+    {open&&<ClipPlayer clips={clips} lines={lines} jump={jump} start={open.index} seconds={open.seconds} onChapter={onChapter} onMoving={onMoving}
       autoplay={!open.resumed} active={!hidden} remember={key} failed={()=>{setOpen(null);failed();}}/>}
   </Box>;
 }

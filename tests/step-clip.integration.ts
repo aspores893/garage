@@ -142,8 +142,18 @@ test('a screen video plays on through its chapters; full screen; the Photos swit
     await watch.click();
     await expect.poll(source,{timeout:15000}).toContain(clips[0].id+'.webm');
     await expect.poll(playingAt,{timeout:15000}).toBeGreaterThan(.3);
+    // The line the video has reached is open, with moving bars; it closes when the video reaches the next one (owner, 2026-12-23).
+    const lit=page.locator('main li').filter({has:page.getByRole('img',{name:'Playing',exact:true})});
+    const opened=()=>page.locator('main li button[aria-expanded=true]').evaluateAll(rows=>rows.map(row=>row.getAttribute('aria-label')));
+    const bar=()=>lit.locator('svg rect').first().evaluate(element=>getComputedStyle(element).transform);
+    await expect(lit.locator('button[aria-expanded=true]')).toHaveCount(1);
+    const firstOpen=await opened(),still=await bar();
+    await expect.poll(bar).not.toBe(still);
     await video.evaluate((element,at)=>{(element as HTMLVideoElement).currentTime=at;},clips[0].cues['line:Check for the old gasket']-1);
     await expect.poll(playingAt,{timeout:15000}).toBeGreaterThan(clips[0].cues['line:Check for the old gasket']+.3);
+    await expect(lit.locator('button[aria-expanded=true]')).toHaveCount(1);
+    const nextOpen=await opened();
+    assert.equal(nextOpen.length,1);assert.notDeepEqual(nextOpen,firstOpen);
     // Full screen holds the player and its controls. The controls hide a few seconds into playback (so the captions
     // show); a tap on the video brings them back.
     const controls=page.locator('[data-clip-controls]').filter({has:page.getByRole('button',{name:/^(Exit full screen|Full screen)$/})});
@@ -277,4 +287,34 @@ test('CR-V brake fluid opens directly at the filmed wrench and hose action',asyn
     await page.close();
     await deleteDraft(id,'crv');
   }
+});
+
+test('the first step goes back to Prepare, and the visit stays started',async()=>{
+  const id=crypto.randomUUID();
+  const draft=await createSession(id,'camry',[{id:'oil-filter',reason:'Synthetic clip acceptance',milestone:null}],
+    work.parse({date:'2026-12-08',odometer:80100,performedBy:'DIY',stage:'work'}),false);
+  const first=journeySteps(draft)[0].step.label;
+  try{
+    const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+    const writes:string[]=[];
+    await context.route('**/api/**',async route=>{
+      const request=route.request(),url=new URL(request.url());
+      if(request.method()!=='GET'){writes.push(request.method()+' '+url.pathname);return route.abort();}
+      const response=await GET(new NextRequest(url),{params:Promise.resolve({path:url.pathname.slice(5).split('/')})});
+      await route.fulfill({status:response.status,contentType:response.headers.get('content-type')??'application/json',body:Buffer.from(await response.arrayBuffer())});
+    });
+    const page=await context.newPage();
+    await page.goto(origin+'/?view=service&car=camry&session='+id);
+    const step=page.getByRole('heading',{level:1,name:first}),prepare=page.getByRole('heading',{level:1,name:'Prepare'});
+    await expect(step).toBeVisible();
+    // Both ways out of Prepare return to the step; neither drops the visit.
+    for(const leave of [page.getByRole('button',{name:/^Resume /}),page.getByRole('button',{name:'Back',exact:true})]){
+      await page.getByRole('button',{name:'Prepare',exact:true}).click();
+      await expect(prepare).toBeVisible();
+      await leave.click();
+      await expect(step).toBeVisible();
+    }
+    assert.deepEqual(writes,[]);
+    await context.close();
+  }finally{await deleteDraft(id,'camry');}
 });

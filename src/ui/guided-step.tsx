@@ -4,7 +4,7 @@ import {MissingPressure} from './setup-hint';
 // One guided walkthrough step (any task without a dedicated workspace). Research-guided steps (step.guide) show their
 // spec, stop condition, vehicle references and condition cues in the step.
 import { useMemo,useRef,useState,type ReactNode,type RefObject } from 'react';
-import { Block,Check,Close,EditNoteOutlined,ErrorOutlineRounded,HandymanOutlined,ChevronRight,PhotoCameraOutlined,WarningAmberRounded } from '@mui/icons-material';
+import { Block,Check,Close,ErrorOutlineRounded,HandymanOutlined,ChevronRight,WarningAmberRounded } from '@mui/icons-material';
 import { Alert,Box,Button,Stack,TextField,Typography } from '@mui/material';
 import { conditions,type Condition,type Photo,type Result,type Session } from '../domain/model';
 import { sources } from '../content/sources';
@@ -22,7 +22,7 @@ import {liveStep,type journeySteps} from './journey-steps';
 import { useNeeds } from './needs';
 import type { Overview } from './api';
 import { shortDate } from './history-visit';
-import { ChoiceChips,ConditionChip,NumberField,Disclosure,Segmented,SpecReadings,specReading } from './common';
+import { ChoiceChips,ConditionChip,NotePhotos,NumberField,pillSx,Disclosure,Segmented,SpecReadings,specReading } from './common';
 import { Sheet } from './sheet';
 import { PhotoPanel,StepCamera,usePhotoUploads } from './photos';
 import { GuideManual } from './planner';
@@ -34,7 +34,6 @@ import { StepKitList } from './journey';
 import { MediaSwitch,VideoStage,clock } from './step-clip';
 
 type JourneyStep=ReturnType<typeof journeySteps>[number];
-const chipSx={minHeight:44,px:1.75,pl:1.5,borderRadius:'11px',border:1,borderColor:'divider',bgcolor:'background.paper',color:'text.primary',fontSize:15,fontWeight:600} as const;
 const roadPositions=['Left front','Right front','Left rear','Right rear'];
 
 /** Pressed-state styling for a neutral choice (Not inspected, Not applicable, Not done): a muted outline until pressed. */
@@ -106,7 +105,7 @@ function MinderStatus({model,data}:{model:Session;data:Overview}){
   const ready=code?resettable(code,model.work.taskStates):[];
   const waiting=items.filter(item=>!ready.includes(item));
   const latest=data.minder;
-  if(!code)return <Box sx={{borderLeft:3,borderColor:'warning.main',pl:1.25}}>
+  if(!code)return <Box sx={{borderLeft:3,borderColor:'warning.main',pl:1.5,my:.5}}>
     <Typography variant="body2" fontWeight={700}>No Minder code for this visit</Typography>
     {latest&&<Typography variant="body2" color="text.secondary">Last seen {latest.rawCode||'no code'}{latest.oilLifePct!==null?`, oil life ${latest.oilLifePct}%`:''} on {shortDate(latest.observedOn)}</Typography>}
     <Typography variant="body2" color="text.secondary">Reset only the items you completed.</Typography>
@@ -115,13 +114,22 @@ function MinderStatus({model,data}:{model:Session;data:Overview}){
     const title=(task:string)=>catalog.crv[task]?.title??task;
   const describe=(item:string)=>hondaCodes[item].filter(task=>!(states[task]==='done'||task==='oil'&&states['oil-filter']==='done')).map(title).reduce<string[]>((all,name,index,names)=>
     names.length>4&&index===3?[...all,`${names.length-3} more`]:names.length>4&&index>3?all:[...all,index?lowerFirst(name):name],[]).join(', ');
-  return <Box sx={{borderLeft:3,borderColor:'primary.main',pl:1.25}}>
+  return <Box sx={{borderLeft:3,borderColor:'primary.main',pl:1.5,my:.5}}>
     <Typography variant="body2" fontWeight={700}>Minder {code}{model.work.oilLife!==null?`, oil life ${model.work.oilLife}%`:''}</Typography>
     <Typography variant="body2">{ready.length?`Ready to reset: ${ready.join(', ')}`:'Nothing ready to reset yet'}</Typography>
     {waiting.length>0&&<Disclosure small title={`Still to do: ${waiting.join(', ')}`}>
       <Box component="ul" sx={{m:0,p:0,listStyle:'none',display:'grid',gap:.5}}>{waiting.map(item=><Typography key={item} component="li" variant="body2" color="text.secondary"
         sx={{display:'grid',gridTemplateColumns:'1.5em 1fr'}}><Box component="span" sx={{fontWeight:700,color:'text.primary'}}>{item}</Box><span>{describe(item)}</span></Typography>)}</Box></Disclosure>}
   </Box>;
+}
+
+/** What the part should look like, and what means trouble. */
+function Cues({normal,trouble}:{normal?:string;trouble?:string}){
+  return <Stack gap={1.5} sx={{borderLeft:2,borderColor:'divider',pl:1.5,py:.25,my:.5}}>
+    {([['Normal',normal,'success.main'],['Signs of trouble',trouble,'error.main']] as const).map(([name,text,color])=>text&&<Box key={name}>
+      <Typography sx={{fontSize:13,fontWeight:750,lineHeight:1.4,mb:.25,color}}>{name}</Typography><Typography variant="body2">{text}</Typography>
+    </Box>)}
+  </Stack>;
 }
 
 export type GuidedStepProps={
@@ -149,6 +157,7 @@ export function GuidedStep({model,data,current,steps,goStep,found,viewOnly,editi
   const [videoOpen,setVideoOpen]=useState(false);
   const [videoFailed,setVideoFailed]=useState(false);
   const [playing,setPlaying]=useState<string|null>(null);
+  const [moving,setMoving]=useState(false);
   const [openSpec,setOpenSpec]=useState<string|null>(null);
   const photoPanel=useRef<HTMLDivElement>(null);
   const uploads=usePhotoUploads({row:model,ready:flush,refresh});
@@ -211,13 +220,15 @@ export function GuidedStep({model,data,current,steps,goStep,found,viewOnly,editi
   const labelOf=(line:(typeof checklist)[number])=>typeof line==='string'?line:line.label;
   // Rows taken from one line share its one chapter, so they show no times.
   const times=mode==='video'&&chapters.length&&!lone?checklist.map(line=>{const chapter=chapters.find(row=>row.title===labelOf(line));return chapter?clock(chapter.at):undefined;}):undefined;
-  const playingLine=mode==='video'&&videoOpen&&playing?checklist.findIndex(line=>labelOf(line)===playing):-1;
+  // The line the video has reached stays open while Photos is shown; only the video's own view marks it.
+  const reachedLine=videoOpen&&playing?checklist.findIndex(line=>labelOf(line)===playing):-1;
+  const playingLine=mode==='video'?reachedLine:-1;
   const photosView=<MaintenanceImages key={current.part??current.key} vehicle={model.vehicleId} taskId={procedure.id} step={step} guide={guided}
     variant="step" overlay={actionBar?undefined:camera} show={show}/>;
-  const referenceImages=hasVideo?<Stack gap={1.25}>
+  const referenceImages=hasVideo?<Stack gap={1.5} sx={gallery.count>0?{pt:1.5}:undefined}>
     {gallery.count>0&&<MediaSwitch value={mode} set={setMedia} photos={gallery.count}/>}
     <Box sx={{position:'relative',mx:{xs:-2,sm:0},borderRadius:{sm:1.5},overflow:'hidden'}}>
-      <VideoStage clips={clips} lines={chapterLines} request={show} onChapter={setPlaying} hidden={mode!=='video'}
+      <VideoStage clips={clips} lines={chapterLines} request={show} onChapter={setPlaying} onMoving={setMoving} hidden={mode!=='video'}
         onOpen={setVideoOpen} failed={()=>setVideoFailed(true)}/>
       {mode!=='video'&&<Box sx={{px:{xs:2,sm:0}}}>{photosView}</Box>}
     </Box>
@@ -231,10 +242,7 @@ export function GuidedStep({model,data,current,steps,goStep,found,viewOnly,editi
   // The location line only when it adds something: a position, or a place the title doesn't already name.
   // A position line only (Left front, …); the photo shows where the part is.
   const where=!roadPositions.includes(position)&&position!=='Vehicle'?positionLabel(position):'';
-  const cues=guided?.normal||guided?.trouble?<Box sx={{borderLeft:2,borderColor:'divider',pl:1.25}}>
-    {guided.normal&&<><Typography variant="caption" display="block" fontWeight={750} color="success.main">Normal</Typography><Typography variant="body2">{guided.normal}</Typography></>}
-    {guided.trouble&&<><Typography variant="caption" display="block" fontWeight={750} color="error.main" mt={guided.normal?.5:0}>Signs of trouble</Typography><Typography variant="body2">{guided.trouble}</Typography></>}
-  </Box>:null;
+  const cues=guided?.normal||guided?.trouble?<Cues normal={guided.normal} trouble={guided.trouble}/>:null;
   // Specs that sit on a line show there; the rest stay as readings under the title.
   const onLines=new Set(checklist.flatMap(line=>typeof line==='string'?[]:(line.specs??[]).filter(text=>!!lineSpec(text))));
   const rowSpecs=(guided?.specs??[]).filter(row=>!onLines.has(row.text));
@@ -242,29 +250,29 @@ export function GuidedStep({model,data,current,steps,goStep,found,viewOnly,editi
   const kitTitle=needTools.length&&needParts.length?'Tools and parts':needTools.length?'Tools':'Parts';
   const counts=[needTools.length&&plural(needTools.length,'tool'),needParts.length&&plural(needParts.length,'part')].filter(Boolean).join(' and ');
   const spec=guided?.specs.find(row=>row.text===openSpec);
-  return <Stack gap={1}>
+  return <Stack gap={1.5}>
     <Box>
       {reference&&referenceImages}
       {jobRow}
     </Box>
     <Box>
-      <Typography component="h1" ref={heading} tabIndex={-1} sx={{mt:jobRow?-1:0,fontSize:'clamp(23px,6.4vw,25px)',fontWeight:710,letterSpacing:'-.032em',lineHeight:1.16,scrollMarginTop:90,outline:'none'}}>{title}</Typography>
+      <Typography component="h1" ref={heading} tabIndex={-1} sx={{mt:jobRow?-1.5:1,fontSize:'clamp(23px,6.4vw,25px)',fontWeight:710,letterSpacing:'-.032em',lineHeight:1.16,scrollMarginTop:90,outline:'none'}}>{title}</Typography>
       {where&&<Typography sx={{fontSize:15,color:'text.secondary',mt:.5}}>{where}</Typography>}
     </Box>
     <PositionButtons session={model} current={position} procedureId={procedure.id} goStep={goStep} steps={steps}/>
     {stopNote&&<Caution text={stopNote}/>}
     {counts&&<Button onClick={()=>setKit('kit')} aria-haspopup="dialog" startIcon={<HandymanOutlined/>} endIcon={<ChevronRight/>}
-      sx={{justifyContent:'start',width:'100%',minHeight:46,px:0,mt:.25,borderRadius:0,borderBlock:'1px solid',borderColor:'divider',
+      sx={{justifyContent:'start',width:'100%',minHeight:48,px:0,borderRadius:0,borderBlock:'1px solid',borderColor:'divider',
         color:'text.secondary',fontSize:14,fontWeight:560,'& .MuiButton-startIcon':{ml:0},'& .MuiButton-endIcon':{ml:'auto',mr:0},
         '& .MuiSvgIcon-root':{fontSize:18}}}>{counts}</Button>}
     {cues&&!observation&&<Button onClick={()=>setKit('cues')} startIcon={<ErrorOutlineRounded/>} aria-haspopup="dialog"
-      sx={{...chipSx,alignSelf:'start'}}>{guided?.trouble?'Signs of trouble':'What’s normal'}</Button>}
+      sx={{...pillSx,alignSelf:'start'}}>{guided?.trouble?'Signs of trouble':'What’s normal'}</Button>}
     {rowSpecs.length>0&&<SpecReadings specs={rowSpecs.map(row=>row.text)} open={setOpenSpec}/>}
     {/* A checklist is the step's text split into actions; showing both repeats it. */}
     {reference&&loneText&&<StepInstructions instruction={loneText}/>}
     {reference&&loneText&&lone?.stop&&<Caution text={lone.stop}/>}
     {reference&&loneBare&&lone!.label!==title&&<StepInstructions instruction={lone!.label+'.'}/>}
-    {reference&&!loneText&&!loneBare&&(checklist.length?<StepChecklist items={checklist} onShow={showLine} times={times} playing={playingLine} slot={timerLine>=0?{index:timerLine,node:timer}:undefined} storageKey={`checklist:${model.id}:${procedure.id}:${step.id}:${position}${revisedCoolantChecklist?':3':''}${guided?.from?':screen':''}${current.split?':'+current.split:''}${current.covers?.length?':run':''}${current.part?':v'+current.part:''}${lone?':lone':''}`}/>
+    {reference&&!loneText&&!loneBare&&(checklist.length?<StepChecklist items={checklist} onShow={showLine} times={times} playing={playingLine} moving={moving} follow={reachedLine} slot={timerLine>=0?{index:timerLine,node:timer}:undefined} storageKey={`checklist:${model.id}:${procedure.id}:${step.id}:${position}${revisedCoolantChecklist?':3':''}${guided?.from?':screen':''}${current.split?':'+current.split:''}${current.covers?.length?':run':''}${current.part?':v'+current.part:''}${lone?':lone':''}`}/>
       :<StepInstructions instruction={instruction} fallback={guided?.fallback}/>)}
     {guided?<>
       {(timerLine<0||!reference)&&timer}
@@ -285,10 +293,7 @@ export function GuidedStep({model,data,current,steps,goStep,found,viewOnly,editi
       {repeatedPosition&&!showReference?<Button onClick={()=>setShowReference(true)} sx={{alignSelf:'start'}}>Inspection guide</Button>:
         <GuideManual vehicle={model.vehicleId} item={procedure}/>}
       {extra}
-      {guide.cues&&isInspection&&reference&&<Box sx={{borderLeft:2,borderColor:'divider',pl:1.25}}>
-        <Typography variant="caption" display="block" fontWeight={750} color="success.main">Normal</Typography><Typography variant="body2">{guide.cues[1]}</Typography>
-        <Typography variant="caption" display="block" fontWeight={750} color="error.main" mt={.5}>Signs of trouble</Typography><Typography variant="body2">{guide.cues[2]}</Typography>
-      </Box>}
+      {guide.cues&&isInspection&&reference&&<Cues normal={guide.cues[1]} trouble={guide.cues[2]}/>}
       {isInspection&&procedure.specs.length>0&&!['tires','brakes'].includes(procedure.id)&&<SpecReadings specs={procedure.specs.map(row=>row.text)}/>}
     </>}
     {observation&&previous&&<Typography variant="body2" color="text.secondary">Last checked {shortDate(previous.date)}: {conditions[previous.result.status].label}</Typography>}
@@ -310,17 +315,13 @@ export function GuidedStep({model,data,current,steps,goStep,found,viewOnly,editi
       <ChoiceChips<Condition> label="Condition" value={found.status==='gray'?null:found.status}
         options={verdicts} set={value=>chooseCondition(value??'gray')}/>)}
     {concerning&&found.status==='green'&&<Alert severity="warning">A reading is at the wear limit. Check the reading and the condition you chose.</Alert>}
-    <Stack direction="row" gap={1} alignItems="center" sx={{mt:.5}}>
-      <Button aria-expanded={showNotes} onClick={()=>setShowNotes(!showNotes)} startIcon={<EditNoteOutlined/>} sx={chipSx}>{found.notes||found.followUp?'Notes':'Note'}</Button>
-      <Button aria-expanded={showPhotos} onClick={()=>showPhotos?setShowPhotos(false):openPhotos()} startIcon={<PhotoCameraOutlined/>} sx={chipSx}>
-        Photos{stepPhotos>0&&<Box component="span" sx={{ml:.75,color:'text.secondary',fontVariantNumeric:'tabular-nums'}}>{stepPhotos}</Box>}
-      </Button>
-    </Stack>
+    <Box mt={.5}><NotePhotos noted={!!(found.notes||found.followUp)} notesOpen={showNotes} toggleNotes={()=>setShowNotes(!showNotes)}
+      photos={stepPhotos} photosOpen={showPhotos} togglePhotos={()=>showPhotos?setShowPhotos(false):openPhotos()}/></Box>
     {showNotes&&<>
       <TextField multiline minRows={2} label="Notes" disabled={viewOnly} value={found.notes} onChange={e=>changeResult(value=>({...value,notes:e.target.value}))} slotProps={{htmlInput:{maxLength:5000}}}/>
       {observation&&<TextField label="Follow-up action" disabled={viewOnly} value={found.followUp} onChange={e=>changeResult(value=>({...value,followUp:e.target.value}))} slotProps={{htmlInput:{maxLength:500}}}/>}
     </>}
-    <Box ref={photoPanel}>{showPhotos&&<Stack gap={1}>
+    <Box ref={photoPanel} sx={showPhotos?undefined:{mt:-1.5}}>{showPhotos&&<Stack gap={1}>
       {guided?.photo&&<Typography sx={{fontSize:15,color:'text.secondary'}}>{guided.photo}</Typography>}
       <PhotoPanel row={model} existing={photos} location={photoLocation} readOnly={editing} ready={flush} refresh={refresh} uploads={uploads}/>
     </Stack>}</Box>

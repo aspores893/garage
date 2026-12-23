@@ -136,8 +136,9 @@ function LogWork({data,refresh,done}:{data:Overview;refresh:()=>Promise<unknown>
     return row;
   },onSuccess:async row=>{await Promise.all([refresh(),refreshPlanning()]);done(row);}});
   const check=(item:Procedure)=><ButtonBase key={item.id} role="checkbox" aria-checked={has(item.id)} onClick={()=>toggle(item)}
-    sx={{width:'100%',minHeight:52,justifyContent:'flex-start',gap:2,textAlign:'left',borderBottom:1,borderColor:'divider',fontSize:17}}>
+    sx={{width:'100%',minHeight:56,justifyContent:'flex-start',gap:1.5,textAlign:'left',borderBottom:1,borderColor:'divider',fontSize:17}}>
     <TickIcon state={has(item.id)?'on':'off'} sx={{color:has(item.id)?'primary.main':'text.secondary',fontSize:30}}/>
+    <JobThumb vehicle={vid} task={item.id} size={36}/>
     <span>{item.title}</span>
   </ButtonBase>;
   const chip=(icon:ReactNode,label:string,extra?:ReactNode,onClick?:()=>void)=><ButtonBase component={onClick?'button':'label'} onClick={onClick}

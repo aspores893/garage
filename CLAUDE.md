@@ -45,7 +45,7 @@ Scope (owner): "this is literally for common/scheduled/minder maintenance. it do
 - **Owner decision (2026-12-03): real images only, cached locally, interactive.**
   - No hand-drawn schematic SVGs in guided steps.
   - Every reference photo and manufacturer figure a step uses is downloaded for the owner's private use. This includes link-only and copyrighted ones, and figures cropped out of PDFs. Use `scripts/fetch-guided-photos.mjs`, which writes `scripts/guided-photo-cache.json`; the images go in gitignored `public/guide/local-guided/`. They are never committed or redistributed.
-  - Jobs in lists (Home, Plan, History, Library) have drawn icons, one set in `src/ui/job-icons.tsx` (owner, 2026-12-22). Guide steps, wheel parts, tools and products keep real photos.
+  - Jobs in lists (Home, Plan, Visit steps, Review, Log work, History, Library) have drawn icons, one set in `src/ui/job-icons.tsx` (owner, 2026-12-22). A tool without a photo has a drawing in the same style, `src/ui/tool-icons.tsx` (owner, 2026-12-23). Guide steps, wheel parts and products keep real photos.
   - Images appear in the step as interactive views (`src/content/photo-views.json`): cropped, with the step's part spotlit (the rest dims; nothing is drawn over the part, owner 2026-12-07), tappable marks and tap-to-zoom.
   - Place marks only where the image and the research agree.
   - Credits are hidden on screen for now; the data is kept.
@@ -53,7 +53,7 @@ Scope (owner): "this is literally for common/scheduled/minder maintenance. it do
 
 ## Design skills (installed 2026-12-14, `.claude/skills/`)
 
-frontend-design (Anthropic); web-design-guidelines, react-best-practices, composition-patterns (Vercel); ux-check, ui-polish, ux-writing, motion, design-tokens (Icons8, without their icon service); ui-ux-pro-max. Use them as review checklists and reference. The Garage spec wins wherever they disagree: the round-3 mockups (`docs/ui-mockups/mockups.css`), `docs/CODEX-PRODUCT-STANDARD.md`, the editorial style guide and the owner decisions above. Don't generate a new design system, palette, fonts or brand look, don't add illustrations or icon packs, and skip accessibility audits (owner: single user).
+frontend-design (Anthropic); web-design-guidelines, react-best-practices, composition-patterns (Vercel); ux-check, ui-polish, ux-writing, motion, design-tokens (Icons8, without their icon service); ui-ux-pro-max. Use them as review checklists and reference. The Garage spec wins wherever they disagree: the running app (owner, 2026-12-23: the renders in `docs/ui-mockups/` are old), `docs/CODEX-PRODUCT-STANDARD.md`, the editorial style guide and the owner decisions above. Don't generate a new design system, palette, fonts or brand look, don't add illustrations or icon packs, and skip accessibility audits (owner: single user).
 
 Copy: use the project skill `garage-copy` whenever writing or reviewing owner-facing text, and run `node scripts/copy-scan.mjs` on the result; `humanizer` (blader, MIT) covers AI patterns in longer prose. Both sit under the editorial style guide.
 

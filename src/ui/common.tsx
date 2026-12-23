@@ -1,6 +1,6 @@
 'use client';
 import { Alert,Box,Button,ButtonBase,Chip,Collapse,Dialog,DialogActions,DialogContent,DialogTitle,IconButton,InputAdornment,InputBase,Menu,MenuItem,Paper,Stack,TextField,ToggleButton,ToggleButtonGroup,Typography } from '@mui/material';
-import { Check, CheckCircleOutline, ChevronRight, Close, ConstructionOutlined, ErrorOutline, ExpandMore, MoreVert, RemoveCircleOutline, ReportProblemOutlined, WarningAmberRounded } from '@mui/icons-material';
+import { Check, CheckCircleOutline, ChevronRight, Close, ConstructionOutlined, EditNoteOutlined, ErrorOutline, ExpandMore, MoreVert, PhotoCameraOutlined, RemoveCircleOutline, ReportProblemOutlined, WarningAmberRounded } from '@mui/icons-material';
 import { torqueText } from '../domain/units';
 import {ZodError} from 'zod';
 import {inputError} from '../domain/input-errors';
@@ -121,7 +121,7 @@ export function Segmented<T extends string>({label,value,options,set,disabled,fi
   /** Segments as wide as their words (long labels wrap between words, never inside one). */fit?:boolean}){
   const iconic=options.some(option=>option.icon);
   return <ToggleButtonGroup exclusive fullWidth aria-label={label} value={value} disabled={disabled} onChange={(_event,next:T|null)=>set(next)}
-    sx={theme=>({mt:.75,borderRadius:'12px','& .MuiToggleButtonGroup-grouped':{minHeight:iconic?58:48,minWidth:0,flex:fit&&!iconic?'1 1 auto':1,px:fit?.75:{xs:.5,sm:1.25},
+    sx={theme=>({mt:.75,borderRadius:'12px','& .MuiToggleButtonGroup-grouped':{minHeight:iconic?62:48,minWidth:0,flex:fit&&!iconic?'1 1 auto':1,px:fit?.75:{xs:.5,sm:1.25},
       textAlign:'center',overflowWrap:fit?'normal':'anywhere',fontSize:{xs:14,sm:15},lineHeight:1.25,fontWeight:600,textTransform:'none',
       color:'text.secondary',...soft('fieldLine','borderColor')(theme),
       '&.Mui-selected,&.Mui-selected:hover':{...soft('primarySoft')(theme),color:'text.primary',fontWeight:700}},
@@ -129,7 +129,7 @@ export function Segmented<T extends string>({label,value,options,set,disabled,fi
     {options.map(option=>{
       const tone=option.tone;
       return <ToggleButton key={option.value} value={option.value} sx={theme=>({
-        ...iconic&&{flexDirection:'column',justifyContent:'flex-start',gap:.25,py:.75,px:.25,fontSize:{xs:13,sm:14.5},lineHeight:1.15,overflowWrap:'normal','& svg':{fontSize:20,opacity:.7,flex:'none'}},
+        ...iconic&&{flexDirection:'column',justifyContent:'flex-start',gap:.5,py:1,px:.25,fontSize:{xs:options.length>3?'min(12.5px,3.15vw)':'min(13px,3.45vw)',sm:14.5},letterSpacing:{xs:'-.1px',sm:0},lineHeight:1.2,overflowWrap:'normal','& svg':{fontSize:20,opacity:.7,flex:'none'}},
         ...tone&&{'&&.Mui-selected,&&.Mui-selected:hover':{fontWeight:750,'& svg':{opacity:1},
           ...tone==='neutral'?{bgcolor:'action.selected',color:'text.primary'}:{color:`${tone}.main`,...soft(segmentFill[tone])(theme)}}}})}>
         {option.icon}{option.label}
@@ -201,6 +201,20 @@ export function FieldLabel({children,unit,action}:{children:ReactNode;unit?:stri
   </Stack>;
 }
 
+/** A small round button in a step (mockup .chipbtn). */
+export const pillSx={minHeight:44,pl:1.75,pr:2,borderRadius:'22px',border:1,borderColor:'divider',bgcolor:'background.paper',color:'text.primary',fontSize:15,fontWeight:600,
+  '& .MuiButton-startIcon':{ml:0,mr:1}} as const;
+/** Note and Photos at the end of a step, one shape and width on every step screen (owner, 2026-12-23). */
+export function NotePhotos({noted,notesOpen,toggleNotes,photos,photosOpen,togglePhotos}:{noted:boolean;notesOpen:boolean;toggleNotes:()=>void;
+  photos:number;photosOpen:boolean;togglePhotos:()=>void}){
+  return <Stack direction="row" gap={1.25} alignItems="center" sx={{'& > .MuiButton-root':{minWidth:112}}}>
+    <Button aria-expanded={notesOpen} onClick={toggleNotes} startIcon={<EditNoteOutlined/>} sx={pillSx}>{noted?'Notes':'Note'}</Button>
+    <Button aria-expanded={photosOpen} onClick={togglePhotos} startIcon={<PhotoCameraOutlined/>} sx={pillSx}>
+      Photos{photos>0&&<Box component="span" sx={{ml:.75,color:'text.secondary',fontVariantNumeric:'tabular-nums'}}>{photos}</Box>}
+    </Button>
+  </Stack>;
+}
+
 /** A full-width row that opens something: optional thumbnail, title, detail and a chevron. */
 export function LinkRow({title,detail,thumb,first,onClick}:{title:string;detail?:ReactNode;thumb?:string;/** Leads the page: the line goes below. */first?:boolean;onClick:()=>void}){
   return <ButtonBase onClick={onClick} sx={{width:'100%',minHeight:64,gap:1.5,justifyContent:'flex-start',textAlign:'left',...(first?{bgcolor:'background.paper',borderRadius:'20px',px:2}:{borderTop:1,borderColor:'divider',mt:2}),py:1}}>
@@ -230,6 +244,8 @@ export function specReading(text:string){
   if(!match)return null;
   const [,label,value,converted,rest]=match;
   const [number,...unit]=value.trim().split(/\s+/);
+  // A product name that ends in a number ("Brake Fluid DOT 3", "Coolant Type 2 premix") is a name, not a reading.
+  if(!unit.length)return null;
   // A volume given only in liters reads in US quarts first, as the refill amounts do ("1.6 US qt", note "1.5 L").
   if(unit.join(' ')==='L'&&!converted&&/^\d+(\.\d+)?$/.test(number))
     return {label,number:String(Math.round(Number(number)/.946353*10)/10),unit:'US qt',note:[`${number} L`,rest].filter(Boolean).join(', ')};
@@ -244,7 +260,7 @@ export function SpecReading({text,onClick,compact}:{text:string;onClick?:()=>voi
   if(reference)return <Box {...tap} sx={{gridColumn:'1 / -1',display:'block',textAlign:'left',width:'100%',py:.25}}>
     <Typography sx={reading?{fontSize:14,color:'text.secondary'}:{fontSize:18,fontWeight:600,lineHeight:1.35}}>{text}</Typography>
   </Box>;
-  return <Box {...tap} sx={{display:'block',textAlign:'left',p:compact?'10px 12px':'12px 14px',borderRadius:4,bgcolor:'background.paper',border:1,borderColor:'divider',minWidth:0,width:'100%'}}>
+  return <Box {...tap} sx={{display:'block',textAlign:'left',p:compact?'10px 12px':'12px 14px',borderRadius:'14px',bgcolor:'background.paper',border:1,borderColor:'divider',minWidth:0,width:'100%'}}>
     <Typography component="div" sx={{fontSize:13,fontWeight:600,color:'text.secondary',lineHeight:1.35}}>{reading.label}</Typography>
     <Typography component="div" sx={{fontSize:compact?26:32,fontWeight:800,letterSpacing:'-.02em',lineHeight:1.15,fontVariantNumeric:'tabular-nums'}}>
       {reading.number}{reading.unit&&<Box component="span" sx={{fontSize:16,fontWeight:650,letterSpacing:0,ml:.5}}>{reading.unit}</Box>}

@@ -5,6 +5,7 @@ import { catalog } from '../src/content/catalog';
 import { preparation } from '../src/domain/preparation';
 import { equipment, equipmentNames, renamedTools } from '../src/domain/rotation';
 import { product, toolPhoto } from '../src/domain/model';
+import { hasToolIcon } from '../src/ui/tool-icons';
 
 // Every tool name the app has shipped (2026-12-21). Add new names here; never delete one: rename it in renamedTools.
 const shipped=['10 mm hex socket','10 mm socket and ratchet','12V battery tester','14 mm spark plug socket','3/8 in square-drive ratchet',
@@ -38,4 +39,8 @@ test('saved links under an old tool name read as the new one',()=>{
   assert.equal(equipment.parse([{name:old,quantity:1,details:''}])[0].name,now);
   assert.deepEqual(product.parse({maker:'Synthetic',serves:[old,'Rag'],primary:[old]}).serves,[now,'Rag']);
   assert.equal(toolPhoto.parse({id:crypto.randomUUID(),tool:old,name:'',width:null,height:null}).tool,now);
+});
+
+test('every tool the guides name has a drawing',()=>{
+  for(const name of current())assert.ok(hasToolIcon(name),`"${name}" has no icon in src/ui/tool-icons.tsx`);
 });

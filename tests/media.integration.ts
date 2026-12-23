@@ -5,12 +5,12 @@ import {readFile} from 'node:fs/promises';
 import test from 'node:test';
 import {eq} from 'drizzle-orm';
 import {NextRequest} from 'next/server';
-import {PATCH} from '../src/app/api/[[...path]]/route';
+import {GET,PATCH} from '../src/app/api/[[...path]]/route';
 import {db} from '../src/server/db';
 import {sessions} from '../src/server/schema';
 import {createSession,sessionDetails} from '../src/server/store';
 import {checkIn} from '../src/server/planning';
-import {assignPhotos,priorPhotos,upload,viewMedia} from '../src/server/files';
+import {assignPhotos,priorPhotos,upload,viewMedia,visitPhotos} from '../src/server/files';
 import {unassignedPhoto,work,type Photo} from '../src/domain/model';
 import {tireStep} from '../src/domain/tire-inspection';
 
@@ -81,4 +81,28 @@ test('caption and moment are editable after upload, only on a draft',async()=>{
   assert.equal(loose.instance,'untracked');
   assert.equal(loose.evidence?.resultKey,null);
   assert.deepEqual(loose.originalLocation,moved.originalLocation);
+});
+
+test('the gallery lists every photo of the car, without receipts or removed visits',async()=>{
+  const draft=await createSession(crypto.randomUUID(),'camry',[{id:'tires',reason:'Synthetic media test',milestone:null}],
+    work.parse({date:'2026-12-06',odometer:80100,performedBy:'DIY'}),false);
+  const image=new File([new Uint8Array(await readFile('public/guide/local-wheel/pr0001.webp'))],'synthetic.webp',{type:'image/webp'});
+  const receipt=new File(['%PDF-1.4\n%%EOF'],'synthetic.pdf',{type:'application/pdf'});
+  const add=async(fields:Record<string,string>)=>{
+    const form=new FormData(),id=crypto.randomUUID();
+    for(const [key,value] of Object.entries({id,...fields}))form.set(key,value);
+    form.set('file',fields.kind==='document'?receipt:image);
+    await upload(new Request('http://local/',{method:'POST',body:form}),'camry',draft.id);
+    return id;
+  };
+  const tire=await add({kind:'photo',task:'tires',step:tireStep,position:'Right front',notes:''});
+  const loose=await add({kind:'photo',task:'',step:'service-photo',position:'Vehicle',notes:''});
+  await add({kind:'document',task:'',step:'',position:'',notes:'Synthetic receipt'});
+  const target=new URL('http://local/api/vehicle/camry/gallery');
+  const response=await GET(new NextRequest(target),{params:Promise.resolve({path:target.pathname.slice(5).split('/')})});
+  assert.equal(response.status,200);
+  assert.deepEqual((await response.json() as Photo[]).map(photo=>photo.id).sort(),[tire,loose].sort());
+  assert.ok((await visitPhotos(car)).every(photo=>photo.vehicleId===car));
+  await db().update(sessions).set({work:{...draft.work,removedAt:'2026-12-07T00:00:00Z'}}).where(eq(sessions.id,draft.id));
+  assert.deepEqual(await visitPhotos('camry'),[]);
 });

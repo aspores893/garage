@@ -2,21 +2,20 @@
 // One wheel-area part at one corner, in the tire screen's pattern (UI overhaul §4.6): the corner strip, the part, its reference
 // photo and one condition row per surface. A surface left unselected stays "not inspected"; hidden surfaces wait for a shop.
 import {useRef,useState,type ReactNode} from 'react';
-import {Box,Button,ButtonBase,Checkbox,Collapse,FormControlLabel,Link,Stack,TextField,Typography} from '@mui/material';
-import {EditNoteOutlined,ExpandMore,PhotoCameraOutlined} from '@mui/icons-material';
+import {Box,ButtonBase,Checkbox,Collapse,FormControlLabel,Link,Stack,TextField,Typography} from '@mui/material';
+import {ExpandMore} from '@mui/icons-material';
 import {conditions,type Photo,type Result,type Session} from '../domain/model';
 import {cornerNames,corners,type Corner} from '../domain/rotation';
 import {cornerAt,tireStep} from '../domain/tire-inspection';
 import {padWearLimit,shopAccess,wheelInstance,wheelPart,wheelParts,wheelResearch,type WheelPart} from '../domain/wheel-area';
 import type {WalkthroughStep} from '../domain/walkthrough';
 import { maintenanceReferenceIds } from '../content/maintenance-references';
-import {FieldLabel,NumberField,SurfaceFinding} from './common';
+import {FieldLabel,NotePhotos,NumberField,SurfaceFinding} from './common';
 import {PhotoPanel,StepCamera,usePhotoUploads} from './photos';
 import {MaintenanceImages} from './maintenance-visuals';
 import {Caution} from './step-aids';
 import {CornerStrip,WheelMap,type CornerTone} from './wheel-map';
 
-const chipSx={minHeight:44,px:1.75,pl:1.5,borderRadius:'22px',border:1,borderColor:'divider',bgcolor:'background.paper',color:'text.primary',fontSize:15,fontWeight:600} as const;
 type Props={
   session:Session;current:WalkthroughStep;steps:WalkthroughStep[];component:WheelPart;result:Result;photos:Photo[];
   readOnly:boolean;editing?:boolean;go:(index:number)=>void;update:(value:Partial<Result>)=>void;
@@ -104,16 +103,11 @@ export function WheelAreaWorkspace({session,current,steps,component,result,photo
           </ButtonBase>
           <Collapse in={showStop} unmountOnExit><Typography variant="body2">{stop}</Typography></Collapse>
         </Box>}
-        <Stack direction="row" gap={1} alignItems="center" sx={{mt:1}}>
-          <Button aria-expanded={showNotes} onClick={()=>setShowNotes(!showNotes)} startIcon={<EditNoteOutlined/>} sx={chipSx}>{result.notes?'Notes':'Note'}</Button>
-          <Button aria-expanded={showPhotos} onClick={()=>showPhotos?setShowPhotos(false):openPhotos()} startIcon={<PhotoCameraOutlined/>} sx={chipSx}>
-            Photos{stepPhotos>0&&<Box component="span" sx={{ml:.75,color:'text.secondary',fontVariantNumeric:'tabular-nums'}}>{stepPhotos}</Box>}
-          </Button>
-          <Box flex={1}/>
-        </Stack>
+        <Box mt={2}><NotePhotos noted={!!result.notes} notesOpen={showNotes} toggleNotes={()=>setShowNotes(!showNotes)}
+          photos={stepPhotos} photosOpen={showPhotos} togglePhotos={()=>showPhotos?setShowPhotos(false):openPhotos()}/></Box>
         {showNotes&&<TextField label="Notes" value={result.notes} disabled={readOnly} onChange={event=>update({notes:event.target.value})}
           multiline minRows={2} slotProps={{htmlInput:{maxLength:5000}}} sx={{mt:1.25}}/>}
-        <Box ref={photoPanel} sx={{mt:1.25}}>{showPhotos&&<PhotoPanel key={current.key} row={session} existing={photos} readOnly={readOnly||editing} ready={flush} refresh={refresh}
+        <Box ref={photoPanel} sx={showPhotos?{mt:1.5}:undefined}>{showPhotos&&<PhotoPanel key={current.key} row={session} existing={photos} readOnly={readOnly||editing} ready={flush} refresh={refresh}
           location={location} uploads={uploads}/>}</Box>
         {source&&<Link href={source.manual.url} target="_blank" rel="noreferrer" sx={{display:'inline-block',mt:1}} variant="body2">Owner’s manual</Link>}
       </Box>

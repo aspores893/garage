@@ -246,7 +246,7 @@ function Visit({data,refresh,details,close,imported,reload,editRecord}:{data:Ove
   const toggle=(next:Open)=>{save.reset();setOpen(open===next?null:next);};
   const documents=photos.filter(photo=>photo.kind==='document');
   const provenance=row.work.provenance;
-  return <Stack gap={2} sx={{maxWidth:760,mx:'auto',width:'100%'}}>
+  return <Stack gap={2} sx={{maxWidth:760,mx:'auto',width:'100%','& > section + section[aria-label]':{mt:-1.5}}}>
     <VisitPdf session={row} report={details.reports[0]} refresh={reload}/>
     <RecordMenu session={row} edit={!provenance&&row.tasks.length>0?editRecord:undefined} close={()=>{close();void refresh();}}/>
     {!!done.length&&<Group title="Done" list first><ItemList vehicle={row.vehicleId} items={done}/></Group>}

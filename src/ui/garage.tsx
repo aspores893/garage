@@ -115,7 +115,7 @@ function App(){
         {chrome.kind==='primary'&&<PrimaryBar title={chrome.title??screen} car={selected} pick={pick} go={go}/>}
         {(chrome.kind==='task'||chrome.kind==='focus'&&chrome.title)&&<TaskBar chrome={chrome} car={chrome.carSwitch?<CarChip car={selected} pick={id=>{if(id!=='both')pick(id);}}/>:null}/>}
         <Box id="main" component="main" sx={{width:'100%',maxWidth:1360,mx:'auto',px:{xs:2,sm:3.5,lg:4.5},pt:chrome.kind==='focus'?0:{xs:1.5,sm:3},
-          pb:{xs:'calc(var(--garage-slot, 0px) + 32px)',md:'calc(var(--garage-slot, 0px) + 40px)'}}}>{content}</Box>
+          pb:{xs:`calc(var(--garage-slot, 0px) + ${chrome.kind==='focus'?24:32}px)`,md:'calc(var(--garage-slot, 0px) + 40px)'}}}>{content}</Box>
       </Box>
     </Box>
   </BottomSlot>}/></SnackbarHost>;
@@ -146,24 +146,24 @@ function TaskBar({chrome,car}:{chrome:Chrome;car?:ReactNode}){
   const phases=chrome.carPhases?.runs??(['before','raised','after'] as const);
   const activePhase=chrome.carPhases?chrome.carPhases.at:chrome.carPhase?phases.indexOf(chrome.carPhase):-1;
   return <Box sx={{...barSx,...focus&&{fontFeatureSettings:'normal'}}}>
-    <Stack direction="row" alignItems="center" gap={.5} sx={{minHeight:focus?58:56,px:focus?.5:{xs:.5,sm:2.5,lg:3.5},...focus&&{maxWidth:792,mx:'auto'}}}>
+    <Stack direction="row" alignItems="center" gap={.5} sx={{minHeight:focus?68:56,px:focus?.5:{xs:.5,sm:2.5,lg:3.5},...focus&&{maxWidth:792,mx:'auto'}}}>
       {chrome.back&&<IconButton aria-label={chrome.lead==='close'?'Close':'Back'} onClick={chrome.back}>{chrome.lead==='close'?<Close/>:<ArrowBack/>}</IconButton>}
       {chrome.openSteps?<ButtonBase aria-label="Visit steps" aria-haspopup="dialog" aria-expanded={!!chrome.stepsOpen} onClick={chrome.openSteps}
-        sx={{flex:1,minWidth:0,minHeight:56,px:1.5,py:.5,alignItems:'start',flexDirection:'column',textAlign:'left'}}>
+        sx={{flex:1,minWidth:0,minHeight:64,px:1.5,py:1.25,alignItems:'start',flexDirection:'column',textAlign:'left'}}>
         <Stack direction="row" alignItems="center" width="100%">
           <Typography noWrap sx={{fontSize:16,fontWeight:630,lineHeight:1.25}}>{chrome.title}</Typography>
           <KeyboardArrowDown sx={{fontSize:17,ml:.25}}/>
         </Stack>
-        {(chrome.subtitle||chrome.counter)&&<Typography sx={{fontSize:13,color:'text.secondary',lineHeight:1.3,mt:'3px',fontWeight:450,fontVariantNumeric:'tabular-nums'}}>{chrome.subtitle||chrome.counter}</Typography>}
+        {(chrome.subtitle||chrome.counter)&&<Typography sx={{fontSize:13,color:'text.secondary',lineHeight:1.3,mt:'5px',fontWeight:450,fontVariantNumeric:'tabular-nums'}}>{chrome.subtitle||chrome.counter}</Typography>}
       </ButtonBase>:<Box sx={{minWidth:0,flex:1,pl:chrome.back?0:1.5}}>
         <Typography component={focus?'div':'h1'} noWrap sx={{fontSize:16,fontWeight:630,lineHeight:1.25}}>{chrome.title}</Typography>
-        {chrome.subtitle&&<Typography noWrap sx={{fontSize:13,color:'text.secondary',lineHeight:1.3,mt:'3px',fontWeight:450}}>{chrome.subtitle}</Typography>}
+        {chrome.subtitle&&<Typography noWrap sx={{fontSize:13,color:'text.secondary',lineHeight:1.3,mt:focus?'5px':'3px',fontWeight:450}}>{chrome.subtitle}</Typography>}
       </Box>}
       {/* A visit's count sits under its actions (Save and quit), level with the car's state (UI council, Theo 1). With no
           state to show, the count takes that line under the title and the action is centered. */}
       {chrome.openSteps&&chrome.counter&&!chrome.subtitle?<ChromeActionsSlot/>:chrome.openSteps&&chrome.counter?<Stack alignItems="flex-end" sx={{flexShrink:0,alignSelf:'stretch',justifyContent:'center'}}>
         <ChromeActionsSlot/>
-        <Typography sx={{fontSize:13,fontWeight:550,color:'text.secondary',fontVariantNumeric:'tabular-nums',pr:1.5,mt:'-4px'}}>{chrome.counter}</Typography>
+        <Typography sx={{fontSize:13,fontWeight:550,color:'text.secondary',fontVariantNumeric:'tabular-nums',pr:1.5,mt:'-10px'}}>{chrome.counter}</Typography>
       </Stack>:<>
         {chrome.counter&&<Typography sx={{fontSize:14,fontWeight:550,color:'text.secondary',fontVariantNumeric:'tabular-nums',flexShrink:0,pr:.25}}>{chrome.counter}</Typography>}
         {car}

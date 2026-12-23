@@ -4,7 +4,7 @@ import { BrandTitle } from './brand';
 // to see it large and to add or replace its photo. One photo per tool name, shared by both cars and every job.
 import { useRef,useState,type ReactNode } from 'react';
 import { useMutation,useQuery,useQueryClient } from '@tanstack/react-query';
-import { BuildOutlined,ChevronRight,Inventory2Outlined,PhotoCameraOutlined } from '@mui/icons-material';
+import { ChevronRight,Inventory2Outlined,PhotoCameraOutlined } from '@mui/icons-material';
 import { Box,Button,ButtonBase,Stack,Typography } from '@mui/material';
 import { toolKey,type ToolPhoto } from '../domain/model';
 import { request } from './api';
@@ -12,6 +12,7 @@ import { Message } from './common';
 import { Sheet,SheetActions } from './sheet';
 import { soft } from './theme';
 import { rowLine } from './group';
+import { ToolIcon } from './tool-icons';
 
 export function useToolPhotos(){
   const query=useQuery({queryKey:['tool-photos'],queryFn:()=>request<ToolPhoto[]>('tools/photos'),staleTime:60_000});
@@ -19,12 +20,12 @@ export function useToolPhotos(){
   return (name:string)=>byTool.get(toolKey(name));
 }
 
-/** A 48 px square: the owner's photo of the tool, else a tool or part icon. */
-export function ToolThumb({photo,part=false,stockPhoto}:{photo?:ToolPhoto;part?:boolean;stockPhoto?:string}){
+/** A 48 px square: the owner's photo of the tool, else its product's photo, else its drawing. Without a tool name it's a part. */
+export function ToolThumb({name,photo,stockPhoto}:{name?:string;photo?:ToolPhoto;stockPhoto?:string}){
   return <Box sx={theme=>({width:48,height:48,flex:'none',borderRadius:'11px',overflow:'hidden',display:'grid',placeItems:'center',
     color:'text.secondary',...soft('primarySoft')(theme)})}>
     {photo?<Box component="img" src={`/api/file/${photo.id}/thumb`} alt="" sx={{width:'100%',height:'100%',objectFit:'cover'}}/>:
-      stockPhoto?<Box component="img" src={stockPhoto} alt="" sx={{width:48,height:48,p:"3px",bgcolor:"white",objectFit:"contain"}}/>:part?<Inventory2Outlined sx={{fontSize:22}}/>:<BuildOutlined sx={{fontSize:22}}/>}
+      stockPhoto?<Box component="img" src={stockPhoto} alt="" sx={{width:48,height:48,p:"3px",bgcolor:"white",objectFit:"contain"}}/>:name?<Box sx={{width:48}}><ToolIcon name={name}/></Box>:<Inventory2Outlined sx={{fontSize:22}}/>}
   </Box>;
 }
 
@@ -43,7 +44,7 @@ export function ToolRow({name,label=name,brand,detail,trailing,stockPhoto,extra,
     <Box sx={{...rowSx,pr:trailing?'var(--row-end,8px)':'var(--row-inset,16px)'}}>
       <ButtonBase onClick={()=>openOwn?openOwn():setOpen(true)} aria-label={extra||openOwn?label:`${label}, ${photo?'see your photo':stockPhoto?'see photo':'add a photo'}`}
         sx={{display:'flex',alignItems:'center',gap:1.5,flex:1,minWidth:0,minHeight:48,justifyContent:'flex-start',textAlign:'left',borderRadius:1}}>
-        <ToolThumb photo={photo} stockPhoto={stockPhoto}/>
+        <ToolThumb name={name} photo={photo} stockPhoto={stockPhoto}/>
         <Box flex={1} minWidth={0}>
           <Typography sx={{fontSize:16,fontWeight:600,lineHeight:1.3}}><BrandTitle brand={brand}>{label}</BrandTitle></Typography>
           {detail&&<Typography sx={{fontSize:14,color:'text.secondary'}}>{detail}</Typography>}
@@ -57,7 +58,7 @@ export function ToolRow({name,label=name,brand,detail,trailing,stockPhoto,extra,
 }
 
 export function PartRow({name}:{name:string}){
-  return <Box sx={rowSx}><ToolThumb part/><Typography sx={{fontSize:16,fontWeight:600,lineHeight:1.3}}>{name}</Typography></Box>;
+  return <Box sx={rowSx}><ToolThumb/><Typography sx={{fontSize:16,fontWeight:600,lineHeight:1.3}}>{name}</Typography></Box>;
 }
 
 /** A step's tools and parts, each on its own row under its heading. */
@@ -103,7 +104,7 @@ function ToolSheet({name,photo,open,close,stockPhoto,products,children}:{name:st
       sx={{display:'block',width:'100%',maxHeight:'60vh',objectFit:'contain',borderRadius:2,bgcolor:'action.hover'}}/>:
       stockPhoto?<Box component="img" src={stockPhoto} alt={name} sx={{display:'block',width:'100%',maxHeight:'55vh',objectFit:'contain',borderRadius:2,bgcolor:'white'}}/>:
       products?null:<Stack alignItems="center" justifyContent="center"  gap={1} sx={theme=>({height:180,borderRadius:2,color:'text.secondary',...soft('primarySoft')(theme)})}>
-        <BuildOutlined sx={{fontSize:44}}/>
+        <Box aria-hidden sx={{width:104}}><ToolIcon name={name}/></Box>
         <Typography>No photo yet</Typography>
       </Stack>}
     <Stack direction="row" alignItems="center" gap={1} sx={{mt:1}}>

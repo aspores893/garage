@@ -24,6 +24,7 @@ import { Group,rowLine,SectionHead } from './group';
 import { ChromeActions,useChrome } from './task-page';
 import { Sheet } from './sheet';
 import {TirePhotoHistory,WheelComponentHistory} from './photos';
+import {VisitGallery} from './visit-gallery';
 import {DashboardPhotos,RemovedVisits} from './visit-actions';
 import { AdministrativeHistory,HistoryVisit,opensAsVisit,VisitTimeline,visitSummary } from './history-visit';
 import { LogWorkSheet } from './planner';
@@ -329,13 +330,13 @@ export function HistoryView({data,open,refresh,initialFilter='service',initialHi
   const administrative=data.imports.filter(row=>row.kind==='administrative'&&matches(row.eventDate,row.provider,...row.descriptions))
     .sort((a,b)=>b.eventDate.localeCompare(a.eventDate));
   const records=data.entries.filter(row=>row.kind===filter&&[row.title,row.notes,row.date,row.state,row.position].join(' ').toLowerCase().includes(search));
-  const main=[['service','Visits'],['issue','Findings'],['tire-photos','Tire photos'],['wheel-components','Wheel parts']] as const;
+  const main=[['service','Visits'],['photos','Photos'],['issue','Findings'],['tire-photos','Tire photos'],['wheel-components','Wheel parts']] as const;
   const more:(readonly [EntryKind,string])[]=[['diagnostic','Diagnostics'],['replacement','Replacements'],['odometer','Odometer'],...(data.vehicle.id==='crv'?[['minder','Minder'] as const]:[])];
   const moreChosen=more.find(([key])=>key===filter);
   const pick=(key:string)=>{setFilter(key);setRecord(null);setQuery('');setShown(40);setMoreOpen(false);};
   // Nothing logged yet: History opens on one action, logging past service (UI council M3); no competing button.
   const blank=filter==='service'&&!query&&!sessions.length&&!administrative.length;
-  const fab=blank||filter==='tire-photos'||filter==='wheel-components'?null:filter==='service'?'Log work':'Add '+kinds[filter as EntryKind].title.toLowerCase();
+  const fab=blank||filter==='photos'||filter==='tire-photos'||filter==='wheel-components'?null:filter==='service'?'Log work':'Add '+kinds[filter as EntryKind].title.toLowerCase();
   const visitDays=new Set(data.sessions.filter(row=>row.status==='finished').map(row=>row.work.date));
   const chip=(key:string,label:string,on:boolean,onClick:()=>void,icon?:ReactNode)=><ButtonBase key={key} aria-pressed={on} onClick={onClick}
     sx={theme=>({height:40,px:2,borderRadius:'20px',flex:'none',fontSize:15,fontWeight:on?650:550,border:1,gap:.5,
@@ -351,7 +352,7 @@ export function HistoryView({data,open,refresh,initialFilter='service',initialHi
       {!record&&searching&&<TextField autoFocus label="Search history" value={query} onChange={e=>{setQuery(e.target.value);setShown(40);}}
         slotProps={{input:{startAdornment:<InputAdornment position="start"><Search/></InputAdornment>}}}/>}
       {record&&<EntryForm resolving={resolving} record={record} sessions={data.sessions} key={record.id} cancel={()=>setRecord(null)} done={async()=>{await refresh();setRecord(null);}}/>}
-      {!record&&(filter==='tire-photos'?<TirePhotoHistory sessions={data.sessions} refresh={refresh} open={open}/>:filter==='wheel-components'?<WheelComponentHistory sessions={data.sessions} refresh={refresh} open={open}/>:filter==='service'?<>
+      {!record&&(filter==='photos'?<VisitGallery data={data} query={query} clear={()=>setQuery('')} open={row=>row.status==='draft'?open(row):openVisit(row)}/>:filter==='tire-photos'?<TirePhotoHistory sessions={data.sessions} refresh={refresh} open={open}/>:filter==='wheel-components'?<WheelComponentHistory sessions={data.sessions} refresh={refresh} open={open}/>:filter==='service'?<>
         {blank?<Empty icon={<History/>} title="Add your past service" description="Past oil changes, filters and fluids update what’s due."
           action={<Button variant="contained" size="large" onClick={()=>setHistorical(true)} sx={{px:4}}>Log past visit</Button>}/>:
           sessions.length?<VisitTimeline rows={sessions.slice(0,shown)} onOpen={openVisit}/>:!administrative.length&&<Empty icon={<SearchOff/>} title="No matches" action={<Button onClick={()=>setQuery('')}>Clear search</Button>}/>}
