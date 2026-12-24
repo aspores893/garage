@@ -3,7 +3,7 @@ import { useEffect,useMemo,useState,type ReactNode } from 'react';
 import { QueryClient,QueryClientProvider,useQuery,useQueryClient } from '@tanstack/react-query';
 import { Alert,Box,Button,ButtonBase,IconButton,ListItemIcon,Menu,MenuItem,Stack,Typography,CssBaseline } from '@mui/material';
 import { ThemeProvider } from '@mui/material/styles';
-import { ArrowBack,KeyboardArrowDown,AutoStoriesOutlined,Close,GarageOutlined,History,Inventory2Outlined,MoreVert,SettingsOutlined } from '@mui/icons-material';
+import { ArrowBack,KeyboardArrowDown,AutoStoriesOutlined,Close,GarageOutlined,History,Inventory2Outlined,MoreVert,SettingsOutlined,TouchAppOutlined } from '@mui/icons-material';
 import { profiles,type Session,type VehicleId,vehicleId } from '../domain/model';
 import { ApiError,request,type Overview } from './api';
 import { Loading } from './loading';
@@ -21,11 +21,13 @@ import { SnackbarHost } from './snackbar';
 import { readSetting,remember } from './storage';
 import { BottomSlot,ChromeActionsSlot,ChromeHost,type Chrome } from './task-page';
 import { buildTheme,type } from './theme';
+import { installUsage,usePlace } from './usage';
+import { UsagePage } from './usage-page';
 
 // No tab bar on a phone (round 4 frame C1): home is the feed, search opens the guides, the menu has the rest.
 // The desktop rail keeps every page.
 const tabs=[{key:'Garage',icon:GarageOutlined},{key:'History',icon:History},{key:'Library',icon:AutoStoriesOutlined}] as const;
-const overflow=[{key:'History',icon:History},{key:'Inventory',icon:Inventory2Outlined},{key:'Settings',icon:SettingsOutlined}] as const;
+const overflow=[{key:'History',icon:History},{key:'Inventory',icon:Inventory2Outlined},{key:'Usage',icon:TouchAppOutlined},{key:'Settings',icon:SettingsOutlined}] as const;
 const rail=[...tabs,...overflow.filter(row=>row.key!=='History')];
 
 const retryable=(count:number,error:unknown)=>count<2&&!(error instanceof ApiError&&error.status>=400&&error.status<500);
@@ -43,6 +45,7 @@ function App(){
   const {nav,ready,navigate,leave}=useNav(rememberedCar);
   const {car:selected,screen,session,visit,job:intent,seed}=nav;
   useEffect(()=>installProbe(),[]);
+  useEffect(()=>installUsage(),[]);
   useEffect(()=>installImageFade(),[]);
   useEffect(()=>{if(ready)remember('garage.vehicle',selected);},[ready,selected]);
   useEffect(()=>{
@@ -77,6 +80,8 @@ function App(){
   const missing=!!data.data&&(!!session&&!data.data.sessions.some(item=>item.id===session)||!!visit&&!data.data.sessions.some(item=>item.id===visit));
   useEffect(()=>{if(missing)navigate({session:null,visit:null},{replace:true});},[missing,navigate]);
   const car=profiles[selected].short;
+  // A visit names its own steps (session.tsx).
+  usePlace('page',!ready||session?null:{label:visit?'Visit record':screen==='Garage'?'Home':screen==='Service'?'Plan':screen,car:selected,screen:visit?'Visit record':screen});
 
   // The route's default chrome. Sessions and history pages refine it with useChrome.
   const row=session?data.data?.sessions.find(item=>item.id===session):undefined;
@@ -84,7 +89,7 @@ function App(){
       :{kind:'task',title:row?row.status==='draft'?draftTitle(row):'Service record':'',subtitle:car,back:closeSession}
     :visit?{kind:'task',title:'Visit',subtitle:car,back:()=>leave({visit:null})}
     :screen==='Service'?{kind:'task',title:'Plan',back:()=>leave(home)}
-    :screen==='Inventory'||screen==='Settings'||screen==='History'?{kind:'task',title:screen,carSwitch:screen!=='Inventory',back:()=>leave(home)}
+    :screen==='Inventory'||screen==='Settings'||screen==='History'||screen==='Usage'?{kind:'task',title:screen,carSwitch:screen==='History'||screen==='Settings',back:()=>leave(home)}
     :screen==='Library'?{kind:'task',title:'Library',back:()=>leave(home)}
     :{kind:'primary',title:screen};
 
@@ -97,6 +102,7 @@ function App(){
       visit={visit} openVisit={id=>navigate({visit:id},{top:true})} closeVisit={()=>leave({visit:null})}
       editVisit={id=>{navigate({session:id,visit:null,job:'edit-record'},{top:true});}}/>:
     screen==='Inventory'?<Inventory pick={pick} initialTab={intent==='shopping'?'shopping':'inventory'} key={selected} data={data.data} refresh={refresh}/>:
+    screen==='Usage'?<UsagePage/>:
     screen==='Library'?<LibraryView showSpecs={intent==='specifications'} key={selected} id={selected} setup={data.data.setup} add={taskId=>replan({tasks:[{id:taskId}],keepDefaults:true})}/>:
     <VehicleSettings key={selected+intent} section={intent} data={data.data} refresh={refresh}/>;
 

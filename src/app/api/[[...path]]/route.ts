@@ -17,6 +17,7 @@ import { addPreparationShopping,moveStock,consume,deleteEntry,receivePurchase,sa
 import { checkIn,createDeferral,needs,withdrawDeferral } from '@/server/planning';
 import { createSession,createTask,setServiceRemoved,deleteDraft,getFleet,getOverview,RequestError,saveVehicle,sessionDetails,wholeExport } from '@/server/store';
 import {lookupOrder,importOrder,stockPhoto} from '@/server/rockauto';
+import {listUsage,loadReplay,saveReplay,saveUsage} from '@/server/usage';
 import { entry,uuid,vehicle,vehicleId,work } from '@/domain/model';
 
 export const runtime='nodejs';
@@ -48,6 +49,15 @@ async function dispatch(request:NextRequest,{params}:Context){
     const response=json(await wholeExport());
     response.headers.set('Content-Disposition','attachment; filename="homebase-garage-data.json"');
     return response;
+  }
+  // How the owner uses the app, for finding trouble spots (src/ui/usage.ts sends it, scripts/usage-report.ts reads it).
+  if(resource==='usage'&&key==='replay'){
+    if(method==='POST')return json(await saveReplay(request,uuid.parse(kind),sub));
+    if(!mutation)return loadReplay(uuid.parse(kind));
+  }
+  if(resource==='usage'&&!key){
+    if(method==='POST')return json(await saveUsage(await body()));
+    if(!mutation)return json(await listUsage(request.nextUrl.searchParams.get('since')));
   }
   // The owner's tool photos (shared by both vehicles): /api/tools/photos[/<id>].
   if(resource==='tools' && key==='photos'){

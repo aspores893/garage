@@ -42,6 +42,7 @@ import { GuidedStep } from './guided-step';
 import { QuickCard,quickSteps } from './quick-card';
 import { ftlb } from '../domain/units';
 import { ProcedureSteps } from './maintenance-visuals';
+import { usePlace } from './usage';
 import { useWakeLock } from './wake-lock';
 import { Sheet,SheetActions } from './sheet';
 import {TireInspectionWorkspace} from './tire-inspection';
@@ -370,6 +371,12 @@ function Workspace({initial,data,history,entries,photos,reports,close,home,refre
   const visit=model.tasks.length>1;
   const nextStep=steps[following];
   const nextTitle=nextStep&&(nextStep.procedure.id==='tires'&&nextStep.position!=='Vehicle'?positionLabel(nextStep.position):stepLabel(model,nextStep));
+  const at={car:model.vehicleId,session:model.id};
+  usePlace('step',preparing?{...at,label:'Prepare',screen:'Prepare'}
+    :done?{...at,label:'Finished visit',screen:'Finished'}
+    :review?{...at,label:'Review',screen:'Review'}
+    :{...at,label:stepLabel(model,current),screen:model.status==='draft'?'Step':'Record',step:current.part?`${selectedKey}#${current.part}`:selectedKey,
+      job:screenJobs(current).map(jobLabel).join(', ').slice(0,160),n:index+1,of:steps.length});
   useChrome(preparing?{kind:'task',title:'Prepare',subtitle:visitName,back:checkingKit?()=>withTransition(()=>setCheckingKit(false),'forward'):backToPlan}
     :model.status==='draft'&&review?{kind:'task',title:'Review',back:()=>withTransition(showStep,'back')}
     // One name and one count for the whole visit, and the car's state under the name (UI council, Theo 1).

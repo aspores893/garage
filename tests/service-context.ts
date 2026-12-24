@@ -12,7 +12,8 @@ export async function serviceContext(browser:Browser,car:string,id:string,colorS
   await context.route('**/api/**',async route=>{
     const request=route.request(),url=new URL(request.url()),method=request.method() as keyof typeof handlers;
     const setup=method==='PUT'&&url.pathname==='/api/vehicle/'+car+'/setup'&&new URL(process.env.DATABASE_URL!).pathname==='/garage_setuplinks_test';
-    if(method!=='GET'&&!setup&&!url.pathname.startsWith(own))return route.abort();
+    const usage=method==='POST'&&url.pathname.startsWith('/api/usage')&&new URL(process.env.DATABASE_URL!).pathname==='/garage_usage_test';
+    if(method!=='GET'&&!setup&&!usage&&!url.pathname.startsWith(own))return route.abort();
     const raw=method==='GET'?null:request.postDataBuffer();
     const body=raw?new Uint8Array(raw):undefined;
     const response=await handlers[method](new NextRequest(url,{method,body,headers:{'content-type':request.headers()['content-type']??'application/json'}}),

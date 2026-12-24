@@ -3,6 +3,7 @@
 // recalculated plan. Any page error or failed request fails the run. Never point this at the real database.
 import { expect,test,type Locator,type Page } from '@playwright/test';
 import sharp from 'sharp';
+import { usageSpots,type Replay,type UsageEvent } from '../src/domain/usage';
 
 const cars=[{id:'camry',name:'Camry Hybrid'},{id:'crv',name:'CR-V'}] as const;
 const button=(page:Page|Locator,name:string|RegExp)=>page.getByRole('button',{name,exact:typeof name==='string'});
@@ -120,7 +121,9 @@ async function work(page:Page){
 
 for(const {id,name} of cars)test(`${name}: check in, plan, prepare, work, finish`,async({page})=>{
   test.setTimeout(10*60_000);
-  const problems=watch(page);
+  const problems=watch(page),began=Date.now();
+  // Usage recording runs for the whole visit, as it does for the owner.
+  await page.addInitScript(()=>{window.__garageUsage=true;});
   await page.goto(`/?car=${id}`);
   await expect(page.getByRole('heading',{level:1,name})).toBeVisible();
   // The copy may hold a job in progress: cancel it, then plan straight away (the Undo window must not block the new job).
@@ -149,6 +152,20 @@ for(const {id,name} of cars)test(`${name}: check in, plan, prepare, work, finish
   await page.goto(`/?car=${id}`);
   await button(page,'All history').click();
   await expect(page.getByText(/Journey test note|Dec \d+/).first()).toBeVisible();
+
+  // The visit was recorded: every screen that was worked through, and a replay as long as the opening it belongs to.
+  await page.goto(`/?car=${id}&view=usage`);
+  await expect(page.getByRole('region',{name:'Replays'})).toBeVisible({timeout:20_000});
+  const usage=await (await page.request.get('/api/usage')).json() as {events:UsageEvent[];replays:Replay[]};
+  const mine=usageSpots(usage.events.filter(event=>Date.parse(event.at)>=began)).filter(spot=>spot.of);
+  expect(new Set(mine.map(spot=>spot.step)).size,'steps recorded').toBeGreaterThanOrEqual(new Set(screens).size-1);
+  const recent=usage.events.filter(event=>Date.parse(event.at)>=began),count=(run:string)=>recent.filter(event=>event.run===run).length;
+  const [longest]=usage.replays.filter(row=>Date.parse(row.from)>=began).sort((a,b)=>count(b.run)-count(a.run));
+  const last=Math.max(...recent.filter(event=>event.run===longest.run).map(event=>Date.parse(event.at)));
+  expect((last-Date.parse(longest.to))/1000,'seconds missing from the end of the replay').toBeLessThan(4);
+  const replay=await (await page.request.get('/api/usage/replay/'+longest.run)).json() as unknown[];
+  test.info().annotations.push({type:'usage',description:`${mine.length} steps, ${usage.events.length} events, ${replay.length} replay changes, ${Math.round(longest.bytes/1024)} KB for ${Math.round((Date.parse(longest.to)-Date.parse(longest.from))/1000)} s`});
+  console.log(test.info().annotations.at(-1)!.description);
 
   expect(problems,'page errors and failed requests').toEqual([]);
 });

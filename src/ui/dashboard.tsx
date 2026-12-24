@@ -26,7 +26,7 @@ import {Sheet} from './sheet';
 import {ChromeActions} from './task-page';
 import {TireWear} from './tire-wear';
 
-export type Screen='Garage'|'Service'|'History'|'Library'|'Inventory'|'Settings';
+export type Screen='Garage'|'Service'|'History'|'Library'|'Inventory'|'Usage'|'Settings';
 /** Planner entry points. `task:<id>` seeds the plan with one catalog task. */
 export type Intent='setup-tires'|'setup-oil'|'schedule'|'oil'|'coolant'|'rotate'|'filters'|'wheel-area'|'inspection'|'issues'|'specifications'|'shopping'|'past'|'tire-wear'|'edit-record'|`task:${string}`;
 

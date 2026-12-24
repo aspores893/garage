@@ -1,6 +1,7 @@
-import { pgTable, text, jsonb, uuid, integer, timestamp, primaryKey, index, unique, numeric, date } from 'drizzle-orm/pg-core';
+import { pgTable, customType, text, jsonb, uuid, integer, timestamp, primaryKey, index, unique, numeric, date } from 'drizzle-orm/pg-core';
 import type { WheelAction } from '../domain/wheel-demo';
 import type { ProductDocumentData } from '../domain/documents';
+import type { UsageEvent } from '../domain/usage';
 import type { Entry, Photo, ReadingPhoto, Session, ToolPhoto, TaskSnapshot, Vehicle, Work } from '../domain/model';
 
 export const vehicles=pgTable('vehicles',{
@@ -95,3 +96,15 @@ export const historyImports=pgTable('history_imports',{
   descriptions:jsonb().$type<string[]>().notNull(), sessionId:uuid('session_id'), sourceHash:text('source_hash').notNull(),
   importedAt:timestamp('imported_at',{withTimezone:true,mode:'string'}).defaultNow().notNull(),
 },t=>[index('history_imports_vehicle').on(t.vehicleId,t.eventDate)]);
+// Migration 011: how the owner uses the app. A run is one opening of the app; seq orders its events.
+export const usageEvents=pgTable('usage_events',{
+  run:uuid().notNull(), seq:integer().notNull(), at:timestamp({withTimezone:true,mode:'string'}).notNull(),
+  kind:text().$type<UsageEvent['kind']>().notNull(), label:text().default('').notNull(), data:jsonb().$type<UsageEvent['data']>().default({}).notNull(),
+  receivedAt:timestamp('received_at',{withTimezone:true,mode:'string'}).defaultNow().notNull(),
+},t=>[primaryKey({columns:[t.run,t.seq]}),index('usage_events_at').on(t.at)]);
+const bytea=customType<{data:Buffer}>({dataType:()=>'bytea'});
+// Migration 012: gzipped rrweb events of a run, in parts.
+export const usageReplays=pgTable('usage_replays',{
+  run:uuid().notNull(), part:integer().notNull(), fromAt:timestamp('from_at',{withTimezone:true,mode:'string'}).notNull(), toAt:timestamp('to_at',{withTimezone:true,mode:'string'}).notNull(),
+  data:bytea().notNull(), receivedAt:timestamp('received_at',{withTimezone:true,mode:'string'}).defaultNow().notNull(),
+},t=>[primaryKey({columns:[t.run,t.part]})]);

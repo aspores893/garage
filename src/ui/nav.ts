@@ -12,7 +12,7 @@ export type Nav={car:VehicleId;screen:Screen;session:string|null;visit:string|nu
   /** Bumped when a tab is chosen again, so that screen returns to its start. */stamp:number};
 type Entry={garageSeed?:Nav['seed'];garageStamp?:number;garageDepth?:number;garageSheet?:string};
 
-const screens:readonly Screen[]=['Garage','Service','History','Library','Inventory','Settings'];
+const screens:readonly Screen[]=['Garage','Service','History','Library','Inventory','Usage','Settings'];
 const fallback:Nav={car:'camry',screen:'Garage',session:null,visit:null,job:'schedule',seed:null,stamp:0};
 const uuid=/^[0-9a-f-]{36}$/i;
 

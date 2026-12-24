@@ -2,6 +2,22 @@
 
 Resume here after a new session or context compaction: read `CLAUDE.md`, `docs/PRODUCT-DIRECTION.md`, `docs/PLANNING-CONTRACTS.md`, then this queue.
 
+## Usage recording and replays (2026-12-24)
+
+Owner: "a way to track me (telemetry) while i use the app doing jobs, so we can analyze where i might be having trouble", "track every tap and where they show up", "we could also make replays like mouseflow", "give it its own page not under settings", "show typing its me".
+
+- **Recorder** (`src/ui/usage.ts`, started once by `App`): screens and steps (`usePlace` in `garage.tsx` and `session.tsx`), sheets, every tap with where it landed and the edges of its control, taps that did nothing and why (`missReasons`: off, near with the gap in px, slip, held, text; closing the keyboard, stopping a scroll and empty space are kept but not counted), typing, searches, video play, pause and jumps, leaving the app and coming back, messages, failed requests and crashes, and scrolling back and forth. A tap the phone moves onto the control beside it counts as a tap.
+- **Replays** (`src/ui/replay.ts`): rrweb 2.4.0 (MIT, pinned; installed with nothing newer than two weeks) records the page and its changes, typing included. Parts go every second when something changed; the last one leaves as a beacon. `keepalive` is used only while leaving: browsers allow about 64 KB of it at once, and the first version, which used it for every part, stopped each replay after a few seconds. The journey now fails if a replay ends more than 4 s before its last event. The Usage page itself is recorded, a playing replay is not (`rr-block`).
+- **Storage:** `usage_events` (migration 011) and `usage_replays` (012, gzipped parts), in the app's own database, so backups carry them. Nothing goes to another service. No link to `service_sessions`: a canceled visit keeps its events. Nothing is deleted automatically.
+- Unsent events wait in localStorage and go when the connection is back; the server ignores one it already has. Unsent replay parts wait in memory only.
+- An event the server can't read is left out and the rest of its batch is saved. Coming back after more than 30 minutes away counts as opening the app again, with a replay of its own, since a phone can keep it open for days.
+- **Usage page** (menu on a phone, side menu on a wide screen; `usage-page.tsx`, `replays.tsx`): screens and steps with the most signs of trouble first, each with its taps drawn over the screen as it was; replays with speed, steps, missed taps and messages to jump to; recording on or off for this device. Time on a step is shown but is not a sign of trouble, since most of it is work on the car.
+- `node --import tsx scripts/usage-report.mjs [--visit <id>] [--since <date>] [--events]` prints the same summary as text, read through the app.
+- Browsers run by a test are not recorded unless they set `window.__garageUsage`.
+- Size: a scripted visit of 31 steps took 0.29 MB.
+- Checks: 208 fast tests, all 22 integration files, tsc, eslint 0 errors, copy scan 0, guide check. The upload fixes came after the full fast and integration runs; after them `usage.integration.ts`, tsc, lint of the changed files and the journey for both cars were run again. First deployed 2026-12-24 06:49 UTC with the replay fault, fixed version 07:09 UTC (backup `garage-pre-deploy-2026-12-24T070923Z.tar.gz`). Ten live screens read-only without errors.
+- Not checked: a real iPhone (taps, leaving the app and replays in Safari).
+
 ## Tire wear prediction (2026-12-24)
 
 Owner: "i really like the idea of 3... we can use a prediction model?", "id like a number but lavelled predicted", "share across all four tires, and is there a way to say WHEN new tires were installed?", "tire wear can be a section on the hpome page too", "it should predict a date ill need new tires".

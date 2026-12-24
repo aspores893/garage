@@ -4,6 +4,7 @@ import { Box,IconButton,Stack,SwipeableDrawer,Typography } from '@mui/material';
 import { Close } from '@mui/icons-material';
 import { Held } from './motion';
 import { pushSheet,sheetOnTop } from './nav';
+import { track } from './usage';
 
 // Bottom sheet (UI overhaul §5): a grabber, a visible Close, about half the screen and taller when the content needs it.
 // Opening pushes a history entry, so the phone's Back gesture closes the sheet; closing any other way pops that entry.
@@ -17,10 +18,11 @@ export function Sheet({open,close,title,name,actions,children,labelledBy,fit}:{o
   useEffect(()=>{closeRef.current=close;});
   useEffect(()=>{
     if(!open)return;
-    pushSheet(name,id);
+    pushSheet(name,id);track('sheet',name,{open:true});
     const pop=()=>{if(!sheetOnTop(id))closeRef.current();};
     window.addEventListener('popstate',pop);
     return ()=>{
+      track('sheet',name,{open:false});
       window.removeEventListener('popstate',pop);
       // Closed by a button or a save: remove the entry this sheet pushed.
       if(sheetOnTop(id))window.history.back();
