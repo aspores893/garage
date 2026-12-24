@@ -14,7 +14,8 @@ Owner: "i really like the idea of 3... we can use a prediction model?", "id like
 - Neither car has a tread reading or an installation mileage in production yet, so Home shows "When were the tires installed?" until one is saved.
 - Trends looked up tread and pad readings under old step ids, so it always said "No readings yet". Fixed.
 - Accuracy, simulated only: the real life falls in the model's 80% range 79 to 84% of the time; the shown number is off by about 27% with one reading and 18% with five, if real wear matches the starting assumptions. Not checked on real tires.
-- Checks: CHECKS_PENDING
+- Saving when the tires went on no longer breaks an open rotation: `saveSession` treats the installation date and mileage like the pressures. It used to answer "Tire positions changed". A different tire set is still rejected.
+- Checks: tsc clean, eslint 0 errors, 202 fast tests (12 for the model), copy scan 0, guide check, all 21 integration files (`setup-links` now saves through the Tires installed form and covers the open rotation), journey for both cars on a copy of production. Rendered with made-up readings at 390 and 1100 px, light and dark. Committed by the owner as `1cc3354`; deployed 2026-12-24 (backup `garage-pre-deploy-2026-12-24T043046Z`), live screens read-only without errors. Not checked on a real iPhone.
 
 ## Tire check in rows, notes on the wheel screen (2026-12-24)
 
