@@ -1,6 +1,4 @@
 'use client';
-import {MissingPressure} from './setup-hint';
-import {PressureTarget} from './pressure-target';
 // One wheel's brake, boot, hose and steering checks on one screen (owner, 2026-12-14, round 4 frame A3). With the wheels off
 // for a rotation the tire leads the screen: tread (three boxes), cold pressure and the tire's condition. Each part is a row
 // with three condition buttons; its name opens how to check it, its reference photo and a note. Each part keeps its own
@@ -8,49 +6,23 @@ import {PressureTarget} from './pressure-target';
 // shop (owner, 2026-12-14). Two jobs that check the same part (the CR-V visual brake check and the brake measurement) share
 // its row: the choice and note go to both, the pad readings to the job that measures.
 import {useState,type ReactNode} from 'react';
-import {Box,Button,ButtonBase,Checkbox,Collapse,FormControlLabel,InputBase,Link,Stack,TextField,Typography} from '@mui/material';
-import {Check,Close,ExpandMore,WarningAmberRounded} from '@mui/icons-material';
+import {Box,ButtonBase,Checkbox,Collapse,FormControlLabel,Link,Stack,TextField,Typography} from '@mui/material';
+import {ExpandMore} from '@mui/icons-material';
 import {conditions,emptyResult,type Photo,type Result,type Session} from '../domain/model';
 import {positionLabel} from '../domain/labels';
 import {cornerNames,corners,type Corner} from '../domain/rotation';
-import {blankCoverage,cornerAt,tireSurfaces,treadZones,type TireCoverage} from '../domain/tire-inspection';
-import {wheelGuide} from '../content/wheels';
+import {blankCoverage,cornerAt,tireSurfaces,type TireCoverage} from '../domain/tire-inspection';
 import {padWearLimit,wheelInstance,wheelPart,wheelParts,wheelResearch,type WheelPart} from '../domain/wheel-area';
 import type {WalkthroughStep} from '../domain/walkthrough';
 import {maintenanceReferenceIds} from '../content/maintenance-references';
-import {NumberField,Reveal,usePhotoPanel} from './common';
+import {ChoiceChips,NotePhotos,NumberField,Reveal,usePhotoPanel} from './common';
 import {PhotoPanel,usePhotoUploads} from './photos';
 import {MaintenanceImages} from './maintenance-visuals';
 import {Caution} from './step-aids';
 import {CornerStrip,type CornerTone} from './wheel-map';
-import {soft} from './theme';
 import {JobThumb} from './group';
-import {HowToCheck,useTreadVideo} from './tire-inspection';
-
-export type Finding='clear'|'monitor'|'stop';
-const choices:{value:Finding;label:string;icon:ReactNode;tone:'primary'|'warning'|'error';fill:'primarySoft'|'warnSoft'|'errorSoft'}[]=[
-  {value:'clear',label:conditions.green.label,icon:<Check/>,tone:'primary',fill:'primarySoft'},
-  {value:'monitor',label:conditions.yellow.label,icon:<WarningAmberRounded/>,tone:'warning',fill:'warnSoft'},
-  {value:'stop',label:'Needs service',icon:<Close/>,tone:'error',fill:'errorSoft'},
-];
-/** Acceptable, Monitor, Needs service as three icon buttons; tapping the chosen one again clears it (not inspected). */
-export function Verdict({part,value,set,readOnly}:{part:string;value:Finding|'unseen';set:(value:Finding|'unseen')=>void;readOnly:boolean}){
-  return <Stack direction="row" gap={.75} role="group" aria-label={`${part} condition`} sx={{flex:'none'}}>
-    {choices.map(choice=>{const on=value===choice.value;return <ButtonBase key={choice.value} aria-label={choice.label} aria-pressed={on} disabled={readOnly&&!on}
-      onClick={()=>!readOnly&&set(on?'unseen':choice.value)}
-      sx={theme=>({width:44,height:44,borderRadius:'10px',border:1,color:'text.secondary',bgcolor:'background.paper',...soft('fieldLine','borderColor')(theme),
-        ...on&&{borderColor:`${choice.tone}.main`,color:`${choice.tone}.main`,...soft(choice.fill)(theme)}})}>{choice.icon}</ButtonBase>;})}
-  </Stack>;
-}
-
-/** A reading as one bold box (tread depth, pressure), sized for a row. */
-function ReadingBox({label,value,set,max,readOnly,width=56,decimal}:{label:string;value:number|undefined;set:(value:number|null)=>void;max:number;readOnly:boolean;width?:number;decimal?:boolean}){
-  return <InputBase type="number" value={value??''} disabled={readOnly} onChange={event=>set(event.target.value===''?null:Math.min(max,Math.max(0,Number(event.target.value))))}
-    inputProps={{'aria-label':label,min:0,max,step:decimal?'any':1,inputMode:decimal?'decimal':'numeric',enterKeyHint:'done'}}
-    sx={theme=>({width,height:48,flex:'none',borderRadius:'10px',border:1,...soft('fieldLine','borderColor')(theme),bgcolor:'background.paper',
-      '& input':{textAlign:'center',fontSize:20,fontWeight:750,p:0,fontVariantNumeric:'tabular-nums','&::-webkit-inner-spin-button':{display:'none'}},
-      '&.Mui-focused':{borderColor:'primary.main',borderWidth:2}})}/>;
-}
+import {HowToCheck} from './tire-inspection';
+import {MarkRest,PressureRow,rowLine,TreadRow,Verdict,type Finding} from './tire-rows';
 
 /** The corner's tire check when it shares the wheel screen. */
 export type CornerTire={row:WalkthroughStep;result:Result;target:number|null;setup:import('./api').Overview['setup'];update:(patch:Partial<Result>)=>void};
@@ -61,7 +33,8 @@ type Props={session:Session;current:WalkthroughStep;parts:CornerPart[];steps:(Wa
 
 export function WheelCornerWorkspace({session,current,parts,steps,photos,readOnly,editing,go,update,flush,refresh,actionBar,tire}:Props){
   const position=current.position,at=cornerAt(position);
-  const [open,setOpen]=useState<string|null>(null);
+  const [open,setOpenRow]=useState<string|null>(null);
+  const setOpen=(key:string|null)=>{setOpenRow(key);setAbout(null);};
   const {showPhotos,photoPanel,photosShown,togglePhotos}=usePhotoPanel();
   const uploads=usePhotoUploads({row:session,ready:flush,refresh});
   const result=(part:CornerPart)=>session.work.results[part.row.key]??emptyResult();
@@ -76,12 +49,19 @@ export function WheelCornerWorkspace({session,current,parts,steps,photos,readOnl
     const values=wheelParts[part.component].surfaces.map(surface=>result(part).wheelCoverage?.[surface.id]??'unseen');
     return values.every(value=>value===values[0])?values[0]:(['stop','monitor','clear'] as const).find(value=>values.includes(value))??'unseen';
   };
-  // The photo panel shows the row that's open: the tire, a part, else the first row.
+  // Note and Photos cover the whole wheel; the chips pick the part they belong to. It follows the open row until one is picked.
+  const about=[
+    ...tire?[{key:tire.row.key,label:'Tire',notes:tire.result.notes,setNotes:(notes:string)=>tire.update({notes}),
+      location:{task:tire.row.procedure.id,step:tire.row.step.id,position,instance:session.work.inspectionSet?.tires[at!]}}]:[],
+    ...rows.map(group=>({key:group[0].row.key,label:wheelParts[group[0].component].label,notes:result(group[0]).notes,
+      setNotes:(notes:string)=>group.forEach(part=>update(part,{notes})),
+      location:{task:group[0].row.procedure.id,step:group[0].row.step.id,position,instance:wheelInstance(session,group[0].component,position)}})),
+  ].map(part=>({...part,photos:photos.filter(photo=>photo.kind==='photo'&&photo.task===part.location.task&&photo.step===part.location.step&&photo.position===position).length}));
+  const noted=about.find(part=>part.notes);
+  const [showNotes,setShowNotes]=useState(!!noted);
+  const [picked,setAbout]=useState<string|null>(noted?.key??null);
+  const chosen=about.find(part=>part.key===picked)??about.find(part=>part.key===open)??about[0];
   const tireOpen=!!tire&&open===tire.row.key;
-  const target=parts.find(part=>part.row.key===open)??parts[0];
-  const location=tire&&(tireOpen||!parts.some(part=>part.row.key===open))?{task:tire.row.procedure.id,step:tire.row.step.id,position,instance:session.work.inspectionSet?.tires[at!]}
-    :{task:target.row.procedure.id,step:target.row.step.id,position,instance:wheelInstance(session,target.component,position)};
-  const targetPhotos=photos.filter(photo=>photo.kind==='photo'&&photo.task===location.task&&photo.step===location.step&&photo.position===position).length;
   // The corner strip: each wheel's worst saved result, or how many of its checks are saved.
   const atCorner=(corner:Corner)=>steps.flatMap(row=>row.corner?[...row.corner,...row.tire?[row.tire]:[]]:wheelPart(row.step.id)?[row]:[])
     .filter(row=>row.position===cornerNames[corner]);
@@ -109,7 +89,7 @@ export function WheelCornerWorkspace({session,current,parts,steps,photos,readOnl
     <Typography component="h1" sx={{fontSize:26,fontWeight:750,letterSpacing:'-.02em',lineHeight:1.15,mt:2}}>{positionLabel(position)} wheel</Typography>
     <Box component="ul" sx={{listStyle:'none',m:0,p:0,mt:1}}>
       {tire&&<TireRows tire={tire} session={session} readOnly={readOnly} open={tireOpen} toggle={()=>setOpen(tireOpen?null:tire.row.key)}
-        verdict={tireVerdict} how={()=>setHowOpen(true)}/>}
+        verdict={tireVerdict} how={()=>setHowOpen(true)} noteBelow={showNotes&&chosen.key===tire.row.key}/>}
       {rows.map(group=>{
         const lead=group[0],{row,component}=lead,info=wheelParts[component],expanded=open===row.key;
         const stop=info.stop??wheelResearch(session.vehicleId,component)?.stop;
@@ -121,7 +101,7 @@ export function WheelCornerWorkspace({session,current,parts,steps,photos,readOnl
         const limit=measured&&component==='pads'?padWearLimit(session.vehicleId,position):undefined;
         const atLimit=limit!==undefined&&reading?.originalBrakeFit&&['inner','outer'].some(id=>reading.readings[id]!==undefined&&reading.readings[id]<=limit);
         const red=group.some(part=>result(part).status==='red');
-        return <Box component="li" key={row.key} sx={{borderBottom:1,borderColor:'divider',py:1}}>
+        return <Box component="li" key={row.key} sx={rowLine}>
           <Stack direction="row" alignItems="center" gap={1}>
             <ButtonBase aria-expanded={expanded} onClick={()=>setOpen(expanded?null:row.key)}
               sx={{flex:1,minWidth:0,minHeight:48,justifyContent:'flex-start',textAlign:'left',gap:1.25,borderRadius:1}}>
@@ -151,68 +131,37 @@ export function WheelCornerWorkspace({session,current,parts,steps,photos,readOnl
               <Typography sx={{fontSize:15,color:'text.secondary'}}>{info.location}</Typography>
               <Typography sx={{fontSize:16,lineHeight:1.5}}>{row.step.instruction}</Typography>
               {images&&<MaintenanceImages key={row.key} vehicle={session.vehicleId} taskId={row.procedure.id} step={row.step} position={position} variant="step"/>}
-              <TextField label="Note" value={result(lead).notes} disabled={readOnly} onChange={event=>all(()=>({notes:event.target.value}))}
-                multiline minRows={1} slotProps={{htmlInput:{maxLength:5000}}}/>
+              {!(showNotes&&chosen.key===row.key)&&<TextField label="Note" value={result(lead).notes} disabled={readOnly} onChange={event=>all(()=>({notes:event.target.value}))}
+                multiline minRows={1} slotProps={{htmlInput:{maxLength:5000}}}/>}
             </Stack>
           </Collapse>
         </Box>;
       })}
     </Box>
-    {!readOnly&&!editing&&restUnset&&<Button onClick={markRest} sx={{alignSelf:'start',mt:1,px:0,minHeight:48,fontSize:16,fontWeight:700}}>Mark the rest Acceptable</Button>}
+    {!readOnly&&!editing&&restUnset&&<MarkRest onClick={markRest}/>}
     {tire&&at&&<HowToCheck session={session} corner={at} instance={session.work.inspectionSet?.tires[at]} open={howOpen} close={()=>setHowOpen(false)}/>}
-    {(open||targetPhotos>0)&&<Button aria-expanded={showPhotos} onClick={togglePhotos} sx={{alignSelf:'start'}}>
-      Photos{targetPhotos>0?' ('+targetPhotos+')':''}
-    </Button>}
-    <Reveal open={showPhotos} panel={photoPanel} entered={photosShown}><PhotoPanel key={target.row.key} row={session} existing={photos} readOnly={readOnly||editing} ready={flush} refresh={refresh}
-      location={location} uploads={uploads}/></Reveal>
+    <Box mt={2}><NotePhotos noted={!!noted} notesOpen={showNotes} toggleNotes={()=>setShowNotes(!showNotes)}
+      photos={about.reduce((sum,part)=>sum+part.photos,0)} photosOpen={showPhotos} togglePhotos={togglePhotos}/></Box>
+    {about.length>1&&<Reveal open={showNotes||showPhotos}><ChoiceChips label="Part" value={chosen.key} set={key=>key&&setAbout(key)}
+      options={about.map(part=>({value:part.key,label:part.photos?`${part.label} ${part.photos}`:part.label}))}/></Reveal>}
+    <Reveal open={showNotes}><TextField fullWidth label={`${chosen.label} note`} multiline minRows={2} value={chosen.notes} disabled={readOnly}
+      onChange={event=>chosen.setNotes(event.target.value)} slotProps={{htmlInput:{maxLength:5000}}}/></Reveal>
+    <Reveal open={showPhotos} panel={photoPanel} entered={photosShown}><PhotoPanel key={chosen.key} row={session} existing={photos} readOnly={readOnly||editing} ready={flush} refresh={refresh}
+      location={chosen.location} uploads={uploads}/></Reveal>
     {actionBar?.()}
   </Stack>;
 }
 
 /** The tire at this wheel: tread in three boxes, cold pressure and the tire's own condition row. */
-function TireRows({tire,session,readOnly,open,toggle,verdict,how}:{tire:CornerTire;session:Session;readOnly:boolean;open:boolean;toggle:()=>void;
-  verdict:Finding|'unseen';how:()=>void}){
+function TireRows({tire,session,readOnly,open,toggle,verdict,how,noteBelow}:{tire:CornerTire;session:Session;readOnly:boolean;open:boolean;toggle:()=>void;
+  verdict:Finding|'unseen';how:()=>void;/** The Note button's field already shows this note. */noteBelow:boolean}){
   const {result,target,update}=tire;
-  const limit=wheelGuide(session.vehicleId).treadLimit;
-  const reading=(name:string,value:number|null)=>{
-    const readings={...result.readings};
-    if(value===null){delete readings[name];if(name==='psi')delete readings.after;}else readings[name]=value;
-    update({readings});
-  };
   const coverage=result.tireCoverage??blankCoverage;
-  const worn=treadZones.some(zone=>result.readings[zone]!==undefined&&result.readings[zone]<=limit);
   const serious=Object.values(coverage).includes('stop')||(result.readings.after??result.readings.psi)===0;
-  const showAfter=result.readings.after!=null||result.readings.psi!==undefined&&result.readings.psi!==target;
-  const line={borderBottom:1,borderColor:'divider',py:1} as const;
-  const video=useTreadVideo();
-  const title=(text:string,sub:string)=><Box sx={{flex:1,minWidth:0}}>
-    <Typography sx={{fontSize:16.5,fontWeight:650,lineHeight:1.25}}>{text}</Typography>
-    <Typography sx={{fontSize:13.5,color:'text.secondary',lineHeight:1.3}}>{sub}</Typography>
-  </Box>;
   return <>
-    <Box component="li" sx={line}><Stack direction="row" alignItems="center" gap={.75}>
-      {video.available?<Box sx={{flex:1,minWidth:0}}>
-        <Stack direction="row" alignItems="center" sx={{gap:.25,my:-.75}}>
-          <Typography sx={{fontSize:16.5,fontWeight:650,lineHeight:1.25}}>Tread</Typography>{video.button}
-        </Stack>
-        <Typography sx={{fontSize:13.5,color:'text.secondary',lineHeight:1.3}}>{`/32 in, inner to outer, replace at ${limit}`}</Typography>
-      </Box>:title('Tread',`/32 in, inner to outer, replace at ${limit}`)}
-      {treadZones.map(zone=><ReadingBox key={zone} label={`${zone[0].toUpperCase()}${zone.slice(1)} tread, /32 in`} max={40} readOnly={readOnly}
-        value={result.readings[zone]} set={value=>reading(zone,value)}/>)}
-    </Stack>
-    {worn&&<Box mt={1}><Caution text={`Tread at ${limit}/32 in or less. Replace the tire.`}/></Box>}
-    {video.sheet}</Box>
-    <Box component="li" sx={line}><Stack direction="row" alignItems="center" gap={.75}>
-      {title('Cold pressure','')}
-      {target!==null&&<PressureTarget target={target} cold={result.readings.psi} after={result.readings.after} adjustable readOnly={readOnly} set={reading}/>}
-      <ReadingBox label="Cold pressure, psi" max={100} width={72} readOnly={readOnly} decimal value={result.readings.psi} set={value=>reading('psi',value)}/>
-    </Stack>
-    {target===null&&session.status==='draft'&&<MissingPressure vehicle={session.vehicleId} setup={tire.setup}/>}
-    {showAfter&&<Stack direction="row" alignItems="center" gap={.75} sx={{mt:1}}>
-      {title('After adjusting','')}
-      <ReadingBox label="Pressure after adjusting, psi" max={100} width={72} readOnly={readOnly} decimal value={result.readings.after} set={value=>reading('after',value)}/>
-    </Stack>}</Box>
-    <Box component="li" sx={line}>
+    <TreadRow vehicle={session.vehicleId} result={result} readOnly={readOnly} update={update}/>
+    <PressureRow vehicle={session.vehicleId} result={result} readOnly={readOnly} update={update} target={target} setup={tire.setup} open={session.status==='draft'}/>
+    <Box component="li" sx={rowLine}>
       <Stack direction="row" alignItems="center" gap={1}>
         <ButtonBase aria-expanded={open} onClick={toggle} sx={{flex:1,minWidth:0,minHeight:48,justifyContent:'flex-start',textAlign:'left',gap:1.25,borderRadius:1}}>
           <JobThumb vehicle={session.vehicleId} part="tire" size={52}/>
@@ -227,8 +176,8 @@ function TireRows({tire,session,readOnly,open,toggle,verdict,how}:{tire:CornerTi
         <Stack gap={1.25} sx={{pt:1,pb:.5}}>
           <Typography sx={{fontSize:16,lineHeight:1.5}}>Look across the tread and both sidewalls for cuts, bulges, cords and uneven wear. Check the valve stem for cracks.</Typography>
           <Link component="button" onClick={how} sx={{alignSelf:'start',fontSize:16,fontWeight:650,minHeight:44}}>Wear and damage examples</Link>
-          <TextField label="Note" value={result.notes} disabled={readOnly} onChange={event=>update({notes:event.target.value})}
-            multiline minRows={1} slotProps={{htmlInput:{maxLength:5000}}}/>
+          {!noteBelow&&<TextField label="Note" value={result.notes} disabled={readOnly} onChange={event=>update({notes:event.target.value})}
+            multiline minRows={1} slotProps={{htmlInput:{maxLength:5000}}}/>}
         </Stack>
       </Collapse>
     </Box>

@@ -15,7 +15,7 @@ import {BayPhoto,StepViews,viewRefs} from './photo-view';
 import {PhotoPanel,usePhotoUploads} from './photos';
 import {Caution} from './step-aids';
 import {soft} from './theme';
-import {Verdict,type Finding} from './wheel-corner';
+import {Verdict,type Finding} from './tire-rows';
 
 type Line={label:string;detail?:string;views?:string[];stop?:string;from?:string[]};
 const toFinding:Record<Result['status'],Finding|'unseen'>={green:'clear',yellow:'monitor',red:'stop',gray:'unseen',na:'unseen'};

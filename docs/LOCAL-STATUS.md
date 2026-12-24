@@ -2,6 +2,16 @@
 
 Resume here after a new session or context compaction: read `CLAUDE.md`, `docs/PRODUCT-DIRECTION.md`, `docs/PLANNING-CONTRACTS.md`, then this queue.
 
+## Tire check in rows, notes on the wheel screen (2026-12-24)
+
+Owner: "there is more we can do to improve this", then "just 3 then deploy commit" (3 = Note and Photos on the wheel screen).
+
+- `src/ui/tire-rows.tsx` (new) holds the rows the tire check and the wheel screen share: `TreadRow` (boxes labeled Inner, Center, Outer), `PressureRow`, `Verdict`, `MarkRest`, `useTreadVideo`.
+- The tire check (`tire-inspection.tsx`) uses those rows instead of its own large fields: about 970 px instead of 1,180 at 390 px wide. Each surface keeps its own result; Mark the rest Acceptable sets only the visible unset ones, so a DIY check leaves the inner sidewall not inspected.
+- The wheel screen (`wheel-corner.tsx`) ends with Note and Photos like every other step. Chips pick the part (Tire, Brake pads, …) and follow the open row. The Note field inside a row stays, except while the lower field shows the same note.
+- Not built, offered: missing tools in Plan.
+- Checks: tsc clean, eslint 0 errors, 190 fast tests, copy scan 0, all 21 integration files (the old "Cold (psi)" label updated in two of them and in `garage.spec.ts`, which was not run), journey for both cars on a copy of production. Rendered at 320, 390 and 1100 to 1432 px. Deployed 2026-12-24 (backup `garage-pre-deploy-2026-12-24T034818Z`); eight live screens read-only without errors.
+
 ## Spacing, second pass (2026-12-23)
 
 - Owner, from a desktop screenshot of a job step: "look for more spacing inconsistencies … at the bottom of a job the notes pill and the photo pill look strange". Checked at 1432 px dark and 390 px.

@@ -67,7 +67,7 @@ test('configure pressure in Settings, confirm the target during service and resu
     work.parse({date:'2026-12-06',odometer:60100,performedBy:'DIY',stage:'work'}),false);
   const page=await open(draft.id);
   try{
-    const cold=page.getByLabel('Cold (psi)',{exact:true}),after=page.getByLabel('After adjusting (psi)',{exact:true});
+    const cold=page.getByLabel('Cold pressure, psi',{exact:true}),after=page.getByLabel('Pressure after adjusting, psi',{exact:true});
     await expect(cold).toHaveValue('');
     await expect(after).toHaveCount(0);
     await expect(page.getByRole('button',{name:'Add placard pressure'})).toHaveCount(0);

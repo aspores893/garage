@@ -226,19 +226,19 @@ test('tire recording moves one wheel at a time and keeps an unmeasured wheel uni
   await expect(current('Left front')).toHaveAttribute('aria-pressed','true');
   await expect(page.getByRole('tab')).toHaveCount(0);
   const measure=async(value:string)=>{
-    for(const zone of ['Inner','Center','Outer'])await page.getByLabel(zone+' (/32)',{exact:true}).fill(value);
+    for(const zone of ['Inner','Center','Outer'])await page.getByLabel(zone+' tread, /32 in',{exact:true}).fill(value);
   };
   await measure('7');
   const next=(corner:string)=>page.getByRole('button',{name:'Next: '+corner,exact:true});
   const bounds=await next('Right front').boundingBox();
   expect(bounds!.height).toBeGreaterThanOrEqual(44);
   expect(bounds!.y+bounds!.height).toBeLessThanOrEqual(860);
-  await page.getByLabel('Cold (psi)',{exact:true}).fill('34');
+  await page.getByLabel('Cold pressure, psi',{exact:true}).fill('34');
   await expect(page.getByRole('status').first()).toHaveText('Saved');
   await button(page,'Save and quit').click();
   await page.getByRole('button',{name:/^Resume\b/}).first().click();
   await expect(current('Left front')).toHaveAttribute('aria-pressed','true');
-  await expect(page.getByLabel('Cold (psi)',{exact:true})).toHaveValue('34');
+  await expect(page.getByLabel('Cold pressure, psi',{exact:true})).toHaveValue('34');
   // Right front is passed over without a reading.
   for(const corner of ['Right front','Left rear','Right rear']){
     await next(corner).click();

@@ -108,7 +108,7 @@ test('immediate quit persists the current step and a pending reading, then resum
     await page.getByRole('button',{name:/^Next: Right front/i}).click({timeout:12000});
     await expect(page.getByRole('heading',{name:'Right front tire',exact:true})).toBeVisible();
     await expect(page.getByRole('button',{name:'Cancel visit',exact:true})).toHaveCount(0);
-    await page.getByLabel('Cold (psi)',{exact:true}).fill('31');
+    await page.getByLabel('Cold pressure, psi',{exact:true}).fill('31');
     await page.getByRole('button',{name:'Save and quit'}).click();
     const resume=page.getByRole('button',{name:/^Resume /});
     await expect(resume).toBeVisible();
@@ -119,7 +119,7 @@ test('immediate quit persists the current step and a pending reading, then resum
     assert.ok(Object.values(saved.work.results).some(item=>item.readings.psi===31));
     await resume.click();
     await expect(page.getByRole('heading',{name:'Right front tire',exact:true})).toBeVisible();
-    await expect(page.getByLabel('Cold (psi)',{exact:true})).toHaveValue('31');
+    await expect(page.getByLabel('Cold pressure, psi',{exact:true})).toHaveValue('31');
     await page.waitForTimeout(500);
     await page.screenshot({path:'/tmp/garage-save-quit.png'});
   }finally{await page.context().close();await deleteDraft(row.id,'camry');}

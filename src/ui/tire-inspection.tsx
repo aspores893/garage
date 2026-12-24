@@ -1,24 +1,20 @@
 'use client';
-import {MissingPressure} from './setup-hint';
-import {PressureTarget} from './pressure-target';
 // One tire corner on one stacked screen (UI overhaul §4.6, mockup frame 10): the corner strip, tread depth, cold pressure and
 // condition rows. A surface left unselected stays "not inspected"; How to check holds the method and the reference photos.
 import { useState,type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { OndemandVideoOutlined } from '@mui/icons-material';
-import { Box,Button,Link,Stack,TextField,Typography } from '@mui/material';
+import { Box,Link,Stack,TextField,Typography } from '@mui/material';
 import { wheelGuide } from '../content/wheels';
 import references from '../content/wheel-photo-assets.json';
 import { conditions, resultKey, type Photo, type Result, type Session } from '../domain/model';
 import { cornerNames, corners, type Corner } from '../domain/rotation';
-import { blankCoverage, missingTireChecks, tireInstance, tireStep, tireSurfaces, tireTarget, treadZones, type TireCoverage } from '../domain/tire-inspection';
+import { blankCoverage, missingTireChecks, tireInstance, tireStep, tireSurfaces, tireTarget, type TireCoverage } from '../domain/tire-inspection';
 import { request,type Overview } from './api';
-import { ChoiceChips,FieldLabel,LinkRow,NotePhotos,ReadingField,Reveal,SurfaceFinding,usePhotoPanel } from './common';
+import { ChoiceChips,LinkRow,NotePhotos,Reveal,SurfaceFinding,usePhotoPanel } from './common';
 import { PhotoPanel,StepCamera,usePhotoUploads } from './photos';
 import { Sheet } from './sheet';
 import { Caution } from './step-aids';
-import { VideoStage } from './step-clip';
-import { treadClips } from '../content/step-clips';
+import { MarkRest,PressureRow,RowTitle,rowLine,TreadRow,Verdict } from './tire-rows';
 import { CornerStrip,WheelMap,type CornerTone } from './wheel-map';
 
 type ReferenceId=Exclude<keyof typeof references,'PR0008'>;
@@ -40,17 +36,6 @@ function ReferencePhoto({id,alt}:{id:ReferenceId;alt:string}){
 }
 
 /** How to check: gauge placement, cold pressure and the wear and damage examples, with this tire's earlier photo beside them. */
-/** The tread depth gauge video (generic footage, both cars): open() shows it in a sheet. Hidden if the video won't play. */
-export function useTreadVideo(){
-  const [open,setOpen]=useState(false);
-  const [failed,setFailed]=useState(false);
-  return {available:treadClips.length>0&&!failed,
-    button:<Button startIcon={<OndemandVideoOutlined/>} onClick={()=>setOpen(true)} sx={{minHeight:40,px:1,fontSize:14,fontWeight:650,flex:'none'}}>Watch</Button>,
-    sheet:<Sheet name="tread-video" fit open={open} close={()=>setOpen(false)} title="Measure tread depth">
-      <VideoStage clips={treadClips} lines={[]} onChapter={()=>{}} failed={()=>{setOpen(false);setFailed(true);}}/>
-    </Sheet>};
-}
-
 export function HowToCheck({session,corner,instance,open,close}:{session:Session;corner:Corner;instance?:string;open:boolean;close:()=>void}){
   const [example,setExample]=useState<Example>('even');
   const shown=comparisons[example];
@@ -116,20 +101,12 @@ export function TireInspectionWorkspace({session,data,corner,result,photos,go,re
   const surface=result.tireCoverage??blankCoverage;
   const currentInstance=tireInstance(session,cornerNames[corner]);
   const location={task:'tires',step:tireStep,position:cornerNames[corner],instance:currentInstance};
-  const showAfter=result.readings.after!=null||result.readings.psi!=null&&result.readings.psi!==target;
   const stepPhotos=photos.filter(photo=>photo.kind==='photo'&&photo.task==='tires'&&photo.position===cornerNames[corner]).length;
   const camera=!readOnly&&!editing&&<StepCamera label="Take a photo of this tire" count={stepPhotos}
     onFiles={files=>{if(files.length){uploads.add(files,location);openPhotos();}}}/>;
-  function reading(name:string,value:number|null){
-    const readings={...result.readings};
-    if(value===null){delete readings[name];if(name==='psi')delete readings.after;}
-    else readings[name]=value;
-    update({readings});
-  }
   const visible=(Object.keys(tireSurfaces) as (keyof TireCoverage)[]).filter(part=>!(diy&&part==='inner'));
   const serious=visible.some(part=>surface[part]==='stop')||(result.readings.after??result.readings.psi)===0;
-  const worn=treadZones.some(zone=>result.readings[zone]!==undefined&&result.readings[zone]<=guide.treadLimit);
-  const video=useTreadVideo();
+  const unset=visible.filter(part=>surface[part]==='unseen');
   const states=Object.fromEntries(corners.map(c=>[c,cornerState(session.work.results[key(c)],diy)]));
   const adjusted=result.readings.after!==undefined&&result.readings.after!==result.readings.psi;
   return <Stack sx={{maxWidth:760,mx:'auto',width:'100%'}}>
@@ -140,34 +117,26 @@ export function TireInspectionWorkspace({session,data,corner,result,photos,go,re
           statuses={Object.fromEntries(corners.map(c=>[c,states[c]?.text??'']))}/>
       </Box>
       <Box minWidth={0}>
-        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{mt:2}}>
-          <Typography component="h1" sx={{fontSize:28,fontWeight:750,letterSpacing:'-.02em',lineHeight:1.15}}>{cornerNames[corner]} tire</Typography>
+        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{mt:{xs:2,md:0}}}>
+          <Typography component="h1" sx={{fontSize:26,fontWeight:750,letterSpacing:'-.02em',lineHeight:1.15}}>{cornerNames[corner]} tire</Typography>
           {!actionBar&&camera}
         </Stack>
-        {serious?<Box mt={2}><Caution text="Don’t drive on a tire with a bulge, exposed cords, separated tread or no air."/></Box>
-          :worn?<Box mt={2}><Caution text={`Tread at ${guide.treadLimit}/32 in or less. Replace the tire.`}/></Box>:null}
-        <FieldLabel unit="/32 in" action={video.available&&<Box sx={{mr:-1}}>{video.button}</Box>}>Tread depth</FieldLabel>
-        {video.sheet}
-        <Box sx={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:1.25,mt:1}}>
-          {treadZones.map(zone=><ReadingField key={zone} label={zone[0].toUpperCase()+zone.slice(1)} unit="/32" max={40} disabled={readOnly}
-            value={result.readings[zone]??null} set={v=>reading(zone,v)}/>)}
+        <Box component="ul" sx={{listStyle:'none',m:0,p:0,mt:1,'& > li:last-of-type':{borderBottom:0}}}>
+          <TreadRow vehicle={session.vehicleId} result={result} readOnly={readOnly} update={update}/>
+          <PressureRow vehicle={session.vehicleId} result={result} readOnly={readOnly} update={update} target={target} setup={data.setup} open={session.status==='draft'}
+            note={adjusted&&<Typography variant="body2" sx={{mt:1}}>
+              After setting all four, <Link href={guide.ownerManual.url} target="_blank" rel="noreferrer">{session.vehicleId==='camry'?'initialize the TPWS':'calibrate the TPMS'}</Link>.
+            </Typography>}/>
+          {visible.map(part=><Box component="li" key={part} sx={rowLine}>
+            <Stack direction="row" alignItems="center" gap={1} sx={{minHeight:48}}>
+              <RowTitle>{tireSurfaces[part]}</RowTitle>
+              {readOnly?<SurfaceFinding label={tireSurfaces[part]} readOnly value={surface[part]} set={()=>{}}/>:
+                <Verdict part={tireSurfaces[part]} readOnly={false} value={surface[part]} set={value=>update({tireCoverage:{...surface,[part]:value}})}/>}
+            </Stack>
+          </Box>)}
         </Box>
-        <Typography sx={{fontSize:13,color:'text.secondary',mt:1}}>Replace at {guide.treadLimit}/32 in or less.</Typography>
-        <FieldLabel unit="psi" action={target!==null&&<PressureTarget target={target} cold={result.readings.psi} after={result.readings.after} adjustable readOnly={readOnly} set={reading}/>}>Pressure</FieldLabel>
-        {target===null&&session.status==='draft'&&<MissingPressure vehicle={session.vehicleId} setup={data.setup}/>}
-        <Box sx={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:1.25,mt:1}}>
-          <ReadingField label="Cold" unit="psi" max={100} disabled={readOnly} value={result.readings.psi??null} set={v=>reading('psi',v)}/>
-          {showAfter&&<ReadingField label="After adjusting" unit="psi" max={100} disabled={readOnly||result.readings.psi===undefined} value={result.readings.after??null} set={v=>reading('after',v)}/>}
-        </Box>
-        {adjusted&&<Typography variant="body2" sx={{mt:1}}>
-          After setting all four, <Link href={guide.ownerManual.url} target="_blank" rel="noreferrer">{session.vehicleId==='camry'?'initialize the TPWS':'calibrate the TPMS'}</Link>.
-        </Typography>}
-        <FieldLabel>Condition</FieldLabel>
-        {visible.map((part,index)=><Box key={part} sx={{mt:index?2:1}}>
-          <Typography sx={{fontSize:14,fontWeight:550,color:'text.secondary'}}>{tireSurfaces[part]}</Typography>
-          <SurfaceFinding label={tireSurfaces[part]} readOnly={readOnly}
-            value={surface[part]} set={value=>update({tireCoverage:{...surface,[part]:value}})}/>
-        </Box>)}
+        {serious&&<Box mt={2}><Caution text="Don’t drive on a tire with a bulge, exposed cords, separated tread or no air."/></Box>}
+        {!readOnly&&!editing&&unset.length>0&&<MarkRest onClick={()=>update({tireCoverage:{...surface,...Object.fromEntries(unset.map(part=>[part,'clear']))}})}/>}
         <LinkRow title="How to check" thumb={references.PR0009.path} onClick={()=>setHowOpen(true)}/>
         <Box mt={2}><NotePhotos noted={!!result.notes} notesOpen={showNotes} toggleNotes={()=>setShowNotes(!showNotes)}
           photos={stepPhotos} photosOpen={showPhotos} togglePhotos={togglePhotos}/></Box>
