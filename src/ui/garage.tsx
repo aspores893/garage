@@ -93,7 +93,7 @@ function App(){
     screen==='Garage'?<Dashboard key={selected} refresh={refresh} data={data.data} go={go} open={open} openVisit={id=>{navigate({screen:'History',visit:id,session:null},{top:true});}}/>:
     screen==='Service'?<PlanView key={`${selected}-${intent}-${seed?.version??0}`} intent={intent} seed={seed?.value} data={data.data} open={open} go={go}
       choose={job=>navigate({job,seed:null,stamp:nav.stamp+1},{replace:true})}/>:
-    screen==='History'?<HistoryView initialHistorical={intent==='past'} initialFilter={intent==='issues'?'issue':'service'} key={`${selected}-${nav.stamp}`} data={data.data} open={open} refresh={refresh}
+    screen==='History'?<HistoryView focusWear={intent==='tire-wear'} initialHistorical={intent==='past'} initialFilter={intent==='issues'?'issue':'service'} key={`${selected}-${nav.stamp}`} data={data.data} open={open} refresh={refresh}
       visit={visit} openVisit={id=>navigate({visit:id},{top:true})} closeVisit={()=>leave({visit:null})}
       editVisit={id=>{navigate({session:id,visit:null,job:'edit-record'},{top:true});}}/>:
     screen==='Inventory'?<Inventory pick={pick} initialTab={intent==='shopping'?'shopping':'inventory'} key={selected} data={data.data} refresh={refresh}/>:

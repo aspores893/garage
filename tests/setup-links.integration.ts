@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {chromium,expect} from '@playwright/test';
 import {db} from '../src/server/db';
-import {createSession,getSession,saveSession} from '../src/server/store';
+import {createSession,getSession,getVehicle,saveSession,saveVehicle} from '../src/server/store';
 import {getSetup,saveSetup} from '../src/server/setup';
 import {emptyStages,makePlan} from '../src/domain/rotation';
 import {work} from '../src/domain/model';
@@ -52,7 +52,45 @@ test('set missing pressures from a tire inspection without losing the current wh
   }finally{await browser.close();}
 });
 
-test('pressure setup preserves the active rotation but a different tire set still invalidates it',async()=>{
+test('the Tire wear section saves when the tires went on, then a new set',async()=>{
+  await saveVehicle({...await getVehicle('crv'),odometer:60100,asOf:'2026-12-03'});
+  const before=await getSetup('crv');
+  const browser=await chromium.launch({executablePath:process.env.GARAGE_CHROMIUM});
+  try{
+    const context=await serviceContext(browser,'crv',crypto.randomUUID());
+    const page=await context.newPage();
+    page.setDefaultTimeout(12000);
+    await page.goto(origin+'/?car=crv');
+    const section=page.getByRole('region',{name:'Tire wear'});
+    await section.getByRole('button',{name:/When were the tires installed/}).click({timeout:15000});
+    const sheet=page.getByRole('dialog',{name:'Tires installed'});
+    await expect(sheet.getByRole('button',{name:'Save',exact:true})).toBeDisabled();
+    // The odometer and the miles on the tires are one fact: typing either fills the other.
+    const on=sheet.getByLabel('Miles on these tires (mi)'),then=sheet.getByLabel('Odometer that day (mi)');
+    await on.fill('20000');
+    const at=Number((await then.inputValue()).replace(/\D/g,''));
+    await sheet.getByLabel('Installed').fill('2024-05-10');
+    await sheet.getByRole('button',{name:'Save',exact:true}).click();
+    await expect(section.getByText('20,000 mi on these tires')).toBeVisible();
+    await expect(section.getByText(/^New tires in \w+ 20\d\d$/)).toBeVisible();
+    const saved=await getSetup('crv');
+    assert.equal(saved.setup!.installedMiles,at);
+    assert.equal(saved.setup!.installedDate,'2024-05-10');
+    assert.equal(saved.setup!.setId,before.setup?.setId??saved.setup!.setId);
+    assert.equal(saved.setup!.frontPsi,before.setup?.frontPsi??null);
+    await section.getByRole('button',{name:/on these tires/}).click();
+    await sheet.getByRole('button',{name:'New tires',exact:true}).click();
+    await expect(sheet.getByText('The wear prediction will start over for the new tires. Past tread readings will stay in History.')).toBeVisible();
+    await sheet.getByRole('button',{name:'Save new tires'}).click();
+    await expect(section.getByText('0 mi on these tires')).toBeVisible();
+    const fresh=await getSetup('crv');
+    assert.notEqual(fresh.setup!.setId,saved.setup!.setId);
+    assert.equal(fresh.setup!.installedMiles,at+20000);
+    assert.equal(fresh.setup!.frontPsi,saved.setup!.frontPsi);
+  }finally{await browser.close();}
+});
+
+test('pressures and the installation date preserve the active rotation but a different tire set still invalidates it',async()=>{
   const id=crypto.randomUUID();
   const draft=await createSession(id,'camry',[{id:'rotate',reason:'Synthetic rotation test',milestone:null}],
     work.parse({date:'2026-12-03',stage:'work',performedBy:'DIY',odometer:80100}),false);
@@ -64,6 +102,10 @@ test('pressure setup preserves the active rotation but a different tire set stil
   const {revision}=await saveSetup('camry',setupRevision,pressures);
   const next=await saveSession(id,'camry',first.revision,{...first.work,rotation:{...rotation,focus:'RF'}},false,false);
   assert.deepEqual(next.work.rotation?.plan,rotation.plan);
-  await saveSetup('camry',revision,{...pressures,setId:crypto.randomUUID()});
-  await assert.rejects(saveSession(id,'camry',next.revision,{...next.work,rotation:{...rotation,focus:'LR'}},false,false),/Tire positions changed/);
+  const dated={...pressures,installedDate:'2024-05-10',installedMiles:60000};
+  const {revision:after}=await saveSetup('camry',revision,dated);
+  const kept=await saveSession(id,'camry',next.revision,{...next.work,rotation:{...rotation,focus:'LF'}},false,false);
+  assert.deepEqual(kept.work.rotation?.plan,rotation.plan);
+  await saveSetup('camry',after,{...dated,setId:crypto.randomUUID()});
+  await assert.rejects(saveSession(id,'camry',kept.revision,{...kept.work,rotation:{...rotation,focus:'LR'}},false,false),/Tire positions changed/);
 });

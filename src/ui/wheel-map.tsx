@@ -55,7 +55,7 @@ export type CornerTone='ok'|'warn'|'error'|'muted';
  * The phone corner strip (UI overhaul §4.6, mockup frame 10): four tappable corners around the car from above. Each shows the
  * corner's result once recorded, "—" while untouched, and the corner being worked on is highlighted.
  */
-export function CornerStrip({vehicle,active,onPick,states,disabledCorners}:{vehicle:VehicleId;active?:Corner;onPick?:(corner:Corner)=>void;
+export function CornerStrip({vehicle,active,current='Now',onPick,states,disabledCorners}:{vehicle:VehicleId;active?:Corner;/** The chosen corner's words, when it isn't a step being worked on. */current?:string;onPick?:(corner:Corner)=>void;
   states:Partial<Record<Corner,{text:string;tone:CornerTone}>>;disabledCorners?:Corner[]}){
   const place:Record<Corner,{gridColumn:number;gridRow:number}>={LF:{gridColumn:1,gridRow:1},RF:{gridColumn:3,gridRow:1},LR:{gridColumn:1,gridRow:2},RR:{gridColumn:3,gridRow:2}};
   const color={ok:'primary.main',warn:'warning.main',error:'error.main',muted:'text.secondary'} as const;
@@ -68,9 +68,9 @@ export function CornerStrip({vehicle,active,onPick,states,disabledCorners}:{vehi
     </Box>
     {corners.map(corner=>{
       const now=corner===active,state=states[corner];
-      const text=now?'Now':state?.text??'—';
+      const text=now?current:state?.text??'—';
       return <ButtonBase key={corner} disabled={disabledCorners?.includes(corner)||!onPick} onClick={()=>onPick?.(corner)}
-        aria-pressed={now} aria-label={`${cornerNames[corner]}, ${now?'current':state?.text??'not recorded'}`}
+        aria-pressed={now} aria-label={`${cornerNames[corner]}, ${now?(current==='Now'?'current':current):state?.text??'not recorded'}`}
         sx={theme=>({...place[corner],borderRadius:'12px',px:1.5,flexDirection:'column',alignItems:'flex-start',justifyContent:'center',textAlign:'left',
           border:1,borderColor:now?'primary.main':'divider',...now&&{boxShadow:'inset 0 0 0 1px currentColor',color:'primary.main'},...(now?soft('primarySoft')(theme):{bgcolor:'background.paper'}),
           '&.Mui-disabled':{opacity:.45}})}>

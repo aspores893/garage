@@ -5,7 +5,7 @@ import {useMutation} from '@tanstack/react-query';
 import { Alert,Box,Button,Stack,TextField,ToggleButton,ToggleButtonGroup,Typography } from '@mui/material';
 
 import {camryOilCertification} from '../domain/supplies';
-import {blankSetup,formatTireSize,setupGaps,type InstalledSetup,type SettingsBundle} from '../domain/rotation';
+import {blankSetup,formatTireSize,newTireSet,setupGaps,type InstalledSetup,type SettingsBundle} from '../domain/rotation';
 import type {VehicleId} from '../domain/model';
 import {request} from './api';
 import {Disclosure,Message,NumberField} from './common';
@@ -60,7 +60,7 @@ export function TireSetup({id,data,refresh,compact=false}:{compact?:boolean}&Pro
     <Message error={save.error}/>{save.isSuccess&&<Alert severity="success">Saved.</Alert>}
     {changeSet&&<Alert severity="info">Previous rotations stay with the old set.</Alert>}
     <Stack direction="row" gap={1} flexWrap="wrap"><Button variant="contained" disabled={save.isPending} onClick={()=>save.mutate()}>Save vehicle setup</Button>
-    {data.setup&&!changeSet&&!compact&&<Button onClick={()=>{set(f=>({...blankSetup(),oil:f.oil,oilFilter:f.oilFilter,battery:f.battery,fluids:f.fluids,preferences:f.preferences,verifiedSupplies:f.verifiedSupplies,frontPsi:f.frontPsi,rearPsi:f.rearPsi}));setChangeSet(true);}}>Add replacement tires</Button>}</Stack>
+    {data.setup&&!changeSet&&!compact&&<Button onClick={()=>{set(newTireSet);setChangeSet(true);}}>Add replacement tires</Button>}</Stack>
   </Stack>;
 }
 

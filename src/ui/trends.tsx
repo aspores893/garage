@@ -4,11 +4,12 @@ import { Box,MenuItem,Stack,TextField,Typography } from '@mui/material';
 import { Disclosure } from './common';
 import { resultKey } from '../domain/model';
 import { type Overview,formatMiles } from './api';
+import { tireStep } from '../domain/tire-inspection';
 
 const positions=['Left front','Right front','Left rear','Right rear'];
 const choices={
-  tread:{title:'Center tire tread',unit:'/32 in',procedure:'tires',step:'tire',measurement:'center'},
-  pad:{title:'Inboard brake pad',unit:'mm',procedure:'brakes',step:'pads',measurement:'inner'},
+  tread:{title:'Center tire tread',unit:'/32 in',procedure:'tires',step:tireStep,measurement:'center'},
+  pad:{title:'Inboard brake pad',unit:'mm',procedure:'brakes',step:'area-pads',measurement:'inner'},
   volts:{title:'12V battery voltage',unit:'V',procedure:'battery',step:'battery',measurement:'volts'},
   odo:{title:'Odometer history',unit:'mi',procedure:'',step:'',measurement:''},
 } as const;

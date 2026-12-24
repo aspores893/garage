@@ -24,10 +24,11 @@ import {LogWorkSheet} from './planner';
 import {checkInLabel,CheckInSheet,DisplayCamera,type CheckInStart,InServiceSheet,miles,shortReason,useNeeds} from './needs';
 import {Sheet} from './sheet';
 import {ChromeActions} from './task-page';
+import {TireWear} from './tire-wear';
 
 export type Screen='Garage'|'Service'|'History'|'Library'|'Inventory'|'Settings';
 /** Planner entry points. `task:<id>` seeds the plan with one catalog task. */
-export type Intent='setup-tires'|'setup-oil'|'schedule'|'oil'|'coolant'|'rotate'|'filters'|'wheel-area'|'inspection'|'issues'|'specifications'|'shopping'|'past'|'edit-record'|`task:${string}`;
+export type Intent='setup-tires'|'setup-oil'|'schedule'|'oil'|'coolant'|'rotate'|'filters'|'wheel-area'|'inspection'|'issues'|'specifications'|'shopping'|'past'|'tire-wear'|'edit-record'|`task:${string}`;
 
 const latestDraft=(sessions:Session[])=>sessions.filter(row=>row.status==='draft').sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt))[0];
 const attention:CarState[]=['Past due','Finding','Needs reading','Due'];
@@ -92,6 +93,7 @@ export function Dashboard({data,go,open,openVisit,refresh}:{data:Overview;go:(sc
       <Sheet name="coming-up" open={comingUp} close={()=>setComingUp(false)} title="Coming up">
         <Stack sx={{mx:-2.5}}>{upcoming.map(item=><JobRow key={item.requirementKey} vid={id} item={item} detail={shortReason(item)}/>)}</Stack>
       </Sheet>
+      <TireWear data={data} refresh={refresh} open={()=>go('History','tire-wear')}/>
     </>}
     {finished.length?<Group title="Done" list action={<Button startIcon={<Add/>} onClick={()=>setLogging(true)} sx={{px:1}}>Log work</Button>}>
       {finished.slice(0,DONE_SHOWN).map(row=><VisitRow key={row.id} row={row} onOpen={()=>opensAsVisit(row)?openVisit(row.id):open(row)}/>)}

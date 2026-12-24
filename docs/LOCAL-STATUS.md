@@ -2,6 +2,20 @@
 
 Resume here after a new session or context compaction: read `CLAUDE.md`, `docs/PRODUCT-DIRECTION.md`, `docs/PLANNING-CONTRACTS.md`, then this queue.
 
+## Tire wear prediction (2026-12-24)
+
+Owner: "i really like the idea of 3... we can use a prediction model?", "id like a number but lavelled predicted", "share across all four tires, and is there a way to say WHEN new tires were installed?", "tire wear can be a section on the hpome page too", "it should predict a date ill need new tires".
+
+- **Model** (`src/domain/tire-wear.ts`): Bayesian straight-line wear. It starts from typical wear (1/32 in per 6,500 mi, wide spread) and moves toward the car's own as readings are added. The four tires share the car's rate and each keeps its own number. The shallowest groove counts. Tires are followed through rotations with `makePlan`; a rotation logged without its pattern gives one prediction for the set; a 2/32 in jump starts a new tire. It never makes a job due or sets a condition.
+- **Weight on the car's own wear**, readings 5,000 mi apart: 1 reading 0%, 2 = 38%, 3 = 75%, 4 = 90%, 5 = 97%. The installation mileage acts as another reading (a new tire is taken as 10/32 in).
+- **Date:** miles left divided by how far the car is driven a day, from the odometer reading nearest a year back when it is at least 180 days old, otherwise from the in-service date (2021-01-01 when none is saved).
+- **Tire wear section** (`src/ui/tire-wear.tsx`) on Home, above Done, and in History under the visits: miles left, "New tires in …", "Predicted from …", the chart down to the red zone at 2/32 in with its date, and in History the miles left per wheel.
+- **Tires installed** (sheet in the same section): date, and either the odometer that day or the miles on these tires; the date alone is enough and the mileage is then estimated ("About"). New tires starts a new set and keeps the pressures and supplies (`newTireSet` in `rotation.ts`, shared with Settings). It uses the existing setup record; no migration.
+- Neither car has a tread reading or an installation mileage in production yet, so Home shows "When were the tires installed?" until one is saved.
+- Trends looked up tread and pad readings under old step ids, so it always said "No readings yet". Fixed.
+- Accuracy, simulated only: the real life falls in the model's 80% range 79 to 84% of the time; the shown number is off by about 27% with one reading and 18% with five, if real wear matches the starting assumptions. Not checked on real tires.
+- Checks: CHECKS_PENDING
+
 ## Tire check in rows, notes on the wheel screen (2026-12-24)
 
 Owner: "there is more we can do to improve this", then "just 3 then deploy commit" (3 = Note and Photos on the wheel screen).

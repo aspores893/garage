@@ -318,11 +318,11 @@ export async function saveSession(id:string,vehicleId:VehicleId,revision:number,
         const {setup}=await getSetup(vehicleId,tx);
         const history=await tx.select().from(sessions).where(eq(sessions.vehicleId,vehicleId));
         const plan=setup&&makePlan(vehicleId,setup,history.filter(row=>!row.work.removedAt),await replacements(tx,vehicleId,work.date),work.date);
-        // A pressure-only settings change does not change an established rotation route.
+        // New pressures, or when the same tires went on, do not change an established rotation route.
         const original=current.work.rotation?.plan;
         if(plan&&original&&isDeepStrictEqual(original,work.rotation.plan)){
-          const {frontPsi,rearPsi,pressureSource,pressureReference}=original.setup;
-          plan.setup={...plan.setup,frontPsi,rearPsi,pressureSource,pressureReference};
+          const {frontPsi,rearPsi,pressureSource,pressureReference,installedDate,installedMiles}=original.setup;
+          plan.setup={...plan.setup,frontPsi,rearPsi,pressureSource,pressureReference,installedDate,installedMiles};
           if(pressureReference===undefined)delete plan.setup.pressureReference;
           if(pressureSource===undefined)delete plan.setup.pressureSource;
         }

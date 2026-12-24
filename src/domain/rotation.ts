@@ -21,6 +21,11 @@ export function blankSetup():InstalledSetup{
   return {setId:crypto.randomUUID(),frontSize:'',rearSize:'',tireModel:'',direction:'unknown',fit:'original-interchangeable',
     installedDate:'',installedMiles:null,frontPsi:null,rearPsi:null,oil:'',oilFilter:'',battery:'',fluids:'',preferences:''};
 }
+/** A new set on the same car: its own identity and no tire details, with the car's supplies and pressures kept. */
+export function newTireSet(old:InstalledSetup):InstalledSetup{
+  return {...blankSetup(),oil:old.oil,oilFilter:old.oilFilter,battery:old.battery,fluids:old.fluids,preferences:old.preferences,
+    verifiedSupplies:old.verifiedSupplies,frontPsi:old.frontPsi,rearPsi:old.rearPsi,...old.buildMonth!==undefined&&{buildMonth:old.buildMonth}};
+}
 // Append only: saved equipment rows reference these names. The later names are the hand tools named by the research
 // tool_plan for the grounded under-hood, filter, battery and hybrid-intake tasks, the oil service (T-OIL / H-OIL
 // "matching six-point drain socket"), spark plugs (T-PLUGS / H-PLUGS "14 mm thin-wall spark plug retaining socket") and the

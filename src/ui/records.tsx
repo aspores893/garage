@@ -30,6 +30,7 @@ import {DashboardPhotos,RemovedVisits} from './visit-actions';
 import { AdministrativeHistory,HistoryVisit,opensAsVisit,VisitTimeline,visitSummary } from './history-visit';
 import { LogWorkSheet } from './planner';
 import { Trends } from './trends';
+import { TireWear } from './tire-wear';
 import {TireSetup,BuildMonth} from './setup';
 import {ToolInventory} from './tool-list';
 import {soft} from './theme';
@@ -309,7 +310,7 @@ export function Inventory({data,refresh,pick,initialTab='inventory'}:{data:Overv
     </Stack>
   </>;
 }
-export function HistoryView({data,open,refresh,initialFilter='service',initialHistorical=false,visit,openVisit:show,closeVisit,editVisit}:{initialHistorical?:boolean;data:Overview;open:(row:Session)=>void;refresh:()=>Promise<unknown>;initialFilter?:string;
+export function HistoryView({data,open,refresh,initialFilter='service',initialHistorical=false,focusWear=false,visit,openVisit:show,closeVisit,editVisit}:{initialHistorical?:boolean;/** Home's Tire wear section opens on the card here. */focusWear?:boolean;data:Overview;open:(row:Session)=>void;refresh:()=>Promise<unknown>;initialFilter?:string;
   visit:string|null;openVisit:(id:string)=>void;closeVisit:()=>void;editVisit:(id:string)=>void}){
   const [historical,setHistorical]=useState(initialHistorical);
   const [record,setRecord]=useState<Entry|null>(null);
@@ -365,6 +366,7 @@ export function HistoryView({data,open,refresh,initialFilter='service',initialHi
         {!search&&<DashboardPhotos data={data} skip={visitDays}/>}
       </>:
       records.length?<EntryList key={filter+'-'+query} data={data} open={open} records={records} edit={(row,resolve=false)=>withTransition(()=>{setResolving(resolve);setRecord(row);},'fade',toTop)} refresh={refresh}/>:<Empty icon={query?<SearchOff/>:<PlaylistAddCheck/>} title={query?'No matches':filter==='issue'?'No findings yet':`No ${kinds[filter as EntryKind].title.toLowerCase()} entries yet`} action={query&&<Button onClick={()=>setQuery('')}>Clear search</Button>}/>)}
+      {!record&&!search&&filter==='service'&&(sessions.length>0||!!data.setup)&&<Box sx={{mt:-2}}><TireWear data={data} refresh={refresh} focus={focusWear}/></Box>}
       {!record&&!search&&(filter==='service'?sessions.length>0:filter==='odometer'&&data.entries.some(row=>row.kind==='odometer'))&&<Trends data={data}/>}
       {!record&&filter==='service'&&!search&&<RemovedVisits data={data} refresh={refresh}/>}
     </Stack>
